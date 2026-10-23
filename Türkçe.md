@@ -725,7 +725,8 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 - Vazgeç, bekleyen girdileri temizler.
 
-> [!NOTE]
+> **ℹ️ Bilgi**
+>
 > - Düzenleme; biçime, LOD'a, kaynak eşlemesine ve çıktı desteğine bağlıdır.
 > - Desteklenmeyen kanallar salt okunur kalır; reddedilen toplu işlem hiçbir köşeyi değiştirmez.
 > - UV1 ve köşe renkleri düzenlenemez.
@@ -742,7 +743,8 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 1. Ağ Verileri > Kumaş > Oluşturulmuş kumaş profili yolunu açın ve kayıtlı bir varyant seçin.
 
-> [!NOTE]
+> **ℹ️ Bilgi**
+>
 > Profili önizlemede kullan, desteklenen başlangıç değerlerini yükler; önizleme kaydırıcıları modu değiştirmez.
 
 **Düzenle**
@@ -752,10 +754,12 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 - Bitir ve **Mod Oluştur**; kopyalanan profili, kataloğu ve ek dosya atamasını dahil eder.
 - Tek bir PAC dışa aktarımı bu yardımcı dosyaları içeremez.
 
-> [!NOTE]
+> **ℹ️ Bilgi**
+>
 > Etkin oyun varyantı kendiliğinden belirlenmez.
 
-> [!WARNING]
+> **⚠️ Uyarı**
+>
 > Profil düzenlemeleri kumaş kılavuzları veya kemik bağları oluşturmaz; önizleme hareketi oyundaki davranışı kanıtlamaz.
 
 </details>
@@ -765,12 +769,14 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <details>
 <summary><strong>Saç Araçları (Deneysel)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Uyarı**
+>
 > Kliff, Damiane ve Oongka için saç araçları deneyseldir.
 
 **Oluştur**, boş bir referans saç derisiyle başlar; **Düzenle**, mevcut bir saç stilini yükler.
 
-> [!WARNING]
+> **⚠️ Uyarı**
+>
 > Saç ve hareket oyun içinde test edilmemiştir ve doğru çalışmayabilir.
 
 - **Draw**; **Freehand**, **Straight**, **Arc** ve **Circle** seçeneklerini sunar.
@@ -786,7 +792,8 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <details>
 <summary><strong>Donanım ve Ağırlıklar</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Bilgi**
+>
 > Rig & Weights araç çubuğunda geçici olarak gizlenmiştir.
 
 Uygulaması korunmaktadır.
@@ -1152,7 +1159,8 @@ Eksik veya belirsiz asılları seçin, bir paket profili belirleyin ve sıkışt
 <details>
 <summary>DDS Çıkışı ve Hazırlama</summary>
 
-> [!NOTE]
+> **ℹ️ Bilgi**
+>
 > **DDS Çıkışı** iş akışı profili almayan dosyalar için genel yeniden oluşturma varsayılanlarını tanımlar geçersiz kıl.
 
 - **Biçim**: orijinal DDS ile eşleştirin veya desteklenen bir yerel DDS biçimini zorunlu kılın.

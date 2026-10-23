@@ -725,7 +725,8 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 - Descartar borra las entradas pendientes.
 
-> [!NOTE]
+> **ℹ️ Información**
+>
 > - La edición depende del formato, el LOD, la asignación de origen y la compatibilidad de salida.
 > - Los canales no compatibles son de solo lectura; un lote rechazado no cambia ningún vértice.
 > - UV1 y los colores de vértice no se pueden editar.
@@ -742,7 +743,8 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 1. Abre **Datos de malla** > Tela > Perfil de tela creado y elige una variante capturada.
 
-> [!NOTE]
+> **ℹ️ Información**
+>
 > **Usar perfil en vista previa** carga los valores iniciales compatibles; los deslizadores de vista previa no cambian el mod.
 
 **Editar**
@@ -751,13 +753,16 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 - **Aplicar edición de perfil** y **Restaurar asignación de perfil** admiten Deshacer/Rehacer.
 
-> [!NOTE]
+> **ℹ️ Información**
+>
 > Finalizar y **Construir mod** incluyen el perfil clonado, el catálogo y la asignación del archivo complementario; una exportación PAC individual no puede contener estos archivos.
 
-> [!NOTE]
+> **ℹ️ Información**
+>
 > No se deduce la variante activa del juego.
 
-> [!WARNING]
+> **⚠️ Advertencia**
+>
 > **Editar** perfiles no crea guías de tela ni vínculos óseos, y el movimiento de vista previa no demuestra el comportamiento en el juego.
 
 </details>
@@ -767,12 +772,14 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <details>
 <summary><strong>Herramientas de cabello (experimentales)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Advertencia**
+>
 > Las herramientas de pelo para Kliff, Damiane y Oongka son experimentales.
 
 Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un peinado existente.
 
-> [!WARNING]
+> **⚠️ Advertencia**
+>
 > El pelo y el movimiento no se han probado en el juego y podrían no funcionar correctamente.
 
 - **Draw** ofrece **Freehand**, **Straight**, **Arc** y **Circle**.
@@ -788,7 +795,8 @@ Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un 
 <details>
 <summary><strong>Aparejo y pesas</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Información**
+>
 > Rig & Weights está oculto temporalmente en la barra de herramientas.
 
 Su implementación se conserva.
@@ -1154,7 +1162,8 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 <details>
 <summary>Salida y preparación de DDS</summary>
 
-> [!NOTE]
+> **ℹ️ Información**
+>
 > **Salida DDS** define los valores predeterminados de reconstrucción global para archivos que no reciben una anulación del perfil de flujo de trabajo.
 
 - **Formato**: haga coincidir el DDS original o fuerce un formato DDS nativo compatible.

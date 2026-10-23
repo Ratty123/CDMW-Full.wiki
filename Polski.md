@@ -724,7 +724,8 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 - Odrzuć usuwa oczekujące dane wejściowe.
 
-> [!NOTE]
+> **ℹ️ Informacje**
+>
 > - Edycja zależy od formatu, LOD, mapowania źródłowego i obsługi wyjścia.
 > - Nieobsługiwane kanały pozostają tylko do odczytu; odrzucony zestaw zmian nie zmienia żadnych wierzchołków.
 > - UV1 i kolory wierzchołków nie są edytowalne.
@@ -741,7 +742,8 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 1. Otwórz **Dane siatki** > Tkanina > Utworzony profil tkaniny i wybierz przechwycony wariant.
 
-> [!NOTE]
+> **ℹ️ Informacje**
+>
 > **Użyj profilu w podglądzie** wczytuje obsługiwane wartości początkowe; suwaki podglądu nie zmieniają moda.
 
 **Edytuj**
@@ -750,13 +752,16 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 - **Zastosuj edycję profilu** i **Przywróć przypisanie profilu** obsługują Cofnij/Ponów.
 
-> [!NOTE]
+> **ℹ️ Informacje**
+>
 > Zakończ i **Zbuduj mod** uwzględniają sklonowany profil, katalog i przypisanie pliku towarzyszącego; eksport pojedynczego PAC nie może zawierać tych plików.
 
-> [!NOTE]
+> **ℹ️ Informacje**
+>
 > Aktywny wariant gry nie jest wnioskowany.
 
-> [!WARNING]
+> **⚠️ Ostrzeżenie**
+>
 > Edycja profilu nie tworzy prowadnic tkaniny ani powiązań kości, a ruch w podglądzie nie potwierdza zachowania w grze.
 
 </details>
@@ -766,12 +771,14 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 <details>
 <summary><strong>Narzędzia do włosów (eksperymentalne)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Ostrzeżenie**
+>
 > Narzędzia włosów dla Kliffa, Damiane i Oongki są eksperymentalne.
 
 Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje istniejącą fryzurę.
 
-> [!WARNING]
+> **⚠️ Ostrzeżenie**
+>
 > Włosy i ruch nie zostały przetestowane w grze i mogą działać nieprawidłowo.
 
 - **Draw** oferuje **Freehand**, **Straight**, **Arc** i **Circle**.
@@ -787,7 +794,8 @@ Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje i
 <details>
 <summary><strong>Zestaw i obciążniki</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Informacje**
+>
 > Rig & Weights jest tymczasowo ukryte na pasku narzędzi.
 
 Jego implementacja została zachowana.
@@ -1153,7 +1161,8 @@ Wskaż brakujące lub niejednoznaczne oryginały, wybierz profil pakietu i utwó
 <details>
 <summary>Wyjście i etapowanie DDS</summary>
 
-> [!NOTE]
+> **ℹ️ Informacje**
+>
 > **Wyjście DDS** definiuje globalne domyślne ustawienia przebudowy dla plików, które nie otrzymują nadpisania profilu przepływu pracy.
 
 - **Sformatuj**: dopasuj oryginalny DDS lub wymuś jeden obsługiwany natywny format DDS.

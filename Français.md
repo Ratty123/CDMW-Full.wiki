@@ -724,7 +724,8 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 - Abandonner efface les saisies en attente.
 
-> [!NOTE]
+> **ℹ️ Informations**
+>
 > - L’édition dépend du format, du LOD, de l’association source et de la prise en charge de la sortie.
 > - Les canaux non pris en charge restent en lecture seule ; un lot refusé ne modifie aucun sommet.
 > - UV1 et les couleurs de sommets ne sont pas modifiables.
@@ -741,7 +742,8 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 1. Ouvrez Données du maillage > Tissu > Profil de tissu créé et choisissez une variante capturée.
 
-> [!NOTE]
+> **ℹ️ Informations**
+>
 > Utiliser le profil dans l’aperçu charge les valeurs initiales prises en charge ; les curseurs d’aperçu ne modifient pas le mod.
 
 **Modifier**
@@ -750,13 +752,16 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 - **Appliquer la modification du profil** et Restaurer l’affectation du profil prennent en charge Annuler/Rétablir.
 
-> [!NOTE]
+> **ℹ️ Informations**
+>
 > Terminer et **Construire un module** incluent le profil cloné, le catalogue et l’affectation du fichier compagnon ; un export PAC seul ne peut pas contenir ces fichiers compagnons.
 
-> [!NOTE]
+> **ℹ️ Informations**
+>
 > La variante active du jeu n’est pas déduite.
 
-> [!WARNING]
+> **⚠️ Avertissement**
+>
 > **Modifier** un profil ne crée ni guides de tissu ni liaisons osseuses, et le mouvement d’aperçu ne prouve pas le comportement en jeu.
 
 </details>
@@ -766,12 +771,14 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 <details>
 <summary><strong>Outils de coiffure (expérimentaux)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Avertissement**
+>
 > Les outils de coiffure pour Kliff, Damiane et Oongka sont expérimentaux.
 
 **Créer** démarre sur un cuir chevelu de référence vide ; **Modifier** charge une coiffure existante.
 
-> [!WARNING]
+> **⚠️ Avertissement**
+>
 > Les cheveux et les mouvements n'ont pas été testés en jeu et peuvent ne pas fonctionner correctement.
 
 - **Draw** propose **Freehand**, **Straight**, **Arc** et **Circle**.
@@ -787,7 +794,8 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 <details>
 <summary><strong>Plate-forme et poids</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Informations**
+>
 > Rig & Weights est temporairement masqué dans la barre d'outils.
 
 Son implémentation est conservée.
@@ -1153,7 +1161,8 @@ Résolvez les originaux manquants ou ambigus, choisissez un profil de paquet, pu
 <details>
 <summary>Sortie et mise en scène DDS</summary>
 
-> [!NOTE]
+> **ℹ️ Informations**
+>
 > **Sortie DDS** définit les valeurs par défaut de reconstruction globale pour les fichiers qui ne reçoivent pas de profil de flux de travail remplacer.
 
 - **Formater**: faites correspondre le DDS d'origine ou forcez un format DDS natif pris en charge.

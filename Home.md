@@ -724,7 +724,8 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 - **Discard** clears pending inputs.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > - Editing depends on the format, LOD, source mapping, and output support.
 > - Unsupported channels remain read-only; a rejected batch changes no vertices.
 > - UV1 and vertex colours are not editable.
@@ -741,7 +742,8 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 1. Open **Mesh Data** > Cloth > **Authored cloth profile** and choose a captured variant.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > **Use profile in preview** loads supported starting values; preview sliders do not change the mod.
 
 **Edit**
@@ -750,13 +752,16 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 - **Apply profile edit** and **Restore profile assignment** support **Undo/Redo**.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > **Finish** and **Build Mod** include the cloned profile, catalogue, and sidecar assignment; a single PAC export cannot contain these companions.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > The active game variant is not inferred.
 
-> [!WARNING]
+> **⚠️ Warning**
+>
 > Profile edits do not create cloth guides or bone bindings, and preview motion does not establish in-game behavior.
 
 </details>
@@ -766,12 +771,14 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 <details>
 <summary><strong>Hair Tools (Experimental)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Warning**
+>
 > Hair Tools is experimental for Kliff, Damiane and Oongka.
 
 **Create** starts on an empty fitting scalp; **Edit** loads an existing hairstyle.
 
-> [!WARNING]
+> **⚠️ Warning**
+>
 > Hair and motion have not been tested in game and may not work correctly.
 
 - **Draw** offers **Freehand**, **Straight**, **Arc** and **Circle**.
@@ -787,7 +794,8 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 <details>
 <summary><strong>Rig &amp; Weights</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > Rig & Weights is temporarily hidden from the tool rail.
 
 Its implementation is retained.
@@ -1153,7 +1161,8 @@ Resolve missing or ambiguous originals, choose a package profile, then build a l
 <details>
 <summary>DDS Output &amp; Staging</summary>
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > **DDS Output** defines the global rebuild defaults for files that do not receive a workflow-profile override.
 
 - **Format**: match the original DDS or force one supported native DDS format.

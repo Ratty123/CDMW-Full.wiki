@@ -725,7 +725,8 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 - **Verwerfen** löscht ausstehende Eingaben.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > - Bearbeitung hängt von Format, LOD, Quellzuordnung und Ausgabeunterstützung ab.
 > - Nicht unterstützte Kanäle bleiben schreibgeschützt; ein abgelehnter Stapel ändert keine Vertices.
 > - UV1 und Vertex-Farben sind nicht bearbeitbar.
@@ -742,7 +743,8 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 1. **Mesh-Daten** > Stoff > Erstelltes Stoffprofil öffnen und eine erfasste Variante wählen.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > Profil in Vorschau verwenden lädt unterstützte Ausgangswerte; Vorschauregler ändern den **Mod** nicht.
 
 **Bearbeiten**
@@ -751,13 +753,16 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 - Profiländerung anwenden und **Profilzuordnung wiederherstellen** unterstützen Rückgängig/Wiederholen.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > Abschließen und **Build-Mod** schließen das geklonte Profil, den Katalog und die Begleitdateizuordnung ein; ein einzelner PAC-Export kann diese Begleitdateien nicht enthalten.
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > Die aktive Spielvariante wird nicht abgeleitet.
 
-> [!WARNING]
+> **⚠️ Warnung**
+>
 > Profiländerungen erstellen keine Stoffführungen oder Knochenbindungen, und Vorschaubewegung belegt kein Verhalten im Spiel.
 
 </details>
@@ -767,12 +772,14 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 <details>
 <summary><strong>Haarwerkzeuge (Experimentell)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Warnung**
+>
 > Die Haarwerkzeuge für Kliff, Damiane und Oongka sind experimentell.
 
 **Erstellen** beginnt auf einer leeren Kopfhaut zur Anpassung; **Bearbeiten** lädt eine vorhandene Frisur.
 
-> [!WARNING]
+> **⚠️ Warnung**
+>
 > Haare und Bewegung wurden nicht im Spiel getestet und funktionieren möglicherweise nicht korrekt.
 
 - **Draw** bietet **Freehand**, **Straight**, **Arc** und **Circle**.
@@ -788,7 +795,8 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 <details>
 <summary><strong>Rig und Gewichte</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > Rig & Weights ist vorübergehend in der Werkzeugleiste ausgeblendet.
 
 Die Implementierung bleibt erhalten.
@@ -1154,7 +1162,8 @@ Klären Sie fehlende oder mehrdeutige Originale, wählen Sie ein Paketprofil und
 <details>
 <summary>DDS-Ausgabe und Staging</summary>
 
-> [!NOTE]
+> **ℹ️ Info**
+>
 > **DDS-Ausgabe** Definiert die globalen Wiederherstellungsstandardwerte für Dateien, die keine Workflow-Profil-Überschreibung erhalten.
 
 - **Format**: Passen Sie das ursprüngliche DDS an oder erzwingen Sie ein unterstütztes natives DDS-Format.

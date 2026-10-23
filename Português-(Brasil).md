@@ -724,7 +724,8 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 
 - **Descartar** limpa as entradas pendentes.
 
-> [!NOTE]
+> **ℹ️ Informações**
+>
 > - A edição depende do formato, LOD, mapeamento de origem e suporte à saída.
 > - Canais não compatíveis são somente leitura; um lote rejeitado não altera vértices.
 > - UV1 e cores de vértices não são editáveis.
@@ -741,7 +742,8 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 
 1. Abra Dados da malha > Tecido > Perfil de tecido criado e escolha uma variante capturada.
 
-> [!NOTE]
+> **ℹ️ Informações**
+>
 > Usar perfil na prévia carrega os valores iniciais compatíveis; os controles da prévia não alteram o mod.
 
 **Editar**
@@ -750,13 +752,16 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 
 - **Aplicar edição de perfil** e **Restaurar atribuição de perfil** aceitam Desfazer/Refazer.
 
-> [!NOTE]
+> **ℹ️ Informações**
+>
 > Finalizar e **Criar mod** incluem o perfil clonado, o catálogo e a atribuição do arquivo complementar; uma exportação PAC única não pode conter esses arquivos.
 
-> [!NOTE]
+> **ℹ️ Informações**
+>
 > A variante ativa do jogo não é inferida.
 
-> [!WARNING]
+> **⚠️ Aviso**
+>
 > **Editar** perfis não cria guias de tecido nem vínculos ósseos, e o movimento da prévia não comprova o comportamento no jogo.
 
 </details>
@@ -766,12 +771,14 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 <details>
 <summary><strong>Ferramentas de cabelo (experimental)</strong></summary>
 
-> [!WARNING]
+> **⚠️ Aviso**
+>
 > As ferramentas de cabelo para Kliff, Damiane e Oongka são experimentais.
 
 **Criar** começa com um couro cabeludo vazio de referência; **Editar** carrega um penteado existente.
 
-> [!WARNING]
+> **⚠️ Aviso**
+>
 > O cabelo e o movimento não foram testados no jogo e podem não funcionar corretamente.
 
 - **Draw** oferece **Freehand**, **Straight**, **Arc** e **Circle**.
@@ -787,7 +794,8 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 <details>
 <summary><strong>Plataforma e pesos</strong></summary>
 
-> [!NOTE]
+> **ℹ️ Informações**
+>
 > Rig & Weights está temporariamente oculto na barra de ferramentas.
 
 Sua implementação foi mantida.
@@ -1153,7 +1161,8 @@ Resolva os originais ausentes ou ambíguos, escolha um perfil de pacote e crie u
 <details>
 <summary>Saída e preparação de DDS</summary>
 
-> [!NOTE]
+> **ℹ️ Informações**
+>
 > **Saída DDS** define os padrões globais de reconstrução para arquivos que não recebem uma substituição de perfil de fluxo de trabalho.
 
 - **Formato**: corresponde ao DDS original ou força um formato DDS nativo compatível.
