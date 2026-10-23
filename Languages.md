@@ -1,0 +1,16 @@
+# 🌐 Languages
+
+- [English](https://github.com/Ratty123/CDMW-Full/wiki/Home)
+- [Deutsch](https://github.com/Ratty123/CDMW-Full/wiki/Home-de)
+- [Español (España)](https://github.com/Ratty123/CDMW-Full/wiki/Home-es-ES)
+- [Español (Latinoamérica)](https://github.com/Ratty123/CDMW-Full/wiki/Home-es-419)
+- [Français](https://github.com/Ratty123/CDMW-Full/wiki/Home-fr)
+- [Italiano](https://github.com/Ratty123/CDMW-Full/wiki/Home-it)
+- [Português (Brasil)](https://github.com/Ratty123/CDMW-Full/wiki/Home-pt-BR)
+- [Polski](https://github.com/Ratty123/CDMW-Full/wiki/Home-pl)
+- [Русский](https://github.com/Ratty123/CDMW-Full/wiki/Home-ru)
+- [Türkçe](https://github.com/Ratty123/CDMW-Full/wiki/Home-tr)
+- [日本語](https://github.com/Ratty123/CDMW-Full/wiki/Home-ja)
+- [한국어](https://github.com/Ratty123/CDMW-Full/wiki/Home-ko)
+- [简体中文](https://github.com/Ratty123/CDMW-Full/wiki/Home-zh-Hans)
+- [繁體中文](https://github.com/Ratty123/CDMW-Full/wiki/Home-zh-Hant)
