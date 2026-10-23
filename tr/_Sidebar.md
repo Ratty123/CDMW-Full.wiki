@@ -1,0 +1,39 @@
+### İçerik
+
+**[Ana Sayfa](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-home)**
+
+- [Buradan başlayın](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#start-here)
+- [Genel Bakış](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#overview)
+- [Güvenlik Modeli](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#safety)
+
+**Buradan başlayın**
+
+- [İlk Çalıştırma Kontrol Listesi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-getting-started)
+- [Dokümantasyon Dizini](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-tools-and-navigation)
+- [SSS](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-faq)
+
+**Varlıklar**
+
+- [Arşiv Tarayıcısı](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-archive-browser)
+- [Yeni Öğe Oluştur](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-create-new-item)
+- [Model Kitaplığı](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-model-library)
+- [Simge Oluşturucu](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-item-icons)
+
+**Oluşturma**
+
+- [Mesh Düzenleyici](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mesh-editor)
+- [Yerleştirme ve Animasyonlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-placement-and-animations)
+- [Dokular](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-textures)
+
+**Yardımcı Araçlar**
+
+- [Mod yönetimi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mod-management)
+- [Bağımsız eşyalar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-independent-item-packages)
+- [Çeviriler / Metin Arama](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-translations-and-text-search)
+- [Format Gezgini / Araştırma](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-formats-and-research)
+
+**Yardım**
+
+- [Profil ve Ayarlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-settings-and-profiles)
+- [Sorun Giderme ve Sınırlamalar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-troubleshooting-and-reporting)
+- [Katkıda bulunma](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-contributing)

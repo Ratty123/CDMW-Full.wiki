@@ -4,7 +4,8 @@
 
 <a id="contents"></a>
 
-## Zawartość
+<details>
+<summary>Zawartość</summary>
 
 **Zacznij tutaj**
 
@@ -39,6 +40,8 @@
 - [Rozwiązywanie problemów i ograniczenia](#guide-troubleshooting-and-reporting)
 - [Współtworzenie](#guide-contributing)
 
+</details>
+
 ---
 
 <a id="guide-home"></a>
@@ -46,6 +49,8 @@
 ## Strona główna
 
 [⬇ Pobierz](https://github.com/Ratty123/CDMW-Full/releases) · [Źródło](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+
+<a id="start-here"></a>
 
 ### Zacznij tutaj
 

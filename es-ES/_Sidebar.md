@@ -1,0 +1,39 @@
+### Contenido
+
+**[Inicio](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-home)**
+
+- [Empieza aquí](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#start-here)
+- [Vista general](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#overview)
+- [Modelo de seguridad](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#safety)
+
+**Empieza aquí**
+
+- [Lista de primera ejecucion](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started)
+- [Índice de documentación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-tools-and-navigation)
+- [Preguntas frecuentes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-faq)
+
+**Activos**
+
+- [Explorador de archivos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-archive-browser)
+- [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-create-new-item)
+- [Biblioteca de modelos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-model-library)
+- [Creador de iconos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-item-icons)
+
+**Creación**
+
+- [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor)
+- [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-placement-and-animations)
+- [Texturas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-textures)
+
+**Utilidades**
+
+- [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mod-management)
+- [Objetos independientes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-independent-item-packages)
+- [Traducciones / Busqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-translations-and-text-search)
+- [Explorador de formatos / Investigación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-formats-and-research)
+
+**Ayuda**
+
+- [Perfil y configuración](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-settings-and-profiles)
+- [Solucion de problemas y limites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-troubleshooting-and-reporting)
+- [Contribuir](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-contributing)

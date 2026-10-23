@@ -4,7 +4,8 @@
 
 <a id="contents"></a>
 
-## Inhalt
+<details>
+<summary>Inhalt</summary>
 
 **Erste Schritte**
 
@@ -39,6 +40,8 @@
 - [Fehlerbehebung und Grenzen](#guide-troubleshooting-and-reporting)
 - [Mitwirken](#guide-contributing)
 
+</details>
+
 ---
 
 <a id="guide-home"></a>
@@ -46,6 +49,8 @@
 ## Startseite
 
 [⬇ Herunterladen](https://github.com/Ratty123/CDMW-Full/releases) · [Quelle](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+
+<a id="start-here"></a>
 
 ### Erste Schritte
 

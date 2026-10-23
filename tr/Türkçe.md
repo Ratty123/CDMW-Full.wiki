@@ -4,7 +4,8 @@
 
 <a id="contents"></a>
 
-## İçerik
+<details>
+<summary>İçerik</summary>
 
 **Buradan başlayın**
 
@@ -39,6 +40,8 @@
 - [Sorun Giderme ve Sınırlamalar](#guide-troubleshooting-and-reporting)
 - [Katkıda bulunma](#guide-contributing)
 
+</details>
+
 ---
 
 <a id="guide-home"></a>
@@ -46,6 +49,8 @@
 ## Ana Sayfa
 
 [⬇ İndir](https://github.com/Ratty123/CDMW-Full/releases) · [Kaynak](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+
+<a id="start-here"></a>
 
 ### Buradan başlayın
 
