@@ -694,10 +694,10 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 > [!NOTE]
 > Önce etkin Morph & Refit bağlarını kaldırın; desteklenmeyen yapılar veya eksik bağımlılıklar **Apply** işlemini engeller.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Malzeme deneyleri</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Parçaları seçip Müfettiş içindeki ayrı başlıkları altında **Parıltı**, **Translucency** veya **Gölgelendirici deneyleri** bölümünü açın.
 
@@ -715,10 +715,10 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Köşe Parametreleri</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. Ağ Verileri > **Köşe Parametreleri** yolunu açın ve köşe, kenar, yüz veya parçaları seçin.
 1. **Konum**, **UV Koordinatları**, **Normaller** ve Kaplama Ağırlıklarını inceleyin; desteklenen değişiklikleri girin, ardından toplu işlemi tek bir Geri Al adımı olarak kaydetmek için **Uygula**'yı seçin.
@@ -733,10 +733,10 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Oluşturulmuş kumaş profilleri</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Önizleme**
 
@@ -760,10 +760,10 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Saç Araçları (Deneysel)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Kliff, Damiane ve Oongka için saç araçları deneyseldir.
@@ -781,10 +781,10 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Donanım ve Ağırlıklar</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights araç çubuğunda geçici olarak gizlenmiştir.

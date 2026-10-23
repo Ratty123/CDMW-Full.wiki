@@ -693,10 +693,10 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 > [!NOTE]
 > Najpierw usuń aktywne powiązania Morph & Refit; nieobsługiwany układ lub brakujące zależności blokują **Apply**.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Eksperymenty z materiałami</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Wybierz części, a następnie rozwiń **Poświata**, **Translucency** lub **Eksperymenty z modułem cieniującym** pod osobnymi nagłówkami w Inspektor.
 
@@ -714,10 +714,10 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Parametry wierzchołków</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. Otwórz **Dane siatki** > **Parametry wierzchołków** i wybierz wierzchołki, krawędzie, ściany lub części.
 1. Sprawdź pozycję, współrzędne UV, normalne i wagi skórowania, wprowadź obsługiwane zmiany, a następnie wybierz **Zastosuj**, aby zatwierdzić zestaw jako jeden krok cofania.
@@ -732,10 +732,10 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Utworzone profile tkaniny</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Podgląd**
 
@@ -761,10 +761,10 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Narzędzia do włosów (eksperymentalne)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Narzędzia włosów dla Kliffa, Damiane i Oongki są eksperymentalne.
@@ -782,10 +782,10 @@ Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje i
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Zestaw i obciążniki</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights jest tymczasowo ukryte na pasku narzędzi.

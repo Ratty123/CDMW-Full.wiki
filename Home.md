@@ -693,10 +693,10 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 > [!NOTE]
 > Clear active Morph & Refit bindings first; unsupported layouts or missing dependencies block **Apply**.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Material experiments</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Select parts, then expand **Glow**, **Translucency**, or **Shader experiments** under their separate Inspector headings.
 
@@ -714,10 +714,10 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Vertex Parameters</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. Open **Mesh Data** > **Vertex Parameters** and select vertices, edges, faces, or parts.
 1. Inspect **Position**, **UV Coordinates**, **Normals**, and **Skin Weights**, enter supported changes, then choose **Apply** to commit the batch as one Undo step.
@@ -732,10 +732,10 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Authored cloth profiles</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Preview**
 
@@ -761,10 +761,10 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Hair Tools (Experimental)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Hair Tools is experimental for Kliff, Damiane and Oongka.
@@ -782,10 +782,10 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Rig &amp; Weights</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights is temporarily hidden from the tool rail.

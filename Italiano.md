@@ -693,10 +693,10 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 > [!NOTE]
 > Rimuovi prima i collegamenti Morph & Refit attivi; strutture non supportate o dipendenze mancanti impediscono **Apply**.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Esperimenti sui materiali</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Seleziona le parti e apri **Bagliore**, **Translucency** o **Esperimenti sugli shader** sotto le rispettive intestazioni dell'Ispettore.
 
@@ -714,10 +714,10 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Parametri dei vertici</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. Apri **Dati mesh** > **Parametri dei vertici** e seleziona vertici, bordi, facce o parti.
 1. Esamina **Posizione**, **Coordinate UV**, **Normali** e Pesi di skinning, inserisci le modifiche supportate, quindi scegli Applica per registrarle come un unico passaggio di Annulla.
@@ -732,10 +732,10 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Profili tessuto creati</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Anteprima**
 
@@ -761,10 +761,10 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Strumenti per capelli (sperimentali)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Gli strumenti per i capelli di Kliff, Damiane e Oongka sono sperimentali.
@@ -782,10 +782,10 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Attrezzatura e pesi</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights è temporaneamente nascosto nella barra degli strumenti.

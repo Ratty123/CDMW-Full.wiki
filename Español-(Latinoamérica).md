@@ -694,10 +694,10 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 > [!NOTE]
 > Elimina primero los vínculos activos de Morph & Refit; las estructuras incompatibles o dependencias faltantes bloquean **Apply**.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Experimentos de materiales</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Selecciona partes y despliega **Brillo**, **Translucency** o **Experimentos de sombreado** en sus propios apartados del inspectora.
 
@@ -715,10 +715,10 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Parámetros de vértices</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. Abre **Datos de malla** > **Parámetros de vértices** y selecciona vértices, aristas, caras o piezas.
 1. Inspecciona **Posición**, **Coordenadas UV**, **Normales** y Pesos de deformación, introduce cambios compatibles y elige **Aplicar** para confirmar el lote como un solo paso de Deshacer.
@@ -733,10 +733,10 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Perfiles de tela creados</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Vista previa**
 
@@ -762,10 +762,10 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Herramientas de cabello (experimentales)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Las herramientas de cabello para Kliff, Damiane y Oongka son experimentales.
@@ -783,10 +783,10 @@ Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un 
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Aparejo y pesas</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights está oculto temporalmente en la barra de herramientas.

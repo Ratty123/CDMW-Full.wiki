@@ -694,10 +694,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 > [!NOTE]
 > Entfernen Sie zuerst aktive Morph & Refit-Bindungen; nicht unterstützte Strukturen oder fehlende Abhängigkeiten verhindern **Apply**.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Materialexperimente</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Wähle **Teile** aus und öffne **Leuchten**, **Translucency** oder **Shader-Experimente** unter ihren eigenen Inspektor-Überschriften.
 
@@ -715,10 +715,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Vertex-Parameter</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. **Mesh-Daten** > **Vertex-Parameter** öffnen und Vertices, Kanten, Flächen oder **Teile** wählen.
 1. **Position**, **UV-Koordinaten**, **Normalen** und Skin-Gewichte prüfen, unterstützte Änderungen eingeben und **Anwenden** wählen, um den Stapel als einen Rückgängig-Schritt zu übernehmen.
@@ -733,10 +733,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Erstellte Stoffprofile</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Vorschau**
 
@@ -762,10 +762,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Haarwerkzeuge (Experimentell)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Die Haarwerkzeuge für Kliff, Damiane und Oongka sind experimentell.
@@ -783,10 +783,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Rig und Gewichte</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights ist vorübergehend in der Werkzeugleiste ausgeblendet.

@@ -693,10 +693,10 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 > [!NOTE]
 > Supprimez d’abord les liaisons Morph & Refit actives ; les structures non prises en charge ou les dépendances manquantes bloquent **Apply**.
 
+<a id="mesh_editor-4"></a>
+
 <details>
 <summary><strong>Expériences de matériaux</strong></summary>
-
-<a id="mesh_editor-4"></a>
 
 1. Sélectionnez des parties, puis ouvrez **Lueur**, **Translucency** ou **Expériences de shaders** sous leurs propres rubriques de l'Inspecteur.
 
@@ -714,10 +714,10 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 </details>
 
+<a id="mesh_editor-5"></a>
+
 <details>
 <summary><strong>Paramètres des sommets</strong></summary>
-
-<a id="mesh_editor-5"></a>
 
 1. Ouvrez Données du maillage > **Paramètres des sommets** et sélectionnez des sommets, arêtes, faces ou parties.
 1. Inspectez **Position**, **Coordonnées UV**, **Normales** et Poids de skinning, saisissez des modifications prises en charge, puis choisissez **Appliquer** pour valider le lot en une seule étape d’annulation.
@@ -732,10 +732,10 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 </details>
 
+<a id="mesh_editor-6"></a>
+
 <details>
 <summary><strong>Profils de tissu créés</strong></summary>
-
-<a id="mesh_editor-6"></a>
 
 **Aperçu**
 
@@ -761,10 +761,10 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 </details>
 
+<a id="mesh_editor-7"></a>
+
 <details>
 <summary><strong>Outils de coiffure (expérimentaux)</strong></summary>
-
-<a id="mesh_editor-7"></a>
 
 > [!WARNING]
 > Les outils de coiffure pour Kliff, Damiane et Oongka sont expérimentaux.
@@ -782,10 +782,10 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 </details>
 
+<a id="mesh_editor-8"></a>
+
 <details>
 <summary><strong>Plate-forme et poids</strong></summary>
-
-<a id="mesh_editor-8"></a>
 
 > [!NOTE]
 > Rig & Weights est temporairement masqué dans la barre d'outils.
