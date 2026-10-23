@@ -61,16 +61,19 @@
 | Authoring | [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#mesh_editor), [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#placement_studio), and [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#workflow_overview) |
 | Utilities | [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#mod_management) (including [Repackage](https://github.com/Ratty123/CDMW-Full/wiki/Home#mod_package_retrofit)), [Format Explorer](https://github.com/Ratty123/CDMW-Full/wiki/Home#format_explorer), [Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#translation_studio), [Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#research), and [Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#text_search) |
 
-On a first run, follow the [First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#first_run_checklist). Compact Workspace is the first-run layout; a saved Compact or Classic choice remains authoritative.
+- On a first run, follow the [First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#first_run_checklist).
+- Compact Workspace is the first-run layout; a saved Compact or Classic choice remains authoritative.
 
 > [!NOTE]
-> Documentation follows the source build it describes. Published releases and development builds can differ; check the release notes when controls or output options differ from your installed version.
+> - Documentation follows the source build it describes.
+> - Published releases and development builds can differ; check the release notes when controls or output options differ from your installed version.
 
 <a id="safety"></a>
 
 ### Safety Model
 
-The app is conservative because many DDS files are data textures, not ordinary pictures. A texture that looks dull, flat, noisy, or channel-packed may be carrying normals, masks, vectors, height, or material response data.
+- The app is conservative because many DDS files are data textures, not ordinary pictures.
+- A texture that looks dull, flat, noisy, or channel-packed may be carrying normals, masks, vectors, height, or material response data.
 
 - **Texture Policy** and automatic rules try to keep risky technical maps away from generic visible PNG/upscale processing.
 - **Planner profiles** and **planner paths** are advanced controls for changing those assumptions when you know the file family.
@@ -137,15 +140,15 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 | Name | Path |
 |---|---|
 | [Browse Archives](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-archive-browser) | Assets > Browse Archives |
-| [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item) | Assets > Create New Item |
+| [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item) | Assets > **Create** New Item |
 | [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-model-library) | Assets > Model Library |
 | [Item Icons](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-item-icons) | Assets > Item Icons |
 | [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > Mesh Editor |
 | [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations) | Authoring > Placement & Animations |
 | [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures) | Authoring > Textures |
-| [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management) | Utilities > Mod Management |
+| [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management) | Utilities > **Mod** Management |
 | [Inspect File Formats](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research) | Utilities > Inspect File Formats |
-| [Edit Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search) | Utilities > Edit Translations |
+| [Edit Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search) | Utilities > **Edit** Translations |
 | [Asset Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research) | Utilities > Asset Research |
 | [Search File Text](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search) | Utilities > Search File Text |
 
@@ -179,21 +182,51 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 
 <a id="faq"></a>
 
-**Do I need to install a DDS converter?** No. CDMW bundles **cd-texture-dx.exe** and uses it for all DDS preview and rebuild workflows.
+##### Do I need to install a DDS converter?
 
-**Should I upscale every texture?** No. Start with visible color, UI, or emissive textures. Normals, packed masks, vectors, height maps, and displacement maps should usually stay preserve-first unless you know the family.
+- No.
+- CDMW bundles **cd-texture-dx.exe** and uses it for all DDS preview and rebuild workflows.
 
-**When should I use Texture Replacer?** Use it for one-off edited PNG/DDS replacements. Use Texture Workflow for batch rebuild or batch upscale of a loose DDS tree.
+##### Should I upscale every texture?
 
-**What is the safest first backend?** Use **Disabled** first to prove paths and DDS rebuild behavior. Then test direct **Real-ESRGAN NCNN** or a known-good **chaiNNer** chain on a small subset.
+- No.
 
-**Why did output brightness or detail change?** Upscale models and correction modes can shift luma, contrast, alpha, or detail. Compare against the original, test a different model, reduce aggressive settings, or try Source Match correction for visible textures.
+1. Start with visible color, UI, or emissive textures.
 
-**Can the app patch archives directly?** Only for supported workflows. Ordinary browsing, preview, and extraction are read-only; patch actions require explicit confirmation and use backup/restore support where implemented.
+- **Normals**, packed masks, vectors, height maps, and displacement maps should usually stay preserve-first unless you know the family.
 
-**Where are settings stored?** The config file and cache are stored beside the executable or local source checkout. See [Settings, Files & Dependencies](https://github.com/Ratty123/CDMW-Full/wiki/Home#profile_settings).
+##### When should I use Texture Replacer?
 
-**Why does search not find my topic?** Try feature names, tab names, file types, field labels, or symptoms such as `native DDS`, `brightness`, `normal`, `archive`, `profile`, or `mod-ready`.
+1. Use it for one-off edited PNG/DDS replacements.
+1. Use Texture Workflow for batch rebuild or batch upscale of a loose DDS tree.
+
+##### What is the safest first backend?
+
+1. Use **Disabled** first to prove paths and DDS rebuild behavior.
+
+- Then test direct **Real-ESRGAN NCNN** or a known-good **chaiNNer** chain on a small subset.
+
+##### Why did output brightness or detail change?
+
+- Upscale models and correction modes can shift luma, contrast, alpha, or detail.
+
+1. Compare against the original, test a different model, reduce aggressive settings, or try Source Match correction for visible textures.
+
+##### Can the app patch archives directly?
+
+Only for supported workflows.
+
+> [!NOTE]
+> Ordinary browsing, preview, and extraction are read-only; patch actions require explicit confirmation and use backup/restore support where implemented.
+
+##### Where are settings stored?
+
+- The config file and cache are stored beside the executable or local source checkout.
+- See [Settings, Files & Dependencies](https://github.com/Ratty123/CDMW-Full/wiki/Home#profile_settings).
+
+##### Why does search not find my topic?
+
+Try feature names, tab names, file types, field labels, or symptoms such as `native DDS`, `brightness`, `normal`, `archive`, `profile`, or `mod-ready`.
 
 [↑ Contents](#contents)
 
@@ -215,19 +248,22 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 
 ### Archive Browser
 
-**Archive Browser** is the in-app inspection surface for Crimson Desert package data. It can browse archives in flat or tree view, preview many supported formats directly, extract files, and for supported workflows either patch the game archives or write mod-ready loose output with confirmation and backup support.
+- **Archive Browser** is the in-app inspection surface for Crimson Desert package data.
+- It can browse archives in flat or tree view, preview many supported formats directly, extract files, and for supported workflows either patch the game archives or write mod-ready loose output with confirmation and backup support.
 
 > [!WARNING]
-> **First scan note:** set **Settings > Paths > Archive Locations > Game / Package** first. Optional global sidecar indexing can take a long time because it reads many material sidecars to build reverse texture connections. If you enable it, let it complete; worker count and cache behavior are configured in **Settings > Performance**.
+> - **First scan note:** set **Settings > Paths > Archive Locations > Game / Package** first.
+> - Optional global sidecar indexing can take a long time because it reads many material sidecars to build reverse texture connections.
+> - If you enable it, let it complete; worker count and cache behavior are configured in **Settings > Performance**.
 
 | Area | What it is for | Typical actions |
 | --- | --- | --- |
 | Archive Files | Browsable index of package entries. | Filter, sort columns, resize columns, switch Flat/Folders/Categories, select files or folders, and read the **State** column for active mod/original/shadowed duplicate status. |
-| Preview | Fast look at the selected asset. | View images, color-coded text/XML/HKX summaries, binary summaries, audio/video, 3D models, and sidecar-derived material context. |
+| Preview | Fast look at the selected asset. | **View** images, color-coded text/XML/HKX summaries, binary summaries, audio/video, 3D models, and sidecar-derived material context. |
 | Asset Family | On-demand connection map for the selected asset. | Click **Asset Family** to load or hide its relationship list of textures, material sidecars, skeletons, animations, metadata, packages, resolution status, and usage counts without reducing the initial preview width. |
 | Details | Structured metadata and diagnostics. | Check sizes, compression, package labels, strings, import summaries, preview diagnostics, and warnings. |
 | Item Finder | Visual item lookup backed by iteminfo, localization, icons, and archive relationships. | Search by item name/category, browse icons, jump back to archive entries, and choose a placement source from resolved item assets. |
-| Mesh Actions | Inspection, export, and direct mesh authoring. | Open in Mesh Editor, export OBJ/FBX and dependencies, inspect references, and keep unrelated HKX/placement workflows separate. |
+| Mesh Actions | Inspection, export, and direct mesh authoring. | **Open in Mesh Editor**, export OBJ/FBX and dependencies, inspect references, and keep unrelated HKX/placement workflows separate. |
 | Placement & Animations | Equipment placement and animation review. | Open the dedicated workspace from Authoring. HKX actions are temporarily absent from the Tools and file context menus; read-only inspection remains available. |
 
 - Scan package roots and cache the discovered archive index locally.
@@ -242,7 +278,8 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 - Inspect and extract DDS entries without editing them here, patch supported audio entries, and restore backups created by supported non-texture patch operations.
 - Use Textures for editing, recolor, upscaling, and replacement review.
 
-Not every archive format is editable. Browsing and preview support is broader than patch support, so use the visible actions beside the preview to see what is currently available for the selected entry.
+- Not every archive format is editable.
+- Browsing and preview support is broader than patch support, so use the visible actions beside the preview to see what is currently available for the selected entry.
 
 <a id="archive_guides"></a>
 
@@ -255,7 +292,9 @@ Not every archive format is editable. Browsing and preview support is broader th
 1. Use flat view when searching broadly and tree view when following folders.
 
 > [!NOTE]
-> **Finding things quickly:** the main search checks paths, basenames, and linked item/localization aliases when the item-name index is available. **Item Name** shows a direct ItemInfo/localization-to-model hash name when available, otherwise it shows the best related model-family, icon, texture, or sidecar name. Hover the cell to see whether the name is exact or inferred; an inferred name is navigation evidence, not proof that the selected file is that item.
+> - **Finding things quickly:** the main search checks paths, basenames, and linked item/localization aliases when the item-name index is available.
+> - **Item Name** shows a direct ItemInfo/localization-to-model hash name when available, otherwise it shows the best related model-family, icon, texture, or sidecar name.
+> - Hover the cell to see whether the name is exact or inferred; an inferred name is navigation evidence, not proof that the selected file is that item.
 
 #### Find useful files
 
@@ -266,11 +305,22 @@ Not every archive format is editable. Browsing and preview support is broader th
 
 #### Find bodies and faces
 
-After scanning, open **Body & Face Finder**. Choose **Bodies** or **Faces**, then **Unique assets** or **Appearance variants**. Search character names, IDs or paths, and narrow results with the component, family and resolution filters.
+- After scanning, open **Body & Face Finder**.
 
-**Used by / Components** connects shared meshes and appearances. **Show exact files** or **Show related files** returns the selection to Archive Browser for extraction or export. Thumbnails load as you browse.
+1. Choose **Bodies** or **Faces**, then **Unique assets** or **Appearance variants**.
 
-**Base appearance** applies supported context; complete customization is not reproduced. **Textures unavailable** identifies a geometry-only preview. Embedded faces use their owning body, and unresolved models remain listed with their source evidence. Refreshing archives requires reopening the finder.
+- Search character names, IDs or paths, and narrow results with the component, family and resolution filters.
+
+- **Used by / Components** connects shared meshes and appearances.
+- **Show exact files** or **Show related files** returns the selection to Archive Browser for extraction or export.
+- Thumbnails load as you browse.
+
+- **Base appearance** applies supported context; complete customization is not reproduced.
+- **Textures unavailable** identifies a geometry-only preview.
+- Embedded faces use their owning body, and unresolved models remain listed with their source evidence.
+
+> [!NOTE]
+> Refreshing archives requires reopening the finder.
 
 | Goal | Use | Notes |
 | --- | --- | --- |
@@ -278,7 +328,7 @@ After scanning, open **Body & Face Finder**. Choose **Bodies** or **Faces**, the
 | Tell which duplicate is active | Read the **State** column. | **Active mod** is the replacement payload currently winning over an original; **Shadowed original** or **Shadowed mod** means another row with the same virtual path has priority. |
 | Find textures used by a model | Select the model and click **Asset Family**. | Resolved means the app found an archive entry; partial means metadata exists but some texture decoding or archive data is incomplete. |
 | Review equipment placement | Open **Placement & Animations**. | Prepare the target and replacement, compare their placement and animation, then review the exact files before export. |
-| Find material values | Look for `.pac_xml`, `.pam_xml`, `.pamlod_xml`, or `.pami` sidecars. | Inspect the sidecar and its Asset Family as read-only context. Mesh Editor offers experimental Glow, Translucency, and Shader experiments for supported parts with captured material dependencies. |
+| Find material values | Look for `.pac_xml`, `.pam_xml`, `.pamlod_xml`, or `.pami` sidecars. | Inspect the sidecar and its Asset Family as read-only context. Mesh Editor offers experimental **Glow**, **Translucency**, and **Shader experiments** for supported parts with captured material dependencies. |
 | Understand a selected file | Open **Details**. | Details includes package, raw/stored size, compression, preview diagnostics, readable strings, and import summaries. |
 
 #### Modded duplicates and active rows
@@ -293,7 +343,8 @@ After scanning, open **Body & Face Finder**. Choose **Bodies** or **Faces**, the
 - **Export All** or filtered extraction is useful after you verify the filter matches exactly what you expect.
 - Extract supported DDS/images when needed, then open the dedicated texture tool directly. Archive Browser keeps texture processing out of its normal action surface.
 
-Archive patching is intentionally separate from normal browsing. Patch actions only appear for supported formats and use explicit confirmation plus backup/restore where available.
+- Archive patching is intentionally separate from normal browsing.
+- Patch actions only appear for supported formats and use explicit confirmation plus backup/restore where available.
 
 #### References
 
@@ -329,80 +380,181 @@ Archive patching is intentionally separate from normal browsing. Patch actions o
 1. **Identity**: keep allocated IDs or choose Manual. English names are required; missing item-language entries fall back to English.
 1. **Model & Placement**: keep the template or import glTF, GLB, OBJ, DAE, FBX, or a ZIP. FBX needs the configured converter. Review placement, materials, variants, dyes, and the icon.
 1. **Stats & Prices**: compare raw game values with the template. Advanced stat edits remain experimental.
-1. **Effects & Perks**: choose gameplay perks separately from visual effects. Four perks is the default cap; five to eight requires experimental mode. Apply staged effect placement before planning.
+1. **Effects & Perks**: choose gameplay perks separately from visual effects. Four perks is the default cap; five to eight requires experimental mode. **Apply** staged effect placement before planning.
 1. **Distribution**: review shops, crafting recipes, supported reward sources, and item groups. Saved routes are included in the final plan.
-1. **Output**: Build plan is read-only. Export a mod package or review and confirm an overlay installation. New Item does not install into shipped archives.
+1. **Output**: **Build plan** is read-only. Export a mod package or review and confirm an overlay installation. New Item does not install into shipped archives.
 
-Valid template sockets are preserved. Armour weight transfer needs a compatible template or verified body donor; disable template physics and review Build plan warnings. Each mesh section is limited to 65,535 vertices. Imported-model dyes are off by default.
+Valid template sockets are preserved.
 
-Installed overlays removes a selected CDMW install while preserving the others. Shared-file conflicts and recipe dependencies can block removal.
+> [!NOTE]
+> Armour weight transfer needs a compatible template or verified body donor; disable template physics and review **Build plan** warnings.
 
-Merge mods writes a separate DMM package from compatible mod folders. Conflicts block export. Use the merged package in place of its source packages.
+- Each mesh section is limited to 65,535 vertices.
+- Imported-model dyes are off by default.
 
-Check mods for game updates compares recorded originals with the current game. Review conflicts before writing a separate updated DMM package; source mods and game files stay unchanged.
+Installed overlays removes a selected CDMW install while preserving the others.
 
-Effects are approximate previews and do not add elemental damage. A successful build or game startup does not verify equipping, appearance, stats, or behavior in a save.
+> [!NOTE]
+> Shared-file conflicts and recipe dependencies can block removal.
+
+- Merge mods writes a separate DMM package from compatible mod folders.
+
+> [!NOTE]
+> Conflicts block export.
+
+1. Use the merged package in place of its source packages.
+
+- Check mods for game updates compares recorded originals with the current game.
+
+1. Review conflicts before writing a separate updated DMM package; source mods and game files stay unchanged.
+
+> [!NOTE]
+> Effects are approximate previews and do not add elemental damage.
+
+> [!WARNING]
+> A successful build or game startup does not verify equipping, appearance, stats, or behavior in a save.
 
 <a id="new_item_studio-1"></a>
 
 ### Template
 
-Start with a template from the same equipment family. Keep its original model for a first test, set a name, choose one supported shop route, then build a separate package. This checks identity and distribution before you add imported geometry, materials or effects.
+1. Start with a template from the same equipment family.
+1. Keep its original model for a first test, set a name, choose one supported shop route, then build a separate package.
+
+- This checks identity and distribution before you add imported geometry, materials or effects.
 
 <a id="new_item_studio-2"></a>
 
 ### Identity
 
-Use the player-facing name and description for what the player sees. Automatic technical identifiers avoid known collisions; Manual is an advanced choice. Changing the mod folder name changes package metadata, not the item's identity. Updating an existing independent package must preserve its selected package identity explicitly.
+1. Use the player-facing name and description for what the player sees.
+
+- Automatic technical identifiers avoid known collisions; Manual is an advanced choice.
+- Changing the mod folder name changes package metadata, not the item's identity.
+- Updating an existing independent package must preserve its selected package identity explicitly.
 
 <a id="new_item_studio-3"></a>
 
 ### Model & Placement
 
-Import the model with its referenced textures. FBX uses the configured Blender executable. Inspect every part and variant; armour needs compatible skin weights and a supported template or body donor. A section cannot exceed 65,535 vertices. A working preview alone does not establish export compatibility.
+1. **Import** the model with its referenced textures.
 
-Move, Rotate and Scale select the preview handles. Placement numbers provide exact values; Uniform scale keeps proportions when changing an axis. Review the character reference, size and attachment from several angles. Choose Apply placement before Build plan, and apply again after changing the imported model or placement.
+- FBX uses the configured Blender executable.
 
-Appearance belongs to the selected model variant. Review its materials, textures, glow, transparency and icon separately. Imported-model dyes start disabled. Blended transparency and painted cutouts have different shader requirements; overlapping transparent surfaces and unsupported transmission can differ from the game. Inspect the plan's material warnings.
+1. Inspect every part and variant; armour needs compatible skin weights and a supported template or body donor.
+
+> [!NOTE]
+> A section cannot exceed 65,535 vertices.
+
+> [!WARNING]
+> A working preview alone does not establish export compatibility.
+
+1. **Move**, **Rotate** and **Scale** select the preview handles.
+
+- Placement numbers provide exact values; **Uniform scale** keeps proportions when changing an axis.
+
+1. Review the character reference, size and attachment from several angles.
+1. Choose **Apply placement** before **Build plan**, and apply again after changing the imported model or placement.
+
+- Appearance belongs to the selected model variant.
+
+1. Review its materials, textures, glow, transparency and icon separately.
+
+- Imported-model dyes start disabled.
+
+> [!NOTE]
+> Blended transparency and painted cutouts have different shader requirements; overlapping transparent surfaces and unsupported transmission can differ from the game.
+
+1. Inspect the plan's material warnings.
 
 <a id="new_item_studio-4"></a>
 
 ### Stats & Prices
 
-Compare raw values with the template before changing them. Price and enhancement data are separate from visual appearance. Advanced stats, extra levels and bonuses are experimental; a number accepted by the editor is not proof that the game interprets it as intended.
+1. Compare raw values with the template before changing them.
 
-Tier, Required level and Max durability inherit the template until changed. Reset restores inheritance. These are raw game values; unavailable layouts are disabled and in-game effects remain unverified. Explicit overrides use .cditem v2 and require a reader supporting item.properties; recipes without them retain v1 compatibility.
+- Price and enhancement data are separate from visual appearance.
+
+> [!WARNING]
+> Advanced stats, extra levels and bonuses are experimental; a number accepted by the editor is not proof that the game interprets it as intended.
+
+- Tier, Required level and Max durability inherit the template until changed.
+- **Reset** restores inheritance.
+
+> [!WARNING]
+> These are raw game values; unavailable layouts are disabled and in-game effects remain unverified.
+
+> [!NOTE]
+> Explicit overrides use .cditem v2 and require a reader supporting item.properties; recipes without them retain v1 compatibility.
 
 <a id="new_item_studio-5"></a>
 
 ### Effects & Perks
 
-Browse effects, filter by category or timing, and inspect the selected effect in the placed preview. Review layers, emitters and attachment placement, then apply staged changes before planning. Visual effects and gameplay perks are separate. Keep the default four-perk limit unless deliberately testing the experimental higher limit.
+1. Browse effects, filter by category or timing, and inspect the selected effect in the placed preview.
+1. Review layers, emitters and attachment placement, then apply staged changes before planning.
+
+- Visual effects and gameplay perks are separate.
+
+> [!WARNING]
+> Keep the default four-perk limit unless deliberately testing the experimental higher limit.
 
 <a id="new_item_studio-6"></a>
 
 ### Distribution
 
-Choose how the player obtains the item: a supported shop, recipe, reward or item group. Review quantities, prices, ingredients and dependencies. Recipes and reward edits remain experimental. A valid item record without a working distribution route may never become available during normal play.
+1. Choose how the player obtains the item: a supported shop, recipe, reward or item group.
+1. Review quantities, prices, ingredients and dependencies.
+
+> [!WARNING]
+> Recipes and reward edits remain experimental.
+
+- A valid item record without a working distribution route may never become available during normal play.
 
 <a id="new_item_studio-7"></a>
 
 ### Output
 
-Choose the manager, destination and any existing-mod base before Build plan. Read the planned additions, dependencies, warnings and blocking errors. Changing these inputs invalidates the plan. Build plan is read-only; exporting a folder, writing a package and installing an overlay are separate actions.
+1. Choose the manager, destination and any existing-mod base before **Build plan**.
+1. Read the planned additions, dependencies, warnings and blocking errors.
+
+- Changing these inputs invalidates the plan.
+
+> [!NOTE]
+> **Build plan** is read-only; exporting a folder, writing a package and installing an overlay are separate actions.
 
 > [!WARNING]
-> Mod folder supports CDUMM, JMM and build-dependent DMM output, with an optional ZIP. DMM has been re-enabled for testing with an updated manager; new-item and texture preservation still needs in-game verification. Older builds disable this route. Check the installed versions and release notes before choosing it.
+> - **Mod folder** supports CDUMM, JMM and build-dependent DMM output, with an optional ZIP.
+> - DMM has been re-enabled for testing with an updated manager; new-item and texture preservation still needs in-game verification.
+> - Older builds disable this route.
+> - Check the installed versions and release notes before choosing it.
 
-Add to existing mod deliberately extends a selected package. Include mounted items in a new mod copies supported installed overlay items into a separate package. Review every included item and archive, and follow the generated replacement and rollback instructions rather than enabling overlapping source and combined packages together.
+1. **Add to existing mod** deliberately extends a selected package.
 
-Independent item package writes a portable .cditem authoring package, not a game archive. Add it in Mod Management, review Apply changes and use the documented experimental launch route. Physical installation is a separate advanced action. Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
+- **Include mounted items in a new mod** copies supported installed overlay items into a separate package.
+
+1. Review every included item and archive, and follow the generated replacement and rollback instructions rather than enabling overlapping source and combined packages together.
+
+**Independent item package** writes a portable .cditem authoring package, not a game archive.
+
+> [!WARNING]
+> Add it in **Mod** Management, review **Apply changes** and use the documented experimental launch route.
+
+Physical installation is a separate advanced action.
+
+> [!NOTE]
+> Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
 
 <a id="new_item_studio-8"></a>
 
 ### Troubleshooting
 
-If Build plan reports unapplied changes, return to the model or effect step and apply them. For missing textures, inspect the import dependencies. For unavailable outputs, read the selected manager's requirements. Keep the original model, working files, exported package and installation receipt distinct so recovery does not depend on the preview session.
+- If **Build plan** reports unapplied changes, return to the model or effect step and apply them.
+- For missing textures, inspect the import dependencies.
+- For unavailable outputs, read the selected manager's requirements.
+
+> [!NOTE]
+> Keep the original model, working files, exported package and installation receipt distinct so recovery does not depend on the preview session.
 
 #### References
 
@@ -418,11 +570,12 @@ If Build plan reports unapplied changes, return to the model or effect step and 
 
 <a id="model_library"></a>
 
-**Model Library** keeps reusable model discovery separate from archive inspection. Scan configured locations, inspect the available preview and metadata, then choose **Use in Create New Item** to carry the resolved model into the guided authoring workflow.
+- **Model Library** keeps reusable model discovery separate from archive inspection.
+- Scan configured locations, inspect the available preview and metadata, then choose **Use in Create New Item** to carry the resolved model into the guided authoring workflow.
 
 - Use filters and preview before selecting a source; the library does not silently overwrite a shipped asset.
-- Models that require a download or import are resolved before Create New Item opens its Model step.
-- Placement, material review, output planning, and any archive-changing decision remain in Create New Item.
+- Models that require a download or import are resolved before **Create** New Item opens its Model step.
+- Placement, material review, output planning, and any archive-changing decision remain in **Create** New Item.
 
 #### References
 
@@ -441,7 +594,7 @@ If Build plan reports unapplied changes, return to the model or effect step and 
 **Icon Creator** turns a source image into an item-icon asset using a compatible archive target as the format and path authority.
 
 - Choose or send in an image, review its fit, and use the target icon's dimensions and DDS contract.
-- Generate a replacement package for an existing icon, or let Create New Item use the result for a new equipment identity.
+- Generate a replacement package for an existing icon, or let **Create** New Item use the result for a new equipment identity.
 - Texture Editor can send a flattened result directly to Icon Creator from its **Send To** menu.
 
 #### References
@@ -477,126 +630,272 @@ If Build plan reports unapplied changes, return to the model or effect step and 
 
 <a id="mesh_editor"></a>
 
-**Mesh Editor** opens supported archive or local meshes in the embedded Rust/D3D12 editor. A missing or incompatible helper blocks editing and offers Retry.
+**Mesh Editor** opens supported archive or local meshes in the embedded Rust/D3D12 editor.
+
+> [!NOTE]
+> A missing or incompatible helper blocks editing and offers Retry.
 
 <a id="mesh_editor-1"></a>
 
 ### Open and author a mesh
 
-- Choose Open in Mesh Editor for a supported PAC, PAM, or PAMLOD. Imported geometry uses the available Free Edit route.
+- Choose **Open in Mesh Editor** for a supported PAC, PAM, or PAMLOD. Imported geometry uses the available **Free Edit** route.
 - Use selection, transforms, brushes, topology, cleanup, normals, UVs, layers, and Morph & Refit where enabled. Each disabled control explains its limit.
-- Exact Game Asset preserves protected source records. Free Edit permits supported geometry changes for a new validated output.
-- Edits and Undo/Redo stay in an isolated session until Finish Edit Mesh validates and publishes the result. Run validation again before exporting the changed revision.
+- **Exact Game Asset** preserves protected source records. **Free Edit** permits supported geometry changes for a new validated output.
+- Edits and **Undo/Redo** stay in an isolated session until **Finish Edit Mesh** validates and publishes the result. Run validation again before exporting the changed revision.
 
-Use Orbit to navigate without editing: right-drag orbits, middle-drag pans, and the wheel zooms. Fit frames the whole mesh; Frame Selected frames the selection. Solid (Textured) needs resolved materials. Solid + Wire, X-Ray, Normals, Bounds, and Bones provide inspection views.
+1. Use **Orbit** to navigate without editing: right-drag orbits, middle-drag pans, and the wheel zooms.
+
+- **Fit** frames the whole mesh; **Frame Selected** frames the selection.
+- **Solid (Textured)** needs resolved materials.
+- **Solid + Wire**, **X-Ray**, **Normals**, **Bounds**, and **Bones** provide inspection views.
 
 <a id="mesh_editor-2"></a>
 
 ### Parts
 
-View hides geometry only in the viewport; Mod or Include controls output inclusion. Use Output Preview to inspect the prepared result. Mesh islands addresses disconnected pieces within a part. Unsupported lower-LOD mappings block exclusion rather than guessing which triangles should disappear.
+- **View** hides geometry only in the viewport; **Mod** or **Include** controls output inclusion.
+
+1. Use **Output Preview** to inspect the prepared result.
+
+- **Mesh islands** addresses disconnected pieces within a part.
+
+> [!NOTE]
+> Unsupported lower-LOD mappings block exclusion rather than guessing which triangles should disappear.
 
 <a id="mesh_editor-3"></a>
 
 ### Replacement imports
 
-Use Import Replacement... for an entire archive mesh or selected parts. Map every imported part, then choose original materials or imported materials and textures.
+1. Use **Import Replacement...** for an entire archive mesh or selected parts.
 
-Imports keep their decoded size and position. Fit to Original is optional; Reset Placement restores the import. Mod controls output inclusion; viewport hiding stays independent.
+- Map every imported part, then choose original materials or imported materials and textures.
 
-Neutral-appearance meshes show an Experimental warning; imports and Mod inclusion are available without an extra enable button. Positioning, scale or animation may be wrong in game. Imports keep their placement; export reverses the neutral display transform using transferred skin weights. Invalid geometry and missing dependencies still block output.
+- Imports keep their decoded size and position.
+- **Fit** to Original is optional; **Reset** Placement restores the import.
+- **Mod** controls output inclusion; viewport hiding stays independent.
 
-Output Preview shows the prepared result. Finish, validate, then Build Mod to include required companion files. Replacement drafts preserve geometry, inclusion, materials and placement.
+> [!WARNING]
+> - Neutral-appearance meshes show an Experimental warning; imports and **Mod** inclusion are available without an extra enable button.
+> - Positioning, scale or animation may be wrong in game.
 
-Replacement supports one eligible PAC, PAM or PAMLOD at a time. Clear active Morph & Refit bindings first; unsupported layouts or missing dependencies block Apply.
+Imports keep their placement; export reverses the neutral display transform using transferred skin weights.
+
+> [!NOTE]
+> Invalid geometry and missing dependencies still block output.
+
+- **Output Preview** shows the prepared result.
+- **Finish**, validate, then **Build Mod** to include required companion files.
+- Replacement drafts preserve geometry, inclusion, materials and placement.
+
+Replacement supports one eligible PAC, PAM or PAMLOD at a time.
+
+> [!NOTE]
+> Clear active Morph & Refit bindings first; unsupported layouts or missing dependencies block **Apply**.
+
+<details>
+<summary><strong>Material experiments</strong></summary>
 
 <a id="mesh_editor-4"></a>
 
-### Material experiments
+1. Select parts, then expand **Glow**, **Translucency**, or **Shader experiments** under their separate Inspector headings.
 
-Select parts, then expand Glow, Translucency, or Shader experiments under their separate Inspector headings. Parts can remain collapsed while editing materials. Mesh islands starts collapsed inside Parts. Supported choices depend on the captured source shader and material dependencies. Apply stages the edit; Restore and Undo/Redo recover earlier settings. Finish, validate, then Build Mod to include the material companions.
+- **Parts** can remain collapsed while editing materials.
+- **Mesh islands** starts collapsed inside **Parts**.
+- Supported choices depend on the captured source shader and material dependencies.
 
-Parts sharing a material wrapper need matching settings. Restore incompatible overrides before choosing another experiment. Previews approximate the game shaders; refraction, lighting, and animation may differ in game.
+1. **Apply** stages the edit; **Restore** and **Undo/Redo** recover earlier settings.
+
+- **Finish**, validate, then **Build Mod** to include the material companions.
+
+- **Parts** sharing a material wrapper need matching settings.
+- **Restore** incompatible overrides before choosing another experiment.
+- Previews approximate the game shaders; refraction, lighting, and animation may differ in game.
+
+</details>
+
+<details>
+<summary><strong>Vertex Parameters</strong></summary>
 
 <a id="mesh_editor-5"></a>
 
-### Vertex Parameters
+1. Open **Mesh Data** > **Vertex Parameters** and select vertices, edges, faces, or parts.
+1. Inspect **Position**, **UV Coordinates**, **Normals**, and **Skin Weights**, enter supported changes, then choose **Apply** to commit the batch as one Undo step.
 
-Open Mesh Data > Vertex Parameters and select vertices, edges, faces, or parts. Inspect Position, UV Coordinates, Normals, and Skin Weights, enter supported changes, then choose Apply to commit the batch as one Undo step. Discard clears pending inputs.
+- **Discard** clears pending inputs.
 
-Editing depends on the format, LOD, source mapping, and output support. Unsupported channels remain read-only; a rejected batch changes no vertices. UV1 and vertex colours are not editable. Skin weight editing requires a supported Exact PAC LOD0 layout and resolved bone palette; the separate Rig & Weights tool remains hidden.
+> [!NOTE]
+> - Editing depends on the format, LOD, source mapping, and output support.
+> - Unsupported channels remain read-only; a rejected batch changes no vertices.
+> - UV1 and vertex colours are not editable.
+> - Skin weight editing requires a supported Exact PAC LOD0 layout and resolved bone palette; the separate Rig & Weights tool remains hidden.
+
+</details>
+
+<details>
+<summary><strong>Authored cloth profiles</strong></summary>
 
 <a id="mesh_editor-6"></a>
 
-### Authored cloth profiles
+**Preview**
 
-Open Mesh Data > Cloth > Authored cloth profile and choose a captured variant. Use profile in preview loads supported starting values; preview sliders do not change the mod.
+1. Open **Mesh Data** > Cloth > **Authored cloth profile** and choose a captured variant.
 
-Under Edit profile for mod, choose the shared assignment group and source profile, then select the raw values to override. Apply profile edit and Restore profile assignment support Undo/Redo. Finish and Build Mod include the cloned profile, catalogue, and sidecar assignment; a single PAC export cannot contain these companions.
+> [!NOTE]
+> **Use profile in preview** loads supported starting values; preview sliders do not change the mod.
 
-The active game variant is not inferred. Profile edits do not create cloth guides or bone bindings, and preview motion does not establish in-game behavior.
+**Edit**
+
+1. Under **Edit profile for mod**, choose the shared assignment group and source profile, then select the raw values to override.
+
+- **Apply profile edit** and **Restore profile assignment** support **Undo/Redo**.
+
+> [!NOTE]
+> **Finish** and **Build Mod** include the cloned profile, catalogue, and sidecar assignment; a single PAC export cannot contain these companions.
+
+> [!NOTE]
+> The active game variant is not inferred.
+
+> [!WARNING]
+> Profile edits do not create cloth guides or bone bindings, and preview motion does not establish in-game behavior.
+
+</details>
+
+<details>
+<summary><strong>Hair Tools (Experimental)</strong></summary>
 
 <a id="mesh_editor-7"></a>
 
-### Hair Tools (Experimental)
+> [!WARNING]
+> Hair Tools is experimental for Kliff, Damiane and Oongka.
 
-Hair Tools is experimental for Kliff, Damiane and Oongka. Create starts on an empty fitting scalp; Edit loads an existing hairstyle. Hair and motion have not been tested in game and may not work correctly.
+**Create** starts on an empty fitting scalp; **Edit** loads an existing hairstyle.
 
-Draw offers Freehand, Straight, Arc and Circle. Use Stroke smoothing, Bend, Follow scalp and Move reach to control the shape. Ctrl temporarily draws away from the scalp while collision stays active.
+> [!WARNING]
+> Hair and motion have not been tested in game and may not work correctly.
+
+- **Draw** offers **Freehand**, **Straight**, **Arc** and **Circle**.
+
+1. Use **Stroke smoothing**, **Bend**, **Follow scalp** and **Move reach** to control the shape.
+
+- Ctrl temporarily draws away from the scalp while collision stays active.
+
+</details>
+
+<details>
+<summary><strong>Rig &amp; Weights</strong></summary>
 
 <a id="mesh_editor-8"></a>
 
-### Rig & Weights
+> [!NOTE]
+> Rig & Weights is temporarily hidden from the tool rail.
 
-Rig & Weights is temporarily hidden from the tool rail. Its implementation is retained.
+Its implementation is retained.
+
+</details>
 
 <a id="mesh_editor-9"></a>
 
 ### Morph & Refit
 
-For an existing item, start with Modify Original. Load or assign the body driver, load the garments, select their parts and bind them. Inspect the fit at cuffs, underarms, belts and thin trim. Reset discards a preview; Bake keeps it. Refit changes geometry, not the skeleton or animation.
+1. For an existing item, start with **Modify Original**.
+1. Load or assign the body driver, load the garments, select their parts and bind them.
+1. Inspect the fit at cuffs, underarms, belts and thin trim.
+1. **Reset** discards a preview; **Bake** keeps it.
 
-Fit to body previews every bound garment in Surface mode at 100% intensity, with at least 0.1% clearance. No body slider is required. Reset discards the preview; Bake keeps it.
+- Refit changes geometry, not the skeleton or animation.
 
-Large fits and body-slider changes can take up to 90 seconds. Inspect cuffs, underarms, belts and thin trim before baking; complex folds can still need manual adjustment. Undo a poor bake or reload the original meshes before fitting again.
+- **Fit to body** previews every bound garment in Surface mode at 100% intensity, with at least 0.1% clearance.
+- No body slider is required.
 
-When fitting and removing parts, a reliable sequence is fit, inspect, Bake, Finish Edit Mesh, then Start next edit pass. Exclude unwanted parts in that next pass and build the mod. Unsupported topology remains unsupported after reopening. Body and garment outputs retain their separate original archive paths.
+1. **Reset** discards the preview; **Bake** keeps it.
+
+- Large fits and body-slider changes can take up to 90 seconds.
+
+1. Inspect cuffs, underarms, belts and thin trim before baking; complex folds can still need manual adjustment.
+
+- Undo a poor bake or reload the original meshes before fitting again.
+
+1. When fitting and removing parts, a reliable sequence is fit, inspect, **Bake**, **Finish Edit Mesh**, then **Start next edit pass**.
+
+- Exclude unwanted parts in that next pass and build the mod.
+
+> [!NOTE]
+> Unsupported topology remains unsupported after reopening.
+
+- Body and garment outputs retain their separate original archive paths.
 
 <a id="mesh_editor-10"></a>
 
 ### Finish Edit Mesh
 
 > [!IMPORTANT]
-> Finish accepts one validated revision into CDMW. It does not write a mod folder, install an overlay or guarantee that a recoverable draft was saved. Build Mod can reuse that validation until another edit changes the revision. Free Edit uses its own export package route.
+> - **Finish** accepts one validated revision into CDMW.
+> - It does not write a mod folder, install an overlay or guarantee that a recoverable draft was saved.
+> - **Build Mod** can reuse that validation until another edit changes the revision.
+> - **Free Edit** uses its own export package route.
 
-Resume current edit continues the accepted working session with the original source as reference. Start next edit pass rebuilds the accepted game bytes as a new baseline. Add to Archive Browser prepares Edited results for the current app session; those entries do not survive restarting CDMW.
+- **Resume current edit** continues the accepted working session with the original source as reference.
+
+1. **Start next edit pass** rebuilds the accepted game bytes as a new baseline.
+
+> [!NOTE]
+> **Add to Archive Browser** prepares **Edited results** for the current app session; those entries do not survive restarting CDMW.
 
 <a id="mesh_editor-11"></a>
 
 ### Drafts
 
-Draft recovery needs an associated project and matching source data. Keep the project descriptor, workspace manifest and saved generations together. A source mismatch refuses recovery. A recovered older generation is not proof that the latest edit or exported package was recovered.
+- Draft recovery needs an associated project and matching source data.
+
+1. Keep the project descriptor, workspace manifest and saved generations together.
+
+> [!NOTE]
+> A source mismatch refuses recovery.
+
+> [!WARNING]
+> A recovered older generation is not proof that the latest edit or exported package was recovered.
 
 <a id="mesh_editor-12"></a>
 
 ### Export Mesh File
 
-For external editing, keep the exported GLB, FBX or OBJ with its CDMW companions. Exact return needs stable vertex and joint identity; topology-changing modifiers can invalidate it. In Blender, preserve _CDMW_VERTEX_ID attributes for GLB or the CDMW_VERTEX_ID UV layer for FBX, export the intended meshes and armature, and include all bone influences. Follow the editable exchange guide for format-specific settings.
+1. For external editing, keep the exported GLB, FBX or OBJ with its CDMW companions.
+
+- Exact return needs stable vertex and joint identity; topology-changing modifiers can invalidate it.
+- In Blender, preserve _CDMW_VERTEX_ID attributes for GLB or the CDMW_VERTEX_ID UV layer for FBX, export the intended meshes and armature, and include all bone influences.
+
+1. Follow the editable exchange guide for format-specific settings.
 
 <a id="mesh_editor-13"></a>
 
 ### Build Mod
 
-Build Mod includes required generated companions. A single mesh file may be unavailable when those companions cannot travel with it. Existing output folders and ZIPs are not overwritten. After an uncertain outcome, inspect the final output before retrying with a new destination.
+**Build Mod** includes required generated companions.
 
-To verify an export, reopen the actual completed output with its dependencies and compare a known edit. Opening the original archive entry or resuming the live editor does not read back the exported bytes. Preview appearance and package validation remain separate from in-game testing.
+> [!NOTE]
+> A single mesh file may be unavailable when those companions cannot travel with it.
 
-- Export Mesh File writes a separate rebuilt asset. Build Mod writes a loose manager package or a DMM archive-group package.
-- Install as Overlay requires review, confirmation, a closed game, and verified recovery. Restore Last Overlay Install uses the saved receipt.
+- Existing output folders and ZIPs are not overwritten.
+- After an uncertain outcome, inspect the final output before retrying with a new destination.
 
-Use Textures for texture editing; Hair Appearance also has a dedicated DDS editing handoff. Use Create New Item for a new equipment identity and Placement & Animations for equipment placement.
+1. To verify an export, reopen the actual completed output with its dependencies and compare a known edit.
 
-Mesh Editor follows the selected interface language. Tool availability still depends on the source format, selected LOD and output route.
+> [!NOTE]
+> Opening the original archive entry or resuming the live editor does not read back the exported bytes.
+
+- Preview appearance and package validation remain separate from in-game testing.
+
+- **Export Mesh File** writes a separate rebuilt asset. **Build Mod** writes a loose manager package or a DMM archive-group package.
+- Install as Overlay requires review, confirmation, a closed game, and verified recovery. **Restore** Last Overlay Install uses the saved receipt.
+
+1. Use Textures for texture editing; Hair Appearance also has a dedicated DDS editing handoff.
+1. Use **Create** New Item for a new equipment identity and Placement & Animations for equipment placement.
+
+Mesh Editor follows the selected interface language.
+
+> [!NOTE]
+> Tool availability still depends on the source format, selected LOD and output route.
 
 #### References
 
@@ -655,15 +954,17 @@ Mesh Editor follows the selected interface language. Tool availability still dep
 
 ### Textures
 
-**Textures** keeps the same documents, layers, history, selection, and original DDS bindings across Edit, Replace, Recolor, and Upscale.
+**Textures** keeps the same documents, layers, history, selection, and original DDS bindings across **Edit**, Replace, Recolor, and Upscale.
 
 - **Edit**: add images or open an existing project, then use the layered editor.
-- **Replace**: open a folder of externally edited PNG/DDS files, auto-match originals, and build a mod. Reload Folder refreshes the batch; Remove Selected and Clear All manage it without editing every file.
+- **Replace**: open a folder of externally edited PNG/DDS files, auto-match originals, and build a mod. **Reload Folder** refreshes the batch; Remove Selected and Clear All manage it without editing every file.
 - **Recolor**: add a mod folder or ZIP, select texture or supported material-color targets, and review a template.
 - **Upscale**: scan the configured Original DDS root or use current assets, configure output paths, profiles, rules, and a backend, then preview the policy.
 - **Review & Export**: choose edited-image export, replacement matching, recolor packages, or upscale output. Ambiguous originals require an explicit match.
 
-Batch jobs stage their outputs and publish them only after success. Cancellation or failure keeps previous output. Source mods and game archives are not modified by these export routes.
+- Batch jobs stage their outputs and publish them only after success.
+- Cancellation or failure keeps previous output.
+- Source mods and game archives are not modified by these export routes.
 
 <a id="texture_workflow_guides"></a>
 
@@ -685,7 +986,7 @@ Batch jobs stage their outputs and publish them only after success. Cancellation
 
 #### Use profiles for a mixed folder
 
-1. Create or duplicate workflow profiles for visible color, preserve-only technical maps, and any special DDS output needs.
+1. **Create** or duplicate workflow profiles for visible color, preserve-only technical maps, and any special DDS output needs.
 1. Add broad glob rules for common suffix families near the top.
 1. Use **Matched Files** to create exact-path rules for exceptions near the bottom.
 1. Open **Preview Policy** and confirm the final action column before running.
@@ -696,29 +997,55 @@ Batch jobs stage their outputs and publish them only after success. Cancellation
 
 **Textures > Edit** provides layers, masks, selections, channel locks, brush tools, clone/heal, smudge, sharpen, and soften.
 
-Switching to Recolor or Upscale retains the same sessions, history, original DDS, and target bindings. Use **Review & Export** for DDS, PNG, project, or replacement-package output. Icon Creator handoffs remain available. Technical-map constraints still apply.
+- Switching to Recolor or Upscale retains the same sessions, history, original DDS, and target bindings.
+
+1. Use **Review & Export** for DDS, PNG, project, or replacement-package output.
+
+- Icon Creator handoffs remain available.
+- Technical-map constraints still apply.
 
 <a id="replace_assistant"></a>
 
 ### Textures: Replace
 
-Open **Textures > Replace**. **Open Folder** replaces the shared texture job with PNG/DDS files from a folder and its subfolders. **Reload Folder** reads that folder again after external edits; **Add Files** appends files. Cancelled, failed, or empty folder loads keep the current batch.
+1. Open **Textures > Replace**.
 
-Select rows for **Remove Selected**, or use **Clear All**. Checkboxes control export inclusion. Closing existing editor documents asks once; source files and earlier packages remain intact.
+- **Open Folder** replaces the shared texture job with PNG/DDS files from a folder and its subfolders.
+- **Reload Folder** reads that folder again after external edits; **Add Files** appends files.
+- Cancelled, failed, or empty folder loads keep the current batch.
 
-Under **Auto-Match originals**, choose **Game archives** to match against the loaded archive, or **Local DDS folder** and **Choose Folder...** to match against a folder and its subfolders. Click **Auto-Match** again after adding originals. The **Selected file** row provides **Choose Local DDS...** and **Choose Archive DDS...** for assigning one original to one replacement.
+1. Select rows for **Remove Selected**, or use **Clear All**.
 
-Resolve missing or ambiguous originals, choose a package profile, then build a loose replacement package. Imported files do not open in the editor. **Open in Editor** opens one texture deliberately, and its current edits remain available for packaging.
+- Checkboxes control export inclusion.
+- Closing existing editor documents asks once; source files and earlier packages remain intact.
+
+1. Under **Auto-Match originals**, choose **Game archives** to match against the loaded archive, or **Local DDS folder** and **Choose Folder...** to match against a folder and its subfolders.
+
+- Click **Auto-Match** again after adding originals.
+- The **Selected file** row provides **Choose Local DDS...** and **Choose Archive DDS...** for assigning one original to one replacement.
+
+Resolve missing or ambiguous originals, choose a package profile, then build a loose replacement package.
+
+> [!NOTE]
+> Imported files do not open in the editor.
+
+**Open in Editor** opens one texture deliberately, and its current edits remain available for packaging.
 
 <a id="texture_recolor"></a>
 
 ### Textures: Recolor
 
-**Textures > Recolor** accepts a loose mod folder or ZIP. Its targets appear in the shared asset list.
+- **Textures > Recolor** accepts a loose mod folder or ZIP.
+- Its targets appear in the shared asset list.
 
-Choose a template and selected targets, preview the color treatment on the shared canvas, and open editable textures in Edit when needed. Current document edits feed recolor previews and exports. Material-color targets retain their sidecar identity.
+1. Choose a template and selected targets, preview the color treatment on the shared canvas, and open editable textures in **Edit** when needed.
 
-Use **Review & Export > Recolor package** to choose manager profiles and output. Sources remain unchanged; unsuccessful jobs retain previous output.
+- Current document edits feed recolor previews and exports.
+- Material-color targets retain their sidecar identity.
+
+1. Use **Review & Export > Recolor package** to choose manager profiles and output.
+
+- Sources remain unchanged; unsuccessful jobs retain previous output.
 
 <a id="compare_review"></a>
 
@@ -731,7 +1058,9 @@ Use **Review & Export > Recolor package** to choose manager profiles and output.
 - **Recolor package**: choose a manager profile and output location for the current recolor template.
 - **Upscale package**: review batch progress and output settings.
 
-The shared canvas provides original and split views. Export results remain available when switching modes; failed or cancelled batch jobs keep earlier usable output.
+- The shared canvas provides original and split views.
+
+1. Export results remain available when switching modes; failed or cancelled batch jobs keep earlier usable output.
 
 <a id="workflow_profiles"></a>
 
@@ -740,7 +1069,9 @@ The shared canvas provides original and split views. Export results remain avail
 <details>
 <summary>Workflow Profiles</summary>
 
-**Workflow Profiles** are reusable named override sets. They are assigned by ordered rules and only override the fields you fill in. Blank fields inherit the current global workflow settings.
+- **Workflow Profiles** are reusable named override sets.
+- They are assigned by ordered rules and only override the fields you fill in.
+- Blank fields inherit the current global workflow settings.
 
 #### Selected Profile fields
 
@@ -756,7 +1087,8 @@ The shared canvas provides original and split views. Export results remain avail
 - **Starter Height / Displacement**: preserve-first baseline for scalar height/displacement maps.
 - **Starter Specular**: preserve-first baseline for specular-like scalar masks.
 
-The starters are meant to be sane defaults, not universal “best” answers. If a file family really should be pushed through rebuild or direct NCNN, duplicate the starter and make a more aggressive variant.
+- The starters are meant to be sane defaults, not universal “best” answers.
+- If a file family really should be pushed through rebuild or direct NCNN, duplicate the starter and make a more aggressive variant.
 
 </details>
 
@@ -767,7 +1099,8 @@ The starters are meant to be sane defaults, not universal “best” answers. If
 <details>
 <summary>Ordered Rules</summary>
 
-**Ordered Rules** are evaluated from top to bottom with **last match wins**. Exact-path rules and glob rules share one list.
+- **Ordered Rules** are evaluated from top to bottom with **last match wins**.
+- Exact-path rules and glob rules share one list.
 
 #### Selected Rule fields
 
@@ -808,7 +1141,8 @@ The starters are meant to be sane defaults, not universal “best” answers. If
 - **NCNN**: effective direct-NCNN summary for that file.
 - **Action**: final planned action after planner, rule, profile, backend, and safety logic are combined.
 
-**Assign Profile** creates new exact-path rules for the selected rows. Because ordered rules are last-match-wins, these one-off assignment rules are appended at the end of the current rule list.
+- **Assign Profile** creates new exact-path rules for the selected rows.
+- Because ordered rules are last-match-wins, these one-off assignment rules are appended at the end of the current rule list.
 
 </details>
 
@@ -819,14 +1153,16 @@ The starters are meant to be sane defaults, not universal “best” answers. If
 <details>
 <summary>DDS Output &amp; Staging</summary>
 
-**DDS Output** defines the global rebuild defaults for files that do not receive a workflow-profile override.
+> [!NOTE]
+> **DDS Output** defines the global rebuild defaults for files that do not receive a workflow-profile override.
 
 - **Format**: match the original DDS or force one supported native DDS format.
 - **Size**: rebuild to PNG size, original DDS size, or a custom size.
 - **Mipmaps**: keep original count, generate a full chain, use a single mip, or force a custom count.
 - **DDS staging**: when enabled with an upscaling backend, the app first converts matched DDS files to a staging PNG root before the backend runs.
 
-Workflow profiles can override these per file. That is why DDS Output should be thought of as the global default layer, not always the final result.
+- Workflow profiles can override these per file.
+- That is why DDS **Output** should be thought of as the global default layer, not always the final result.
 
 </details>
 
@@ -859,7 +1195,8 @@ The app supports three high-level modes in **Upscaling**.
 <details>
 <summary>Planner Profiles</summary>
 
-**Planner Profile** is a low-level processing profile used by the planner. It influences preferred texture format, colorspace, alpha policy, mip hint, allowed path kinds, and preserve-first behavior.
+- **Planner Profile** is a low-level processing profile used by the planner.
+- It influences preferred texture format, colorspace, alpha policy, mip hint, allowed path kinds, and preserve-first behavior.
 
 - `color_default`: visible color textures. Prefers sRGB-aware color handling and color-style mip treatment.
 - `color_cutout_alpha`: visible textures with cutout alpha where alpha coverage should be preserved more carefully.
@@ -894,7 +1231,9 @@ In practice, use workflow profiles for the user-facing batch behavior and use pl
 - **Direct Real-ESRGAN NCNN**: visible-color path is supported. Technical high-precision path is not supported in the current tranche, so preserve behavior wins when that path is chosen.
 - **chaiNNer**: only the visible-color path is trusted in the current tranche. Technical preserve/high-precision paths stay preserve-first.
 
-Use planner-path overrides carefully. Forcing technical textures onto `visible_color_png_path` is intentionally treated as a higher-risk choice.
+1. Use planner-path overrides carefully.
+
+- Forcing technical textures onto `visible_color_png_path` is intentionally treated as a higher-risk choice.
 
 </details>
 
@@ -924,7 +1263,7 @@ Use planner-path overrides carefully. Forcing technical textures onto `visible_c
 
 ### Mod Management
 
-Open **Utilities > Mod Management** without creating an item or reading the Create New Item archives first.
+1. Open **Utilities > Mod Management** without creating an item or reading the **Create** New Item archives first.
 
 - **Overview** shows installation status, missing archive folders and shortcuts. **Installed mods** lists CDMW installs with model previews. **Independent items** installs experimental .cditem packages.
 - **Repackage** converts mod folders or ZIPs for a supported manager and shows results inline.
@@ -936,7 +1275,7 @@ Open **Utilities > Mod Management** without creating an item or reading the Crea
 
 ### Retrofit/Repackage
 
-Open **Utilities > Mod Management > Repackage** to inspect and convert existing mod folders or ZIPs for a supported manager.
+1. Open **Utilities > Mod Management > Repackage** to inspect and convert existing mod folders or ZIPs for a supported manager.
 
 - Open the existing mod, review detected files and metadata, and choose the intended target layout.
 - Write the repackaged result as a separate output rather than mutating shipped game archives.
@@ -968,11 +1307,27 @@ Recommended practice: build into a review folder, inspect in Compare or an exter
 
 ## Independent items
 
-Use the player-facing name and description for what the player sees. Automatic technical identifiers avoid known collisions; Manual is an advanced choice. Changing the mod folder name changes package metadata, not the item's identity. Updating an existing independent package must preserve its selected package identity explicitly.
+1. Use the player-facing name and description for what the player sees.
 
-Add to existing mod deliberately extends a selected package. Include mounted items in a new mod copies supported installed overlay items into a separate package. Review every included item and archive, and follow the generated replacement and rollback instructions rather than enabling overlapping source and combined packages together.
+- Automatic technical identifiers avoid known collisions; Manual is an advanced choice.
+- Changing the mod folder name changes package metadata, not the item's identity.
+- Updating an existing independent package must preserve its selected package identity explicitly.
 
-Independent item package writes a portable .cditem authoring package, not a game archive. Add it in Mod Management, review Apply changes and use the documented experimental launch route. Physical installation is a separate advanced action. Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
+1. **Add to existing mod** deliberately extends a selected package.
+
+- **Include mounted items in a new mod** copies supported installed overlay items into a separate package.
+
+1. Review every included item and archive, and follow the generated replacement and rollback instructions rather than enabling overlapping source and combined packages together.
+
+**Independent item package** writes a portable .cditem authoring package, not a game archive.
+
+> [!WARNING]
+> Add it in **Mod** Management, review **Apply changes** and use the documented experimental launch route.
+
+Physical installation is a separate advanced action.
+
+> [!NOTE]
+> Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
 
 #### References
 
@@ -1000,9 +1355,12 @@ Independent item package writes a portable .cditem authoring package, not a game
 
 ### Translations
 
-**Translations** is the game-text workspace for searchable `.paloc` tables. It keeps one working language and one optional reference language in view while edits remain separate until export.
+- **Translations** is the game-text workspace for searchable `.paloc` tables.
+- It keeps one working language and one optional reference language in view while edits remain separate until export.
 
-Open existing .paloc files without a game installation, or use the configured game folder to load the current language tables. Export retains each table's original archive path and preserves the existing package if it fails.
+1. Open existing .paloc files without a game installation, or use the configured game folder to load the current language tables.
+
+- Export retains each table's original archive path and preserves the existing package if it fails.
 
 - Choose a language and optional reference, load them, then search keys and text or filter by group.
 - Double-click the Text column to edit. Highlighting, original-text tooltips, **Revert line**, **Edited only**, and **Reset all** keep the change set explicit.
@@ -1085,15 +1443,16 @@ Open existing .paloc files without a game installation, or use the configured ga
 
 ### Profile & Settings
 
-**Profile > Export Profile** writes both the workflow configuration and a full settings snapshot. Current profiles include paths, workflow rules/profiles, mod-package metadata, current Archive Browser controls, appearance, language, startup restore, performance, archive cache/indexing preferences, 3D preview graphics controls, Texture Replacer options, Texture Editor brush/tool preferences, safety prompts, and saved window geometry.
+- **Profile > Export Profile** writes both the workflow configuration and a full settings snapshot.
+- Current profiles include paths, workflow rules/profiles, mod-package metadata, current Archive Browser controls, appearance, language, startup restore, performance, archive cache/indexing preferences, 3D preview graphics controls, Texture Replacer options, Texture Editor brush/tool preferences, safety prompts, and saved window geometry.
 
 - An app profile is one app-wide snapshot, not a separate profile per tab. It includes per-tool preferences and detached window layout inside that one profile file.
-- **Import Profile** restores the workflow config first, then reloads the saved app settings into the live Settings, Texture Replacer, and Texture Editor controls.
-- Import rejects a file that carries neither configuration fields nor a settings snapshot, rather than accepting it and quietly resetting your setup to defaults. A profile whose settings snapshot is empty leaves the stored settings alone instead of clearing them.
+- **Import Profile** restores the workflow config first, then reloads the saved app settings into the live **Settings**, Texture Replacer, and Texture Editor controls.
+- **Import** rejects a file that carries neither configuration fields nor a settings snapshot, rather than accepting it and quietly resetting your setup to defaults. A profile whose settings snapshot is empty leaves the stored settings alone instead of clearing them.
 - Profiles do not save open archives, active documents, or per-tab project sessions.
 - **Export Diagnostics** includes the same profile payload plus logs, cache summaries, chain analysis, crash context when available, a paste-ready issue summary, README, license, and third-party notices. Reports stay local until you export and share them.
 
-Settings has five pages in its left-hand list: **Setup**, **General**, **Paths**, **Performance**, and **Appearance**.
+**Settings** has five pages in its left-hand list: **Setup**, **General**, **Paths**, **Performance**, and **Appearance**.
 
 - **Settings / Setup** holds workspace initialization, external tool discovery, and asset-authoring helper status.
 - **Settings / General** combines archive auto-load, cache preference, last-tab restore, cleanup confirmations, diagnostic context, verbose Archive Browser logging, and direct profile import/export. Archive filters start neutral after launch.
@@ -1101,13 +1460,15 @@ Settings has five pages in its left-hand list: **Setup**, **General**, **Paths**
 - **Settings / Performance** controls workload presets, archive-list batching/native helper use, optional DDS related-file indexing, preview caches, and Preview package caching.
 - **Settings / Appearance** controls layout, the shared theme, pane-size memory, all 14 built-in app languages plus imported custom language files, fonts, density, log colors, preview colors, and 3D graphics defaults. **Preview Settings...** opens the existing full preview-settings window and reuses the same live controls and stored values.
 
-Language export writes a JSON file with English keys and translated values. Keep keys unchanged, edit only values, then import the file from Settings / Appearance.
+- Language export writes a JSON file with English keys and translated values.
+
+1. Keep keys unchanged, edit only values, then import the file from **Settings** / Appearance.
 
 <a id="window_layout"></a>
 
 ### Window & Layout
 
-Choose Compact or Classic in Settings > Appearance > Layout, then restart.
+1. Choose Compact or Classic in **Settings** > Appearance > Layout, then restart.
 
 Compact is the default; your saved layout choice is preserved.
 
@@ -1131,7 +1492,10 @@ Compact is the default; your saved layout choice is preserved.
 
 ### Report a Problem
 
-Report a Problem is below Support Me in the sidebar and also under Help. Include the installed version, exact action, reproduction steps, expected and actual result, and relevant game or manager setup. Prepare and review the diagnostic draft and screenshots before sending. Reports go to a separate private inbox; keep report evidence links private.
+- **Report a Problem** is below Support Me in the sidebar and also under Help.
+- **Include** the installed version, exact action, reproduction steps, expected and actual result, and relevant game or manager setup.
+- Prepare and review the diagnostic draft and screenshots before sending.
+- Reports go to a separate private inbox; keep report evidence links private.
 
 #### References
 
@@ -1148,11 +1512,26 @@ Report a Problem is below Support Me in the sidebar and also under Help. Include
 
 <a id="contributing"></a>
 
-Use the repository's contribution guide for development requirements and reporting policy. Describe the task, expected result and a reproducible example. Keep code changes focused and run the checks for the affected behaviour. Report source, packaged, preview and game checks separately.
+1. Use the repository's contribution guide for development requirements and reporting policy.
 
-Update the GitHub Wiki and Help documentation when workflows, controls, output support or limitations change. Keep all 14 interface locales aligned. The shared documentation source and translation catalogues supply both surfaces; export and check the Wiki before publication.
+- Describe the task, expected result and a reproducible example.
 
-Keep detailed format findings in the public research reference and exact contracts in their owning feature documentation. Do not include game assets, extracted archives, private diagnostics or build output in contributions. Security-sensitive reports follow the security policy.
+1. Keep code changes focused and run the checks for the affected behaviour.
+
+- Report source, packaged, preview and game checks separately.
+
+- Update the GitHub Wiki and Help documentation when workflows, controls, output support or limitations change.
+
+1. Keep all 14 interface locales aligned.
+
+- The shared documentation source and translation catalogues supply both surfaces; export and check the Wiki before publication.
+
+1. Keep detailed format findings in the public research reference and exact contracts in their owning feature documentation.
+
+> [!NOTE]
+> Do not include game assets, extracted archives, private diagnostics or build output in contributions.
+
+- Security-sensitive reports follow the security policy.
 
 - [Contributing](https://github.com/Ratty123/CDMW-Full/blob/main/CONTRIBUTING.md)
 - [Build from source](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#build-from-source)

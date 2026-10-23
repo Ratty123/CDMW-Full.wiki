@@ -61,16 +61,19 @@
 | Tworzenie | [Edytor siatki](https://github.com/Ratty123/CDMW-Full/wiki/Polski#mesh_editor), [Rozmieszczanie i animacje](https://github.com/Ratty123/CDMW-Full/wiki/Polski#placement_studio), i [Tekstury](https://github.com/Ratty123/CDMW-Full/wiki/Polski#workflow_overview) |
 | Narzędzia | [Zarządzanie modami](https://github.com/Ratty123/CDMW-Full/wiki/Polski#mod_management) (w tym [Przepakuj](https://github.com/Ratty123/CDMW-Full/wiki/Polski#mod_package_retrofit)), [Eksplorator formatów](https://github.com/Ratty123/CDMW-Full/wiki/Polski#format_explorer), [Tłumaczenia](https://github.com/Ratty123/CDMW-Full/wiki/Polski#translation_studio), [Badania](https://github.com/Ratty123/CDMW-Full/wiki/Polski#research), i [Wyszukiwanie tekstowe](https://github.com/Ratty123/CDMW-Full/wiki/Polski#text_search) |
 
-Podczas pierwszego uruchomienia wykonaj czynności opisane w sekcji [Lista kontrolna pierwszego uruchomienia](https://github.com/Ratty123/CDMW-Full/wiki/Polski#first_run_checklist). Kompaktowy obszar roboczy jest układem pierwszego uruchomienia; zapisany wybór układu Kompaktowego lub Klasycznego pozostaje nadrzędny.
+- Podczas pierwszego uruchomienia wykonaj czynności opisane w sekcji [Lista kontrolna pierwszego uruchomienia](https://github.com/Ratty123/CDMW-Full/wiki/Polski#first_run_checklist).
+- Kompaktowy obszar roboczy jest układem pierwszego uruchomienia; zapisany wybór układu Kompaktowego lub Klasycznego pozostaje nadrzędny.
 
 > [!NOTE]
-> Dokumentacja opisuje określoną kompilację źródłową. Wydania opublikowane i rozwojowe mogą się różnić; sprawdź informacje o wydaniu, jeśli elementy sterowania lub opcje wyjściowe nie odpowiadają zainstalowanej wersji.
+> - Dokumentacja opisuje określoną kompilację źródłową.
+> - Wydania opublikowane i rozwojowe mogą się różnić; sprawdź informacje o wydaniu, jeśli elementy sterowania lub opcje wyjściowe nie odpowiadają zainstalowanej wersji.
 
 <a id="safety"></a>
 
 ### Model bezpieczeństwa
 
-Aplikacja jest konserwatywna, ponieważ wiele plików DDS to tekstury danych, a nie zwykłe obrazy. Tekstura, która wygląda na matową, płaską, zaszumioną lub wypełnioną kanałami, może zawierać dane dotyczące normalnych, masek, wektorów, wysokości lub reakcji materiału.
+- Aplikacja jest konserwatywna, ponieważ wiele plików DDS to tekstury danych, a nie zwykłe obrazy.
+- Tekstura, która wygląda na matową, płaską, zaszumioną lub wypełnioną kanałami, może zawierać dane dotyczące normalnych, masek, wektorów, wysokości lub reakcji materiału.
 
 - **Polityka dotycząca tekstur** i automatyczne reguły starają się trzymać ryzykowne mapy techniczne z dala od ogólnego przetwarzania widocznego obrazu PNG/upscale.
 - **Profile planisty** i **ścieżki planisty** to zaawansowane elementy sterujące umożliwiające zmianę tych założeń, gdy znasz rodzinę plików.
@@ -137,7 +140,7 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 | Imię | Ścieżka |
 |---|---|
 | [Przeglądaj archiwa](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-archive-browser) | Aktywa > Przeglądaj archiwa |
-| [Utwórz nowy przedmiot](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-create-new-item) | Aktywa > Utwórz nowy przedmiot |
+| [Utwórz nowy przedmiot](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-create-new-item) | Aktywa > **Utwórz** nowy przedmiot |
 | [Biblioteka modeli](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-model-library) | Aktywa > Biblioteka modeli |
 | [Ikony przedmiotów](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-item-icons) | Aktywa > Ikony przedmiotów |
 | [Edytor siatki](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-mesh-editor) | Tworzenie > Edytor siatki |
@@ -145,7 +148,7 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 | [Tekstury](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-textures) | Tworzenie > Tekstury |
 | [Zarządzanie modami](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-mod-management) | Narzędzia > Zarządzanie modami |
 | [Sprawdź formaty plików](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-formats-and-research) | Narzędzia > Sprawdź formaty plików |
-| [Edytuj tłumaczenia](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-translations-and-text-search) | Narzędzia > Edytuj tłumaczenia |
+| [Edytuj tłumaczenia](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-translations-and-text-search) | Narzędzia > **Edytuj** tłumaczenia |
 | [Badanie zasobów](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-formats-and-research) | Narzędzia > Badanie zasobów |
 | [Szukaj tekstu w plikach](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-translations-and-text-search) | Narzędzia > Szukaj tekstu w plikach |
 
@@ -179,21 +182,51 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 
 <a id="faq"></a>
 
-**Czy muszę instalować konwerter DDS?** Nie. Pakiety CDMW **cd-texture-dx.exe** i użyj go we wszystkich procesach podglądu i przebudowy DDS.
+##### Czy muszę instalować konwerter DDS?
 
-**Czy powinienem skalować każdą teksturę?** Nie. Zacznij od widocznego koloru, interfejsu użytkownika lub tekstur emisyjnych. Normalne, maski upakowane, wektory, mapy wysokości i mapy przemieszczeń powinny zazwyczaj zachować priorytet, chyba że znasz rodzinę.
+- Nie.
+- Pakiety CDMW **cd-texture-dx.exe** i użyj go we wszystkich procesach podglądu i przebudowy DDS.
 
-**Kiedy powinienem używać narzędzia Zastępowanie tekstur?** Użyj go do jednorazowego edytowania zamienników PNG/DDS. Użyj przepływu pracy z teksturami do wsadowego przebudowy lub wsadowego skalowania luźnego drzewa DDS.
+##### Czy powinienem skalować każdą teksturę?
 
-**Jaki jest najbezpieczniejszy pierwszy backend?** Użyj **Wyłączone** pierwszy, który sprawdza ścieżki i zachowanie odbudowy DDS. Następnie przetestuj bezpośrednio **Real-ESRGAN NCNN** lub znanym dobrze **chaiNNer** łańcuch w małym podzbiorze.
+- Nie.
 
-**Dlaczego zmieniła się jasność lub szczegóły wyjściowe?** Ekskluzywne modele i tryby korekcji mogą zmieniać jasność, kontrast, alfa lub szczegółowość. Porównaj z oryginałem, przetestuj inny model, zmniejsz agresywne ustawienia lub wypróbuj korekcję Source Match dla widocznych tekstur.
+1. Zacznij od widocznego koloru, interfejsu użytkownika lub tekstur emisyjnych.
 
-**Czy aplikacja może bezpośrednio archiwizować poprawki?** Tylko w przypadku obsługiwanych przepływów pracy. Zwykłe przeglądanie, podgląd i wyodrębnianie są dostępne tylko do odczytu; działania poprawek wymagają wyraźnego potwierdzenia i korzystania z obsługi tworzenia kopii zapasowych/przywracania, jeśli są zaimplementowane.
+- Normalne, maski upakowane, wektory, mapy wysokości i mapy przemieszczeń powinny zazwyczaj zachować priorytet, chyba że znasz rodzinę.
 
-**Gdzie są przechowywane ustawienia?** Plik konfiguracyjny i pamięć podręczna są przechowywane obok pliku wykonywalnego lub źródła lokalnego. Zobacz [Ustawienia, pliki i zależności](https://github.com/Ratty123/CDMW-Full/wiki/Polski#profile_settings).
+##### Kiedy powinienem używać narzędzia Zastępowanie tekstur?
 
-**Dlaczego wyszukiwanie nie znajduje mojego tematu?** Wypróbuj nazwy funkcji, nazwy kart, typy plików, etykiety pól lub objawy, takie jak `natywny DDS`, `Jasność`, `normalne`, `archiwum`, `profil`lub `gotowe na modowanie`.
+1. Użyj go do jednorazowego edytowania zamienników PNG/DDS.
+1. Użyj przepływu pracy z teksturami do wsadowego przebudowy lub wsadowego skalowania luźnego drzewa DDS.
+
+##### Jaki jest najbezpieczniejszy pierwszy backend?
+
+1. Użyj **Wyłączone** pierwszy, który sprawdza ścieżki i zachowanie odbudowy DDS.
+
+- Następnie przetestuj bezpośrednio **Real-ESRGAN NCNN** lub znanym dobrze **chaiNNer** łańcuch w małym podzbiorze.
+
+##### Dlaczego zmieniła się jasność lub szczegóły wyjściowe?
+
+- Ekskluzywne modele i tryby korekcji mogą zmieniać jasność, kontrast, alfa lub szczegółowość.
+
+1. Porównaj z oryginałem, przetestuj inny model, zmniejsz agresywne ustawienia lub wypróbuj korekcję Source Match dla widocznych tekstur.
+
+##### Czy aplikacja może bezpośrednio archiwizować poprawki?
+
+Tylko w przypadku obsługiwanych przepływów pracy.
+
+> [!NOTE]
+> Zwykłe przeglądanie, podgląd i wyodrębnianie są dostępne tylko do odczytu; działania poprawek wymagają wyraźnego potwierdzenia i korzystania z obsługi tworzenia kopii zapasowych/przywracania, jeśli są zaimplementowane.
+
+##### Gdzie są przechowywane ustawienia?
+
+- Plik konfiguracyjny i pamięć podręczna są przechowywane obok pliku wykonywalnego lub źródła lokalnego.
+- **Zobacz** [Ustawienia, pliki i zależności](https://github.com/Ratty123/CDMW-Full/wiki/Polski#profile_settings).
+
+##### Dlaczego wyszukiwanie nie znajduje mojego tematu?
+
+Wypróbuj nazwy funkcji, nazwy kart, typy plików, etykiety pól lub objawy, takie jak `natywny DDS`, `Jasność`, `normalne`, `archiwum`, `profil`lub `gotowe na modowanie`.
 
 [↑ Zawartość](#contents)
 
@@ -215,10 +248,13 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 
 ### Przeglądarka archiwów
 
-**Przeglądarka archiwów** to w aplikacji miejsce do sprawdzania danych pakietu Crimson Desert. Może przeglądać archiwa w widoku płaskim lub drzewiastym, bezpośrednio wyświetlać podgląd wielu obsługiwanych formatów, wyodrębniać pliki, a w przypadku obsługiwanych przepływów pracy albo łatać archiwa gier, albo zapisywać luźne dane wyjściowe gotowe do modyfikacji z potwierdzeniem i obsługą kopii zapasowych.
+- **Przeglądarka archiwów** to w aplikacji miejsce do sprawdzania danych pakietu Crimson Desert.
+- Może przeglądać archiwa w widoku płaskim lub drzewiastym, bezpośrednio wyświetlać podgląd wielu obsługiwanych formatów, wyodrębniać pliki, a w przypadku obsługiwanych przepływów pracy albo łatać archiwa gier, albo zapisywać luźne dane wyjściowe gotowe do modyfikacji z potwierdzeniem i obsługą kopii zapasowych.
 
 > [!WARNING]
-> **Uwaga dotycząca pierwszego skanowania:** ustaw **Ustawienia > Ścieżki > Lokalizacje archiwizacji > Gra/pakiet** najpierw. Opcjonalne globalne indeksowanie przyczepek może zająć dużo czasu, ponieważ odczytuje wiele materialnych przyczepek w celu zbudowania połączeń z odwrotną teksturą. Jeśli to włączysz, poczekaj, aż się zakończy; liczba procesów roboczych i zachowanie pamięci podręcznej są konfigurowane w **Ustawienia > Wydajność**.
+> - **Uwaga dotycząca pierwszego skanowania:** ustaw **Ustawienia > Ścieżki > Lokalizacje archiwizacji > Gra/pakiet** najpierw.
+> - Opcjonalne globalne indeksowanie przyczepek może zająć dużo czasu, ponieważ odczytuje wiele materialnych przyczepek w celu zbudowania połączeń z odwrotną teksturą.
+> - Jeśli to włączysz, poczekaj, aż się zakończy; liczba procesów roboczych i zachowanie pamięci podręcznej są konfigurowane w **Ustawienia > Wydajność**.
 
 | Obszar | Do czego służy | Typowe działania |
 | --- | --- | --- |
@@ -242,7 +278,8 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 - Sprawdź i wyodrębnij wpisy DDS bez ich edycji, popraw obsługiwane wpisy audio i przywróć kopie zapasowe utworzone przez obsługiwane operacje łatania tekstur.
 - Użyj sekcji Tekstury do edycji, zmiany koloru, zwiększania rozdzielczości i przeglądu zamienników.
 
-Nie każdy format archiwum można edytować. Obsługa przeglądania i podglądu jest szersza niż obsługa łatek, więc użyj widocznych akcji obok podglądu, aby zobaczyć, co jest aktualnie dostępne dla wybranego wpisu.
+- Nie każdy format archiwum można edytować.
+- Obsługa przeglądania i podglądu jest szersza niż obsługa łatek, więc użyj widocznych akcji obok podglądu, aby zobaczyć, co jest aktualnie dostępne dla wybranego wpisu.
 
 <a id="archive_guides"></a>
 
@@ -255,7 +292,9 @@ Nie każdy format archiwum można edytować. Obsługa przeglądania i podglądu 
 1. Używaj widoku płaskiego podczas szerokiego wyszukiwania i widoku drzewa podczas przeglądania folderów.
 
 > [!NOTE]
-> **Szybkie znajdowanie rzeczy:** główne wyszukiwanie sprawdza ścieżki, nazwy bazowe i powiązane aliasy elementów/lokalizacji, gdy dostępny jest indeks nazw elementów. **Nazwa przedmiotu** pokazuje bezpośrednią nazwę skrótu Informacje o elemencie/lokalizacji do modelu, jeśli jest dostępna, w przeciwnym razie pokazuje najlepiej powiązaną nazwę rodziny modeli, ikony, tekstury lub przyczepki bocznej. Najedź kursorem na komórkę, aby sprawdzić, czy nazwa jest dokładna, czy wywnioskowana; wywnioskowana nazwa jest dowodem nawigacyjnym, a nie dowodem, że wybrany plik jest tym elementem.
+> - **Szybkie znajdowanie rzeczy:** główne wyszukiwanie sprawdza ścieżki, nazwy bazowe i powiązane aliasy elementów/lokalizacji, gdy dostępny jest indeks nazw elementów.
+> - **Nazwa przedmiotu** pokazuje bezpośrednią nazwę skrótu Informacje o elemencie/lokalizacji do modelu, jeśli jest dostępna, w przeciwnym razie pokazuje najlepiej powiązaną nazwę rodziny modeli, ikony, tekstury lub przyczepki bocznej.
+> - Najedź kursorem na komórkę, aby sprawdzić, czy nazwa jest dokładna, czy wywnioskowana; wywnioskowana nazwa jest dowodem nawigacyjnym, a nie dowodem, że wybrany plik jest tym elementem.
 
 #### Znajdź przydatne pliki
 
@@ -266,11 +305,22 @@ Nie każdy format archiwum można edytować. Obsługa przeglądania i podglądu 
 
 #### Znajdowanie ciał i twarzy
 
-Po skanowaniu otwórz **Wyszukiwarka ciał i twarzy**. Wybierz **Ciała** lub **Ściany**, następnie **Unikatowe zasoby** lub **Warianty wyglądu**. Szukaj nazw, ID lub ścieżek, a wyniki zawężaj według komponentu, rodziny i stanu rozpoznania.
+- Po skanowaniu otwórz **Wyszukiwarka ciał i twarzy**.
 
-**Używane przez / Komponenty** łączy współdzielone siatki z wyglądami. **Pokaż dokładne pliki** lub **Pokaż powiązane pliki** przenosi wybór do przeglądarki archiwów w celu wypakowania lub eksportu. Miniatury ładują się podczas przeglądania.
+1. Wybierz **Ciała** lub **Ściany**, następnie **Unikatowe zasoby** lub **Warianty wyglądu**.
 
-**Wygląd podstawowy** stosuje obsługiwany kontekst; pełna personalizacja nie jest odtwarzana. **Tekstury niedostępne** oznacza podgląd samej geometrii. Wbudowane twarze używają swojego ciała, a nierozpoznane modele pozostają na liście z dowodami źródłowymi. Po odświeżeniu archiwów otwórz wyszukiwarkę ponownie.
+- Szukaj nazw, ID lub ścieżek, a wyniki zawężaj według komponentu, rodziny i stanu rozpoznania.
+
+- **Używane przez / Komponenty** łączy współdzielone siatki z wyglądami.
+- **Pokaż dokładne pliki** lub **Pokaż powiązane pliki** przenosi wybór do przeglądarki archiwów w celu wypakowania lub eksportu.
+- Miniatury ładują się podczas przeglądania.
+
+- **Wygląd podstawowy** stosuje obsługiwany kontekst; pełna personalizacja nie jest odtwarzana.
+- **Tekstury niedostępne** oznacza podgląd samej geometrii.
+- Wbudowane twarze używają swojego ciała, a nierozpoznane modele pozostają na liście z dowodami źródłowymi.
+
+> [!NOTE]
+> Po odświeżeniu archiwów otwórz wyszukiwarkę ponownie.
 
 | Cel | Użyj | Notatki |
 | --- | --- | --- |
@@ -293,7 +343,8 @@ Po skanowaniu otwórz **Wyszukiwarka ciał i twarzy**. Wybierz **Ciała** lub **
 - **Eksportuj wszystko** lub ekstrakcja filtrowana jest przydatna po sprawdzeniu, czy filtr pasuje dokładnie do oczekiwań.
 - Wyodrębnij obsługiwany plik DDS/images w razie potrzeby, a następnie otwórz bezpośrednio dedykowane narzędzie do teksturowania. Przeglądarka archiwum utrzymuje przetwarzanie tekstur poza normalną powierzchnią działania.
 
-Poprawka archiwalna jest celowo oddzielona od normalnego przeglądania. Działania poprawek pojawiają się tylko w przypadku obsługiwanych formatów i wymagają wyraźnego potwierdzenia oraz tworzenia kopii zapasowych/przywracania, jeśli jest to możliwe.
+- Poprawka archiwalna jest celowo oddzielona od normalnego przeglądania.
+- Działania poprawek pojawiają się tylko w przypadku obsługiwanych formatów i wymagają wyraźnego potwierdzenia oraz tworzenia kopii zapasowych/przywracania, jeśli jest to możliwe.
 
 #### Referencje
 
@@ -331,78 +382,179 @@ Poprawka archiwalna jest celowo oddzielona od normalnego przeglądania. Działan
 1. **Statystyki i ceny**: porównaj surowe wartości gry z szablonem. Zaawansowane zmiany statystyk pozostają w fazie eksperymentalnej.
 1. **Efekty i korzyści**: wybieraj zalety rozgrywki niezależnie od efektów wizualnych. Domyślny limit to cztery atuty; od pięciu do ośmiu wymaga trybu eksperymentalnego. Przed planowaniem zastosuj etapowe rozmieszczenie efektów.
 1. **Dystrybucja**: sprawdź sklepy, przepisy wytwarzania, obsługiwane źródła nagród i grupy przedmiotów. Zapisane sposoby dystrybucji zostaną uwzględnione w końcowym planie.
-1. **Wyjście**: Utwórz plan działa tylko do odczytu. Wyeksportuj pakiet moda albo przejrzyj i potwierdź instalację nakładki. Utwórz nowy przedmiot nie instaluje w oryginalnych archiwach gry.
+1. **Wyjście**: **Utwórz** plan działa tylko do odczytu. Wyeksportuj pakiet moda albo przejrzyj i potwierdź instalację nakładki. **Utwórz** nowy przedmiot nie instaluje w oryginalnych archiwach gry.
 
-Prawidłowe punkty mocowania szablonu są zachowywane. Przenoszenie wag pancerza wymaga zgodnego szablonu lub zweryfikowanego ciała źródłowego; wyłącz fizykę szablonu i przejrzyj ostrzeżenia w Utwórz plan. Każda sekcja siatki jest ograniczona do 65,535 wierzchołków. Barwniki importowanego modelu są domyślnie wyłączone.
+Prawidłowe punkty mocowania szablonu są zachowywane.
 
-Zainstalowane nakładki usuwa wybraną instalację CDMW, zachowując pozostałe. Konflikty współdzielonych plików i zależności receptur mogą zablokować usunięcie.
+> [!NOTE]
+> Przenoszenie wag pancerza wymaga zgodnego szablonu lub zweryfikowanego ciała źródłowego; wyłącz fizykę szablonu i przejrzyj ostrzeżenia w **Utwórz** plan.
 
-Scal mody zapisuje osobny pakiet DMM ze zgodnych folderów modów. Konflikty blokują eksport. Używaj scalonego pakietu zamiast jego pakietów źródłowych.
+- Każda sekcja siatki jest ograniczona do 65,535 wierzchołków.
+- Barwniki importowanego modelu są domyślnie wyłączone.
 
-Sprawdź mody po aktualizacji gry porównuje zapisane oryginały z obecną grą. Przejrzyj konflikty przed zapisaniem osobnego, zaktualizowanego pakietu DMM; mody źródłowe i pliki gry pozostają bez zmian.
+Zainstalowane nakładki usuwa wybraną instalację CDMW, zachowując pozostałe.
 
-Efekty są przybliżonym podglądem i nie dodają obrażeń od żywiołów. Pomyślne zbudowanie moda lub uruchomienie gry nie potwierdza możliwości założenia przedmiotu ani jego wyglądu, statystyk czy działania w zapisanej rozgrywce.
+> [!NOTE]
+> Konflikty współdzielonych plików i zależności receptur mogą zablokować usunięcie.
+
+- Scal mody zapisuje osobny pakiet DMM ze zgodnych folderów modów.
+
+> [!NOTE]
+> Konflikty blokują eksport.
+
+1. Używaj scalonego pakietu zamiast jego pakietów źródłowych.
+
+- Sprawdź mody po aktualizacji gry porównuje zapisane oryginały z obecną grą.
+
+1. Przejrzyj konflikty przed zapisaniem osobnego, zaktualizowanego pakietu DMM; mody źródłowe i pliki gry pozostają bez zmian.
+
+> [!NOTE]
+> Efekty są przybliżonym podglądem i nie dodają obrażeń od żywiołów.
+
+> [!WARNING]
+> Pomyślne zbudowanie moda lub uruchomienie gry nie potwierdza możliwości założenia przedmiotu ani jego wyglądu, statystyk czy działania w zapisanej rozgrywce.
 
 <a id="new_item_studio-1"></a>
 
 ### Szablon
 
-Zacznij od szablonu z tej samej rodziny wyposażenia. Do pierwszej próby zachowaj jego oryginalny model, nadaj nazwę, wybierz jeden obsługiwany sklep i utwórz osobny pakiet. W ten sposób sprawdzisz tożsamość i dystrybucję przed dodaniem importowanej geometrii, materiałów lub efektów.
+1. Zacznij od szablonu z tej samej rodziny wyposażenia.
+1. Do pierwszej próby zachowaj jego oryginalny model, nadaj nazwę, wybierz jeden obsługiwany sklep i utwórz osobny pakiet.
+
+- W ten sposób sprawdzisz tożsamość i dystrybucję przed dodaniem importowanej geometrii, materiałów lub efektów.
 
 <a id="new_item_studio-2"></a>
 
 ### Tożsamość
 
-Nazwa i opis widoczne dla gracza określają to, co zobaczy. Automatyczne identyfikatory techniczne unikają znanych kolizji; Instrukcja to opcja zaawansowana. Zmiana nazwy folderu moda zmienia metadane pakietu, a nie tożsamość przedmiotu. Aktualizacja istniejącego niezależnego pakietu wymaga jawnego zachowania tożsamości wybranego pakietu.
+1. Nazwa i opis widoczne dla gracza określają to, co zobaczy.
+
+- Automatyczne identyfikatory techniczne unikają znanych kolizji; Instrukcja to opcja zaawansowana.
+- Zmiana nazwy folderu moda zmienia metadane pakietu, a nie tożsamość przedmiotu.
+- Aktualizacja istniejącego niezależnego pakietu wymaga jawnego zachowania tożsamości wybranego pakietu.
 
 <a id="new_item_studio-3"></a>
 
 ### Model i rozmieszczenie
 
-Importuj model wraz z teksturami, do których się odwołuje. FBX korzysta ze skonfigurowanego programu Blender. Sprawdź każdą część i wariant; zbroje wymagają zgodnych wag deformacji oraz obsługiwanego szablonu lub ciała dawcy. Sekcja nie może przekraczać 65 535 wierzchołków. Działający podgląd sam w sobie nie potwierdza zgodności eksportu.
+1. **Importuj** model wraz z teksturami, do których się odwołuje.
 
-Przesuń, Obróć i Skala wybierają uchwyty podglądu. Pola liczbowe umożliwiają dokładne wartości; Jednolita skala zachowuje proporcje przy zmianie osi. Obejrzyj postać referencyjną, rozmiar i mocowanie z kilku stron. Wybierz Zastosuj rozmieszczenie przed Zbuduj plan i zastosuj ponownie po zmianie importowanego modelu lub jego położenia.
+- FBX korzysta ze skonfigurowanego programu Blender.
 
-Wygląd należy do wybranego wariantu modelu. Osobno sprawdź materiały, tekstury, poświatę, przezroczystość i ikonę. Barwniki importowanych modeli są początkowo wyłączone. Płynna przezroczystość i malowane wycięcia mają różne wymagania shaderów; nakładające się przezroczyste powierzchnie i nieobsługiwana transmisja mogą wyglądać inaczej w grze. Sprawdź ostrzeżenia materiałów w planie.
+1. Sprawdź każdą część i wariant; zbroje wymagają zgodnych wag deformacji oraz obsługiwanego szablonu lub ciała dawcy.
+
+> [!NOTE]
+> Sekcja nie może przekraczać 65 535 wierzchołków.
+
+> [!WARNING]
+> Działający podgląd sam w sobie nie potwierdza zgodności eksportu.
+
+1. **Przesuń**, **Obróć** i **Skala** wybierają uchwyty podglądu.
+
+- Pola liczbowe umożliwiają dokładne wartości; **Jednolita skala** zachowuje proporcje przy zmianie osi.
+
+1. Obejrzyj postać referencyjną, rozmiar i mocowanie z kilku stron.
+1. Wybierz **Zastosuj rozmieszczenie** przed **Zbuduj plan** i zastosuj ponownie po zmianie importowanego modelu lub jego położenia.
+
+- Wygląd należy do wybranego wariantu modelu.
+
+1. Osobno sprawdź materiały, tekstury, poświatę, przezroczystość i ikonę.
+
+- Barwniki importowanych modeli są początkowo wyłączone.
+
+> [!NOTE]
+> Płynna przezroczystość i malowane wycięcia mają różne wymagania shaderów; nakładające się przezroczyste powierzchnie i nieobsługiwana transmisja mogą wyglądać inaczej w grze.
+
+1. Sprawdź ostrzeżenia materiałów w planie.
 
 <a id="new_item_studio-4"></a>
 
 ### Statystyki i ceny
 
-Przed zmianą porównaj surowe wartości z szablonem. Ceny i dane ulepszeń są oddzielne od wyglądu. Zaawansowane statystyki, dodatkowe poziomy i premie są eksperymentalne; zaakceptowanie liczby przez edytor nie dowodzi, że gra odczytuje ją zgodnie z zamiarem.
+1. Przed zmianą porównaj surowe wartości z szablonem.
 
-Ranga, Wymagany poziom i Maks. wytrzymałość dziedziczą wartości szablonu do czasu zmiany. Resetowanie przywraca dziedziczenie. Są to surowe wartości gry; nieznane struktury są wyłączone, a efekty w grze pozostają niezweryfikowane. Jawne zmiany używają .cditem v2 i wymagają czytnika obsługującego item.properties; receptury bez tych zmian zachowują zgodność z v1.
+- Ceny i dane ulepszeń są oddzielne od wyglądu.
+
+> [!WARNING]
+> Zaawansowane statystyki, dodatkowe poziomy i premie są eksperymentalne; zaakceptowanie liczby przez edytor nie dowodzi, że gra odczytuje ją zgodnie z zamiarem.
+
+- Ranga, Wymagany poziom i Maks. wytrzymałość dziedziczą wartości szablonu do czasu zmiany.
+- Resetowanie przywraca dziedziczenie.
+
+> [!WARNING]
+> Są to surowe wartości gry; nieznane struktury są wyłączone, a efekty w grze pozostają niezweryfikowane.
+
+> [!NOTE]
+> Jawne zmiany używają .cditem v2 i wymagają czytnika obsługującego item.properties; receptury bez tych zmian zachowują zgodność z v1.
 
 <a id="new_item_studio-5"></a>
 
 ### Efekty i korzyści
 
-Przeglądaj efekty, filtruj według kategorii lub zachowania w czasie i obejrzyj wybrany efekt w podglądzie po umieszczeniu. Sprawdź warstwy, emitery i punkty mocowania, a następnie zastosuj oczekujące zmiany przed planowaniem. Efekty wizualne i korzyści rozgrywki są oddzielne. Zachowaj domyślny limit czterech korzyści, chyba że świadomie testujesz wyższy limit eksperymentalny.
+1. Przeglądaj efekty, filtruj według kategorii lub zachowania w czasie i obejrzyj wybrany efekt w podglądzie po umieszczeniu.
+1. Sprawdź warstwy, emitery i punkty mocowania, a następnie zastosuj oczekujące zmiany przed planowaniem.
+
+- Efekty wizualne i korzyści rozgrywki są oddzielne.
+
+> [!WARNING]
+> Zachowaj domyślny limit czterech korzyści, chyba że świadomie testujesz wyższy limit eksperymentalny.
 
 <a id="new_item_studio-6"></a>
 
 ### Dystrybucja
 
-Wybierz sposób uzyskania przedmiotu przez gracza: obsługiwany sklep, recepturę, nagrodę lub grupę przedmiotów. Sprawdź ilości, ceny, składniki i zależności. Zmiany receptur i nagród pozostają eksperymentalne. Poprawny rekord przedmiotu bez działającej ścieżki dystrybucji może nigdy nie stać się dostępny podczas zwykłej gry.
+1. Wybierz sposób uzyskania przedmiotu przez gracza: obsługiwany sklep, recepturę, nagrodę lub grupę przedmiotów.
+1. Sprawdź ilości, ceny, składniki i zależności.
+
+> [!WARNING]
+> Zmiany receptur i nagród pozostają eksperymentalne.
+
+- Poprawny rekord przedmiotu bez działającej ścieżki dystrybucji może nigdy nie stać się dostępny podczas zwykłej gry.
 
 <a id="new_item_studio-7"></a>
 
 ### Wyjście
 
-Wybierz menedżer, miejsce docelowe i ewentualny istniejący mod bazowy przed Zbuduj plan. Przeczytaj planowane dodatki, zależności, ostrzeżenia i błędy blokujące. Zmiana tych danych unieważnia plan. Zbuduj plan tylko odczytuje; eksport folderu, zapis pakietu i instalacja nakładki to osobne działania.
+1. Wybierz menedżer, miejsce docelowe i ewentualny istniejący mod bazowy przed **Zbuduj plan**.
+1. Przeczytaj planowane dodatki, zależności, ostrzeżenia i błędy blokujące.
+
+- Zmiana tych danych unieważnia plan.
+
+> [!NOTE]
+> **Zbuduj plan** tylko odczytuje; eksport folderu, zapis pakietu i instalacja nakładki to osobne działania.
 
 > [!WARNING]
-> Folder moda obsługuje CDUMM, JMM oraz DMM zależnie od kompilacji, z opcjonalnym ZIP-em. DMM ponownie włączono do testów z nowszym menedżerem; zachowanie nowych przedmiotów i tekstur wymaga jeszcze sprawdzenia w grze. Starsze kompilacje blokują tę ścieżkę. Przed wyborem sprawdź zainstalowane wersje i informacje o wydaniu.
+> - **Folder moda** obsługuje CDUMM, JMM oraz DMM zależnie od kompilacji, z opcjonalnym ZIP-em.
+> - DMM ponownie włączono do testów z nowszym menedżerem; zachowanie nowych przedmiotów i tekstur wymaga jeszcze sprawdzenia w grze.
+> - Starsze kompilacje blokują tę ścieżkę.
+> - Przed wyborem sprawdź zainstalowane wersje i informacje o wydaniu.
 
-Dodaj do istniejącego moda celowo rozszerza wybrany pakiet. Dołącz zamontowane przedmioty do nowego moda kopiuje obsługiwane przedmioty z zainstalowanych nakładek do osobnego pakietu. Sprawdź wszystkie dołączone przedmioty i archiwa oraz postępuj zgodnie z wygenerowanymi instrukcjami zastępowania i wycofywania zmian, zamiast jednocześnie włączać pakiety źródłowe i połączony.
+1. **Dodaj do istniejącego moda** celowo rozszerza wybrany pakiet.
 
-Independent item package zapisuje przenośny pakiet autorski .cditem, a nie archiwum gry. Dodaj go w Zarządzanie modami, sprawdź Zastosuj zmiany i użyj udokumentowanej eksperymentalnej metody uruchamiania. Instalacja fizyczna jest osobnym działaniem zaawansowanym. Nierozstrzygnięte konflikty własności, brakujące zależności i nieobsługiwane moduły pozostają blokowane.
+- **Dołącz zamontowane przedmioty do nowego moda** kopiuje obsługiwane przedmioty z zainstalowanych nakładek do osobnego pakietu.
+
+1. Sprawdź wszystkie dołączone przedmioty i archiwa oraz postępuj zgodnie z wygenerowanymi instrukcjami zastępowania i wycofywania zmian, zamiast jednocześnie włączać pakiety źródłowe i połączony.
+
+**Independent item package** zapisuje przenośny pakiet autorski .cditem, a nie archiwum gry.
+
+> [!WARNING]
+> Dodaj go w Zarządzanie modami, sprawdź **Zastosuj zmiany** i użyj udokumentowanej eksperymentalnej metody uruchamiania.
+
+Instalacja fizyczna jest osobnym działaniem zaawansowanym.
+
+> [!NOTE]
+> Nierozstrzygnięte konflikty własności, brakujące zależności i nieobsługiwane moduły pozostają blokowane.
 
 <a id="new_item_studio-8"></a>
 
 ### Rozwiązywanie problemów
 
-Jeśli Zbuduj plan zgłasza niezastosowane zmiany, wróć do kroku modelu lub efektu i zastosuj je. Przy brakujących teksturach sprawdź zależności importu. Przy niedostępnych formatach wyjściowych przeczytaj wymagania wybranego menedżera. Rozróżniaj oryginalny model, pliki robocze, wyeksportowany pakiet i potwierdzenie instalacji, aby odzyskiwanie nie zależało od sesji podglądu.
+- Jeśli **Zbuduj plan** zgłasza niezastosowane zmiany, wróć do kroku modelu lub efektu i zastosuj je.
+- Przy brakujących teksturach sprawdź zależności importu.
+- Przy niedostępnych formatach wyjściowych przeczytaj wymagania wybranego menedżera.
+
+> [!NOTE]
+> Rozróżniaj oryginalny model, pliki robocze, wyeksportowany pakiet i potwierdzenie instalacji, aby odzyskiwanie nie zależało od sesji podglądu.
 
 #### Referencje
 
@@ -418,11 +570,12 @@ Jeśli Zbuduj plan zgłasza niezastosowane zmiany, wróć do kroku modelu lub ef
 
 <a id="model_library"></a>
 
-**Biblioteka modeli** oddziela wyszukiwanie modeli wielokrotnego użytku od inspekcji archiwum. Przeskanuj skonfigurowane lokalizacje, sprawdź dostępny podgląd i metadane, a następnie wybierz **Użyj w Utwórz nowy przedmiot** , aby przenieść rozwiązany model do kierowanego procesu tworzenia.
+- **Biblioteka modeli** oddziela wyszukiwanie modeli wielokrotnego użytku od inspekcji archiwum.
+- Przeskanuj skonfigurowane lokalizacje, sprawdź dostępny podgląd i metadane, a następnie wybierz **Użyj w Utwórz nowy przedmiot** , aby przenieść rozwiązany model do kierowanego procesu tworzenia.
 
 - Użyj filtrów i podglądu przed wyborem źródła; Biblioteka nie nadpisuje po cichu dostarczonego zasobu.
-- Modele wymagające pobrania lub zaimportowania są rozwiązywane przed otwarciem kroku Model przez Utwórz nowy przedmiot.
-- Umieszczanie, przegląd materiałów, planowanie wyjścia i wszelkie decyzje dotyczące zmian w archiwum pozostają w Utwórz nowy przedmiot.
+- Modele wymagające pobrania lub zaimportowania są rozwiązywane przed otwarciem kroku Model przez **Utwórz** nowy przedmiot.
+- Umieszczanie, przegląd materiałów, planowanie wyjścia i wszelkie decyzje dotyczące zmian w archiwum pozostają w **Utwórz** nowy przedmiot.
 
 #### Referencje
 
@@ -441,7 +594,7 @@ Jeśli Zbuduj plan zgłasza niezastosowane zmiany, wróć do kroku modelu lub ef
 **Twórca Ikon** przekształca obraz źródłowy w zasób ikony elementu, używając zgodnego celu archiwum jako formatu i ścieżki autoryzacji.
 
 - Wybierz lub wyślij obraz, sprawdź jego dopasowanie i użyj wymiarów ikony docelowej oraz kontraktu DDS.
-- Wygeneruj pakiet zastępczy dla istniejącej ikony lub pozwól, aby Utwórz nowy przedmiot użył wyniku dla nowego identyfikatora urządzenia.
+- Wygeneruj pakiet zastępczy dla istniejącej ikony lub pozwól, aby **Utwórz** nowy przedmiot użył wyniku dla nowego identyfikatora urządzenia.
 - Edytor tekstur może wysłać spłaszczony wynik bezpośrednio do Twórca Ikon z jego **Wyślij do** menu.
 
 #### Referencje
@@ -477,126 +630,272 @@ Jeśli Zbuduj plan zgłasza niezastosowane zmiany, wróć do kroku modelu lub ef
 
 <a id="mesh_editor"></a>
 
-**Edytor siatki** otwiera obsługiwane archiwum lub lokalne siatki we wbudowanym edytorze Rust/D3D12. Brakujący lub niezgodny pomocnik blokuje edycję i oferuje opcję Ponów próbę.
+**Edytor siatki** otwiera obsługiwane archiwum lub lokalne siatki we wbudowanym edytorze Rust/D3D12.
+
+> [!NOTE]
+> Brakujący lub niezgodny pomocnik blokuje edycję i oferuje opcję Ponów próbę.
 
 <a id="mesh_editor-1"></a>
 
 ### Otwórz i edytuj siatkę
 
-- Wybierz opcję Otwórz w edytorze siatki dla obsługiwanego PAC, PAM lub PAMLOD. Zaimportowana geometria korzysta z dostępnej trasy Free Edit.
+- Wybierz opcję Otwórz w edytorze siatki dla obsługiwanego PAC, PAM lub PAMLOD. Zaimportowana geometria korzysta z dostępnej trasy **Free Edit**.
 - Używaj zaznaczania, transformacji, pędzli, topologii, czyszczenia, normalnych, UV, warstw i Morph & Refit, gdy są dostępne. Każdy wyłączony element sterujący wyjaśnia swoje ograniczenie.
-- Exact Game Asset zachowuje chronione rekordy źródłowe. Free Edit umożliwia obsługiwane zmiany geometrii dla nowego, zatwierdzonego wyniku.
-- Edycje i cofanie/ponawianie pozostają w izolowanej sesji do czasu, aż Finish Edit Mesh zatwierdzi i opublikuje wynik. Uruchom ponownie weryfikację przed eksportowaniem zmienionej wersji.
+- **Exact Game Asset** zachowuje chronione rekordy źródłowe. **Free Edit** umożliwia obsługiwane zmiany geometrii dla nowego, zatwierdzonego wyniku.
+- Edycje i cofanie/ponawianie pozostają w izolowanej sesji do czasu, aż **Finish Edit Mesh** zatwierdzi i opublikuje wynik. Uruchom ponownie weryfikację przed eksportowaniem zmienionej wersji.
 
-Użyj Orbit, aby poruszać widokiem bez edycji: przeciąganie prawym przyciskiem obraca widok, środkowym przesuwa, a kółko przybliża lub oddala. Fit kadruje całą siatkę, a Frame Selected zaznaczenie. Solid (Textured) wymaga odnalezionych materiałów. Solid + Wire, X-Ray, Normals, Bounds i Bones udostępniają widoki do kontroli.
+1. Użyj **Orbit**, aby poruszać widokiem bez edycji: przeciąganie prawym przyciskiem obraca widok, środkowym przesuwa, a kółko przybliża lub oddala.
+
+- **Fit** kadruje całą siatkę, a **Frame Selected** zaznaczenie.
+- **Solid (Textured)** wymaga odnalezionych materiałów.
+- **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** i **Bones** udostępniają widoki do kontroli.
 
 <a id="mesh_editor-2"></a>
 
 ### Części
 
-Zobacz ukrywa geometrię tylko w podglądzie; Mod lub Uwzględnij sterują uwzględnianiem w wyniku. Użyj Podgląd wyjściowy do sprawdzenia przygotowanego rezultatu. Wyspy siatkowe obsługuje niepołączone fragmenty wewnątrz części. Nieobsługiwane mapowania niższych LOD blokują wykluczanie zamiast zgadywać, które trójkąty mają zniknąć.
+- **Zobacz** ukrywa geometrię tylko w podglądzie; **Mod** lub **Uwzględnij** sterują uwzględnianiem w wyniku.
+
+1. Użyj **Podgląd wyjściowy** do sprawdzenia przygotowanego rezultatu.
+
+- **Wyspy siatkowe** obsługuje niepołączone fragmenty wewnątrz części.
+
+> [!NOTE]
+> Nieobsługiwane mapowania niższych LOD blokują wykluczanie zamiast zgadywać, które trójkąty mają zniknąć.
 
 <a id="mesh_editor-3"></a>
 
 ### Importowanie zamienników
 
-Użyj Import Replacement..., aby zastąpić całą siatkę z archiwum lub wybrane części. Przypisz każdą importowaną część, a następnie wybierz materiały oryginalne albo importowane materiały i tekstury.
+1. Użyj **Import Replacement...**, aby zastąpić całą siatkę z archiwum lub wybrane części.
 
-Import zachowuje odkodowany rozmiar i położenie. Fit to Original jest opcjonalne; Reset Placement przywraca położenie z importu. Mod określa zawartość eksportu niezależnie od widoczności w podglądzie.
+- Przypisz każdą importowaną część, a następnie wybierz materiały oryginalne albo importowane materiały i tekstury.
 
-Siatki o neutralnym wyglądzie wyświetlają ostrzeżenie o funkcji eksperymentalnej; import i uwzględnianie w modzie są dostępne bez dodatkowego przycisku aktywacji. Położenie, skala lub animacja mogą być nieprawidłowe w grze. Importowane modele zachowują położenie; eksport odwraca transformację neutralnego wyświetlania z użyciem przeniesionych wag przypisania do kości. Nieprawidłowa geometria i brakujące zależności nadal blokują zapis.
+- **Import** zachowuje odkodowany rozmiar i położenie.
+- **Fit** to Original jest opcjonalne; **Reset** Placement przywraca położenie z importu.
+- **Mod** określa zawartość eksportu niezależnie od widoczności w podglądzie.
 
-Output Preview pokazuje przygotowany wynik. Zakończ edycję, zweryfikuj i użyj Build Mod, aby dołączyć wymagane pliki towarzyszące. Szkice zachowują geometrię, uwzględnione części, materiały i położenie.
+> [!WARNING]
+> - Siatki o neutralnym wyglądzie wyświetlają ostrzeżenie o funkcji eksperymentalnej; import i uwzględnianie w modzie są dostępne bez dodatkowego przycisku aktywacji.
+> - Położenie, skala lub animacja mogą być nieprawidłowe w grze.
 
-Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz. Najpierw usuń aktywne powiązania Morph & Refit; nieobsługiwany układ lub brakujące zależności blokują Apply.
+Importowane modele zachowują położenie; eksport odwraca transformację neutralnego wyświetlania z użyciem przeniesionych wag przypisania do kości.
+
+> [!NOTE]
+> Nieprawidłowa geometria i brakujące zależności nadal blokują zapis.
+
+- **Output Preview** pokazuje przygotowany wynik.
+- Zakończ edycję, zweryfikuj i użyj **Build Mod**, aby dołączyć wymagane pliki towarzyszące.
+- Szkice zachowują geometrię, uwzględnione części, materiały i położenie.
+
+Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
+
+> [!NOTE]
+> Najpierw usuń aktywne powiązania Morph & Refit; nieobsługiwany układ lub brakujące zależności blokują **Apply**.
+
+<details>
+<summary><strong>Eksperymenty z materiałami</strong></summary>
 
 <a id="mesh_editor-4"></a>
 
-### Eksperymenty z materiałami
+1. Wybierz części, a następnie rozwiń **Poświata**, **Translucency** lub **Eksperymenty z modułem cieniującym** pod osobnymi nagłówkami w Inspektor.
 
-Wybierz części, a następnie rozwiń Poświata, Translucency lub Eksperymenty z modułem cieniującym pod osobnymi nagłówkami w Inspektor. Części może pozostać zwinięte podczas edycji materiałów. Wyspy siatkowe początkowo jest zwinięte w Części. Obsługiwane opcje zależą od przechwyconego shadera źródłowego i zależności materiałów. Apply przygotowuje edycję; Restore i Undo/Redo przywracają wcześniejsze ustawienia. Zakończ, zweryfikuj i użyj Zbuduj mod, aby dołączyć pliki towarzyszące materiałów.
+- **Części** może pozostać zwinięte podczas edycji materiałów.
+- **Wyspy siatkowe** początkowo jest zwinięte w **Części**.
+- Obsługiwane opcje zależą od przechwyconego shadera źródłowego i zależności materiałów.
 
-Części współdzielące kontener materiału wymagają zgodnych ustawień. Przywróć niezgodne nadpisania przed wybraniem kolejnego eksperymentu. Podglądy przybliżają shadery gry; załamanie światła, oświetlenie i animacja mogą się w grze różnić.
+1. **Apply** przygotowuje edycję; **Restore** i **Undo/Redo** przywracają wcześniejsze ustawienia.
+
+- Zakończ, zweryfikuj i użyj **Zbuduj mod**, aby dołączyć pliki towarzyszące materiałów.
+
+- **Części** współdzielące kontener materiału wymagają zgodnych ustawień.
+- Przywróć niezgodne nadpisania przed wybraniem kolejnego eksperymentu.
+- Podglądy przybliżają shadery gry; załamanie światła, oświetlenie i animacja mogą się w grze różnić.
+
+</details>
+
+<details>
+<summary><strong>Parametry wierzchołków</strong></summary>
 
 <a id="mesh_editor-5"></a>
 
-### Parametry wierzchołków
+1. Otwórz **Dane siatki** > **Parametry wierzchołków** i wybierz wierzchołki, krawędzie, ściany lub części.
+1. Sprawdź pozycję, współrzędne UV, normalne i wagi skórowania, wprowadź obsługiwane zmiany, a następnie wybierz **Zastosuj**, aby zatwierdzić zestaw jako jeden krok cofania.
 
-Otwórz Dane siatki > Parametry wierzchołków i wybierz wierzchołki, krawędzie, ściany lub części. Sprawdź pozycję, współrzędne UV, normalne i wagi skórowania, wprowadź obsługiwane zmiany, a następnie wybierz Zastosuj, aby zatwierdzić zestaw jako jeden krok cofania. Odrzuć usuwa oczekujące dane wejściowe.
+- Odrzuć usuwa oczekujące dane wejściowe.
 
-Edycja zależy od formatu, LOD, mapowania źródłowego i obsługi wyjścia. Nieobsługiwane kanały pozostają tylko do odczytu; odrzucony zestaw zmian nie zmienia żadnych wierzchołków. UV1 i kolory wierzchołków nie są edytowalne. Edycja wag skórowania wymaga obsługiwanego dokładnego układu PAC LOD0 i rozwiązanej palety kości; osobne narzędzie Rig & Weights pozostaje ukryte.
+> [!NOTE]
+> - Edycja zależy od formatu, LOD, mapowania źródłowego i obsługi wyjścia.
+> - Nieobsługiwane kanały pozostają tylko do odczytu; odrzucony zestaw zmian nie zmienia żadnych wierzchołków.
+> - UV1 i kolory wierzchołków nie są edytowalne.
+> - Edycja wag skórowania wymaga obsługiwanego dokładnego układu PAC LOD0 i rozwiązanej palety kości; osobne narzędzie Rig & Weights pozostaje ukryte.
+
+</details>
+
+<details>
+<summary><strong>Utworzone profile tkaniny</strong></summary>
 
 <a id="mesh_editor-6"></a>
 
-### Utworzone profile tkaniny
+**Podgląd**
 
-Otwórz Dane siatki > Tkanina > Utworzony profil tkaniny i wybierz przechwycony wariant. Użyj profilu w podglądzie wczytuje obsługiwane wartości początkowe; suwaki podglądu nie zmieniają moda.
+1. Otwórz **Dane siatki** > Tkanina > Utworzony profil tkaniny i wybierz przechwycony wariant.
 
-W sekcji Edytuj profil dla moda wybierz wspólną grupę przypisań i profil źródłowy, a następnie surowe wartości do nadpisania. Zastosuj edycję profilu i Przywróć przypisanie profilu obsługują Cofnij/Ponów. Zakończ i Zbuduj mod uwzględniają sklonowany profil, katalog i przypisanie pliku towarzyszącego; eksport pojedynczego PAC nie może zawierać tych plików.
+> [!NOTE]
+> **Użyj profilu w podglądzie** wczytuje obsługiwane wartości początkowe; suwaki podglądu nie zmieniają moda.
 
-Aktywny wariant gry nie jest wnioskowany. Edycja profilu nie tworzy prowadnic tkaniny ani powiązań kości, a ruch w podglądzie nie potwierdza zachowania w grze.
+**Edytuj**
+
+1. W sekcji **Edytuj** profil dla moda wybierz wspólną grupę przypisań i profil źródłowy, a następnie surowe wartości do nadpisania.
+
+- **Zastosuj edycję profilu** i **Przywróć przypisanie profilu** obsługują Cofnij/Ponów.
+
+> [!NOTE]
+> Zakończ i **Zbuduj mod** uwzględniają sklonowany profil, katalog i przypisanie pliku towarzyszącego; eksport pojedynczego PAC nie może zawierać tych plików.
+
+> [!NOTE]
+> Aktywny wariant gry nie jest wnioskowany.
+
+> [!WARNING]
+> Edycja profilu nie tworzy prowadnic tkaniny ani powiązań kości, a ruch w podglądzie nie potwierdza zachowania w grze.
+
+</details>
+
+<details>
+<summary><strong>Narzędzia do włosów (eksperymentalne)</strong></summary>
 
 <a id="mesh_editor-7"></a>
 
-### Narzędzia do włosów (eksperymentalne)
+> [!WARNING]
+> Narzędzia włosów dla Kliffa, Damiane i Oongki są eksperymentalne.
 
-Narzędzia włosów dla Kliffa, Damiane i Oongki są eksperymentalne. Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje istniejącą fryzurę. Włosy i ruch nie zostały przetestowane w grze i mogą działać nieprawidłowo.
+Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje istniejącą fryzurę.
 
-Draw oferuje Freehand, Straight, Arc i Circle. Użyj Stroke smoothing, Bend, Follow scalp i Move reach, aby kontrolować kształt. Ctrl pozwala tymczasowo rysować z dala od skóry głowy, przy zachowaniu aktywnych kolizji.
+> [!WARNING]
+> Włosy i ruch nie zostały przetestowane w grze i mogą działać nieprawidłowo.
+
+- **Draw** oferuje **Freehand**, **Straight**, **Arc** i **Circle**.
+
+1. Użyj **Stroke smoothing**, **Bend**, **Follow scalp** i **Move reach**, aby kontrolować kształt.
+
+- Ctrl pozwala tymczasowo rysować z dala od skóry głowy, przy zachowaniu aktywnych kolizji.
+
+</details>
+
+<details>
+<summary><strong>Zestaw i obciążniki</strong></summary>
 
 <a id="mesh_editor-8"></a>
 
-### Zestaw i obciążniki
+> [!NOTE]
+> Rig & Weights jest tymczasowo ukryte na pasku narzędzi.
 
-Rig & Weights jest tymczasowo ukryte na pasku narzędzi. Jego implementacja została zachowana.
+Jego implementacja została zachowana.
+
+</details>
 
 <a id="mesh_editor-9"></a>
 
 ### Morfowanie i dopasowanie
 
-Dla istniejącego przedmiotu zacznij od Zmodyfikuj oryginał. Wczytaj lub przypisz ciało sterujące, wczytaj ubrania, wybierz ich części i powiąż je. Sprawdź dopasowanie przy mankietach, pachach, paskach i cienkich ozdobach. Zresetuj odrzuca podgląd; Piec go utrwala. Refit zmienia geometrię, a nie szkielet ani animację.
+1. Dla istniejącego przedmiotu zacznij od **Zmodyfikuj oryginał**.
+1. Wczytaj lub przypisz ciało sterujące, wczytaj ubrania, wybierz ich części i powiąż je.
+1. Sprawdź dopasowanie przy mankietach, pachach, paskach i cienkich ozdobach.
+1. **Zresetuj** odrzuca podgląd; **Piec** go utrwala.
 
-Fit to body pokazuje podgląd wszystkich powiązanych ubrań w trybie Surface z intensywnością 100% i odstępem co najmniej 0.1%. Suwak ciała nie jest wymagany. Reset odrzuca podgląd, a Bake go zachowuje.
+- Refit zmienia geometrię, a nie szkielet ani animację.
 
-Duże dopasowania i zmiany suwaków ciała mogą potrwać do 90 sekund. Przed Bake sprawdź mankiety, pachy, pasy i cienkie ozdoby; złożone fałdy mogą nadal wymagać ręcznej korekty. Cofnij nieudane zatwierdzenie lub wczytaj oryginalne siatki przed ponownym dopasowaniem.
+- **Fit to body** pokazuje podgląd wszystkich powiązanych ubrań w trybie Surface z intensywnością 100% i odstępem co najmniej 0.1%.
+- Suwak ciała nie jest wymagany.
 
-Przy dopasowywaniu i usuwaniu części niezawodna kolejność to dopasowanie, sprawdzenie, Piec, Zakończ edycję siatki, a następnie Start next edit pass. Wyklucz niechciane części w tym kolejnym przebiegu i zbuduj mod. Nieobsługiwana topologia pozostaje nieobsługiwana po ponownym otwarciu. Ciało i ubrania zachowują oddzielnie swoje oryginalne ścieżki archiwum.
+1. **Reset** odrzuca podgląd, a **Bake** go zachowuje.
+
+- Duże dopasowania i zmiany suwaków ciała mogą potrwać do 90 sekund.
+
+1. Przed **Bake** sprawdź mankiety, pachy, pasy i cienkie ozdoby; złożone fałdy mogą nadal wymagać ręcznej korekty.
+
+- Cofnij nieudane zatwierdzenie lub wczytaj oryginalne siatki przed ponownym dopasowaniem.
+
+1. Przy dopasowywaniu i usuwaniu części niezawodna kolejność to dopasowanie, sprawdzenie, **Piec**, **Zakończ edycję siatki**, a następnie **Start next edit pass**.
+
+- Wyklucz niechciane części w tym kolejnym przebiegu i zbuduj mod.
+
+> [!NOTE]
+> Nieobsługiwana topologia pozostaje nieobsługiwana po ponownym otwarciu.
+
+- Ciało i ubrania zachowują oddzielnie swoje oryginalne ścieżki archiwum.
 
 <a id="mesh_editor-10"></a>
 
 ### Zakończ edycję siatki
 
 > [!IMPORTANT]
-> Finish przyjmuje jedną zweryfikowaną rewizję do CDMW. Nie zapisuje folderu moda, nie instaluje nakładki ani nie gwarantuje zapisania odzyskiwalnego szkicu. Zbuduj mod może ponownie używać tej weryfikacji, dopóki kolejna edycja nie zmieni rewizji. Edycja bezpłatna korzysta z osobnej ścieżki eksportu pakietu.
+> - **Finish** przyjmuje jedną zweryfikowaną rewizję do CDMW.
+> - Nie zapisuje folderu moda, nie instaluje nakładki ani nie gwarantuje zapisania odzyskiwalnego szkicu.
+> - **Zbuduj mod** może ponownie używać tej weryfikacji, dopóki kolejna edycja nie zmieni rewizji.
+> - **Edycja bezpłatna** korzysta z osobnej ścieżki eksportu pakietu.
 
-Resume current edit kontynuuje zaakceptowaną sesję roboczą z oryginalnym źródłem jako odniesieniem. Start next edit pass odbudowuje zaakceptowane dane gry jako nową bazę. Add to Archive Browser przygotowuje Edited results dla bieżącej sesji aplikacji; te wpisy nie pozostają po ponownym uruchomieniu CDMW.
+- **Resume current edit** kontynuuje zaakceptowaną sesję roboczą z oryginalnym źródłem jako odniesieniem.
+
+1. **Start next edit pass** odbudowuje zaakceptowane dane gry jako nową bazę.
+
+> [!NOTE]
+> **Add to Archive Browser** przygotowuje **Edited results** dla bieżącej sesji aplikacji; te wpisy nie pozostają po ponownym uruchomieniu CDMW.
 
 <a id="mesh_editor-11"></a>
 
 ### Szkice
 
-Odzyskanie szkicu wymaga powiązanego projektu i zgodnych danych źródłowych. Przechowuj razem opis projektu, manifest obszaru roboczego i zapisane generacje. Niezgodność źródła blokuje odzyskiwanie. Odzyskanie starszej generacji nie dowodzi odzyskania najnowszej edycji ani wyeksportowanego pakietu.
+- Odzyskanie szkicu wymaga powiązanego projektu i zgodnych danych źródłowych.
+
+1. Przechowuj razem opis projektu, manifest obszaru roboczego i zapisane generacje.
+
+> [!NOTE]
+> Niezgodność źródła blokuje odzyskiwanie.
+
+> [!WARNING]
+> Odzyskanie starszej generacji nie dowodzi odzyskania najnowszej edycji ani wyeksportowanego pakietu.
 
 <a id="mesh_editor-12"></a>
 
 ### Eksportuj plik siatki
 
-Do edycji w zewnętrznym programie zachowaj wyeksportowany GLB, FBX lub OBJ wraz z plikami towarzyszącymi CDMW. Dokładny powrót wymaga stabilnej tożsamości wierzchołków i stawów; modyfikatory zmieniające topologię mogą go uniemożliwić. W Blenderze zachowaj atrybuty _CDMW_VERTEX_ID dla GLB lub warstwę UV CDMW_VERTEX_ID dla FBX, eksportuj właściwe siatki i armaturę oraz uwzględnij wszystkie wpływy kości. Ustawienia dla poszczególnych formatów opisuje przewodnik wymiany edytowalnej.
+1. Do edycji w zewnętrznym programie zachowaj wyeksportowany GLB, FBX lub OBJ wraz z plikami towarzyszącymi CDMW.
+
+- Dokładny powrót wymaga stabilnej tożsamości wierzchołków i stawów; modyfikatory zmieniające topologię mogą go uniemożliwić.
+- W Blenderze zachowaj atrybuty _CDMW_VERTEX_ID dla GLB lub warstwę UV CDMW_VERTEX_ID dla FBX, eksportuj właściwe siatki i armaturę oraz uwzględnij wszystkie wpływy kości.
+
+1. **Ustawienia** dla poszczególnych formatów opisuje przewodnik wymiany edytowalnej.
 
 <a id="mesh_editor-13"></a>
 
 ### Zbuduj mod
 
-Zbuduj mod dołącza wymagane wygenerowane pliki towarzyszące. Eksport pojedynczej siatki może być niedostępny, jeśli tych plików nie da się dołączyć. Istniejące foldery wyjściowe i pliki ZIP nie są nadpisywane. Przy niepewnym wyniku sprawdź gotowe pliki przed ponowną próbą z nowym miejscem docelowym.
+**Zbuduj mod** dołącza wymagane wygenerowane pliki towarzyszące.
 
-Aby zweryfikować eksport, otwórz rzeczywiście ukończone pliki wyjściowe z ich zależnościami i porównaj znaną zmianę. Otwarcie oryginalnego wpisu archiwum lub wznowienie działającego edytora nie odczytuje wyeksportowanych bajtów. Wygląd podglądu i weryfikacja pakietu pozostają oddzielne od testów w grze.
+> [!NOTE]
+> Eksport pojedynczej siatki może być niedostępny, jeśli tych plików nie da się dołączyć.
 
-- Eksportuj plik siatki zapisuje oddzielny, przebudowany zasób. Build Mod zapisuje luźny pakiet menedżera lub pakiet grupy archiwum DMM.
+- Istniejące foldery wyjściowe i pliki ZIP nie są nadpisywane.
+- Przy niepewnym wyniku sprawdź gotowe pliki przed ponowną próbą z nowym miejscem docelowym.
+
+1. Aby zweryfikować eksport, otwórz rzeczywiście ukończone pliki wyjściowe z ich zależnościami i porównaj znaną zmianę.
+
+> [!NOTE]
+> Otwarcie oryginalnego wpisu archiwum lub wznowienie działającego edytora nie odczytuje wyeksportowanych bajtów.
+
+- Wygląd podglądu i weryfikacja pakietu pozostają oddzielne od testów w grze.
+
+- **Eksportuj plik siatki** zapisuje oddzielny, przebudowany zasób. **Build Mod** zapisuje luźny pakiet menedżera lub pakiet grupy archiwum DMM.
 - Instalacja jako nakładka wymaga sprawdzenia, potwierdzenia, zamkniętej gry i zweryfikowanego odzyskiwania. Przywróć ostatnią instalację nakładki wykorzystuje zapisany paragon.
 
-Użyj Tekstur do edycji tekstur; Wygląd włosów ma także dedykowane przekazanie do edycji DDS. Użyj Utwórz nowy przedmiot do utworzenia nowej tożsamości wyposażenia oraz Rozmieszczenie & Animacje do rozmieszczania wyposażenia.
+1. Użyj Tekstur do edycji tekstur; Wygląd włosów ma także dedykowane przekazanie do edycji DDS.
+1. Użyj **Utwórz** nowy przedmiot do utworzenia nowej tożsamości wyposażenia oraz Rozmieszczenie & Animacje do rozmieszczania wyposażenia.
 
-Mesh Editor używa wybranego języka interfejsu. Dostępność narzędzi nadal zależy od formatu źródłowego, wybranego LOD i ścieżki wyjściowej.
+Mesh Editor używa wybranego języka interfejsu.
+
+> [!NOTE]
+> Dostępność narzędzi nadal zależy od formatu źródłowego, wybranego LOD i ścieżki wyjściowej.
 
 #### Referencje
 
@@ -658,12 +957,14 @@ Mesh Editor używa wybranego języka interfejsu. Dostępność narzędzi nadal z
 **Tekstury** zachowuje te same dokumenty, warstwy, historię, zaznaczenie i powiązania z oryginalnymi DDS podczas edycji, zastępowania, zmiany kolorów i skalowania.
 
 - **Edytuj**: dodaj obrazy lub otwórz istniejący projekt, a następnie użyj edytora warstw.
-- **Wymień**: otwórz folder plików PNG/DDS edytowanych poza aplikacją, automatycznie dopasuj oryginały i zbuduj mod. Wczytaj folder ponownie odświeża zestaw; Usuń zaznaczone i Wyczyść wszystko zarządzają nim bez edytowania każdego pliku.
+- **Wymień**: otwórz folder plików PNG/DDS edytowanych poza aplikacją, automatycznie dopasuj oryginały i zbuduj mod. **Wczytaj folder ponownie** odświeża zestaw; Usuń zaznaczone i Wyczyść wszystko zarządzają nim bez edytowania każdego pliku.
 - **Pokoloruj ponownie**: dodaj folder moda lub ZIP, wybierz tekstury lub obsługiwane kolory materiałów i sprawdź szablon.
 - **Zwiększ rozdzielczość**: przeskanuj skonfigurowany katalog oryginalnych DDS lub użyj bieżących zasobów, ustaw ścieżki wyjściowe, profile, reguły i silnik, a następnie sprawdź podgląd zasad.
 - **Sprawdź i eksportuj**: wybierz eksport zmienionych obrazów, dopasowanie zamienników, pakiety zmiany koloru lub obrazy o zwiększonej rozdzielczości. Niejednoznaczne oryginały wymagają jawnego dopasowania.
 
-Zadania wsadowe przygotowują pliki i udostępniają je dopiero po sukcesie. Anulowanie lub błąd zachowuje poprzednie pliki wyjściowe. Te ścieżki eksportu nie zmieniają źródłowych modów ani archiwów gry.
+- Zadania wsadowe przygotowują pliki i udostępniają je dopiero po sukcesie.
+- Anulowanie lub błąd zachowuje poprzednie pliki wyjściowe.
+- Te ścieżki eksportu nie zmieniają źródłowych modów ani archiwów gry.
 
 <a id="texture_workflow_guides"></a>
 
@@ -685,7 +986,7 @@ Zadania wsadowe przygotowują pliki i udostępniają je dopiero po sukcesie. Anu
 
 #### Użyj profili dla folderu mieszanego
 
-1. Utwórz lub zduplikuj profile przepływu pracy dla widocznych kolorów, map technicznych do zachowania i wszelkich specjalnych potrzeb wyjściowych DDS.
+1. **Utwórz** lub zduplikuj profile przepływu pracy dla widocznych kolorów, map technicznych do zachowania i wszelkich specjalnych potrzeb wyjściowych DDS.
 1. Dodaj zasady szerokiego świata dla wspólnych rodzin przyrostków u góry.
 1. Użyj **Dopasowane pliki** aby utworzyć reguły dokładnej ścieżki dla wyjątków na dole.
 1. Otwórz **Podgląd zasad** i potwierdź ostatnią kolumnę akcji przed uruchomieniem.
@@ -696,29 +997,55 @@ Zadania wsadowe przygotowują pliki i udostępniają je dopiero po sukcesie. Anu
 
 **Tekstury > Edytuj** udostępnia warstwy, maski, zaznaczenia, blokady kanałów, pędzle, klonowanie/korektę, rozmazywanie, wyostrzanie i zmiękczanie.
 
-Przełączenie do zmiany koloru lub zwiększania rozdzielczości zachowuje te same sesje, historię, oryginalne DDS i powiązania celów. Użyj **Sprawdź i eksportuj** do zapisu DDS, PNG, projektu lub pakietu zamienników. Przekazywanie do Kreatora ikon pozostaje dostępne. Ograniczenia map technicznych nadal obowiązują.
+- Przełączenie do zmiany koloru lub zwiększania rozdzielczości zachowuje te same sesje, historię, oryginalne DDS i powiązania celów.
+
+1. Użyj **Sprawdź i eksportuj** do zapisu DDS, PNG, projektu lub pakietu zamienników.
+
+- Przekazywanie do Kreatora ikon pozostaje dostępne.
+- Ograniczenia map technicznych nadal obowiązują.
 
 <a id="replace_assistant"></a>
 
 ### Tekstury: Zastąp
 
-Otwórz **Tekstury > Zastąp**. **Otwórz folder** zastępuje wspólne zadanie tekstur plikami PNG/DDS z folderu i jego podfolderów. **Wczytaj folder ponownie** ponownie odczytuje ten folder po edycji zewnętrznej; **Dodaj pliki** dodaje pliki. Anulowane, nieudane lub puste wczytanie folderu zachowuje bieżący zestaw.
+1. Otwórz **Tekstury > Zastąp**.
 
-Zaznacz wiersze dla **Usuń wybrane**, lub użyj **Wyczyść wszystko**. Pola wyboru określają zawartość eksportu. Zamknięcie istniejących dokumentów edytora wymaga jednego potwierdzenia; pliki źródłowe i wcześniejsze pakiety pozostają nienaruszone.
+- **Otwórz folder** zastępuje wspólne zadanie tekstur plikami PNG/DDS z folderu i jego podfolderów.
+- **Wczytaj folder ponownie** ponownie odczytuje ten folder po edycji zewnętrznej; **Dodaj pliki** dodaje pliki.
+- Anulowane, nieudane lub puste wczytanie folderu zachowuje bieżący zestaw.
 
-W sekcji **Oryginały do automatycznego dopasowania**, wybierz **Archiwa gry** aby dopasować pliki we wczytanym archiwum, lub **Lokalny folder DDS** i **Wybierz folder...** aby dopasować pliki w folderze i podfolderach. Kliknij **Automatyczne dopasowanie** ponownie po dodaniu oryginałów. W **Zaznaczony plik** wierszu dostępne są **Wybierz lokalny DDS...** i **Wybierz DDS z archiwum...** do przypisania jednego oryginału do jednego zamiennika.
+1. Zaznacz wiersze dla **Usuń wybrane**, lub użyj **Wyczyść wszystko**.
 
-Wskaż brakujące lub niejednoznaczne oryginały, wybierz profil pakietu i utwórz nieskompresowany pakiet zamienników. Importowane pliki nie otwierają się w edytorze. **Otwórz w edytorze** otwiera świadomie wybraną teksturę, a jej bieżące zmiany pozostają dostępne podczas budowania pakietu.
+- Pola wyboru określają zawartość eksportu.
+- Zamknięcie istniejących dokumentów edytora wymaga jednego potwierdzenia; pliki źródłowe i wcześniejsze pakiety pozostają nienaruszone.
+
+1. W sekcji **Oryginały do automatycznego dopasowania**, wybierz **Archiwa gry** aby dopasować pliki we wczytanym archiwum, lub **Lokalny folder DDS** i **Wybierz folder...** aby dopasować pliki w folderze i podfolderach.
+
+- Kliknij **Automatyczne dopasowanie** ponownie po dodaniu oryginałów.
+- W **Zaznaczony plik** wierszu dostępne są **Wybierz lokalny DDS...** i **Wybierz DDS z archiwum...** do przypisania jednego oryginału do jednego zamiennika.
+
+Wskaż brakujące lub niejednoznaczne oryginały, wybierz profil pakietu i utwórz nieskompresowany pakiet zamienników.
+
+> [!NOTE]
+> Importowane pliki nie otwierają się w edytorze.
+
+**Otwórz w edytorze** otwiera świadomie wybraną teksturę, a jej bieżące zmiany pozostają dostępne podczas budowania pakietu.
 
 <a id="texture_recolor"></a>
 
 ### Tekstury: Pokoloruj ponownie
 
-**Tekstury > Pokoloruj ponownie** obsługuje niespakowany folder moda lub ZIP. Cele pojawiają się na wspólnej liście zasobów.
+- **Tekstury > Pokoloruj ponownie** obsługuje niespakowany folder moda lub ZIP.
+- Cele pojawiają się na wspólnej liście zasobów.
 
-Wybierz szablon i cele, sprawdź kolory na wspólnym płótnie i w razie potrzeby otwórz edytowalne tekstury w trybie edycji. Bieżące zmiany dokumentu trafiają do podglądów i eksportów zmiany koloru. Cele kolorów materiałów zachowują tożsamość plików pomocniczych.
+1. Wybierz szablon i cele, sprawdź kolory na wspólnym płótnie i w razie potrzeby otwórz edytowalne tekstury w trybie edycji.
 
-Użyj **Sprawdź i eksportuj > Pakiet zmiany koloru** aby wybrać profile menedżera i pliki wyjściowe. Źródła pozostają bez zmian; nieudane zadania zachowują poprzednie wyniki.
+- Bieżące zmiany dokumentu trafiają do podglądów i eksportów zmiany koloru.
+- Cele kolorów materiałów zachowują tożsamość plików pomocniczych.
+
+1. Użyj **Sprawdź i eksportuj > Pakiet zmiany koloru** aby wybrać profile menedżera i pliki wyjściowe.
+
+- Źródła pozostają bez zmian; nieudane zadania zachowują poprzednie wyniki.
 
 <a id="compare_review"></a>
 
@@ -731,7 +1058,9 @@ Użyj **Sprawdź i eksportuj > Pakiet zmiany koloru** aby wybrać profile mened�
 - **Pakiet zmiany koloru**: wybierz profil menedżera i miejsce zapisu dla bieżącego szablonu zmiany koloru.
 - **Pakiet o zwiększonej rozdzielczości**: sprawdź postęp przetwarzania wsadowego i ustawienia wyjściowe.
 
-Wspólne płótno oferuje widok oryginału i podzielony. Wyniki eksportu pozostają dostępne po zmianie trybu; nieudane lub anulowane zadania wsadowe zachowują wcześniejsze użyteczne pliki wyjściowe.
+- Wspólne płótno oferuje widok oryginału i podzielony.
+
+1. Wyniki eksportu pozostają dostępne po zmianie trybu; nieudane lub anulowane zadania wsadowe zachowują wcześniejsze użyteczne pliki wyjściowe.
 
 <a id="workflow_profiles"></a>
 
@@ -740,7 +1069,9 @@ Wspólne płótno oferuje widok oryginału i podzielony. Wyniki eksportu pozosta
 <details>
 <summary>Profile przepływu pracy</summary>
 
-**Profile przepływu pracy** są nazwanymi zestawami zastąpień wielokrotnego użytku. Są one przypisywane według uporządkowanych reguł i zastępują jedynie pola, które wypełnisz. Puste pola dziedziczą bieżące globalne ustawienia przepływu pracy.
+- **Profile przepływu pracy** są nazwanymi zestawami zastąpień wielokrotnego użytku.
+- Są one przypisywane według uporządkowanych reguł i zastępują jedynie pola, które wypełnisz.
+- Puste pola dziedziczą bieżące globalne ustawienia przepływu pracy.
 
 #### Wybrane pola profilu
 
@@ -756,7 +1087,8 @@ Wspólne płótno oferuje widok oryginału i podzielony. Wyniki eksportu pozosta
 - **Wysokość / przemieszczenie startera**: zachowanie pierwszej linii bazowej dla skalarnych map wysokości/przemieszczeń.
 - **Start Specular**: zachowanie pierwszej linii bazowej dla masek skalarnych typu specular.
 
-Rozruchy mają być rozsądne wartości domyślne, a nie uniwersalne „najlepsze” odpowiedzi. Jeśli naprawdę należy przebudować rodzinę plików lub skierować ją do NCNN, zduplikuj starter i utwórz bardziej agresywny wariant.
+- Rozruchy mają być rozsądne wartości domyślne, a nie uniwersalne „najlepsze” odpowiedzi.
+- Jeśli naprawdę należy przebudować rodzinę plików lub skierować ją do NCNN, zduplikuj starter i utwórz bardziej agresywny wariant.
 
 </details>
 
@@ -767,7 +1099,8 @@ Rozruchy mają być rozsądne wartości domyślne, a nie uniwersalne „najlepsz
 <details>
 <summary>Zamówione zasady</summary>
 
-**Zamówione zasady** są oceniane od góry do dołu z **ostatnie dopasowanie wygrywa**. Reguły dokładnych ścieżek i reguły glob korzystają z jednej listy.
+- **Zamówione zasady** są oceniane od góry do dołu z **ostatnie dopasowanie wygrywa**.
+- Reguły dokładnych ścieżek i reguły glob korzystają z jednej listy.
 
 #### Wybrane pola reguł
 
@@ -776,10 +1109,10 @@ Rozruchy mają być rozsądne wartości domyślne, a nie uniwersalne „najlepsz
 - **Wzór**: globalna lub dokładna ścieżka względna do dopasowania.
 - **Profil przepływu pracy**: przypisuje jeden z powyższych profili przepływu pracy wielokrotnego użytku.
 - **Semantyczny**: opcjonalna instrukcja zastąpienie semantyczne, takie jak `normal:normal` lub `height:displacement`.
-- **Profil planisty**: opcjonalne zastąpienie profilu przetwarzania, które zmienia założenia planisty, takie jak preferowana kompresja, przestrzeń kolorów i zachowanie zachowania. Zobacz [Profile planisty](https://github.com/Ratty123/CDMW-Full/wiki/Polski#workflow_planner_profiles).
+- **Profil planisty**: opcjonalne zastąpienie profilu przetwarzania, które zmienia założenia planisty, takie jak preferowana kompresja, przestrzeń kolorów i zachowanie zachowania. **Zobacz** [Profile planisty](https://github.com/Ratty123/CDMW-Full/wiki/Polski#workflow_planner_profiles).
 - **Przestrzeń kolorów**: opcjonalne zastąpienie przestrzeni kolorów na poziomie reguły.
 - **Polityka alfa**: opcjonalne zastąpienie obsługi alfa na poziomie reguły.
-- **Ścieżka Planisty**: opcjonalne zastąpienie ścieżki, które informuje planistę, którą trasę pośrednią wybrać. Zobacz [Ścieżki planisty](https://github.com/Ratty123/CDMW-Full/wiki/Polski#workflow_planner_paths).
+- **Ścieżka Planisty**: opcjonalne zastąpienie ścieżki, które informuje planistę, którą trasę pośrednią wybrać. **Zobacz** [Ścieżki planisty](https://github.com/Ratty123/CDMW-Full/wiki/Polski#workflow_planner_paths).
 
 #### Notatki autorskie
 
@@ -808,7 +1141,8 @@ Rozruchy mają być rozsądne wartości domyślne, a nie uniwersalne „najlepsz
 - **NCNN**: efektywne podsumowanie bezpośrednie-NCNN dla tego pliku.
 - **Akcja**: ostateczne zaplanowane działanie po połączeniu planisty, reguły, profilu, backendu i logiki bezpieczeństwa.
 
-**Przypisz profil** tworzy nowe reguły dokładnej ścieżki dla wybranych wierszy. Ponieważ uporządkowane reguły wygrywają w ostatnim meczu, te jednorazowe reguły przypisania są dołączane na końcu bieżącej listy reguł.
+- **Przypisz profil** tworzy nowe reguły dokładnej ścieżki dla wybranych wierszy.
+- Ponieważ uporządkowane reguły wygrywają w ostatnim meczu, te jednorazowe reguły przypisania są dołączane na końcu bieżącej listy reguł.
 
 </details>
 
@@ -819,14 +1153,16 @@ Rozruchy mają być rozsądne wartości domyślne, a nie uniwersalne „najlepsz
 <details>
 <summary>Wyjście i etapowanie DDS</summary>
 
-**Wyjście DDS** definiuje globalne domyślne ustawienia przebudowy dla plików, które nie otrzymują nadpisania profilu przepływu pracy.
+> [!NOTE]
+> **Wyjście DDS** definiuje globalne domyślne ustawienia przebudowy dla plików, które nie otrzymują nadpisania profilu przepływu pracy.
 
 - **Sformatuj**: dopasuj oryginalny DDS lub wymuś jeden obsługiwany natywny format DDS.
 - **Rozmiar**: przebudowa do rozmiaru PNG, oryginalnego rozmiaru DDS lub rozmiaru niestandardowego.
 - **Mipmapy**: zachowaj oryginalną liczbę, wygeneruj pełny łańcuch, użyj pojedynczego mipa lub wymuś niestandardową liczbę.
 - **Testowanie DDS**: po włączeniu opcji z modułem skalowania w górę aplikacja najpierw konwertuje dopasowane pliki DDS do tymczasowego katalogu głównego PNG przed uruchomieniem backendu.
 
-Profile przepływu pracy mogą je zastąpić dla każdego pliku. Dlatego też wyjście DDS należy traktować jako globalną warstwę domyślną, a nie zawsze wynik końcowy.
+- Profile przepływu pracy mogą je zastąpić dla każdego pliku.
+- Dlatego też wyjście DDS należy traktować jako globalną warstwę domyślną, a nie zawsze wynik końcowy.
 
 </details>
 
@@ -859,7 +1195,8 @@ Aplikacja obsługuje trzy tryby wysokiego poziomu w **Skalowanie**.
 <details>
 <summary>Profile planisty</summary>
 
-**Profil planisty** to profil przetwarzania niskiego poziomu używany przez planistę. Wpływa na preferowany format tekstury, przestrzeń kolorów, zasady alfa, wskazówki dotyczące mipów, dozwolone rodzaje ścieżek i zachowanie polegające na zachowaniu.
+- **Profil planisty** to profil przetwarzania niskiego poziomu używany przez planistę.
+- Wpływa na preferowany format tekstury, przestrzeń kolorów, zasady alfa, wskazówki dotyczące mipów, dozwolone rodzaje ścieżek i zachowanie polegające na zachowaniu.
 
 - `color_default`: widoczne tekstury kolorów. Preferuje obsługę kolorów obsługującą sRGB i obróbkę mipów w stylu kolorów.
 - `color_cutout_alpha`: widoczne tekstury z wycięciem alfa, w którym należy dokładniej zachować pokrycie alfa.
@@ -894,7 +1231,9 @@ W praktyce używaj profili przepływu pracy dla zachowań wsadowych skierowanych
 - **Bezpośredni Real-ESRGAN NCNN**: obsługiwana jest ścieżka kolorów widocznych. Techniczna ścieżka o wysokiej precyzji nie jest obsługiwana w bieżącej transzy, więc w przypadku wybrania tej ścieżki wygrywa zachowanie zachowania.
 - **chaiNNer**: w bieżącej transzy zaufana jest tylko ścieżka z widocznymi kolorami. Zachowanie techniczne/ścieżki o wysokiej precyzji pozostają najpierw zachowane.
 
-Używaj ostrożnie zastąpień ścieżki planisty. Wymuszanie tekstur technicznych `visible_color_png_path` jest celowo traktowany jako wybór o większym ryzyku.
+1. Używaj ostrożnie zastąpień ścieżki planisty.
+
+- Wymuszanie tekstur technicznych `visible_color_png_path` jest celowo traktowany jako wybór o większym ryzyku.
 
 </details>
 
@@ -924,7 +1263,7 @@ Używaj ostrożnie zastąpień ścieżki planisty. Wymuszanie tekstur techniczny
 
 ### Zarządzanie modami
 
-Otwórz **Narzędzia > Zarządzanie modami** bez tworzenia elementu lub przeglądania archiwów Utwórz nowy element.
+1. Otwórz **Narzędzia > Zarządzanie modami** bez tworzenia elementu lub przeglądania archiwów **Utwórz** nowy element.
 
 - **Przegląd** pokazuje stan instalacji, brakujące foldery archiwów i skróty. **Zainstalowane mody** wyświetla instalacje CDMW wraz z podglądem modeli. **Niezależne przedmioty** instaluje eksperymentalne pakiety .cditem.
 - **Przepakuj** konwertuje foldery modów lub pliki ZIP dla obsługiwanego menedżera i pokazuje wyniki na tej samej stronie.
@@ -936,7 +1275,7 @@ Otwórz **Narzędzia > Zarządzanie modami** bez tworzenia elementu lub przeglą
 
 ### Retrofit/Repackage
 
-Otwórz **Narzędzia > Zarządzanie modami > Przepakuj** aby sprawdzić i przekonwertować istniejące foldery modów lub pliki ZIP dla obsługiwanego menedżera.
+1. Otwórz **Narzędzia > Zarządzanie modami > Przepakuj** aby sprawdzić i przekonwertować istniejące foldery modów lub pliki ZIP dla obsługiwanego menedżera.
 
 - Otwórz istniejący mod, przejrzyj wykryte pliki i metadane, a następnie wybierz docelowy układ.
 - Zapisz ponownie spakowany wynik jako osobne wyjście, zamiast modyfikować dostarczone archiwa gry.
@@ -968,11 +1307,27 @@ Zalecana praktyka: wbuduj w folder z recenzjami, sprawdź w Compare lub zewnętr
 
 ## Niezależne przedmioty
 
-Nazwa i opis widoczne dla gracza określają to, co zobaczy. Automatyczne identyfikatory techniczne unikają znanych kolizji; Instrukcja to opcja zaawansowana. Zmiana nazwy folderu moda zmienia metadane pakietu, a nie tożsamość przedmiotu. Aktualizacja istniejącego niezależnego pakietu wymaga jawnego zachowania tożsamości wybranego pakietu.
+1. Nazwa i opis widoczne dla gracza określają to, co zobaczy.
 
-Dodaj do istniejącego moda celowo rozszerza wybrany pakiet. Dołącz zamontowane przedmioty do nowego moda kopiuje obsługiwane przedmioty z zainstalowanych nakładek do osobnego pakietu. Sprawdź wszystkie dołączone przedmioty i archiwa oraz postępuj zgodnie z wygenerowanymi instrukcjami zastępowania i wycofywania zmian, zamiast jednocześnie włączać pakiety źródłowe i połączony.
+- Automatyczne identyfikatory techniczne unikają znanych kolizji; Instrukcja to opcja zaawansowana.
+- Zmiana nazwy folderu moda zmienia metadane pakietu, a nie tożsamość przedmiotu.
+- Aktualizacja istniejącego niezależnego pakietu wymaga jawnego zachowania tożsamości wybranego pakietu.
 
-Independent item package zapisuje przenośny pakiet autorski .cditem, a nie archiwum gry. Dodaj go w Zarządzanie modami, sprawdź Zastosuj zmiany i użyj udokumentowanej eksperymentalnej metody uruchamiania. Instalacja fizyczna jest osobnym działaniem zaawansowanym. Nierozstrzygnięte konflikty własności, brakujące zależności i nieobsługiwane moduły pozostają blokowane.
+1. **Dodaj do istniejącego moda** celowo rozszerza wybrany pakiet.
+
+- **Dołącz zamontowane przedmioty do nowego moda** kopiuje obsługiwane przedmioty z zainstalowanych nakładek do osobnego pakietu.
+
+1. Sprawdź wszystkie dołączone przedmioty i archiwa oraz postępuj zgodnie z wygenerowanymi instrukcjami zastępowania i wycofywania zmian, zamiast jednocześnie włączać pakiety źródłowe i połączony.
+
+**Independent item package** zapisuje przenośny pakiet autorski .cditem, a nie archiwum gry.
+
+> [!WARNING]
+> Dodaj go w Zarządzanie modami, sprawdź **Zastosuj zmiany** i użyj udokumentowanej eksperymentalnej metody uruchamiania.
+
+Instalacja fizyczna jest osobnym działaniem zaawansowanym.
+
+> [!NOTE]
+> Nierozstrzygnięte konflikty własności, brakujące zależności i nieobsługiwane moduły pozostają blokowane.
 
 #### Referencje
 
@@ -1000,9 +1355,12 @@ Independent item package zapisuje przenośny pakiet autorski .cditem, a nie arch
 
 ### Tłumaczenia
 
-**Tłumaczenia** to obszar roboczy tekstu gry dla przeszukiwalnego `.paloc` tabele. Utrzymuje jeden język roboczy i jeden opcjonalny język referencyjny w widoku, podczas gdy edycje pozostają oddzielne do momentu eksportu.
+- **Tłumaczenia** to obszar roboczy tekstu gry dla przeszukiwalnego `.paloc` tabele.
+- Utrzymuje jeden język roboczy i jeden opcjonalny język referencyjny w widoku, podczas gdy edycje pozostają oddzielne do momentu eksportu.
 
-Otwórz istniejące pliki .paloc bez instalacji gry lub użyj skonfigurowanego folderu gry, aby wczytać bieżące tabele językowe. Eksport zachowuje oryginalną ścieżkę każdej tabeli w archiwum, a w razie błędu pozostawia istniejący pakiet.
+1. Otwórz istniejące pliki .paloc bez instalacji gry lub użyj skonfigurowanego folderu gry, aby wczytać bieżące tabele językowe.
+
+- Eksport zachowuje oryginalną ścieżkę każdej tabeli w archiwum, a w razie błędu pozostawia istniejący pakiet.
 
 - Wybierz język i opcjonalne odniesienia, załaduj je, a następnie wyszukaj klucze i tekst lub filtruj według grupy.
 - Kliknij dwukrotnie kolumnę Tekst, aby edytować. Podświetlanie, podpowiedzi tekstowe, **Przywróć linię**, **Tylko edytowane**, i **Zresetuj wszystko** aby zachować jednoznaczny zestaw zmian.
@@ -1085,15 +1443,16 @@ Otwórz istniejące pliki .paloc bez instalacji gry lub użyj skonfigurowanego f
 
 ### Profil i ustawienia
 
-**Profil > Eksportuj profil** zapisuje zarówno konfigurację przepływu pracy, jak i pełną migawkę ustawień. Bieżące profile obejmują ścieżki, reguły/profile przepływu pracy, metadane pakietu modów, bieżące elementy sterujące przeglądarki archiwum, wygląd, język, przywracanie po uruchomieniu, wydajność, preferencje pamięci podręcznej archiwum/indeksowania, elementy sterujące grafiką podglądu 3D, opcje zastępowania tekstur, preferencje pędzli/narzędzi Edytora tekstur, monity dotyczące bezpieczeństwa i zapisaną geometrię okna.
+- **Profil > Eksportuj profil** zapisuje zarówno konfigurację przepływu pracy, jak i pełną migawkę ustawień.
+- Bieżące profile obejmują ścieżki, reguły/profile przepływu pracy, metadane pakietu modów, bieżące elementy sterujące przeglądarki archiwum, wygląd, język, przywracanie po uruchomieniu, wydajność, preferencje pamięci podręcznej archiwum/indeksowania, elementy sterujące grafiką podglądu 3D, opcje zastępowania tekstur, preferencje pędzli/narzędzi Edytora tekstur, monity dotyczące bezpieczeństwa i zapisaną geometrię okna.
 
 - Profil aplikacji to jedna migawka całej aplikacji, a nie oddzielny profil na każdą kartę. Zawiera preferencje poszczególnych narzędzi i odłączony układ okien w jednym pliku profilu.
-- **Importuj profil** najpierw przywraca konfigurację przepływu pracy, a następnie ponownie ładuje zapisane ustawienia aplikacji do aktywnych elementów sterujących Ustawienia, Zamiennik tekstur i Edytor tekstur.
-- Import odrzuca plik, który nie zawiera pól konfiguracyjnych ani migawki ustawień, zamiast go zaakceptować i po cichu zresetować konfigurację do ustawień domyślnych. Profil, którego migawka ustawień jest pusta, pozostawia zapisane ustawienia w spokoju, zamiast je usuwać.
+- **Importuj profil** najpierw przywraca konfigurację przepływu pracy, a następnie ponownie ładuje zapisane ustawienia aplikacji do aktywnych elementów sterujących **Ustawienia**, Zamiennik tekstur i Edytor tekstur.
+- **Import** odrzuca plik, który nie zawiera pól konfiguracyjnych ani migawki ustawień, zamiast go zaakceptować i po cichu zresetować konfigurację do ustawień domyślnych. Profil, którego migawka ustawień jest pusta, pozostawia zapisane ustawienia w spokoju, zamiast je usuwać.
 - Profile nie zapisują otwartych archiwów, aktywnych dokumentów ani sesji projektów w poszczególnych zakładkach.
 - **Eksportuj diagnostykę** zawiera ten sam ładunek profilu oraz logi, podsumowania pamięci podręcznej, analizę łańcucha, kontekst awarii, jeśli jest dostępny, podsumowanie problemu gotowe do wklejenia, plik README, licencję i uwagi stron trzecich. Raporty pozostają lokalne, dopóki ich nie wyeksportujesz i nie udostępnisz.
 
-Ustawienia mają pięć stron na liście po lewej: **Konfiguracja**, **Ogólne**, **Ścieżki**, **Wydajność**, i **Wygląd**.
+**Ustawienia** mają pięć stron na liście po lewej: **Konfiguracja**, **Ogólne**, **Ścieżki**, **Wydajność**, i **Wygląd**.
 
 - **Ustawienia / Konfiguracja** zawiera inicjalizację obszaru roboczego, wykrywanie narzędzi zewnętrznych oraz stan pomocników tworzenia zasobów.
 - **Ustawienia / Ogólne** łączy automatyczne ładowanie archiwów, preferencje pamięci podręcznej, przywracanie ostatniej karty, potwierdzenia czyszczenia, kontekst diagnostyczny, szczegółowe dzienniki Przeglądarki archiwum oraz bezpośredni import i eksport profili. Po uruchomieniu filtry archiwum są neutralne.
@@ -1101,13 +1460,15 @@ Ustawienia mają pięć stron na liście po lewej: **Konfiguracja**, **Ogólne**
 - **Ustawienia / Wydajność** kontroluje wstępne ustawienia obciążenia, grupowanie list archiwów/natywne użycie pomocy, opcjonalne indeksowanie plików powiązanych DDS, buforowanie podglądu i buforowanie pakietów podglądu.
 - **Ustawienia / Wygląd** steruje układem, wspólnym motywem, zapamiętywaniem rozmiarów paneli, wszystkimi 14 wbudowanymi językami aplikacji i importowanymi plikami językowymi, czcionkami, gęstością, kolorami dziennika i podglądu oraz domyślnymi ustawieniami grafiki 3D. **Ustawienia podglądu...** otwiera istniejące pełne okno ustawień podglądu i używa tych samych aktywnych elementów sterujących oraz zapisanych wartości.
 
-Eksport języka zapisuje plik JSON z angielskimi kluczami i przetłumaczonymi wartościami. Zachowaj klucze bez zmian, edytuj tylko wartości, a następnie zaimportuj plik z Ustawienia / Wygląd.
+- Eksport języka zapisuje plik JSON z angielskimi kluczami i przetłumaczonymi wartościami.
+
+1. Zachowaj klucze bez zmian, edytuj tylko wartości, a następnie zaimportuj plik z **Ustawienia** / Wygląd.
 
 <a id="window_layout"></a>
 
 ### Okno i układ
 
-Wybierz układ kompaktowy lub klasyczny w Ustawienia > Wygląd > Układ, a następnie uruchom ponownie.
+1. Wybierz układ kompaktowy lub klasyczny w **Ustawienia** > Wygląd > Układ, a następnie uruchom ponownie.
 
 Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
@@ -1131,7 +1492,10 @@ Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
 ### Report a Problem
 
-Report a Problem znajduje się pod Wesprzyj mnie na pasku bocznym i także w Pomoc. Podaj zainstalowaną wersję, dokładną czynność, kroki odtworzenia, oczekiwany i rzeczywisty wynik oraz istotną konfigurację gry lub menedżera. Przygotuj i sprawdź szkic diagnostyczny oraz zrzuty przed wysłaniem. Raporty trafiają do osobnej prywatnej skrzynki; zachowaj prywatność odnośników do materiałów dowodowych.
+- **Report a Problem** znajduje się pod Wesprzyj mnie na pasku bocznym i także w Pomoc.
+- Podaj zainstalowaną wersję, dokładną czynność, kroki odtworzenia, oczekiwany i rzeczywisty wynik oraz istotną konfigurację gry lub menedżera.
+- Przygotuj i sprawdź szkic diagnostyczny oraz zrzuty przed wysłaniem.
+- Raporty trafiają do osobnej prywatnej skrzynki; zachowaj prywatność odnośników do materiałów dowodowych.
 
 #### Referencje
 
@@ -1148,11 +1512,26 @@ Report a Problem znajduje się pod Wesprzyj mnie na pasku bocznym i także w Pom
 
 <a id="contributing"></a>
 
-Wymagania programistyczne i zasady zgłaszania opisuje przewodnik współtworzenia w repozytorium. Opisz zadanie, oczekiwany wynik i odtwarzalny przykład. Ogranicz zmiany kodu do tematu i uruchom kontrole dotyczące zmienionego zachowania. Osobno raportuj kontrole źródeł, pakietu, podglądu i gry.
+1. Wymagania programistyczne i zasady zgłaszania opisuje przewodnik współtworzenia w repozytorium.
 
-Aktualizuj Wiki GitHub i dokumentację Pomocy przy zmianach procesów, elementów sterowania, obsługiwanych wyników lub ograniczeń. Utrzymuj zgodność wszystkich 14 języków interfejsu. Wspólne źródło dokumentacji i katalogi tłumaczeń zasilają obie wersje; wyeksportuj i sprawdź Wiki przed publikacją.
+- Opisz zadanie, oczekiwany wynik i odtwarzalny przykład.
 
-Szczegółowe ustalenia dotyczące formatów przechowuj w publicznym dokumencie badawczym, a dokładne kontrakty w dokumentacji odpowiedzialnej funkcji. Nie dodawaj zasobów gry, wypakowanych archiwów, prywatnej diagnostyki ani wyników kompilacji do zmian. Wrażliwe zgłoszenia podlegają polityce bezpieczeństwa.
+1. Ogranicz zmiany kodu do tematu i uruchom kontrole dotyczące zmienionego zachowania.
+
+- Osobno raportuj kontrole źródeł, pakietu, podglądu i gry.
+
+- Aktualizuj Wiki GitHub i dokumentację Pomocy przy zmianach procesów, elementów sterowania, obsługiwanych wyników lub ograniczeń.
+
+1. Utrzymuj zgodność wszystkich 14 języków interfejsu.
+
+- Wspólne źródło dokumentacji i katalogi tłumaczeń zasilają obie wersje; wyeksportuj i sprawdź Wiki przed publikacją.
+
+1. Szczegółowe ustalenia dotyczące formatów przechowuj w publicznym dokumencie badawczym, a dokładne kontrakty w dokumentacji odpowiedzialnej funkcji.
+
+> [!NOTE]
+> Nie dodawaj zasobów gry, wypakowanych archiwów, prywatnej diagnostyki ani wyników kompilacji do zmian.
+
+- Wrażliwe zgłoszenia podlegają polityce bezpieczeństwa.
 
 - [Współtworzenie](https://github.com/Ratty123/CDMW-Full/blob/main/CONTRIBUTING.md)
 - [Kompilacja ze źródeł](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#build-from-source)

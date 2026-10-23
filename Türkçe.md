@@ -61,16 +61,19 @@
 | Oluşturma | [Mesh Düzenleyici](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#mesh_editor), [Yerleştirme ve Animasyonlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#placement_studio), ve [Dokular](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#workflow_overview) |
 | Yardımcı Araçlar | [Mod yönetimi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#mod_management) (dahil [Yeniden paketle](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#mod_package_retrofit)), [Format Gezgini](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#format_explorer), [Çeviriler](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#translation_studio), [Araştırma](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#research), ve [Metin Arama](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#text_search) |
 
-İlk çalıştırmada, [İlk Çalıştırma Kontrol Listesi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#first_run_checklist). Kompakt Çalışma Alanı ilk çalıştırma düzenidir; kaydedilmiş Kompakt veya Klasik seçimi geçerliliğini korur.
+- İlk çalıştırmada, [İlk Çalıştırma Kontrol Listesi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#first_run_checklist).
+- Kompakt Çalışma Alanı ilk çalıştırma düzenidir; kaydedilmiş Kompakt veya Klasik seçimi geçerliliğini korur.
 
 > [!NOTE]
-> Belgeler, açıkladıkları kaynak derlemeyi izler. Yayımlanan sürümler ile geliştirme derlemeleri farklı olabilir; denetimler veya çıktı seçenekleri kurulu sürümünüzden farklıysa sürüm notlarını kontrol edin.
+> - Belgeler, açıkladıkları kaynak derlemeyi izler.
+> - Yayımlanan sürümler ile geliştirme derlemeleri farklı olabilir; denetimler veya çıktı seçenekleri kurulu sürümünüzden farklıysa sürüm notlarını kontrol edin.
 
 <a id="safety"></a>
 
 ### Güvenlik Modeli
 
-DDS dosyalarının çoğu sıradan resimler değil, veri dokuları olduğundan uygulama tutucudur. Donuk, düz, gürültülü veya kanallarla dolu görünen bir doku normaller, maskeler, vektörler, yükseklik veya malzeme tepki verilerini taşıyor olabilir.
+- DDS dosyalarının çoğu sıradan resimler değil, veri dokuları olduğundan uygulama tutucudur.
+- Donuk, düz, gürültülü veya kanallarla dolu görünen bir doku normaller, maskeler, vektörler, yükseklik veya malzeme tepki verilerini taşıyor olabilir.
 
 - **Doku Politikası** ve otomatik kurallar, riskli teknik haritaları genel görünür PNG/upscale işlemlerinden uzak tutmaya çalışır.
 - **Planlayıcı profilleri** ve **planlayıcı yolları** dosya ailesini bildiğinizde bu varsayımları değiştirmek için kullanılan gelişmiş kontrollerdir.
@@ -136,16 +139,16 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](h
 
 | İsim | Yol |
 |---|---|
-| [Arşivlere Göz At](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-archive-browser) | Varlıklar > Arşivlere Göz At |
-| [Yeni Öğe Oluştur](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-create-new-item) | Varlıklar > Yeni Öğe Oluştur |
+| [Arşivlere Göz At](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-archive-browser) | Varlıklar > Arşivlere Göz **At** |
+| [Yeni Öğe Oluştur](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-create-new-item) | Varlıklar > Yeni Öğe **Oluştur** |
 | [Model Kitaplığı](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-model-library) | Varlıklar > Model Kitaplığı |
 | [Öğe Simgeleri](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-item-icons) | Varlıklar > Öğe Simgeleri |
 | [Mesh Düzenleyici](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mesh-editor) | Oluşturma > Mesh Düzenleyici |
 | [Yerleştirme ve Animasyonlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-placement-and-animations) | Oluşturma > Yerleştirme ve Animasyonlar |
 | [Dokular](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-textures) | Oluşturma > Dokular |
-| [Mod yönetimi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mod-management) | Yardımcı Araçlar > Mod yönetimi |
+| [Mod yönetimi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mod-management) | Yardımcı Araçlar > **Mod** yönetimi |
 | [Dosya Biçimlerini İncele](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-formats-and-research) | Yardımcı Araçlar > Dosya Biçimlerini İncele |
-| [Çevirileri Düzenle](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-translations-and-text-search) | Yardımcı Araçlar > Çevirileri Düzenle |
+| [Çevirileri Düzenle](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-translations-and-text-search) | Yardımcı Araçlar > Çevirileri **Düzenle** |
 | [Varlık Araştırması](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-formats-and-research) | Yardımcı Araçlar > Varlık Araştırması |
 | [Dosya Metninde Ara](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-translations-and-text-search) | Yardımcı Araçlar > Dosya Metninde Ara |
 
@@ -179,21 +182,52 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](h
 
 <a id="faq"></a>
 
-**DDS dönüştürücü yüklemem gerekiyor mu?** Hayır. CDMW paketleri **cd-texture-dx.exe** geri gönderin ve bunu tüm DDS önizleme ve yeniden oluşturma iş akışları için kullanın.
+##### DDS dönüştürücü yüklemem gerekiyor mu?
 
-**Her dokuyu yükseltmeli miyim?** Hayır. Görünür renk, kullanıcı arayüzü veya yayıcı dokularla başlayın. Aileyi tanımadığınız sürece normaller, paketlenmiş maskeler, vektörler, yükseklik haritaları ve yer değiştirme haritaları genellikle öncelikli olarak korunmalıdır.
+- Hayır.
+- CDMW paketleri **cd-texture-dx.exe** geri gönderin ve bunu tüm DDS önizleme ve yeniden oluşturma iş akışları için kullanın.
 
-**Doku Değiştirici'yi ne zaman kullanmalıyım?** Bir defaya mahsus düzenlenen PNG/DDS değişimleri için bunu kullanın. Gevşek bir DDS ağacını toplu olarak yeniden oluşturmak veya toplu olarak ölçeklendirmek için Doku İş Akışı'nı kullanın.
+##### Her dokuyu yükseltmeli miyim?
 
-**En güvenli ilk arka uç nedir?** Kullanın **Devre dışı** ilk olarak yolları ve DDS yeniden oluşturma davranışını kanıtlamak için. Daha sonra ilk olarak doğrudan **Real-ESRGAN NCNN** veya iyi olduğu bilinen **chaiNNer** küçük bir alt kümedeki zincir.
+- Hayır.
 
-**Çıktı parlaklığı veya ayrıntı neden değişti?** Yükseltilmiş modeller ve düzeltme modları luma, kontrast, alfa veya ayrıntıyı değiştirebilir. Orijinalle karşılaştırın, farklı bir modeli test edin, agresif ayarları azaltın veya görünür dokular için Kaynak Eşleştirme düzeltmesini deneyin.
+1. Görünür renk, kullanıcı arayüzü veya yayıcı dokularla başlayın.
 
-**Uygulama yaması doğrudan arşivlenebilir mi?** Yalnızca desteklenen iş akışları için. Sıradan tarama, önizleme ve çıkartma salt okunurdur; yama eylemleri açık onay gerektirir ve uygulandığı yerde yedekleme/geri yükleme desteğini kullanır.
+- Aileyi tanımadığınız sürece normaller, paketlenmiş maskeler, vektörler, yükseklik haritaları ve yer değiştirme haritaları genellikle öncelikli olarak korunmalıdır.
 
-**Ayarlar nerede saklanır?** Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ödemesinin yanında saklanır. Bkz. [Ayarlar, Dosyalar ve Bağımlılıklar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#profile_settings).
+##### Doku Değiştirici'yi ne zaman kullanmalıyım?
 
-**Arama neden konumu bulamıyor?** Özellik adlarını, sekme adlarını, dosya türlerini, alan etiketlerini veya aşağıdaki gibi belirtileri deneyin `yerel DDS`, `Parlaklık`, `Normal`, `arşiv`, `profil`veya `moda hazır`.
+1. Bir defaya mahsus düzenlenen PNG/DDS değişimleri için bunu kullanın.
+1. Gevşek bir DDS ağacını toplu olarak yeniden oluşturmak veya toplu olarak ölçeklendirmek için Doku İş Akışı'nı kullanın.
+
+##### En güvenli ilk arka uç nedir?
+
+1. Kullanın **Devre dışı** ilk olarak yolları ve DDS yeniden oluşturma davranışını kanıtlamak için.
+
+- Daha sonra ilk olarak doğrudan **Real-ESRGAN NCNN** veya iyi olduğu bilinen **chaiNNer** küçük bir alt kümedeki zincir.
+
+##### Çıktı parlaklığı veya ayrıntı neden değişti?
+
+- Yükseltilmiş modeller ve düzeltme modları luma, kontrast, alfa veya ayrıntıyı değiştirebilir.
+
+1. Orijinalle karşılaştırın, farklı bir modeli test edin, agresif ayarları azaltın veya görünür dokular için Kaynak Eşleştirme düzeltmesini deneyin.
+
+##### Uygulama yaması doğrudan arşivlenebilir mi?
+
+Yalnızca desteklenen iş akışları için.
+
+> [!NOTE]
+> Sıradan tarama, önizleme ve çıkartma salt okunurdur; yama eylemleri açık onay gerektirir ve uygulandığı yerde yedekleme/geri yükleme desteğini kullanır.
+
+##### Ayarlar nerede saklanır?
+
+- Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ödemesinin yanında saklanır.
+- Bkz.
+- [Ayarlar, Dosyalar ve Bağımlılıklar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#profile_settings).
+
+##### Arama neden konumu bulamıyor?
+
+Özellik adlarını, sekme adlarını, dosya türlerini, alan etiketlerini veya aşağıdaki gibi belirtileri deneyin `yerel DDS`, `Parlaklık`, `Normal`, `arşiv`, `profil`veya `moda hazır`.
 
 [↑ İçerik](#contents)
 
@@ -215,14 +249,17 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](h
 
 ### Arşiv Tarayıcısı
 
-**Arşiv Tarayıcısı** Crimson Desert paket verileri için uygulama içi inceleme yüzeyidir. Arşivlere düz veya ağaç görünümünde göz atabilir, desteklenen birçok formatın ön izlemesini doğrudan yapabilir, dosyaları çıkarabilir ve desteklenen iş akışları için oyun arşivlerine yama yapabilir veya onay ve yedekleme desteğiyle moda hazır gevşek çıktılar yazabilir.
+- **Arşiv Tarayıcısı** Crimson Desert paket verileri için uygulama içi inceleme yüzeyidir.
+- Arşivlere düz veya ağaç görünümünde göz atabilir, desteklenen birçok formatın ön izlemesini doğrudan yapabilir, dosyaları çıkarabilir ve desteklenen iş akışları için oyun arşivlerine yama yapabilir veya onay ve yedekleme desteğiyle moda hazır gevşek çıktılar yazabilir.
 
 > [!WARNING]
-> **İlk tarama notu:** ayarla **Ayarlar > Yollar > Arşiv Konumları > Oyun / Paket** test edin. İsteğe bağlı genel sepet indeksleme uzun zaman alabilir çünkü ters doku bağlantıları oluşturmak için birçok malzeme sepetini okur. Etkinleştirirseniz tamamlanmasına izin verin; çalışan sayısı ve önbellek davranışı **Ayarlar > Performans**.
+> - **İlk tarama notu:** ayarla **Ayarlar > Yollar > Arşiv Konumları > Oyun / Paket** test edin.
+> - İsteğe bağlı genel sepet indeksleme uzun zaman alabilir çünkü ters doku bağlantıları oluşturmak için birçok malzeme sepetini okur.
+> - Etkinleştirirseniz tamamlanmasına izin verin; çalışan sayısı ve önbellek davranışı **Ayarlar > Performans**.
 
 | Alan | Ne işe yarar | Tipik eylemler |
 | --- | --- | --- |
-| Dosyaları Arşivle | Paket girişlerinin göz atılabilir dizini. | Filtreleyin, sütunları sıralayın, sütunları yeniden boyutlandırın, Düz/Klasörler/Kategoriler arasında geçiş yapın, seçin dosya veya klasörleri açın ve okuyun **Eyalet** etkin mod/orijinal/gölgeli kopya durumu için sütun. |
+| Dosyaları Arşivle | Paket girişlerinin göz atılabilir dizini. | Filtreleyin, sütunları sıralayın, sütunları yeniden boyutlandırın, **Düz**/Klasörler/Kategoriler arasında geçiş yapın, seçin dosya veya klasörleri açın ve okuyun **Eyalet** etkin mod/orijinal/gölgeli kopya durumu için sütun. |
 | Önizleme | Seçilen varlığa hızlı bakış. | Resimleri, renk kodlu metni/XML/HKX özetlerini, ikili özetleri, ses/videoyu, 3D modelleri ve sepetten türetilmiş materyal bağlamı. |
 | Varlık Ailesi | Seçilen varlık için isteğe bağlı bağlantı haritası. | Tıklayın **Varlık Ailesi** dokular, malzeme sepetleri, iskeletler, animasyonlar, meta veriler, paketlerden oluşan ilişki listesini yüklemek veya gizlemek için, başlangıç önizleme genişliğini azaltmadan çözünürlük durumu ve kullanım sayıları. |
 | Ayrıntılar | Yapılandırılmış meta veriler ve tanılama. | Boyutları, sıkıştırmayı, paket etiketlerini, dizeleri, içe aktarma özetlerini, önizleme teşhislerini ve uyarıları kontrol edin. |
@@ -242,7 +279,8 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](h
 - Burada düzenlemeden DDS girdilerini inceleyin ve çıkarın, desteklenen ses girdilerini yamalayın ve desteklenen doku dışı yama işlemleriyle oluşturulan yedekleri geri yükleyin.
 - Düzenleme, renk değiştirme, çözünürlük artırma ve değiştirme incelemesi için Dokular’ı kullanın.
 
-Her arşiv biçimi düzenlenemez. Göz atma ve önizleme desteği, yama desteğinden daha kapsamlıdır; bu nedenle, seçilen giriş için şu anda nelerin mevcut olduğunu görmek için önizlemenin yanındaki görünür eylemleri kullanın.
+- Her arşiv biçimi düzenlenemez.
+- Göz atma ve önizleme desteği, yama desteğinden daha kapsamlıdır; bu nedenle, seçilen giriş için şu anda nelerin mevcut olduğunu görmek için önizlemenin yanındaki görünür eylemleri kullanın.
 
 <a id="archive_guides"></a>
 
@@ -255,7 +293,9 @@ Her arşiv biçimi düzenlenemez. Göz atma ve önizleme desteği, yama desteği
 1. Geniş arama yaparken düz görünümü, klasörleri takip ederken ağaç görünümünü kullanın.
 
 > [!NOTE]
-> **Bir şeyleri hızlı bir şekilde bulma:** öğe adı dizini mevcut olduğunda ana arama yolları, temel adları ve bağlı öğe/yerelleştirme takma adlarını kontrol eder. **Öğe Adı** mevcut olduğunda doğrudan ItemInfo/modele-yerelleştirme karma adını gösterir, aksi takdirde en iyi ilgili model ailesi, simge, doku veya sepet adını gösterir. Adın tam mı yoksa türetilmiş mi olduğunu görmek için hücrenin üzerine gelin; Çıkarılan ad, seçilen dosyanın o öğe olduğunun kanıtı değil, gezinme kanıtıdır.
+> - **Bir şeyleri hızlı bir şekilde bulma:** öğe adı dizini mevcut olduğunda ana arama yolları, temel adları ve bağlı öğe/yerelleştirme takma adlarını kontrol eder.
+> - **Öğe Adı** mevcut olduğunda doğrudan ItemInfo/modele-yerelleştirme karma adını gösterir, aksi takdirde en iyi ilgili model ailesi, simge, doku veya sepet adını gösterir.
+> - Adın tam mı yoksa türetilmiş mi olduğunu görmek için hücrenin üzerine gelin; Çıkarılan ad, seçilen dosyanın o öğe olduğunun kanıtı değil, gezinme kanıtıdır.
 
 #### Yararlı dosyalar bulun
 
@@ -266,11 +306,22 @@ Her arşiv biçimi düzenlenemez. Göz atma ve önizleme desteği, yama desteği
 
 #### Gövde ve yüz bulma
 
-Taramadan sonra açın **Gövde ve Yüz Bulucu**. Seçin **Gövdeler** veya **Yüzler**, ardından **Benzersiz varlıklar** veya **Görünüm çeşitleri**. Ad, kimlik veya yol arayın; bileşen, aile ve çözümleme filtreleriyle sonuçları daraltın.
+- Taramadan sonra açın **Gövde ve Yüz Bulucu**.
 
-**Kullananlar / Bileşenler** paylaşılan ağları ve görünümleri birbirine bağlar. **Tam dosyaları göster** veya **İlgili dosyaları göster** seçimi çıkarma veya dışa aktarma için Arşiv Tarayıcısı'na gönderir. Küçük resimler gezinirken yüklenir.
+1. Seçin **Gövdeler** veya **Yüzler**, ardından **Benzersiz varlıklar** veya **Görünüm çeşitleri**.
 
-**Temel görünüm** desteklenen bağlamı uygular; tüm özelleştirmeler yeniden oluşturulmaz. **Dokular kullanılamıyor** yalnızca geometri önizlemesini belirtir. Gömülü yüzler kendi gövdelerini kullanır; çözümlenemeyen modeller kaynak kanıtlarıyla listelenir. Arşivleri yeniledikten sonra bulucuyu yeniden açın.
+- Ad, kimlik veya yol arayın; bileşen, aile ve çözümleme filtreleriyle sonuçları daraltın.
+
+- **Kullananlar / Bileşenler** paylaşılan ağları ve görünümleri birbirine bağlar.
+- **Tam dosyaları göster** veya **İlgili dosyaları göster** seçimi çıkarma veya dışa aktarma için Arşiv Tarayıcısı'na gönderir.
+- Küçük resimler gezinirken yüklenir.
+
+- **Temel görünüm** desteklenen bağlamı uygular; tüm özelleştirmeler yeniden oluşturulmaz.
+- **Dokular kullanılamıyor** yalnızca geometri önizlemesini belirtir.
+- Gömülü yüzler kendi gövdelerini kullanır; çözümlenemeyen modeller kaynak kanıtlarıyla listelenir.
+
+> [!NOTE]
+> Arşivleri yeniledikten sonra bulucuyu yeniden açın.
 
 | Hedef | Kullanın | Notlar |
 | --- | --- | --- |
@@ -278,7 +329,7 @@ Taramadan sonra açın **Gövde ve Yüz Bulucu**. Seçin **Gövdeler** veya **Y�
 | Hangi kopyanın etkin olduğunu söyleyin | Salt okunur **Eyalet** sütun. | **Aktif mod** şu anda orijinal üzerinden kazanan yedek veridir; **Gölgeli orijinal** veya **Gölgeli mod** aynı sanal yola sahip başka bir satırın önceliğe sahip olduğu anlamına gelir. |
 | Bir model tarafından kullanılan dokuları bulun | Modeli seçip tıklayın **Varlık Ailesi**. | Çözüldü, uygulamanın bir arşiv girişi bulduğu anlamına gelir; kısmi, meta verilerin mevcut olduğu ancak bazı doku kod çözme veya arşiv verilerinin eksik olduğu anlamına gelir. |
 | Ekipman yerleşimini gözden geçirin | Açık **Yerleştirme ve Animasyonlar**. | Hedefi ve değiştirmeyi hazırlayın, yerleşimlerini ve animasyonlarını karşılaştırın, ardından dışa aktarmadan önce dosyaların tamamını inceleyin. |
-| Maddi değerleri bulun | Gevşek `.pac_xml`, `.pam_xml`, `.pamlod_xml`veya `.pami` yardımcı öğeler. | Ek dosyayı ve Varlık Ailesini salt okunur bağlam olarak inceleyin. Mesh Düzenleyici, malzeme bağımlılıkları kayıtlı olan desteklenen parçalar için deneysel Parıltı, Yarı Saydamlık ve Gölgelendirici deneyleri sunar. |
+| Maddi değerleri bulun | Gevşek `.pac_xml`, `.pam_xml`, `.pamlod_xml`veya `.pami` yardımcı öğeler. | Ek dosyayı ve Varlık Ailesini salt okunur bağlam olarak inceleyin. Mesh Düzenleyici, malzeme bağımlılıkları kayıtlı olan desteklenen parçalar için deneysel **Parıltı**, Yarı Saydamlık ve **Gölgelendirici deneyleri** sunar. |
 | Seçilen bir dosyayı anlayın | Açık **Ayrıntılar**. | Ayrıntılar arasında paket, ham/depolanmış boyut, sıkıştırma, ön izleme tanılamaları, okunabilirlik bulunur dizeler ve içe aktarma özetleri. |
 
 #### Modlanmış kopyalar ve etkin satırlar
@@ -293,7 +344,8 @@ Taramadan sonra açın **Gövde ve Yüz Bulucu**. Seçin **Gövdeler** veya **Y�
 - **Tümünü Dışa Aktar** 'de yaşar veya filtrenin tam olarak beklediğinizle eşleştiğini doğruladıktan sonra filtrelenmiş çıkarma kullanışlıdır.
 - Gerektiğinde desteklenen DDS/görüntüleri çıkarın, ardından özel doku aracını doğrudan açın. Arşiv Tarayıcısı, doku işlemeyi normal işlem yüzeyinin dışında tutar.
 
-Arşiv yaması kasıtlı olarak normal taramadan ayrıdır. Yama eylemleri yalnızca desteklenen biçimler için görünür ve açık onayın yanı sıra mümkün olduğunda yedekleme/geri yüklemeyi kullanır.
+- Arşiv yaması kasıtlı olarak normal taramadan ayrıdır.
+- Yama eylemleri yalnızca desteklenen biçimler için görünür ve açık onayın yanı sıra mümkün olduğunda yedekleme/geri yüklemeyi kullanır.
 
 #### Referanslar
 
@@ -331,78 +383,179 @@ Arşiv yaması kasıtlı olarak normal taramadan ayrıdır. Yama eylemleri yaln�
 1. **İstatistikler ve Fiyatlar**: ham oyun değerlerini şablonla karşılaştırın. Gelişmiş istatistik düzenlemeleri deneysel olmaya devam ediyor.
 1. **Efektler ve avantajlar**: oynanış avantajlarını görsel efektlerden ayrı olarak seçin. Dört avantaj varsayılan sınırdır; beşten sekize kadar deneysel mod gerektirir. Planlamadan önce aşamalı efekt yerleşimi uygulayın.
 1. **Dağıtım**: mağazaları, üretim tariflerini, desteklenen ödül kaynaklarını ve eşya gruplarını inceleyin. Kaydedilen dağıtım yolları son plana dahil edilir.
-1. **Çıkış**: Plan oluştur salt okunurdur. Bir mod paketi dışa aktarın veya bir katman kurulumunu inceleyip onaylayın. Yeni Öğe Oluştur, oyunun özgün arşivlerine kurulum yapmaz.
+1. **Çıkış**: **Plan oluştur** salt okunurdur. Bir mod paketi dışa aktarın veya bir katman kurulumunu inceleyip onaylayın. Yeni Öğe **Oluştur**, oyunun özgün arşivlerine kurulum yapmaz.
 
-Geçerli şablon soketleri korunur. Zırh ağırlığı aktarımı için uyumlu bir şablon veya doğrulanmış bir kaynak gövde gerekir; şablon fiziğini kapatın ve Plan oluştur uyarılarını inceleyin. Her ağ bölümü 65,535 köşeyle sınırlıdır. İçe aktarılan modellerin boyaları varsayılan olarak kapalıdır.
+Geçerli şablon soketleri korunur.
 
-Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur. Paylaşılan dosya çakışmaları ve tarif bağımlılıkları kaldırmayı engelleyebilir.
+> [!NOTE]
+> Zırh ağırlığı aktarımı için uyumlu bir şablon veya doğrulanmış bir kaynak gövde gerekir; şablon fiziğini kapatın ve **Plan oluştur** uyarılarını inceleyin.
 
-Modları birleştir, uyumlu mod klasörlerinden ayrı bir DMM paketi yazar. Çakışmalar dışa aktarmayı engeller. Kaynak paketlerin yerine birleştirilmiş paketi kullanın.
+- Her ağ bölümü 65,535 köşeyle sınırlıdır.
+- İçe aktarılan modellerin boyaları varsayılan olarak kapalıdır.
 
-Oyun güncellemeleri için modları denetle, kaydedilen özgün dosyaları güncel oyunla karşılaştırır. Ayrı bir güncellenmiş DMM paketi yazmadan önce çakışmaları inceleyin; kaynak modlar ve oyun dosyaları değişmeden kalır.
+Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur.
 
-Efektler yaklaşık önizlemelerdir ve element hasarı eklemez. Modun başarıyla oluşturulması veya oyunun açılması; kayıtlı oyunda eşyanın kuşanılabildiğini, görünümünü, özelliklerini veya davranışını doğrulamaz.
+> [!NOTE]
+> Paylaşılan dosya çakışmaları ve tarif bağımlılıkları kaldırmayı engelleyebilir.
+
+- Modları birleştir, uyumlu mod klasörlerinden ayrı bir DMM paketi yazar.
+
+> [!NOTE]
+> Çakışmalar dışa aktarmayı engeller.
+
+1. Kaynak paketlerin yerine birleştirilmiş paketi kullanın.
+
+- Oyun güncellemeleri için modları denetle, kaydedilen özgün dosyaları güncel oyunla karşılaştırır.
+
+1. Ayrı bir güncellenmiş DMM paketi yazmadan önce çakışmaları inceleyin; kaynak modlar ve oyun dosyaları değişmeden kalır.
+
+> [!NOTE]
+> Efektler yaklaşık önizlemelerdir ve element hasarı eklemez.
+
+> [!WARNING]
+> Modun başarıyla oluşturulması veya oyunun açılması; kayıtlı oyunda eşyanın kuşanılabildiğini, görünümünü, özelliklerini veya davranışını doğrulamaz.
 
 <a id="new_item_studio-1"></a>
 
 ### Şablon
 
-Aynı ekipman ailesinden bir şablonla başlayın. İlk testte özgün modelini koruyun, bir ad belirleyin, desteklenen bir mağaza yolu seçin ve ayrı bir paket oluşturun. Böylece içe aktarılan geometri, malzeme veya efekt eklemeden önce kimliği ve dağıtımı kontrol edersiniz.
+1. Aynı ekipman ailesinden bir şablonla başlayın.
+1. İlk testte özgün modelini koruyun, bir ad belirleyin, desteklenen bir mağaza yolu seçin ve ayrı bir paket oluşturun.
+
+- Böylece içe aktarılan geometri, malzeme veya efekt eklemeden önce kimliği ve dağıtımı kontrol edersiniz.
 
 <a id="new_item_studio-2"></a>
 
 ### Kimlik
 
-Oyuncunun göreceği şeyler için görünen adı ve açıklamayı kullanın. Otomatik teknik tanımlayıcılar bilinen çakışmaları önler; Manuel gelişmiş bir seçimdir. Mod klasörü adını değiştirmek eşyanın kimliğini değil, paket üstverisini değiştirir. Mevcut bağımsız paketi güncellerken seçili paket kimliği açıkça korunmalıdır.
+1. Oyuncunun göreceği şeyler için görünen adı ve açıklamayı kullanın.
+
+- Otomatik teknik tanımlayıcılar bilinen çakışmaları önler; Manuel gelişmiş bir seçimdir.
+- **Mod klasörü** adını değiştirmek eşyanın kimliğini değil, paket üstverisini değiştirir.
+- Mevcut bağımsız paketi güncellerken seçili paket kimliği açıkça korunmalıdır.
 
 <a id="new_item_studio-3"></a>
 
 ### Model ve Yerleştirme
 
-Modeli, başvurduğu dokularla birlikte içe aktarın. FBX, yapılandırılmış Blender yürütülebilir dosyasını kullanır. Her parçayı ve varyantı inceleyin; zırh için uyumlu deri ağırlıkları ve desteklenen bir şablon ya da donör gövde gerekir. Bir bölüm 65.535 köşeyi aşamaz. Çalışan önizleme tek başına dışa aktarma uyumluluğunu kanıtlamaz.
+1. Modeli, başvurduğu dokularla birlikte içe aktarın.
 
-Taşı, Döndür ve Ölçek önizleme tutamaçlarını seçer. Yerleşim sayı alanları kesin değerler sağlar; Orantılı ölçek bir eksen değiştirilirken oranları korur. Referans karakteri, boyutu ve bağlantıyı birkaç açıdan inceleyin. Plan oluştur öncesinde Yerleştirmeyi uygula seçin ve içe aktarılan modeli veya yerleşimi değiştirdikten sonra yeniden uygulayın.
+- FBX, yapılandırılmış Blender yürütülebilir dosyasını kullanır.
 
-Görünüm, seçili model varyantına aittir. Malzemelerini, dokularını, parlamasını, saydamlığını ve simgesini ayrı ayrı inceleyin. İçe aktarılan modellerde boyalar başlangıçta kapalıdır. Yumuşak saydamlık ile boyanmış kesikler farklı gölgelendirici koşulları gerektirir; üst üste binen saydam yüzeyler ve desteklenmeyen ışık geçirimi oyunda farklı görünebilir. Planın malzeme uyarılarını inceleyin.
+1. Her parçayı ve varyantı inceleyin; zırh için uyumlu deri ağırlıkları ve desteklenen bir şablon ya da donör gövde gerekir.
+
+> [!NOTE]
+> Bir bölüm 65.535 köşeyi aşamaz.
+
+> [!WARNING]
+> Çalışan önizleme tek başına dışa aktarma uyumluluğunu kanıtlamaz.
+
+1. **Taşı**, **Döndür** ve **Ölçek** önizleme tutamaçlarını seçer.
+
+- Yerleşim sayı alanları kesin değerler sağlar; **Orantılı ölçek** bir eksen değiştirilirken oranları korur.
+
+1. Referans karakteri, boyutu ve bağlantıyı birkaç açıdan inceleyin.
+1. **Plan oluştur** öncesinde **Yerleştirmeyi uygula** seçin ve içe aktarılan modeli veya yerleşimi değiştirdikten sonra yeniden uygulayın.
+
+- Görünüm, seçili model varyantına aittir.
+
+1. Malzemelerini, dokularını, parlamasını, saydamlığını ve simgesini ayrı ayrı inceleyin.
+
+- İçe aktarılan modellerde boyalar başlangıçta kapalıdır.
+
+> [!NOTE]
+> Yumuşak saydamlık ile boyanmış kesikler farklı gölgelendirici koşulları gerektirir; üst üste binen saydam yüzeyler ve desteklenmeyen ışık geçirimi oyunda farklı görünebilir.
+
+1. Planın malzeme uyarılarını inceleyin.
 
 <a id="new_item_studio-4"></a>
 
 ### İstatistikler ve Fiyatlar
 
-Değiştirmeden önce ham değerleri şablonla karşılaştırın. Fiyat ve geliştirme verileri görsel görünümden ayrıdır. Gelişmiş istatistikler, ek seviyeler ve bonuslar deneyseldir; düzenleyicinin bir sayıyı kabul etmesi oyunun onu amaçlandığı gibi yorumladığını kanıtlamaz.
+1. Değiştirmeden önce ham değerleri şablonla karşılaştırın.
 
-Kademe, Gerekli seviye ve Azami dayanıklılık değiştirilene kadar şablondan devralınır. Sıfırla, devralmayı geri yükler. Bunlar ham oyun değerleridir; bilinmeyen yapılar devre dışıdır ve oyun içi etkiler henüz doğrulanmamıştır. Açık değişiklikler .cditem v2 kullanır ve item.properties desteği olan bir okuyucu gerektirir; bu değişikliklerin olmadığı tarifler v1 uyumluluğunu korur.
+- Fiyat ve geliştirme verileri görsel görünümden ayrıdır.
+
+> [!WARNING]
+> Gelişmiş istatistikler, ek seviyeler ve bonuslar deneyseldir; düzenleyicinin bir sayıyı kabul etmesi oyunun onu amaçlandığı gibi yorumladığını kanıtlamaz.
+
+- Kademe, Gerekli seviye ve Azami dayanıklılık değiştirilene kadar şablondan devralınır.
+- **Sıfırla**, devralmayı geri yükler.
+
+> [!WARNING]
+> Bunlar ham oyun değerleridir; bilinmeyen yapılar devre dışıdır ve oyun içi etkiler henüz doğrulanmamıştır.
+
+> [!NOTE]
+> Açık değişiklikler .cditem v2 kullanır ve item.properties desteği olan bir okuyucu gerektirir; bu değişikliklerin olmadığı tarifler v1 uyumluluğunu korur.
 
 <a id="new_item_studio-5"></a>
 
 ### Efektler ve avantajlar
 
-Efektlere göz atın, kategoriye veya zamansal davranışa göre süzün ve seçili efekti yerleştirilmiş önizlemede inceleyin. Katmanları, yayıcıları ve bağlantı yerleşimini kontrol edip planlamadan önce bekleyen değişiklikleri uygulayın. Görsel efektler ile oynanış avantajları ayrıdır. Deneysel yüksek sınırı bilinçli olarak denemiyorsanız varsayılan dört avantaj sınırını koruyun.
+1. Efektlere göz atın, kategoriye veya zamansal davranışa göre süzün ve seçili efekti yerleştirilmiş önizlemede inceleyin.
+1. Katmanları, yayıcıları ve bağlantı yerleşimini kontrol edip planlamadan önce bekleyen değişiklikleri uygulayın.
+
+- Görsel efektler ile oynanış avantajları ayrıdır.
+
+> [!WARNING]
+> Deneysel yüksek sınırı bilinçli olarak denemiyorsanız varsayılan dört avantaj sınırını koruyun.
 
 <a id="new_item_studio-6"></a>
 
 ### Dağıtım
 
-Oyuncunun eşyayı nasıl elde edeceğini seçin: desteklenen bir mağaza, tarif, ödül veya eşya grubu. Miktarları, fiyatları, malzemeleri ve bağımlılıkları inceleyin. Tarif ve ödül düzenlemeleri deneysel kalır. Geçerli bir eşya kaydı, çalışan bir dağıtım yolu yoksa normal oyunda hiç erişilebilir olmayabilir.
+1. Oyuncunun eşyayı nasıl elde edeceğini seçin: desteklenen bir mağaza, tarif, ödül veya eşya grubu.
+1. Miktarları, fiyatları, malzemeleri ve bağımlılıkları inceleyin.
+
+> [!WARNING]
+> Tarif ve ödül düzenlemeleri deneysel kalır.
+
+- Geçerli bir eşya kaydı, çalışan bir dağıtım yolu yoksa normal oyunda hiç erişilebilir olmayabilir.
 
 <a id="new_item_studio-7"></a>
 
 ### Çıkış
 
-Plan oluştur öncesinde yöneticiyi, hedefi ve varsa temel alınan mevcut modu seçin. Planlanan eklemeleri, bağımlılıkları, uyarıları ve engelleyici hataları okuyun. Bu girdilerin değiştirilmesi planı geçersiz kılar. Plan oluştur salt okunurdur; klasör dışa aktarma, paket yazma ve katman kurma ayrı işlemlerdir.
+1. **Plan oluştur** öncesinde yöneticiyi, hedefi ve varsa temel alınan mevcut modu seçin.
+1. Planlanan eklemeleri, bağımlılıkları, uyarıları ve engelleyici hataları okuyun.
+
+- Bu girdilerin değiştirilmesi planı geçersiz kılar.
+
+> [!NOTE]
+> **Plan oluştur** salt okunurdur; klasör dışa aktarma, paket yazma ve katman kurma ayrı işlemlerdir.
 
 > [!WARNING]
-> Mod klasörü, isteğe bağlı ZIP ile CDUMM, JMM ve derlemeye bağlı DMM çıktısını destekler. DMM güncellenmiş bir yöneticiyle test için yeniden açılmıştır; yeni eşya ve dokuların korunması hâlâ oyun içinde doğrulanmalıdır. Eski derlemeler bu yolu kapatır. Seçmeden önce kurulu sürümleri ve sürüm notlarını kontrol edin.
+> - **Mod klasörü**, isteğe bağlı ZIP ile CDUMM, JMM ve derlemeye bağlı DMM çıktısını destekler.
+> - DMM güncellenmiş bir yöneticiyle test için yeniden açılmıştır; yeni eşya ve dokuların korunması hâlâ oyun içinde doğrulanmalıdır.
+> - Eski derlemeler bu yolu kapatır.
+> - Seçmeden önce kurulu sürümleri ve sürüm notlarını kontrol edin.
 
-Mevcut moda ekle, seçilen paketi bilinçli olarak genişletir. Bağlı eşyaları yeni bir moda dahil et, kurulu katmanlardaki desteklenen eşyaları ayrı bir pakete kopyalar. Dahil edilen tüm eşyaları ve arşivleri inceleyin; kaynak paketleri ve birleşik paketi aynı anda etkinleştirmek yerine oluşturulan değiştirme ve geri alma yönergelerini izleyin.
+1. **Mevcut moda ekle**, seçilen paketi bilinçli olarak genişletir.
 
-Independent item package bir oyun arşivi değil, taşınabilir bir .cditem oluşturma paketi yazar. Mod yönetimi içine ekleyin, Değişiklikleri uygula işlemini inceleyin ve belgelenmiş deneysel başlatma yolunu kullanın. Fiziksel kurulum ayrı bir gelişmiş işlemdir. Çözülemeyen sahiplik çakışmaları, eksik bağımlılıklar ve desteklenmeyen modüller engelli kalır.
+- **Bağlı eşyaları yeni bir moda dahil et**, kurulu katmanlardaki desteklenen eşyaları ayrı bir pakete kopyalar.
+
+1. Dahil edilen tüm eşyaları ve arşivleri inceleyin; kaynak paketleri ve birleşik paketi aynı anda etkinleştirmek yerine oluşturulan değiştirme ve geri alma yönergelerini izleyin.
+
+**Independent item package** bir oyun arşivi değil, taşınabilir bir .cditem oluşturma paketi yazar.
+
+> [!WARNING]
+> **Mod** yönetimi içine ekleyin, **Değişiklikleri uygula** işlemini inceleyin ve belgelenmiş deneysel başlatma yolunu kullanın.
+
+Fiziksel kurulum ayrı bir gelişmiş işlemdir.
+
+> [!NOTE]
+> Çözülemeyen sahiplik çakışmaları, eksik bağımlılıklar ve desteklenmeyen modüller engelli kalır.
 
 <a id="new_item_studio-8"></a>
 
 ### Sorun giderme
 
-Plan oluştur uygulanmamış değişiklik bildirirse model veya efekt adımına dönüp bunları uygulayın. Eksik dokular için içe aktarma bağımlılıklarını inceleyin. Kullanılamayan çıktılar için seçili yöneticinin koşullarını okuyun. Kurtarmanın önizleme oturumuna bağlı kalmaması için özgün modeli, çalışma dosyalarını, dışa aktarılan paketi ve kurulum kaydını birbirinden ayırın.
+- **Plan oluştur** uygulanmamış değişiklik bildirirse model veya efekt adımına dönüp bunları uygulayın.
+- Eksik dokular için içe aktarma bağımlılıklarını inceleyin.
+- Kullanılamayan çıktılar için seçili yöneticinin koşullarını okuyun.
+
+> [!NOTE]
+> Kurtarmanın önizleme oturumuna bağlı kalmaması için özgün modeli, çalışma dosyalarını, dışa aktarılan paketi ve kurulum kaydını birbirinden ayırın.
 
 #### Referanslar
 
@@ -418,11 +571,12 @@ Plan oluştur uygulanmamış değişiklik bildirirse model veya efekt adımına 
 
 <a id="model_library"></a>
 
-**Model Kitaplığı** , yeniden kullanılabilir model keşfini arşiv incelemesinden ayrı tutar. Yapılandırılmış konumları tarayın, mevcut önizlemeyi ve meta verileri inceleyin, ardından **Yeni Öğe Oluştur içinde kullan** çözümlenen modeli yönlendirmeli oluşturma iş akışına aktarmak için.
+- **Model Kitaplığı** , yeniden kullanılabilir model keşfini arşiv incelemesinden ayrı tutar.
+- Yapılandırılmış konumları tarayın, mevcut önizlemeyi ve meta verileri inceleyin, ardından **Yeni Öğe Oluştur içinde kullan** çözümlenen modeli yönlendirmeli oluşturma iş akışına aktarmak için.
 
 - Kaynak seçmeden önce filtreleri ve önizlemeyi kullanın; kütüphane, gönderilen bir varlığı sessizce üzerine yazmaz.
-- İndirme veya içe aktarma gerektiren modeller, Yeni Öğe Oluştur Model adımını açmadan önce çözümlenir.
-- Yerleştirme, malzeme incelemesi, çıktı planlaması ve arşivi değiştiren herhangi bir karar Yeni Öğe Oluştur'de kalır.
+- İndirme veya içe aktarma gerektiren modeller, Yeni Öğe **Oluştur** Model adımını açmadan önce çözümlenir.
+- Yerleştirme, malzeme incelemesi, çıktı planlaması ve arşivi değiştiren herhangi bir karar Yeni Öğe **Oluştur**'de kalır.
 
 #### Referanslar
 
@@ -441,7 +595,7 @@ Plan oluştur uygulanmamış değişiklik bildirirse model veya efekt adımına 
 **Simge Oluşturucu** uyumlu bir arşiv hedefi kullanarak kaynak görüntüyü öğe simgesi varlığına dönüştürür.
 
 - Bir resim seçin veya gönderin, uygunluğunu inceleyin ve hedef simgenin boyutlarını ve DDS sözleşmesini kullanın.
-- Mevcut bir simge için yedek bir paket oluşturun veya Yeni Öğe Oluştur sonucunu yeni bir ekipman kimliği için kullanın.
+- Mevcut bir simge için yedek bir paket oluşturun veya Yeni Öğe **Oluştur** sonucunu yeni bir ekipman kimliği için kullanın.
 - Doku Düzenleyici, düzleştirilmiş sonucu doğrudan **Şuraya Gönder** menüsü.
 
 #### Referanslar
@@ -477,126 +631,270 @@ Plan oluştur uygulanmamış değişiklik bildirirse model veya efekt adımına 
 
 <a id="mesh_editor"></a>
 
-**Mesh Düzenleyici** Gömülü Rust/D3D12 düzenleyicide desteklenen arşivi veya yerel ağları açar. Eksik veya uyumsuz bir yardımcı, düzenlemeyi engeller ve Yeniden Dene seçeneğini sunar.
+**Mesh Düzenleyici** Gömülü Rust/D3D12 düzenleyicide desteklenen arşivi veya yerel ağları açar.
+
+> [!NOTE]
+> Eksik veya uyumsuz bir yardımcı, düzenlemeyi engeller ve Yeniden Dene seçeneğini sunar.
 
 <a id="mesh_editor-1"></a>
 
 ### Bir mesh aç ve düzenle
 
-- Desteklenen bir PAC, PAM veya PAMLOD için Mesh Düzenleyicide Aç'ı seçin. İçe aktarılan geometri, mevcut Free Edit rotasını kullanır.
+- Desteklenen bir PAC, PAM veya PAMLOD için Mesh Düzenleyicide Aç'ı seçin. İçe aktarılan geometri, mevcut **Free Edit** rotasını kullanır.
 - Etkin olduklarında seçim, dönüşümler, fırçalar, topoloji, temizleme, normaller, UV'ler, katmanlar ve Morph & Refit araçlarını kullanın. Devre dışı olan her denetim sınırını açıklar.
-- Exact Game Asset, korumalı kaynak kayıtlarını korur. Free Edit, yeni doğrulanmış bir çıktı için desteklenen geometri değişikliklerine izin verir.
-- Düzenlemeler ve Geri Al/Yinele, Finish Edit Mesh doğrulayıp sonucu yayınlayana kadar yalıtılmış bir oturumda kalır. Değiştirilen revizyonu dışa aktarmadan önce doğrulamayı tekrar çalıştırın.
+- **Exact Game Asset**, korumalı kaynak kayıtlarını korur. **Free Edit**, yeni doğrulanmış bir çıktı için desteklenen geometri değişikliklerine izin verir.
+- Düzenlemeler ve Geri Al/Yinele, **Finish Edit Mesh** doğrulayıp sonucu yayınlayana kadar yalıtılmış bir oturumda kalır. Değiştirilen revizyonu dışa aktarmadan önce doğrulamayı tekrar çalıştırın.
 
-Düzenleme yapmadan gezinmek için Orbit kullanın: sağ düğmeyle sürüklemek döndürür, orta düğmeyle sürüklemek kaydırır, tekerlek yakınlaştırır veya uzaklaştırır. Fit tüm mesh’i, Frame Selected seçimi kadraja alır. Solid (Textured) çözümlenmiş malzemeler gerektirir. Solid + Wire, X-Ray, Normals, Bounds ve Bones inceleme görünümleri sunar.
+1. Düzenleme yapmadan gezinmek için **Orbit** kullanın: sağ düğmeyle sürüklemek döndürür, orta düğmeyle sürüklemek kaydırır, tekerlek yakınlaştırır veya uzaklaştırır.
+
+- **Fit** tüm mesh’i, **Frame Selected** seçimi kadraja alır.
+- **Solid (Textured)** çözümlenmiş malzemeler gerektirir.
+- **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** ve **Bones** inceleme görünümleri sunar.
 
 <a id="mesh_editor-2"></a>
 
 ### Parçalar
 
-Görüntüle, geometriyi yalnızca önizlemede gizler; Mod veya Dahil et çıktıya dahil etmeyi denetler. Hazırlanan sonucu Çıktı Önizlemesi ile inceleyin. Örgü adaları, bir parça içindeki bağlantısız bileşenlerle çalışır. Desteklenmeyen düşük LOD eşlemeleri, hangi üçgenlerin kaybolacağını tahmin etmek yerine dışlamayı engeller.
+- **Görüntüle**, geometriyi yalnızca önizlemede gizler; **Mod** veya **Dahil et** çıktıya dahil etmeyi denetler.
+
+1. Hazırlanan sonucu **Çıktı Önizlemesi** ile inceleyin.
+
+- **Örgü adaları**, bir parça içindeki bağlantısız bileşenlerle çalışır.
+
+> [!NOTE]
+> Desteklenmeyen düşük LOD eşlemeleri, hangi üçgenlerin kaybolacağını tahmin etmek yerine dışlamayı engeller.
 
 <a id="mesh_editor-3"></a>
 
 ### Değiştirme modeli içe aktarma
 
-Arşivdeki tüm ağı veya seçili parçaları değiştirmek için Import Replacement... kullanın. İçe aktarılan her parçayı eşleştirin, ardından özgün malzemeleri ya da içe aktarılan malzeme ve dokuları seçin.
+1. Arşivdeki tüm ağı veya seçili parçaları değiştirmek için **Import Replacement...** kullanın.
 
-İçe aktarılan modeller çözümlenmiş boyut ve konumlarını korur. Fit to Original isteğe bağlıdır; Reset Placement içe aktarma konumunu geri yükler. Mod, görünümdeki gizlemeden bağımsız olarak dışa aktarılacak parçaları belirler.
+- İçe aktarılan her parçayı eşleştirin, ardından özgün malzemeleri ya da içe aktarılan malzeme ve dokuları seçin.
 
-Nötr görünümlü ağlar Deneysel uyarısını gösterir; içe aktarma ve moda dahil etme, ek bir etkinleştirme düğmesi olmadan kullanılabilir. Oyundaki konum, ölçek veya animasyon yanlış olabilir. İçe aktarılan modeller konumlarını korur; dışa aktarım, aktarılan kemik ağırlıklarını kullanarak nötr görüntüleme dönüşümünü tersine çevirir. Geçersiz geometri ve eksik bağımlılıklar çıktıyı engellemeye devam eder.
+- İçe aktarılan modeller çözümlenmiş boyut ve konumlarını korur.
+- **Fit** to Original isteğe bağlıdır; **Reset** Placement içe aktarma konumunu geri yükler.
+- **Mod**, görünümdeki gizlemeden bağımsız olarak dışa aktarılacak parçaları belirler.
 
-Output Preview hazırlanan sonucu gösterir. Düzenlemeyi bitirin, doğrulayın ve gerekli eşlik eden dosyaları eklemek için Build Mod kullanın. Taslaklar geometriyi, dahil edilen parçaları, malzemeleri ve yerleşimi korur.
+> [!WARNING]
+> - Nötr görünümlü ağlar Deneysel uyarısını gösterir; içe aktarma ve moda dahil etme, ek bir etkinleştirme düğmesi olmadan kullanılabilir.
+> - Oyundaki konum, ölçek veya animasyon yanlış olabilir.
 
-Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir. Önce etkin Morph & Refit bağlarını kaldırın; desteklenmeyen yapılar veya eksik bağımlılıklar Apply işlemini engeller.
+İçe aktarılan modeller konumlarını korur; dışa aktarım, aktarılan kemik ağırlıklarını kullanarak nötr görüntüleme dönüşümünü tersine çevirir.
+
+> [!NOTE]
+> Geçersiz geometri ve eksik bağımlılıklar çıktıyı engellemeye devam eder.
+
+- **Output Preview** hazırlanan sonucu gösterir.
+- Düzenlemeyi bitirin, doğrulayın ve gerekli eşlik eden dosyaları eklemek için **Build Mod** kullanın.
+- Taslaklar geometriyi, dahil edilen parçaları, malzemeleri ve yerleşimi korur.
+
+Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
+
+> [!NOTE]
+> Önce etkin Morph & Refit bağlarını kaldırın; desteklenmeyen yapılar veya eksik bağımlılıklar **Apply** işlemini engeller.
+
+<details>
+<summary><strong>Malzeme deneyleri</strong></summary>
 
 <a id="mesh_editor-4"></a>
 
-### Malzeme deneyleri
+1. Parçaları seçip Müfettiş içindeki ayrı başlıkları altında **Parıltı**, **Translucency** veya **Gölgelendirici deneyleri** bölümünü açın.
 
-Parçaları seçip Müfettiş içindeki ayrı başlıkları altında Parıltı, Translucency veya Gölgelendirici deneyleri bölümünü açın. Malzeme düzenlerken Parçalar kapalı kalabilir. Örgü adaları, Parçalar içinde başlangıçta kapalıdır. Desteklenen seçenekler yakalanan kaynak gölgelendiriciye ve malzeme bağımlılıklarına bağlıdır. Apply düzenlemeyi hazırlar; Restore ve Undo/Redo önceki ayarları geri getirir. Tamamlayın, doğrulayın ve malzeme yardımcı dosyalarını eklemek için Mod Oluştur kullanın.
+- Malzeme düzenlerken **Parçalar** kapalı kalabilir.
+- **Örgü adaları**, **Parçalar** içinde başlangıçta kapalıdır.
+- Desteklenen seçenekler yakalanan kaynak gölgelendiriciye ve malzeme bağımlılıklarına bağlıdır.
 
-Aynı malzeme kapsayıcısını paylaşan parçaların ayarları eşleşmelidir. Başka bir deney seçmeden önce uyumsuz geçersiz kılmaları geri yükleyin. Önizlemeler oyun gölgelendiricilerini yaklaşık gösterir; kırılma, aydınlatma ve animasyon oyunda farklı olabilir.
+1. **Apply** düzenlemeyi hazırlar; **Restore** ve **Undo/Redo** önceki ayarları geri getirir.
+
+- Tamamlayın, doğrulayın ve malzeme yardımcı dosyalarını eklemek için **Mod Oluştur** kullanın.
+
+- Aynı malzeme kapsayıcısını paylaşan parçaların ayarları eşleşmelidir.
+- Başka bir deney seçmeden önce uyumsuz geçersiz kılmaları geri yükleyin.
+- Önizlemeler oyun gölgelendiricilerini yaklaşık gösterir; kırılma, aydınlatma ve animasyon oyunda farklı olabilir.
+
+</details>
+
+<details>
+<summary><strong>Köşe Parametreleri</strong></summary>
 
 <a id="mesh_editor-5"></a>
 
-### Köşe Parametreleri
+1. Ağ Verileri > **Köşe Parametreleri** yolunu açın ve köşe, kenar, yüz veya parçaları seçin.
+1. **Konum**, **UV Koordinatları**, **Normaller** ve Kaplama Ağırlıklarını inceleyin; desteklenen değişiklikleri girin, ardından toplu işlemi tek bir Geri Al adımı olarak kaydetmek için **Uygula**'yı seçin.
 
-Ağ Verileri > Köşe Parametreleri yolunu açın ve köşe, kenar, yüz veya parçaları seçin. Konum, UV Koordinatları, Normaller ve Kaplama Ağırlıklarını inceleyin; desteklenen değişiklikleri girin, ardından toplu işlemi tek bir Geri Al adımı olarak kaydetmek için Uygula'yı seçin. Vazgeç, bekleyen girdileri temizler.
+- Vazgeç, bekleyen girdileri temizler.
 
-Düzenleme; biçime, LOD'a, kaynak eşlemesine ve çıktı desteğine bağlıdır. Desteklenmeyen kanallar salt okunur kalır; reddedilen toplu işlem hiçbir köşeyi değiştirmez. UV1 ve köşe renkleri düzenlenemez. Kaplama ağırlıklarını düzenlemek için desteklenen bir Tam PAC LOD0 düzeni ve çözümlenmiş kemik paleti gerekir; ayrı Rig & Weights aracı gizli kalır.
+> [!NOTE]
+> - Düzenleme; biçime, LOD'a, kaynak eşlemesine ve çıktı desteğine bağlıdır.
+> - Desteklenmeyen kanallar salt okunur kalır; reddedilen toplu işlem hiçbir köşeyi değiştirmez.
+> - UV1 ve köşe renkleri düzenlenemez.
+> - Kaplama ağırlıklarını düzenlemek için desteklenen bir Tam PAC LOD0 düzeni ve çözümlenmiş kemik paleti gerekir; ayrı Rig & Weights aracı gizli kalır.
+
+</details>
+
+<details>
+<summary><strong>Oluşturulmuş kumaş profilleri</strong></summary>
 
 <a id="mesh_editor-6"></a>
 
-### Oluşturulmuş kumaş profilleri
+**Önizleme**
 
-Ağ Verileri > Kumaş > Oluşturulmuş kumaş profili yolunu açın ve kayıtlı bir varyant seçin. Profili önizlemede kullan, desteklenen başlangıç değerlerini yükler; önizleme kaydırıcıları modu değiştirmez.
+1. Ağ Verileri > Kumaş > Oluşturulmuş kumaş profili yolunu açın ve kayıtlı bir varyant seçin.
 
-Mod için profili düzenle altında ortak atama grubunu ve kaynak profili seçin, ardından geçersiz kılınacak ham değerleri işaretleyin. Profil düzenlemesini uygula ve Profil atamasını geri yükle, Geri Al/Yinele'yi destekler. Bitir ve Mod Oluştur; kopyalanan profili, kataloğu ve ek dosya atamasını dahil eder. Tek bir PAC dışa aktarımı bu yardımcı dosyaları içeremez.
+> [!NOTE]
+> Profili önizlemede kullan, desteklenen başlangıç değerlerini yükler; önizleme kaydırıcıları modu değiştirmez.
 
-Etkin oyun varyantı kendiliğinden belirlenmez. Profil düzenlemeleri kumaş kılavuzları veya kemik bağları oluşturmaz; önizleme hareketi oyundaki davranışı kanıtlamaz.
+**Düzenle**
+
+- **Mod için profili düzenle** altında ortak atama grubunu ve kaynak profili seçin, ardından geçersiz kılınacak ham değerleri işaretleyin.
+- **Profil düzenlemesini uygula** ve **Profil atamasını geri yükle**, Geri Al/Yinele'yi destekler.
+- Bitir ve **Mod Oluştur**; kopyalanan profili, kataloğu ve ek dosya atamasını dahil eder.
+- Tek bir PAC dışa aktarımı bu yardımcı dosyaları içeremez.
+
+> [!NOTE]
+> Etkin oyun varyantı kendiliğinden belirlenmez.
+
+> [!WARNING]
+> Profil düzenlemeleri kumaş kılavuzları veya kemik bağları oluşturmaz; önizleme hareketi oyundaki davranışı kanıtlamaz.
+
+</details>
+
+<details>
+<summary><strong>Saç Araçları (Deneysel)</strong></summary>
 
 <a id="mesh_editor-7"></a>
 
-### Saç Araçları (Deneysel)
+> [!WARNING]
+> Kliff, Damiane ve Oongka için saç araçları deneyseldir.
 
-Kliff, Damiane ve Oongka için saç araçları deneyseldir. Oluştur, boş bir referans saç derisiyle başlar; Düzenle, mevcut bir saç stilini yükler. Saç ve hareket oyun içinde test edilmemiştir ve doğru çalışmayabilir.
+**Oluştur**, boş bir referans saç derisiyle başlar; **Düzenle**, mevcut bir saç stilini yükler.
 
-Draw; Freehand, Straight, Arc ve Circle seçeneklerini sunar. Şekli kontrol etmek için Stroke smoothing, Bend, Follow scalp ve Move reach kullanın. Ctrl, çarpışma etkin kalırken geçici olarak saç derisinden uzakta çizim yapmanızı sağlar.
+> [!WARNING]
+> Saç ve hareket oyun içinde test edilmemiştir ve doğru çalışmayabilir.
+
+- **Draw**; **Freehand**, **Straight**, **Arc** ve **Circle** seçeneklerini sunar.
+
+1. Şekli kontrol etmek için **Stroke smoothing**, **Bend**, **Follow scalp** ve **Move reach** kullanın.
+
+- Ctrl, çarpışma etkin kalırken geçici olarak saç derisinden uzakta çizim yapmanızı sağlar.
+
+</details>
+
+<details>
+<summary><strong>Donanım ve Ağırlıklar</strong></summary>
 
 <a id="mesh_editor-8"></a>
 
-### Donanım ve Ağırlıklar
+> [!NOTE]
+> Rig & Weights araç çubuğunda geçici olarak gizlenmiştir.
 
-Rig & Weights araç çubuğunda geçici olarak gizlenmiştir. Uygulaması korunmaktadır.
+Uygulaması korunmaktadır.
+
+</details>
 
 <a id="mesh_editor-9"></a>
 
 ### Biçimlendirme ve uyarlama
 
-Mevcut bir eşya için Orijinali Değiştir ile başlayın. Sürücü gövdeyi yükleyin veya atayın, giysileri yükleyin, parçalarını seçip bağlayın. Manşetlerde, koltuk altlarında, kemerlerde ve ince süslerde uyumu inceleyin. Sıfırla önizlemeyi bırakır; Fırında pişirmek sonucu korur. Refit iskeleti veya animasyonu değil, geometriyi değiştirir.
+1. Mevcut bir eşya için **Orijinali Değiştir** ile başlayın.
+1. Sürücü gövdeyi yükleyin veya atayın, giysileri yükleyin, parçalarını seçip bağlayın.
+1. Manşetlerde, koltuk altlarında, kemerlerde ve ince süslerde uyumu inceleyin.
+1. **Sıfırla** önizlemeyi bırakır; **Fırında pişirmek** sonucu korur.
 
-Fit to body, bağlı tüm giysileri Surface modunda %100 yoğunlukla ve en az %0.1 açıklıkla önizler. Gövde sürgüsü gerekmez. Reset önizlemeyi atar; Bake korur.
+- Refit iskeleti veya animasyonu değil, geometriyi değiştirir.
 
-Büyük uyarlamalar ve gövde sürgüsü değişiklikleri 90 saniyeye kadar sürebilir. Bake işleminden önce manşetleri, koltuk altlarını, kemerleri ve ince süsleri inceleyin; karmaşık kıvrımlar hâlâ elle düzeltme gerektirebilir. Yeniden uyarlamadan önce kötü bir Bake işlemini geri alın veya özgün ağları yeniden yükleyin.
+- **Fit to body**, bağlı tüm giysileri Surface modunda %100 yoğunlukla ve en az %0.1 açıklıkla önizler.
+- Gövde sürgüsü gerekmez.
 
-Parçaları uydurup kaldırırken güvenilir sıra şöyledir: uydur, incele, Fırında pişirmek, Mesh Düzenlemeyi Bitir, ardından Start next edit pass. İstenmeyen parçaları sonraki geçişte dışlayıp modu oluşturun. Desteklenmeyen topoloji yeniden açıldıktan sonra da desteklenmez. Gövde ve giysi çıktıları ayrı özgün arşiv yollarını korur.
+1. **Reset** önizlemeyi atar; **Bake** korur.
+
+- Büyük uyarlamalar ve gövde sürgüsü değişiklikleri 90 saniyeye kadar sürebilir.
+
+1. **Bake** işleminden önce manşetleri, koltuk altlarını, kemerleri ve ince süsleri inceleyin; karmaşık kıvrımlar hâlâ elle düzeltme gerektirebilir.
+
+- Yeniden uyarlamadan önce kötü bir **Bake** işlemini geri alın veya özgün ağları yeniden yükleyin.
+
+1. Parçaları uydurup kaldırırken güvenilir sıra şöyledir: uydur, incele, **Fırında pişirmek**, **Mesh Düzenlemeyi Bitir**, ardından **Start next edit pass**.
+
+- İstenmeyen parçaları sonraki geçişte dışlayıp modu oluşturun.
+
+> [!NOTE]
+> Desteklenmeyen topoloji yeniden açıldıktan sonra da desteklenmez.
+
+- Gövde ve giysi çıktıları ayrı özgün arşiv yollarını korur.
 
 <a id="mesh_editor-10"></a>
 
 ### Mesh Düzenlemeyi Bitir
 
 > [!IMPORTANT]
-> Finish, doğrulanmış bir revizyonu CDMW'ye kabul eder. Mod klasörü yazmaz, katman kurmaz ve kurtarılabilir bir taslağın kaydedildiğini garanti etmez. Mod Oluştur, başka bir düzenleme revizyonu değiştirene kadar bu doğrulamayı kullanabilir. Ücretsiz Düzenleme kendi paket dışa aktarma yolunu kullanır.
+> - **Finish**, doğrulanmış bir revizyonu CDMW'ye kabul eder.
+> - **Mod klasörü** yazmaz, katman kurmaz ve kurtarılabilir bir taslağın kaydedildiğini garanti etmez.
+> - **Mod Oluştur**, başka bir düzenleme revizyonu değiştirene kadar bu doğrulamayı kullanabilir.
+> - **Ücretsiz Düzenleme** kendi paket dışa aktarma yolunu kullanır.
 
-Resume current edit, özgün kaynağı referans alarak kabul edilen çalışma oturumunu sürdürür. Start next edit pass, kabul edilen oyun verilerini yeni bir temel olarak yeniden oluşturur. Add to Archive Browser, geçerli uygulama oturumu için Edited results hazırlar; bu kayıtlar CDMW yeniden başlatıldığında korunmaz.
+- **Resume current edit**, özgün kaynağı referans alarak kabul edilen çalışma oturumunu sürdürür.
+
+1. **Start next edit pass**, kabul edilen oyun verilerini yeni bir temel olarak yeniden oluşturur.
+
+> [!NOTE]
+> **Add to Archive Browser**, geçerli uygulama oturumu için **Edited results** hazırlar; bu kayıtlar CDMW yeniden başlatıldığında korunmaz.
 
 <a id="mesh_editor-11"></a>
 
 ### Taslaklar
 
-Taslak kurtarma, ilişkili bir proje ve eşleşen kaynak verileri gerektirir. Proje tanımını, çalışma alanı bildirimini ve kaydedilmiş nesilleri bir arada tutun. Kaynak uyuşmazlığı kurtarmayı engeller. Eski bir neslin kurtarılması en son düzenlemenin veya dışa aktarılan paketin kurtarıldığını kanıtlamaz.
+- Taslak kurtarma, ilişkili bir proje ve eşleşen kaynak verileri gerektirir.
+
+1. Proje tanımını, çalışma alanı bildirimini ve kaydedilmiş nesilleri bir arada tutun.
+
+> [!NOTE]
+> Kaynak uyuşmazlığı kurtarmayı engeller.
+
+> [!WARNING]
+> Eski bir neslin kurtarılması en son düzenlemenin veya dışa aktarılan paketin kurtarıldığını kanıtlamaz.
 
 <a id="mesh_editor-12"></a>
 
 ### Mesh dosyasını dışa aktar
 
-Harici düzenleme için dışa aktarılan GLB, FBX veya OBJ'yi CDMW yardımcı dosyalarıyla birlikte tutun. Tam dönüş, kararlı köşe ve eklem kimliği gerektirir; topolojiyi değiştiren düzenleyiciler bunu geçersiz kılabilir. Blender'da GLB için _CDMW_VERTEX_ID özniteliklerini veya FBX için CDMW_VERTEX_ID UV katmanını koruyun, amaçlanan ağları ve iskelet sistemini dışa aktarın ve tüm kemik etkilerini dahil edin. Biçime özgü ayarlar için düzenlenebilir alışveriş kılavuzunu izleyin.
+1. Harici düzenleme için dışa aktarılan GLB, FBX veya OBJ'yi CDMW yardımcı dosyalarıyla birlikte tutun.
+
+- Tam dönüş, kararlı köşe ve eklem kimliği gerektirir; topolojiyi değiştiren düzenleyiciler bunu geçersiz kılabilir.
+- Blender'da GLB için _CDMW_VERTEX_ID özniteliklerini veya FBX için CDMW_VERTEX_ID UV katmanını koruyun, amaçlanan ağları ve iskelet sistemini dışa aktarın ve tüm kemik etkilerini dahil edin.
+
+1. Biçime özgü ayarlar için düzenlenebilir alışveriş kılavuzunu izleyin.
 
 <a id="mesh_editor-13"></a>
 
 ### Mod Oluştur
 
-Mod Oluştur, gerekli oluşturulmuş yardımcı dosyaları içerir. Bu dosyalar birlikte taşınamıyorsa tek ağ dosyası dışa aktarma seçeneği kullanılamayabilir. Mevcut çıktı klasörlerinin ve ZIP dosyalarının üzerine yazılmaz. Sonuç belirsizse yeni bir hedefle yeniden denemeden önce tamamlanan çıktıyı inceleyin.
+**Mod Oluştur**, gerekli oluşturulmuş yardımcı dosyaları içerir.
 
-Dışa aktarmayı doğrulamak için gerçekten tamamlanan çıktıyı bağımlılıklarıyla yeniden açıp bilinen bir düzenlemeyi karşılaştırın. Özgün arşiv kaydını açmak veya canlı düzenleyiciyi sürdürmek dışa aktarılan baytları geri okumaz. Önizleme görünümü ve paket doğrulaması oyun içi testlerden ayrı kalır.
+> [!NOTE]
+> Bu dosyalar birlikte taşınamıyorsa tek ağ dosyası dışa aktarma seçeneği kullanılamayabilir.
 
-- Ağ Dosyasını Dışa Aktar, ayrı bir yeniden oluşturulmuş varlık yazıyor. Build Mod, gevşek bir yönetici paketi veya DMM arşiv grubu paketi yazar.
+- Mevcut çıktı klasörlerinin ve ZIP dosyalarının üzerine yazılmaz.
+- Sonuç belirsizse yeni bir hedefle yeniden denemeden önce tamamlanan çıktıyı inceleyin.
+
+1. Dışa aktarmayı doğrulamak için gerçekten tamamlanan çıktıyı bağımlılıklarıyla yeniden açıp bilinen bir düzenlemeyi karşılaştırın.
+
+> [!NOTE]
+> Özgün arşiv kaydını açmak veya canlı düzenleyiciyi sürdürmek dışa aktarılan baytları geri okumaz.
+
+- Önizleme görünümü ve paket doğrulaması oyun içi testlerden ayrı kalır.
+
+- Ağ Dosyasını Dışa Aktar, ayrı bir yeniden oluşturulmuş varlık yazıyor. **Build Mod**, gevşek bir yönetici paketi veya DMM arşiv grubu paketi yazar.
 - Yer Paylaşımı Olarak Yükleme, inceleme, onay, kapalı oyun ve doğrulanmış kurtarma gerektirir. Son Kaplamayı Geri Yükle Kurulumu kaydedilen makbuzu kullanır.
 
-Dokuları düzenlemek için Dokular'ı kullanın; Saç Görünümü'nde ayrıca özel bir DDS düzenleme aktarımı bulunur. Yeni bir ekipman kimliği için Yeni Öğe Oluştur'u, ekipman yerleşimi için Yerleşim & Animasyonlar'ı kullanın.
+1. Dokuları düzenlemek için Dokular'ı kullanın; Saç Görünümü'nde ayrıca özel bir DDS düzenleme aktarımı bulunur.
+1. Yeni bir ekipman kimliği için Yeni Öğe **Oluştur**'u, ekipman yerleşimi için Yerleşim & Animasyonlar'ı kullanın.
 
-Mesh Editor seçilen arayüz dilini izler. Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
+Mesh Editor seçilen arayüz dilini izler.
+
+> [!NOTE]
+> Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
 
 #### Referanslar
 
@@ -658,12 +956,14 @@ Mesh Editor seçilen arayüz dilini izler. Araçların kullanılabilirliği yine
 **Dokular** düzenleme, değiştirme, yeniden renklendirme ve büyütme boyunca aynı belgeleri, katmanları, geçmişi, seçimi ve orijinal DDS bağlantılarını korur.
 
 - **Düzenle**: görüntüler ekleyin veya mevcut bir projeyi açın, ardından katmanlı düzenleyiciyi kullanın.
-- **Değiştir**: dışarıda düzenlenmiş PNG/DDS dosyalarının klasörünü açın, orijinalleri otomatik eşleştirin ve mod oluşturun. Klasörü Yeniden Yükle grubu yeniler; Seçilenleri Kaldır ve Tümünü Temizle her dosyayı düzenlemeden grubu yönetir.
+- **Değiştir**: dışarıda düzenlenmiş PNG/DDS dosyalarının klasörünü açın, orijinalleri otomatik eşleştirin ve mod oluşturun. **Klasörü Yeniden Yükle** grubu yeniler; Seçilenleri Kaldır ve Tümünü Temizle her dosyayı düzenlemeden grubu yönetir.
 - **Yeniden renklendir**: bir mod klasörü veya ZIP ekleyin, doku ya da desteklenen malzeme rengi hedeflerini seçin ve bir şablonu inceleyin.
 - **Çözünürlüğü artır**: yapılandırılmış özgün DDS kökünü tarayın veya geçerli varlıkları kullanın; çıktı yollarını, profilleri, kuralları ve arka ucu yapılandırıp politikayı önizleyin.
 - **İncele ve dışa aktar**: düzenlenmiş görüntü dışa aktarımı, değiştirme eşleştirmesi, renk değiştirme paketleri veya yüksek çözünürlüklü çıktı seçin. Belirsiz özgün dosyalar açık eşleştirme gerektirir.
 
-Toplu işler çıktıları hazırlar ve yalnızca başarıdan sonra yayımlar. İptal veya hata önceki çıktıyı korur. Bu dışa aktarma yolları kaynak modları ve oyun arşivlerini değiştirmez.
+- Toplu işler çıktıları hazırlar ve yalnızca başarıdan sonra yayımlar.
+- İptal veya hata önceki çıktıyı korur.
+- Bu dışa aktarma yolları kaynak modları ve oyun arşivlerini değiştirmez.
 
 <a id="texture_workflow_guides"></a>
 
@@ -696,29 +996,55 @@ Toplu işler çıktıları hazırlar ve yalnızca başarıdan sonra yayımlar. �
 
 **Dokular > Düzenle** katmanlar, maskeler, seçimler, kanal kilitleri, fırçalar, klonlama/iyileştirme, bulaştırma, keskinleştirme ve yumuşatma sunar.
 
-Renk değiştirme veya çözünürlük artırmaya geçmek aynı oturumları, geçmişi, özgün DDS dosyalarını ve hedef bağlantılarını korur. Şunu kullanın: **İncele ve dışa aktar** ile DDS, PNG, proje veya değiştirme paketi çıktısı alın. Simge Oluşturucu’ya aktarma kullanılabilir kalır. Teknik harita kısıtlamaları geçerliliğini korur.
+- Renk değiştirme veya çözünürlük artırmaya geçmek aynı oturumları, geçmişi, özgün DDS dosyalarını ve hedef bağlantılarını korur.
+
+1. Şunu kullanın: **İncele ve dışa aktar** ile DDS, PNG, proje veya değiştirme paketi çıktısı alın.
+
+- Simge Oluşturucu’ya aktarma kullanılabilir kalır.
+- Teknik harita kısıtlamaları geçerliliğini korur.
 
 <a id="replace_assistant"></a>
 
 ### Dokular: Değiştir
 
-Açık **Dokular > Değiştir**. **Klasörü Aç** ortak doku işini bir klasör ve alt klasörlerindeki PNG/DDS dosyalarıyla değiştirir. **Klasörü Yeniden Yükle** harici düzenlemelerden sonra bu klasörü yeniden okur; **Dosya Ekle** dosya ekler. İptal edilen, başarısız olan veya boş klasör yüklemeleri mevcut grubu korur.
+1. Açık **Dokular > Değiştir**.
 
-Şu işlem için satırları seçin: **Seçileni Kaldır**, veya şunu kullanın: **Tümünü Temizle**. Onay kutuları dışa aktarılacak öğeleri belirler. Açık düzenleyici belgelerini kapatırken yalnızca bir kez onay istenir; kaynak dosyalar ve önceki paketler korunur.
+- **Klasörü Aç** ortak doku işini bir klasör ve alt klasörlerindeki PNG/DDS dosyalarıyla değiştirir.
+- **Klasörü Yeniden Yükle** harici düzenlemelerden sonra bu klasörü yeniden okur; **Dosya Ekle** dosya ekler.
+- İptal edilen, başarısız olan veya boş klasör yüklemeleri mevcut grubu korur.
 
-Ayar: **Otomatik Eşleştirme asılları**, seçin **Oyun arşivleri** ile yüklü arşivde eşleştirme yapın veya **Yerel DDS klasörü** ve **Klasör seç...** ile klasörde ve alt klasörlerde eşleştirme yapın. Tıklayın: **Otomatik Eşleştirme** işlemini asılları ekledikten sonra yeniden çalıştırın. **Seçili dosya** satırındaki seçenekler: **Yerel DDS seç...** ve **Arşiv DDS seç...** seçenekleriyle bir değiştirmeye bir asıl dosya atayın.
+1. Şu işlem için satırları seçin: **Seçileni Kaldır**, veya şunu kullanın: **Tümünü Temizle**.
 
-Eksik veya belirsiz asılları seçin, bir paket profili belirleyin ve sıkıştırılmamış bir değiştirme paketi oluşturun. İçe aktarılan dosyalar düzenleyicide açılmaz. **Düzenleyicide Aç** tek bir dokuyu isteyerek açar ve mevcut düzenlemeleri paket oluşturmak için kullanılabilir kalır.
+- Onay kutuları dışa aktarılacak öğeleri belirler.
+- Açık düzenleyici belgelerini kapatırken yalnızca bir kez onay istenir; kaynak dosyalar ve önceki paketler korunur.
+
+1. Ayar: **Otomatik Eşleştirme asılları**, seçin **Oyun arşivleri** ile yüklü arşivde eşleştirme yapın veya **Yerel DDS klasörü** ve **Klasör seç...** ile klasörde ve alt klasörlerde eşleştirme yapın.
+
+- Tıklayın: **Otomatik Eşleştirme** işlemini asılları ekledikten sonra yeniden çalıştırın.
+- **Seçili dosya** satırındaki seçenekler: **Yerel DDS seç...** ve **Arşiv DDS seç...** seçenekleriyle bir değiştirmeye bir asıl dosya atayın.
+
+Eksik veya belirsiz asılları seçin, bir paket profili belirleyin ve sıkıştırılmamış bir değiştirme paketi oluşturun.
+
+> [!NOTE]
+> İçe aktarılan dosyalar düzenleyicide açılmaz.
+
+**Düzenleyicide Aç** tek bir dokuyu isteyerek açar ve mevcut düzenlemeleri paket oluşturmak için kullanılabilir kalır.
 
 <a id="texture_recolor"></a>
 
 ### Dokular: Yeniden renklendir
 
-**Dokular > Yeniden renklendir** sıkıştırılmamış bir mod klasörü veya ZIP kabul eder. Hedefleri ortak varlık listesinde görünür.
+- **Dokular > Yeniden renklendir** sıkıştırılmamış bir mod klasörü veya ZIP kabul eder.
+- Hedefleri ortak varlık listesinde görünür.
 
-Bir şablon ve hedefler seçin, ortak tuvalde renk işlemini önizleyin ve gerektiğinde düzenlenebilir dokuları Düzenle’de açın. Geçerli belge düzenlemeleri renk değiştirme önizlemelerinde ve dışa aktarımlarında kullanılır. Malzeme rengi hedefleri yan dosya kimliklerini korur.
+1. Bir şablon ve hedefler seçin, ortak tuvalde renk işlemini önizleyin ve gerektiğinde düzenlenebilir dokuları **Düzenle**’de açın.
 
-Kullanın **İncele ve dışa aktar > Renk değiştirme paketi** ile yönetici profillerini ve çıktıyı seçin. Kaynaklar değişmez; başarısız işler önceki çıktıyı korur.
+- Geçerli belge düzenlemeleri renk değiştirme önizlemelerinde ve dışa aktarımlarında kullanılır.
+- Malzeme rengi hedefleri yan dosya kimliklerini korur.
+
+1. Kullanın **İncele ve dışa aktar > Renk değiştirme paketi** ile yönetici profillerini ve çıktıyı seçin.
+
+- Kaynaklar değişmez; başarısız işler önceki çıktıyı korur.
 
 <a id="compare_review"></a>
 
@@ -731,7 +1057,9 @@ Kullanın **İncele ve dışa aktar > Renk değiştirme paketi** ile yönetici p
 - **Renk değiştirme paketi**: geçerli renk değiştirme şablonu için bir yönetici profili ve çıktı konumu seçin.
 - **Yükseltilmiş çözünürlük paketi**: toplu işlem ilerlemesini ve çıktı ayarlarını inceleyin.
 
-Ortak tuval özgün ve bölünmüş görünümler sunar. Mod değiştirirken dışa aktarma sonuçları kullanılabilir kalır; başarısız veya iptal edilen toplu işler önceki kullanılabilir çıktıyı korur.
+- Ortak tuval özgün ve bölünmüş görünümler sunar.
+
+1. **Mod** değiştirirken dışa aktarma sonuçları kullanılabilir kalır; başarısız veya iptal edilen toplu işler önceki kullanılabilir çıktıyı korur.
 
 <a id="workflow_profiles"></a>
 
@@ -740,7 +1068,9 @@ Ortak tuval özgün ve bölünmüş görünümler sunar. Mod değiştirirken dı
 <details>
 <summary>İş Akışı Profilleri</summary>
 
-**İş Akışı Profilleri** yeniden kullanılabilir adlandırılmış geçersiz kılma kümeleridir. Sıralı kurallara göre atanırlar ve yalnızca doldurduğunuz alanları geçersiz kılarlar. Boş alanlar mevcut genel iş akışı ayarlarını devralır.
+- **İş Akışı Profilleri** yeniden kullanılabilir adlandırılmış geçersiz kılma kümeleridir.
+- Sıralı kurallara göre atanırlar ve yalnızca doldurduğunuz alanları geçersiz kılarlar.
+- Boş alanlar mevcut genel iş akışı ayarlarını devralır.
 
 #### Seçili Profil alanları
 
@@ -756,7 +1086,8 @@ Ortak tuval özgün ve bölünmüş görünümler sunar. Mod değiştirirken dı
 - **Başlangıç Yüksekliği / Yer Değiştirme**: skaler yükseklik/yer değiştirme haritaları için ilk korunan taban çizgisi.
 - **Başlangıç Speküler**: ayna benzeri skaler maskeler için ilk koruma taban çizgisi.
 
-Başlatıcıların evrensel "en iyi" yanıtlar değil, mantıklı varsayılanlar olması amaçlanmıştır. Bir dosya ailesinin gerçekten yeniden oluşturma veya doğrudan NCNN'ye aktarılması gerekiyorsa, başlatıcıyı kopyalayın ve daha agresif bir türev yapın.
+- Başlatıcıların evrensel "en iyi" yanıtlar değil, mantıklı varsayılanlar olması amaçlanmıştır.
+- Bir dosya ailesinin gerçekten yeniden oluşturma veya doğrudan NCNN'ye aktarılması gerekiyorsa, başlatıcıyı kopyalayın ve daha agresif bir türev yapın.
 
 </details>
 
@@ -767,7 +1098,8 @@ Başlatıcıların evrensel "en iyi" yanıtlar değil, mantıklı varsayılanlar
 <details>
 <summary>Sıralı Kurallar</summary>
 
-**Sıralı Kurallar** isteğe bağlı arka uçlarla yukarıdan aşağıya doğru değerlendirilir **son maç kazanır**. Tam yol kuralları ve glob kuralları aynı listeyi paylaşır.
+- **Sıralı Kurallar** isteğe bağlı arka uçlarla yukarıdan aşağıya doğru değerlendirilir **son maç kazanır**.
+- Tam yol kuralları ve glob kuralları aynı listeyi paylaşır.
 
 #### Seçili Kural alanları
 
@@ -808,7 +1140,8 @@ Başlatıcıların evrensel "en iyi" yanıtlar değil, mantıklı varsayılanlar
 - **NCNN**: söz konusu dosya için etkili doğrudan NCNN özeti.
 - **Eylem**: planlayıcı, kural, profil, arka uç ve güvenlik mantığı birleştirildikten sonra planlanan nihai eylem.
 
-**Profil Ata** seçili satırlar için yeni tam yol kuralları oluşturur. Sıralı kurallar son maçta galibiyetler olduğundan, bu tek seferlik atama kuralları geçerli kural listesinin sonuna eklenir.
+- **Profil Ata** seçili satırlar için yeni tam yol kuralları oluşturur.
+- Sıralı kurallar son maçta galibiyetler olduğundan, bu tek seferlik atama kuralları geçerli kural listesinin sonuna eklenir.
 
 </details>
 
@@ -819,14 +1152,16 @@ Başlatıcıların evrensel "en iyi" yanıtlar değil, mantıklı varsayılanlar
 <details>
 <summary>DDS Çıkışı ve Hazırlama</summary>
 
-**DDS Çıkışı** iş akışı profili almayan dosyalar için genel yeniden oluşturma varsayılanlarını tanımlar geçersiz kıl.
+> [!NOTE]
+> **DDS Çıkışı** iş akışı profili almayan dosyalar için genel yeniden oluşturma varsayılanlarını tanımlar geçersiz kıl.
 
 - **Biçim**: orijinal DDS ile eşleştirin veya desteklenen bir yerel DDS biçimini zorunlu kılın.
 - **Boyut**: PNG boyutuna, orijinal DDS boyutuna veya özel bir boyuta yeniden oluşturun.
 - **Mipmap'ler**: orijinal sayımı koruyun, tam zincir oluşturun, tek bir mip kullanın veya özel bir sayımı zorlayın.
 - **DDS aşamalandırma**: ölçeklendirme arka ucuyla etkinleştirildiğinde, uygulama önce eşleşen DDS dosyalarını arka uç çalıştırılmadan önce bir hazırlama PNG köküne dönüştürür.
 
-İş akışı profilleri bunları dosya başına geçersiz kılabilir. Bu nedenle DDS Çıktısı, her zaman nihai sonuç olarak değil, genel varsayılan katman olarak düşünülmelidir.
+- İş akışı profilleri bunları dosya başına geçersiz kılabilir.
+- Bu nedenle DDS Çıktısı, her zaman nihai sonuç olarak değil, genel varsayılan katman olarak düşünülmelidir.
 
 </details>
 
@@ -859,7 +1194,8 @@ Uygulama, **Yükseltme**.
 <details>
 <summary>Planlayıcı Profilleri</summary>
 
-**Planlayıcı Profili** planlayıcı tarafından kullanılan düşük düzeyli bir işleme profilidir. Tercih edilen doku formatını, renk alanını, alfa politikasını, mip ipucunu, izin verilen yol türlerini ve ilk koruma davranışını etkiler.
+- **Planlayıcı Profili** planlayıcı tarafından kullanılan düşük düzeyli bir işleme profilidir.
+- Tercih edilen doku formatını, renk alanını, alfa politikasını, mip ipucunu, izin verilen yol türlerini ve ilk koruma davranışını etkiler.
 
 - `color_default`: görünür renk dokuları. sRGB uyumlu renk işlemeyi ve renk stili mip işlemini tercih eder.
 - `color_cutout_alpha`: alfa kapsamının daha dikkatli korunması gereken yerlerde kesme alfalı görünür dokular.
@@ -894,7 +1230,9 @@ Uygulamada, kullanıcıya yönelik toplu davranış için iş akışı profiller
 - **Doğrudan Gerçek-ESRGAN NCNN**: görünür renk yolu desteklenir. Yüksek hassasiyetli teknik yol mevcut dilimde desteklenmemektedir, bu nedenle bu yol seçildiğinde davranış kazanımlarını koruyun.
 - **chaiNNer**: geçerli dilimde yalnızca görünür renk yoluna güvenilir. Teknik koruma/yüksek hassasiyetli yollar öncelikli olarak korunur.
 
-Planlayıcı yolu geçersiz kılmalarını dikkatli bir şekilde kullanın. Teknik dokuları zorlamak `visible_color_png_path` kasıtlı olarak daha yüksek riskli bir seçim olarak kabul edilir.
+1. Planlayıcı yolu geçersiz kılmalarını dikkatli bir şekilde kullanın.
+
+- Teknik dokuları zorlamak `visible_color_png_path` kasıtlı olarak daha yüksek riskli bir seçim olarak kabul edilir.
 
 </details>
 
@@ -924,7 +1262,7 @@ Planlayıcı yolu geçersiz kılmalarını dikkatli bir şekilde kullanın. Tekn
 
 ### Mod yönetimi
 
-Açık **Araçlar > Mod Yönetimi** Önce Yeni Öğe Oluştur arşivlerini okumadan veya bir öğe oluşturmadan.
+1. Açık **Araçlar > Mod Yönetimi** Önce Yeni Öğe **Oluştur** arşivlerini okumadan veya bir öğe oluşturmadan.
 
 - **Genel Bakış** yükleme durumunu, eksik arşiv klasörlerini ve kısayolları gösterir. **Yüklü modlar** CDMW yüklemelerini model önizlemeleriyle listeler. **Bağımsız eşyalar** deneysel .cditem paketlerini yükler.
 - **Yeniden paketle** mod klasörlerini veya ZIP’leri desteklenen bir yönetici için dönüştürür ve sonuçları aynı sayfada gösterir.
@@ -936,7 +1274,7 @@ Açık **Araçlar > Mod Yönetimi** Önce Yeni Öğe Oluştur arşivlerini okuma
 
 ### Retrofit/Repackage
 
-Açık **Yardımcı Araçlar > Mod Yönetimi > Yeniden paketle** mevcut mod klasörlerini veya ZIP’leri desteklenen bir yönetici için inceleyip dönüştürmek için.
+1. Açık **Yardımcı Araçlar > Mod Yönetimi > Yeniden paketle** mevcut mod klasörlerini veya ZIP’leri desteklenen bir yönetici için inceleyip dönüştürmek için.
 
 - Mevcut modu açın, algılanan dosyaları ve meta verileri inceleyin ve amaçlanan hedef düzeni seçin.
 - Yeniden paketlenmiş sonucu, gönderilen oyun arşivlerini değiştirmek yerine ayrı bir çıktı olarak yazın.
@@ -968,11 +1306,27 @@ Uygulama, normal iş akışı çıktısını ve moda hazır paketlemeyi ayrı tu
 
 ## Bağımsız eşyalar
 
-Oyuncunun göreceği şeyler için görünen adı ve açıklamayı kullanın. Otomatik teknik tanımlayıcılar bilinen çakışmaları önler; Manuel gelişmiş bir seçimdir. Mod klasörü adını değiştirmek eşyanın kimliğini değil, paket üstverisini değiştirir. Mevcut bağımsız paketi güncellerken seçili paket kimliği açıkça korunmalıdır.
+1. Oyuncunun göreceği şeyler için görünen adı ve açıklamayı kullanın.
 
-Mevcut moda ekle, seçilen paketi bilinçli olarak genişletir. Bağlı eşyaları yeni bir moda dahil et, kurulu katmanlardaki desteklenen eşyaları ayrı bir pakete kopyalar. Dahil edilen tüm eşyaları ve arşivleri inceleyin; kaynak paketleri ve birleşik paketi aynı anda etkinleştirmek yerine oluşturulan değiştirme ve geri alma yönergelerini izleyin.
+- Otomatik teknik tanımlayıcılar bilinen çakışmaları önler; Manuel gelişmiş bir seçimdir.
+- **Mod klasörü** adını değiştirmek eşyanın kimliğini değil, paket üstverisini değiştirir.
+- Mevcut bağımsız paketi güncellerken seçili paket kimliği açıkça korunmalıdır.
 
-Independent item package bir oyun arşivi değil, taşınabilir bir .cditem oluşturma paketi yazar. Mod yönetimi içine ekleyin, Değişiklikleri uygula işlemini inceleyin ve belgelenmiş deneysel başlatma yolunu kullanın. Fiziksel kurulum ayrı bir gelişmiş işlemdir. Çözülemeyen sahiplik çakışmaları, eksik bağımlılıklar ve desteklenmeyen modüller engelli kalır.
+1. **Mevcut moda ekle**, seçilen paketi bilinçli olarak genişletir.
+
+- **Bağlı eşyaları yeni bir moda dahil et**, kurulu katmanlardaki desteklenen eşyaları ayrı bir pakete kopyalar.
+
+1. Dahil edilen tüm eşyaları ve arşivleri inceleyin; kaynak paketleri ve birleşik paketi aynı anda etkinleştirmek yerine oluşturulan değiştirme ve geri alma yönergelerini izleyin.
+
+**Independent item package** bir oyun arşivi değil, taşınabilir bir .cditem oluşturma paketi yazar.
+
+> [!WARNING]
+> **Mod** yönetimi içine ekleyin, **Değişiklikleri uygula** işlemini inceleyin ve belgelenmiş deneysel başlatma yolunu kullanın.
+
+Fiziksel kurulum ayrı bir gelişmiş işlemdir.
+
+> [!NOTE]
+> Çözülemeyen sahiplik çakışmaları, eksik bağımlılıklar ve desteklenmeyen modüller engelli kalır.
 
 #### Referanslar
 
@@ -1000,9 +1354,12 @@ Independent item package bir oyun arşivi değil, taşınabilir bir .cditem olu�
 
 ### Çeviriler
 
-**Çeviriler** , aranabilir `.paloc` tablolar. Düzenlemeler dışa aktarılana kadar ayrı kalırken, bir çalışma dili ve bir isteğe bağlı referans dili görünümde tutar.
+- **Çeviriler** , aranabilir `.paloc` tablolar.
+- Düzenlemeler dışa aktarılana kadar ayrı kalırken, bir çalışma dili ve bir isteğe bağlı referans dili görünümde tutar.
 
-Oyun kurulumu olmadan mevcut .paloc dosyalarını açın veya güncel dil tablolarını yüklemek için yapılandırılmış oyun klasörünü kullanın. Dışa aktarma, her tablonun özgün arşiv yolunu korur ve başarısız olursa mevcut paketi değiştirmez.
+1. Oyun kurulumu olmadan mevcut .paloc dosyalarını açın veya güncel dil tablolarını yüklemek için yapılandırılmış oyun klasörünü kullanın.
+
+- Dışa aktarma, her tablonun özgün arşiv yolunu korur ve başarısız olursa mevcut paketi değiştirmez.
 
 - Bir dil ve isteğe bağlı referans seçin, yükleyin, ardından anahtar kelimeler ve metin arayın veya gruba göre filtreleyin.
 - Düzenlemek için Metin sütununa çift tıklayın. Vurgulama, orijinal metin ipuçları, **Satırı geri al**, **Yalnızca düzenlendi**, ve **Tümünü sıfırla** değişiklik kümesini açık tutmak için.
@@ -1085,10 +1442,11 @@ Oyun kurulumu olmadan mevcut .paloc dosyalarını açın veya güncel dil tablol
 
 ### Profil ve Ayarlar
 
-**Profil > Profili Dışa Aktar** hem iş akışı yapılandırmasını hem de tam ayarların anlık görüntüsünü yazar. Geçerli profiller yolları, iş akışı kurallarını/profillerini, mod paketi meta verilerini, geçerli Arşiv Tarayıcı kontrollerini, görünümü, dili, başlangıç ​​geri yüklemesini, performansı, arşiv önbelleği/dizin oluşturma tercihlerini, 3B önizleme grafik kontrollerini, Doku Değiştirici seçeneklerini, Doku Düzenleyici fırça/araç tercihlerini, güvenlik istemlerini ve kaydedilen pencere geometrisini içerir.
+- **Profil > Profili Dışa Aktar** hem iş akışı yapılandırmasını hem de tam ayarların anlık görüntüsünü yazar.
+- Geçerli profiller yolları, iş akışı kurallarını/profillerini, mod paketi meta verilerini, geçerli Arşiv Tarayıcı kontrollerini, görünümü, dili, başlangıç ​​geri yüklemesini, performansı, arşiv önbelleği/dizin oluşturma tercihlerini, 3B önizleme grafik kontrollerini, Doku Değiştirici seçeneklerini, Doku Düzenleyici fırça/araç tercihlerini, güvenlik istemlerini ve kaydedilen pencere geometrisini içerir.
 
 - Uygulama profili, her sekme için ayrı bir profil değil, uygulama çapında tek bir anlık görüntüdür. Tek bir profil dosyasında araca özel tercihler ve ayrık pencere düzeni bulunur.
-- **Profili İçe Aktar** önce iş akışı yapılandırmasını geri yükler, ardından yeniden yükler uygulama ayarlarını canlı Ayarlar, Doku Değiştirici ve Doku Düzenleyici kontrollerine kaydedin.
+- **Profili İçe Aktar** önce iş akışı yapılandırmasını geri yükler, ardından yeniden yükler uygulama ayarlarını canlı **Ayarlar**, Doku Değiştirici ve Doku Düzenleyici kontrollerine kaydedin.
 - İçe aktarma, ne yapılandırma alanları ne de ayarların anlık görüntüsünü taşıyan bir dosyayı kabul etmek ve kurulumunuzu sessizce varsayılan ayarlara sıfırlamak yerine reddeder. Ayarların anlık görüntüsü boş olan bir profil, saklanan ayarları temizlemek yerine onları olduğu gibi bırakır.
 - Profiller açık arşivleri, etkin belgeleri veya sekme başına proje oturumlarını kaydetmez.
 - **Tanıları Dışa Aktar** aynı profil yükünün yanı sıra günlükleri, önbellek özetlerini, zincir analizini, mümkün olduğunda kilitlenme bağlamını, yapıştırılmaya hazır bir sorun özetini, README'yi, lisansı ve üçüncü taraf bildirimlerini içerir. Raporlar, siz onları dışa aktarana ve paylaşana kadar yerel kalır.
@@ -1101,13 +1459,15 @@ Ayarların sol listesindeki beş sayfa şunlardır: **Kurulum**, **Genel**, **Yo
 - **Ayarlar / Performans** iş yükü ön ayarlarını, arşiv listesi toplu işlemlerini/yerel yardımcı kullanımını, isteğe bağlı DDS ile ilgili dosya indekslemeyi, önizleme önbelleklerini ve Önizleme paketini önbelleğe almayı kontrol eder.
 - **Ayarlar / Görünüm** düzeni, paylaşılan temayı, bölme boyutlarının hatırlanmasını, 14 yerleşik uygulama dilinin tümünü ve içe aktarılan özel dil dosyalarını, yazı tiplerini, yoğunluğu, günlük ve önizleme renklerini ve 3B grafik varsayılanlarını yönetir. **Önizleme Ayarları...** mevcut tam önizleme ayarları penceresini açar ve aynı canlı denetimleri ve kayıtlı değerleri yeniden kullanır.
 
-Dil dışa aktarma, İngilizce anahtarlar ve çevrilmiş değerler içeren bir JSON dosyası yazar. Anahtarları değiştirmeden tutun, yalnızca değerleri düzenleyin ve ardından dosyayı Ayarlar / Görünüm'den içe aktarın.
+- Dil dışa aktarma, İngilizce anahtarlar ve çevrilmiş değerler içeren bir JSON dosyası yazar.
+
+1. Anahtarları değiştirmeden tutun, yalnızca değerleri düzenleyin ve ardından dosyayı **Ayarlar** / Görünüm'den içe aktarın.
 
 <a id="window_layout"></a>
 
 ### Pencere ve Düzen
 
-Ayarlar > Görünüm > Düzen bölümünde Kompakt veya Klasik seçeneğini seçin, ardından yeniden başlatın.
+1. **Ayarlar** > Görünüm > Düzen bölümünde Kompakt veya Klasik seçeneğini seçin, ardından yeniden başlatın.
 
 Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
@@ -1131,7 +1491,10 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
 ### Report a Problem
 
-Report a Problem, kenar çubuğunda Beni Destekle altında ve ayrıca Yardım içinde bulunur. Kurulu sürümü, tam işlemi, yeniden üretme adımlarını, beklenen ve gerçekleşen sonucu ve ilgili oyun veya yönetici ayarlarını ekleyin. Göndermeden önce tanılama taslağını ve ekran görüntülerini hazırlayıp inceleyin. Raporlar ayrı bir özel gelen kutusuna gider; kanıt bağlantılarını gizli tutun.
+- **Report a Problem**, kenar çubuğunda Beni Destekle altında ve ayrıca Yardım içinde bulunur.
+- Kurulu sürümü, tam işlemi, yeniden üretme adımlarını, beklenen ve gerçekleşen sonucu ve ilgili oyun veya yönetici ayarlarını ekleyin.
+- Göndermeden önce tanılama taslağını ve ekran görüntülerini hazırlayıp inceleyin.
+- Raporlar ayrı bir özel gelen kutusuna gider; kanıt bağlantılarını gizli tutun.
 
 #### Referanslar
 
@@ -1148,11 +1511,23 @@ Report a Problem, kenar çubuğunda Beni Destekle altında ve ayrıca Yardım i�
 
 <a id="contributing"></a>
 
-Geliştirme gereksinimleri ve raporlama ilkesi için deponun katkı kılavuzunu kullanın. Görevi, beklenen sonucu ve yeniden üretilebilir bir örneği açıklayın. Kod değişikliklerini odaklı tutup etkilenen davranışın kontrollerini çalıştırın. Kaynak, paketlenmiş uygulama, önizleme ve oyun kontrollerini ayrı bildirin.
+1. Geliştirme gereksinimleri ve raporlama ilkesi için deponun katkı kılavuzunu kullanın.
 
-İş akışları, denetimler, desteklenen çıktılar veya sınırlamalar değiştiğinde GitHub Wiki'yi ve Yardım belgelerini güncelleyin. 14 arayüz dilini uyumlu tutun. Ortak belge kaynağı ve çeviri katalogları her iki sürümü besler; yayımlamadan önce Wiki'yi dışa aktarıp kontrol edin.
+- Görevi, beklenen sonucu ve yeniden üretilebilir bir örneği açıklayın.
 
-Ayrıntılı biçim bulgularını genel araştırma başvurusunda, kesin sözleşmeleri ilgili özelliğin belgelerinde tutun. Katkılara oyun varlıkları, çıkarılmış arşivler, özel tanılama verileri veya derleme çıktıları eklemeyin. Güvenlikle ilgili hassas raporlar güvenlik ilkesini izler.
+1. Kod değişikliklerini odaklı tutup etkilenen davranışın kontrollerini çalıştırın.
+
+- Kaynak, paketlenmiş uygulama, önizleme ve oyun kontrollerini ayrı bildirin.
+
+- İş akışları, denetimler, desteklenen çıktılar veya sınırlamalar değiştiğinde GitHub Wiki'yi ve Yardım belgelerini güncelleyin. 14 arayüz dilini uyumlu tutun.
+- Ortak belge kaynağı ve çeviri katalogları her iki sürümü besler; yayımlamadan önce Wiki'yi dışa aktarıp kontrol edin.
+
+1. Ayrıntılı biçim bulgularını genel araştırma başvurusunda, kesin sözleşmeleri ilgili özelliğin belgelerinde tutun.
+
+> [!NOTE]
+> Katkılara oyun varlıkları, çıkarılmış arşivler, özel tanılama verileri veya derleme çıktıları eklemeyin.
+
+- Güvenlikle ilgili hassas raporlar güvenlik ilkesini izler.
 
 - [Katkıda bulunma](https://github.com/Ratty123/CDMW-Full/blob/main/CONTRIBUTING.md)
 - [Kaynaktan derleme](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#build-from-source)
