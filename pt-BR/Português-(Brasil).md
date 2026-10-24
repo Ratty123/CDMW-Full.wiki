@@ -818,10 +818,33 @@ Sua implementação foi mantida.
 
 - Refit altera a geometria, não o esqueleto nem a animação.
 
-- **Fit to body** mostra uma prévia de todas as roupas vinculadas no modo Surface com 100% de intensidade e pelo menos 0.1% de folga.
-- Não é necessário um controle deslizante corporal.
+- **Ajustar** todas as roupas ativadas inicia novas configurações com ajuste de 100% e mantém as escolhas explícitas de partes e ilhas da malha.
+- As camadas de tecido permanecem separadas; acessórios sólidos reconhecidos e laços presos mantêm a forma.
 
-1. **Reset** descarta a prévia; **Bake** a mantém.
+1. Use Componente rígido para detalhes duros não reconhecidos.
+
+> [!NOTE]
+> - Os nomes dos materiais, por si só, não determinam a rigidez.
+> - Superfícies excluídas não afetam o ajuste.
+
+1. **Redefinir** descarta a prévia; **Assar** a mantém.
+
+- Com o ajuste máximo, o tecido na cintura acompanha o contorno do corpo e os cintos flexíveis se ajustam sobre ele.
+- Defina adagas e outras peças duras como Componente rígido para que acompanhem a superfície ajustada que as sustenta sem se curvar.
+
+- As bordas dobradas mantêm a largura original enquanto o tecido se ajusta ao corpo e às outras camadas.
+- As costuras correspondentes entre materiais permanecem unidas.
+- Verifique todos os lados antes de **Assar**; fixações incompatíveis podem impedir um ajuste seguro.
+
+O reajuste preserva o sombreamento suave nas emendas de texturas e materiais sem arredondar bordas intencionalmente duras.
+
+> [!NOTE]
+> Ele não adiciona polígonos: contornos pouco detalhados e dobras originais podem continuar angulares.
+
+Formas incompatíveis ainda podem exigir edições manuais da malha.
+
+- Pequenas tampas podem permanecer unidas a um acessório rígido maior na mesma peça quando as configurações das ilhas coincidem.
+- **Configurações**, regiões do corpo ou máscaras de proteção diferentes mantêm as ilhas independentes.
 
 - Ajustes grandes e alterações nos controles deslizantes corporais podem levar até 90 segundos.
 

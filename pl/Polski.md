@@ -818,10 +818,33 @@ Jego implementacja została zachowana.
 
 - Refit zmienia geometrię, a nie szkielet ani animację.
 
-- **Fit to body** pokazuje podgląd wszystkich powiązanych ubrań w trybie Surface z intensywnością 100% i odstępem co najmniej 0.1%.
-- Suwak ciała nie jest wymagany.
+- **Dopasuj** wszystkie włączone ubrania rozpoczyna nowe konfiguracje ze ścisłością 100% i zachowuje jawne ustawienia części oraz wysp siatki.
+- Warstwy tkaniny pozostają rozdzielone; rozpoznane lite akcesoria i przymocowane kokardy zachowują kształt.
 
-1. **Reset** odrzuca podgląd, a **Bake** go zachowuje.
+1. Dla nierozpoznanych twardych detali użyj trybu Element sztywny.
+
+> [!NOTE]
+> - Same nazwy materiałów nie określają sztywności.
+> - Wykluczone powierzchnie nie wpływają na dopasowanie.
+
+1. **Zresetuj** odrzuca podgląd; **Piec** go zachowuje.
+
+- Przy maksymalnym dopasowaniu tkanina wokół pasa podąża za konturem ciała, a elastyczne pasy dopasowują się do niej od zewnątrz.
+- Ustaw sztylety i inne twarde części w trybie Element sztywny, aby podążały za dopasowanym podłożem bez wyginania.
+
+- Zawinięte krawędzie zachowują pierwotną szerokość, gdy tkanina dopasowuje się do ciała i innych warstw.
+- Pasujące szwy między materiałami pozostają połączone.
+- Sprawdź wszystkie strony przed użyciem opcji **Piec**; sprzeczne przypięcia mogą uniemożliwić bezpieczne dopasowanie.
+
+Dopasowywanie zachowuje gładkie cieniowanie na szwach tekstur i materiałów bez zaokrąglania celowo ostrych krawędzi.
+
+> [!NOTE]
+> Nie dodaje wielokątów: zgrubne kontury i oryginalne fałdy mogą pozostać kanciaste.
+
+Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
+
+- Małe zakończenia mogą pozostać połączone z większym sztywnym akcesorium w tej samej części, jeśli ustawienia ich wysp są zgodne.
+- Różne ustawienia, obszary ciała lub maski ochronne zachowują niezależność wysp.
 
 - Duże dopasowania i zmiany suwaków ciała mogą potrwać do 90 sekund.
 

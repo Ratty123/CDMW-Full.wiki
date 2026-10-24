@@ -819,10 +819,33 @@ Die Implementierung bleibt erhalten.
 
 - Refit verändert Geometrie, nicht Skelett oder Animation.
 
-- **Fit to body** zeigt eine Vorschau aller gebundenen Kleidungsstücke im Modus Surface mit 100% Intensität und mindestens 0.1% Abstand.
-- Ein Körperregler ist nicht erforderlich.
+- Alle aktivierten Kleidungsstücke anpassen beginnt bei neuen Einrichtungen mit 100 % Straffheit und behält ausdrücklich gewählte **Einstellungen** für **Teile** und Mesh-Inseln bei.
+- Stofflagen bleiben getrennt; erkannte feste Accessoires und befestigte Schleifen behalten ihre Form.
 
-1. **Reset** verwirft die Vorschau; **Bake** übernimmt sie.
+1. Verwende Starre Komponente für nicht erkannte harte Details.
+
+> [!NOTE]
+> - Materialnamen allein bestimmen keine Steifigkeit.
+> - Ausgeschlossene Flächen beeinflussen die Anpassung nicht.
+
+1. **Zurücksetzen** verwirft die Vorschau; **Backen** übernimmt sie.
+
+- Bei voller Straffheit folgt der Stoff um die Taille den Körperkonturen, und flexible Gürtel passen sich darüber an.
+- Stelle Dolche und andere harte **Teile** auf Starre Komponente, damit sie ihrer angepassten Unterlage folgen, ohne sich zu verbiegen.
+
+- Umgeschlagene Ränder behalten ihre ursprüngliche Breite, während sich der Stoff an den Körper und andere Schichten anpasst.
+- Passende Materialnähte bleiben verbunden.
+- Prüfe vor „**Backen**“ alle Seiten; widersprüchliche Fixierungen können eine sichere Anpassung verhindern.
+
+Die Neuanpassung erhält weiche Schattierung über Textur- und Materialnähte hinweg, ohne absichtlich harte Kanten abzurunden.
+
+> [!NOTE]
+> Sie fügt keine Polygone hinzu: Grobe Konturen und modellierte Falten können kantig bleiben.
+
+Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet werden.
+
+- Kleine Kappen können mit einem größeren starren Zubehörteil im selben Part verbunden bleiben, wenn ihre Inseleinstellungen übereinstimmen.
+- Unterschiedliche **Einstellungen**, Körperbereiche oder Schutzmasken halten Inseln unabhängig.
 
 - Große Anpassungen und Änderungen an Körperreglern können bis zu 90 Sekunden dauern.
 

@@ -816,10 +816,33 @@ Uygulaması korunmaktadır.
 
 - Refit iskeleti veya animasyonu değil, geometriyi değiştirir.
 
-- **Fit to body**, bağlı tüm giysileri Surface modunda %100 yoğunlukla ve en az %0.1 açıklıkla önizler.
-- Gövde sürgüsü gerekmez.
+- Etkin tüm giysileri uydur, yeni kurulumları %100 Sıkılık ile başlatır ve parça ile ağ adaları için açıkça seçilen ayarları korur.
+- Kumaş katmanları ayrı kalır; tanınan katı aksesuarlar ve bağlı fiyonklar şekillerini korur.
 
-1. **Reset** önizlemeyi atar; **Bake** korur.
+1. Tanınmayan sert ayrıntılar için Rijit bileşen kullanın.
+
+> [!NOTE]
+> - Malzeme adları tek başına sertliği belirlemez.
+> - Hariç tutulan yüzeyler uydurmayı etkilemez.
+
+1. **Sıfırla** önizlemeyi atar; **Fırında pişirmek** korur.
+
+- Sıkılık en yüksek değerdeyken bel kumaşı vücut hatlarını izler ve esnek kemerler kumaşın üzerine oturur.
+- Hançerleri ve diğer sert parçaları Rijit bileşen olarak ayarlayın; böylece bükülmeden, oturtulmuş destek yüzeyini izlerler.
+
+- Kumaş gövdeye ve diğer katmanlara uyarlanırken kıvrılmış kenarlar özgün genişliklerini korur.
+- Malzemeler arasındaki eşleşen dikişler birleşik kalır.
+- **Fırında pişirmek** işleminden önce tüm tarafları kontrol edin; çelişen sabitlemeler güvenli bir uyarlamayı engelleyebilir.
+
+Yeniden oturtma, bilerek keskin bırakılan kenarları yuvarlamadan doku ve malzeme dikişlerinde yumuşak gölgelendirmeyi korur.
+
+> [!NOTE]
+> Çokgen eklemez: kaba dış hatlar ve özgün kıvrımlar köşeli kalabilir.
+
+Uyumsuz şekiller için hâlâ elle ağ düzenlemesi gerekebilir.
+
+- Aynı parçadaki küçük kapaklar, ada ayarları eşleştiğinde daha büyük bir rijit aksesuara bağlı kalabilir.
+- Farklı ayarlar, vücut bölgeleri veya koruma maskeleri adaları bağımsız tutar.
 
 - Büyük uyarlamalar ve gövde sürgüsü değişiklikleri 90 saniyeye kadar sürebilir.
 

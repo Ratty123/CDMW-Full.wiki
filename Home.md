@@ -818,10 +818,33 @@ Its implementation is retained.
 
 - Refit changes geometry, not the skeleton or animation.
 
-- **Fit to body** previews every bound garment in Surface mode at 100% intensity, with at least 0.1% clearance.
-- No body slider is required.
+- **Fit** all enabled garments starts fresh setups at 100% Tightness and retains explicit Part and mesh-island choices.
+- Cloth layers stay separate; recognized solid accessories and attached bows keep their shape.
+
+1. Use Rigid component for unrecognized hard details.
+
+> [!NOTE]
+> - Material names alone do not determine stiffness.
+> - Excluded surfaces do not affect fitting.
 
 1. **Reset** discards the preview; **Bake** keeps it.
+
+- At full Tightness, waistcloth follows the body's changing contour and flexible belts fit over the cloth.
+- Set daggers and other hard pieces to Rigid component so they follow their fitted support without bending.
+
+- Turned rims keep their original width while the cloth fits against the body and other layers.
+- Matching material seams stay joined.
+- Check all sides before **Bake**; conflicting pins can prevent a safe fit.
+
+Refitting preserves smooth shading across texture and material seams without rounding intentional hard edges.
+
+> [!NOTE]
+> It does not add polygons: coarse outlines and authored folds can remain angular.
+
+Incompatible shapes may still need manual mesh edits.
+
+- Small caps can stay attached to a larger rigid accessory in the same Part when their island settings match.
+- Different settings, body regions or protection masks keep islands independent.
 
 - Large fits and body-slider changes can take up to 90 seconds.
 

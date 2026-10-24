@@ -819,10 +819,33 @@ Su implementación se conserva.
 
 - Refit cambia la geometría, no el esqueleto ni la animación.
 
-- **Fit to body** muestra una vista previa de todas las prendas vinculadas en modo Surface al 100% de intensidad, con una separación mínima del 0.1%.
-- No requiere un deslizador corporal.
+- Ajustar todas las prendas activadas inicia las configuraciones nuevas con un 100 % de ajuste y conserva las opciones explícitas de piezas e islas de malla.
+- Las capas de tela permanecen separadas; los accesorios sólidos reconocidos y los moños unidos conservan su forma.
 
-1. **Reset** descarta la vista previa; **Bake** la conserva.
+1. Usa Componente rígido para los detalles duros no reconocidos.
+
+> [!NOTE]
+> - Los nombres de materiales no determinan por sí solos la rigidez.
+> - Las superficies excluidas no afectan el ajuste.
+
+1. **Reiniciar** descarta la vista previa; **Hornear** la conserva.
+
+- Con el ajuste al máximo, la tela de la cintura sigue el contorno del cuerpo y los cinturones flexibles se ajustan sobre ella.
+- Configura las dagas y otras piezas duras como Componente rígido para que sigan la superficie ajustada que las sostiene sin doblarse.
+
+- Los bordes doblados conservan su ancho original mientras la tela se ajusta al cuerpo y a otras capas.
+- Las costuras coincidentes entre materiales permanecen unidas.
+- Revisa todos los lados antes de **Hornear**; las fijaciones incompatibles pueden impedir un ajuste seguro.
+
+El reajuste conserva el sombreado suave a través de las uniones de texturas y materiales sin redondear los bordes duros intencionales.
+
+> [!NOTE]
+> No agrega polígonos: los contornos poco detallados y los pliegues originales pueden seguir siendo angulosos.
+
+Las formas incompatibles pueden requerir ajustes manuales de la malla.
+
+- Las tapas pequeñas pueden permanecer unidas a un accesorio rígido más grande dentro de la misma pieza si sus ajustes de isla coinciden.
+- Los ajustes, regiones del cuerpo o máscaras de protección diferentes mantienen las islas independientes.
 
 - Los ajustes grandes y los cambios de deslizadores corporales pueden tardar hasta 90 segundos.
 

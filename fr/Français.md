@@ -818,10 +818,33 @@ Son implémentation est conservée.
 
 - Refit modifie la géométrie, pas le squelette ni l'animation.
 
-- **Fit to body** prévisualise tous les vêtements liés en mode Surface à 100% d'intensité, avec au moins 0.1% d'écartement.
-- Aucun curseur de morphologie n'est requis.
+- Ajuster tous les vêtements activés commence les nouvelles configurations avec un ajustement de 100 % et conserve les choix explicites des pièces et îlots de maillage.
+- Les couches de tissu restent séparées ; les accessoires solides reconnus et les nœuds attachés gardent leur forme.
 
-1. **Reset** annule l'aperçu ; **Bake** le conserve.
+1. Utilisez Composant rigide pour les détails durs non reconnus.
+
+> [!NOTE]
+> - Les noms des matériaux ne déterminent pas seuls la rigidité.
+> - Les surfaces exclues ne modifient pas l’ajustement.
+
+1. **Réinitialiser** abandonne l’aperçu ; **Cuire** le conserve.
+
+- Avec un ajustement maximal, le tissu à la taille suit les contours du corps et les ceintures souples s’ajustent par-dessus.
+- Réglez les dagues et autres pièces dures sur Composant rigide pour qu’elles suivent leur support ajusté sans se plier.
+
+- Les bords repliés conservent leur largeur d’origine lorsque le tissu épouse le corps et les autres couches.
+- Les coutures correspondantes entre matériaux restent jointes.
+- Vérifiez tous les côtés avant **Cuire** ; des points fixes incompatibles peuvent empêcher un ajustement sûr.
+
+Le réajustement préserve un ombrage lisse aux raccords de textures et de matériaux sans arrondir les arêtes volontairement vives.
+
+> [!NOTE]
+> Il n’ajoute pas de polygones : les contours peu détaillés et les plis d’origine peuvent rester anguleux.
+
+Les formes incompatibles peuvent encore nécessiter des retouches manuelles du maillage.
+
+- Les petits embouts peuvent rester attachés à un accessoire rigide plus grand dans la même pièce si leurs réglages d’îlot correspondent.
+- Des réglages, régions du corps ou masques de protection différents maintiennent les îlots indépendants.
 
 - Les ajustements importants et les modifications des curseurs de morphologie peuvent prendre jusqu'à 90 secondes.
 

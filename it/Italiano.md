@@ -818,10 +818,33 @@ L'implementazione è conservata.
 
 - Refit modifica la geometria, non lo scheletro o l'animazione.
 
-- **Fit to body** mostra un'anteprima di tutti gli indumenti associati in modalità Surface al 100% di intensità, con una distanza minima dello 0.1%.
-- Non serve un cursore del corpo.
+- **Adatta** tutti gli indumenti attivi avvia le nuove configurazioni con aderenza al 100% e conserva le scelte esplicite per parti e isole della mesh.
+- Gli strati di tessuto restano separati; gli accessori solidi riconosciuti e i fiocchi collegati mantengono la forma.
 
-1. **Reset** scarta l'anteprima; **Bake** la conserva.
+1. Usa Componente rigido per i dettagli rigidi non riconosciuti.
+
+> [!NOTE]
+> - I nomi dei materiali da soli non determinano la rigidità.
+> - Le superfici escluse non influenzano l’adattamento.
+
+1. **Ripristina** annulla l’anteprima; **Cuocere** la mantiene.
+
+- Con aderenza al massimo, il tessuto in vita segue il profilo del corpo e le cinture flessibili si adattano sopra di esso.
+- Imposta pugnali e altre parti rigide su Componente rigido, così seguiranno il supporto adattato senza piegarsi.
+
+- I bordi ripiegati mantengono la larghezza originale mentre il tessuto si adatta al corpo e agli altri strati.
+- Le cuciture corrispondenti tra materiali restano unite.
+- Controlla tutti i lati prima di **Cuocere**; fissaggi incompatibili possono impedire un adattamento sicuro.
+
+Il riadattamento mantiene una sfumatura uniforme lungo le giunzioni di texture e materiali senza arrotondare gli spigoli volutamente netti.
+
+> [!NOTE]
+> Non aggiunge poligoni: i contorni poco dettagliati e le pieghe originali possono restare spigolosi.
+
+Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
+
+- Le piccole estremità possono restare unite a un accessorio rigido più grande nella stessa parte quando le impostazioni delle isole coincidono.
+- **Impostazioni**, regioni del corpo o maschere di protezione diverse mantengono le isole indipendenti.
 
 - Gli adattamenti complessi e le modifiche ai cursori del corpo possono richiedere fino a 90 secondi.
 
