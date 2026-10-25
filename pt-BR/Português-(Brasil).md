@@ -379,7 +379,7 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 
 <a id="new_item_studio"></a>
 
-**Criar novo item** cria uma identidade de equipamento separada a partir de um modelo enviado.
+**Criar novo item** cria um novo equipamento ou item utilizável a partir de um modelo de jogo compatível.
 
 1. **Modelo**: pesquisa nomes internos, chaves de itens, tipos de equipamentos ou qualquer nome de linguagem de jogo disponível. A tabela exibe nomes em inglês quando disponíveis.
 1. **Identidade**: mantenha os IDs alocados ou escolha Manual. Nomes em inglês são obrigatórios; entradas de idioma de item ausentes voltam para o inglês.
@@ -483,14 +483,97 @@ Sobreposições instaladas remove uma instalação do CDMW selecionada e preserv
 > [!WARNING]
 > Estatísticas avançadas, níveis extras e bônus são experimentais; um número aceito pelo editor não prova que o jogo o interpreta como esperado.
 
-- Grau, Nível necessário e Durabilidade máx. herdam o modelo até serem alterados.
+- Categoria, Nível necessário e Durabilidade máxima herdam o modelo até serem alterados.
 - **Redefinir** restaura a herança.
 
 > [!WARNING]
-> São valores brutos do jogo; estruturas desconhecidas ficam desativadas e os efeitos no jogo continuam sem verificação.
+> São valores internos do jogo; estruturas indisponíveis ficam desativadas e os efeitos no jogo não foram verificados.
 
 > [!NOTE]
-> Alterações explícitas usam .cditem v2 e exigem um leitor compatível com item.properties; receitas sem elas mantêm a compatibilidade com v1.
+> Receitas de equipamento sem substituições mantêm a compatibilidade v1; configurações estendidas exigem o leitor v2 correspondente.
+
+- **Configurações** do item adiciona materiais de reparo, regras de itens, recompensas de extração, ações de uso, tempos de recarga, cargas e quantidades com largura completa.
+
+1. Carregue as referências de itens antes de escolher recursos.
+
+- Valores vazios herdam o modelo; listas vazias apagam o conteúdo.
+
+1. Escolha Itens utilizáveis em **Modelo** para os modelos de uso pelo inventário compatíveis; eles mantêm a aparência original.
+
+> [!NOTE]
+> As configurações estendidas exigem item.properties versão 2.
+
+> [!WARNING]
+> Dependências ausentes e estruturas desconhecidas são recusadas; o comportamento no jogo e nos arquivos salvos não foi verificado.
+
+- Atributos e habilidades passivas permite editar contadores de regeneração e parâmetros brutos dependentes do nível nos níveis de melhoria existentes.
+
+1. Carregue as referências de itens, adicione ou remova entradas de atributos e edite as habilidades passivas do equipamento e seus níveis.
+
+- Valores vazios herdam o modelo; **Redefinir** restaura a herança.
+- As listas de habilidades passivas podem ser herdadas ou explicitamente esvaziadas.
+
+> [!NOTE]
+> - Essas configurações exigem item.stats versão 1.
+> - Referências ausentes de estado ou habilidade são recusadas.
+
+> [!WARNING]
+> Os parâmetros dependentes do nível são bytes brutos, não bônus fixos; seu significado no jogo não foi verificado.
+
+- Inventário e consumíveis permite editar opções de consumo, IDs brutos de tipos e tags, espaços de reserva e elegibilidade de materiais.
+- Marque Substituir para trocar uma lista; uma lista marcada vazia a apaga.
+- Separe as entradas com ponto e vírgula.
+- Reservas usam espaço:condição; grupos usam grupo:valor bruto.
+- Pilha máxima aceita inteiros exatos até 18.446.744.073.709.551.615; em branco herda.
+
+> [!NOTE]
+> - Pilhas maiores e alterações de inventário exigem item.inventory versão 1.
+> - Referências ausentes de materiais ou reservas são recusadas.
+
+> [!WARNING]
+> IDs, enumerações, parâmetros de grupo e efeitos no jogo e nos salvamentos continuam sem verificação.
+
+- Definição ampliada de item agrupa texto e conhecimento, itens vinculados e conjuntos, indicadores, equipamento e afiação, apresentação e campos de mundo e economia.
+
+1. Carregue referências de definição, selecione um campo e marque Substituir campo selecionado.
+
+- Edite Valor; selecione listas para adicionar entradas ou linhas para removê-las.
+- Desmarque para herdar; uma lista substituída vazia limpa o conteúdo.
+
+> [!NOTE]
+> - Descrições secundárias precisam de um item de origem com uma descrição secundária existente; idiomas sem substituição usam inglês ou texto de origem.
+> - Estas configurações exigem item.definition versão 1 e preservam os pacotes anteriores.
+> - Referências ausentes ou ambíguas são recusadas.
+
+> [!WARNING]
+> Seletores brutos, identificadores monetários, roteamento, unidades de reaparecimento e efeitos no jogo e nos salvamentos continuam não verificados.
+
+- Comportamento adicional do item abrange classificação, vínculos, metadados, padrões de saque, páginas e inspeção, eventos de inventário, encaixe, moeda, ícones e prefabs condicionais.
+
+1. Carregue as referências de comportamento, escolha um campo e marque Substituir campo selecionado.
+
+- Edite Valor; adicione ou remova entradas de listas.
+- Ativar seção cria dados opcionais; remover a raiz os limpa.
+- Desmarque para herdar.
+
+> [!NOTE]
+> Essas configurações exigem item.behavior versão 1.
+
+- Referências aninhadas de itens e recursos são verificadas.
+
+> [!WARNING]
+> O significado de seletores, hashes, bits do deslocamento ao descartar, unidades monetárias e efeitos no jogo e nos saves continua sem verificação.
+
+- Gravar pacote para item existente exporta as configurações atuais de combate e item do modelo selecionado sem montar um plano de item novo.
+- Mantém a identidade existente e não aloca novos IDs de item.
+- Aparência, nomes de itens novos e colocação em lojas usam a exportação normal de itens novos.
+
+> [!NOTE]
+> - Edições de itens existentes exigem item.overrides versão 1 e fontes correspondentes.
+> - Campos compatíveis são combinados; substituições conflitantes e alterações em registros emprestados são recusadas.
+> - Selecione referências de tradução existentes; novos textos traduzidos exigem um item novo.
+
+Dados auxiliares opacos e buscas em execução continuam sendo dependências de origem.
 
 <a id="new_item_studio-5"></a>
 
@@ -503,6 +586,13 @@ Sobreposições instaladas remove uma instalação do CDMW selecionada e preserv
 
 > [!WARNING]
 > Mantenha o limite padrão de quatro vantagens, salvo para testar intencionalmente o limite experimental maior.
+
+> [!NOTE]
+> As partículas do tipo sprite ignoram referências a malhas não utilizadas, para que arquivos de malha ausentes não as ocultem.
+
+- As partículas de malha mantêm sua geometria.
+- Rastros em fita e trajetórias de emissores em movimento não são totalmente simulados.
+- Partículas que dependem de um emissor principal não aparecem quando a quantidade de partículas geradas por ele é zero.
 
 <a id="new_item_studio-6"></a>
 
@@ -549,6 +639,27 @@ A instalação física é uma ação avançada separada.
 
 > [!NOTE]
 > Conflitos de propriedade não resolvidos, dependências ausentes e módulos não suportados continuam bloqueados.
+
+> [!WARNING]
+> Em Arquivos compartilhados, analise os itens independentes instalados nos arquivos, ative JSON de campos DMM V3 (experimental) e escolha Exportar itens instalados.
+
+- Mesclar mods oferece a mesma opção para exportações semânticas preservadas.
+- A opção começa desativada.
+
+> [!NOTE]
+> Apenas modelos e ícones existentes são compatíveis; alterações não compatíveis são recusadas.
+
+- Novas linhas de estoque são acrescentadas ao final.
+
+1. Importe ou exporte novamente cdmw-source/cdmw-semantic.cditem pelo CDMW para preservar as identidades originais, os IDs atribuídos e as evidências de dependências.
+
+Ative o pacote DMM no lugar de suas contribuições originais.
+
+> [!NOTE]
+> O DMM não exige hashes de origem na montagem: exporte novamente após atualizações do jogo e confira o registro.
+
+> [!WARNING]
+> A montagem no DMM, o comportamento no jogo e a compatibilidade de saves continuam sem verificação.
 
 <a id="new_item_studio-8"></a>
 
@@ -647,6 +758,7 @@ A instalação física é uma ação avançada separada.
 - Escolha Abrir no Mesh Editor para um PAC, PAM ou PAMLOD compatível. A geometria importada usa a rota **Free Edit** disponível.
 - Use seleção, transformações, pincéis, topologia, limpeza, normais, UVs, camadas e Morph & Refit quando estiverem habilitados. Cada controle desabilitado explica sua limitação.
 - **Exact Game Asset** preserva registros de origem protegidos. **Free Edit** permite alterações de geometria suportadas para uma nova saída validada.
+- **Saída**, ao lado de **Concluir Editar Malha** e no topo de Ferramentas, mostra o caminho que a conclusão segue. Abra-a para alternar entre Exact e **Free Edit**, escolher uma pasta de pacote do **Free Edit** ou abrir um pacote no CDMW.
 - Edições e Desfazer/Refazer permanecem em sessão isolada até que **Finish Edit Mesh** valide e publique o resultado. Execute a validação novamente antes de exportar a revisão alterada.
 
 1. Use **Orbit** para navegar sem editar: arraste com o botão direito para orbitar, com o central para deslocar a vista e use a roda para ampliar ou reduzir.
@@ -810,6 +922,11 @@ Sua implementação foi mantida.
 <a id="mesh_editor-9"></a>
 
 ### Transformação e ajuste
+
+1. Abrir **Peças** ao passar o mouse, ao lado de **Cores por peça** em Transformação e ajuste, abre a lista de peças ao passar o mouse sobre uma superfície visível.
+1. Desative para manter fechados os painéis que já estão fechados; as listas abertas continuam destacando e mostrando os nomes correspondentes.
+
+- A seleção e os ajustes de encaixe pendentes permanecem inalterados.
 
 1. Para um item existente, comece por **Modificar original**.
 1. Carregue ou atribua o corpo controlador, carregue as roupas, selecione suas partes e vincule-as.
@@ -1580,4 +1697,4 @@ Compacto é o padrão; sua escolha de layout salva é preservada.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`

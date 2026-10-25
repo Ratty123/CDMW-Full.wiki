@@ -379,7 +379,7 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 
 <a id="new_item_studio"></a>
 
-**Créer un nouvel objet** crée une identité d'équipement distincte à partir d'un modèle expédié.
+**Créer un nouvel objet** crée un nouvel équipement ou objet utilisable à partir d’un modèle de jeu pris en charge.
 
 1. **Modèle**: recherchez des noms internes, des clés d'objet, des types d'équipement ou tout nom de langage de jeu disponible. Le tableau affiche les noms anglais lorsqu'ils sont disponibles.
 1. **Identité**: conserver les ID attribués ou choisir Manuel. Les noms anglais sont requis ; les entrées de langue d'élément manquantes reviennent à l'anglais.
@@ -483,14 +483,97 @@ Surcouches installées supprime une installation CDMW sélectionnée tout en con
 > [!WARNING]
 > Les statistiques avancées, niveaux supplémentaires et bonus sont expérimentaux ; un nombre accepté par l'éditeur ne prouve pas que le jeu l'interprète comme prévu.
 
-- Rang, Niveau requis et Durabilité max. héritent du modèle jusqu’à leur modification.
+- Palier, Niveau requis et Durabilité maximale héritent du modèle tant qu’ils ne sont pas modifiés.
 - **Réinitialiser** rétablit l’héritage.
 
 > [!WARNING]
-> Il s’agit de valeurs brutes du jeu ; les structures inconnues sont désactivées et les effets en jeu restent non vérifiés.
+> Ce sont des valeurs brutes du jeu ; les structures indisponibles sont désactivées et les effets en jeu ne sont pas vérifiés.
 
 > [!NOTE]
-> Les modifications explicites utilisent .cditem v2 et nécessitent un lecteur compatible avec item.properties ; les recettes sans ces modifications restent compatibles avec v1.
+> Les recettes d’équipement sans remplacement restent compatibles v1 ; les paramètres étendus nécessitent le lecteur v2 correspondant.
+
+- **Paramètres** de l’objet ajoute les matériaux de réparation, règles d’objet, récompenses d’extraction, actions d’utilisation, délais de recharge, charges et montants sur toute la largeur.
+
+1. Chargez les références d’objets avant de choisir les ressources.
+
+- Les valeurs vides héritent du modèle ; les listes vides effacent leur contenu.
+
+1. Choisissez Objets utilisables dans **Modèle** pour les modèles d’utilisation depuis l’inventaire pris en charge ; ils conservent leur apparence d’origine.
+
+> [!NOTE]
+> Les paramètres étendus nécessitent item.properties version 2.
+
+> [!WARNING]
+> Les dépendances manquantes et structures inconnues sont refusées ; le comportement en jeu et dans les sauvegardes reste non vérifié.
+
+- Statistiques et compétences passives permet de modifier les compteurs de régénération et les paramètres bruts dépendant du niveau dans les niveaux d’amélioration existants.
+
+1. Chargez les références d’objets, ajoutez ou supprimez des entrées de statistiques et modifiez les compétences passives d’équipement et leurs niveaux.
+
+- Les valeurs vides héritent du modèle ; **Réinitialiser** rétablit l’héritage.
+- Les listes de compétences passives peuvent être héritées ou explicitement vidées.
+
+> [!NOTE]
+> - Ces paramètres nécessitent item.stats version 1.
+> - Les références d’état ou de compétence manquantes sont refusées.
+
+> [!WARNING]
+> Les paramètres dépendant du niveau sont des octets bruts, pas des bonus fixes ; leur signification en jeu reste non vérifiée.
+
+- Inventaire et consommables permet de modifier les options de consommation, les ID bruts de types et d’étiquettes, les emplacements de réserve et l’admissibilité des matériaux.
+- Cocher Remplacer substitue une liste ; une liste cochée vide l’efface.
+- Séparez les entrées par des points-virgules.
+- Réserves : emplacement:condition ; groupes : groupe:valeur brute.
+- Pile maximale accepte des entiers exacts jusqu’à 18 446 744 073 709 551 615 ; vide hérite.
+
+> [!NOTE]
+> - Les grandes piles et les modifications d’inventaire exigent item.inventory version 1.
+> - Les références de matériaux ou de réserves absentes sont refusées.
+
+> [!WARNING]
+> Les ID, énumérations, paramètres de groupe et effets en jeu ou sur les sauvegardes restent non vérifiés.
+
+- Définition étendue d’objet regroupe texte et connaissances, objets liés et lots, indicateurs, équipement et tranchant, présentation, monde et économie.
+
+1. Chargez les références de définition, sélectionnez un champ et cochez Remplacer le champ sélectionné.
+
+- Modifiez Valeur ; sélectionnez les listes pour ajouter des entrées ou les lignes pour les supprimer.
+- Décochez pour hériter ; une liste remplacée vide efface son contenu.
+
+> [!NOTE]
+> - Les descriptions secondaires nécessitent un objet source ayant une description secondaire ; les langues sans remplacement utilisent l’anglais ou le texte source.
+> - Ces réglages nécessitent item.definition version 1 et préservent les anciens paquets.
+> - Les références absentes ou ambiguës sont refusées.
+
+> [!WARNING]
+> Les sélecteurs bruts, identifiants monétaires, routage, unités de réapparition et effets en jeu et sur les sauvegardes restent non vérifiés.
+
+- Comportements supplémentaires de l’objet regroupe classification, liens, métadonnées, valeurs de butin, pages et inspections, événements d’inventaire, ancrage, monnaie, icônes et prefabs conditionnels.
+
+1. Chargez les références de comportement, choisissez un champ et cochez Remplacer le champ sélectionné.
+
+- Modifiez Valeur ; ajoutez ou retirez des entrées de liste.
+- Activer la section crée les données facultatives ; supprimer leur racine les efface.
+- Décochez pour hériter.
+
+> [!NOTE]
+> Ces réglages exigent item.behavior version 1.
+
+- Les références imbriquées d’objets et de ressources sont vérifiées.
+
+> [!WARNING]
+> La signification des sélecteurs, empreintes, bits de décalage au jet, unités monétaires et effets sur le jeu ou les sauvegardes reste non vérifiée.
+
+- Écrire un paquet pour un objet existant exporte les réglages actuels de combat et d’objet du modèle sélectionné sans créer de plan de nouvel objet.
+- L’identité existante est conservée, sans nouvel identifiant d’objet.
+- L’apparence, les noms de nouveaux objets et leur placement en boutique utilisent l’export normal.
+
+> [!NOTE]
+> - Les modifications d’objets existants exigent item.overrides version 1 et des sources correspondantes.
+> - Les champs compatibles se combinent ; les remplacements contradictoires et les modifications de données empruntées sont refusés.
+> - Sélectionnez des références de traduction existantes ; un nouveau texte traduit exige un nouvel objet.
+
+Les données auxiliaires opaques et les recherches à l’exécution restent des dépendances sources.
 
 <a id="new_item_studio-5"></a>
 
@@ -503,6 +586,13 @@ Surcouches installées supprime une installation CDMW sélectionnée tout en con
 
 > [!WARNING]
 > Gardez la limite de quatre avantages par défaut sauf pour tester délibérément la limite supérieure expérimentale.
+
+> [!NOTE]
+> Les particules de type sprite ignorent les références de maillage inutilisées : un fichier de maillage manquant ne les masque donc pas.
+
+- Les particules de maillage conservent leur géométrie.
+- Les traînées en ruban et les trajectoires des émetteurs en mouvement ne sont pas entièrement simulées.
+- Les particules dépendant d’un émetteur parent restent inactives lorsque son nombre de particules à générer est nul.
 
 <a id="new_item_studio-6"></a>
 
@@ -549,6 +639,27 @@ L'installation physique est une action avancée distincte.
 
 > [!NOTE]
 > Les conflits de propriété non résolus, dépendances manquantes et modules non pris en charge restent bloqués.
+
+> [!WARNING]
+> Dans Fichiers partagés, analysez les objets indépendants installés dans les archives, activez JSON de champs DMM V3 (expérimental), puis Exporter les objets installés.
+
+- Fusionner les mods propose la même option pour les exports sémantiques conservés.
+- Cette option est initialement désactivée.
+
+> [!NOTE]
+> Seuls les modèles et icônes existants sont pris en charge ; les modifications incompatibles sont refusées.
+
+- Les nouvelles lignes de stock sont ajoutées à la fin.
+
+1. Importez ou réexportez cdmw-source/cdmw-semantic.cditem via CDMW pour conserver les identités originales, les ID attribués et les preuves de dépendances.
+
+Activez le paquet DMM à la place de ses contributions originales.
+
+> [!NOTE]
+> DMM ne vérifie pas les empreintes des sources au montage : réexportez après les mises à jour du jeu et consultez son journal.
+
+> [!WARNING]
+> Le montage DMM, le comportement en jeu et la compatibilité des sauvegardes restent non vérifiés.
 
 <a id="new_item_studio-8"></a>
 
@@ -647,6 +758,7 @@ L'installation physique est une action avancée distincte.
 - choisissez Ouvrir dans l'éditeur de maillage pour un PAC, PAM ou PAMLOD pris en charge. La géométrie importée utilise l'itinéraire **Free Edit** disponible.
 - Utilisez la sélection, les transformations, les pinceaux, la topologie, le nettoyage, les normales, les UV, les calques et Morph & Refit lorsqu'ils sont disponibles. Chaque commande désactivée explique sa limite.
 - **Exact Game Asset** conserve les enregistrements source protégés. **Free Edit** permet les modifications de géométrie prises en charge pour une nouvelle sortie validée.
+- **Sortie**, à côté de **Terminer l'édition du maillage** et en haut des Outils, indique la voie suivie à la fin de l’édition. Ouvrez-la pour basculer entre Exact et **Free Edit**, choisir un dossier de paquet **Free Edit** ou ouvrir un paquet dans CDMW.
 - Les modifications et Annuler/Rétablir restent dans une session isolée jusqu'à ce que **Finish Edit Mesh** valide et publie le résultat. Exécutez à nouveau la validation avant d'exporter la révision modifiée.
 
 1. Utilisez **Orbit** pour naviguer sans éditer : faites glisser avec le bouton droit pour tourner, avec le bouton central pour déplacer la vue, et utilisez la molette pour zoomer.
@@ -810,6 +922,11 @@ Son implémentation est conservée.
 <a id="mesh_editor-9"></a>
 
 ### Morphologie et ajustement
+
+1. Ouvrir **Pièces** au survol, à côté de **Couleurs par pièce** dans Morphologie et ajustement, ouvre la liste des pièces au survol d’une surface visible.
+1. Désactivez cette option pour garder les panneaux fermés ; les listes ouvertes continuent de surligner et d’afficher les noms correspondants.
+
+- La sélection et les ajustements en attente restent inchangés.
 
 1. Pour un objet existant, commencez par **Modifier l'original**.
 1. Chargez ou attribuez le corps pilote, chargez les vêtements, sélectionnez leurs parties et liez-les.
@@ -1580,4 +1697,4 @@ Compact est le choix par défaut ; votre disposition enregistrée est conservée
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`

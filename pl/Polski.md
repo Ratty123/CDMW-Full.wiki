@@ -379,7 +379,7 @@ Wypróbuj nazwy funkcji, nazwy kart, typy plików, etykiety pól lub objawy, tak
 
 <a id="new_item_studio"></a>
 
-**Utwórz nowy przedmiot** tworzy oddzielną tożsamość sprzętu na podstawie dostarczonego szablonu.
+**Utwórz nowy przedmiot** tworzy nowe wyposażenie lub przedmiot użytkowy na podstawie obsługiwanego szablonu gry.
 
 1. **Szablon**: wyszukiwanie nazw wewnętrznych, kluczy przedmiotów, typów wyposażenia lub dowolnej dostępnej nazwy języka gry. W tabeli wyświetlane są angielskie nazwy, jeśli są dostępne.
 1. **Tożsamość**: zachowaj przydzielone identyfikatory lub wybierz opcję Ręcznie. Wymagane są nazwy angielskie; brakujące wpisy dotyczące języka pozycji wracają do języka angielskiego.
@@ -483,14 +483,97 @@ Zainstalowane nakładki usuwa wybraną instalację CDMW, zachowując pozostałe.
 > [!WARNING]
 > Zaawansowane statystyki, dodatkowe poziomy i premie są eksperymentalne; zaakceptowanie liczby przez edytor nie dowodzi, że gra odczytuje ją zgodnie z zamiarem.
 
-- Ranga, Wymagany poziom i Maks. wytrzymałość dziedziczą wartości szablonu do czasu zmiany.
-- Resetowanie przywraca dziedziczenie.
+- Ranga, Wymagany poziom i Maksymalna wytrzymałość dziedziczą szablon do chwili zmiany.
+- **Reset** przywraca dziedziczenie.
 
 > [!WARNING]
-> Są to surowe wartości gry; nieznane struktury są wyłączone, a efekty w grze pozostają niezweryfikowane.
+> Są to surowe wartości gry; niedostępne układy są wyłączone, a efekty w grze nie zostały zweryfikowane.
 
 > [!NOTE]
-> Jawne zmiany używają .cditem v2 i wymagają czytnika obsługującego item.properties; receptury bez tych zmian zachowują zgodność z v1.
+> Receptury wyposażenia bez nadpisań zachowują zgodność z v1; rozszerzone ustawienia wymagają odpowiedniego czytnika v2.
+
+- **Ustawienia** przedmiotu dodają materiały naprawcze, reguły przedmiotów, nagrody za ekstrakcję, akcje użycia, czasy odnowienia, ładunki i kwoty o pełnej szerokości.
+
+1. Przed wyborem zasobów wczytaj odwołania do przedmiotów.
+
+- Puste nadpisania dziedziczą szablon; puste listy usuwają zawartość.
+
+1. Wybierz Przedmioty użytkowe w sekcji **Szablon**, aby użyć obsługiwanych szablonów ekwipunku; zachowują pierwotny wygląd.
+
+> [!NOTE]
+> Rozszerzone ustawienia wymagają item.properties w wersji 2.
+
+> [!WARNING]
+> Brakujące zależności i nieznane układy są odrzucane; działanie w grze i zapisach nie zostało zweryfikowane.
+
+- Statystyki i umiejętności pasywne pozwala edytować liczniki regeneracji i surowe parametry zależne od poziomu w istniejących poziomach ulepszenia.
+
+1. Wczytaj odwołania do przedmiotów, dodaj lub usuń wpisy statystyk i edytuj pasywne umiejętności wyposażenia oraz ich poziomy.
+
+- Puste nadpisania dziedziczą szablon; **Reset** przywraca dziedziczenie.
+- Listy umiejętności pasywnych można dziedziczyć lub jawnie wyczyścić.
+
+> [!NOTE]
+> - Te ustawienia wymagają item.stats w wersji 1.
+> - Brakujące odwołania do stanów lub umiejętności są odrzucane.
+
+> [!WARNING]
+> Parametry zależne od poziomu to surowe bajty, a nie stałe premie; ich znaczenie w grze nie zostało zweryfikowane.
+
+- Ekwipunek i przedmioty zużywalne pozwala edytować flagi zużycia, surowe ID typów i tagów, miejsca rezerwowe i dopuszczalność materiałów.
+- Zaznacz Zastąp, aby podmienić listę; zaznaczona pusta lista ją usuwa.
+- Oddzielaj wpisy średnikami.
+- Rezerwy: miejsce:warunek; grupy: grupa:surowa wartość.
+- Maksymalny stos obsługuje dokładne liczby całkowite do 18 446 744 073 709 551 615; puste pole dziedziczy.
+
+> [!NOTE]
+> - Większe stosy i zmiany ekwipunku wymagają item.inventory w wersji 1.
+> - Brak odwołań do materiałów lub rezerw powoduje odmowę.
+
+> [!WARNING]
+> Surowe ID, wyliczenia, parametry grup i wpływ na grę oraz zapisy pozostają niezweryfikowane.
+
+- Rozszerzona definicja przedmiotu obejmuje tekst i wiedzę, powiązane przedmioty i pakiety, flagi, wyposażenie i ostrość, prezentację oraz pola świata i gospodarki.
+
+1. Wczytaj odwołania definicji, wybierz pole i zaznacz Nadpisz wybrane pole.
+
+- **Edytuj** Wartość; wybierz listy, aby dodać wpisy, lub wiersze, aby je usunąć.
+- Odznaczenie przywraca dziedziczenie; pusta nadpisana lista usuwa zawartość.
+
+> [!NOTE]
+> - Dodatkowe opisy wymagają przedmiotu źródłowego z istniejącym dodatkowym opisem; brakujące nadpisania językowe używają angielskiego lub tekstu źródłowego.
+> - **Ustawienia** wymagają item.definition w wersji 1 i zachowują wcześniejsze pakiety.
+> - Brakujące lub niejednoznaczne odwołania są odrzucane.
+
+> [!WARNING]
+> Surowe selektory, identyfikatory walut, przypisanie, jednostki odrodzenia oraz wpływ na grę i zapisy pozostają niezweryfikowane.
+
+- Dodatkowe zachowanie przedmiotu obejmuje klasyfikację, odnośniki, metadane, domyślne łupy, strony i oględziny, zdarzenia ekwipunku, mocowanie, walutę oraz warunkowe ikony i prefaby.
+
+1. Wczytaj odwołania zachowania, wybierz pole i zaznacz Zastąp wybrane pole.
+
+- **Edytuj** Wartość; dodawaj lub usuwaj wpisy list.
+- Włącz sekcję tworzy dane opcjonalne; usunięcie ich korzenia je czyści.
+- Odznacz, aby dziedziczyć.
+
+> [!NOTE]
+> **Ustawienia** wymagają item.behavior w wersji 1.
+
+- Zagnieżdżone odwołania do przedmiotów i zasobów są sprawdzane.
+
+> [!WARNING]
+> Znaczenie surowych selektorów, skrótów, bitów przesunięcia wyrzucenia, jednostek waluty i wpływu na grę lub zapisy pozostaje niezweryfikowane.
+
+- Zapisz pakiet istniejącego przedmiotu eksportuje bieżące ustawienia walki i przedmiotu dla wybranego wzorca bez tworzenia planu nowego przedmiotu.
+- Zachowuje istniejącą tożsamość i nie przydziela nowych identyfikatorów przedmiotów.
+- Wygląd, nazwy nowych przedmiotów i umieszczenie w sklepach korzystają ze zwykłego eksportu nowych przedmiotów.
+
+> [!NOTE]
+> - Edycje istniejących przedmiotów wymagają item.overrides w wersji 1 i zgodnych źródeł.
+> - Zgodne pola są łączone; sprzeczne zastąpienia i zmiany zapożyczonych rekordów są odrzucane.
+> - Wybieraj istniejące odwołania lokalizacji; nowy przetłumaczony tekst wymaga nowego przedmiotu.
+
+Nieprzejrzyste dane pomocnicze i wyszukiwanie w czasie działania pozostają zależnościami źródłowymi.
 
 <a id="new_item_studio-5"></a>
 
@@ -503,6 +586,13 @@ Zainstalowane nakładki usuwa wybraną instalację CDMW, zachowując pozostałe.
 
 > [!WARNING]
 > Zachowaj domyślny limit czterech korzyści, chyba że świadomie testujesz wyższy limit eksperymentalny.
+
+> [!NOTE]
+> Cząsteczki typu sprite ignorują nieużywane odwołania do siatek, więc brak plików siatek ich nie ukrywa.
+
+- Cząsteczki siatkowe zachowują swoją geometrię.
+- Smugi wstęgowe i ścieżki poruszających się emiterów nie są w pełni symulowane.
+- Cząstki zależne od emitera nadrzędnego nie powstają, gdy jego liczba generowanych cząstek wynosi zero.
 
 <a id="new_item_studio-6"></a>
 
@@ -549,6 +639,27 @@ Instalacja fizyczna jest osobnym działaniem zaawansowanym.
 
 > [!NOTE]
 > Nierozstrzygnięte konflikty własności, brakujące zależności i nieobsługiwane moduły pozostają blokowane.
+
+> [!WARNING]
+> W Plikach współdzielonych przeskanuj niezależne przedmioty zainstalowane w archiwach, włącz JSON pól DMM V3 (eksperymentalne), a następnie Eksportuj zainstalowane przedmioty.
+
+- Scalanie modów oferuje tę samą opcję dla zachowanych eksportów semantycznych.
+- Opcja jest początkowo wyłączona.
+
+> [!NOTE]
+> Obsługiwane są tylko istniejące modele i ikony; inne zmiany są odrzucane.
+
+- Nowe pozycje sklepu są dopisywane na końcu.
+
+1. Zaimportuj lub ponownie wyeksportuj cdmw-source/cdmw-semantic.cditem przez CDMW, aby zachować oryginalne tożsamości, przypisane identyfikatory i dowody zależności.
+
+Włącz pakiet DMM zamiast jego oryginalnych składników.
+
+> [!NOTE]
+> DMM nie wymusza skrótów źródeł przy montowaniu: po aktualizacji gry ponownie wyeksportuj pakiet i sprawdź dziennik.
+
+> [!WARNING]
+> Montowanie w DMM, działanie w grze i zgodność zapisów pozostają niezweryfikowane.
 
 <a id="new_item_studio-8"></a>
 
@@ -647,6 +758,7 @@ Instalacja fizyczna jest osobnym działaniem zaawansowanym.
 - Wybierz opcję Otwórz w edytorze siatki dla obsługiwanego PAC, PAM lub PAMLOD. Zaimportowana geometria korzysta z dostępnej trasy **Free Edit**.
 - Używaj zaznaczania, transformacji, pędzli, topologii, czyszczenia, normalnych, UV, warstw i Morph & Refit, gdy są dostępne. Każdy wyłączony element sterujący wyjaśnia swoje ograniczenie.
 - **Exact Game Asset** zachowuje chronione rekordy źródłowe. **Free Edit** umożliwia obsługiwane zmiany geometrii dla nowego, zatwierdzonego wyniku.
+- **Wyjście**, obok **Zakończ edycję siatki** i na górze Narzędzi, pokazuje ścieżkę, którą podąża zakończenie edycji. Otwórz je, aby przełączać między Exact i **Free Edit**, wybrać folder pakietu **Free Edit** lub otworzyć pakiet w CDMW.
 - Edycje i cofanie/ponawianie pozostają w izolowanej sesji do czasu, aż **Finish Edit Mesh** zatwierdzi i opublikuje wynik. Uruchom ponownie weryfikację przed eksportowaniem zmienionej wersji.
 
 1. Użyj **Orbit**, aby poruszać widokiem bez edycji: przeciąganie prawym przyciskiem obraca widok, środkowym przesuwa, a kółko przybliża lub oddala.
@@ -810,6 +922,11 @@ Jego implementacja została zachowana.
 <a id="mesh_editor-9"></a>
 
 ### Morfowanie i dopasowanie
+
+1. Otwieraj **Części** po najechaniu, obok **Kolory części** w Morfowanie i dopasowanie, otwiera listę części po najechaniu na widoczną powierzchnię.
+1. Wyłącz tę opcję, aby zamknięte panele pozostały zamknięte; otwarte listy nadal wyróżniają i odsłaniają pasujące nazwy.
+
+- Zaznaczenie i oczekujące zmiany dopasowania pozostają bez zmian.
 
 1. Dla istniejącego przedmiotu zacznij od **Zmodyfikuj oryginał**.
 1. Wczytaj lub przypisz ciało sterujące, wczytaj ubrania, wybierz ich części i powiąż je.
@@ -1579,4 +1696,4 @@ Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`

@@ -379,7 +379,7 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 
 <a id="new_item_studio"></a>
 
-**Crea nuovo oggetto** crea un'identità dell'attrezzatura separata da un modello spedito.
+**Crea nuovo oggetto** crea un nuovo equipaggiamento o oggetto utilizzabile da un modello di gioco supportato.
 
 1. **Modello**: cerca nomi interni, chiavi oggetto, tipi di equipaggiamento o qualsiasi nome disponibile nella lingua del gioco. La tabella mostra i nomi inglesi quando disponibili.
 1. **Identità**: mantieni gli ID assegnati o scegli Manuale. Sono richiesti nomi inglesi; le voci mancanti nella lingua degli elementi ricadono nell'inglese.
@@ -483,14 +483,97 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 > [!WARNING]
 > Statistiche avanzate, livelli aggiuntivi e bonus sono sperimentali; un numero accettato dall'editor non dimostra che il gioco lo interpreti come previsto.
 
-- Grado, Livello richiesto e Durabilità max ereditano il modello finché non vengono modificati.
-- **Ripristina** ristabilisce l’ereditarietà.
+- Fascia, Livello richiesto e Durabilità massima ereditano il modello finché non vengono modificati.
+- Reimposta ripristina l’eredità.
 
 > [!WARNING]
-> Sono valori grezzi del gioco; le strutture sconosciute sono disabilitate e gli effetti nel gioco restano non verificati.
+> Sono valori interni del gioco; le strutture non disponibili sono disabilitate e gli effetti nel gioco non sono verificati.
 
 > [!NOTE]
-> Le modifiche esplicite usano .cditem v2 e richiedono un lettore compatibile con item.properties; le ricette senza queste modifiche mantengono la compatibilità con v1.
+> Le ricette di equipaggiamento senza modifiche mantengono la compatibilità v1; le impostazioni estese richiedono il lettore v2 corrispondente.
+
+- **Impostazioni** dell’oggetto aggiunge materiali di riparazione, regole degli oggetti, ricompense di estrazione, azioni d’uso, tempi di ricarica, cariche e importi a larghezza completa.
+
+1. Carica i riferimenti degli oggetti prima di scegliere le risorse.
+
+- I valori vuoti ereditano il modello; gli elenchi vuoti cancellano il contenuto.
+
+1. Scegli Oggetti utilizzabili in **Modello** per i modelli d’uso dall’inventario supportati; mantengono l’aspetto originale.
+
+> [!NOTE]
+> Le impostazioni estese richiedono item.properties versione 2.
+
+> [!WARNING]
+> Le dipendenze mancanti e le strutture sconosciute vengono rifiutate; il comportamento nel gioco e nei salvataggi non è verificato.
+
+- Statistiche e abilità passive consente di modificare contatori di rigenerazione e parametri grezzi dipendenti dal livello nei livelli di potenziamento esistenti.
+
+1. Carica i riferimenti degli oggetti, aggiungi o rimuovi voci statistiche e modifica le abilità passive dell’equipaggiamento e i loro livelli.
+
+- I valori vuoti ereditano il modello; Reimposta ripristina l’eredità.
+- Gli elenchi di abilità passive possono essere ereditati o svuotati esplicitamente.
+
+> [!NOTE]
+> - Queste impostazioni richiedono item.stats versione 1.
+> - I riferimenti a stati o abilità mancanti vengono rifiutati.
+
+> [!WARNING]
+> I parametri dipendenti dal livello sono byte grezzi, non bonus fissi; il loro significato nel gioco non è verificato.
+
+- Inventario e consumabili modifica opzioni di consumo, ID grezzi di tipi e tag, spazi di riserva e idoneità dei materiali.
+- Seleziona Sostituisci per rimpiazzare un elenco; un elenco selezionato vuoto lo cancella.
+- Separa le voci con punto e virgola.
+- Riserve: spazio:condizione; gruppi: gruppo:valore grezzo.
+- Pila massima accetta interi esatti fino a 18.446.744.073.709.551.615; vuoto eredita.
+
+> [!NOTE]
+> - Pile maggiori e modifiche inventario richiedono item.inventory versione 1.
+> - I riferimenti mancanti a materiali o riserve vengono rifiutati.
+
+> [!WARNING]
+> ID, enumerazioni, parametri di gruppo ed effetti sul gioco e sui salvataggi restano non verificati.
+
+- Definizione estesa oggetto raggruppa testo e conoscenza, oggetti collegati e pacchetti, indicatori, equipaggiamento e affilatura, presentazione e campi di mondo ed economia.
+
+1. Carica i riferimenti definizione, seleziona un campo e attiva Sovrascrivi campo selezionato.
+
+- **Modifica** Valore; seleziona elenchi per aggiungere voci o righe per rimuoverle.
+- Deseleziona per ereditare; un elenco sostituito vuoto cancella il contenuto.
+
+> [!NOTE]
+> - Le descrizioni secondarie richiedono un oggetto sorgente con una descrizione secondaria esistente; le lingue senza sostituzione usano inglese o testo sorgente.
+> - Queste impostazioni richiedono item.definition versione 1 e preservano i pacchetti precedenti.
+> - I riferimenti mancanti o ambigui vengono rifiutati.
+
+> [!WARNING]
+> Selettori grezzi, identificatori monetari, instradamento, unità di ricomparsa ed effetti nel gioco e sui salvataggi restano non verificati.
+
+- Comportamento aggiuntivo dell’oggetto comprende classificazione, collegamenti, metadati, valori del bottino, pagine e ispezioni, eventi d’inventario, aggancio, valuta, icone e prefab condizionali.
+
+1. Carica i riferimenti del comportamento, seleziona un campo e attiva Sovrascrivi campo selezionato.
+
+- **Modifica** Valore; aggiungi o rimuovi voci dagli elenchi.
+- Abilita sezione crea i dati facoltativi; rimuoverne la radice li cancella.
+- Deseleziona per ereditare.
+
+> [!NOTE]
+> Queste impostazioni richiedono item.behavior versione 1.
+
+- I riferimenti annidati a oggetti e risorse vengono verificati.
+
+> [!WARNING]
+> Significato dei selettori, hash, bit dell’offset di scarto, unità monetarie ed effetti su gioco e salvataggi restano non verificati.
+
+- Scrivi pacchetto per oggetto esistente esporta le impostazioni attuali di combattimento e oggetto per il modello selezionato senza creare un piano per un nuovo oggetto.
+- Conserva l’identità esistente e non assegna nuovi ID oggetto.
+- Aspetto, nomi di nuovi oggetti e collocazione nei negozi usano l’esportazione normale.
+
+> [!NOTE]
+> - Le modifiche agli oggetti esistenti richiedono item.overrides versione 1 e sorgenti corrispondenti.
+> - I campi compatibili si combinano; sostituzioni in conflitto e modifiche a record presi in prestito vengono rifiutate.
+> - Seleziona riferimenti di traduzione esistenti; nuovi testi tradotti richiedono un nuovo oggetto.
+
+Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 
 <a id="new_item_studio-5"></a>
 
@@ -503,6 +586,13 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 
 > [!WARNING]
 > Mantieni il limite predefinito di quattro vantaggi salvo prove intenzionali del limite superiore sperimentale.
+
+> [!NOTE]
+> Le particelle sprite ignorano i riferimenti a mesh inutilizzate, così i file mesh mancanti non le nascondono.
+
+- Le particelle mesh mantengono la propria geometria.
+- Le scie a nastro e i percorsi degli emettitori in movimento non sono simulati completamente.
+- Le particelle dipendenti da un emettitore principale restano disattivate se il suo numero di particelle da generare è zero.
 
 <a id="new_item_studio-6"></a>
 
@@ -549,6 +639,27 @@ L'installazione fisica è un'azione avanzata separata.
 
 > [!NOTE]
 > Conflitti di proprietà irrisolti, dipendenze mancanti e moduli non supportati restano bloccati.
+
+> [!WARNING]
+> In File condivisi, analizza gli oggetti indipendenti installati negli archivi, attiva JSON dei campi DMM V3 (sperimentale), quindi Esporta oggetti installati.
+
+- Unisci mod offre la stessa opzione per le esportazioni semantiche conservate.
+- L’opzione è inizialmente disattivata.
+
+> [!NOTE]
+> Sono supportati solo modelli e icone esistenti; le modifiche non supportate vengono rifiutate.
+
+- Le nuove scorte vengono aggiunte in fondo.
+
+1. **Importa** o riesporta cdmw-source/cdmw-semantic.cditem tramite CDMW per mantenere identità originali, ID assegnati e prove delle dipendenze.
+
+Attiva il pacchetto DMM al posto dei contributi originali.
+
+> [!NOTE]
+> DMM non impone gli hash delle sorgenti al montaggio: riesporta dopo gli aggiornamenti del gioco e controlla il registro.
+
+> [!WARNING]
+> Il montaggio DMM, il comportamento nel gioco e la compatibilità dei salvataggi restano da verificare.
 
 <a id="new_item_studio-8"></a>
 
@@ -647,6 +758,7 @@ L'installazione fisica è un'azione avanzata separata.
 - scegliere Apri in Mesh Editor per un PAC, PAM o PAMLOD supportato. La geometria importata utilizza il percorso **Free Edit** disponibile.
 - Usa selezione, trasformazioni, pennelli, topologia, pulizia, normali, UV, livelli e Morph & Refit dove abilitati. Ogni controllo disabilitato spiega il proprio limite.
 - **Exact Game Asset** conserva i record di origine protetti. **Free Edit** consente modifiche alla geometria supportata per un nuovo output convalidato.
+- **Uscita**, accanto a **Termina la modifica della mesh** e in cima a Strumenti, mostra il percorso seguito al termine. Aprila per passare tra Exact e **Free Edit**, scegliere una cartella del pacchetto **Free Edit** o aprire un pacchetto in CDMW.
 - Le modifiche e le operazioni Annulla/Ripeti rimangono in una sessione isolata finché **Finish Edit Mesh** non convalida e pubblica il risultato. Eseguire nuovamente la convalida prima di esportare la revisione modificata.
 
 1. Usa **Orbit** per navigare senza modificare: trascina con il pulsante destro per orbitare, con quello centrale per spostare la vista e usa la rotella per lo zoom.
@@ -810,6 +922,11 @@ L'implementazione è conservata.
 <a id="mesh_editor-9"></a>
 
 ### Modellazione e adattamento
+
+1. Apri **Parti** al passaggio del mouse, accanto a **Colori per parte** in Modellazione e adattamento, apre l’elenco delle parti quando il puntatore passa su una superficie visibile.
+1. Disattivalo per mantenere chiusi i pannelli chiusi; gli elenchi aperti continuano a evidenziare e mostrare i nomi corrispondenti.
+
+- La selezione e le modifiche di adattamento in sospeso restano invariate.
 
 1. Per un oggetto esistente, inizia con **Modifica originale**.
 1. Carica o assegna il corpo guida, carica gli indumenti, seleziona le loro parti e collegale.
@@ -1579,4 +1696,4 @@ Compatto è il valore predefinito; il layout salvato viene mantenuto.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`

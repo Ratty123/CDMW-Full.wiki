@@ -382,7 +382,7 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 
 <a id="new_item_studio"></a>
 
-**Neuen Gegenstand erstellen** Erstellt eine separate Geräteidentität aus einer gelieferten **Vorlage**.
+**Neuen Gegenstand erstellen** erstellt aus einer unterstützten Spielvorlage einen neuen Ausrüstungs- oder verwendbaren Gegenstand.
 
 1. **Vorlage**: Suche nach internen Namen, Gegenstandsschlüsseln, Ausrüstungstypen oder einem beliebigen verfügbaren Namen in der Spielsprache. In der Tabelle werden englische Namen angezeigt, sofern verfügbar.
 1. **Identität**Behalten Sie die zugewiesenen IDs bei oder wählen Sie „Manuell“. Englische Namen sind erforderlich; Bei fehlenden Einträgen in der Elementsprache wird auf Englisch zurückgegriffen.
@@ -486,11 +486,97 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 > [!WARNING]
 > Erweiterte Werte, zusätzliche Stufen und Boni sind experimentell; ein vom Editor akzeptierter Wert beweist nicht, dass das Spiel ihn wie beabsichtigt auswertet.
 
-- Stufe, Erforderliches Level und Max.
-- Haltbarkeit übernehmen die **Vorlage**, bis sie geändert werden.
+- Stufe, Erforderliches Level und Maximale Haltbarkeit übernehmen die **Vorlage**, bis sie geändert werden.
 - **Zurücksetzen** stellt die Übernahme wieder her.
-- Dies sind rohe Spielwerte; unbekannte Feldaufbauten sind deaktiviert und Auswirkungen im Spiel bleiben ungeprüft.
-- Explizite Änderungen verwenden .cditem v2 und benötigen einen Leser mit Unterstützung für item.properties; Rezepte ohne diese Änderungen bleiben mit v1 kompatibel.
+
+> [!WARNING]
+> Dies sind rohe Spielwerte; nicht verfügbare Layouts sind deaktiviert und Auswirkungen im Spiel ungeprüft.
+
+> [!NOTE]
+> Ausrüstungsrezepte ohne Überschreibungen bleiben mit v1 kompatibel; erweiterte **Einstellungen** benötigen den entsprechenden v2-Leser.
+
+- Gegenstandseinstellungen ergänzt Reparaturmaterialien, Gegenstandsregeln, Extraktionsbelohnungen, Verwendungsaktionen, Abklingzeiten, Aufladungen und Beträge mit voller Bitbreite.
+
+1. Lade vor der Ressourcenauswahl die Gegenstandsverweise.
+
+- Leere Überschreibungen übernehmen die **Vorlage**; leere Listen löschen den Inhalt.
+
+1. Wähle unter **Vorlage** die Kategorie Verwendbare Gegenstände für unterstützte Inventargegenstände; ihr ursprüngliches Aussehen bleibt erhalten.
+
+> [!NOTE]
+> Erweiterte **Einstellungen** benötigen item.properties Version 2.
+
+> [!WARNING]
+> Fehlende Abhängigkeiten und unbekannte Layouts werden abgelehnt; Verhalten im Spiel und in Spielständen bleibt ungeprüft.
+
+- Werte und passive Fertigkeiten bearbeitet Regenerationszähler und rohe stufenabhängige Parameter innerhalb vorhandener Verbesserungsstufen.
+
+1. Lade Gegenstandsverweise, füge Werteeinträge hinzu oder entferne sie und bearbeite passive Ausrüstungsfertigkeiten samt Stufen.
+
+- Leere Überschreibungen übernehmen die **Vorlage**; **Zurücksetzen** stellt die Übernahme wieder her.
+- Passive Fertigkeitslisten können übernommen oder ausdrücklich geleert werden.
+
+> [!NOTE]
+> - Diese **Einstellungen** benötigen item.stats Version 1.
+> - Fehlende Status- oder Fertigkeitsverweise werden abgelehnt.
+
+> [!WARNING]
+> Stufenabhängige Parameter sind rohe Bytes, keine festen Boni; ihre Bedeutung im Spiel bleibt ungeprüft.
+
+- Inventar und Verbrauchsgegenstände bearbeitet Verbrauchsoptionen, rohe Typ- und Tag-IDs, Reserveplätze und die Materialeignung.
+- Überschreiben ersetzt eine Liste; eine aktivierte leere Liste löscht sie.
+- Einträge mit Semikolon trennen.
+- Reserveplätze verwenden Platz:Bedingung, Materialgruppen Gruppe:Rohwert.
+- Maximaler Stapel akzeptiert exakte ganze Zahlen bis 18.446.744.073.709.551.615; leer übernimmt die **Vorlage**.
+
+> [!NOTE]
+> - Größere Stapel und Inventaränderungen erfordern item.inventory Version 1.
+> - Fehlende Material- oder Reserveplatzreferenzen werden abgewiesen.
+
+> [!WARNING]
+> Rohe IDs, Aufzählungen, Gruppenparameter sowie Spiel- und Spielstandeffekte bleiben ungeprüft.
+
+- Erweiterte Gegenstandsdefinition gruppiert Text und Wissen, verknüpfte Gegenstände und Bündel, Merkmale, Ausrüstung und Schärfe, Darstellung sowie Welt- und Wirtschaftsfelder.
+
+1. Definitionsverweise laden, ein Feld wählen und Ausgewähltes Feld überschreiben aktivieren.
+
+- Wert bearbeiten; Listen zum Hinzufügen oder Zeilen zum Entfernen auswählen.
+- Abwählen erbt; eine leere überschriebene Liste löscht den Inhalt.
+
+> [!NOTE]
+> - Zusatzbeschreibungen benötigen einen Quellgegenstand mit vorhandener Zusatzbeschreibung; Sprachüberschreibungen fallen auf Englisch oder Quelltext zurück.
+> - Diese **Einstellungen** benötigen item.definition Version 1 und erhalten ältere Pakete.
+> - Fehlende oder mehrdeutige Verweise werden abgelehnt.
+
+> [!WARNING]
+> Rohe Selektoren, Geldkennungen, Zuordnung, Respawn-Einheiten sowie Spiel- und Speicherauswirkungen bleiben ungeprüft.
+
+- Zusätzliches Gegenstandsverhalten umfasst Klassifikation, Verknüpfungen, Metadaten, Beutevorgaben, Seiten und Untersuchungen, Inventarereignisse, Andockung, Währung sowie bedingte Symbole und Prefabs.
+
+1. Laden Sie Verhaltensreferenzen, wählen Sie ein Feld und aktivieren Sie Ausgewähltes Feld überschreiben.
+
+- **Bearbeiten** Sie den Wert; fügen Sie Listeneinträge hinzu oder entfernen Sie sie.
+- Abschnitt aktivieren erstellt optionale Daten; das Entfernen der Wurzel löscht sie.
+- Deaktivieren übernimmt die **Vorlage**.
+
+> [!NOTE]
+> Diese **Einstellungen** benötigen item.behavior Version 1.
+
+- Verschachtelte Gegenstands- und Ressourcenverweise werden geprüft.
+
+> [!WARNING]
+> Bedeutungen roher Selektoren, Hashes, Ablageversatz-Bits, Währungseinheiten sowie Spiel- und Speichereffekte bleiben ungeprüft.
+
+- Paket für bestehenden Gegenstand schreiben exportiert die aktuellen Kampf- und Gegenstandseinstellungen für die gewählte **Vorlage** ohne neuen Gegenstandsplan.
+- Die vorhandene Gegenstandsidentität bleibt erhalten; neue Gegenstands-IDs werden nicht vergeben.
+- Aussehen, neue Gegenstandsnamen und Ladenplatzierung verwenden den normalen Export neuer Gegenstände.
+
+> [!NOTE]
+> - Bestehende Gegenstände benötigen item.overrides Version 1 und passende Quellen.
+> - Kompatible Felder werden kombiniert; widersprüchliche Ersetzungen und Änderungen an benötigten Fremdrecords werden verweigert.
+> - Wählen Sie bestehende Lokalisierungsverweise; neuer lokalisierter Text benötigt einen neuen Gegenstand.
+
+Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 
 <a id="new_item_studio-5"></a>
 
@@ -503,6 +589,13 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 
 > [!WARNING]
 > Behalte die Standardgrenze von vier Vorteilen bei, sofern du nicht ausdrücklich die experimentelle höhere Grenze testest.
+
+> [!NOTE]
+> Sprite-Partikel ignorieren ungenutzte Mesh-Verweise, damit fehlende Mesh-Dateien sie nicht ausblenden.
+
+- Mesh-Partikel behalten ihre Geometrie.
+- Bandspuren und bewegte Emitterpfade werden nicht vollständig simuliert.
+- Vom Träger erzeugte Partikel bleiben aus, wenn dessen Spawn-Anzahl null ist.
 
 <a id="new_item_studio-6"></a>
 
@@ -549,6 +642,27 @@ Die physische Installation ist eine getrennte erweiterte Aktion.
 
 > [!NOTE]
 > Ungeklärte Besitzkonflikte, fehlende Abhängigkeiten und nicht unterstützte Module bleiben gesperrt.
+
+> [!WARNING]
+> Unter Gemeinsame Dateien die in Archiven installierten unabhängigen Gegenstände prüfen, DMM V3 Feld-JSON (experimentell) aktivieren und dann Installierte Gegenstände exportieren wählen.
+
+- Mods zusammenführen bietet dieselbe Option für gespeicherte semantische Exporte.
+- Die Option ist zunächst deaktiviert.
+
+> [!NOTE]
+> Nur vorhandene Modelle und Symbole werden unterstützt; nicht unterstützte Änderungen werden abgelehnt.
+
+- Neue Shopangebote werden angehängt.
+
+1. Die enthaltene cdmw-source/cdmw-semantic.cditem über CDMW importieren oder erneut exportieren, um ursprüngliche Identitäten, vergebene IDs und Abhängigkeitsnachweise zu erhalten.
+
+Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
+
+> [!NOTE]
+> DMM erzwingt beim Einbinden keine Quellprüfsummen: nach Spielupdates erneut exportieren und das Protokoll prüfen.
+
+> [!WARNING]
+> DMM-Einbindung, Spielverhalten und Spielstandkompatibilität sind noch nicht geprüft.
 
 <a id="new_item_studio-8"></a>
 
@@ -648,6 +762,7 @@ Die physische Installation ist eine getrennte erweiterte Aktion.
 - Wählen Sie „**Im Mesh-Editor öffnen**“ für ein unterstütztes PAC, PAM oder PAMLOD. Die importierte Geometrie verwendet die verfügbare Route **Free Edit**.
 - Nutzen Sie Auswahl, Transformationen, Pinsel, Topologie, Bereinigung, **Normalen**, UVs, Ebenen und Morph & Refit, soweit aktiviert. Jedes deaktivierte Bedienelement erklärt seine Einschränkung.
 - **Exact Game Asset** behält geschützte Quelldatensätze bei. **Free Edit** ermöglicht unterstützte Geometrieänderungen für eine neue validierte **Ausgabe**.
+- **Ausgabe**, neben „**Beenden Sie die Netzbearbeitung**“ und oben in Werkzeuge, zeigt den Weg, dem der Abschluss folgt. Öffnen Sie sie, um zwischen Exact und **Free Edit** zu wechseln, einen Paketordner für **Free Edit** zu wählen oder ein Paket in CDMW zu öffnen.
 - Bearbeitungen und Rückgängig/Wiederholen bleiben in einer isolierten Sitzung, bis **Finish Edit Mesh** das Ergebnis validiert und veröffentlicht. Führen Sie die Validierung erneut durch, bevor Sie die geänderte Revision exportieren.
 
 1. Mit **Orbit** navigieren Sie ohne Bearbeitung: Ziehen mit der rechten Maustaste dreht die **Ansicht**, mit der mittleren verschiebt sie; das Mausrad zoomt.
@@ -811,6 +926,11 @@ Die Implementierung bleibt erhalten.
 <a id="mesh_editor-9"></a>
 
 ### Formänderung und Anpassung
+
+1. **Teile** bei Hover öffnen steht neben **Farben pro Teil** unter Formänderung und Anpassung und öffnet die Teileliste, wenn Sie auf eine sichtbare Oberfläche zeigen.
+1. Deaktivieren Sie die Option, damit geschlossene Bereiche geschlossen bleiben; offene Listen markieren weiterhin passende Namen und machen sie sichtbar.
+
+- Auswahl und ausstehende Anpassungen bleiben unverändert.
 
 1. Beginne bei einem vorhandenen Gegenstand mit **Original ändern**.
 1. Lade oder bestimme das Körpermodell als Treiber, lade die Kleidungsstücke, wähle deren **Teile** und binde sie.
@@ -1581,4 +1701,4 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`

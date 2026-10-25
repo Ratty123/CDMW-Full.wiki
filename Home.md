@@ -379,7 +379,7 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 
 <a id="new_item_studio"></a>
 
-**Create New Item** creates a separate equipment identity from a shipped template.
+**Create New Item** creates a new equipment or usable item from a supported game template.
 
 1. **Template**: search internal names, item keys, equipment types, or any available game-language name. The table displays English names when available.
 1. **Identity**: keep allocated IDs or choose Manual. English names are required; missing item-language entries fall back to English.
@@ -490,7 +490,90 @@ Installed overlays removes a selected CDMW install while preserving the others.
 > These are raw game values; unavailable layouts are disabled and in-game effects remain unverified.
 
 > [!NOTE]
-> Explicit overrides use .cditem v2 and require a reader supporting item.properties; recipes without them retain v1 compatibility.
+> Equipment recipes without overrides retain v1 compatibility; extended settings require the corresponding v2 reader.
+
+- Item settings adds repair materials, item rules, extraction rewards, use actions, cooldowns, charges and full-width amounts.
+
+1. Load item references before choosing resources.
+
+- Blank overrides inherit; empty lists clear.
+
+1. Choose Usable items in **Template** for supported inventory-use templates; these keep their source appearance.
+
+> [!NOTE]
+> Extended settings require item.properties version 2.
+
+> [!WARNING]
+> Missing dependencies and unknown layouts refuse; game and save behaviour remain unverified.
+
+- Stats and passive skills edits regeneration counters and raw level-based parameters within existing enhancement levels.
+
+1. Load item references, add or remove stat entries, and edit equipment passive skills and their levels.
+
+- Blank overrides inherit; **Reset** restores the template.
+- Passive skill lists can be inherited or explicitly cleared.
+
+> [!NOTE]
+> - These settings require item.stats version 1.
+> - Missing status or skill references refuse.
+
+> [!WARNING]
+> Level-based parameters are raw bytes, not flat bonuses; their gameplay meaning remains unverified.
+
+- Inventory and consumables edits consumable flags, raw type and tag IDs, reserve slots and material eligibility.
+- Check Override to replace a list; a checked empty list clears it.
+- Separate entries with semicolons.
+- Reserve slots use slot:condition; material groups use group:raw value.
+- Max stack accepts exact whole numbers up to 18,446,744,073,709,551,615; blank inherits.
+
+> [!NOTE]
+> - Larger stacks and inventory overrides require item.inventory version 1.
+> - Missing material or reserve-slot references refuse.
+
+> [!WARNING]
+> Raw IDs, enums, group parameters and game/save effects remain unverified.
+
+- Extended item definition groups text and knowledge, linked items and bundles, flags, equipment and sharpness, presentation, and world/economy fields.
+
+1. Load definition references, select a field and check Override selected field.
+
+- **Edit** Value; select lists to add entries or select rows to remove them.
+- Uncheck to inherit; an overridden empty list clears.
+
+> [!NOTE]
+> - Secondary descriptions need a source item with an existing secondary description; language overrides fall back to English or source text.
+> - These settings require item.definition version 1 and preserve earlier packages.
+> - Missing or ambiguous references refuse.
+
+> [!WARNING]
+> Raw selectors, money identifiers, routing, respawn units and game/save effects remain unverified.
+
+- Additional item behavior covers classification, links, metadata, drop defaults, pages and inspection, inventory events, docking, currency, and conditional icons and prefabs.
+
+1. Load behavior references, select a field and check Override selected field.
+
+- **Edit** Value; add or remove list entries.
+- Enable section adds optional data; removing its root clears it.
+- Uncheck to inherit.
+
+> [!NOTE]
+> These settings require item.behavior version 1.
+
+- Nested item and resource references are checked.
+
+> [!WARNING]
+> Raw selectors, hashes, discard-offset bits, currency units and game/save effects remain unverified.
+
+- Write stock item package exports the current combat and item settings for the selected template without building a new-item plan.
+- It keeps the existing item identity and allocates no new item IDs.
+- Appearance, new-item names and shop placement use normal new-item export.
+
+> [!NOTE]
+> - Stock edits require item.overrides version 1 and matching sources.
+> - Compatible fields compose; conflicting replacements and changes to borrowed records refuse.
+> - Select existing localization references; new localized text requires a new item.
+
+Opaque auxiliary payloads and runtime lookups remain source dependencies.
 
 <a id="new_item_studio-5"></a>
 
@@ -503,6 +586,13 @@ Installed overlays removes a selected CDMW install while preserving the others.
 
 > [!WARNING]
 > Keep the default four-perk limit unless deliberately testing the experimental higher limit.
+
+> [!NOTE]
+> Sprite particles ignore unused mesh references, so missing mesh files do not hide them.
+
+- Mesh particles retain their geometry.
+- Ribbon trails and moving emitter paths are not fully simulated.
+- Parent-driven particles stay off when their carrier's spawn count is zero.
 
 <a id="new_item_studio-6"></a>
 
@@ -549,6 +639,27 @@ Physical installation is a separate advanced action.
 
 > [!NOTE]
 > Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
+
+> [!WARNING]
+> In Shared files, scan archive-installed independent items, enable DMM V3 field JSON (experimental), then Export installed items.
+
+- Merge mods offers the same opt-in for retained semantic exports.
+- The option starts off.
+
+> [!NOTE]
+> Only existing models and icons are supported; unsupported changes refuse.
+
+- Shop additions append stock.
+
+1. **Import** or re-export the included cdmw-source/cdmw-semantic.cditem through CDMW to retain original identities, assigned IDs and dependency witnesses.
+
+Enable the DMM package in place of its original contributions.
+
+> [!NOTE]
+> DMM does not enforce source hashes at mount: re-export after game updates and inspect its log.
+
+> [!WARNING]
+> DMM mounting, game behaviour and save compatibility remain unverified.
 
 <a id="new_item_studio-8"></a>
 
@@ -647,6 +758,7 @@ Physical installation is a separate advanced action.
 - Choose **Open in Mesh Editor** for a supported PAC, PAM, or PAMLOD. Imported geometry uses the available **Free Edit** route.
 - Use selection, transforms, brushes, topology, cleanup, normals, UVs, layers, and Morph & Refit where enabled. Each disabled control explains its limit.
 - **Exact Game Asset** preserves protected source records. **Free Edit** permits supported geometry changes for a new validated output.
+- **Output**, beside **Finish Edit Mesh** and at the top of Tools, shows the route **Finish** follows. Open it to switch between Exact and **Free Edit**, choose a **Free Edit** package folder, or open a package in CDMW.
 - Edits and **Undo/Redo** stay in an isolated session until **Finish Edit Mesh** validates and publishes the result. Run validation again before exporting the changed revision.
 
 1. Use **Orbit** to navigate without editing: right-drag orbits, middle-drag pans, and the wheel zooms.
@@ -810,6 +922,11 @@ Its implementation is retained.
 <a id="mesh_editor-9"></a>
 
 ### Morph & Refit
+
+1. Open **Parts** on hover, beside **Part colors** in Morph & Refit, opens the **Parts** list when you hover a visible surface.
+1. Turn it off to keep closed panels closed; open lists still highlight and reveal matching names.
+
+- Selection and pending fitting edits stay unchanged.
 
 1. For an existing item, start with **Modify Original**.
 1. Load or assign the body driver, load the garments, select their parts and bind them.
@@ -1579,4 +1696,4 @@ Compact is the default; your saved layout choice is preserved.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`

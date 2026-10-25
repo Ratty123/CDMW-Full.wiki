@@ -380,7 +380,7 @@ Yalnızca desteklenen iş akışları için.
 
 <a id="new_item_studio"></a>
 
-**Yeni Öğe Oluştur** gönderilen şablondan ayrı bir ekipman kimliği oluşturur.
+**Yeni Öğe Oluştur** desteklenen bir oyun şablonundan yeni bir ekipman veya kullanılabilir eşya oluşturur.
 
 1. **Şablon**: dahili adları, öğe anahtarlarını, ekipman türlerini veya mevcut herhangi bir oyun dili adını arayın. Tablo, mevcut olduğunda İngilizce adları görüntüler.
 1. **Kimlik**: tahsis edilen kimlikleri koruyun veya Manuel'i seçin. İngilizce adlar gereklidir; eksik öğe dili girişleri İngilizceye geri döner.
@@ -484,14 +484,97 @@ Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur
 > [!WARNING]
 > Gelişmiş istatistikler, ek seviyeler ve bonuslar deneyseldir; düzenleyicinin bir sayıyı kabul etmesi oyunun onu amaçlandığı gibi yorumladığını kanıtlamaz.
 
-- Kademe, Gerekli seviye ve Azami dayanıklılık değiştirilene kadar şablondan devralınır.
-- **Sıfırla**, devralmayı geri yükler.
+- Kademe, Gerekli seviye ve En yüksek dayanıklılık değiştirilene kadar şablondan devralınır.
+- **Sıfırla**, devralmayı geri getirir.
 
 > [!WARNING]
-> Bunlar ham oyun değerleridir; bilinmeyen yapılar devre dışıdır ve oyun içi etkiler henüz doğrulanmamıştır.
+> Bunlar ham oyun değerleridir; kullanılamayan düzenler devre dışıdır ve oyun içi etkiler doğrulanmamıştır.
 
 > [!NOTE]
-> Açık değişiklikler .cditem v2 kullanır ve item.properties desteği olan bir okuyucu gerektirir; bu değişikliklerin olmadığı tarifler v1 uyumluluğunu korur.
+> Geçersiz kılma içermeyen ekipman tarifleri v1 uyumluluğunu korur; genişletilmiş ayarlar ilgili v2 okuyucuyu gerektirir.
+
+- Eşya ayarları; onarım malzemeleri, eşya kuralları, çıkarma ödülleri, kullanım eylemleri, bekleme süreleri, yükler ve tam bit genişliğinde tutarlar ekler.
+
+1. Kaynak seçmeden önce eşya başvurularını yükleyin.
+
+- Boş geçersiz kılmalar şablondan devralır; boş listeler içeriği temizler.
+
+1. Desteklenen envanter kullanım şablonları için **Şablon** bölümünde Kullanılabilir eşyalar seçeneğini seçin; bunlar kaynak görünümlerini korur.
+
+> [!NOTE]
+> Genişletilmiş ayarlar item.properties sürüm 2 gerektirir.
+
+> [!WARNING]
+> Eksik bağımlılıklar ve bilinmeyen düzenler reddedilir; oyun ve kayıt davranışı doğrulanmamıştır.
+
+- İstatistikler ve pasif beceriler, mevcut geliştirme seviyelerinde yenilenme sayaçlarını ve seviyeye bağlı ham parametreleri düzenler.
+
+1. Eşya başvurularını yükleyin, istatistik girdileri ekleyin veya kaldırın ve ekipman pasif becerilerini ve seviyelerini düzenleyin.
+
+- Boş geçersiz kılmalar şablondan devralır; **Sıfırla**, devralmayı geri getirir.
+- Pasif beceri listeleri devralınabilir veya açıkça temizlenebilir.
+
+> [!NOTE]
+> - Bu ayarlar item.stats sürüm 1 gerektirir.
+> - Eksik durum veya beceri başvuruları reddedilir.
+
+> [!WARNING]
+> Seviyeye bağlı parametreler ham baytlardır, sabit bonuslar değildir; oyun içindeki anlamları doğrulanmamıştır.
+
+- Envanter ve tüketilebilirler tüketim bayraklarını, ham tür ve etiket kimliklerini, yedek yuvaları ve malzeme uygunluğunu düzenler.
+- Listeyi değiştirmek için Geçersiz kıl seçeneğini işaretleyin; işaretli boş liste içeriği siler.
+- Kayıtları noktalı virgülle ayırın.
+- Yedek yuvalar yuva:koşul, gruplar grup:ham değer kullanır.
+- En fazla yığın 18.446.744.073.709.551.615 değerine kadar tam sayıları kesin olarak kabul eder; boş alan devralır.
+
+> [!NOTE]
+> - Büyük yığınlar ve envanter değişiklikleri item.inventory sürüm 1 gerektirir.
+> - Eksik malzeme veya yedek yuva başvuruları reddedilir.
+
+> [!WARNING]
+> Ham kimlikler, numaralandırmalar, grup parametreleri ve oyun/kayıt etkileri doğrulanmamıştır.
+
+- Genişletilmiş eşya tanımı; metin ve bilgi, bağlı eşyalar ve paketler, bayraklar, ekipman ve keskinlik, sunum, dünya ve ekonomi alanlarını gruplar.
+
+1. Tanım başvurularını yükleyin, bir alan seçin ve Seçili alanı geçersiz kıl seçeneğini işaretleyin.
+
+- Değeri düzenleyin; girdi eklemek için listeleri, kaldırmak için satırları seçin.
+- Devralmak için işareti kaldırın; boş geçersiz kılınmış liste içeriği temizler.
+
+> [!NOTE]
+> - İkincil açıklamalar mevcut ikincil açıklamaya sahip bir kaynak eşya gerektirir; boş dil geçersiz kılmaları İngilizceyi veya kaynak metni kullanır.
+> - Bu ayarlar item.definition sürüm 1 gerektirir ve önceki paketleri korur.
+> - Eksik veya belirsiz başvurular reddedilir.
+
+> [!WARNING]
+> Ham seçiciler, para kimlikleri, yönlendirme, yeniden doğma birimleri, oyun ve kayıt etkileri doğrulanmamıştır.
+
+- Ek eşya davranışı; sınıflandırma, bağlantılar, üst veriler, ganimet varsayılanları, sayfalar ve inceleme, envanter olayları, bağlantı, para birimi ve koşullu simge/prefabları kapsar.
+
+1. Davranış başvurularını yükleyin, bir alan seçin ve Seçili alanı geçersiz kıl seçeneğini işaretleyin.
+
+- Değer sütununu düzenleyin; liste girdileri ekleyin veya kaldırın.
+- Bölümü etkinleştir isteğe bağlı veri oluşturur; kökünü kaldırmak veriyi temizler.
+- Devralmak için işareti kaldırın.
+
+> [!NOTE]
+> Bu ayarlar item.behavior sürüm 1 gerektirir.
+
+- İç içe eşya ve kaynak başvuruları denetlenir.
+
+> [!WARNING]
+> Ham seçiciler, karmalar, atma ofseti bitleri, para birimleri ve oyun/kayıt etkilerinin anlamı doğrulanmamıştır.
+
+- Mevcut eşya paketini yaz, yeni eşya planı oluşturmadan seçili şablonun mevcut savaş ve eşya ayarlarını dışa aktarır.
+- Mevcut eşya kimliğini korur ve yeni eşya kimliği ayırmaz.
+- Görünüm, yeni eşya adları ve mağaza yerleşimi normal yeni eşya dışa aktarımını kullanır.
+
+> [!NOTE]
+> - Mevcut eşya düzenlemeleri item.overrides sürüm 1 ve eşleşen kaynaklar gerektirir.
+> - Uyumlu alanlar birleştirilir; çakışan değiştirmeler ve ödünç kayıtlardaki değişiklikler reddedilir.
+> - Mevcut yerelleştirme başvurularını seçin; yeni yerelleştirilmiş metin için yeni eşya gerekir.
+
+Çözümlenmemiş yardımcı veriler ve çalışma zamanı aramaları kaynak bağımlılığı olarak kalır.
 
 <a id="new_item_studio-5"></a>
 
@@ -504,6 +587,13 @@ Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur
 
 > [!WARNING]
 > Deneysel yüksek sınırı bilinçli olarak denemiyorsanız varsayılan dört avantaj sınırını koruyun.
+
+> [!NOTE]
+> Sprite parçacıkları kullanılmayan ağ referanslarını yok sayar; böylece eksik ağ dosyaları onları gizlemez.
+
+- Ağ parçacıkları geometrilerini korur.
+- Şerit izleri ve hareketli yayıcı yolları tam olarak simüle edilmez.
+- Ana yayıcının parçacık üretim sayısı sıfırsa ona bağlı parçacıklar da üretilmez.
 
 <a id="new_item_studio-6"></a>
 
@@ -550,6 +640,27 @@ Fiziksel kurulum ayrı bir gelişmiş işlemdir.
 
 > [!NOTE]
 > Çözülemeyen sahiplik çakışmaları, eksik bağımlılıklar ve desteklenmeyen modüller engelli kalır.
+
+> [!WARNING]
+> Paylaşılan dosyalarda arşivlere kurulu bağımsız eşyaları tarayın, DMM V3 alan JSON’u (deneysel) seçeneğini açın ve Kurulu eşyaları dışa aktar seçeneğini kullanın.
+
+- Modları birleştir, saklanan anlamsal dışa aktarımlar için aynı seçeneği sunar.
+- Bu seçenek başlangıçta kapalıdır.
+
+> [!NOTE]
+> Yalnızca mevcut modeller ve simgeler desteklenir; desteklenmeyen değişiklikler reddedilir.
+
+- Yeni mağaza stokları sona eklenir.
+
+1. Asıl kimlikleri, atanmış ID’leri ve bağımlılık kanıtlarını korumak için dahil edilen cdmw-source/cdmw-semantic.cditem dosyasını CDMW ile içe veya yeniden dışa aktarın.
+
+DMM paketini asıl katkıların yerine etkinleştirin.
+
+> [!NOTE]
+> DMM bağlama sırasında kaynak karmalarını zorunlu tutmaz: oyun güncellemelerinden sonra yeniden dışa aktarın ve günlüğünü inceleyin.
+
+> [!WARNING]
+> DMM bağlama işlemi, oyun davranışı ve kayıt uyumluluğu henüz doğrulanmadı.
 
 <a id="new_item_studio-8"></a>
 
@@ -648,6 +759,7 @@ Fiziksel kurulum ayrı bir gelişmiş işlemdir.
 - Desteklenen bir PAC, PAM veya PAMLOD için Mesh Düzenleyicide Aç'ı seçin. İçe aktarılan geometri, mevcut **Free Edit** rotasını kullanır.
 - Etkin olduklarında seçim, dönüşümler, fırçalar, topoloji, temizleme, normaller, UV'ler, katmanlar ve Morph & Refit araçlarını kullanın. Devre dışı olan her denetim sınırını açıklar.
 - **Exact Game Asset**, korumalı kaynak kayıtlarını korur. **Free Edit**, yeni doğrulanmış bir çıktı için desteklenen geometri değişikliklerine izin verir.
+- **Çıkış**, **Mesh Düzenlemeyi Bitir** düğmesinin yanında ve Araçlar'ın en üstünde, bitirmenin izleyeceği yolu gösterir. Exact ile **Free Edit** arasında geçiş yapmak, bir **Free Edit** paket klasörü seçmek veya CDMW'de bir paket açmak için açın.
 - Düzenlemeler ve Geri Al/Yinele, **Finish Edit Mesh** doğrulayıp sonucu yayınlayana kadar yalıtılmış bir oturumda kalır. Değiştirilen revizyonu dışa aktarmadan önce doğrulamayı tekrar çalıştırın.
 
 1. Düzenleme yapmadan gezinmek için **Orbit** kullanın: sağ düğmeyle sürüklemek döndürür, orta düğmeyle sürüklemek kaydırır, tekerlek yakınlaştırır veya uzaklaştırır.
@@ -808,6 +920,11 @@ Uygulaması korunmaktadır.
 <a id="mesh_editor-9"></a>
 
 ### Biçimlendirme ve uyarlama
+
+1. Biçimlendirme ve uyarlama bölümünde **Parça renkleri** yanındaki Üzerine gelince **Parçalar**’ı aç seçeneği, görünür bir yüzeyin üzerine gelindiğinde **Parçalar** listesini açar.
+1. Kapalı panelleri kapalı tutmak için devre dışı bırakın; açık listeler eşleşen adları vurgulamaya ve görünür hâle getirmeye devam eder.
+
+- Seçim ve uygulanmayı bekleyen uyarlama değişiklikleri değişmez.
 
 1. Mevcut bir eşya için **Orijinali Değiştir** ile başlayın.
 1. Sürücü gövdeyi yükleyin veya atayın, giysileri yükleyin, parçalarını seçip bağlayın.
@@ -1574,4 +1691,4 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `d3ce10f1f38b`
+CDMW `0.11.0-alpha.24` · `457e36b04171`
