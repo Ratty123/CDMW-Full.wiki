@@ -48,7 +48,7 @@
 
 ## Accueil
 
-[⬇ Télécharger](https://github.com/Ratty123/CDMW-Full/releases) · [Source](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Source](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -610,10 +610,11 @@ Les données auxiliaires opaques et les recherches à l’exécution restent des
 
 ### Sortie
 
-1. Choisissez le gestionnaire, la destination et l'éventuel mod existant servant de base avant **Construire le plan**.
+1. Choisissez le type de sortie et l’éventuel mod existant servant de base, puis sélectionnez **Construire le plan** sous l’état du plan dans Destination.
 1. Lisez les ajouts prévus, dépendances, avertissements et erreurs bloquantes.
 
-- **Modifier** ces données invalide le plan.
+- Les modifications de l’objet, du mod existant servant de base ou du choix du paquet d’objet annulent le plan, et l’état en indique la raison.
+- Le dossier de sortie, le gestionnaire, le nom du mod et le numéro de dossier superposé s’appliquent à l’écriture et conservent le plan.
 
 > [!NOTE]
 > **Construire le plan** est en lecture seule ; exporter un dossier, écrire un paquet et installer une superposition sont des actions distinctes.
@@ -665,6 +666,9 @@ Activez le paquet DMM à la place de ses contributions originales.
 
 ### Dépannage
 
+- La première lecture des archives après une modification par le jeu ou un mod vérifie le catalogue d’archives en cache par rapport aux fichiers d’index du jeu.
+- Cela peut prendre jusqu’à une minute sur un disque lent ; les lectures suivantes réutilisent le résultat jusqu’à la prochaine modification des archives.
+
 - Si **Construire le plan** signale des changements non appliqués, revenez à l'étape du modèle ou de l'effet et appliquez-les.
 - Pour des textures manquantes, inspectez les dépendances d'importation.
 - Pour une sortie indisponible, consultez les exigences du gestionnaire choisi.
@@ -689,6 +693,7 @@ Activez le paquet DMM à la place de ses contributions originales.
 - **Bibliothèque de modèles** sépare la découverte de modèles réutilisables de l'inspection des archives.
 - Analysez les emplacements configurés, examinez l'aperçu et les métadonnées disponibles, puis choisissez **Utiliser dans Créer un nouvel objet** Pour intégrer le modèle résolu dans le flux de travail de création guidée.
 
+- **Miroir** et **Locale** permettent de passer du catalogue miroir à vos propres dossiers de modèles. **Sources** affiche les paramètres du catalogue ou les dossiers de la vue actuelle, et **Filtres** ajoute des filtres de licence, de créateur, de format et par colonne. Chaque panneau peut être masqué.
 - Utilisez les filtres et l'aperçu avant de sélectionner une source ; la bibliothèque ne remplace pas silencieusement une ressource fournie.
 - Les modèles nécessitant un téléchargement ou une importation sont résolus avant que **Créer** un nouvel objet n'ouvre son étape **Modèle**.
 - Le placement, la révision des matériaux, la planification de l'exportation et toute décision modifiant l'archive restent dans **Créer** un nouvel objet.
@@ -1697,4 +1702,4 @@ Compact est le choix par défaut ; votre disposition enregistrée est conservée
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

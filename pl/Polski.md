@@ -48,7 +48,7 @@
 
 ## Strona główna
 
-[⬇ Pobierz](https://github.com/Ratty123/CDMW-Full/releases) · [Źródło](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Źródło](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -610,10 +610,11 @@ Nieprzejrzyste dane pomocnicze i wyszukiwanie w czasie działania pozostają zal
 
 ### Wyjście
 
-1. Wybierz menedżer, miejsce docelowe i ewentualny istniejący mod bazowy przed **Zbuduj plan**.
+1. Wybierz typ wyjścia i ewentualny istniejący mod bazowy, a następnie wybierz **Zbuduj plan** pod stanem planu w sekcji Miejsce docelowe.
 1. Przeczytaj planowane dodatki, zależności, ostrzeżenia i błędy blokujące.
 
-- Zmiana tych danych unieważnia plan.
+- Zmiany przedmiotu, istniejącego moda bazowego lub wyboru pakietu przedmiotu usuwają plan, a stan podaje przyczynę.
+- Folder wyjściowy, menedżer, nazwa moda i numer folderu nakładki są stosowane podczas zapisu i zachowują plan.
 
 > [!NOTE]
 > **Zbuduj plan** tylko odczytuje; eksport folderu, zapis pakietu i instalacja nakładki to osobne działania.
@@ -665,6 +666,9 @@ Włącz pakiet DMM zamiast jego oryginalnych składników.
 
 ### Rozwiązywanie problemów
 
+- Pierwszy odczyt archiwów po tym, jak gra lub mod je zmieni, sprawdza buforowany katalog archiwów względem plików indeksu gry.
+- Na wolnym dysku może to potrwać do minuty; kolejne odczyty używają tego wyniku, dopóki archiwa ponownie się nie zmienią.
+
 - Jeśli **Zbuduj plan** zgłasza niezastosowane zmiany, wróć do kroku modelu lub efektu i zastosuj je.
 - Przy brakujących teksturach sprawdź zależności importu.
 - Przy niedostępnych formatach wyjściowych przeczytaj wymagania wybranego menedżera.
@@ -689,6 +693,7 @@ Włącz pakiet DMM zamiast jego oryginalnych składników.
 - **Biblioteka modeli** oddziela wyszukiwanie modeli wielokrotnego użytku od inspekcji archiwum.
 - Przeskanuj skonfigurowane lokalizacje, sprawdź dostępny podgląd i metadane, a następnie wybierz **Użyj w Utwórz nowy przedmiot** , aby przenieść rozwiązany model do kierowanego procesu tworzenia.
 
+- **Odbij** i **Lokalny** przełączają między katalogiem mirrora a własnymi folderami modeli. **Źródła** pokazuje ustawienia katalogu lub foldery bieżącego widoku, a **Filtry** dodaje filtry licencji, twórcy, formatu i kolumn. Każdy z tych paneli można ukryć.
 - Użyj filtrów i podglądu przed wyborem źródła; Biblioteka nie nadpisuje po cichu dostarczonego zasobu.
 - Modele wymagające pobrania lub zaimportowania są rozwiązywane przed otwarciem kroku Model przez **Utwórz** nowy przedmiot.
 - Umieszczanie, przegląd materiałów, planowanie wyjścia i wszelkie decyzje dotyczące zmian w archiwum pozostają w **Utwórz** nowy przedmiot.
@@ -1696,4 +1701,4 @@ Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

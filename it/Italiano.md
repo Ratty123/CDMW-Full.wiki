@@ -48,7 +48,7 @@
 
 ## Casa
 
-[⬇ Scarica](https://github.com/Ratty123/CDMW-Full/releases) · [Fonte](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Fonte](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -610,10 +610,11 @@ Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 
 ### Uscita
 
-1. Scegli gestore, destinazione ed eventuale mod esistente usata come base prima di **Costruisci piano**.
+1. Scegli il tipo di output ed eventuale mod esistente usata come base, poi seleziona **Costruisci piano** sotto lo stato del piano in Destinazione.
 1. Leggi aggiunte previste, dipendenze, avvisi ed errori bloccanti.
 
-- Cambiare questi dati invalida il piano.
+- Le modifiche all'oggetto, alla mod esistente usata come base o alla scelta del pacchetto oggetto annullano il piano, e lo stato ne indica il motivo.
+- Cartella di output, gestore, nome della mod e numero della cartella di sovrapposizione vengono applicati durante la scrittura e mantengono il piano.
 
 > [!NOTE]
 > **Costruisci piano** è in sola lettura; esportare una cartella, scrivere un pacchetto e installare un overlay sono azioni separate.
@@ -665,6 +666,9 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 
 ### Risoluzione dei problemi
 
+- La prima lettura degli archivi dopo che il gioco o una mod li hanno modificati verifica il catalogo degli archivi in cache rispetto ai file indice del gioco.
+- Su un'unità lenta può richiedere fino a un minuto; le letture successive riutilizzano il risultato finché gli archivi non cambiano di nuovo.
+
 - Se **Costruisci piano** segnala modifiche non applicate, torna al passaggio del modello o dell'effetto e applicale.
 - Per texture mancanti, controlla le dipendenze di importazione.
 - Per output non disponibili, leggi i requisiti del gestore scelto.
@@ -689,6 +693,7 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 - **Libreria di modelli** mantiene separata la scoperta di modelli riutilizzabili dall'ispezione dell'archivio.
 - Scansiona le posizioni configurate, ispeziona l'anteprima e i metadati disponibili, quindi scegli **Usa in Crea nuovo oggetto** per portare il modello risolto nel flusso di lavoro di authoring guidato.
 
+- **Specchia** e **Locale** passano dal catalogo mirror alle tue cartelle di modelli e viceversa. **Fonti** mostra le impostazioni del catalogo o le cartelle della vista corrente, e **Filtri** aggiunge filtri per licenza, autore, formato e per colonna. Entrambi i pannelli possono essere nascosti.
 - Utilizzare filtri e anteprima prima di selezionare una sorgente; la libreria non sovrascrive automaticamente una risorsa distribuita.
 - I modelli che richiedono un download o un'importazione vengono risolti prima che **Crea** nuovo oggetto apra il suo passaggio **Modello**.
 - Posizionamento, revisione dei materiali, pianificazione dell'output e qualsiasi decisione di modifica dell'archivio rimangono in **Crea** nuovo oggetto.
@@ -1696,4 +1701,4 @@ Compatto è il valore predefinito; il layout salvato viene mantenuto.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

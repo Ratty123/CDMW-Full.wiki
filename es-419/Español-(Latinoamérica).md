@@ -48,7 +48,7 @@
 
 ## Inicio
 
-[⬇ Descargar](https://github.com/Ratty123/CDMW-Full/releases) · [Fuente](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Fuente](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -610,10 +610,11 @@ Los datos auxiliares opacos y las búsquedas en ejecución siguen siendo depende
 
 ### Salida
 
-1. Elige el gestor, destino y cualquier mod existente usado como base antes de **Construir plan**.
+1. Elige el tipo de salida y cualquier mod existente usado como base, y luego selecciona **Construir plan** bajo el estado del plan en Destino.
 1. Lee las incorporaciones previstas, dependencias, advertencias y errores que bloquean la operación.
 
-- Cambiar esos datos invalida el plan.
+- Los cambios en el objeto, en el mod existente usado como base o en la elección del paquete de objeto descartan el plan, y el estado indica el motivo.
+- La carpeta de salida, el gestor, el nombre del mod y el número de carpeta de superposición se aplican al escribir y conservan el plan.
 
 > [!NOTE]
 > **Construir plan** solo lee; exportar una carpeta, escribir un paquete e instalar una superposición son acciones independientes.
@@ -665,6 +666,9 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 
 ### Solución de problemas
 
+- La primera lectura de los archivos después de que el juego o un mod los cambie comprueba el catálogo de archivos en caché con los archivos de índice del juego.
+- Puede tardar hasta un minuto en una unidad lenta; las lecturas posteriores reutilizan el resultado hasta que los archivos vuelvan a cambiar.
+
 - Si **Construir plan** indica cambios sin aplicar, vuelve al paso del modelo o efecto y aplícalos.
 - Si faltan texturas, revisa las dependencias de importación.
 - Si falta una salida, consulta los requisitos del gestor elegido.
@@ -690,6 +694,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 - Escanee las ubicaciones configuradas, inspeccione la vista previa y los metadatos disponibles, luego elija.
 - **Usar en Crear artículo nuevo** para llevar el modelo resuelto al flujo de trabajo de autoría guiada.
 
+- **Reflejar** y **locales** alternan entre el catálogo del espejo y sus propias carpetas de modelos. **Fuentes** muestra la configuración del catálogo o las carpetas de la vista actual, y **Filtros** agrega filtros de licencia, creador, formato y por columna. Ambos paneles se pueden ocultar.
 - Utilice filtros y previsualice antes de seleccionar un origen; la biblioteca no sobrescribe silenciosamente un recurso ya distribuido.
 - Los modelos que requieren descarga o importación se resuelven antes de que Crear artículo nuevo abra su paso de Modelo.
 - La ubicación, la revisión de materiales, la planificación de salida y cualquier decisión que modifique el archivo permanecen en Crear artículo nuevo.
@@ -1698,4 +1703,4 @@ Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

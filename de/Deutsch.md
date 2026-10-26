@@ -48,7 +48,7 @@
 
 ## Startseite
 
-[⬇ Herunterladen](https://github.com/Ratty123/CDMW-Full/releases) · [Quelle](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Quelle](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -613,10 +613,11 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 
 ### Ausgabe
 
-1. Wähle vor **Plan erstellen** den Manager, das Ziel und gegebenenfalls die Basis einer vorhandenen **Mod**.
+1. Wähle die Ausgabeart und gegebenenfalls die Basis einer vorhandenen **Mod**, dann unter dem Planstatus in Ziel die Schaltfläche **Plan erstellen**.
 1. Lies die geplanten Ergänzungen, Abhängigkeiten, Warnungen und blockierenden Fehler.
 
-- Änderungen an diesen Eingaben machen den Plan ungültig.
+- Änderungen am Gegenstand, an der Basis einer vorhandenen **Mod** oder an der Wahl des Gegenstandspakets verwerfen den Plan, und der Status nennt den Grund.
+- Ausgabeordner, Manager, **Mod**-Name und Overlay-Ordnernummer werden beim Schreiben angewendet und behalten den Plan bei.
 
 > [!NOTE]
 > **Plan erstellen** liest nur; Ordnerexport, Paketerstellung und Overlay-Installation sind getrennte Aktionen.
@@ -668,6 +669,9 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 
 ### Fehlerbehebung
 
+- Das erste Lesen der Archive, nachdem das Spiel oder eine **Mod** sie geändert hat, gleicht den zwischengespeicherten Archivkatalog mit den Indexdateien des Spiels ab.
+- Auf einem langsamen Laufwerk kann das bis zu einer Minute dauern; spätere Lesevorgänge verwenden das Ergebnis wieder, bis sich die Archive erneut ändern.
+
 - Meldet **Plan erstellen** nicht übernommene Änderungen, kehre zum Modell- oder Effektschritt zurück und übernimm sie.
 - Prüfe bei fehlenden Texturen die Importabhängigkeiten.
 - Lies bei fehlenden Ausgabeoptionen die Anforderungen des gewählten Managers.
@@ -693,6 +697,7 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - Scannen Sie konfigurierte Orte, prüfen Sie die verfügbare Vorschau und die Metadaten und wählen Sie dann aus.
 - **In „Neuen Gegenstand erstellen“ verwenden** Das aufgelöste Modell wird in den geführten Autorenworkflow integriert.
 
+- **Spiegeln** und **Lokal** wechseln zwischen dem Mirror-Katalog und Ihren eigenen Modellordnern. **Quellen** zeigt die Katalogeinstellungen oder Ordner der aktuellen **Ansicht**, und **Filter** fügt Lizenz-, Ersteller-, Format- und Spaltenfilter hinzu. Beide Bereiche lassen sich ausblenden.
 - Verwenden Sie Filter und eine Vorschau, bevor Sie eine Quelle auswählen; die Bibliothek überschreibt keine mitgelieferten Assets im Hintergrund.
 - Modelle, die heruntergeladen oder importiert werden müssen, werden aufgelöst, bevor Neuen Gegenstand erstellen den Modellierungsschritt öffnet.
 - Platzierung, Materialprüfung, Ausgabeplanung und alle Entscheidungen bezüglich Archivänderungen verbleiben in Neuen Gegenstand erstellen.
@@ -1701,4 +1706,4 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

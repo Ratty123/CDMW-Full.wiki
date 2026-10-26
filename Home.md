@@ -610,10 +610,11 @@ Opaque auxiliary payloads and runtime lookups remain source dependencies.
 
 ### Output
 
-1. Choose the manager, destination and any existing-mod base before **Build plan**.
+1. Choose the output type and any existing-mod base, then select **Build plan** under the plan status in Destination.
 1. Read the planned additions, dependencies, warnings and blocking errors.
 
-- Changing these inputs invalidates the plan.
+- Changes to the item, the existing-mod base or the item-package choice clear the plan, and the status says why.
+- The output folder, manager, mod name and overlay folder number are applied when writing and keep the plan.
 
 > [!NOTE]
 > **Build plan** is read-only; exporting a folder, writing a package and installing an overlay are separate actions.
@@ -665,6 +666,9 @@ Enable the DMM package in place of its original contributions.
 
 ### Troubleshooting
 
+- The first archive read after the game or a mod changes the archives checks the cached archive catalogue against the game's index files.
+- This can take up to a minute on a slow drive; later reads reuse the result until the archives change again.
+
 - If **Build plan** reports unapplied changes, return to the model or effect step and apply them.
 - For missing textures, inspect the import dependencies.
 - For unavailable outputs, read the selected manager's requirements.
@@ -689,6 +693,7 @@ Enable the DMM package in place of its original contributions.
 - **Model Library** keeps reusable model discovery separate from archive inspection.
 - Scan configured locations, inspect the available preview and metadata, then choose **Use in Create New Item** to carry the resolved model into the guided authoring workflow.
 
+- **Mirror** and **Local** switch between the mirror catalogue and your own model folders. **Sources** shows the current view's catalogue settings or folders, and **Filters** adds license, creator, format and per-column filters. Either panel can be hidden.
 - Use filters and preview before selecting a source; the library does not silently overwrite a shipped asset.
 - Models that require a download or import are resolved before **Create** New Item opens its Model step.
 - Placement, material review, output planning, and any archive-changing decision remain in **Create** New Item.
@@ -1696,4 +1701,4 @@ Compact is the default; your saved layout choice is preserved.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

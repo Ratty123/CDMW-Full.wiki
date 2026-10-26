@@ -48,7 +48,7 @@
 
 ## Início
 
-[⬇ Baixar](https://github.com/Ratty123/CDMW-Full/releases) · [Fonte](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Fonte](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -610,10 +610,11 @@ Dados auxiliares opacos e buscas em execução continuam sendo dependências de 
 
 ### Saída
 
-1. Escolha o gerenciador, o destino e qualquer mod existente usado como base antes de **Montar plano**.
+1. Escolha o tipo de saída e qualquer mod existente usado como base e depois selecione **Montar plano** abaixo do estado do plano em Destino.
 1. Leia as adições previstas, dependências, avisos e erros que bloqueiam a operação.
 
-- Alterar essas entradas invalida o plano.
+- Alterações no item, no mod existente usado como base ou na escolha do pacote de item descartam o plano, e o estado informa o motivo.
+- A pasta de saída, o gerenciador, o nome do mod e o número da pasta de sobreposição são aplicados na gravação e mantêm o plano.
 
 > [!NOTE]
 > **Montar plano** apenas lê; exportar uma pasta, gravar um pacote e instalar uma sobreposição são ações separadas.
@@ -665,6 +666,9 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 
 ### Solução de problemas
 
+- A primeira leitura dos arquivos depois que o jogo ou um mod os altera verifica o catálogo de arquivos em cache em relação aos arquivos de índice do jogo.
+- Isso pode levar até um minuto em uma unidade lenta; as leituras seguintes reutilizam o resultado até que os arquivos mudem novamente.
+
 - Se **Montar plano** informar alterações não aplicadas, volte à etapa do modelo ou efeito e aplique-as.
 - Para texturas ausentes, confira as dependências de importação.
 - Para saídas indisponíveis, leia os requisitos do gerenciador escolhido.
@@ -689,6 +693,7 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 - **Biblioteca de modelos** mantém a descoberta de modelos reutilizáveis ​​separada da inspeção de arquivos.
 - Analise os locais configurados, inspecione a pré-visualização e os metadados disponíveis e, em seguida, escolha **Usar em Criar novo item** para levar o modelo resolvido ao fluxo de criação guiado.
 
+- **Espelhar** e **locais** alternam entre o catálogo do espelho e suas próprias pastas de modelos. **Fontes** mostra as configurações do catálogo ou as pastas da visualização atual, e **Filtros** adiciona filtros de licença, criador, formato e por coluna. Ambos os painéis podem ser ocultados.
 - Use filtros e visualize antes de selecionar uma fonte; a biblioteca não sobrescreve silenciosamente um recurso fornecido.
 - Modelos que exigem download ou importação são resolvidos antes que **Criar** novo item abra sua etapa de **Modelo**.
 - O posicionamento, a revisão de materiais, o planejamento de saída e qualquer decisão que altere o arquivo permanecem em **Criar** novo item.
@@ -1697,4 +1702,4 @@ Compacto é o padrão; sua escolha de layout salva é preservada.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`

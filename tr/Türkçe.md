@@ -48,7 +48,7 @@
 
 ## Ana Sayfa
 
-[⬇ İndir](https://github.com/Ratty123/CDMW-Full/releases) · [Kaynak](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
+[⬇ Download](https://github.com/Ratty123/CDMW-Full/releases) · [Kaynak](https://github.com/Ratty123/CDMW-Full) · [CHANGELOG.md](https://github.com/Ratty123/CDMW-Full/blob/main/CHANGELOG.md)
 
 <a id="start-here"></a>
 
@@ -611,10 +611,11 @@ Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur
 
 ### Çıkış
 
-1. **Plan oluştur** öncesinde yöneticiyi, hedefi ve varsa temel alınan mevcut modu seçin.
+1. **Çıkış** türünü ve varsa temel alınan mevcut modu seçin, ardından Hedef bölümündeki plan durumunun altında **Plan oluştur** düğmesini seçin.
 1. Planlanan eklemeleri, bağımlılıkları, uyarıları ve engelleyici hataları okuyun.
 
-- Bu girdilerin değiştirilmesi planı geçersiz kılar.
+- Eşyada, temel alınan mevcut modda veya eşya paketi seçiminde yapılan değişiklikler planı siler ve durum bunun nedenini gösterir.
+- **Çıkış** klasörü, yönetici, mod adı ve katman klasörü numarası yazma sırasında uygulanır ve planı korur.
 
 > [!NOTE]
 > **Plan oluştur** salt okunurdur; klasör dışa aktarma, paket yazma ve katman kurma ayrı işlemlerdir.
@@ -666,6 +667,9 @@ DMM paketini asıl katkıların yerine etkinleştirin.
 
 ### Sorun giderme
 
+- Oyun veya bir mod arşivleri değiştirdikten sonraki ilk okuma, önbelleğe alınmış arşiv kataloğunu oyunun dizin dosyalarıyla karşılaştırır.
+- Yavaş bir sürücüde bu bir dakika kadar sürebilir; sonraki okumalar, arşivler yeniden değişene kadar sonucu yeniden kullanır.
+
 - **Plan oluştur** uygulanmamış değişiklik bildirirse model veya efekt adımına dönüp bunları uygulayın.
 - Eksik dokular için içe aktarma bağımlılıklarını inceleyin.
 - Kullanılamayan çıktılar için seçili yöneticinin koşullarını okuyun.
@@ -690,6 +694,7 @@ DMM paketini asıl katkıların yerine etkinleştirin.
 - **Model Kitaplığı** , yeniden kullanılabilir model keşfini arşiv incelemesinden ayrı tutar.
 - Yapılandırılmış konumları tarayın, mevcut önizlemeyi ve meta verileri inceleyin, ardından **Yeni Öğe Oluştur içinde kullan** çözümlenen modeli yönlendirmeli oluşturma iş akışına aktarmak için.
 
+- **Aynala** ve **Yerel** ile yansı kataloğu ve kendi model klasörleriniz arasında geçiş yapılır. **Kaynaklar** geçerli görünümün katalog ayarlarını veya klasörlerini gösterir; **Filtreler** lisans, oluşturucu, biçim ve sütun filtreleri ekler. Her iki panel de gizlenebilir.
 - Kaynak seçmeden önce filtreleri ve önizlemeyi kullanın; kütüphane, gönderilen bir varlığı sessizce üzerine yazmaz.
 - İndirme veya içe aktarma gerektiren modeller, Yeni Öğe **Oluştur** Model adımını açmadan önce çözümlenir.
 - Yerleştirme, malzeme incelemesi, çıktı planlaması ve arşivi değiştiren herhangi bir karar Yeni Öğe **Oluştur**'de kalır.
@@ -1691,4 +1696,4 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `457e36b04171`
+CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
