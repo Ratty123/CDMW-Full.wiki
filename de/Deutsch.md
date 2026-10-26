@@ -471,7 +471,8 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 - Farbstoffe für importierte Modelle sind anfangs deaktiviert.
 
 > [!NOTE]
-> Weiche Transparenz und gemalte Ausschnitte benötigen unterschiedliche Shader; überlappende transparente Flächen und nicht unterstützte Transmission können im Spiel anders aussehen.
+> - Weiche Transparenz und gemalte Ausschnitte benötigen unterschiedliche Shader; überlappende transparente Flächen und nicht unterstützte Transmission können im Spiel anders aussehen.
+> - Das Spiel zeigt auf transluzenten Teilen kein **Leuchten**.
 
 1. Beachte die Materialwarnungen im Plan.
 
@@ -596,6 +597,8 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 - Mesh-Partikel behalten ihre Geometrie.
 - Bandspuren und bewegte Emitterpfade werden nicht vollständig simuliert.
 - Vom Träger erzeugte Partikel bleiben aus, wenn dessen Spawn-Anzahl null ist.
+- Partikel mit unendlicher Lebensdauer, etwa die Flamme in Torch 4, bleiben in der Vorschau dort, wo ihre festgelegte Lebensdauer endet, und spielen ihre Animation weiter ab; wie das Spiel sie danach bewegt, ist nicht entschlüsselt.
+- Schleife, standardmäßig aktiv, spielt einmalige Effekte erneut ab.
 
 <a id="new_item_studio-6"></a>
 
@@ -746,7 +749,7 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - [Haarwerkzeuge (Experimentell)](#mesh_editor-7)
 - [Rig und Gewichte](#mesh_editor-8)
 - [Formänderung und Anpassung](#mesh_editor-9)
-- [Beenden Sie die Netzbearbeitung](#mesh_editor-10)
+- [Mesh-Bearbeitung abschließen](#mesh_editor-10)
 - [Entwürfe](#mesh_editor-11)
 - [Mesh-Datei exportieren](#mesh_editor-12)
 - [Build-Mod](#mesh_editor-13)
@@ -767,7 +770,7 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - Wählen Sie „**Im Mesh-Editor öffnen**“ für ein unterstütztes PAC, PAM oder PAMLOD. Die importierte Geometrie verwendet die verfügbare Route **Free Edit**.
 - Nutzen Sie Auswahl, Transformationen, Pinsel, Topologie, Bereinigung, **Normalen**, UVs, Ebenen und Morph & Refit, soweit aktiviert. Jedes deaktivierte Bedienelement erklärt seine Einschränkung.
 - **Exact Game Asset** behält geschützte Quelldatensätze bei. **Free Edit** ermöglicht unterstützte Geometrieänderungen für eine neue validierte **Ausgabe**.
-- **Ausgabe**, neben „**Beenden Sie die Netzbearbeitung**“ und oben in Werkzeuge, zeigt den Weg, dem der Abschluss folgt. Öffnen Sie sie, um zwischen Exact und **Free Edit** zu wechseln, einen Paketordner für **Free Edit** zu wählen oder ein Paket in CDMW zu öffnen.
+- **Ausgabe**, neben „Beenden Sie die Netzbearbeitung“ und oben in Werkzeuge, zeigt den Weg, dem der Abschluss folgt. Öffnen Sie sie, um zwischen Exact und **Free Edit** zu wechseln, einen Paketordner für **Free Edit** zu wählen oder ein Paket in CDMW zu öffnen.
 - Bearbeitungen und Rückgängig/Wiederholen bleiben in einer isolierten Sitzung, bis **Finish Edit Mesh** das Ergebnis validiert und veröffentlicht. Führen Sie die Validierung erneut durch, bevor Sie die geänderte Revision exportieren.
 
 1. Mit **Orbit** navigieren Sie ohne Bearbeitung: Ziehen mit der rechten Maustaste dreht die **Ansicht**, mit der mittleren verschiebt sie; das Mausrad zoomt.
@@ -780,7 +783,29 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 
 ### Teile
 
-- **Ansicht** verbirgt Geometrie nur in der Vorschau; **Mod** oder **Einschliessen** steuern die Aufnahme in die **Ausgabe**.
+1. Öffne **Teile**, um **Farben pro Teil** und **Inselfarben** über beiden Listen zu finden.
+
+- Diese Optionen stehen auch unter Ansichtsfenster > Anzeige und außerhalb von Formänderung und **Anpassung** zur Verfügung.
+- Passende Farbfelder kennzeichnen **Teile** und Inseln; schalte die aktive Farboption aus, um zur normalen Darstellung zurückzukehren.
+
+- **Inselfarben** gilt in der Bearbeitungsansicht und lässt Auswahl, ausstehende Anpassungen, Texturen und Exporte unverändert.
+- Neue lokale Geometrie bleibt grau, bis ihre Inseldaten aktualisiert werden.
+
+- **Teile bei Hover öffnen** steht unter den Farboptionen in **Teile** und ist standardmäßig aus.
+- Aktiviere die Option, um die Liste beim Überfahren einer sichtbaren Oberfläche zu öffnen; gespeicherte **Einstellungen** bleiben erhalten.
+
+1. Offene Listen markieren weiterhin passende Namen und scrollen sie ins Bild.
+
+- Der gewählte Tab **Teile** oder **Netzinseln**, die Auswahl und ausstehende Anpassungen bleiben erhalten.
+
+- Bewege den Mauszeiger über einen Inselnamen in **Netzinseln** oder Formänderung und **Anpassung** > Mesh-Inseln auswählen, um nur diese Insel im Ansichtsfenster hervorzuheben.
+- Bewege den Zeiger über eine sichtbare Insel im Ansichtsfenster, um ihren Namen in den offenen Listen hervorzuheben und ins Bild zu scrollen.
+
+1. Beim Verlassen verschwindet die Markierung.
+
+- Auswahl und ausstehende Anpassungen bleiben unverändert; ausgeblendete Geometrie bleibt ausgeblendet.
+
+- **Ansicht** verbirgt Geometrie nur in der Vorschau; **Mod** oder Einschliessen steuern die Aufnahme in die **Ausgabe**.
 
 1. Prüfe das vorbereitete Ergebnis mit **Ausgabevorschau**.
 
@@ -829,6 +854,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 - **Teile** kann bei der Materialbearbeitung eingeklappt bleiben.
 - **Netzinseln** beginnt eingeklappt in **Teile**.
 - Unterstützte Optionen hängen vom erfassten Quellshader und den Materialabhängigkeiten ab.
+
+> **ℹ️ Info**
+>
+> Das Spiel zeigt auf transluzenten Teilen kein **Leuchten**.
 
 1. **Apply** merkt die Änderung vor; **Restore** und **Undo/Redo** stellen frühere **Einstellungen** wieder her.
 
@@ -901,7 +930,7 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 >
 > Die Haarwerkzeuge für Kliff, Damiane und Oongka sind experimentell.
 
-**Erstellen** beginnt auf einer leeren Kopfhaut zur Anpassung; **Bearbeiten** lädt eine vorhandene Frisur.
+**Erstellen** beginnt auf einer leeren Kopfhaut zur **Anpassung**; **Bearbeiten** lädt eine vorhandene Frisur.
 
 > **⚠️ Warnung**
 >
@@ -932,11 +961,6 @@ Die Implementierung bleibt erhalten.
 
 ### Formänderung und Anpassung
 
-1. **Teile** bei Hover öffnen steht neben **Farben pro Teil** unter Formänderung und Anpassung und öffnet die Teileliste, wenn Sie auf eine sichtbare Oberfläche zeigen.
-1. Deaktivieren Sie die Option, damit geschlossene Bereiche geschlossen bleiben; offene Listen markieren weiterhin passende Namen und machen sie sichtbar.
-
-- Auswahl und ausstehende Anpassungen bleiben unverändert.
-
 1. Beginne bei einem vorhandenen Gegenstand mit **Original ändern**.
 1. Lade oder bestimme das Körpermodell als Treiber, lade die Kleidungsstücke, wähle deren **Teile** und binde sie.
 1. Prüfe die Passform an Bündchen, Achseln, Gürteln und schmalen Verzierungen.
@@ -944,23 +968,47 @@ Die Implementierung bleibt erhalten.
 
 - Refit verändert Geometrie, nicht Skelett oder Animation.
 
-- Alle aktivierten Kleidungsstücke anpassen beginnt bei neuen Einrichtungen mit 100 % Straffheit und behält ausdrücklich gewählte **Einstellungen** für **Teile** und Mesh-Inseln bei.
+- **Alle aktivierten Kleidungsstücke anpassen** beginnt bei neuen Einrichtungen mit 100 % Straffheit und behält ausdrücklich gewählte **Einstellungen** für **Teile** und Mesh-Inseln bei.
 - Stofflagen bleiben getrennt; erkannte feste Accessoires und befestigte Schleifen behalten ihre Form.
 
 1. Verwende Starre Komponente für nicht erkannte harte Details.
 
 > [!NOTE]
 > - Materialnamen allein bestimmen keine Steifigkeit.
-> - Ausgeschlossene Flächen beeinflussen die Anpassung nicht.
+> - Ausgeschlossene Flächen beeinflussen die **Anpassung** nicht.
 
 1. **Zurücksetzen** verwirft die Vorschau; **Backen** übernimmt sie.
+
+- Bei Kleidungsstücken aus dem Spielarchiv verwendet die **Anpassung** zusätzlich den Körper, für den sie gemacht wurden; er wird über ihr Skelett gefunden.
+- Dieser Körper wird auf den aktuellen übertragen, und der Unterschied wird auf alle Lagen gemeinsam angewendet, sodass lockerer Faltenwurf, Lagenreihenfolge und starre **Teile** erhalten bleiben.
+- Das Panel nennt den verwendeten Körper.
+
+1. Schalten Sie „**Ursprungskörper verwenden**“ aus, um nur an den aktuellen Körper anzupassen.
+
+> [!NOTE]
+> Solange der Ursprungskörper verwendet wird, ändert die Straffheit nicht, wie eng der Stoff dem Körper folgt.
+
+- Viele Outfits lassen Platz für darunter getragene Kleidung. „Zur Haut ziehen“ schließt bei Verwendung des Ursprungskörpers diesen Anteil der eigenen Lücke des Outfits zum Körper, bis hinunter zum eingestellten Abstand.
+- Darüberliegende Lagen rücken mit, und Stoff, der deutlich vom Körper absteht, behält seinen Faltenwurf.
+- Bei 0 %, der Voreinstellung, bleibt das Outfit wie gemacht.
+
+> [!NOTE]
+> Kann die **Anpassung** den Ursprungskörper nicht verwenden, nennt eine Zeile unter „**Alle aktivierten Kleidungsstücke anpassen**“ den Grund; diese **Anpassung** hat dann nur den aktuellen Körper verwendet.
+
+- Diese **Anpassung** gibt Stoff nahe der Haut außerdem die Skin-Gewichte des aktuellen Körpers, sodass er sich mit diesem Körper bewegt statt mit dem, für den er gemacht wurde.
+
+> [!NOTE]
+> - Stoff, der frei von der Haut hängen soll, etwa ein Umhang neben dem Arm, behält seine eigenen Gewichte, und jedes starre oder kleine geschlossene Teil erhält einen einzigen Satz und verbiegt sich daher nicht.
+> - **Teile**, deren Spieldatei keine neuen Gewichte speichern kann, behalten ihre eigenen, und die **Anpassung** nennt sie.
+
+1. Schalten Sie „**Gewichte vom Körper übernehmen**“ aus, um die Gewichte des Outfits zu behalten.
 
 - Bei voller Straffheit folgt der Stoff um die Taille den Körperkonturen, und flexible Gürtel passen sich darüber an.
 - Stelle Dolche und andere harte **Teile** auf Starre Komponente, damit sie ihrer angepassten Unterlage folgen, ohne sich zu verbiegen.
 
 - Umgeschlagene Ränder behalten ihre ursprüngliche Breite, während sich der Stoff an den Körper und andere Schichten anpasst.
 - Passende Materialnähte bleiben verbunden.
-- Prüfe vor „**Backen**“ alle Seiten; widersprüchliche Fixierungen können eine sichere Anpassung verhindern.
+- Prüfe vor „**Backen**“ alle Seiten; widersprüchliche Fixierungen können eine sichere **Anpassung** verhindern.
 
 Die Neuanpassung erhält weiche Schattierung über Textur- und Materialnähte hinweg, ohne absichtlich harte Kanten abzurunden.
 
@@ -976,9 +1024,9 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 1. Prüfen Sie vor **Bake** Manschetten, Achseln, Gürtel und feine Verzierungen; komplexe Falten können weiterhin manuelle Korrekturen erfordern.
 
-- Machen Sie eine schlechte Übernahme rückgängig oder laden Sie vor einer erneuten Anpassung die Originalmeshes.
+- Machen Sie eine schlechte Übernahme rückgängig oder laden Sie vor einer erneuten **Anpassung** die Originalmeshes.
 
-1. Beim Anpassen und Entfernen von Teilen ist folgende Reihenfolge zuverlässig: anpassen, prüfen, **Backen**, **Beenden Sie die Netzbearbeitung**, dann **Start next edit pass**.
+1. Beim Anpassen und Entfernen von Teilen ist folgende Reihenfolge zuverlässig: anpassen, prüfen, **Backen**, Beenden Sie die Netzbearbeitung, dann **Start next edit pass**.
 
 - Schließe unerwünschte **Teile** im nächsten Durchlauf aus und baue die **Mod**.
 
@@ -989,13 +1037,13 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 <a id="mesh_editor-10"></a>
 
-### Beenden Sie die Netzbearbeitung
+### Mesh-Bearbeitung abschließen
 
 > [!IMPORTANT]
 > - **Finish** übernimmt eine geprüfte Revision in CDMW.
 > - Es schreibt keinen **Mod-Ordner**, installiert kein Overlay und garantiert keinen gespeicherten, wiederherstellbaren Entwurf.
 > - **Build-Mod** kann diese Prüfung verwenden, bis eine weitere Bearbeitung die Revision ändert.
-> - **Kostenlose Bearbeitung** verwendet einen eigenen Paketexport.
+> - Kostenlose Bearbeitung verwendet einen eigenen Paketexport.
 
 - **Resume current edit** setzt die übernommene Arbeitssitzung mit der Originalquelle als Referenz fort.
 
@@ -1134,7 +1182,7 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 
 #### DDS ohne Hochskalierung neu erstellen
 
-1. Eingestellt **Original-DDS-Stamm**, **PNG-Stamm**, und **Ausgabe-Stamm**. Der mitgelieferte native DDS-Helfer wird automatisch ausgewählt.
+1. Festlegen **Original-DDS-Stamm**, **PNG-Stamm**, und **Ausgabe-Stamm**. Der mitgelieferte native DDS-Helfer wird automatisch ausgewählt.
 1. Backend festlegen auf **Deaktiviert**.
 1. Bearbeitete PNG-Dateien unter **PNG-Stamm** unter Verwendung übereinstimmender relativer Pfade.
 1. Verwenden Sie **Scannen**, dann **Vorschau Policy**, dann **Starten**.
@@ -1706,4 +1754,4 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

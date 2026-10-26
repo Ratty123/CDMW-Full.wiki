@@ -231,7 +231,7 @@ Solo para flujos de trabajo compatibles.
 
 ##### ¿Por qué la búsqueda no encuentra mi tema?
 
-Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas de campos o síntomas como `DDS nativo`, `Brillo`, `normales`, `archivo`, `perfil`, o `modelos listos para mod`.
+Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas de campos o síntomas como `DDS nativo`, `Brillo`, `normal`, `archivo`, `perfil`, o `modelos listos para mod`.
 
 [↑ Contenido](#contents)
 
@@ -468,7 +468,8 @@ Superposiciones instaladas elimina una instalación de CDMW seleccionada y conse
 - Los tintes de modelos importados empiezan desactivados.
 
 > [!NOTE]
-> La transparencia mezclada y los recortes pintados tienen requisitos de sombreado distintos; las superficies transparentes superpuestas y la transmisión no admitida pueden verse diferentes en el juego.
+> - La transparencia mezclada y los recortes pintados tienen requisitos de sombreado distintos; las superficies transparentes superpuestas y la transmisión no admitida pueden verse diferentes en el juego.
+> - El juego no muestra el brillo en las partes translúcidas.
 
 1. Consulta las advertencias de materiales del plan.
 
@@ -593,6 +594,8 @@ Los datos auxiliares opacos y las búsquedas en ejecución siguen siendo depende
 - Las partículas de malla conservan su geometría.
 - Las estelas de cinta y las trayectorias de emisores en movimiento no se simulan por completo.
 - Las partículas que dependen de un emisor principal no aparecen si su cantidad de generación es cero.
+- Las partículas de vida infinita, como la llama de Torch 4, permanecen en la vista previa donde termina su vida definida y siguen reproduciendo su animación; no se ha descifrado cómo las mueve el juego después.
+- Bucle, activado de forma predeterminada, vuelve a reproducir los efectos que se reproducen una sola vez.
 
 <a id="new_item_studio-6"></a>
 
@@ -741,7 +744,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 - [Parámetros de vértices](#mesh_editor-5)
 - [Perfiles de tela creados](#mesh_editor-6)
 - [Herramientas de cabello (experimentales)](#mesh_editor-7)
-- [Aparejo y pesas](#mesh_editor-8)
+- [Esqueleto y pesos](#mesh_editor-8)
 - [Deformación y ajuste](#mesh_editor-9)
 - [Finalizar edición de malla](#mesh_editor-10)
 - [Borradores](#mesh_editor-11)
@@ -776,6 +779,28 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 <a id="mesh_editor-2"></a>
 
 ### Piezas
+
+1. Abre **Piezas** para encontrar **Colores por pieza** y **Colores por isla** sobre ambas listas.
+
+- También están en Ventana gráfica > Pantalla y funcionan fuera de Deformación y ajuste.
+- Las muestras de color identifican piezas e islas; desactiva la opción de color activa para volver a la vista normal.
+
+- **Colores por isla** se aplica en la vista de edición y mantiene intactos la selección, los ajustes pendientes, las texturas y las exportaciones.
+- La nueva geometría local permanece gris hasta que se actualizan sus datos de islas.
+
+- **Abrir Piezas al pasar el cursor** está debajo de las opciones de color en **Piezas** y viene desactivado.
+- Actívalo para abrir la lista al pasar el cursor sobre una superficie visible; se conservan las preferencias guardadas.
+
+1. Las listas abiertas siguen resaltando y mostrando los nombres correspondientes y conservan la pestaña **Piezas** o **Islas de malla** elegida.
+
+- La selección y los ajustes pendientes no cambian.
+
+- Pasa el cursor sobre el nombre de una isla en **Islas de malla** o Deformación y ajuste > Elegir islas de malla para resaltar solo esa isla en la vista.
+- Pasa el cursor sobre una isla visible en la vista para resaltar y mostrar su nombre en las listas abiertas.
+
+1. Retira el cursor para quitar el resaltado.
+
+- La selección y los ajustes pendientes no cambian; la geometría oculta permanece oculta.
 
 - **Vista** oculta geometría solo en la vista previa; **Mod** o **Incluir** controlan su inclusión en la salida.
 
@@ -826,6 +851,10 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 - **Piezas** puede seguir plegado mientras editas materiales.
 - **Islas de malla** empieza plegado dentro de **Piezas**.
 - Las opciones compatibles dependen del sombreador de origen capturado y de las dependencias de materiales.
+
+> **ℹ️ Información**
+>
+> El juego no muestra el brillo en las partes translúcidas.
 
 1. **Apply** prepara la edición; **Restore** y **Undo/Redo** recuperan ajustes anteriores.
 
@@ -915,7 +944,7 @@ Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un 
 <a id="mesh_editor-8"></a>
 
 <details>
-<summary><strong>Aparejo y pesas</strong></summary>
+<summary><strong>Esqueleto y pesos</strong></summary>
 
 > **ℹ️ Información**
 >
@@ -929,11 +958,6 @@ Su implementación se conserva.
 
 ### Deformación y ajuste
 
-1. Abrir **Piezas** al pasar el cursor, junto a **Colores por pieza** en Deformación y ajuste, abre la lista de **Piezas** al pasar el cursor sobre una superficie visible.
-1. Desactívalo para mantener cerrados los paneles cerrados; las listas abiertas siguen resaltando y mostrando los nombres correspondientes.
-
-- La selección y los ajustes de encaje pendientes no cambian.
-
 1. Para un objeto existente, empieza con **Modificar original**.
 1. Carga o asigna el cuerpo controlador, carga las prendas, selecciona sus piezas y vincúlalas.
 1. Inspecciona el ajuste en puños, axilas, cinturones y adornos finos.
@@ -941,7 +965,7 @@ Su implementación se conserva.
 
 - Refit cambia la geometría, no el esqueleto ni la animación.
 
-- Ajustar todas las prendas activadas comienza las configuraciones nuevas con un 100 % de ajuste y conserva las opciones explícitas de piezas e islas de malla.
+- **Ajustar todas las prendas activadas** comienza las configuraciones nuevas con un 100 % de ajuste y conserva las opciones explícitas de piezas e islas de malla.
 - Las capas de tela permanecen separadas; los accesorios sólidos reconocidos y los lazos unidos conservan su forma.
 
 1. Usa Componente rígido para los detalles duros no reconocidos.
@@ -951,6 +975,31 @@ Su implementación se conserva.
 > - Las superficies excluidas no afectan al ajuste.
 
 1. **Restablecer** descarta la vista previa; **Hornear** la conserva.
+
+- En las prendas cargadas desde el archivo del juego, el ajuste también usa el cuerpo para el que se crearon, encontrado por su esqueleto.
+- Lleva ese cuerpo al actual y aplica la diferencia a todas las capas a la vez, así se conservan las caídas sueltas, el orden de las capas y las piezas rígidas.
+- El panel indica qué cuerpo se ha usado.
+
+1. Desactiva «**Usar el cuerpo original**» para ajustar solo al cuerpo actual.
+
+> [!NOTE]
+> Mientras se usa el cuerpo original, el ajuste no cambia cuánto se ciñe la tela al cuerpo.
+
+- Muchos conjuntos dejan espacio para la ropa que se lleva debajo.
+- Acercar a la piel cierra esa parte del hueco propio del conjunto hasta el cuerpo, hasta la holgura, mientras se usa el cuerpo original.
+- Las capas superiores se acercan con él y la tela que cuelga bien separada del cuerpo conserva su caída.
+- Con 0 %, el valor predeterminado, el conjunto queda como se creó.
+
+> [!NOTE]
+> Si el ajuste no puede usar el cuerpo original, una línea bajo **Ajustar todas las prendas activadas** indica el motivo; ese ajuste usó solo el cuerpo actual.
+
+- Ese ajuste también da a la tela cercana a la piel los pesos de deformación del cuerpo actual, para que se mueva con este cuerpo y no con aquel para el que se creó.
+
+> [!NOTE]
+> - La tela hecha para colgar separada de la piel, como una capa junto al brazo, conserva sus propios pesos, y cada pieza rígida o pequeña y cerrada recibe un solo conjunto, así que no se dobla.
+> - Las partes cuyo archivo del juego no puede guardar pesos nuevos conservan los suyos, y el ajuste indica cuáles.
+
+1. Desactiva «**Tomar los pesos del cuerpo**» para conservar los pesos del conjunto.
 
 - Con el ajuste al máximo, la tela de la cintura sigue el contorno del cuerpo y los cinturones flexibles se ajustan sobre ella.
 - Configura las dagas y otras piezas duras como Componente rígido para que sigan la superficie ajustada que las sostiene sin doblarse.
@@ -1613,7 +1662,7 @@ La instalación física es una acción avanzada independiente.
 - Los perfiles no guardan archivos abiertos, documentos activos ni sesiones de proyecto por pestaña.
 - **Exportar diagnóstico** incluye la misma carga útil del perfil más registros, resúmenes de caché, análisis de cadena, contexto de falla cuando esté disponible, un resumen de problemas listo para pegar, README, licencia y avisos de terceros. Los informes permanecen locales hasta que los exportes y los compartas.
 
-**Configuración** contiene cinco páginas en la lista de la izquierda: **Configuracion inicial**, **General**, **Rutas**, **Rendimiento**, y **Apariencia**.
+**Configuración** contiene cinco páginas en la lista de la izquierda: **Configuración inicial**, **General**, **Rutas**, **Rendimiento**, y **Apariencia**.
 
 - **Configuración / Preparación** contiene la inicialización del espacio de trabajo, la detección de herramientas externas y el estado de los asistentes de creación de recursos.
 - **Configuración / General** reúne la carga automática de archivos, la preferencia de caché, la restauración de la última pestaña, las confirmaciones de limpieza, el contexto de diagnóstico, el registro detallado del Explorador de archivos y la importación o exportación directa de perfiles. Los filtros de archivo se inician sin restricciones al abrir la aplicación.
@@ -1703,4 +1752,4 @@ Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

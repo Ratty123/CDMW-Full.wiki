@@ -198,7 +198,7 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 
 1. Zacznij od widocznego koloru, interfejsu użytkownika lub tekstur emisyjnych.
 
-- Normalne, maski upakowane, wektory, mapy wysokości i mapy przemieszczeń powinny zazwyczaj zachować priorytet, chyba że znasz rodzinę.
+- **Normalne**, maski upakowane, wektory, mapy wysokości i mapy przemieszczeń powinny zazwyczaj zachować priorytet, chyba że znasz rodzinę.
 
 ##### Kiedy powinienem używać narzędzia Zastępowanie tekstur?
 
@@ -468,7 +468,8 @@ Zainstalowane nakładki usuwa wybraną instalację CDMW, zachowując pozostałe.
 - Barwniki importowanych modeli są początkowo wyłączone.
 
 > [!NOTE]
-> Płynna przezroczystość i malowane wycięcia mają różne wymagania shaderów; nakładające się przezroczyste powierzchnie i nieobsługiwana transmisja mogą wyglądać inaczej w grze.
+> - Płynna przezroczystość i malowane wycięcia mają różne wymagania shaderów; nakładające się przezroczyste powierzchnie i nieobsługiwana transmisja mogą wyglądać inaczej w grze.
+> - Gra nie wyświetla poświaty na półprzezroczystych częściach.
 
 1. Sprawdź ostrzeżenia materiałów w planie.
 
@@ -593,6 +594,8 @@ Nieprzejrzyste dane pomocnicze i wyszukiwanie w czasie działania pozostają zal
 - Cząsteczki siatkowe zachowują swoją geometrię.
 - Smugi wstęgowe i ścieżki poruszających się emiterów nie są w pełni symulowane.
 - Cząstki zależne od emitera nadrzędnego nie powstają, gdy jego liczba generowanych cząstek wynosi zero.
+- Cząstki o nieskończonym czasie życia, takie jak płomień w Torch 4, pozostają w podglądzie tam, gdzie kończy się ich określony czas życia, i nadal odtwarzają swoją animację; sposób, w jaki gra porusza je później, nie został odczytany.
+- Pętla, domyślnie włączone, ponownie odtwarza efekty odtwarzane jednorazowo.
 
 <a id="new_item_studio-6"></a>
 
@@ -740,7 +743,7 @@ Włącz pakiet DMM zamiast jego oryginalnych składników.
 - [Parametry wierzchołków](#mesh_editor-5)
 - [Utworzone profile tkaniny](#mesh_editor-6)
 - [Narzędzia do włosów (eksperymentalne)](#mesh_editor-7)
-- [Zestaw i obciążniki](#mesh_editor-8)
+- [Szkielet i wagi](#mesh_editor-8)
 - [Morfowanie i dopasowanie](#mesh_editor-9)
 - [Zakończ edycję siatki](#mesh_editor-10)
 - [Szkice](#mesh_editor-11)
@@ -775,6 +778,28 @@ Włącz pakiet DMM zamiast jego oryginalnych składników.
 <a id="mesh_editor-2"></a>
 
 ### Części
+
+1. Otwórz **Części**, aby znaleźć **Kolory części** i **Kolory wysp** nad obiema listami.
+
+- Opcje te są też dostępne w Rzutnia > Wyświetlacz i działają poza Morfowanie i dopasowanie.
+- Odpowiadające im próbki kolorów identyfikują części i wyspy; wyłącz aktywną opcję kolorów, aby wrócić do normalnego widoku.
+
+- **Kolory wysp** działa w widoku edycji i nie zmienia zaznaczenia, oczekujących zmian dopasowania, tekstur ani eksportów.
+- Nowa lokalna geometria pozostaje szara do czasu aktualizacji danych wysp.
+
+- **Otwieraj Części po najechaniu** znajduje się pod opcjami kolorów w **Części** i jest domyślnie wyłączone.
+- Włącz tę opcję, aby otwierać listę po najechaniu na widoczną powierzchnię; zapisane ustawienia są zachowywane.
+
+1. Otwarte listy nadal podświetlają i pokazują pasujące nazwy, zachowując wybraną kartę **Części** lub **Wyspy siatkowe**.
+
+- Zaznaczenie i oczekujące ustawienia dopasowania nie zmieniają się.
+
+- Najedź na nazwę wyspy w **Wyspy siatkowe** lub Morfowanie i dopasowanie > Wybierz wyspy siatki, aby podświetlić tylko tę wyspę w widoku.
+- Najedź na widoczną wyspę w widoku, aby podświetlić i pokazać jej nazwę na otwartych listach.
+
+1. Odsuń wskaźnik, aby usunąć podświetlenie.
+
+- Zaznaczenie i oczekujące ustawienia dopasowania nie zmieniają się; ukryta geometria pozostaje ukryta.
 
 - **Zobacz** ukrywa geometrię tylko w podglądzie; **Mod** lub **Uwzględnij** sterują uwzględnianiem w wyniku.
 
@@ -825,6 +850,10 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 - **Części** może pozostać zwinięte podczas edycji materiałów.
 - **Wyspy siatkowe** początkowo jest zwinięte w **Części**.
 - Obsługiwane opcje zależą od przechwyconego shadera źródłowego i zależności materiałów.
+
+> **ℹ️ Informacje**
+>
+> Gra nie wyświetla poświaty na półprzezroczystych częściach.
 
 1. **Apply** przygotowuje edycję; **Restore** i **Undo/Redo** przywracają wcześniejsze ustawienia.
 
@@ -914,7 +943,7 @@ Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje i
 <a id="mesh_editor-8"></a>
 
 <details>
-<summary><strong>Zestaw i obciążniki</strong></summary>
+<summary><strong>Szkielet i wagi</strong></summary>
 
 > **ℹ️ Informacje**
 >
@@ -928,19 +957,14 @@ Jego implementacja została zachowana.
 
 ### Morfowanie i dopasowanie
 
-1. Otwieraj **Części** po najechaniu, obok **Kolory części** w Morfowanie i dopasowanie, otwiera listę części po najechaniu na widoczną powierzchnię.
-1. Wyłącz tę opcję, aby zamknięte panele pozostały zamknięte; otwarte listy nadal wyróżniają i odsłaniają pasujące nazwy.
-
-- Zaznaczenie i oczekujące zmiany dopasowania pozostają bez zmian.
-
 1. Dla istniejącego przedmiotu zacznij od **Zmodyfikuj oryginał**.
 1. Wczytaj lub przypisz ciało sterujące, wczytaj ubrania, wybierz ich części i powiąż je.
 1. Sprawdź dopasowanie przy mankietach, pachach, paskach i cienkich ozdobach.
-1. **Zresetuj** odrzuca podgląd; **Piec** go utrwala.
+1. **Zresetuj** odrzuca podgląd; Piec go utrwala.
 
 - Refit zmienia geometrię, a nie szkielet ani animację.
 
-- **Dopasuj** wszystkie włączone ubrania rozpoczyna nowe konfiguracje ze ścisłością 100% i zachowuje jawne ustawienia części oraz wysp siatki.
+- **Dopasuj wszystkie włączone ubrania** rozpoczyna nowe konfiguracje ze ścisłością 100% i zachowuje jawne ustawienia części oraz wysp siatki.
 - Warstwy tkaniny pozostają rozdzielone; rozpoznane lite akcesoria i przymocowane kokardy zachowują kształt.
 
 1. Dla nierozpoznanych twardych detali użyj trybu Element sztywny.
@@ -949,14 +973,39 @@ Jego implementacja została zachowana.
 > - Same nazwy materiałów nie określają sztywności.
 > - Wykluczone powierzchnie nie wpływają na dopasowanie.
 
-1. **Zresetuj** odrzuca podgląd; **Piec** go zachowuje.
+1. **Zresetuj** odrzuca podgląd; Piec go zachowuje.
+
+- W przypadku ubrań wczytanych z archiwum gry dopasowanie używa też ciała, dla którego je stworzono, znalezionego po ich szkielecie.
+- Przenosi to ciało na bieżące i stosuje różnicę do wszystkich warstw naraz, dzięki czemu zachowane zostają luźne drapowania, kolejność warstw i elementy sztywne.
+- Panel podaje użyte ciało.
+
+1. Wyłącz „**Użyj ciała źródłowego**”, aby dopasować tylko do bieżącego ciała.
+
+> [!NOTE]
+> Gdy używane jest ciało źródłowe, ścisłość nie zmienia tego, jak blisko tkanina przylega do ciała.
+
+- Wiele strojów zostawia miejsce na ubrania noszone pod spodem.
+- Dociągnięcie do skóry zamyka taką część własnej przerwy stroju do ciała, aż do prześwitu, gdy używane jest ciało źródłowe.
+- Warstwy na wierzchu przesuwają się razem z nią, a tkanina zwisająca wyraźnie z dala od ciała zachowuje swoje drapowanie.
+- Przy 0%, wartości domyślnej, strój pozostaje taki, jak go wykonano.
+
+> [!NOTE]
+> Jeśli dopasowanie nie może użyć ciała źródłowego, wiersz pod **Dopasuj wszystkie włączone ubrania** podaje powód; to dopasowanie użyło wtedy tylko bieżącego ciała.
+
+- To dopasowanie nadaje też materiałowi blisko skóry wagi skórowania bieżącego ciała, dzięki czemu porusza się on z tym ciałem, a nie z tym, dla którego powstał.
+
+> [!NOTE]
+> - Materiał zaprojektowany, by zwisać swobodnie, jak peleryna obok ramienia, zachowuje własne wagi, a każdy element sztywny lub mały zamknięty element dostaje jeden zestaw wag, więc się nie wygina.
+> - **Części**, których plik gry nie może przechować nowych wag, zachowują własne, a dopasowanie podaje, które to są.
+
+1. Wyłącz „**Przejmij wagi z ciała**”, aby zachować wagi stroju.
 
 - Przy maksymalnym dopasowaniu tkanina wokół pasa podąża za konturem ciała, a elastyczne pasy dopasowują się do niej od zewnątrz.
 - Ustaw sztylety i inne twarde części w trybie Element sztywny, aby podążały za dopasowanym podłożem bez wyginania.
 
 - Zawinięte krawędzie zachowują pierwotną szerokość, gdy tkanina dopasowuje się do ciała i innych warstw.
 - Pasujące szwy między materiałami pozostają połączone.
-- Sprawdź wszystkie strony przed użyciem opcji **Piec**; sprzeczne przypięcia mogą uniemożliwić bezpieczne dopasowanie.
+- Sprawdź wszystkie strony przed użyciem opcji Piec; sprzeczne przypięcia mogą uniemożliwić bezpieczne dopasowanie.
 
 Dopasowywanie zachowuje gładkie cieniowanie na szwach tekstur i materiałów bez zaokrąglania celowo ostrych krawędzi.
 
@@ -974,7 +1023,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 
 - Cofnij nieudane zatwierdzenie lub wczytaj oryginalne siatki przed ponownym dopasowaniem.
 
-1. Przy dopasowywaniu i usuwaniu części niezawodna kolejność to dopasowanie, sprawdzenie, **Piec**, **Zakończ edycję siatki**, a następnie **Start next edit pass**.
+1. Przy dopasowywaniu i usuwaniu części niezawodna kolejność to dopasowanie, sprawdzenie, Piec, **Zakończ edycję siatki**, a następnie **Start next edit pass**.
 
 - Wyklucz niechciane części w tym kolejnym przebiegu i zbuduj mod.
 
@@ -991,7 +1040,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 > - **Finish** przyjmuje jedną zweryfikowaną rewizję do CDMW.
 > - Nie zapisuje folderu moda, nie instaluje nakładki ani nie gwarantuje zapisania odzyskiwalnego szkicu.
 > - **Zbuduj mod** może ponownie używać tej weryfikacji, dopóki kolejna edycja nie zmieni rewizji.
-> - **Edycja bezpłatna** korzysta z osobnej ścieżki eksportu pakietu.
+> - Edycja bezpłatna korzysta z osobnej ścieżki eksportu pakietu.
 
 - **Resume current edit** kontynuuje zaakceptowaną sesję roboczą z oryginalnym źródłem jako odniesieniem.
 
@@ -1130,7 +1179,7 @@ Mesh Editor używa wybranego języka interfejsu.
 
 #### Odbuduj DDS bez skalowania
 
-1. Zestaw **Katalog główny oryginalnych DDS**, **Katalog główny PNG**, i **Katalog główny wyjścia**. Dołączony natywny moduł pomocniczy DDS jest wybierany automatycznie.
+1. Ustaw **Katalog główny oryginalnych DDS**, **Katalog główny PNG**, i **Katalog główny wyjścia**. Dołączony natywny moduł pomocniczy DDS jest wybierany automatycznie.
 1. Ustaw backend na **Wyłączone**.
 1. Umieść edytowane pliki PNG pod **Katalog główny PNG** przy użyciu pasujących ścieżek względnych.
 1. Użyj **Skanuj**, następnie **Podgląd zasad**, następnie **Zacznij**.
@@ -1701,4 +1750,4 @@ Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

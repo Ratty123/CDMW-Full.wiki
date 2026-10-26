@@ -468,7 +468,8 @@ Installed overlays removes a selected CDMW install while preserving the others.
 - Imported-model dyes start disabled.
 
 > [!NOTE]
-> Blended transparency and painted cutouts have different shader requirements; overlapping transparent surfaces and unsupported transmission can differ from the game.
+> - Blended transparency and painted cutouts have different shader requirements; overlapping transparent surfaces and unsupported transmission can differ from the game.
+> - The game does not draw glow on translucent parts.
 
 1. Inspect the plan's material warnings.
 
@@ -593,6 +594,8 @@ Opaque auxiliary payloads and runtime lookups remain source dependencies.
 - Mesh particles retain their geometry.
 - Ribbon trails and moving emitter paths are not fully simulated.
 - Parent-driven particles stay off when their carrier's spawn count is zero.
+- Particles with infinite life, such as the flame in Torch 4, stay in the preview where their authored life ends and keep playing their animation; how the game moves them after that is not decoded.
+- Loop, on by default, replays effects that play once.
 
 <a id="new_item_studio-6"></a>
 
@@ -776,6 +779,28 @@ Enable the DMM package in place of its original contributions.
 
 ### Parts
 
+1. Open **Parts** to find **Part colors** and **Island colors** above either list.
+
+- These options also appear under Viewport > Display and work outside Morph & Refit.
+- Matching swatches identify parts and islands; turn the active color option off to return to the normal display.
+
+- **Island colors** applies in **Edit** view and keeps selection, pending fitting edits, textures and exports unchanged.
+- New local geometry stays gray until its island data updates.
+
+- **Open Parts on hover** is below the color options in **Parts** and is off by default.
+- Enable it to open the list when hovering a visible surface; saved choices are retained.
+
+1. Open lists still highlight and reveal matching names while keeping the chosen **Parts** or **Mesh islands** tab.
+
+- Selection and pending fitting edits stay unchanged.
+
+- Hover an island name in **Mesh islands** or Morph & Refit > Choose mesh islands to highlight only that island in the viewport.
+- Hover a visible island in the viewport to highlight and reveal its name in the open lists.
+
+1. Move away to clear the highlight.
+
+- Selection and pending fitting edits stay unchanged; hidden geometry stays hidden.
+
 - **View** hides geometry only in the viewport; **Mod** or **Include** controls output inclusion.
 
 1. Use **Output Preview** to inspect the prepared result.
@@ -825,6 +850,10 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 - **Parts** can remain collapsed while editing materials.
 - **Mesh islands** starts collapsed inside **Parts**.
 - Supported choices depend on the captured source shader and material dependencies.
+
+> **ℹ️ Info**
+>
+> The game does not draw glow on translucent parts.
 
 1. **Apply** stages the edit; **Restore** and **Undo/Redo** recover earlier settings.
 
@@ -928,11 +957,6 @@ Its implementation is retained.
 
 ### Morph & Refit
 
-1. Open **Parts** on hover, beside **Part colors** in Morph & Refit, opens the **Parts** list when you hover a visible surface.
-1. Turn it off to keep closed panels closed; open lists still highlight and reveal matching names.
-
-- Selection and pending fitting edits stay unchanged.
-
 1. For an existing item, start with **Modify Original**.
 1. Load or assign the body driver, load the garments, select their parts and bind them.
 1. Inspect the fit at cuffs, underarms, belts and thin trim.
@@ -940,7 +964,7 @@ Its implementation is retained.
 
 - Refit changes geometry, not the skeleton or animation.
 
-- **Fit** all enabled garments starts fresh setups at 100% Tightness and retains explicit Part and mesh-island choices.
+- **Fit all enabled garments** starts fresh setups at 100% Tightness and retains explicit Part and mesh-island choices.
 - Cloth layers stay separate; recognized solid accessories and attached bows keep their shape.
 
 1. Use Rigid component for unrecognized hard details.
@@ -950,6 +974,31 @@ Its implementation is retained.
 > - Excluded surfaces do not affect fitting.
 
 1. **Reset** discards the preview; **Bake** keeps it.
+
+- For garments loaded from the game archive, **Fit** also uses the body they were made for, found from their skeleton.
+- It moves that body onto the current one and carries the difference to every layer together, so loose drapes, layer order and rigid pieces are kept.
+- The panel names the body it used.
+
+1. Turn off **Use the authored body** to fit to the current body only.
+
+> [!NOTE]
+> While the authored body is used, Tightness does not change how closely cloth follows the body.
+
+- Many outfits leave room for clothing worn underneath.
+- **Pull to skin** closes that share of the outfit's own gap to the body, down to Clearance, while the authored body is used.
+- Layers on top move in with it, and cloth hanging well clear of the body keeps its drape.
+- At 0%, the default, the outfit stays as made.
+
+> [!NOTE]
+> When **Fit** cannot use the authored body, a line under **Fit all enabled garments** says why, and that **Fit** used only the current body.
+
+- That **Fit** also gives cloth near the skin the current body's skin weights, so it moves with this body instead of the one it was made for.
+
+> [!NOTE]
+> - Cloth made to hang free of the skin, such as a cape beside the arm, keeps its own weights, and each rigid or small closed piece takes one set so it does not bend.
+> - **Parts** whose game file cannot store new weights keep their own, and **Fit** says which.
+
+1. Turn off **Take weights from the body** to keep the outfit's weights.
 
 - At full Tightness, waistcloth follows the body's changing contour and flexible belts fit over the cloth.
 - Set daggers and other hard pieces to Rigid component so they follow their fitted support without bending.
@@ -1701,4 +1750,4 @@ Compact is the default; your saved layout choice is preserved.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

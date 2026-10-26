@@ -469,7 +469,8 @@ Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur
 - İçe aktarılan modellerde boyalar başlangıçta kapalıdır.
 
 > [!NOTE]
-> Yumuşak saydamlık ile boyanmış kesikler farklı gölgelendirici koşulları gerektirir; üst üste binen saydam yüzeyler ve desteklenmeyen ışık geçirimi oyunda farklı görünebilir.
+> - Yumuşak saydamlık ile boyanmış kesikler farklı gölgelendirici koşulları gerektirir; üst üste binen saydam yüzeyler ve desteklenmeyen ışık geçirimi oyunda farklı görünebilir.
+> - Oyun yarı saydam parçalarda parlama göstermez.
 
 1. Planın malzeme uyarılarını inceleyin.
 
@@ -594,6 +595,8 @@ Yüklü katmanlar, seçilen bir CDMW kurulumunu kaldırırken diğerlerini korur
 - Ağ parçacıkları geometrilerini korur.
 - Şerit izleri ve hareketli yayıcı yolları tam olarak simüle edilmez.
 - Ana yayıcının parçacık üretim sayısı sıfırsa ona bağlı parçacıklar da üretilmez.
+- Torch 4'teki alev gibi sonsuz ömürlü parçacıklar, önizlemede tanımlı ömürlerinin bittiği yerde kalır ve animasyonlarını oynatmaya devam eder; oyunun onları sonrasında nasıl hareket ettirdiği çözülmedi.
+- Varsayılan olarak açık olan Döngü, bir kez oynayan efektleri yeniden oynatır.
 
 <a id="new_item_studio-6"></a>
 
@@ -741,7 +744,7 @@ DMM paketini asıl katkıların yerine etkinleştirin.
 - [Köşe Parametreleri](#mesh_editor-5)
 - [Oluşturulmuş kumaş profilleri](#mesh_editor-6)
 - [Saç Araçları (Deneysel)](#mesh_editor-7)
-- [Donanım ve Ağırlıklar](#mesh_editor-8)
+- [Rig ve Ağırlıklar](#mesh_editor-8)
 - [Biçimlendirme ve uyarlama](#mesh_editor-9)
 - [Mesh Düzenlemeyi Bitir](#mesh_editor-10)
 - [Taslaklar](#mesh_editor-11)
@@ -777,11 +780,33 @@ DMM paketini asıl katkıların yerine etkinleştirin.
 
 ### Parçalar
 
+1. **Parçalar** bölümünü açarak her iki listenin üstündeki **Parça renkleri** ve **Ada renkleri** seçeneklerini bulun.
+
+- Bu seçenekler Görünüm alanı > Ekran altında da bulunur ve Biçimlendirme ve uyarlama dışında çalışır.
+- Eşleşen renk örnekleri parçaları ve adaları tanımlar; normal görünüme dönmek için etkin renk seçeneğini kapatın.
+
+- **Ada renkleri** Düzenleme görünümünde uygulanır; seçimi, uygulanmayı bekleyen uyarlamaları, dokuları ve dışa aktarmayı değiştirmez.
+- Yeni yerel geometri, ada verileri güncellenene kadar gri kalır.
+
+- **Üzerine gelince Parçalar’ı aç**, **Parçalar** içindeki renk seçeneklerinin altındadır ve varsayılan olarak kapalıdır.
+- Görünür bir yüzeyin üzerine gelindiğinde listeyi açmak için etkinleştirin; kaydedilmiş tercihler korunur.
+
+1. Açık listeler, seçili **Parçalar** veya Örgü adaları sekmesini koruyarak eşleşen adları vurgulamaya ve görünür alana kaydırmaya devam eder.
+
+- Seçim ve bekleyen uyarlama ayarları değişmez.
+
+- Örgü adaları veya Biçimlendirme ve uyarlama > Ağ adalarını seç içindeki bir ada adının üzerine gelerek görünüm alanında yalnızca o adayı vurgulayın.
+- Görünüm alanındaki görünür bir adanın üzerine gelerek açık listelerde adını vurgulayın ve görünür alana kaydırın.
+
+1. İşaretçiyi uzaklaştırınca vurgu kaybolur.
+
+- Seçim ve bekleyen uyarlama ayarları değişmez; gizli geometri gizli kalır.
+
 - **Görüntüle**, geometriyi yalnızca önizlemede gizler; **Mod** veya **Dahil et** çıktıya dahil etmeyi denetler.
 
 1. Hazırlanan sonucu **Çıktı Önizlemesi** ile inceleyin.
 
-- **Örgü adaları**, bir parça içindeki bağlantısız bileşenlerle çalışır.
+- Örgü adaları, bir parça içindeki bağlantısız bileşenlerle çalışır.
 
 > [!NOTE]
 > Desteklenmeyen düşük LOD eşlemeleri, hangi üçgenlerin kaybolacağını tahmin etmek yerine dışlamayı engeller.
@@ -824,8 +849,12 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 1. Parçaları seçip Müfettiş içindeki ayrı başlıkları altında **Parıltı**, **Translucency** veya **Gölgelendirici deneyleri** bölümünü açın.
 
 - Malzeme düzenlerken **Parçalar** kapalı kalabilir.
-- **Örgü adaları**, **Parçalar** içinde başlangıçta kapalıdır.
+- Örgü adaları, **Parçalar** içinde başlangıçta kapalıdır.
 - Desteklenen seçenekler yakalanan kaynak gölgelendiriciye ve malzeme bağımlılıklarına bağlıdır.
+
+> **ℹ️ Bilgi**
+>
+> Oyun yarı saydam parçalarda parıltı göstermez.
 
 1. **Apply** düzenlemeyi hazırlar; **Restore** ve **Undo/Redo** önceki ayarları geri getirir.
 
@@ -912,7 +941,7 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <a id="mesh_editor-8"></a>
 
 <details>
-<summary><strong>Donanım ve Ağırlıklar</strong></summary>
+<summary><strong>Rig ve Ağırlıklar</strong></summary>
 
 > **ℹ️ Bilgi**
 >
@@ -926,15 +955,10 @@ Uygulaması korunmaktadır.
 
 ### Biçimlendirme ve uyarlama
 
-1. Biçimlendirme ve uyarlama bölümünde **Parça renkleri** yanındaki Üzerine gelince **Parçalar**’ı aç seçeneği, görünür bir yüzeyin üzerine gelindiğinde **Parçalar** listesini açar.
-1. Kapalı panelleri kapalı tutmak için devre dışı bırakın; açık listeler eşleşen adları vurgulamaya ve görünür hâle getirmeye devam eder.
-
-- Seçim ve uygulanmayı bekleyen uyarlama değişiklikleri değişmez.
-
 1. Mevcut bir eşya için **Orijinali Değiştir** ile başlayın.
 1. Sürücü gövdeyi yükleyin veya atayın, giysileri yükleyin, parçalarını seçip bağlayın.
 1. Manşetlerde, koltuk altlarında, kemerlerde ve ince süslerde uyumu inceleyin.
-1. **Sıfırla** önizlemeyi bırakır; **Fırında pişirmek** sonucu korur.
+1. **Sıfırla** önizlemeyi bırakır; Fırında pişirmek sonucu korur.
 
 - Refit iskeleti veya animasyonu değil, geometriyi değiştirir.
 
@@ -947,14 +971,39 @@ Uygulaması korunmaktadır.
 > - Malzeme adları tek başına sertliği belirlemez.
 > - Hariç tutulan yüzeyler uydurmayı etkilemez.
 
-1. **Sıfırla** önizlemeyi atar; **Fırında pişirmek** korur.
+1. **Sıfırla** önizlemeyi atar; Fırında pişirmek korur.
+
+- Oyun arşivinden yüklenen giysilerde uyarlama, iskeletlerinden bulunan ve giysilerin yapıldığı vücudu da kullanır.
+- Bu vücudu mevcut vücuda taşır ve farkı tüm katmanlara birlikte uygular; böylece bol dökümler, katman sırası ve rijit parçalar korunur.
+- Panel kullanılan vücudu gösterir.
+
+1. Yalnızca mevcut vücuda uyarlamak için "**Özgün vücudu kullan**" seçeneğini kapatın.
+
+> [!NOTE]
+> Özgün vücut kullanılırken Sıkılık, kumaşın vücuda ne kadar yakın durduğunu değiştirmez.
+
+- Birçok kıyafet altına giyilen giysiler için yer bırakır.
+- Özgün vücut kullanılırken Cilde yaklaştır, kıyafetin vücuda olan kendi boşluğunun bu kadarını açıklık değerine kadar kapatır.
+- Üstteki katmanlar da birlikte yaklaşır ve vücuttan belirgin şekilde uzakta sarkan kumaş dökümünü korur.
+- Varsayılan değer olan %0'da kıyafet yapıldığı gibi kalır.
+
+> [!NOTE]
+> **Uyarlama** özgün vücudu kullanamazsa, **Etkin tüm giysileri uyarla** düğmesinin altındaki satır nedenini belirtir; bu uyarlama yalnızca mevcut vücudu kullanmıştır.
+
+- Bu uyarlama tene yakın kumaşa mevcut vücudun kaplama ağırlıklarını da verir; böylece kumaş yapıldığı vücutla değil bu vücutla birlikte hareket eder.
+
+> [!NOTE]
+> - Kolun yanındaki bir pelerin gibi tenden ayrı sarkması için yapılan kumaş kendi ağırlıklarını korur; her rijit ya da küçük kapalı parça tek bir ağırlık takımı alır, bu yüzden bükülmez.
+> - Oyun dosyası yeni ağırlıkları saklayamayan parçalar kendi ağırlıklarını korur ve uyarlama bunları belirtir.
+
+1. Kıyafetin ağırlıklarını korumak için "**Ağırlıkları vücuttan al**" seçeneğini kapatın.
 
 - Sıkılık en yüksek değerdeyken bel kumaşı vücut hatlarını izler ve esnek kemerler kumaşın üzerine oturur.
 - Hançerleri ve diğer sert parçaları Rijit bileşen olarak ayarlayın; böylece bükülmeden, oturtulmuş destek yüzeyini izlerler.
 
 - Kumaş gövdeye ve diğer katmanlara uyarlanırken kıvrılmış kenarlar özgün genişliklerini korur.
 - Malzemeler arasındaki eşleşen dikişler birleşik kalır.
-- **Fırında pişirmek** işleminden önce tüm tarafları kontrol edin; çelişen sabitlemeler güvenli bir uyarlamayı engelleyebilir.
+- Fırında pişirmek işleminden önce tüm tarafları kontrol edin; çelişen sabitlemeler güvenli bir uyarlamayı engelleyebilir.
 
 Yeniden oturtma, bilerek keskin bırakılan kenarları yuvarlamadan doku ve malzeme dikişlerinde yumuşak gölgelendirmeyi korur.
 
@@ -972,7 +1021,7 @@ Uyumsuz şekiller için hâlâ elle ağ düzenlemesi gerekebilir.
 
 - Yeniden uyarlamadan önce kötü bir **Bake** işlemini geri alın veya özgün ağları yeniden yükleyin.
 
-1. Parçaları uydurup kaldırırken güvenilir sıra şöyledir: uydur, incele, **Fırında pişirmek**, **Mesh Düzenlemeyi Bitir**, ardından **Start next edit pass**.
+1. Parçaları uydurup kaldırırken güvenilir sıra şöyledir: uydur, incele, Fırında pişirmek, **Mesh Düzenlemeyi Bitir**, ardından **Start next edit pass**.
 
 - İstenmeyen parçaları sonraki geçişte dışlayıp modu oluşturun.
 
@@ -989,7 +1038,7 @@ Uyumsuz şekiller için hâlâ elle ağ düzenlemesi gerekebilir.
 > - **Finish**, doğrulanmış bir revizyonu CDMW'ye kabul eder.
 > - **Mod klasörü** yazmaz, katman kurmaz ve kurtarılabilir bir taslağın kaydedildiğini garanti etmez.
 > - **Mod Oluştur**, başka bir düzenleme revizyonu değiştirene kadar bu doğrulamayı kullanabilir.
-> - **Ücretsiz Düzenleme** kendi paket dışa aktarma yolunu kullanır.
+> - Ücretsiz Düzenleme kendi paket dışa aktarma yolunu kullanır.
 
 - **Resume current edit**, özgün kaynağı referans alarak kabul edilen çalışma oturumunu sürdürür.
 
@@ -1696,4 +1745,4 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

@@ -231,7 +231,7 @@ Somente para fluxos de trabalho suportados.
 
 ##### Por que a pesquisa não encontra meu tópico?
 
-Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos ou sintomas como `DDS nativo`, `Brilho`, `normalmente`, `arquivo`, `perfil`, ou `modelos prontos para mod`.
+Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos ou sintomas como `DDS nativo`, `Brilho`, `normal`, `arquivo`, `perfil`, ou `modelos prontos para mod`.
 
 [↑ Conteúdo](#contents)
 
@@ -312,7 +312,7 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 
 - Após examinar, abra **Buscador de corpos e rostos**.
 
-1. Escolha **Corpos** ou **Rostos**, então **Recursos únicos** ou **Variantes de aparência**.
+1. Escolha **Corpos** ou **Faces**, então **Recursos únicos** ou **Variantes de aparência**.
 
 - Pesquise nomes, IDs ou caminhos e filtre por componente, família e estado de resolução.
 
@@ -468,7 +468,8 @@ Sobreposições instaladas remove uma instalação do CDMW selecionada e preserv
 - Tingimentos de modelos importados começam desativados.
 
 > [!NOTE]
-> Transparência suave e recortes pintados exigem sombreadores diferentes; superfícies transparentes sobrepostas e transmissão não suportada podem aparecer de outra forma no jogo.
+> - Transparência suave e recortes pintados exigem sombreadores diferentes; superfícies transparentes sobrepostas e transmissão não suportada podem aparecer de outra forma no jogo.
+> - O jogo não exibe o brilho em partes translúcidas.
 
 1. Confira os avisos de materiais do plano.
 
@@ -593,6 +594,8 @@ Dados auxiliares opacos e buscas em execução continuam sendo dependências de 
 - As partículas de malha mantêm sua geometria.
 - Rastros em fita e trajetórias de emissores em movimento não são totalmente simulados.
 - Partículas que dependem de um emissor principal não aparecem quando a quantidade de partículas geradas por ele é zero.
+- Partículas de vida infinita, como a chama de Torch 4, permanecem na visualização onde termina sua vida definida e continuam reproduzindo sua animação; não foi decifrado como o jogo as move depois disso.
+- Ciclo, ativado por padrão, reproduz novamente os efeitos que tocam uma só vez.
 
 <a id="new_item_studio-6"></a>
 
@@ -740,9 +743,9 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 - [Parâmetros de vértices](#mesh_editor-5)
 - [Perfis de tecido criados](#mesh_editor-6)
 - [Ferramentas de cabelo (experimental)](#mesh_editor-7)
-- [Plataforma e pesos](#mesh_editor-8)
+- [Esqueleto e pesos](#mesh_editor-8)
 - [Transformação e ajuste](#mesh_editor-9)
-- [Concluir Editar Malha](#mesh_editor-10)
+- [Concluir edição de malha](#mesh_editor-10)
 - [Rascunhos](#mesh_editor-11)
 - [Exportar arquivo de malha](#mesh_editor-12)
 - [Criar mod](#mesh_editor-13)
@@ -763,7 +766,7 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 - Escolha Abrir no Mesh Editor para um PAC, PAM ou PAMLOD compatível. A geometria importada usa a rota **Free Edit** disponível.
 - Use seleção, transformações, pincéis, topologia, limpeza, normais, UVs, camadas e Morph & Refit quando estiverem habilitados. Cada controle desabilitado explica sua limitação.
 - **Exact Game Asset** preserva registros de origem protegidos. **Free Edit** permite alterações de geometria suportadas para uma nova saída validada.
-- **Saída**, ao lado de **Concluir Editar Malha** e no topo de Ferramentas, mostra o caminho que a conclusão segue. Abra-a para alternar entre Exact e **Free Edit**, escolher uma pasta de pacote do **Free Edit** ou abrir um pacote no CDMW.
+- **Saída**, ao lado de Concluir **Editar** Malha e no topo de Ferramentas, mostra o caminho que a conclusão segue. Abra-a para alternar entre Exact e **Free Edit**, escolher uma pasta de pacote do **Free Edit** ou abrir um pacote no CDMW.
 - Edições e Desfazer/Refazer permanecem em sessão isolada até que **Finish Edit Mesh** valide e publique o resultado. Execute a validação novamente antes de exportar a revisão alterada.
 
 1. Use **Orbit** para navegar sem editar: arraste com o botão direito para orbitar, com o central para deslocar a vista e use a roda para ampliar ou reduzir.
@@ -775,6 +778,28 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 <a id="mesh_editor-2"></a>
 
 ### Peças
+
+1. Abra **Peças** para encontrar **Cores por peça** e **Cores por ilha** acima das duas listas.
+
+- Essas opções também ficam em Janela de visualização > Exibição e funcionam fora de Transformação e ajuste.
+- As amostras de cor identificam peças e ilhas; desative a opção de cor ativa para voltar à exibição normal.
+
+- **Cores por ilha** se aplica na visualização de edição e mantém inalterados a seleção, os ajustes pendentes, as texturas e as exportações.
+- A nova geometria local permanece cinza até que os dados das ilhas sejam atualizados.
+
+- **Abrir Peças ao passar o mouse** fica abaixo das opções de cor em **Peças** e vem desativado.
+- Ative-o para abrir a lista ao passar o mouse sobre uma superfície visível; as preferências salvas são mantidas.
+
+1. As listas abertas continuam destacando e mostrando os nomes correspondentes, mantendo a aba **Peças** ou **Ilhas de malha** escolhida.
+
+- A seleção e os ajustes pendentes não mudam.
+
+- Passe o mouse sobre o nome de uma ilha em **Ilhas de malha** ou Transformação e ajuste > Escolher ilhas de malha para destacar apenas essa ilha na visualização.
+- Passe o mouse sobre uma ilha visível na visualização para destacar e mostrar seu nome nas listas abertas.
+
+1. Afaste o ponteiro para remover o destaque.
+
+- A seleção e os ajustes pendentes não mudam; a geometria oculta permanece oculta.
 
 - **Ver** oculta a geometria apenas na prévia; **Mod** ou **Incluir** controlam sua inclusão na saída.
 
@@ -825,6 +850,10 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 - **Peças** pode permanecer recolhido durante a edição dos materiais.
 - **Ilhas de malha** começa recolhido dentro de **Peças**.
 - As opções suportadas dependem do sombreador de origem capturado e das dependências de materiais.
+
+> **ℹ️ Informações**
+>
+> O jogo não exibe o brilho em partes translúcidas.
 
 1. **Apply** prepara a edição; **Restore** e **Undo/Redo** recuperam configurações anteriores.
 
@@ -914,7 +943,7 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 <a id="mesh_editor-8"></a>
 
 <details>
-<summary><strong>Plataforma e pesos</strong></summary>
+<summary><strong>Esqueleto e pesos</strong></summary>
 
 > **ℹ️ Informações**
 >
@@ -928,19 +957,14 @@ Sua implementação foi mantida.
 
 ### Transformação e ajuste
 
-1. Abrir **Peças** ao passar o mouse, ao lado de **Cores por peça** em Transformação e ajuste, abre a lista de peças ao passar o mouse sobre uma superfície visível.
-1. Desative para manter fechados os painéis que já estão fechados; as listas abertas continuam destacando e mostrando os nomes correspondentes.
-
-- A seleção e os ajustes de encaixe pendentes permanecem inalterados.
-
 1. Para um item existente, comece por **Modificar original**.
 1. Carregue ou atribua o corpo controlador, carregue as roupas, selecione suas partes e vincule-as.
 1. Confira o ajuste em punhos, axilas, cintos e detalhes finos.
-1. **Redefinir** descarta a prévia; **Assar** a mantém.
+1. **Redefinir** descarta a prévia; Assar a mantém.
 
 - Refit altera a geometria, não o esqueleto nem a animação.
 
-- **Ajustar** todas as roupas ativadas inicia novas configurações com ajuste de 100% e mantém as escolhas explícitas de partes e ilhas da malha.
+- Ajustar todas as roupas ativadas inicia novas configurações com ajuste de 100% e mantém as escolhas explícitas de partes e ilhas da malha.
 - As camadas de tecido permanecem separadas; acessórios sólidos reconhecidos e laços presos mantêm a forma.
 
 1. Use Componente rígido para detalhes duros não reconhecidos.
@@ -949,14 +973,39 @@ Sua implementação foi mantida.
 > - Os nomes dos materiais, por si só, não determinam a rigidez.
 > - Superfícies excluídas não afetam o ajuste.
 
-1. **Redefinir** descarta a prévia; **Assar** a mantém.
+1. **Redefinir** descarta a prévia; Assar a mantém.
+
+- Para roupas carregadas do arquivo do jogo, o ajuste também usa o corpo para o qual foram criadas, encontrado pelo esqueleto.
+- Ele leva esse corpo ao atual e aplica a diferença a todas as camadas juntas, mantendo caimentos soltos, a ordem das camadas e as peças rígidas.
+- O painel mostra o corpo usado.
+
+1. Desative "**Usar o corpo original**" para ajustar apenas ao corpo atual.
+
+> [!NOTE]
+> Enquanto o corpo original é usado, o ajuste não muda o quanto o tecido acompanha o corpo.
+
+- Muitos conjuntos deixam espaço para roupas usadas por baixo.
+- Aproximar da pele fecha essa parte do espaço próprio do conjunto até o corpo, até a folga definida, enquanto o corpo original é usado.
+- As camadas de cima acompanham, e o tecido pendurado bem afastado do corpo mantém o caimento.
+- Em 0%, o padrão, o conjunto fica como foi feito.
+
+> [!NOTE]
+> Se o ajuste não puder usar o corpo original, uma linha abaixo de **Ajuste todas as roupas ativadas** explica o motivo; esse ajuste usou apenas o corpo atual.
+
+- Esse ajuste também dá ao tecido próximo à pele os pesos de deformação do corpo atual, para que ele se mova com este corpo e não com aquele para o qual foi criado.
+
+> [!NOTE]
+> - O tecido feito para cair solto, como uma capa ao lado do braço, mantém os próprios pesos, e cada peça rígida ou peça pequena fechada recebe um único conjunto, então não se dobra.
+> - Partes cujo arquivo do jogo não consegue guardar pesos novos mantêm os seus, e o ajuste informa quais são.
+
+1. Desative "**Usar os pesos do corpo**" para manter os pesos do conjunto.
 
 - Com o ajuste máximo, o tecido na cintura acompanha o contorno do corpo e os cintos flexíveis se ajustam sobre ele.
 - Defina adagas e outras peças duras como Componente rígido para que acompanhem a superfície ajustada que as sustenta sem se curvar.
 
 - As bordas dobradas mantêm a largura original enquanto o tecido se ajusta ao corpo e às outras camadas.
 - As costuras correspondentes entre materiais permanecem unidas.
-- Verifique todos os lados antes de **Assar**; fixações incompatíveis podem impedir um ajuste seguro.
+- Verifique todos os lados antes de Assar; fixações incompatíveis podem impedir um ajuste seguro.
 
 O reajuste preserva o sombreamento suave nas emendas de texturas e materiais sem arredondar bordas intencionalmente duras.
 
@@ -974,7 +1023,7 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 - Desfaça uma aplicação ruim ou recarregue as malhas originais antes de ajustar novamente.
 
-1. Ao ajustar e remover partes, uma sequência confiável é ajustar, conferir, **Assar**, **Concluir Editar Malha** e depois **Start next edit pass**.
+1. Ao ajustar e remover partes, uma sequência confiável é ajustar, conferir, Assar, Concluir **Editar** Malha e depois **Start next edit pass**.
 
 - Exclua as partes indesejadas nessa próxima etapa e gere o mod.
 
@@ -985,13 +1034,13 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 <a id="mesh_editor-10"></a>
 
-### Concluir Editar Malha
+### Concluir edição de malha
 
 > [!IMPORTANT]
 > - **Finish** aceita uma revisão validada no CDMW.
 > - Não grava uma pasta de mod, não instala uma sobreposição e não garante que um rascunho recuperável tenha sido salvo.
 > - **Criar mod** pode reutilizar essa validação até outra edição mudar a revisão.
-> - **Edição Gratuita** usa sua própria exportação de pacotes.
+> - Edição Gratuita usa sua própria exportação de pacotes.
 
 - **Resume current edit** continua a sessão aceita mantendo a origem original como referência.
 
@@ -1130,7 +1179,7 @@ Mesh Editor segue o idioma selecionado para a interface.
 
 #### Reconstruir DDS sem aumento de escala
 
-1. Conjunto **Raiz DDS original**, **Raiz PNG**, e **Raiz de saída**. O auxiliar DDS nativo incluído é selecionado automaticamente.
+1. Definir **Raiz DDS original**, **Raiz PNG**, e **Raiz de saída**. O auxiliar DDS nativo incluído é selecionado automaticamente.
 1. Definir back-end para **Desativado**.
 1. Coloque os arquivos PNG editados em **Raiz PNG** usando caminhos relativos correspondentes.
 1. Uso **Digitalizar**, então **Política de visualização**, então **Começar**.
@@ -1702,4 +1751,4 @@ Compacto é o padrão; sua escolha de layout salva é preservada.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

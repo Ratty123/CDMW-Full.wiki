@@ -468,7 +468,8 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 - Le tinture dei modelli importati sono inizialmente disattivate.
 
 > [!NOTE]
-> Trasparenza sfumata e ritagli dipinti richiedono shader diversi; superfici trasparenti sovrapposte e trasmissione non supportata possono apparire diverse nel gioco.
+> - Trasparenza sfumata e ritagli dipinti richiedono shader diversi; superfici trasparenti sovrapposte e trasmissione non supportata possono apparire diverse nel gioco.
+> - Il gioco non mostra il bagliore sulle parti traslucide.
 
 1. Leggi gli avvisi sui materiali del piano.
 
@@ -593,6 +594,8 @@ Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 - Le particelle mesh mantengono la propria geometria.
 - Le scie a nastro e i percorsi degli emettitori in movimento non sono simulati completamente.
 - Le particelle dipendenti da un emettitore principale restano disattivate se il suo numero di particelle da generare è zero.
+- Le particelle a durata infinita, come la fiamma di Torch 4, restano nell’anteprima dove termina la loro durata definita e continuano a riprodurre la loro animazione; il modo in cui il gioco le muove in seguito non è decodificato.
+- Ciclo, attivo per impostazione predefinita, riproduce di nuovo gli effetti che si riproducono una sola volta.
 
 <a id="new_item_studio-6"></a>
 
@@ -740,7 +743,7 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 - [Parametri dei vertici](#mesh_editor-5)
 - [Profili tessuto creati](#mesh_editor-6)
 - [Strumenti per capelli (sperimentali)](#mesh_editor-7)
-- [Attrezzatura e pesi](#mesh_editor-8)
+- [Rig e pesi](#mesh_editor-8)
 - [Modellazione e adattamento](#mesh_editor-9)
 - [Termina la modifica della mesh](#mesh_editor-10)
 - [Bozze](#mesh_editor-11)
@@ -776,11 +779,33 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 
 ### Parti
 
+1. Apri **Parti** per trovare **Colori per parte** e **Colori per isola** sopra entrambe le liste.
+
+- Queste opzioni si trovano anche in Finestra > Visualizzazione e funzionano al di fuori di Modellazione e adattamento.
+- I campioni di colore identificano parti e isole; disattiva l’opzione di colore attiva per tornare alla vista normale.
+
+- **Colori per isola** si applica nella vista di modifica e lascia invariati selezione, modifiche di adattamento in sospeso, texture ed esportazioni.
+- La nuova geometria locale resta grigia finché i dati delle isole non vengono aggiornati.
+
+- **Apri Parti al passaggio del mouse** si trova sotto le opzioni di colore in **Parti** ed è disattivato per impostazione predefinita.
+- Attivalo per aprire la lista passando su una superficie visibile; le preferenze salvate vengono mantenute.
+
+1. Le liste aperte continuano a evidenziare e mostrare i nomi corrispondenti, mantenendo la scheda **Parti** o Isole reticolari scelta.
+
+- La selezione e le modifiche in sospeso restano invariate.
+
+- Passa sul nome di un’isola in Isole reticolari o Modellazione e adattamento > Scegli isole della mesh per evidenziare solo quell’isola nella vista.
+- Passa su un’isola visibile nella vista per evidenziarne e mostrarne il nome nelle liste aperte.
+
+1. Allontana il puntatore per rimuovere l’evidenziazione.
+
+- La selezione e le modifiche in sospeso restano invariate; la geometria nascosta resta nascosta.
+
 - **Visualizza** nasconde la geometria soltanto nell'anteprima; **Mod** o **Includi** controllano l'inclusione nell'output.
 
 1. Usa **Anteprima di uscita** per ispezionare il risultato preparato.
 
-- **Isole reticolari** gestisce elementi scollegati all'interno di una parte.
+- Isole reticolari gestisce elementi scollegati all'interno di una parte.
 
 > [!NOTE]
 > Le corrispondenze LOD inferiori non supportate bloccano l'esclusione invece di indovinare quali triangoli eliminare.
@@ -823,8 +848,12 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 1. Seleziona le parti e apri **Bagliore**, **Translucency** o **Esperimenti sugli shader** sotto le rispettive intestazioni dell'Ispettore.
 
 - **Parti** può restare chiuso durante la modifica dei materiali.
-- **Isole reticolari** è inizialmente chiuso dentro **Parti**.
+- Isole reticolari è inizialmente chiuso dentro **Parti**.
 - Le scelte supportate dipendono dallo shader di origine acquisito e dalle dipendenze dei materiali.
+
+> **ℹ️ Informazioni**
+>
+> Il gioco non mostra il bagliore sulle parti traslucide.
 
 1. **Apply** prepara la modifica; **Restore** e **Undo/Redo** recuperano le impostazioni precedenti.
 
@@ -914,7 +943,7 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 <a id="mesh_editor-8"></a>
 
 <details>
-<summary><strong>Attrezzatura e pesi</strong></summary>
+<summary><strong>Rig e pesi</strong></summary>
 
 > **ℹ️ Informazioni**
 >
@@ -928,19 +957,14 @@ L'implementazione è conservata.
 
 ### Modellazione e adattamento
 
-1. Apri **Parti** al passaggio del mouse, accanto a **Colori per parte** in Modellazione e adattamento, apre l’elenco delle parti quando il puntatore passa su una superficie visibile.
-1. Disattivalo per mantenere chiusi i pannelli chiusi; gli elenchi aperti continuano a evidenziare e mostrare i nomi corrispondenti.
-
-- La selezione e le modifiche di adattamento in sospeso restano invariate.
-
 1. Per un oggetto esistente, inizia con **Modifica originale**.
 1. Carica o assegna il corpo guida, carica gli indumenti, seleziona le loro parti e collegale.
 1. Controlla la vestibilità su polsini, ascelle, cinture e dettagli sottili.
-1. **Ripristina** scarta l'anteprima; **Cuocere** la conserva.
+1. **Ripristina** scarta l'anteprima; Cuocere la conserva.
 
 - Refit modifica la geometria, non lo scheletro o l'animazione.
 
-- **Adatta** tutti gli indumenti attivi avvia le nuove configurazioni con aderenza al 100% e conserva le scelte esplicite per parti e isole della mesh.
+- Adatta tutti gli indumenti attivi avvia le nuove configurazioni con aderenza al 100% e conserva le scelte esplicite per parti e isole della mesh.
 - Gli strati di tessuto restano separati; gli accessori solidi riconosciuti e i fiocchi collegati mantengono la forma.
 
 1. Usa Componente rigido per i dettagli rigidi non riconosciuti.
@@ -949,14 +973,39 @@ L'implementazione è conservata.
 > - I nomi dei materiali da soli non determinano la rigidità.
 > - Le superfici escluse non influenzano l’adattamento.
 
-1. **Ripristina** annulla l’anteprima; **Cuocere** la mantiene.
+1. **Ripristina** annulla l’anteprima; Cuocere la mantiene.
+
+- Per gli indumenti caricati dall’archivio del gioco, l’adattamento usa anche il corpo per cui sono stati creati, trovato tramite il loro scheletro.
+- Porta quel corpo su quello attuale e applica la differenza a tutti gli strati insieme, così drappeggi morbidi, ordine degli strati e parti rigide restano invariati.
+- Il pannello indica il corpo usato.
+
+1. Disattiva «**Usa il corpo originale**» per adattare solo al corpo attuale.
+
+> [!NOTE]
+> Mentre si usa il corpo originale, l’aderenza non cambia quanto il tessuto segue il corpo.
+
+- Molti abiti lasciano spazio per indumenti indossati sotto.
+- Avvicina alla pelle chiude quella quota dello spazio proprio dell’abbigliamento fino al corpo, fino alla distanza impostata, quando si usa il corpo originale.
+- Gli strati sopra si avvicinano insieme e il tessuto che pende ben staccato dal corpo mantiene il suo drappeggio.
+- Con 0%, il valore predefinito, l’abbigliamento resta com’è stato creato.
+
+> [!NOTE]
+> Se l’adattamento non può usare il corpo originale, una riga sotto **Adatta tutti gli indumenti abilitati** ne indica il motivo; quell’adattamento ha usato solo il corpo attuale.
+
+- Quell’adattamento dà anche al tessuto vicino alla pelle i pesi di skinning del corpo attuale, così si muove con questo corpo invece che con quello per cui è stato creato.
+
+> [!NOTE]
+> - Il tessuto pensato per pendere libero, come un mantello accanto al braccio, mantiene i propri pesi, e ogni parte rigida o piccola parte chiusa riceve un solo insieme di pesi, quindi non si piega.
+> - Le parti il cui file di gioco non può memorizzare nuovi pesi mantengono i propri, e l’adattamento indica quali.
+
+1. Disattiva «**Usa i pesi del corpo**» per mantenere i pesi dell’abbigliamento.
 
 - Con aderenza al massimo, il tessuto in vita segue il profilo del corpo e le cinture flessibili si adattano sopra di esso.
 - Imposta pugnali e altre parti rigide su Componente rigido, così seguiranno il supporto adattato senza piegarsi.
 
 - I bordi ripiegati mantengono la larghezza originale mentre il tessuto si adatta al corpo e agli altri strati.
 - Le cuciture corrispondenti tra materiali restano unite.
-- Controlla tutti i lati prima di **Cuocere**; fissaggi incompatibili possono impedire un adattamento sicuro.
+- Controlla tutti i lati prima di Cuocere; fissaggi incompatibili possono impedire un adattamento sicuro.
 
 Il riadattamento mantiene una sfumatura uniforme lungo le giunzioni di texture e materiali senza arrotondare gli spigoli volutamente netti.
 
@@ -974,7 +1023,7 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 - Annulla un'applicazione errata o ricarica le mesh originali prima di riprovare.
 
-1. Per adattare e rimuovere parti, una sequenza affidabile è adattare, ispezionare, **Cuocere**, **Termina la modifica della mesh**, quindi **Start next edit pass**.
+1. Per adattare e rimuovere parti, una sequenza affidabile è adattare, ispezionare, Cuocere, **Termina la modifica della mesh**, quindi **Start next edit pass**.
 
 - Escludi le parti indesiderate in quel passaggio successivo e crea la mod.
 
@@ -1701,4 +1750,4 @@ Compatto è il valore predefinito; il layout salvato viene mantenuto.
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`

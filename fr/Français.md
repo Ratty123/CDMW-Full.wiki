@@ -312,7 +312,7 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 
 - Après l'analyse, ouvrez **Recherche de corps et visages**.
 
-1. Choisissez **Corps** ou **Visages**, puis **Ressources uniques** ou **Variantes d'apparence**.
+1. Choisissez **Corps** ou **Faces**, puis **Ressources uniques** ou **Variantes d'apparence**.
 
 - Recherchez des noms, ID ou chemins, puis filtrez par composant, famille et état de résolution.
 
@@ -468,7 +468,8 @@ Surcouches installées supprime une installation CDMW sélectionnée tout en con
 - Les teintures des modèles importés sont désactivées au départ.
 
 > [!NOTE]
-> La transparence progressive et les découpes peintes ont des exigences de shader différentes ; les surfaces transparentes superposées et la transmission non prise en charge peuvent différer dans le jeu.
+> - La transparence progressive et les découpes peintes ont des exigences de shader différentes ; les surfaces transparentes superposées et la transmission non prise en charge peuvent différer dans le jeu.
+> - Le jeu n'affiche pas la lueur sur les pièces translucides.
 
 1. Consultez les avertissements de matériaux du plan.
 
@@ -593,6 +594,8 @@ Les données auxiliaires opaques et les recherches à l’exécution restent des
 - Les particules de maillage conservent leur géométrie.
 - Les traînées en ruban et les trajectoires des émetteurs en mouvement ne sont pas entièrement simulées.
 - Les particules dépendant d’un émetteur parent restent inactives lorsque son nombre de particules à générer est nul.
+- Les particules à durée de vie infinie, comme la flamme de Torch 4, restent dans l’aperçu là où se termine leur durée de vie définie et continuent de jouer leur animation ; la façon dont le jeu les déplace ensuite n’est pas décodée.
+- Boucle, activé par défaut, rejoue les effets qui ne se jouent qu’une fois.
 
 <a id="new_item_studio-6"></a>
 
@@ -740,7 +743,7 @@ Activez le paquet DMM à la place de ses contributions originales.
 - [Paramètres des sommets](#mesh_editor-5)
 - [Profils de tissu créés](#mesh_editor-6)
 - [Outils de coiffure (expérimentaux)](#mesh_editor-7)
-- [Plate-forme et poids](#mesh_editor-8)
+- [Rig et poids](#mesh_editor-8)
 - [Morphologie et ajustement](#mesh_editor-9)
 - [Terminer l'édition du maillage](#mesh_editor-10)
 - [Brouillons](#mesh_editor-11)
@@ -775,6 +778,28 @@ Activez le paquet DMM à la place de ses contributions originales.
 <a id="mesh_editor-2"></a>
 
 ### Pièces
+
+1. Ouvrez **Pièces** pour trouver **Couleurs par pièce** et **Couleurs par îlot** au-dessus des deux listes.
+
+- Ces options figurent aussi sous Fenêtre > Affichage et fonctionnent en dehors de Morphologie et ajustement.
+- Les pastilles de couleur identifient les pièces et les îlots ; désactivez l’option de couleur active pour revenir à l’affichage normal.
+
+- **Couleurs par îlot** s’applique dans la vue d’édition et préserve la sélection, les ajustements en attente, les textures et les exports.
+- La nouvelle géométrie locale reste grise jusqu’à la mise à jour de ses données d’îlots.
+
+- **Ouvrir Pièces au survol** se trouve sous les options de couleur dans **Pièces** et est désactivé par défaut.
+- Activez-le pour ouvrir la liste au survol d’une surface visible ; les préférences enregistrées sont conservées.
+
+1. Les listes ouvertes continuent de surligner et de révéler les noms correspondants en gardant l’onglet **Pièces** ou **Ilots maillés** choisi.
+
+- La sélection et les réglages en attente restent inchangés.
+
+- Survolez un nom d’îlot dans **Ilots maillés** ou Morphologie et ajustement > Choisir des îlots de maillage pour surligner uniquement cet îlot dans la vue.
+- Survolez un îlot visible dans la vue pour surligner et révéler son nom dans les listes ouvertes.
+
+1. Éloignez le pointeur pour effacer le surlignage.
+
+- La sélection et les réglages en attente restent inchangés ; la géométrie masquée reste masquée.
 
 - **Voir** masque la géométrie uniquement dans l'aperçu ; **Mod** ou **Inclure** contrôlent son inclusion dans la sortie.
 
@@ -825,6 +850,10 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 - **Pièces** peut rester replié pendant la modification des matériaux.
 - **Ilots maillés** est initialement replié dans **Pièces**.
 - Les options prises en charge dépendent du shader source capturé et des dépendances des matériaux.
+
+> **ℹ️ Informations**
+>
+> Le jeu n'affiche pas la lueur sur les pièces translucides.
 
 1. **Apply** prépare la modification ; **Restore** et **Undo/Redo** rétablissent les réglages antérieurs.
 
@@ -914,7 +943,7 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 <a id="mesh_editor-8"></a>
 
 <details>
-<summary><strong>Plate-forme et poids</strong></summary>
+<summary><strong>Rig et poids</strong></summary>
 
 > **ℹ️ Informations**
 >
@@ -928,19 +957,14 @@ Son implémentation est conservée.
 
 ### Morphologie et ajustement
 
-1. Ouvrir **Pièces** au survol, à côté de **Couleurs par pièce** dans Morphologie et ajustement, ouvre la liste des pièces au survol d’une surface visible.
-1. Désactivez cette option pour garder les panneaux fermés ; les listes ouvertes continuent de surligner et d’afficher les noms correspondants.
-
-- La sélection et les ajustements en attente restent inchangés.
-
 1. Pour un objet existant, commencez par **Modifier l'original**.
 1. Chargez ou attribuez le corps pilote, chargez les vêtements, sélectionnez leurs parties et liez-les.
 1. Inspectez l'ajustement aux poignets, aux aisselles, aux ceintures et aux bordures fines.
-1. **Réinitialiser** abandonne l'aperçu ; **Cuire** le conserve.
+1. **Réinitialiser** abandonne l'aperçu ; Cuire le conserve.
 
 - Refit modifie la géométrie, pas le squelette ni l'animation.
 
-- Ajuster tous les vêtements activés commence les nouvelles configurations avec un ajustement de 100 % et conserve les choix explicites des pièces et îlots de maillage.
+- **Ajuster tous les vêtements activés** commence les nouvelles configurations avec un ajustement de 100 % et conserve les choix explicites des pièces et îlots de maillage.
 - Les couches de tissu restent séparées ; les accessoires solides reconnus et les nœuds attachés gardent leur forme.
 
 1. Utilisez Composant rigide pour les détails durs non reconnus.
@@ -949,14 +973,39 @@ Son implémentation est conservée.
 > - Les noms des matériaux ne déterminent pas seuls la rigidité.
 > - Les surfaces exclues ne modifient pas l’ajustement.
 
-1. **Réinitialiser** abandonne l’aperçu ; **Cuire** le conserve.
+1. **Réinitialiser** abandonne l’aperçu ; Cuire le conserve.
+
+- Pour les vêtements chargés depuis l’archive du jeu, l’ajustement utilise aussi le corps pour lequel ils ont été créés, trouvé grâce à leur squelette.
+- Ce corps est amené sur le corps actuel et la différence est appliquée à toutes les couches ensemble, ce qui conserve les drapés amples, l’ordre des couches et les pièces rigides.
+- Le panneau indique le corps utilisé.
+
+1. Désactivez « **Utiliser le corps d’origine** » pour ajuster au corps actuel uniquement.
+
+> [!NOTE]
+> Tant que le corps d’origine est utilisé, le serrage ne change pas la manière dont le tissu épouse le corps.
+
+- Beaucoup de tenues laissent de la place pour des vêtements portés dessous.
+- Rapprocher de la peau referme cette part de l’espace propre à la tenue jusqu’au corps, jusqu’à l’écart choisi, lorsque le corps d’origine est utilisé.
+- Les couches au-dessus suivent, et le tissu qui pend bien à l’écart du corps garde son drapé.
+- À 0 %, la valeur par défaut, la tenue reste telle qu’elle a été créée.
+
+> [!NOTE]
+> Si l’ajustement ne peut pas utiliser le corps d’origine, une ligne sous **Ajuster tous les vêtements activés** en indique la raison ; cet ajustement n’a alors utilisé que le corps actuel.
+
+- Cet ajustement donne aussi au tissu proche de la peau les poids de skinning du corps actuel, pour qu’il bouge avec ce corps plutôt qu’avec celui pour lequel il a été créé.
+
+> [!NOTE]
+> - Le tissu conçu pour pendre librement, comme une cape à côté du bras, garde ses propres poids, et chaque pièce rigide ou petite pièce fermée reçoit un seul jeu de poids et ne se plie donc pas.
+> - Les parties dont le fichier du jeu ne peut pas stocker de nouveaux poids conservent les leurs, et l’ajustement indique lesquelles.
+
+1. Désactivez « **Reprendre les poids du corps** » pour conserver les poids de la tenue.
 
 - Avec un ajustement maximal, le tissu à la taille suit les contours du corps et les ceintures souples s’ajustent par-dessus.
 - Réglez les dagues et autres pièces dures sur Composant rigide pour qu’elles suivent leur support ajusté sans se plier.
 
 - Les bords repliés conservent leur largeur d’origine lorsque le tissu épouse le corps et les autres couches.
 - Les coutures correspondantes entre matériaux restent jointes.
-- Vérifiez tous les côtés avant **Cuire** ; des points fixes incompatibles peuvent empêcher un ajustement sûr.
+- Vérifiez tous les côtés avant Cuire ; des points fixes incompatibles peuvent empêcher un ajustement sûr.
 
 Le réajustement préserve un ombrage lisse aux raccords de textures et de matériaux sans arrondir les arêtes volontairement vives.
 
@@ -974,7 +1023,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 
 - Annulez une mauvaise application ou rechargez les maillages d'origine avant de recommencer.
 
-1. Pour ajuster et retirer des parties, une séquence fiable est : ajuster, inspecter, **Cuire**, **Terminer l'édition du maillage**, puis **Start next edit pass**.
+1. Pour ajuster et retirer des parties, une séquence fiable est : ajuster, inspecter, Cuire, **Terminer l'édition du maillage**, puis **Start next edit pass**.
 
 - Excluez les parties indésirables lors de ce passage suivant et créez le mod.
 
@@ -991,7 +1040,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 > - **Finish** accepte une révision validée dans CDMW.
 > - Cette action n'écrit pas de dossier de mod, n'installe pas de superposition et ne garantit pas l'enregistrement d'un brouillon récupérable.
 > - **Construire un module** peut réutiliser cette validation jusqu'à ce qu'une autre modification change la révision.
-> - **Édition gratuite** utilise sa propre exportation de paquet.
+> - Édition gratuite utilise sa propre exportation de paquet.
 
 - **Resume current edit** poursuit la session acceptée en conservant la source originale comme référence.
 
@@ -1702,4 +1751,4 @@ Compact est le choix par défaut ; votre disposition enregistrée est conservée
 
 ---
 
-CDMW `0.11.0-alpha.24` · `1d7ddf0fb443`
+CDMW `0.11.0-alpha.25` · `c0bc041598a7`
