@@ -750,6 +750,7 @@ Włącz pakiet DMM zamiast jego oryginalnych składników.
 - [Zapisane szkice i zbudowane mody](#mesh_editor-11)
 - [Eksportuj plik siatki](#mesh_editor-12)
 - [Zbuduj mod](#mesh_editor-13)
+- [Skróty klawiszowe](#mesh_editor-14)
 
 </details>
 
@@ -767,6 +768,7 @@ Włącz pakiet DMM zamiast jego oryginalnych składników.
 - Wybierz opcję Otwórz w edytorze siatki dla obsługiwanego PAC, PAM lub PAMLOD. Zaimportowana geometria korzysta z dostępnej trasy **Free Edit**.
 - Używaj zaznaczania, transformacji, pędzli, topologii, czyszczenia, normalnych, UV, warstw i Morph & Refit, gdy są dostępne. Każdy wyłączony element sterujący wyjaśnia swoje ograniczenie.
 - **Exact Game Asset** zachowuje chronione rekordy źródłowe. **Free Edit** umożliwia obsługiwane zmiany geometrii dla nowego, zatwierdzonego wyniku.
+- Warstwy geometrii działają też w trybie Dokładny dla plików PAC: Kopiuj zaznaczenie i Wklej nową warstwę, a po zakończeniu każda kopia jest zapisywana w **Części** gry, z której pochodzi, tylko na najwyższym poziomie szczegółów. Kopia musi pozostać w granicach tej **Części**; PAM, PAMLOD i Archive Refit wymagają Edycji swobodnej dla nowej geometrii.
 - **Wyjście**, obok **Zakończ edycję siatki** i na górze Narzędzi, pokazuje ścieżkę, którą podąża zakończenie edycji. Otwórz je, aby przełączać między Exact i **Free Edit**, wybrać folder pakietu **Free Edit** lub otworzyć pakiet w CDMW.
 - Edycje i cofanie/ponawianie pozostają w izolowanej sesji do czasu, aż **Zakończ edycję siatki** zatwierdzi i opublikuje wynik. Uruchom ponownie weryfikację przed eksportowaniem zmienionej wersji.
 
@@ -1106,6 +1108,10 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 - Istniejące foldery wyjściowe i pliki ZIP nie są nadpisywane.
 - Przy niepewnym wyniku sprawdź gotowe pliki przed ponowną próbą z nowym miejscem docelowym.
 
+- Po Dopasowaniu **Zbuduj mod** pomija ciało, do którego dopasowano strój, również w późniejszym przebiegu edycji, dzięki czemu mod zmienia tylko strój, a inne mody ciała nadal działają.
+- Zainstaluj jako nakładkę także je pomija.
+- Aby dołączyć również zmiany wprowadzone w ciele, włącz **Dołącz ciało** w oknie **Zbuduj mod**.
+
 1. Aby zweryfikować eksport, otwórz rzeczywiście ukończone pliki wyjściowe z ich zależnościami i porównaj znaną zmianę.
 
 > [!NOTE]
@@ -1123,6 +1129,27 @@ Edytor siatki używa wybranego języka interfejsu.
 
 > [!NOTE]
 > Dostępność narzędzi nadal zależy od formatu źródłowego, wybranego LOD i ścieżki wyjściowej.
+
+<a id="mesh_editor-14"></a>
+
+### Skróty klawiszowe
+
+- Najpierw kliknij rzutnię, aby edytor odbierał klawisze.
+- Skróty czekają, gdy piszesz w polu tekstowym, a klawisz nic nie robi tam, gdzie jego przycisk jest niedostępny.
+
+- Narzędzia: Q Wybierz, G **Przesuń**, R **Obróć**, S **Skala**, Shift+G Chwyć, Shift+S Wygładź, I Nadmuchaj, P Ściśnij, Shift+W Zagiąć.
+- Zaznaczanie: 1, 2 i 3 wybierają Wierzchołek, Krawędź i Ścianę. B wybiera Prostokąt, a C Pędzel. A zaznacza wszystko, Alt+A czyści zaznaczenie, Ctrl+I je odwraca, a L zaznacza połączone elementy. Ctrl z plusem lub minusem na klawiaturze numerycznej powiększa lub zmniejsza zaznaczenie. Shift+Z przełącza między Widoczne a **Prześwietlenie**.
+- Przytrzymaj Shift podczas zaznaczania, aby dodawać; Shift+kliknięcie przełącza jeden element. Przytrzymaj Ctrl, aby odejmować. Ustawienie Operacja pozostaje bez zmian.
+- **Widok**: F lub kropka na klawiaturze numerycznej kadruje zaznaczenie, a Home dopasowuje siatkę. Klawisze 1, 3 i 7 na klawiaturze numerycznej pokazują przód, prawo i górę; dodaj Ctrl, aby zobaczyć tył, lewo i dół.
+- Historia: Ctrl+Z cofa; Ctrl+Shift+Z lub Ctrl+Y ponawia. Delete usuwa zaznaczenie lub zaznaczone włosy w Narzędziach do włosów.
+- Esc anuluje gest, potem zamyka pierwszy pływający panel, a potem wraca do Orbitowania.
+
+- Aby zmienić klawisz, wybierz Skróty klawiszowe... w Rzutni lub w Narzędziach do włosów.
+- Kliknij skrót i naciśnij nowe klawisze; Esc anuluje, a Backspace usuwa skrót.
+- Klawisz, który jest już używany, przechodzi do nowego polecenia.
+- **Zresetuj** wszystko przywraca ustawienia domyślne.
+- Strony, pozostałe kształty zaznaczania, opcje Operacji i narzędzia do włosów początkowo nie mają klawiszy.
+- Zmiany są zachowywane na kolejne sesje.
 
 #### Referencje
 
@@ -1770,4 +1797,4 @@ Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

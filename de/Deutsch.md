@@ -754,6 +754,7 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-11)
 - [Mesh-Datei exportieren](#mesh_editor-12)
 - [Mod erstellen](#mesh_editor-13)
+- [Tastenkürzel](#mesh_editor-14)
 
 </details>
 
@@ -771,6 +772,7 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - Wählen Sie „**Im Mesh-Editor öffnen**“ für ein unterstütztes PAC, PAM oder PAMLOD. Die importierte Geometrie verwendet die verfügbare Route **Free Edit**.
 - Nutzen Sie Auswahl, Transformationen, Pinsel, Topologie, Bereinigung, **Normalen**, UVs, Ebenen und Morph & Refit, soweit aktiviert. Jedes deaktivierte Bedienelement erklärt seine Einschränkung.
 - **Exact Game Asset** behält geschützte Quelldatensätze bei. **Free Edit** ermöglicht unterstützte Geometrieänderungen für eine neue validierte **Ausgabe**.
+- Geometrieebenen funktionieren auch mit „Exakt“ für PAC-Dateien: Auswahl kopieren und Neue Ebene einfügen; beim Abschließen wird jede Kopie in das Spielteil geschrieben, aus dem sie stammt, nur in der höchsten Detailstufe. Eine Kopie muss innerhalb der **Grenzen** dieses Teils bleiben; PAM, PAMLOD und Archive Refit benötigen für neue Geometrie „**Freie Bearbeitung**“.
 - **Ausgabe**, neben „**Mesh-Bearbeitung abschließen**“ und oben in Werkzeuge, zeigt den Weg, dem der Abschluss folgt. Öffnen Sie sie, um zwischen Exact und **Free Edit** zu wechseln, einen Paketordner für **Free Edit** zu wählen oder ein Paket in CDMW zu öffnen.
 - Bearbeitungen und Rückgängig/Wiederholen bleiben in einer isolierten Sitzung, bis **Finish Edit Mesh** das Ergebnis validiert und veröffentlicht. Führen Sie die Validierung erneut durch, bevor Sie die geänderte Revision exportieren.
 
@@ -1109,6 +1111,11 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 - Vorhandene Ausgabeordner und ZIPs werden nicht überschrieben.
 - Prüfen Sie bei einem unklaren Ergebnis die fertige **Ausgabe**, bevor Sie es mit einem neuen Ziel erneut versuchen.
 
+- Nach einer **Anpassung** lässt Build-**Mod** den Körper weg, an den das Outfit angepasst wurde, auch in einem späteren Bearbeitungsdurchgang.
+- So ändert die **Mod** nur das Outfit, und andere Körper-Mods funktionieren weiter.
+- Als Overlay installieren lässt ihn ebenfalls weg.
+- Um auch deine Änderungen am Körper mitzuliefern, aktiviere **Körper einschließen** im Build-**Mod**-Fenster.
+
 1. Öffnen Sie zur Exportprüfung die tatsächlich fertiggestellte **Ausgabe** samt Abhängigkeiten und vergleichen Sie eine bekannte Änderung.
 
 > [!NOTE]
@@ -1126,6 +1133,27 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 
 > [!NOTE]
 > Die verfügbaren Werkzeuge hängen weiterhin vom Quellformat, der gewählten LOD und dem Ausgabeweg ab.
+
+<a id="mesh_editor-14"></a>
+
+### Tastenkürzel
+
+- Klicken Sie zuerst in das Ansichtsfenster, damit der Editor Tasten empfängt.
+- Tastenkürzel warten, während Sie in ein Textfeld tippen, und eine Taste bewirkt nichts, wo ihre Schaltfläche nicht verfügbar ist.
+
+- Werkzeuge: Q Auswählen, G **Verschieben**, R **Drehen**, S **Skalierung**, Shift+G Greifen, Shift+S Glätten, I Aufblasen, P Zusammenziehen, Shift+W **Biegung**.
+- Auswahl: 1, 2 und 3 wählen Scheitelpunkt, Kante und Fläche. B wählt Rechteck und C wählt Pinsel. A wählt alles aus, Alt+A hebt die Auswahl auf, Ctrl+I kehrt sie um und L wählt verbundene Elemente. Ctrl mit Plus oder Minus auf dem Ziffernblock vergrößert oder verkleinert die Auswahl. Shift+Z wechselt zwischen Sichtbar und **Röntgenansicht**.
+- Halten Sie beim Auswählen Shift gedrückt, um hinzuzufügen; ein Shift-Klick schaltet ein Element um. Halten Sie Ctrl gedrückt, um abzuziehen. Die Einstellung Vorgang bleibt unverändert.
+- **Ansicht**: F oder der Punkt auf dem Ziffernblock rahmt die Auswahl ein, Home passt das Mesh ein. Ziffernblock 1, 3 und 7 zeigen vorne, rechts und oben; mit Ctrl hinten, links und unten.
+- Verlauf: Ctrl+Z macht rückgängig; Ctrl+Shift+Z oder Ctrl+Y stellt wieder her. Delete entfernt die Auswahl oder in den Haarwerkzeugen das ausgewählte Haar.
+- Esc bricht eine Geste ab, schließt dann das vorderste schwebende Panel und kehrt dann zu **Umkreisen** zurück.
+
+- Um eine Taste zu ändern, wählen Sie Tastenkürzel... im Ansichtsfenster oder in den Haarwerkzeugen.
+- Klicken Sie auf ein Tastenkürzel und drücken Sie die neuen Tasten; Esc bricht ab, die Rücktaste entfernt es.
+- Eine bereits belegte Taste wechselt zum neuen Befehl.
+- Alle zurücksetzen stellt die Standardwerte wieder her.
+- Seiten, die übrigen Auswahlformen, die Vorgangsoptionen und die Haarwerkzeuge haben anfangs keine Tasten.
+- Änderungen bleiben für spätere Sitzungen erhalten.
 
 #### Referenzen
 
@@ -1774,4 +1802,4 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

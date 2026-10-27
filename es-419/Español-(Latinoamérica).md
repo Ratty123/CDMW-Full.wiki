@@ -751,6 +751,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 - [Borradores guardados y mods construidos](#mesh_editor-11)
 - [Exportar archivo de malla](#mesh_editor-12)
 - [Construir mod](#mesh_editor-13)
+- [Atajos de teclado](#mesh_editor-14)
 
 </details>
 
@@ -768,6 +769,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 - elija Abrir en Editor de malla para un PAC, PAM o PAMLOD compatible. La geometría importada utiliza la ruta **Free Edit** disponible.
 - Usa selección, transformaciones, pinceles, topología, limpieza, normales, UV, capas y Deformación y ajuste cuando estén habilitados. Cada control deshabilitado explica su limitación.
 - Recurso exacto del juego conserva registros de origen protegidos. **Free Edit** permite cambios de geometría admitidos para una nueva salida validada.
+- Las Capas de geometría también funcionan en Exacto para archivos PAC: Copiar selección y Pegar Nueva Capa; al finalizar, cada copia se escribe en la Parte del juego de la que proviene, solo en el máximo nivel de detalle. Una copia debe quedar dentro de los límites de esa Parte; PAM, PAMLOD y Archive Refit necesitan **Edición libre** para geometría nueva.
 - **Salida**, junto a **Finalizar edición de malla** y en la parte superior de Herramientas, muestra la ruta que sigue la finalización. Ábrala para cambiar entre Exact y **Free Edit**, elegir una carpeta de paquete de **Free Edit** o abrir un paquete en CDMW.
 - Las ediciones y Deshacer/Rehacer permanecen en una sesión aislada hasta que **Finalizar edición de malla** valide y publique el resultado. Ejecute la validación nuevamente antes de exportar la revisión modificada.
 
@@ -1107,6 +1109,10 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 - No se sobrescriben carpetas de salida ni ZIP existentes.
 - Si el resultado es incierto, inspecciona la salida final antes de reintentar con otro destino.
 
+- Tras un **Ajuste**, **Construir mod** deja fuera el cuerpo al que se ajustó el atuendo, también en una pasada de edición posterior, así el mod cambia solo el atuendo y otros mods de cuerpo siguen funcionando.
+- Instalar como superposición también lo deja fuera.
+- Para añadir también los cambios que hiciste en el cuerpo, activa **Incluir el cuerpo** en la ventana **Construir mod**.
+
 1. Para verificar una exportación, vuelve a abrir la salida realmente terminada con sus dependencias y compara una edición conocida.
 
 > [!NOTE]
@@ -1124,6 +1130,27 @@ Editor de malla sigue el idioma seleccionado para la interfaz.
 
 > [!NOTE]
 > Las herramientas disponibles siguen dependiendo del formato de origen, el LOD seleccionado y la ruta de salida.
+
+<a id="mesh_editor-14"></a>
+
+### Atajos de teclado
+
+- Primero haz clic en la ventana gráfica para que el editor reciba las teclas.
+- Los atajos esperan mientras escribes en un campo de texto, y una tecla no hace nada donde su botón no está disponible.
+
+- Herramientas: Q Seleccionar, G **Mover**, R Rotar, S **Escala**, Shift+G Agarrar, Shift+S Suavizar, I Inflar, P Pellizcar, Shift+W **Doblar**.
+- Selección: 1, 2 y 3 eligen Vértice, Borde y Cara. B elige Rectángulo y C elige Pincel. A selecciona todo, Alt+A borra la selección, Ctrl+I la invierte y L selecciona elementos vinculados. Ctrl con más o menos del teclado numérico amplía o reduce la selección. Shift+Z alterna entre Visibles y **Rayos X**.
+- Mantén Shift al seleccionar para agregar; un Shift+clic alterna un elemento. Mantén Ctrl para restar. El ajuste Operación no cambia.
+- **Vista**: F o el punto del teclado numérico encuadra la selección y Home ajusta la malla. Las teclas 1, 3 y 7 del teclado numérico muestran el frente, la derecha y arriba; agrega Ctrl para atrás, izquierda y abajo.
+- Historial: Ctrl+Z deshace; Ctrl+Shift+Z o Ctrl+Y rehace. Delete elimina la selección, o el cabello seleccionado en Herramientas de cabello.
+- Escape cancela un gesto, luego cierra el panel flotante del frente y luego vuelve a **Orbitar**.
+
+- Para cambiar una tecla, elige Atajos de teclado... en Ventana gráfica o en Herramientas de cabello.
+- Haz clic en un atajo y presiona las teclas nuevas; Escape cancela y Retroceso lo quita.
+- Una tecla que ya está en uso pasa al nuevo comando.
+- Restablecer todo recupera los valores predeterminados.
+- Las páginas, las demás formas de selección, las opciones de Operación y las herramientas de cabello empiezan sin teclas.
+- Los cambios se conservan para sesiones futuras.
 
 #### Referencias
 
@@ -1772,4 +1799,4 @@ Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

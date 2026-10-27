@@ -751,6 +751,7 @@ DMM paketini asıl katkıların yerine etkinleştirin.
 - [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-11)
 - [Mesh dosyasını dışa aktar](#mesh_editor-12)
 - [Mod Oluştur](#mesh_editor-13)
+- [Klavye kısayolları](#mesh_editor-14)
 
 </details>
 
@@ -768,6 +769,7 @@ DMM paketini asıl katkıların yerine etkinleştirin.
 - Desteklenen bir PAC, PAM veya PAMLOD için Mesh Düzenleyicide Aç'ı seçin. İçe aktarılan geometri, mevcut **Free Edit** rotasını kullanır.
 - Etkin olduklarında seçim, dönüşümler, fırçalar, topoloji, temizleme, normaller, UV'ler, katmanlar ve Morph & Refit araçlarını kullanın. Devre dışı olan her denetim sınırını açıklar.
 - **Exact Game Asset**, korumalı kaynak kayıtlarını korur. **Free Edit**, yeni doğrulanmış bir çıktı için desteklenen geometri değişikliklerine izin verir.
+- Geometri Katmanları PAC dosyaları için Tam çıktıda da çalışır: Seçimi kopyala ve Yeni Katman Olarak Yapıştır; bitirdiğinizde her kopya geldiği oyun Parçasına yalnızca en yüksek ayrıntı düzeyinde yazılır. Kopya o Parçanın sınırları içinde kalmalıdır; PAM, PAMLOD ve Archive Refit yeni geometri için **Serbest Düzenleme** gerektirir.
 - Çıkış, **Mesh Düzenlemeyi Bitir** düğmesinin yanında ve Araçlar'ın en üstünde, bitirmenin izleyeceği yolu gösterir. Exact ile **Free Edit** arasında geçiş yapmak, bir **Free Edit** paket klasörü seçmek veya CDMW'de bir paket açmak için açın.
 - Düzenlemeler ve Geri Al/Yinele, **Finish Edit Mesh** doğrulayıp sonucu yayınlayana kadar yalıtılmış bir oturumda kalır. Değiştirilen revizyonu dışa aktarmadan önce doğrulamayı tekrar çalıştırın.
 
@@ -1104,6 +1106,10 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Mevcut çıktı klasörlerinin ve ZIP dosyalarının üzerine yazılmaz.
 - Sonuç belirsizse yeni bir hedefle yeniden denemeden önce tamamlanan çıktıyı inceleyin.
 
+- Bir Uyarlamadan sonra **Mod Oluştur**, kıyafetin uyarlandığı vücudu sonraki bir düzenleme geçişinde de dışarıda bırakır; böylece mod yalnızca kıyafeti değiştirir ve diğer vücut modları çalışmaya devam eder.
+- Katman olarak kur da vücudu dışarıda bırakır.
+- Vücutta yaptığınız değişiklikleri de dağıtmak için **Mod Oluştur** penceresinde **Vücudu dahil et** seçeneğini açın.
+
 1. Dışa aktarmayı doğrulamak için gerçekten tamamlanan çıktıyı bağımlılıklarıyla yeniden açıp bilinen bir düzenlemeyi karşılaştırın.
 
 > [!NOTE]
@@ -1121,6 +1127,27 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 
 > [!NOTE]
 > Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
+
+<a id="mesh_editor-14"></a>
+
+### Klavye kısayolları
+
+- Düzenleyicinin tuşları alması için önce görünüm alanına tıklayın.
+- Bir metin alanına yazarken kısayollar bekler ve düğmesi kullanılamayan yerde tuş hiçbir şey yapmaz.
+
+- Araçlar: Q Seç, G **Taşı**, R **Döndür**, S **Ölçek**, Shift+G Tut, Shift+S Yumuşat, I Şişir, P Sıkıştır, Shift+W **Bükme**.
+- Seçim: 1, 2 ve 3 Tepe noktası, Kenar ve Yüz seçer. B Dikdörtgen, C Fırça seçer. A tümünü seçer, Alt+A seçimi temizler, Ctrl+I seçimi tersine çevirir ve L bağlantılı öğeleri seçer. Ctrl ile sayısal tuş takımındaki artı veya eksi seçimi büyütür ya da küçültür. Shift+Z Görünür ile **Röntgen** arasında geçiş yapar.
+- Eklemek için seçerken Shift'i basılı tutun; Shift+tıklama tek bir öğeyi değiştirir. Çıkarmak için Ctrl'yi basılı tutun. İşlem ayarı değişmez.
+- **Görünüm**: F veya sayısal tuş takımındaki nokta seçimi çerçeveler, Home ağı sığdırır. Sayısal tuş takımındaki 1, 3 ve 7 önü, sağı ve üstü gösterir; arkayı, solu ve altı görmek için Ctrl ekleyin.
+- Geçmiş: Ctrl+Z geri alır; Ctrl+Shift+Z veya Ctrl+Y yineler. Delete seçimi ya da Saç Araçları'nda seçili saçı kaldırır.
+- Esc bir hareketi iptal eder, sonra öndeki kayan paneli kapatır, sonra **Etrafında döndür** moduna döner.
+
+- Bir tuşu değiştirmek için **Görünüm** alanı'nda veya Saç Araçları'nda Klavye Kısayolları... seçin.
+- Bir kısayola tıklayın ve yeni tuşlara basın; Esc iptal eder, Backspace kısayolu kaldırır.
+- Zaten kullanılan bir tuş yeni komuta geçer.
+- Tümünü **Sıfırla** varsayılanları geri yükler.
+- Sayfalar, diğer seçim şekilleri, İşlem seçenekleri ve saç araçları tuşsuz başlar.
+- Değişiklikler sonraki oturumlar için saklanır.
 
 #### Referanslar
 
@@ -1765,4 +1792,4 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

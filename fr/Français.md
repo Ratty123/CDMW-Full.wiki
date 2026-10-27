@@ -750,6 +750,7 @@ Activez le paquet DMM à la place de ses contributions originales.
 - [Brouillons enregistrés et mods créés](#mesh_editor-11)
 - [Exporter le fichier de maillage](#mesh_editor-12)
 - [Créer un mod](#mesh_editor-13)
+- [Raccourcis clavier](#mesh_editor-14)
 
 </details>
 
@@ -767,6 +768,7 @@ Activez le paquet DMM à la place de ses contributions originales.
 - choisissez Ouvrir dans l'éditeur de maillage pour un PAC, PAM ou PAMLOD pris en charge. La géométrie importée utilise le mode **Édition libre** disponible.
 - Utilisez la sélection, les transformations, les pinceaux, la topologie, le nettoyage, les normales, les UV, les calques et Morph & Refit lorsqu'ils sont disponibles. Chaque commande désactivée explique sa limite.
 - **Exact Game Asset** conserve les enregistrements source protégés. Le mode **Édition libre** permet les modifications de géométrie prises en charge pour une nouvelle sortie validée.
+- Les Calques géométriques fonctionnent aussi en Exact pour les fichiers PAC : Copier la sélection et Coller un nouveau calque ; à la fin de l'édition, chaque copie est écrite dans la Pièce du jeu dont elle provient, au niveau de détail maximal uniquement. Une copie doit rester dans les limites de cette Pièce ; PAM, PAMLOD et Archive Refit nécessitent **Édition libre** pour toute nouvelle géométrie.
 - **Sortie**, à côté de **Terminer l'édition du maillage** et en haut des Outils, indique la voie suivie à la fin de l’édition. Ouvrez-la pour basculer entre Exact et **Édition libre**, choisir un dossier de paquet du mode **Édition libre** ou ouvrir un paquet dans CDMW.
 - Les modifications et Annuler/Refaire restent dans une session isolée jusqu'à ce que **Terminer l'édition du maillage** valide et publie le résultat. Exécutez à nouveau la validation avant d'exporter la révision modifiée.
 
@@ -1106,6 +1108,10 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 - Les dossiers et ZIP existants ne sont pas écrasés.
 - Si le résultat est incertain, inspectez la sortie finale avant de réessayer vers une nouvelle destination.
 
+- Après un **Ajustement**, Construire un module laisse de côté le corps sur lequel la tenue a été ajustée, y compris lors d'une passe d'édition ultérieure : le mod ne modifie que la tenue et les autres mods de corps continuent de fonctionner.
+- Installer comme superposition le laisse aussi de côté.
+- Pour livrer aussi les modifications apportées au corps, activez **Inclure le corps** dans la fenêtre Construire un module.
+
 1. Pour vérifier une exportation, rouvrez la sortie réellement terminée avec ses dépendances et comparez une modification connue.
 
 > [!NOTE]
@@ -1123,6 +1129,27 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 
 > [!NOTE]
 > La disponibilité des outils dépend toujours du format source, du LOD sélectionné et de la méthode de sortie.
+
+<a id="mesh_editor-14"></a>
+
+### Raccourcis clavier
+
+- Cliquez d’abord dans la fenêtre pour que l’éditeur reçoive les touches.
+- Les raccourcis attendent pendant la saisie dans un champ de texte, et une touche n’a aucun effet là où son bouton est indisponible.
+
+- Outils : Q Sélectionner, G **Déplacer**, R **Rotation**, S **Échelle**, Shift+G Saisir, Shift+S Lisser, I Gonfler, P Pincer, Shift+W **Plier**.
+- Sélection : 1, 2 et 3 choisissent Sommet, Bord et Face. B choisit Rectangulaire et C choisit Pinceau. A sélectionne tout, Alt+A efface la sélection, Ctrl+I l’inverse et L sélectionne les éléments liés. Ctrl avec plus ou moins du pavé numérique agrandit ou réduit la sélection. Shift+Z bascule entre Visible et **Rayons X**.
+- Maintenez Shift pendant la sélection pour ajouter ; un Shift-clic bascule un élément. Maintenez Ctrl pour soustraire. Le réglage Opération reste inchangé.
+- **Vue** : F ou le point du pavé numérique cadre la sélection et Home ajuste le maillage. Les touches 1, 3 et 7 du pavé numérique affichent l’avant, la droite et le dessus ; ajoutez Ctrl pour l’arrière, la gauche et le dessous.
+- Historique : Ctrl+Z annule ; Ctrl+Shift+Z ou Ctrl+Y rétablit. Delete supprime la sélection, ou les cheveux sélectionnés dans les Outils de coiffure.
+- Échap annule un geste, puis ferme le panneau flottant au premier plan, puis revient à **Orbite**.
+
+- Pour changer une touche, choisissez Raccourcis clavier... dans Fenêtre ou dans les Outils de coiffure.
+- Cliquez sur un raccourci et appuyez sur les nouvelles touches ; Échap annule et Retour arrière le supprime.
+- Une touche déjà utilisée passe à la nouvelle commande.
+- Tout réinitialiser rétablit les valeurs par défaut.
+- Les pages, les autres formes de sélection, les choix d’Opération et les outils de coiffure commencent sans touche.
+- Les modifications sont conservées pour les sessions suivantes.
 
 #### Références
 
@@ -1771,4 +1798,4 @@ Compact est le choix par défaut ; votre disposition enregistrée est conservée
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

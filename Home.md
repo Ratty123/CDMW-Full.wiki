@@ -750,6 +750,7 @@ Enable the DMM package in place of its original contributions.
 - [Saved drafts and built mods](#mesh_editor-11)
 - [Export Mesh File](#mesh_editor-12)
 - [Build Mod](#mesh_editor-13)
+- [Keyboard shortcuts](#mesh_editor-14)
 
 </details>
 
@@ -767,6 +768,7 @@ Enable the DMM package in place of its original contributions.
 - Choose **Open in Mesh Editor** for a supported PAC, PAM, or PAMLOD. Imported geometry uses the available **Free Edit** route.
 - Use selection, transforms, brushes, topology, cleanup, normals, UVs, layers, and Morph & Refit where enabled. Each disabled control explains its limit.
 - **Exact Game Asset** preserves protected source records. **Free Edit** permits supported geometry changes for a new validated output.
+- Geometry Layers also work in Exact for PAC files: Copy Selection and Paste New Layer, and **Finish** writes each copy into the game Part it came from, at full detail only. A copy must stay inside that Part's bounds; PAM, PAMLOD and Archive Refit need **Free Edit** for new geometry.
 - **Output**, beside **Finish Edit Mesh** and at the top of Tools, shows the route **Finish** follows. Open it to switch between Exact and **Free Edit**, choose a **Free Edit** package folder, or open a package in CDMW.
 - Edits and **Undo/Redo** stay in an isolated session until **Finish Edit Mesh** validates and publishes the result. Run validation again before exporting the changed revision.
 
@@ -1106,6 +1108,10 @@ Incompatible shapes may still need manual mesh edits.
 - Existing output folders and ZIPs are not overwritten.
 - After an uncertain outcome, inspect the final output before retrying with a new destination.
 
+- After a **Fit**, **Build Mod** leaves out the body the outfit was fitted to, also in a later edit pass, so the mod changes only the outfit and other body mods keep working.
+- Install as Overlay leaves it out too.
+- To also ship changes you made to the body, turn on **Include the body** in the **Build Mod** window.
+
 1. To verify an export, reopen the actual completed output with its dependencies and compare a known edit.
 
 > [!NOTE]
@@ -1123,6 +1129,27 @@ Mesh Editor follows the selected interface language.
 
 > [!NOTE]
 > Tool availability still depends on the source format, selected LOD and output route.
+
+<a id="mesh_editor-14"></a>
+
+### Keyboard shortcuts
+
+- Click the viewport first so the editor receives keys.
+- Shortcuts wait while you type in a text field, and a key does nothing where its button is unavailable.
+
+- Tools: Q Select, G **Move**, R **Rotate**, S **Scale**, Shift+G Grab, Shift+S Smooth, I Inflate, P Pinch, Shift+W **Bend**.
+- Selection: 1, 2 and 3 choose Vertex, Edge and Face. B chooses Rectangle and C chooses Brush. A selects all, Alt+A clears, Ctrl+I inverts and L selects linked elements. Ctrl with numpad plus or minus grows or shrinks the selection. Shift+Z switches between Visible and **X-Ray**.
+- Hold Shift while selecting to add; a Shift-click toggles one element. Hold Ctrl to subtract. The Operation setting stays as it is.
+- **View**: F or numpad period frames the selection and Home fits the mesh. Numpad 1, 3 and 7 show the front, right and top; add Ctrl for the back, left and bottom.
+- History: Ctrl+Z undoes; Ctrl+Shift+Z or Ctrl+Y redoes. Delete removes the selection, or the selected hair in Hair Tools.
+- Escape cancels a gesture, then closes the front floating panel, then returns to **Orbit**.
+
+- To change a key, choose Keyboard Shortcuts... in Viewport or in Hair Tools.
+- Click a shortcut and press the new keys; Escape cancels and Backspace removes it.
+- A key already in use moves to the new command.
+- **Reset** All restores the defaults.
+- Pages, the other selection shapes, Operation choices and hair tools start without keys.
+- Changes are kept for later sessions.
 
 #### References
 
@@ -1770,4 +1797,4 @@ Compact is the default; your saved layout choice is preserved.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

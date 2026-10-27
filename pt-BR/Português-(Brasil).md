@@ -750,6 +750,7 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 - [Rascunhos salvos e mods criados](#mesh_editor-11)
 - [Exportar arquivo de malha](#mesh_editor-12)
 - [Criar mod](#mesh_editor-13)
+- [Atalhos de teclado](#mesh_editor-14)
 
 </details>
 
@@ -767,6 +768,7 @@ Ative o pacote DMM no lugar de suas contribuições originais.
 - Escolha **Abrir no Editor de malha** para um PAC, PAM ou PAMLOD compatível. A geometria importada usa a rota **Free Edit** disponível.
 - Use seleção, transformações, pincéis, topologia, limpeza, normais, UVs, camadas e Transformação e ajuste quando estiverem habilitados. Cada controle desabilitado explica sua limitação.
 - **Exact Game Asset** preserva registros de origem protegidos. **Free Edit** permite alterações de geometria suportadas para uma nova saída validada.
+- As Camadas Geométricas também funcionam em Exato para arquivos PAC: Copiar Seleção e Colar Nova Camada; ao concluir, cada cópia é gravada na Parte do jogo de onde veio, somente no nível de detalhe máximo. Uma cópia precisa ficar dentro dos limites dessa Parte; PAM, PAMLOD e Archive Refit precisam de **Edição livre** para geometria nova.
 - **Saída**, ao lado de Concluir **Editar** Malha e no topo de Ferramentas, mostra o caminho que a conclusão segue. Abra-a para alternar entre Exact e **Free Edit**, escolher uma pasta de pacote do **Free Edit** ou abrir um pacote no CDMW.
 - Edições e Desfazer/Refazer permanecem em sessão isolada até que **Concluir edição de malha** valide e publique o resultado. Execute a validação novamente antes de exportar a revisão alterada.
 
@@ -1106,6 +1108,10 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 - Pastas de saída e ZIPs existentes não são sobrescritos.
 - Se o resultado for incerto, confira a saída final antes de tentar novamente com outro destino.
 
+- Depois de um **Ajuste**, **Criar mod** deixa de fora o corpo ao qual a roupa foi ajustada, também em uma passada de edição posterior, assim o mod altera apenas a roupa e outros mods de corpo continuam funcionando.
+- Instalar como sobreposição também o deixa de fora.
+- Para incluir também as alterações que você fez no corpo, ative **Incluir o corpo** na janela **Criar mod**.
+
 1. Para verificar uma exportação, reabra a saída realmente concluída com suas dependências e compare uma edição conhecida.
 
 > [!NOTE]
@@ -1123,6 +1129,27 @@ Editor de malha segue o idioma selecionado para a interface.
 
 > [!NOTE]
 > A disponibilidade das ferramentas ainda depende do formato de origem, do LOD selecionado e da forma de saída.
+
+<a id="mesh_editor-14"></a>
+
+### Atalhos de teclado
+
+- Clique primeiro na janela de visualização para que o editor receba as teclas.
+- Os atalhos aguardam enquanto você digita em um campo de texto, e uma tecla não faz nada onde o botão dela não está disponível.
+
+- Ferramentas: Q Selecionar, G **Mover**, R **Girar**, S **Escala**, Shift+G Agarrar, Shift+S Suavizar, I Inflar, P Beliscar, Shift+W **Dobrar**.
+- Seleção: 1, 2 e 3 escolhem Vértice, Borda e Face. B escolhe Retângulo e C escolhe Pincel. A seleciona tudo, Alt+A limpa a seleção, Ctrl+I a inverte e L seleciona elementos vinculados. Ctrl com mais ou menos do teclado numérico aumenta ou reduz a seleção. Shift+Z alterna entre Visível e **Raio X**.
+- Segure Shift ao selecionar para adicionar; um Shift+clique alterna um elemento. Segure Ctrl para subtrair. A configuração Operação não muda.
+- Visualização: F ou o ponto do teclado numérico enquadra a seleção e Home ajusta a malha. As teclas 1, 3 e 7 do teclado numérico mostram frente, direita e topo; adicione Ctrl para trás, esquerda e base.
+- Histórico: Ctrl+Z desfaz; Ctrl+Shift+Z ou Ctrl+Y refaz. Delete remove a seleção, ou o cabelo selecionado em Ferramentas de cabelo.
+- Esc cancela um gesto, depois fecha o painel flutuante da frente e depois volta para **Orbitar**.
+
+- Para mudar uma tecla, escolha Atalhos de teclado... em Janela de visualização ou em Ferramentas de cabelo.
+- Clique em um atalho e pressione as novas teclas; Esc cancela e Backspace o remove.
+- Uma tecla já em uso passa para o novo comando.
+- **Redefinir** tudo restaura os padrões.
+- Páginas, as outras formas de seleção, as opções de Operação e as ferramentas de cabelo começam sem teclas.
+- As alterações são mantidas para as próximas sessões.
 
 #### Referências
 
@@ -1771,4 +1798,4 @@ Compacto é o padrão; sua escolha de layout salva é preservada.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`

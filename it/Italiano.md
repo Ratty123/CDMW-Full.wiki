@@ -750,6 +750,7 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 - [Bozze salvate e mod costruite](#mesh_editor-11)
 - [Esporta file mesh](#mesh_editor-12)
 - [Costruisci mod](#mesh_editor-13)
+- [Scorciatoie da tastiera](#mesh_editor-14)
 
 </details>
 
@@ -767,6 +768,7 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 - scegliere **Apri nell'Editor di mesh** per un PAC, PAM o PAMLOD supportato. La geometria importata utilizza il percorso **Modifica libera** disponibile.
 - Usa selezione, trasformazioni, pennelli, topologia, pulizia, normali, UV, livelli e Modellazione e adattamento dove abilitati. Ogni controllo disabilitato spiega il proprio limite.
 - **Exact Game Asset** conserva i record di origine protetti. **Free Edit** consente modifiche alla geometria supportata per un nuovo output convalidato.
+- I Livelli di geometria funzionano anche in Esatto per i file PAC: Selezione Copia e Incolla nuovo livello; al termine ogni copia viene scritta nella Parte del gioco da cui proviene, solo al massimo livello di dettaglio. Una copia deve restare entro i limiti di quella Parte; PAM, PAMLOD e Archive Refit richiedono **Modifica libera** per la nuova geometria.
 - **Uscita**, accanto a **Termina la modifica della mesh** e in cima a Strumenti, mostra il percorso seguito al termine. Aprila per passare tra Exact e **Free Edit**, scegliere una cartella del pacchetto **Free Edit** o aprire un pacchetto in CDMW.
 - Le modifiche e le operazioni Annulla/Ripeti rimangono in una sessione isolata finché **Finish Edit Mesh** non convalida e pubblica il risultato. Eseguire nuovamente la convalida prima di esportare la revisione modificata.
 
@@ -1106,6 +1108,10 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 - Cartelle di output e ZIP esistenti non vengono sovrascritti.
 - Se l'esito è incerto, ispeziona l'output finale prima di riprovare con una nuova destinazione.
 
+- Dopo un Adattamento, **Costruisci mod** esclude il corpo su cui è stato adattato l'abbigliamento, anche in un passaggio di modifica successivo, così la mod cambia solo l'abbigliamento e le altre mod del corpo continuano a funzionare.
+- Anche Installa come overlay lo esclude.
+- Per includere anche le modifiche che hai fatto al corpo, attiva **Includi il corpo** nella finestra **Costruisci mod**.
+
 1. Per verificare un'esportazione, riapri l'output effettivamente completato con le sue dipendenze e confronta una modifica nota.
 
 > [!NOTE]
@@ -1123,6 +1129,27 @@ Editor di mesh segue la lingua selezionata per l'interfaccia.
 
 > [!NOTE]
 > La disponibilità degli strumenti dipende comunque dal formato di origine, dal LOD selezionato e dal percorso di output.
+
+<a id="mesh_editor-14"></a>
+
+### Scorciatoie da tastiera
+
+- Fai prima clic nella finestra perché l’editor riceva i tasti.
+- Le scorciatoie attendono mentre scrivi in un campo di testo e un tasto non fa nulla dove il suo pulsante non è disponibile.
+
+- Strumenti: Q Seleziona, G **Sposta**, R **Ruota**, S **Scala**, Shift+G Afferra, Shift+S Leviga, I Gonfia, P Pizzica, Shift+W Piegare.
+- Selezione: 1, 2 e 3 scelgono Vertice, Bordo e Faccia. B sceglie Rettangolo e C sceglie Pennello. A seleziona tutto, Alt+A cancella la selezione, Ctrl+I la inverte e L seleziona gli elementi collegati. Ctrl con più o meno del tastierino numerico espande o riduce la selezione. Shift+Z alterna tra Visibile e **Raggi X**.
+- Tieni premuto Shift durante la selezione per aggiungere; uno Shift-clic alterna un elemento. Tieni premuto Ctrl per sottrarre. L’impostazione Operazione non cambia.
+- Vista: F o il punto del tastierino numerico inquadra la selezione e Home adatta la mesh. I tasti 1, 3 e 7 del tastierino numerico mostrano fronte, destra e alto; aggiungi Ctrl per retro, sinistra e basso.
+- Cronologia: Ctrl+Z annulla; Ctrl+Shift+Z o Ctrl+Y ripete. Delete rimuove la selezione, o i capelli selezionati negli Strumenti per capelli.
+- Esc annulla un gesto, poi chiude il pannello mobile in primo piano, poi torna a **Orbita**.
+
+- Per cambiare un tasto, scegli Scorciatoie da tastiera... in Finestra o negli Strumenti per capelli.
+- Fai clic su una scorciatoia e premi i nuovi tasti; Esc annulla e Backspace la rimuove.
+- Un tasto già in uso passa al nuovo comando.
+- Reimposta tutto ripristina i valori predefiniti.
+- Le pagine, le altre forme di selezione, le scelte di Operazione e gli strumenti per capelli iniziano senza tasti.
+- Le modifiche restano per le sessioni successive.
 
 #### Riferimenti
 
@@ -1770,4 +1797,4 @@ Compatto è il valore predefinito; il layout salvato viene mantenuto.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`
+CDMW `0.11.0-alpha.26` · `e4a31547fecd`
