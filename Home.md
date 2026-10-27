@@ -149,6 +149,7 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 | [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-model-library) | Assets > Model Library |
 | [Item Icons](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-item-icons) | Assets > Item Icons |
 | [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > Mesh Editor |
+| [Drafts & Mods](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > **Drafts & Mods** |
 | [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations) | Authoring > Placement & Animations |
 | [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures) | Authoring > Textures |
 | [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management) | Utilities > **Mod** Management |
@@ -746,7 +747,7 @@ Enable the DMM package in place of its original contributions.
 - [Rig & Weights](#mesh_editor-8)
 - [Morph & Refit](#mesh_editor-9)
 - [Finish Edit Mesh](#mesh_editor-10)
-- [Drafts](#mesh_editor-11)
+- [Saved drafts and built mods](#mesh_editor-11)
 - [Export Mesh File](#mesh_editor-12)
 - [Build Mod](#mesh_editor-13)
 
@@ -845,10 +846,11 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 <details>
 <summary><strong>Material experiments</strong></summary>
 
-1. Select parts, then expand **Glow**, **Translucency**, or **Shader experiments** under their separate Inspector headings.
+1. Open **Parts** at the top of the Inspector and choose the parts there.
+1. Choose **Back to Inspector**, then expand **Glow**, **Translucency**, or **Shader experiments** under their separate Inspector headings.
 
-- **Parts** can remain collapsed while editing materials.
-- **Mesh islands** starts collapsed inside **Parts**.
+- The **Parts** page replaces the Inspector, so these sections are hidden while it is open.
+- **Mesh islands** is a separate tab on the **Parts** page.
 - Supported choices depend on the captured source shader and material dependencies.
 
 > **ℹ️ Info**
@@ -957,12 +959,16 @@ Its implementation is retained.
 
 ### Morph & Refit
 
-1. For an existing item, start with **Modify Original**.
+1. For an existing item, start with **Open in Mesh Editor**.
 1. Load or assign the body driver, load the garments, select their parts and bind them.
 1. Inspect the fit at cuffs, underarms, belts and thin trim.
 1. **Reset** discards a preview; **Bake** keeps it.
 
 - Refit changes geometry, not the skeleton or animation.
+
+- **Bake** is the last step in Morph & Refit, not the export.
+- After **Bake**, the panel names the next steps: choose **Finish Edit Mesh** at the top right, then **Build Mod** on the page that opens.
+- With **Free Edit** output, **Finish** saves the package instead.
 
 - **Fit all enabled garments** starts fresh setups at 100% Tightness and retains explicit Part and mesh-island choices.
 - Cloth layers stay separate; recognized solid accessories and attached bows keep their shape.
@@ -1038,7 +1044,8 @@ Incompatible shapes may still need manual mesh edits.
 
 > [!IMPORTANT]
 > - **Finish** accepts one validated revision into CDMW.
-> - It does not write a mod folder, install an overlay or guarantee that a recoverable draft was saved.
+> - It does not write a mod folder or install an overlay.
+> - For a mesh opened from Archive Browser, it also saves a draft you can continue after restarting CDMW.
 > - **Build Mod** can reuse that validation until another edit changes the revision.
 > - **Free Edit** uses its own export package route.
 
@@ -1051,17 +1058,30 @@ Incompatible shapes may still need manual mesh edits.
 
 <a id="mesh_editor-11"></a>
 
-### Drafts
+### Saved drafts and built mods
 
-- Draft recovery needs an associated project and matching source data.
+- A mesh opened from Archive Browser saves a draft each time you choose **Finish Edit Mesh**, so you can close CDMW and continue later.
+- Changes still open in the editor are saved when you finish them.
+- **Build Mod** also keeps the editing state with the mod.
 
-1. Keep the project descriptor, workspace manifest and saved generations together.
+- Open **Drafts & Mods** from the tool list. **Continue Earlier Work...**, in Mesh Editor or on a mesh's right-click menu in Archive Browser, opens it as well.
+- Each row shows when it was saved, its name, the game file, whether it is a draft or a built mod, its edit pass, and whether it matches the current game files.
+- Select a row and choose **Continue Editing**. CDMW selects the game file in Archive Browser, then restores removed parts, the Morph & Refit setup and the fitted shape.
+- Choose **Name Draft...** in Mesh Editor to name the open draft and choose its project. In **Drafts & Mods**, change a name, project or your notes under Details, then choose **Save Changes**.
+- Choose **New Project...** to group related work, then **Move to Project...** to put the selected drafts and mods in it. Deleting a project keeps its drafts and mods.
+- Choose **Duplicate...** to copy a draft and try a variation without changing the original.
+- Choose **Delete...** to remove a draft. For a built mod, **Remove from List...** keeps the mod folder; use **Open Folder** to delete its files yourself.
+- Choose **Add Mod Folder...** for a mod built by an earlier version or by someone else. **Continue Editing** opens its finished mesh as a new edit pass, with the game's own materials, skeleton and textures.
 
-> [!NOTE]
-> A source mismatch refuses recovery.
+- Opening a game file that already has drafts asks first, before anything loads.
 
-> [!WARNING]
-> A recovered older generation is not proof that the latest edit or exported package was recovered.
+1. Choose Resume for the newest draft, Start Fresh to edit the game file, or **Choose a Draft...** to pick another.
+
+- Your drafts are kept either way.
+
+- If the game has changed the file since the work was saved, CDMW asks before continuing from its saved copy of the earlier file.
+- **Undo/Redo** history is not saved.
+- A recovered older save may not include the newest edit.
 
 <a id="mesh_editor-12"></a>
 
@@ -1750,4 +1770,4 @@ Compact is the default; your saved layout choice is preserved.
 
 ---
 
-CDMW `0.11.0-alpha.25` · `c0bc041598a7`
+CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`

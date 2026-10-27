@@ -28,7 +28,7 @@
 **Yardımcı Araçlar**
 
 - [Mod yönetimi](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mod-management)
-- [Bağımsız eşyalar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-independent-item-packages)
+- [Bağımsız öğeler](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-independent-item-packages)
 - [Çeviriler / Metin Arama](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-translations-and-text-search)
 - [Format Gezgini / Araştırma](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-formats-and-research)
 

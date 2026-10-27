@@ -3,12 +3,12 @@
 **[Startseite](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-home)**
 
 - [Erste Schritte](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#start-here)
-- [Uebersicht](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#overview)
+- [Übersicht](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#overview)
 - [Sicherheitsmodell](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#safety)
 
 **Erste Schritte**
 
-- [Erster-Lauf-Checkliste](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started)
+- [Checkliste zum Erststart](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started)
 - [Dokumentationsübersicht](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-tools-and-navigation)
 - [Häufige Fragen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-faq)
 

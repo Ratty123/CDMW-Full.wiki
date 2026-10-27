@@ -27,7 +27,7 @@
 
 **ユーティリティ**
 
-- [MOD管理](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-mod-management)
+- [Mod管理](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-mod-management)
 - [独立アイテム](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-independent-item-packages)
 - [翻訳 / テキスト検索](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-translations-and-text-search)
 - [フォーマット エクスプローラー / 研究](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-formats-and-research)

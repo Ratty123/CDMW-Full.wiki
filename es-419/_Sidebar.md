@@ -12,10 +12,10 @@
 - [Índice de documentación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-tools-and-navigation)
 - [Preguntas frecuentes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-faq)
 
-**Activos**
+**Recursos**
 
 - [Explorador de archivos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-archive-browser)
-- [Crear artículo nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-create-new-item)
+- [Crear nuevo objeto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-create-new-item)
 - [Biblioteca de modelos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-model-library)
 - [Creador de iconos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#guide-item-icons)
 

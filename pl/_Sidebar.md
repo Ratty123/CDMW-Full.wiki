@@ -17,7 +17,7 @@
 - [Przeglądarka archiwów](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-archive-browser)
 - [Utwórz nowy przedmiot](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-create-new-item)
 - [Biblioteka modeli](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-model-library)
-- [Twórca Ikon](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-item-icons)
+- [Kreator ikon](https://github.com/Ratty123/CDMW-Full/wiki/Polski#guide-item-icons)
 
 **Tworzenie**
 

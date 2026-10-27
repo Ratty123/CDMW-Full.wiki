@@ -8,7 +8,7 @@
 
 **從這裡開始**
 
-- [首次運行檢查表](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-getting-started)
+- [首次執行檢查表](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-getting-started)
 - [說明文件索引](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-tools-and-navigation)
 - [常見問題](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-faq)
 
@@ -17,7 +17,7 @@
 - [封存檔瀏覽器](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-archive-browser)
 - [建立新物品](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-create-new-item)
 - [模型庫](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-model-library)
-- [圖標創建者](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-item-icons)
+- [圖示建立器](https://github.com/Ratty123/CDMW-Full/wiki/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87#guide-item-icons)
 
 **創作**
 

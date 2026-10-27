@@ -10,7 +10,7 @@
 **Empieza aquí**
 
 - [Inicio](#guide-home)
-- [Lista de primera ejecucion](#guide-getting-started)
+- [Lista de primera ejecución](#guide-getting-started)
 - [Índice de documentación](#guide-tools-and-navigation)
 - [Preguntas frecuentes](#guide-faq)
 
@@ -31,13 +31,13 @@
 
 - [Gestión de mods](#guide-mod-management)
 - [Objetos independientes](#guide-independent-item-packages)
-- [Traducciones / Busqueda de texto](#guide-translations-and-text-search)
+- [Traducciones / Búsqueda de texto](#guide-translations-and-text-search)
 - [Explorador de formatos / Investigación](#guide-formats-and-research)
 
 **Ayuda**
 
 - [Perfil y configuración](#guide-settings-and-profiles)
-- [Solucion de problemas y limites](#guide-troubleshooting-and-reporting)
+- [Solución de problemas y límites](#guide-troubleshooting-and-reporting)
 - [Contribuir](#guide-contributing)
 
 </details>
@@ -54,7 +54,7 @@
 
 ### Empieza aquí
 
-[Lista de primera ejecucion](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started) · [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-create-new-item) · [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor)
+[Lista de primera ejecución](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started) · [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-create-new-item) · [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor)
 
 <a id="overview"></a>
 
@@ -64,9 +64,9 @@
 | --- | --- |
 | Activos | [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#new_item_studio), [Explorador de archivos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#archive_browser), [Biblioteca de modelos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#model_library), y [Creador de iconos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#icon_creator) |
 | Creación | [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#mesh_editor), [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#placement_studio), y [Texturas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#workflow_overview) |
-| Utilidades | [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#mod_management) (incluido [Reempaquetar](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#mod_package_retrofit)), [Explorador de formatos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#format_explorer), [Traducciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#translation_studio), [Investigación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#research), y [Busqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#text_search) |
+| Utilidades | [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#mod_management) (incluido [Reempaquetar](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#mod_package_retrofit)), [Explorador de formatos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#format_explorer), [Traducciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#translation_studio), [Investigación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#research), y [Búsqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#text_search) |
 
-- En la primera ejecución, siga las instrucciones: [Lista de primera ejecucion](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#first_run_checklist).
+- En la primera ejecución, siga las instrucciones: [Lista de primera ejecución](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#first_run_checklist).
 - El Espacio de trabajo compacto es el diseño del primer inicio; una opción guardada de Compacto o Clásico sigue teniendo prioridad.
 
 > [!NOTE]
@@ -80,17 +80,17 @@
 - La aplicación es conservadora porque muchos archivos DDS son texturas de datos, no imágenes comunes.
 - Una textura que parece aburrida, plana, ruidosa o repleta de canales puede contener normales, máscaras, vectores, altura o datos de respuesta del material.
 
-- **Politica de texturas** y las reglas automáticas intentan mantener los mapas técnicos riesgosos lejos del procesamiento PNG/exclusivo visible genérico.
+- **Política de texturas** y las reglas automáticas intentan mantener los mapas técnicos riesgosos lejos del procesamiento PNG/exclusivo visible genérico.
 - **Perfiles del planificador** y **rutas del planificador** son controles avanzados para cambiar esas suposiciones cuando conoces la familia de archivos.
 - **Vista previa Policy** es la vista de verificación previa por archivo. Úselo antes de ejecuciones grandes.
-- **Simulacion** y filtros de carpetas pequeñas son útiles para validar un plan sin comprometerse con un pase de salida completo.
+- **Simulación** y filtros de carpetas pequeñas son útiles para validar un plan sin comprometerse con un pase de salida completo.
 - La aplicación de parches de archivos requiere una acción explícita y utiliza copias de seguridad cuando sea compatible; la extracción y la vista previa son de solo lectura.
 
 Si no estás seguro de qué es un archivo, clasifíquelo o inspecciónelo en Investigación antes de asignarle un perfil de flujo de trabajo agresivo.
 
 ### Índice de documentación
 
-- [Lista de primera ejecucion](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started)
+- [Lista de primera ejecución](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started)
 - [Índice de documentación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-tools-and-navigation)
 - [Explorador de archivos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-archive-browser)
 - [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-create-new-item)
@@ -101,10 +101,10 @@ Si no estás seguro de qué es un archivo, clasifíquelo o inspecciónelo en Inv
 - [Creador de iconos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-item-icons)
 - [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mod-management)
 - [Objetos independientes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-independent-item-packages)
-- [Traducciones / Busqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-translations-and-text-search)
+- [Traducciones / Búsqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-translations-and-text-search)
 - [Explorador de formatos / Investigación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-formats-and-research)
 - [Perfil y configuración](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-settings-and-profiles)
-- [Solucion de problemas y limites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-troubleshooting-and-reporting)
+- [Solución de problemas y límites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-troubleshooting-and-reporting)
 - [Preguntas frecuentes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-faq)
 - [Contribuir](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-contributing)
 
@@ -114,7 +114,7 @@ Si no estás seguro de qué es un archivo, clasifíquelo o inspecciónelo en Inv
 
 <a id="guide-getting-started"></a>
 
-## Lista de primera ejecucion
+## Lista de primera ejecución
 
 <a id="first_run_checklist"></a>
 
@@ -128,7 +128,7 @@ Si no estás seguro de qué es un archivo, clasifíquelo o inspecciónelo en Inv
 1. Trata las acciones de parcheo e instalación de archivos como escrituras deliberadas: revisa el destino, la confirmación, la copia de seguridad y el modo de salida. La vista previa, la extracción y la creación normal de paquetes sueltos no parchean archivos.
 1. Cuando la configuración sea estable, exporta desde **Ajustes > General** un perfil de la aplicación para que las rutas, las preferencias, el idioma y el diseño puedan restaurarse juntos.
 
-Si algo falla, abre [Solucion de problemas y limites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#troubleshooting) y verifique el Registro en vivo antes de cambiar muchas configuraciones a la vez.
+Si algo falla, abre [Solución de problemas y límites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#troubleshooting) y verifique el Registro en vivo antes de cambiar muchas configuraciones a la vez.
 
 #### Referencias
 
@@ -147,8 +147,9 @@ Si algo falla, abre [Solucion de problemas y limites](https://github.com/Ratty12
 | [Explorar archivos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-archive-browser) | Activos > Explorar archivos |
 | [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-create-new-item) | Activos > Crear objeto nuevo |
 | [Biblioteca de modelos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-model-library) | Activos > Biblioteca de modelos |
-| [Iconos de elemento](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-item-icons) | Activos > Iconos de elemento |
+| [Iconos de objetos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-item-icons) | Activos > Iconos de objetos |
 | [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor) | Creación > Editor de mallas |
+| [Borradores y mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor) | Creación > **Borradores y mods** |
 | [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-placement-and-animations) | Creación > Colocación y animaciones |
 | [Texturas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-textures) | Creación > Texturas |
 | [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mod-management) | Utilidades > Gestión de mods |
@@ -160,7 +161,7 @@ Si algo falla, abre [Solucion de problemas y limites](https://github.com/Ratty12
 ### Índice de documentación
 
 - [Crimson Desert Mod Workbench · Documentación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-home)
-- [Lista de primera ejecucion](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started)
+- [Lista de primera ejecución](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-getting-started)
 - [Explorador de archivos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-archive-browser)
 - [Crear objeto nuevo](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-create-new-item)
 - [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor)
@@ -170,10 +171,10 @@ Si algo falla, abre [Solucion de problemas y limites](https://github.com/Ratty12
 - [Creador de iconos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-item-icons)
 - [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mod-management)
 - [Objetos independientes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-independent-item-packages)
-- [Traducciones / Busqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-translations-and-text-search)
+- [Traducciones / Búsqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-translations-and-text-search)
 - [Explorador de formatos / Investigación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-formats-and-research)
 - [Perfil y configuración](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-settings-and-profiles)
-- [Solucion de problemas y limites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-troubleshooting-and-reporting)
+- [Solución de problemas y límites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-troubleshooting-and-reporting)
 - [Preguntas frecuentes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-faq)
 - [Contribuir](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-contributing)
 
@@ -200,7 +201,7 @@ Si algo falla, abre [Solucion de problemas y limites](https://github.com/Ratty12
 
 - Normalmente, las normales, las máscaras empaquetadas, los vectores, los mapas de altura y los mapas de desplazamiento deben permanecer preservados primero a menos que conozcas la familia.
 
-##### ¿Cuándo debo usar Texture Reemplazor?
+##### ¿Cuándo debo usar Reemplazo de texturas?
 
 1. Úselo para reemplazos de PNG/DDS editados de una sola vez.
 1. Utilice el flujo de trabajo de texturas para la reconstrucción o ampliación por lotes de un árbol DDS suelto.
@@ -227,11 +228,11 @@ Solo para flujos de trabajo compatibles.
 ##### ¿Dónde se almacenan las configuraciones?
 
 - El archivo de configuración y el caché se almacenan junto al ejecutable o al código fuente local.
-- Ver [Configuracion, archivos y dependencias](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#profile_settings).
+- Ver [Configuración, archivos y dependencias](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#profile_settings).
 
 ##### ¿Por qué la búsqueda no encuentra mi tema?
 
-Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas de campos o síntomas como `DDS nativo`, `Brillo`, `normal`, `archivo`, `perfil`, o `modelos listos para mod`.
+Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas de campos o síntomas como `DDS nativo`, `Brillo`, `normal`, `archive`, `perfil`, o `listo para mod`.
 
 [↑ Contenido](#contents)
 
@@ -254,32 +255,32 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 ### Explorador de archivos
 
 - **Explorador de archivos** es la superficie de inspección en la aplicación para los datos del paquete Crimson Desert.
-- Puede explorar archivos en vista plana o de árbol, obtener una vista previa de muchos formatos compatibles directamente, extraer archivos y, para flujos de trabajo compatibles, parchear los archivos del juego o escribir resultados sueltos listos para modificaciones con soporte de confirmación y copia de seguridad.
+- Puede explorar archivos en vista plana o de árbol, obtener una vista previa de muchos formatos compatibles directamente, extraer archivos y, para flujos de trabajo compatibles, parchear los archivos del juego o escribir resultados sueltos listos para mods con soporte de confirmación y copia de seguridad.
 
 > [!WARNING]
 > - **Nota del primer análisis:** establecer **Configuración > Rutas > Ubicaciones de archivo > Juego/Paquete** primero.
-> - La indexación de sidecars global opcional puede llevar mucho tiempo porque lee muchos sidecars de materiales para **crear** conexiones de textura inversa.
+> - La indexación de archivos complementarios global opcional puede llevar mucho tiempo porque lee muchos archivos complementarios de materiales para **crear** conexiones de textura inversa.
 > - Si lo habilita, déjelo completar; El recuento de trabajadores y el comportamiento de la caché se configuran en **Configuración > Rendimiento**.
 
 | Área | Para qué sirve | Acciones típicas |
 | --- | --- | --- |
-| Archivos del archivo | Índice navegable de entradas de paquetes. | Filtre, ordene columnas, cambie el tamaño de las columnas, cambie Plano/Carpetas/Categorías, seleccione archivos o carpetas y lea los **Estado** columna para estado mod activo/original/duplicado sombreado. |
-| **Vista** previa | **Vista** rápida del activo seleccionado. | Ver imágenes, texto codificado por colores/resúmenes XML/HKX, resúmenes binarios, audio/vídeo, modelos 3D y contexto de material derivado de sidecar. |
-| Familia de activos | Mapa de conexión bajo demanda para el recurso seleccionado. | Clic **Familia de activos** para cargar u ocultar su lista de relaciones de texturas, sidecars de materiales, esqueletos, animaciones, metadatos, paquetes, estado de resolución y recuentos de uso sin reducir el ancho de la vista previa inicial. |
+| Archivos empaquetados | Índice navegable de entradas de paquetes. | Filtre, ordene columnas, cambie el tamaño de las columnas, cambie Plano/Carpetas/Categorías, seleccione archivos o carpetas y lea los **Estado** columna para estado mod activo/original/duplicado sombreado. |
+| **Vista** previa | **Vista** rápida del activo seleccionado. | Ver imágenes, texto codificado por colores/resúmenes XML/HKX, resúmenes binarios, audio/vídeo, modelos 3D y contexto de material derivado de archivo complementario. |
+| Familia de activos | Mapa de conexión bajo demanda para el recurso seleccionado. | Clic **Familia de activos** para cargar u ocultar su lista de relaciones de texturas, archivos complementarios de materiales, esqueletos, animaciones, metadatos, paquetes, estado de resolución y recuentos de uso sin reducir el ancho de la vista previa inicial. |
 | Detalles | Metadatos y diagnósticos estructurados. | Verifique tamaños, compresión, etiquetas de paquetes, cadenas, resúmenes de importación, vista previa de diagnósticos y advertencias. |
-| Buscador de elementos | Búsqueda visual de elementos respaldada por información del elemento, localización, íconos y relaciones de archivo. | Buscar por nombre/categoría de elemento, explorar íconos, regresar a las entradas del archivo y elegir una fuente de ubicación entre los activos de elementos resueltos. |
+| Buscador de elementos | Búsqueda visual de objetos respaldada por información del objeto, localización, íconos y relaciones de archivo. | Busca por nombre o categoría de objeto, explora iconos, vuelve a las entradas de los archivos y elige un origen de colocación entre los recursos de objetos resueltos. |
 | Acciones de malla | Inspección, exportación y creación directa de malla. | Abre en Editor de mallas, exporta OBJ/FBX y sus dependencias, inspecciona las referencias y mantén separados los flujos de trabajo de colocación/HKX no relacionados. |
 | Colocación y animaciones | Revisión de animación y colocación de equipos. | Abra el espacio de trabajo dedicado desde Autoría. Las acciones HKX están temporalmente ausentes de los menús contextuales de archivos y herramientas; La inspección de solo lectura permanece disponible. |
 
 - Escanear las raíces de los paquetes y almacenar en caché el índice del archivo descubierto localmente.
 - Filtre por ruta, paquete, carpeta, función probable, tamaño y capacidad de vista previa, luego cambie entre navegación plana y en árbol según sea necesario.
-- Usa el **Estado** columna para comprender duplicados de administradores de mods como DMM: las filas de mods activas anulan las originales, las filas sombreadas están presentes pero no la carga útil activa y las filas de mods agregados no tienen contraparte original.
-- **Vista** previa de DDS/imágenes admitidas, archivos tipo texto y activos estructurados como `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, resúmenes de HKX/Havok, audio/video y recursos de modelos como `.pam`, `.pamlod`, y `.pac`.
+- Usa el **Estado** columna para comprender duplicados de gestores de mods como DMM: las filas de mods activas anulan las originales, las filas sombreadas están presentes pero no la carga útil activa y las filas de mods agregados no tienen contraparte original.
+- **Vista** previa de DDS/imágenes admitidas, archivos tipo texto y activos estructurados como `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, resúmenes de HKX/Havok, audio/vídeo y recursos de modelos como `.pam`, `.pamlod`, y `.pac`.
 - Extraer contenido seleccionado o filtrado a carpetas sueltas.
-- Uso **Buscador de elementos** cuando un nombre/categoría/icono es un mejor punto de partida que una ruta sin formato; Las categorías de armaduras y equipo para caballos se infieren a partir de nombres de elementos, ID y metadatos del juego cuando sea posible.
+- Uso **Buscador de elementos** cuando un nombre/categoría/icono es un mejor punto de partida que una ruta sin formato; Las categorías de armaduras y equipo para caballos se infieren a partir de nombres de objetos, ID y metadatos del juego cuando sea posible.
 - Uso **Buscador de cuerpos y rostros** para explorar modelos y variantes de apariencia, incluidas criaturas y monturas, con miniaturas y una vista previa interactiva independiente.
-- Inspecciona las texturas de los modelos referenciados, exporta las mallas compatibles como OBJ/FBX con dependencias, o abre una directamente en Editor de mallas. Las operaciones de reemplazo/importación-previsualización, intercambio, edición de materiales y transferencia de herramientas de textura no son acciones de malla Explorador de archivos.
-- Uso [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#placement_studio) para revisar la ubicación de los equipos admitidos, los enchufes y los reemplazos de animaciones.
+- Inspecciona las texturas de los modelos referenciados, exporta las mallas compatibles como OBJ/FBX con dependencias, o abre una directamente en el Editor de mallas. Las operaciones de reemplazo/importación-vista previa, intercambio, edición de materiales y transferencia de herramientas de textura no son acciones de malla del Explorador de archivos.
+- Uso [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#placement_studio) para revisar la ubicación de los equipos admitidos, los zócalos y los reemplazos de animaciones.
 - Inspecciona y extrae las entradas DDS sin editarlas aquí, parchea las entradas de audio compatibles y restaura las copias de seguridad creadas por las operaciones de parcheo sin textura compatibles.
 - Usa Texturas para editar, recolorear, ampliar resolución y revisar sustituciones.
 
@@ -297,15 +298,15 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 1. Utilice la vista plana cuando realice búsquedas amplias y la vista de árbol cuando siga carpetas.
 
 > [!NOTE]
-> - **Encontrar cosas rápidamente:** la búsqueda principal verifica rutas, nombres base y alias de elementos/localizaciones vinculados cuando el índice de nombres de elementos está disponible.
-> - **Item Nombre** muestra un nombre hash directo de información de elemento/localización al modelo cuando está disponible; de ​​lo contrario, muestra el nombre de familia de modelos, icono, textura o sidecar mejor relacionado.
-> - Pase el cursor sobre la celda para ver si el nombre es exacto o inferido; un nombre inferido es evidencia de navegación, no prueba de que el archivo seleccionado sea ese elemento.
+> - **Encontrar cosas rápidamente:** la búsqueda principal verifica rutas, nombres base y alias de objetos/localizaciones vinculados cuando el índice de nombres de objetos está disponible.
+> - **Nombre de objeto** muestra un nombre hash directo de información de objeto/localización al modelo cuando está disponible; de ​​lo contrario, muestra el nombre de familia de modelos, icono, textura o archivo complementario mejor relacionado.
+> - Pase el cursor sobre la celda para ver si el nombre es exacto o inferido; un nombre inferido es evidencia de navegación, no prueba de que el archivo seleccionado sea ese objeto.
 
 #### Buscar archivos útiles
 
 - Filtrar por fragmentos de ruta, paquete, extensión de archivo, función, tamaño y capacidad de vista previa.
 - Utilice filtros de inclusión para lo que desee y filtros de exclusión para familias ruidosas.
-- Para mallas y sidecars, haga clic **Familia de activos** para cargar texturas relacionadas, XML, sidecars de materiales, esqueletos y metadatos solo cuando sea necesario.
+- Para mallas y archivos complementarios, haga clic **Familia de activos** para cargar texturas relacionadas, XML, archivos complementarios de materiales, esqueletos y metadatos solo cuando sea necesario.
 - Uso **Buscador de elementos** para búsqueda basada en nombre/icono/categoría cuando se desconoce la ruta del archivo.
 
 #### Buscar cuerpos y rostros
@@ -329,17 +330,17 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 
 | Objetivo | Uso | Notas |
 | --- | --- | --- |
-| Buscar un carácter o modelo de artículo | Busca por raíz de archivo, carpeta o nombre del juego; utilice la **Item Nombre** columna cuando esté disponible. | La información sobre herramientas identifica nombres directos y evidencia de navegación inferida sin gastar una segunda columna de la tabla en confianza. |
-| Indique qué duplicado está activo | Lea la **Estado** columna. | **Modificación activa** es la carga útil de reemplazo que actualmente gana a una original; **Original sombreado** o **Modo sombreado** significa que otra fila con la misma ruta virtual tiene prioridad. |
+| Buscar un carácter o modelo de objeto | Busca por raíz de archivo, carpeta o nombre del juego; utilice la **Nombre de objeto** columna cuando esté disponible. | La información sobre herramientas identifica nombres directos y evidencia de navegación inferida sin gastar una segunda columna de la tabla en confianza. |
+| Indique qué duplicado está activo | Lea la **Estado** columna. | **Mod activo** es la carga útil de reemplazo que actualmente gana a una original; **Original sombreado** o **Mod oculto por otro** significa que otra fila con la misma ruta virtual tiene prioridad. |
 | Buscar texturas utilizadas por un modelo | Seleccione el modelo y haga clic **Familia de activos**. | Resuelto significa que la aplicación encontró una entrada de archivo; parcial significa que existen metadatos pero algunos datos de archivo o decodificación de texturas están incompletos. |
 | Revisar la ubicación del equipo | Abrir **Colocación y animaciones**. | Prepare el objetivo y el reemplazo, compare su ubicación y animación y luego revise los archivos exactos antes de exportarlos. |
-| Encuentra valores materiales | Buscar `.pac_xml`, `.pam_xml`, `.pamlod_xml`, o `.pami` sidecares. | Inspecciona el archivo complementario y su familia de recursos como contexto de solo lectura. El editor de mallas ofrece **Brillo**, Translucidez y **Experimentos de sombreado** experimentales para piezas compatibles con dependencias de materiales capturadas. |
+| Buscar valores de materiales | Buscar `.pac_xml`, `.pam_xml`, `.pamlod_xml`, o `.pami` archivos complementarios. | Inspecciona el archivo complementario y su familia de recursos como contexto de solo lectura. El editor de mallas ofrece **Brillo**, Translucidez y **Experimentos de sombreado** experimentales para partes compatibles con dependencias de materiales capturadas. |
 | Comprender un archivo seleccionado | Abrir **Detalles**. | Los detalles incluyen paquete, tamaño sin procesar/almacenado, compresión, diagnóstico de vista previa, cadenas legibles y resúmenes de importación. |
 
 #### Duplicados modificados y filas activas
 
 - Cuando los paquetes originales y modificados contienen la misma ruta virtual, el navegador mantiene ambas filas visibles para que puedas inspeccionar exactamente lo que existe.
-- **Modificación activa** y **Original activo** marque la fila que actualmente gana para esa ruta virtual. **Sombreado** las filas tienen menor prioridad. **Mod agregado** significa que el archivo existe solo en un paquete mod.
+- **Mod activo** y **Original activo** marque la fila que actualmente gana para esa ruta virtual. **Sombreado** las filas tienen menor prioridad. **Añadido por mod** significa que el archivo existe solo en un paquete mod.
 - Utilice esto antes de extraer o reemplazar archivos para saber si está viendo datos originales del juego o un reemplazo de DMM/mod-manager.
 
 #### Extraer o transferir
@@ -381,18 +382,18 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 
 **Crear objeto nuevo** crea un nuevo objeto de equipo o utilizable a partir de una plantilla de juego compatible.
 
-1. **Plantilla**busca nombres internos, claves de elementos, tipos de equipos o cualquier nombre de idioma de juego disponible. La tabla muestra nombres en inglés cuando están disponibles.
-1. **Identidad**: mantenga las ID asignadas o elija Manual. Se requieren nombres en inglés; las entradas de idioma de elementos que faltan vuelven al inglés.
+1. **Plantilla**: busca nombres internos, claves de objetos, tipos de equipos o cualquier nombre de idioma de juego disponible. La tabla muestra nombres en inglés cuando están disponibles.
+1. **Identidad**: mantenga las ID asignadas o elija Manual. Se requieren nombres en inglés; las entradas de idioma de objetos que faltan vuelven al inglés.
 1. **Modelo y ubicación**: conserva la plantilla o importa glTF, GLB, OBJ, DAE, FBX o ZIP. FBX necesita el convertidor configurado. Revise la ubicación, los materiales, las variantes, los tintes y el ícono.
 1. **Estadísticas y precios**compara los valores sin procesar del juego con la plantilla. Las ediciones avanzadas de estadísticas siguen siendo experimentales.
 1. **Efectos y ventajas**elige las ventajas del juego por separado de los efectos visuales. Cuatro ventajas es el límite predeterminado; de cinco a ocho requiere modo experimental. Aplique la colocación del efecto por etapas antes de planificar.
 1. **Distribución**: revisa las tiendas, las recetas de fabricación, las fuentes de recompensas compatibles y los grupos de objetos. Las vías de distribución guardadas se incluyen en el plan final.
-1. **Salida**: Crear plan solo lee datos. Exporta un paquete de mod o revisa y confirma una instalación como superposición. Crear nuevo objeto no instala en los archivos originales del juego.
+1. **Salida**: **Construir plan** solo lee datos. Exporta un paquete de mod o revisa y confirma una instalación como superposición. Crear objeto nuevo no instala en los archivos originales del juego.
 
-Se conservan los puntos de anclaje válidos de la plantilla.
+Se conservan los zócalos válidos de la plantilla.
 
 > [!NOTE]
-> La transferencia de pesos de armadura requiere una plantilla compatible o un cuerpo donante verificado; desactiva la física de la plantilla y revisa las advertencias de Crear plan.
+> La transferencia de pesos de armadura requiere una plantilla compatible o un cuerpo donante verificado; desactiva la física de la plantilla y revisa las advertencias de **Construir plan**.
 
 - Cada sección de malla está limitada a 65,535 vértices.
 - Los tintes de modelos importados están desactivados de forma predeterminada.
@@ -424,7 +425,7 @@ Superposiciones instaladas elimina una instalación de CDMW seleccionada y conse
 ### Plantilla
 
 1. Empieza con una plantilla de la misma familia de equipo.
-1. Conserva su modelo original para una primera prueba, asigna un nombre, elige una vía de tienda compatible y genera un paquete independiente.
+1. Conserva su modelo original para una primera prueba, asigna un nombre, elige una vía de tienda compatible y construye un paquete independiente.
 
 - Así compruebas identidad y distribución antes de añadir geometría importada, materiales o efectos.
 
@@ -446,7 +447,7 @@ Superposiciones instaladas elimina una instalación de CDMW seleccionada y conse
 
 - FBX utiliza el ejecutable de Blender configurado.
 
-1. Revisa cada pieza y variante; las armaduras necesitan pesos de deformación compatibles y una plantilla o cuerpo donante admitido.
+1. Revisa cada parte y variante; las armaduras necesitan pesos de skinning compatibles y una plantilla o cuerpo donante admitido.
 
 > [!NOTE]
 > Una sección no puede superar los 65.535 vértices.
@@ -565,7 +566,7 @@ Superposiciones instaladas elimina una instalación de CDMW seleccionada y conse
 > [!WARNING]
 > Los significados de los selectores, hashes, bits de desplazamiento al descartar, unidades monetarias y efectos en el juego o las partidas siguen sin verificar.
 
-- Escribir paquete para objeto existente exporta los ajustes actuales de combate y objeto de la plantilla seleccionada sin **crear** un plan de objeto nuevo.
+- Escribir paquete para objeto existente exporta los ajustes actuales de combate y objeto de la plantilla seleccionada sin construir un plan de objeto nuevo.
 - Conserva la identidad existente y no asigna ID de objeto nuevos.
 - La apariencia, los nombres nuevos y la colocación en tiendas usan la exportación normal de objetos nuevos.
 
@@ -634,7 +635,7 @@ Los datos auxiliares opacos y las búsquedas en ejecución siguen siendo depende
 
 1. Revisa todos los objetos y archivos incluidos y sigue las instrucciones generadas de sustitución y recuperación, en lugar de activar a la vez los paquetes originales y el combinado.
 
-**Independent item package** escribe un paquete de autoría portátil .cditem, no un archivo del juego.
+Paquete de objeto independiente escribe un paquete de autoría portátil .cditem, no un archivo del juego.
 
 > [!WARNING]
 > Añádelo en Gestión de mods, revisa **Aplicar cambios** y utiliza la ruta experimental de inicio documentada.
@@ -716,7 +717,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 
 <a id="icon_creator"></a>
 
-**Creador de iconos** convierte una imagen de origen en un recurso de icono de elemento utilizando un destino de archivo compatible como autoridad de formato y ruta.
+**Creador de iconos** convierte una imagen de origen en un recurso de icono de objeto utilizando un destino de archivo compatible como autoridad de formato y ruta.
 
 - Seleccione o envíe una imagen, revise su ajuste y utilice las dimensiones del icono de destino y el contrato DDS.
 - Genere un paquete de reemplazo para un icono existente o permita que Crear objeto nuevo utilice el resultado para una nueva identidad de equipo.
@@ -738,7 +739,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 <summary>Índice de documentación</summary>
 
 - [Abrir y editar una malla](#mesh_editor-1)
-- [Piezas](#mesh_editor-2)
+- [Partes](#mesh_editor-2)
 - [Importar reemplazos](#mesh_editor-3)
 - [Experimentos de materiales](#mesh_editor-4)
 - [Parámetros de vértices](#mesh_editor-5)
@@ -747,7 +748,7 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 - [Esqueleto y pesos](#mesh_editor-8)
 - [Deformación y ajuste](#mesh_editor-9)
 - [Finalizar edición de malla](#mesh_editor-10)
-- [Borradores](#mesh_editor-11)
+- [Borradores guardados y mods construidos](#mesh_editor-11)
 - [Exportar archivo de malla](#mesh_editor-12)
 - [Construir mod](#mesh_editor-13)
 
@@ -764,34 +765,34 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 
 ### Abrir y editar una malla
 
-- elija Abrir en Mesh Editor para un PAC, PAM o PAMLOD compatible. La geometría importada utiliza la ruta **Free Edit** disponible.
+- elija **Abrir en el Editor de mallas** para un PAC, PAM o PAMLOD compatible. La geometría importada utiliza la ruta **Free Edit** disponible.
 - Usa selección, transformaciones, pinceles, topología, limpieza, normales, UV, capas y Morph & Refit cuando estén habilitados. Cada control deshabilitado explica su limitación.
 - **Exact Game Asset** conserva registros de origen protegidos. **Free Edit** permite cambios de geometría admitidos para una nueva salida validada.
 - **Salida**, junto a **Finalizar edición de malla** y en la parte superior de Herramientas, muestra la ruta que sigue la finalización. Ábrala para cambiar entre Exact y **Free Edit**, elegir una carpeta de paquete de **Free Edit** o abrir un paquete en CDMW.
-- Las ediciones y Deshacer/Rehacer permanecen en una sesión aislada hasta que **Finish Edit Mesh** valide y publique el resultado. Ejecute la validación nuevamente antes de exportar la revisión modificada.
+- Las ediciones y Deshacer/Rehacer permanecen en una sesión aislada hasta que **Finalizar edición de malla** valide y publique el resultado. Ejecute la validación nuevamente antes de exportar la revisión modificada.
 
-1. Usa **Orbit** para navegar sin editar: arrastra con el botón derecho para orbitar, con el central para desplazar y usa la rueda para acercar o alejar.
+1. Usa **Orbitar** para navegar sin editar: arrastra con el botón derecho para orbitar, con el central para desplazar y usa la rueda para acercar o alejar.
 
-- **Fit** encuadra toda la malla; **Frame Selected** encuadra la selección.
-- **Solid (Textured)** requiere materiales resueltos.
-- **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** y **Bones** ofrecen vistas de inspección.
+- **Ajuste** encuadra toda la malla; **Encuadrar selección** encuadra la selección.
+- **Sólido (texturizado)** requiere materiales resueltos.
+- Sólido + alambre, **Rayos X**, **Normales**, **Límites** y Huesos ofrecen vistas de inspección.
 
 <a id="mesh_editor-2"></a>
 
-### Piezas
+### Partes
 
-1. Abre **Piezas** para encontrar **Colores por pieza** y **Colores por isla** sobre ambas listas.
+1. Abre **Partes** para encontrar **Colores por parte** y **Colores por isla** sobre ambas listas.
 
 - También están en Ventana gráfica > Pantalla y funcionan fuera de Deformación y ajuste.
-- Las muestras de color identifican piezas e islas; desactiva la opción de color activa para volver a la vista normal.
+- Las muestras de color identifican partes e islas; desactiva la opción de color activa para volver a la vista normal.
 
 - **Colores por isla** se aplica en la vista de edición y mantiene intactos la selección, los ajustes pendientes, las texturas y las exportaciones.
 - La nueva geometría local permanece gris hasta que se actualizan sus datos de islas.
 
-- **Abrir Piezas al pasar el cursor** está debajo de las opciones de color en **Piezas** y viene desactivado.
+- **Abrir Partes al pasar el cursor** está debajo de las opciones de color en **Partes** y viene desactivado.
 - Actívalo para abrir la lista al pasar el cursor sobre una superficie visible; se conservan las preferencias guardadas.
 
-1. Las listas abiertas siguen resaltando y mostrando los nombres correspondientes y conservan la pestaña **Piezas** o **Islas de malla** elegida.
+1. Las listas abiertas siguen resaltando y mostrando los nombres correspondientes y conservan la pestaña **Partes** o **Islas de malla** elegida.
 
 - La selección y los ajustes pendientes no cambian.
 
@@ -827,13 +828,13 @@ Activa el paquete DMM en lugar de sus contribuciones originales.
 > - Las mallas de apariencia neutra muestran una advertencia Experimental; las importaciones y la inclusión en el mod están disponibles sin un botón adicional de activación.
 > - La posición, la escala o la animación pueden ser incorrectas en el juego.
 
-Los modelos importados conservan su colocación; al exportar se invierte la transformación de visualización neutra usando los pesos de deformación transferidos.
+Los modelos importados conservan su colocación; al exportar se invierte la transformación de visualización neutra usando los pesos de skinning transferidos.
 
 > [!NOTE]
 > La geometría no válida y las dependencias ausentes siguen bloqueando la salida.
 
-- **Output Preview** muestra el resultado preparado.
-- Finaliza, valida y usa **Build Mod** para incluir los archivos complementarios necesarios.
+- **Vista previa de salida** muestra el resultado preparado.
+- Finaliza, valida y usa **Construir mod** para incluir los archivos complementarios necesarios.
 - Los borradores conservan la geometría, las partes incluidas, los materiales y la colocación.
 
 El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
@@ -846,21 +847,22 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <details>
 <summary><strong>Experimentos de materiales</strong></summary>
 
-1. Selecciona partes y despliega **Brillo**, **Translucency** o **Experimentos de sombreado** en sus propios apartados del inspectora.
+1. Abre **Partes** en la parte superior del inspector y selecciona allí las partes.
+1. Elige **Volver al inspector** y luego despliega **Brillo**, Translucidez o **Experimentos de sombreado** en sus propios apartados del inspector.
 
-- **Piezas** puede seguir plegado mientras editas materiales.
-- **Islas de malla** empieza plegado dentro de **Piezas**.
+- La página **Partes** sustituye al inspector, así que estos apartados se ocultan mientras está abierta.
+- **Islas de malla** es una pestaña aparte en la página **Partes**.
 - Las opciones compatibles dependen del sombreador de origen capturado y de las dependencias de materiales.
 
 > **ℹ️ Información**
 >
 > El juego no muestra el brillo en las partes translúcidas.
 
-1. **Apply** prepara la edición; **Restore** y **Undo/Redo** recuperan ajustes anteriores.
+1. **Aplicar** prepara la edición; Restaurar y Deshacer/Rehacer recuperan ajustes anteriores.
 
 - Finaliza, valida y utiliza **Construir mod** para incluir los archivos complementarios de materiales.
 
-- Las piezas que comparten un contenedor de material necesitan ajustes iguales.
+- Las partes que comparten un contenedor de material necesitan ajustes iguales.
 - Restaura las anulaciones incompatibles antes de elegir otro experimento.
 - Las vistas previas aproximan los shaders del juego; la refracción, la iluminación y la animación pueden diferir en el juego.
 
@@ -871,8 +873,8 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <details>
 <summary><strong>Parámetros de vértices</strong></summary>
 
-1. Abre **Datos de malla** > **Parámetros de vértices** y selecciona vértices, aristas, caras o piezas.
-1. Inspecciona **Posición**, **Coordenadas UV**, **Normales** y Pesos de deformación, introduce cambios compatibles y elige **Aplicar** para confirmar el lote como un solo paso de Deshacer.
+1. Abre **Datos de malla** > **Parámetros de vértices** y selecciona vértices, aristas, caras o partes.
+1. Inspecciona **Posición**, **Coordenadas UV**, **Normales** y **Pesos de skinning**, introduce cambios compatibles y elige **Aplicar** para confirmar el lote como un solo paso de Deshacer.
 
 - Descartar borra las entradas pendientes.
 
@@ -881,7 +883,7 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 > - La edición depende del formato, el LOD, la asignación de origen y la compatibilidad de salida.
 > - Los canales no compatibles son de solo lectura; un lote rechazado no cambia ningún vértice.
 > - UV1 y los colores de vértice no se pueden editar.
-> - **Editar** pesos requiere una estructura PAC LOD0 Exacta compatible y una paleta ósea resuelta; la herramienta independiente Rig & Weights sigue oculta.
+> - **Editar** pesos de skinning requiere una estructura PAC LOD0 Exacta compatible y una paleta ósea resuelta; la herramienta independiente Esqueleto y pesos sigue oculta.
 
 </details>
 
@@ -925,7 +927,7 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 > **⚠️ Advertencia**
 >
-> Las herramientas de pelo para Kliff, Damiane y Oongka son experimentales.
+> Las Herramientas de cabello para Kliff, Damiane y Oongka son experimentales.
 
 Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un peinado existente.
 
@@ -948,7 +950,7 @@ Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un 
 
 > **ℹ️ Información**
 >
-> Rig & Weights está oculto temporalmente en la barra de herramientas.
+> Esqueleto y pesos está oculto temporalmente en la barra de herramientas.
 
 Su implementación se conserva.
 
@@ -958,14 +960,18 @@ Su implementación se conserva.
 
 ### Deformación y ajuste
 
-1. Para un objeto existente, empieza con **Modificar original**.
-1. Carga o asigna el cuerpo controlador, carga las prendas, selecciona sus piezas y vincúlalas.
+1. Para un objeto existente, empieza con **Abrir en el Editor de mallas**.
+1. Carga o asigna el cuerpo controlador, carga las prendas, selecciona sus partes y vincúlalas.
 1. Inspecciona el ajuste en puños, axilas, cinturones y adornos finos.
 1. **Restablecer** descarta la vista previa; **Hornear** la conserva.
 
 - Refit cambia la geometría, no el esqueleto ni la animación.
 
-- **Ajustar todas las prendas activadas** comienza las configuraciones nuevas con un 100 % de ajuste y conserva las opciones explícitas de piezas e islas de malla.
+- **Hornear** es el último paso de Deformación y ajuste, no la exportación.
+- Después de **Hornear**, el panel indica los pasos siguientes: elige **Finalizar edición de malla** arriba a la derecha y luego **Construir mod** en la página que se abre.
+- Con la salida **Edición libre**, **Finalizar edición de malla** guarda el paquete por sí solo.
+
+- **Ajustar todas las prendas activadas** comienza las configuraciones nuevas con un 100 % de ajuste y conserva las opciones explícitas de partes e islas de malla.
 - Las capas de tela permanecen separadas; los accesorios sólidos reconocidos y los lazos unidos conservan su forma.
 
 1. Usa Componente rígido para los detalles duros no reconocidos.
@@ -993,10 +999,10 @@ Su implementación se conserva.
 > [!NOTE]
 > Si el ajuste no puede usar el cuerpo original, una línea bajo **Ajustar todas las prendas activadas** indica el motivo; ese ajuste usó solo el cuerpo actual.
 
-- Ese ajuste también da a la tela cercana a la piel los pesos de deformación del cuerpo actual, para que se mueva con este cuerpo y no con aquel para el que se creó.
+- Ese ajuste también da a la tela cercana a la piel los pesos de skinning del cuerpo actual, para que se mueva con este cuerpo y no con aquel para el que se creó.
 
 > [!NOTE]
-> - La tela hecha para colgar separada de la piel, como una capa junto al brazo, conserva sus propios pesos, y cada pieza rígida o pequeña y cerrada recibe un solo conjunto, así que no se dobla.
+> - La tela hecha para colgar separada de la piel, como una capa junto al brazo, conserva sus propios pesos, y cada parte rígida o pequeña y cerrada recibe un solo conjunto, así que no se dobla.
 > - Las partes cuyo archivo del juego no puede guardar pesos nuevos conservan los suyos, y el ajuste indica cuáles.
 
 1. Desactiva «**Tomar los pesos del cuerpo**» para conservar los pesos del conjunto.
@@ -1015,7 +1021,7 @@ El reajuste conserva el sombreado suave a través de las uniones de texturas y m
 
 Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
-- Las tapas pequeñas pueden permanecer unidas a un accesorio rígido más grande dentro de la misma pieza si sus ajustes de isla coinciden.
+- Las tapas pequeñas pueden permanecer unidas a un accesorio rígido más grande dentro de la misma parte si sus ajustes de isla coinciden.
 - Los ajustes, regiones del cuerpo o máscaras de protección diferentes mantienen las islas independientes.
 
 - Los ajustes grandes y los cambios de deslizadores corporales pueden tardar hasta 90 segundos.
@@ -1024,9 +1030,9 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 - Deshaz una aplicación incorrecta o vuelve a cargar las mallas originales antes de ajustar de nuevo.
 
-1. Al ajustar y eliminar partes, una secuencia fiable es ajustar, inspeccionar, **Hornear**, **Finalizar edición de malla** y después **Start next edit pass**.
+1. Al ajustar y eliminar partes, una secuencia fiable es ajustar, inspeccionar, **Hornear**, **Finalizar edición de malla** y después **Iniciar siguiente ronda de edición**.
 
-- Excluye las partes no deseadas en ese siguiente pase y genera el mod.
+- Excluye las partes no deseadas en esa siguiente ronda y construye el mod.
 
 > [!NOTE]
 > La topología no admitida sigue sin ser compatible después de reabrir.
@@ -1038,31 +1044,45 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 ### Finalizar edición de malla
 
 > [!IMPORTANT]
-> - **Finish** acepta una revisión validada en CDMW.
-> - No escribe una carpeta de mod, no instala una superposición ni garantiza que se haya guardado un borrador recuperable.
+> - Finalizar acepta una revisión validada en CDMW.
+> - No escribe una carpeta de mod ni instala una superposición.
+> - Para una malla abierta desde el Explorador de archivos, también guarda un borrador que puedes continuar después de cerrar y volver a abrir CDMW.
 > - **Construir mod** puede reutilizar esa validación hasta que otra edición cambie la revisión.
 > - **Edición libre** utiliza su propia ruta de exportación de paquetes.
 
-- **Resume current edit** continúa la sesión aceptada con el origen original como referencia.
+- **Reanudar edición actual** continúa la sesión aceptada con el origen original como referencia.
 
-1. **Start next edit pass** reconstruye los datos de juego aceptados como una nueva base.
+1. **Iniciar siguiente ronda de edición** reconstruye los datos de juego aceptados como una nueva base.
 
 > [!NOTE]
-> **Add to Archive Browser** prepara **Edited results** para la sesión actual de la aplicación; esas entradas no sobreviven al reinicio de CDMW.
+> **Añadir a Explorador de archivos** prepara **Resultados editados** para la sesión actual de la aplicación; esas entradas no sobreviven al reinicio de CDMW.
 
 <a id="mesh_editor-11"></a>
 
-### Borradores
+### Borradores guardados y mods construidos
 
-- La recuperación de borradores necesita un proyecto asociado y datos de origen coincidentes.
+- Una malla abierta desde el Explorador de archivos guarda un borrador cada vez que eliges **Finalizar edición de malla**, así que puedes cerrar CDMW y continuar más tarde.
+- Los cambios que sigan abiertos en el editor se guardan cuando los terminas.
+- **Construir mod** también guarda el estado de edición junto con el mod.
 
-1. Conserva juntos el descriptor del proyecto, el manifiesto del espacio de trabajo y las generaciones guardadas.
+- Abre **Borradores y mods** desde la lista de herramientas. **Continuar trabajo anterior...**, en el Editor de mallas o en el menú contextual de una malla en el Explorador de archivos, también abre esta página.
+- Cada fila muestra cuándo se guardó, su nombre, el archivo del juego, si es un borrador o un mod construido, su ronda de edición y si coincide con los archivos actuales del juego.
+- Selecciona una fila y elige **Seguir editando**. CDMW selecciona el archivo del juego en el Explorador de archivos y luego restaura las partes eliminadas, la configuración de Deformación y ajuste y la forma ajustada.
+- Elige **Nombrar borrador...** en el Editor de mallas para ponerle nombre al borrador abierto y elegir su proyecto. En **Borradores y mods**, cambia un nombre, un proyecto o tus notas en Detalles y luego elige **Guardar cambios**.
+- Elige **Nuevo proyecto...** para agrupar trabajo relacionado y luego **Mover a proyecto...** para poner en él los borradores y mods seleccionados. Al eliminar un proyecto, sus borradores y mods se conservan.
+- Elige **Duplicar...** para copiar un borrador y probar una variante sin cambiar el original.
+- Elige **Eliminar...** para eliminar un borrador. En un mod construido, **Quitar de la lista...** conserva la carpeta del mod; usa **Abrir carpeta** para eliminar sus archivos tú mismo.
+- Elige **Añadir carpeta de mod...** para un mod construido con una versión anterior o por otra persona. **Seguir editando** abre su malla terminada como una nueva ronda de edición, con los materiales, el esqueleto y las texturas propios del juego.
 
-> [!NOTE]
-> Si el origen no coincide, se rechaza la recuperación.
+- Al abrir un archivo del juego que ya tiene borradores, CDMW pregunta primero, antes de cargar nada.
 
-> [!WARNING]
-> Recuperar una generación anterior no demuestra que se hayan recuperado la última edición o el paquete exportado.
+1. Elige Reanudar para el borrador más reciente, Empezar de cero para editar el archivo del juego o **Elegir un borrador...** para escoger otro.
+
+- Tus borradores se conservan en cualquier caso.
+
+- Si el juego ha cambiado el archivo desde que se guardó el trabajo, CDMW pregunta antes de continuar desde su copia guardada de la versión anterior del archivo.
+- El historial de Deshacer/Rehacer no se guarda.
+- Un guardado anterior recuperado puede no incluir la edición más reciente.
 
 <a id="mesh_editor-12"></a>
 
@@ -1094,13 +1114,13 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 - La apariencia de la vista previa y la validación del paquete son independientes de las pruebas en el juego.
 
-- **Exportar archivo de malla** escribe un recurso reconstruido por separado. **Build Mod** escribe un paquete de administrador gratuito o un paquete de grupo de archivos DMM.
-- La instalación como Overlay requiere revisión, confirmación, un juego cerrado y recuperación verificada. Restaurar la última instalación de superposición utiliza el recibo guardado.
+- **Exportar archivo de malla** escribe un recurso reconstruido por separado. **Construir mod** escribe un paquete de archivos sueltos para gestores de mods o un paquete de grupo de archivos DMM.
+- La instalación como superposición requiere revisión, confirmación, un juego cerrado y recuperación verificada. Restaurar la última instalación de superposición utiliza el recibo guardado.
 
 1. Usa Texturas para editar texturas; Apariencia del cabello también ofrece una transferencia dedicada para editar DDS.
 1. Usa Crear objeto nuevo para una nueva identidad de equipo y Colocación y animaciones para colocar equipo.
 
-Mesh Editor sigue el idioma seleccionado para la interfaz.
+El Editor de mallas sigue el idioma seleccionado para la interfaz.
 
 > [!NOTE]
 > Las herramientas disponibles siguen dependiendo del formato de origen, el LOD seleccionado y la ruta de salida.
@@ -1122,7 +1142,7 @@ Mesh Editor sigue el idioma seleccionado para la interfaz.
 
 **Colocación y animaciones** es el espacio de trabajo enfocado para cambiar la posición de un arma o pieza de armadura y cómo se comporta su ruta de animación de desenfunde/enfunde.
 
-- Revisa el objetivo en la ventana gráfica, ajusta los valores de posicionamiento compatibles y dirígelo a otro socket compatible.
+- Revisa el objetivo en la ventana gráfica, ajusta los valores de posicionamiento compatibles y dirígelo a otro zócalo compatible.
 - Reorientar las referencias de animación de dibujo/almacenamiento compatibles sin presentar la creación de animación completa no compatible como segura.
 - Elija Preparar vista previa, compare Antes y Después e inspeccione Detalles y archivos exactos. Las comprobaciones distinguen Aprobado, Advertencia, No verificado y Bloqueado; El comportamiento en tiempo de ejecución no admitido permanece sin verificar.
 - El paquete revisó los cambios para CDUMM, DMM o JMM; los intercambios de gráficos no compatibles o las ediciones binarias de longitud variable quedan fuera del flujo de trabajo delimitado.
@@ -1143,7 +1163,7 @@ Mesh Editor sigue el idioma seleccionado para la interfaz.
 <summary>Índice de documentación</summary>
 
 - [Texturas](#workflow_overview)
-- [Guias del flujo de texturas](#texture_workflow_guides)
+- [Guías del flujo de texturas](#texture_workflow_guides)
 - [Texturas: Editar](#texture_editor)
 - [Texturas: Reemplazar](#replace_assistant)
 - [Texturas: Recolorear](#texture_recolor)
@@ -1165,7 +1185,7 @@ Mesh Editor sigue el idioma seleccionado para la interfaz.
 **Texturas** conserva los mismos documentos, capas, historial, selección y vínculos a los DDS originales en **Editar**, Reemplazar, Recolorear y Ampliar resolución.
 
 - **Editar**: añade imágenes o abre un proyecto existente y usa el editor por capas.
-- **Reemplazar**: abre una carpeta de archivos PNG/DDS editados externamente, busca sus originales automáticamente y crea un mod. **Recargar carpeta** actualiza el lote; Quitar seleccionados y Limpiar todo lo gestionan sin editar cada archivo.
+- **Reemplazar**: abre una carpeta de archivos PNG/DDS editados externamente, busca sus originales automáticamente y construye un mod. **Recargar carpeta** actualiza el lote; Quitar seleccionados y Limpiar todo lo gestionan sin editar cada archivo.
 - **Recolorear**: añade una carpeta de mod o ZIP, selecciona texturas o colores de material compatibles y revisa una plantilla.
 - **Ampliar resolución**: escanea la raíz de DDS originales configurada o usa los recursos actuales, configura rutas de salida, perfiles, reglas y un motor, y previsualiza la política.
 - **Revisar y exportar**: elige exportación de imágenes editadas, coincidencias de sustitución, paquetes de recoloración o salida ampliada. Los originales ambiguos requieren una asociación explícita.
@@ -1176,12 +1196,12 @@ Mesh Editor sigue el idioma seleccionado para la interfaz.
 
 <a id="texture_workflow_guides"></a>
 
-### Guias del flujo de texturas
+### Guías del flujo de texturas
 
 #### Reconstruir DDS sin escalar
 
 1. Establecer **Raíz DDS original**, **Raíz PNG**, y **Raíz de salida**. El asistente DDS nativo incluido se selecciona automáticamente.
-1. Establezca el backend en **Desactivado**.
+1. Establece el motor en **Desactivado**.
 1. Coloque los archivos PNG editados en **Raíz PNG** usando rutas relativas coincidentes.
 1. Uso **Escanear**, luego **Vista previa Policy**, luego **Empezar**.
 
@@ -1229,10 +1249,10 @@ Mesh Editor sigue el idioma seleccionado para la interfaz.
 
 1. En **Originales para asignación automática**, selecciona **Archivos del juego** para buscar coincidencias en el archivo cargado, o **Carpeta DDS local** y **Elegir carpeta...** para buscar coincidencias en una carpeta y sus subcarpetas.
 
-- Pulsa **Asignar automaticamente** de nuevo después de añadir originales.
+- Pulsa **Asignar automáticamente** de nuevo después de añadir originales.
 - La **Archivo seleccionado** fila ofrece **Elegir DDS local...** y **Elegir DDS del archivo...** para asignar un original a un reemplazo.
 
-Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea un paquete de reemplazo sin comprimir.
+Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y construye un paquete de reemplazo con archivos sueltos.
 
 > [!NOTE]
 > Los archivos importados no se abren en el editor.
@@ -1249,7 +1269,7 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 1. Elige una plantilla y los destinos, previsualiza el color en el lienzo compartido y abre las texturas editables en **Editar** cuando sea necesario.
 
 - Las ediciones actuales se usan en las vistas previas y exportaciones de recoloración.
-- Los colores de material conservan la identidad de su archivo auxiliar.
+- Los colores de material conservan la identidad de su archivo complementario.
 
 1. Uso **Revisar y exportar > Paquete de cambio de color** para elegir perfiles de gestor y salida.
 
@@ -1262,7 +1282,7 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 **Revisar y exportar** usa los recursos seleccionados y el estado actual del documento.
 
 - **Textura editada**: exporta DDS o PNG, o guarda el proyecto por capas.
-- **Coincidencias de sustitución**: abre la pestaña Reemplazar para importar carpetas, buscar originales y **crear** paquetes. Elige explícitamente las coincidencias ambiguas.
+- **Coincidencias de sustitución**: abre la pestaña Reemplazar para importar carpetas, buscar originales y construir paquetes. Elige explícitamente las coincidencias ambiguas.
 - **Paquete de cambio de color**: elige un perfil de gestor y una ubicación de salida para la plantilla de recoloración actual.
 - **Paquete de resolución ampliada**: revisa el progreso del lote y los ajustes de salida.
 
@@ -1284,14 +1304,14 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 #### Campos de perfil seleccionados
 
 - **Nombre**: nombre para mostrar usado en la tabla de reglas y tabla de archivos coincidentes.
-- **Accion**: forzar un modo de acción para archivos coincidentes. `Heredar planificador` permite que el planificador decida; `Mejorar y luego reconstruir`, `Reconstruir desde PNG`, `Conservar original`, y `Saltar` fuerza ese resultado.
+- **Acción**: forzar un modo de acción para archivos coincidentes. `Heredar planificador` permite que el planificador decida; `Mejorar y luego reconstruir`, `Reconstruir desde PNG`, `Conservar original`, y `Saltar` fuerza ese resultado.
 - **Formato DDS/Tamaño DDS/Mapas Mip**: anulaciones de salida DDS opcionales aplicadas después de que el archivo coincida.
 - **Modelo NCNN directo/escala/mosaico/argumentos adicionales/corrección posterior**: anulaciones opcionales de NCNN directa por archivo. Estos sólo importan cuando el backend seleccionado es directo **Real-ESRGAN NCNN**.
 
 #### Perfiles de inicio
 
 - **Color inicial/Albedo**: línea de base mejorada por lotes para texturas de estilo de color visibles.
-- **Iniciador normal**: preservar la primera línea de base para mapas normales.
+- **Mapa de normales inicial**: preservar la primera línea de base para mapas de normales.
 - **Altura/desplazamiento inicial**: preservar la primera línea de base para mapas escalares de altura/desplazamiento.
 - **Iniciador especular**: preservar la primera línea de base para máscaras escalares de tipo especular.
 
@@ -1307,22 +1327,22 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 <details>
 <summary>Reglas ordenadas</summary>
 
-- **Reglas ordenadas** se evalúan de arriba a abajo con **la última partida gana**.
+- **Reglas ordenadas** se evalúan de arriba a abajo con **prevalece la última coincidencia**.
 - Las reglas de ruta exacta y las reglas glob comparten una misma lista.
 
 #### Campos de reglas seleccionados
 
 - **Activado**: las reglas deshabilitadas permanecen en la lista pero se ignoran.
 - **Coincidencia**: `Patrón glob` coincide con el nombre base o patrones de ruta relativa; `Ruta exacta` se dirige a una ruta relativa exacta.
-- **Patron**: la ruta global o relativa exacta a coincidir.
+- **Patrón**: la ruta global o relativa exacta a coincidir.
 - **Perfil de flujo de trabajo**: asigna uno de los perfiles de flujo de trabajo reutilizables anteriores.
-- **Semantica**: semántica manual opcional anulación como `normal:normal` o `height:displacement`.
+- **Semántica**: semántica manual opcional anulación como `normal:normal` o `height:displacement`.
 - **Perfil del planificador**: anulación opcional del perfil de procesamiento que cambia las suposiciones del planificador, como la compresión preferida, el espacio de color y el comportamiento de conservación. Consulte [Perfiles del planificador](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#workflow_planner_profiles).
 - **Espacio de color**: anulación opcional del espacio de color a nivel de regla.
-- **Politica alfa**: anulación opcional del manejo alfa a nivel de regla.
+- **Política alfa**: anulación opcional del manejo alfa a nivel de regla.
 - **Ruta del planificador**: anulación de ruta opcional que le indica al planificador qué ruta intermedia preferir. Consulte [Rutas del planificador](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#workflow_planner_paths).
 
-#### Notas de autoria
+#### Notas de autoría
 
 - Coloque reglas de familia amplias cerca de la parte superior y correcciones únicas de ruta exacta cerca de la parte inferior.
 - Usa el [Archivos coincidentes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#workflow_matched_files) tabla cuando desea convertir filas seleccionadas en reglas de asignación de ruta exacta rápidamente.
@@ -1342,12 +1362,12 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 #### Columnas
 
 - **Ruta**: ruta relativa dentro de la raíz DDS original actual.
-- **Semantica**: tipo/subtipo semántico actual inferido o anulado.
+- **Semántica**: tipo/subtipo semántico actual inferido o anulado.
 - **regla**: la última regla ordenada coincidente.
 - **Flujo de trabajo**: el perfil de flujo de trabajo asignado, si corresponde.
 - **Salida DDS**: resumen de anulación de salida DDS efectiva.
 - **NCNN**: resumen NCNN directo efectivo para ese archivo.
-- **Accion**: acción planificada final después de combinar el planificador, la regla, el perfil, el backend y la lógica de seguridad.
+- **Acción**: acción planificada final después de combinar el planificador, la regla, el perfil, el backend y la lógica de seguridad.
 
 - **Asignar perfil** crea nuevas reglas de ruta exacta para las filas seleccionadas.
 - Debido a que las reglas ordenadas son las que ganan en el último partido, estas reglas de asignación únicas se agregan al final de la lista de reglas actual.
@@ -1366,7 +1386,7 @@ Resuelve los originales ausentes o ambiguos, elige un perfil de paquete y crea u
 > **Salida DDS** define los valores predeterminados de reconstrucción global para archivos que no reciben una anulación del perfil de flujo de trabajo.
 
 - **Formato**: haga coincidir el DDS original o fuerce un formato DDS nativo compatible.
-- **Tamano**: reconstruir al tamaño PNG, tamaño DDS original o un tamaño personalizado.
+- **Tamaño**: reconstruir al tamaño PNG, tamaño DDS original o un tamaño personalizado.
 - **Mapas MIP**: mantiene el recuento original, genera una cadena completa, utiliza un solo MIP o fuerza un recuento personalizado.
 - **DDS provisional**: cuando se habilita con un backend escalable, la aplicación primero convierte los archivos DDS coincidentes en una raíz PNG provisional antes de que se ejecute el backend.
 
@@ -1392,7 +1412,7 @@ La aplicación admite tres modos de alto nivel en **Escalado**.
 
 - Las anulaciones NCNN directas por archivo solo se aplican cuando el backend seleccionado es directo **Real-ESRGAN NCNN**.
 - Las reglas de textura automáticas y el comportamiento del planificador siguen siendo importantes incluso cuando se habilita un backend exclusivo.
-- **Resumen de ejecucion** es la vista de verificación previa de solo lectura para fuentes actuales, backend, ajustes preestablecidos de textura y comportamiento de exportación.
+- **Resumen de ejecución** es la vista de verificación previa de solo lectura para fuentes actuales, backend, ajustes preestablecidos de textura y comportamiento de exportación.
 - **Vista previa Policy** es la vista del plan por archivo para el conjunto de coincidencias de flujo de trabajo actual.
 
 </details>
@@ -1410,7 +1430,7 @@ La aplicación admite tres modos de alto nivel en **Escalado**.
 - `color_default`: texturas de color visibles. Prefiere el manejo del color compatible con sRGB y el tratamiento Mip de estilo de color.
 - `color_cutout_alpha`: texturas visibles con corte alfa donde la cobertura alfa debe conservarse con más cuidado.
 - `ui_alpha`: texturas visibles estilo UI con alfa.
-- `normal_bc5`: mapas normales. Lineal, orientado a BC5, preservar primero.
+- `normal_bc5`: mapas de normales. Lineal, orientado a BC5, preservar primero.
 - `scalar_bc4`: datos escalares/máscara genéricos de un solo canal. Lineal, orientado a BC4, preservar primero.
 - `scalar_high_precision_bc4`: mapas técnicos escalares elegibles que pueden usar la ruta técnica de alta precisión en lugar de la ruta PNG visible genérica.
 - `packed_mask_preserve_layout`: máscaras de canales empaquetados y mapas de respuesta. Preservar primero para evitar la deriva del canal.
@@ -1464,7 +1484,7 @@ En la práctica, utilice perfiles de flujo de trabajo para el comportamiento por
 
 - [Gestión de mods](#mod_management)
 - [Retrofit/Repackage](#mod_package_retrofit)
-- [Empaquetado mod-ready y salida](#mod_packaging)
+- [Empaquetado de mods y salida](#mod_packaging)
 
 </details>
 
@@ -1472,12 +1492,12 @@ En la práctica, utilice perfiles de flujo de trabajo para el comportamiento por
 
 ### Gestión de mods
 
-1. Abrir **Utilidades > Gestión de Mods** sin **crear** un artículo o leer primero los archivos de Crear nuevo artículo.
+1. Abrir **Utilidades > Gestión de mods** sin **crear** un objeto o leer primero los archivos de Crear objeto nuevo.
 
 - **Vista general** muestra el estado de las instalaciones, las carpetas de archivos que faltan y los accesos directos. **Mods instalados** enumera las instalaciones de CDMW con vistas previas de los modelos. **Objetos independientes** instala paquetes experimentales .cditem.
 - **Reempaquetar** convierte carpetas o ZIP de mods para un gestor compatible y muestra los resultados en la misma página.
 - **Combinar mods** combina carpetas de mods compatibles en un paquete separado. **Comprobar mods tras actualizaciones del juego** compara los datos de origen grabados con el juego actual.
-- **Recuperación** ofrece acciones para reconstruir, volver a aplicar y empezar de nuevo, y revisa los cambios en archivos originales antes de trasladarlos a un overlay.
+- **Recuperación** ofrece acciones para reconstruir, volver a aplicar y empezar de nuevo, y revisa los cambios en archivos originales antes de trasladarlos a una superposición.
 - La eliminación y recuperación requieren revisión y confirmación, luego preservar el flujo de trabajo de copia de seguridad y reversión existente. La vista previa no escribe en los archivos del juego.
 
 <a id="mod_package_retrofit"></a>
@@ -1492,17 +1512,17 @@ En la práctica, utilice perfiles de flujo de trabajo para el comportamiento por
 
 <a id="mod_packaging"></a>
 
-### Empaquetado mod-ready y salida
+### Empaquetado de mods y salida
 
-La aplicación mantiene la salida del flujo de trabajo normal y el empaquetado listo para mods separados para que puedas revisar los resultados antes de colocarlos en un administrador de mods.
+La aplicación mantiene la salida del flujo de trabajo normal y el empaquetado listo para mods separados para que puedas revisar los resultados antes de colocarlos en un gestor de mods.
 
-- **Raíz de salida** es la carpeta de resultados DDS normal para Texture Workflow.
-- **Exportación lista para modificación** escribe un árbol suelto con prefijo de paquete `manifest.json` y los metadatos opcionales del administrador cuando ese modo de exportación esté habilitado.
-- **Destino Mod Managers**: elige un perfil compatible con la herramienta que genera el paquete. Los paquetes de mallas, texturas y objetos nuevos tienen estructuras y límites de compatibilidad distintos. Conserva la estructura de carpetas y los descriptores generados; no copies reglas de metadatos de otro flujo de trabajo.
+- **Raíz de salida** es la carpeta de resultados DDS normal para Flujo de trabajo de texturas.
+- **Exportación lista para mods** escribe un árbol suelto con prefijo de paquete `manifest.json` y los metadatos opcionales del administrador cuando ese modo de exportación esté habilitado.
+- **Gestores de mods de destino**: elige un perfil compatible con la herramienta que genera el paquete. Los paquetes de mallas, texturas y objetos nuevos tienen estructuras y límites de compatibilidad distintos. Conserva la estructura de carpetas y los descriptores generados; no copies reglas de metadatos de otro flujo de trabajo.
 - **Reemplazador de texturas** suele ser la ruta más limpia para una salida de textura única lista para mod porque comienza desde el archivo editado y su coincidencia. original.
 - **Explorador de archivos** Los flujos de trabajo de parches son operaciones explícitas y confirmadas con soporte de copia de seguridad/restauración cuando se implementen. No forman parte de la navegación normal.
 
-Práctica recomendada: **crear** en una carpeta de revisión, inspeccionar en Comparar o en un visor externo, luego copiar o apuntar su administrador de mods a la carpeta final lista para mods.
+Práctica recomendada: construir en una carpeta de revisión, inspeccionar en Comparar o en un visor externo, luego copiar o apuntar su gestor de mods a la carpeta final lista para mods.
 
 #### Referencias
 
@@ -1528,7 +1548,7 @@ Práctica recomendada: **crear** en una carpeta de revisión, inspeccionar en Co
 
 1. Revisa todos los objetos y archivos incluidos y sigue las instrucciones generadas de sustitución y recuperación, en lugar de activar a la vez los paquetes originales y el combinado.
 
-**Independent item package** escribe un paquete de autoría portátil .cditem, no un archivo del juego.
+Paquete de objeto independiente escribe un paquete de autoría portátil .cditem, no un archivo del juego.
 
 > [!WARNING]
 > Añádelo en Gestión de mods, revisa **Aplicar cambios** y utiliza la ruta experimental de inicio documentada.
@@ -1550,13 +1570,13 @@ La instalación física es una acción avanzada independiente.
 
 <a id="guide-translations-and-text-search"></a>
 
-## Traducciones / Busqueda de texto
+## Traducciones / Búsqueda de texto
 
 <details>
 <summary>Índice de documentación</summary>
 
 - [Traducciones](#translation_studio)
-- [Busqueda de texto](#text_search)
+- [Búsqueda de texto](#text_search)
 
 </details>
 
@@ -1573,15 +1593,15 @@ La instalación física es una acción avanzada independiente.
 - La exportación conserva la ruta original de cada tabla en el archivo y mantiene el paquete existente si falla.
 
 - Seleccione un idioma y una referencia opcional, cárguelos y luego busque palabras clave y texto o filtre por grupo.
-- Haga doble clic en la columna Texto para editar. Resaltado, información sobre herramientas de texto original, **Revertir línea**, **Editado only**, y **Restablecer all** para mantener explícito el conjunto de cambios.
+- Haga doble clic en la columna Texto para editar. Resaltado, información sobre herramientas de texto original, **Revertir línea**, **Editado only**, y **Restablecer todo** para mantener explícito el conjunto de cambios.
 - La traducción automática con clave propia está disponible opcionalmente en su configuración; la edición manual ordinaria no la requiere.
 - La exportación escribe el idioma editado como un mod para el gestor compatible seleccionado. La tabla de archivos enviada no se modifica con la edición normal.
 
 <a id="text_search"></a>
 
-### Busqueda de texto
+### Búsqueda de texto
 
-**Busqueda de texto** es para la búsqueda de archivos o archivos sueltos en recursos similares a texto, como `.xml`, `.json`, `.cfg`, `.lua`, y formatos similares.
+**Búsqueda de texto** es para la búsqueda de archivos o archivos sueltos en recursos similares a texto, como `.xml`, `.json`, `.cfg`, `.lua`, y formatos similares.
 
 - Buscar con vista previa y contexto de coincidencia de color de sintaxis.
 - Trabajar con datos de archivo o carpetas sueltas.
@@ -1654,7 +1674,7 @@ La instalación física es una acción avanzada independiente.
 ### Perfil y configuración
 
 - **Perfil > Exportar perfil** escribe tanto la configuración del flujo de trabajo como una instantánea de la configuración completa.
-- Los perfiles actuales incluyen rutas, reglas/perfiles de flujo de trabajo, metadatos de paquetes de modificaciones, controles actuales del Explorador de archivos, apariencia, idioma, restauración de inicio, rendimiento, caché de archivos/preferencias de indexación, controles de gráficos de vista previa 3D, opciones de Reemplazo de texturas, preferencias de herramientas/pinceles del Editor de texturas, indicaciones de seguridad y geometría de ventana guardada.
+- Los perfiles actuales incluyen rutas, reglas/perfiles de flujo de trabajo, metadatos de paquetes de mods, controles actuales del Explorador de archivos, apariencia, idioma, restauración de inicio, rendimiento, caché de archivos/preferencias de indexación, controles de gráficos de vista previa 3D, opciones de Reemplazo de texturas, preferencias de herramientas/pinceles del Editor de texturas, indicaciones de seguridad y geometría de ventana guardada.
 
 - El perfil de una aplicación es una instantánea de toda la aplicación, no un perfil separado por pestaña. Incluye preferencias por herramienta y diseño de ventana separada dentro de ese archivo de perfil.
 - **Importar Profile** restaura la configuración del flujo de trabajo primero, luego recarga la configuración guardada de la aplicación en los controles de **Configuración** activa, Reemplazo de texturas y Editor de texturas.
@@ -1678,7 +1698,7 @@ La instalación física es una acción avanzada independiente.
 
 ### Ventana y diseño
 
-1. Elige Compacto o Clásico en **Configuración** > Apariencia > Diseno y reinicia.
+1. Elige Compacto o Clásico en Ajustes > Apariencia > Diseño y reinicia.
 
 Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
@@ -1688,7 +1708,7 @@ Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
 <a id="guide-troubleshooting-and-reporting"></a>
 
-## Solucion de problemas y limites
+## Solución de problemas y límites
 
 <a id="troubleshooting"></a>
 
@@ -1696,11 +1716,11 @@ Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 - **Faltan modelos NCNN**: NCNN directo requiere un ejecutable válido y coincidente `.param` / `.bin` modelos.
 - **No hay salidas PNG coincidentes**: si el backend seleccionado no produce resultados PNG utilizables, la reconstrucción DDS no tiene nada que convertir.
 - **Rutas de cadena incorrectas**: las rutas de cadena codificadas pueden hacer que la cadena lea o escriba en el directorio incorrecto.
-- **Desviacion de brillo o detalle**: compare resultados cuidadosamente, pruebe otro modelo o cambie la corrección posterior directa NCNN.
+- **Desviación de brillo o detalle**: compare resultados cuidadosamente, pruebe otro modelo o cambie la corrección posterior directa NCNN.
 - **Límites de vista previa de archivo**: diseños DDS inusuales y escaneos de archivos muy grandes siguen siendo los mejores casos.
 - **Texturas técnicas**: el manejo de preservar primero sigue siendo el valor predeterminado más seguro para normales, máscaras, canales empaquetados, vectores y otros mapas sensibles a la precisión.
 
-### Report a Problem
+### Informar de un problema
 
 - **Report a Problem** está debajo de Apóyame en la barra lateral y también en Ayuda.
 - Incluye la versión instalada, la acción exacta, los pasos para reproducir el fallo, el resultado esperado y real y la configuración relevante del juego o gestor.
@@ -1752,4 +1772,4 @@ Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
 ---
 
-CDMW `0.11.0-alpha.25` · `c0bc041598a7`
+CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`

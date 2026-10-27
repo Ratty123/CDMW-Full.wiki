@@ -10,7 +10,7 @@
 **Erste Schritte**
 
 - [Startseite](#guide-home)
-- [Erster-Lauf-Checkliste](#guide-getting-started)
+- [Checkliste zum Erststart](#guide-getting-started)
 - [Dokumentationsübersicht](#guide-tools-and-navigation)
 - [Häufige Fragen](#guide-faq)
 
@@ -54,11 +54,11 @@
 
 ### Erste Schritte
 
-[Erster-Lauf-Checkliste](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started) · [Neuen Gegenstand erstellen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-create-new-item) · [Mesh-Editor](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-mesh-editor)
+[Checkliste zum Erststart](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started) · [Neuen Gegenstand erstellen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-create-new-item) · [Mesh-Editor](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-mesh-editor)
 
 <a id="overview"></a>
 
-### Uebersicht
+### Übersicht
 
 | Bereich | Werkzeuge |
 | --- | --- |
@@ -66,12 +66,12 @@
 | **Erstellen** | [Mesh-Editor](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#mesh_editor), [Platzierung & Animationen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#placement_studio), und [Texturen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#workflow_overview) |
 | Werkzeuge | [Mod-Verwaltung](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#mod_management) (einschließlich [Umpacken](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#mod_package_retrofit)), [Format-Explorer](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#format_explorer), [Übersetzungen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#translation_studio), [Recherche](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#research), und [Textsuche](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#text_search) |
 
-- Befolgen Sie beim ersten Ausführen die folgenden Schritte: [Erster-Lauf-Checkliste](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#first_run_checklist).
+- Befolgen Sie beim ersten Ausführen die folgenden Schritte: [Checkliste zum Erststart](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#first_run_checklist).
 - Der kompakte Arbeitsbereich ist das Layout beim ersten Start; eine gespeicherte Auswahl von Kompakt oder Klassisch bleibt maßgeblich.
 
 > [!NOTE]
 > - Die Dokumentation beschreibt ihren jeweiligen Quellstand.
-> - Veröffentlichte Versionen und Entwicklungsstände können abweichen; prüfe die Versionshinweise, wenn Bedienelemente oder Ausgabeoptionen nicht zu deiner installierten Version passen.
+> - Veröffentlichte Versionen und Entwicklungsstände können abweichen; prüfen Sie die Versionshinweise, wenn Bedienelemente oder Ausgabeoptionen nicht zu Ihrer installierten Version passen.
 
 <a id="safety"></a>
 
@@ -90,7 +90,7 @@ Wenn Sie nicht sicher sind, was eine Datei ist, klassifizieren oder überprüfen
 
 ### Dokumentationsübersicht
 
-- [Erster-Lauf-Checkliste](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started)
+- [Checkliste zum Erststart](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started)
 - [Dokumentationsübersicht](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-tools-and-navigation)
 - [Archiv-Browser](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-archive-browser)
 - [Neuen Gegenstand erstellen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-create-new-item)
@@ -114,7 +114,7 @@ Wenn Sie nicht sicher sind, was eine Datei ist, klassifizieren oder überprüfen
 
 <a id="guide-getting-started"></a>
 
-## Erster-Lauf-Checkliste
+## Checkliste zum Erststart
 
 <a id="first_run_checklist"></a>
 
@@ -123,7 +123,7 @@ Wenn Sie nicht sicher sind, was eine Datei ist, klassifizieren oder überprüfen
 1. Unter **Einstellungen > Pfade > Archivspeicherorte**, setzen Sie **Spiel / Paket** auf den Crimson-Desert-Ordner oder den Paketstamm, bevor Sie den Archiv-Browser zum ersten Mal scannen.
 1. Beginnen Sie im **Archiv-Browser** mit einer schreibgeschützten Erkundung: Scannen und filtern Sie, zeigen Sie Vorschauen an, prüfen Sie Asset-Family-Verknüpfungen und extrahieren Sie eine kleine Auswahl, bevor Sie ein Autorenwerkzeug öffnen.
 1. Verwenden Sie die [Dokumentationsübersicht](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-tools-and-navigation) oder über die Suche ein Werkzeug auswählen.
-1. Im **Texturen > Hochskalieren**, setzen Sie **Original-DDS-Stamm**, **PNG-Stamm**, und **Ausgabe-Stamm**. Verwenden Sie zunächst **Deaktiviert** und anschließend ein konfiguriertes **Real-ESRGAN NCNN** oder **chaiNNer** Backend.
+1. Im **Texturen > Hochskalieren**, setzen Sie **Original-DDS-Stammordner**, **PNG-Stammordner**, und **Ausgabe-Stammordner**. Verwenden Sie zunächst **Deaktiviert** und anschließend ein konfiguriertes **Real-ESRGAN NCNN** oder **chaiNNer** Backend.
 1. Lassen Sie die auf Erhaltung ausgerichtete Texturrichtlinie und die automatischen Regeln aktiviert, prüfen Sie den Plan in der Vorschau und testen Sie einen kleinen gefilterten Stapel, bevor Sie ihn erweitern.
 1. Behandeln Sie Aktionen zum Patchen und Installieren von Archiven als bewusste Schreibvorgänge: Prüfen Sie Ziel, Bestätigung, Sicherung und Ausgabemodus. Gewöhnliche Vorschau, Extraktion und Erstellung loser Pakete patchen keine Archive.
 1. Wenn die Einrichtung stabil ist, exportieren Sie unter **Einstellungen > Allgemein** ein App-Profil, damit Pfade, **Einstellungen**, Sprache und Layout gemeinsam wiederhergestellt werden können.
@@ -147,8 +147,9 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](https://github
 | [Archive durchsuchen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-archive-browser) | Vermögenswerte > Archive durchsuchen |
 | [Neuen Gegenstand erstellen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-create-new-item) | Vermögenswerte > Neuen Gegenstand erstellen |
 | [Modellbibliothek](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-model-library) | Vermögenswerte > Modellbibliothek |
-| [Item-Symbole](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-item-icons) | Vermögenswerte > Item-Symbole |
+| [Gegenstandssymbole](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-item-icons) | Vermögenswerte > Gegenstandssymbole |
 | [Mesh-Editor](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-mesh-editor) | **Erstellen** > Mesh-Editor |
+| [Entwürfe & Mods](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-mesh-editor) | **Erstellen** > **Entwürfe & Mods** |
 | [Platzierung & Animationen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-placement-and-animations) | **Erstellen** > Platzierung & Animationen |
 | [Texturen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-textures) | **Erstellen** > Texturen |
 | [Mod-Verwaltung](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-mod-management) | Werkzeuge > **Mod**-Verwaltung |
@@ -160,7 +161,7 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](https://github
 ### Dokumentationsübersicht
 
 - [Crimson Desert Mod Workbench · Dokumentation](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-home)
-- [Erster-Lauf-Checkliste](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started)
+- [Checkliste zum Erststart](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-getting-started)
 - [Archiv-Browser](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-archive-browser)
 - [Neuen Gegenstand erstellen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-create-new-item)
 - [Mesh-Editor](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-mesh-editor)
@@ -200,10 +201,10 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](https://github
 
 - **Normalen**, gepackte Masken, Vektoren, Höhenkarten und Verschiebungskarten sollten normalerweise zuerst erhalten bleiben, es sei denn, Sie kennen die Familie.
 
-##### Wann sollte ich Texture Replacement verwenden?
+##### Wann sollte ich Textur-Ersetzer verwenden?
 
 1. Verwenden Sie es für einmalig bearbeitete PNG/DDS Ersatz.
-1. Verwenden Sie Texture Workflow für die Batch-Neuerstellung oder Batch-Hochskalierung eines losen DDS-Baums.
+1. Verwenden Sie Textur-Workflow für die Batch-Neuerstellung oder Batch-Hochskalierung eines losen DDS-Baums.
 
 ##### Was ist das sicherste erste Backend?
 
@@ -227,11 +228,11 @@ Nur für unterstützte Workflows.
 ##### Wo werden die Einstellungen gespeichert?
 
 - Die Konfigurationsdatei und der Cache werden neben der ausführbaren Datei oder dem Auschecken der lokalen Quelle gespeichert.
-- Siehe [Einstellungen, Dateien und Abhaengigkeiten](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#profile_settings).
+- Siehe [Einstellungen, Dateien & Abhängigkeiten](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#profile_settings).
 
 ##### Warum findet die Suche mein Thema nicht?
 
-Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftungen oder Symptome wie `natives DDS`, `Helligkeit`, `Normal`, `Archiv`, `Profil`, oder `mod-ready`.
+Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftungen oder Symptome wie `natives DDS`, `Helligkeit`, `Normal`, `Archiv`, `Profil`, oder `modfertig`.
 
 [↑ Inhalt](#contents)
 
@@ -258,17 +259,17 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 
 > [!WARNING]
 > - **Erster Scan-Hinweis:** Satz **Einstellungen > Pfade > Archivspeicherorte > Spiel/Paket** zuerst.
-> - Die optionale globale Sidecar-Indizierung kann lange dauern, da sie viele Material-Sidecars liest, um umgekehrte Texturverbindungen aufzubauen.
+> - Die optionale globale Begleitdatei-Indizierung kann lange dauern, da sie viele Material-Begleitdateien liest, um umgekehrte Texturverbindungen aufzubauen.
 > - Wenn Sie es aktivieren, lassen Sie es abschließen.
 > - Worker-Anzahl und Cache-Verhalten werden konfiguriert in **Einstellungen > Leistung**.
 
 | Bereich | Wofür es ist | Typische Aktionen |
 | --- | --- | --- |
 | Archivdateien | Durchsuchbarer Index der Paketeinträge. | Filtern, sortieren Sie Spalten, ändern Sie die Größe von Spalten, wechseln Sie zwischen Flach/Ordnern/Kategorien, wählen Sie Dateien oder Ordner aus und lesen Sie Die **Staat** Spalte für aktiven **Mod**/Original/beschattetes Duplikat Status. |
-| Vorschau | Schneller Blick auf das ausgewählte Asset. | Bilder, farbcodierte Text-/XML-/HKX-Zusammenfassungen, binäre Zusammenfassungen, Audio/Video, 3D-Modelle und vom Sidecar abgeleiteter Materialkontext anzeigen. |
-| Asset-Familie | On-Demand-Verbindungskarte für das ausgewählte Asset. | Klick **Asset-Familie** um die Beziehungsliste der Texturen, Material-Sidecars, Skelette, Animationen, Metadaten, Pakete, Auflösungsstatus und Nutzungsanzahlen zu laden oder auszublenden, ohne die anfängliche Vorschaubreite zu verringern. |
+| Vorschau | Schneller Blick auf das ausgewählte Asset. | Bilder, farbcodierte Text-/XML-/HKX-Zusammenfassungen, binäre Zusammenfassungen, Audio/Video, 3D-Modelle und von der Begleitdatei abgeleiteter Materialkontext anzeigen. |
+| Asset-Familie | On-Demand-Verbindungskarte für das ausgewählte Asset. | Klick **Asset-Familie** um die Beziehungsliste der Texturen, Material-Begleitdateien, Skelette, Animationen, Metadaten, Pakete, Auflösungsstatus und Nutzungsanzahlen zu laden oder auszublenden, ohne die anfängliche Vorschaubreite zu verringern. |
 | Einzelheiten | Strukturierte Metadaten und Diagnosen. | Größen, Komprimierung, Paketbeschriftungen, Zeichenfolgen, Importzusammenfassungen, Vorschaudiagnosen und Warnungen prüfen. |
-| Gegenstandsfinder | Visuelle Elementsuche unterstützt durch Elementinformationen, Lokalisierung, Symbole und Archivbeziehungen. | Suchen Sie nach Artikelname/Kategorie, durchsuchen Sie Symbole, springen Sie zurück zu Archiveinträgen und wählen Sie eine Platzierungsquelle aus den aufgelösten Artikelbeständen aus. |
+| Gegenstandsfinder | Visuelle Gegenstandssuche unterstützt durch Gegenstandsinformationen, Lokalisierung, Symbole und Archivbeziehungen. | Suchen Sie nach Gegenstandsname/Kategorie, durchsuchen Sie Symbole, springen Sie zurück zu Archiveinträgen und wählen Sie eine Platzierungsquelle aus den aufgelösten Gegenstandsassets aus. |
 | Mesh-Aktionen | Untersuchung, Export und direkte Mesh-Erstellung. | Öffnen Sie die Datei in Mesh-Editor, exportieren Sie OBJ/FBX und deren Abhängigkeiten, prüfen Sie die Referenzen und halten Sie nicht zugehörige Workflows (HKX/Platzierung) getrennt. |
 | Platzierung & Animationen | Überprüfung der Geräteplatzierung und Animation. | Öffnen Sie den dedizierten Arbeitsbereich über Authoring. HKX-Aktionen fehlen vorübergehend in den Kontextmenüs „Extras“ und „Datei“. Die schreibgeschützte Prüfung bleibt weiterhin verfügbar. |
 
@@ -299,16 +300,16 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 1. Verwenden Sie die flache **Ansicht**, wenn Sie umfassend suchen, und die Baumansicht, wenn Sie Ordnern folgen.
 
 > [!NOTE]
-> - **Dinge schnell finden:** Die Hauptsuche prüft Pfade, Basisnamen und verknüpfte Element-/Lokalisierungsaliase, wenn der Elementnamenindex verfügbar ist.
-> - **Artikelname** zeigt einen direkten ItemInfo/Lokalisierung-zu-Modell-Hash-Namen, sofern verfügbar, Andernfalls wird die am besten verwandte Modellfamilie, das am besten verwandte Symbol, die beste Textur oder der am besten verwandte Beiwagenname angezeigt.
+> - **Dinge schnell finden:** Die Hauptsuche prüft Pfade, Basisnamen und verknüpfte Gegenstands-/Lokalisierungsaliase, wenn der Gegenstandsnamenindex verfügbar ist.
+> - **Gegenstandsname** zeigt einen direkten ItemInfo/Lokalisierung-zu-Modell-Hash-Namen, sofern verfügbar, Andernfalls wird die am besten verwandte Modellfamilie, das am besten verwandte Symbol, die beste Textur oder der am besten verwandte Begleitdateiname angezeigt.
 > - Bewegen Sie den Mauszeiger über die Zelle, um zu sehen, ob der Name genau oder abgeleitet ist.
-> - Ein abgeleiteter Name ist ein Navigationsbeweis, kein Beweis dafür, dass es sich bei der ausgewählten Datei um dieses Element handelt.
+> - Ein abgeleiteter Name ist ein Navigationsbeweis, kein Beweis dafür, dass es sich bei der ausgewählten Datei um diesen Gegenstand handelt.
 
 #### Nützliche Dateien finden
 
 - Filtern Sie nach Pfadfragmenten, Paket, Dateierweiterung, Rolle, Größe und Vorschaufähigkeit.
 - Verwenden Sie Einschlussfilter für das, was Sie möchten, und Ausschlussfilter für verrauschte Familien.
-- Für Netze und Sidecars klicken Sie auf **Asset-Familie** um verwandte Texturen, XML, Material-Sidecars zu laden, Skelette und Metadaten nur bei Bedarf.
+- Für Meshes und Begleitdateien klicken Sie auf **Asset-Familie** um verwandte Texturen, XML, Material-Begleitdateien zu laden, Skelette und Metadaten nur bei Bedarf.
 - Verwenden Sie **Gegenstandsfinder** für eine auf Name/Symbol/Kategorie basierende Suche, wenn der Archivpfad unbekannt ist.
 
 #### Körper und Gesichter finden
@@ -320,7 +321,7 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Suchen Sie nach Charakternamen, IDs oder Pfaden und grenzen Sie Ergebnisse nach Komponente, Familie und Zuordnungszustand ein.
 
 - **Verwendet von / Komponenten** verknüpft gemeinsam verwendete Meshes und Aussehensvarianten.
-- **Direkte Dateien anzeigen** oder **Zugehörige Dateien anzeigen** öffnet die Auswahl im Archivbrowser zum Extrahieren oder Exportieren.
+- **Direkte Dateien anzeigen** oder **Zugehörige Dateien anzeigen** öffnet die Auswahl im Archiv-Browser zum Extrahieren oder Exportieren.
 - Miniaturen werden beim Browsen geladen.
 
 - **Grundaussehen** wendet unterstützten Kontext an; vollständige Anpassungen werden nicht reproduziert.
@@ -332,17 +333,17 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 
 | Ziel | Verwenden Sie | Notizen |
 | --- | --- | --- |
-| Suche ein Charakter- oder Gegenstandsmodell | Suche nach Dateistamm, Ordner oder Namen im Spiel; Verwenden Sie das **Artikelname** Spalte, wenn verfügbar. | Der Tooltip identifiziert direkte Namen und abgeleitete Navigationsnachweise, ohne eine zweite Tabellenspalte für die Konfidenz aufzuwenden. |
-| Angeben, welches Duplikat aktiv ist | Lesen Sie die **Staat** Spalte. | **Aktiver Mod** ist die Ersatznutzlast, die derzeit ein Original übertrifft; **Schattiertes Original** oder **Schattierter Mod** bedeutet, dass eine andere Zeile mit demselben virtuellen Pfad Priorität hat. |
+| Suchen Sie ein Charakter- oder Gegenstandsmodell | Suchen Sie nach Dateistamm, Ordner oder Namen im Spiel; Verwenden Sie das **Gegenstandsname** Spalte, wenn verfügbar. | Der Tooltip identifiziert direkte Namen und abgeleitete Navigationsnachweise, ohne eine zweite Tabellenspalte für die Konfidenz aufzuwenden. |
+| Angeben, welches Duplikat aktiv ist | Lesen Sie die **Staat** Spalte. | **Aktive Mod** ist die Ersatznutzlast, die derzeit ein Original übertrifft; **Schattiertes Original** oder **Verdeckte Mod** bedeutet, dass eine andere Zeile mit demselben virtuellen Pfad Priorität hat. |
 | Von einem Modell verwendete Texturen finden | Wählen Sie das Modell aus und klicken Sie auf **Asset-Familie**. | Gelöst bedeutet, dass die App einen Archiveintrag gefunden hat; Teilweise bedeutet, dass Metadaten vorhanden sind, aber einige Texturdecodierungen oder Archivdaten unvollständig sind. |
-| Geräteplatzierung überprüfen | Oeffnen **Platzierung & Animationen**. | Bereiten Sie das Ziel und den Ersatz vor, vergleichen Sie deren Platzierung und Animation und überprüfen Sie dann die genauen Dateien vor dem Export. |
-| Materialwerte finden | Suchen Sie nach `.pac_xml`, `.pam_xml`, `.pamlod_xml`, oder `.pami` Sidecars. | Die Begleitdatei und ihre Asset-Familie als schreibgeschützten Kontext prüfen. Mesh-Editor bietet experimentelles **Leuchten**, Transluzenz und **Shader-Experimente** für unterstützte **Teile** mit erfassten Materialabhängigkeiten. |
-| Eine ausgewählte Datei verstehen | Oeffnen **Einzelheiten**. | Zu den Details gehören Paket, Roh-/gespeicherte Größe, Komprimierung, Vorschaudiagnose, lesbare Zeichenfolgen und Importzusammenfassungen. |
+| Geräteplatzierung überprüfen | Öffnen **Platzierung & Animationen**. | Bereiten Sie das Ziel und den Ersatz vor, vergleichen Sie deren Platzierung und Animation und überprüfen Sie dann die genauen Dateien vor dem Export. |
+| Materialwerte finden | Suchen Sie nach `.pac_xml`, `.pam_xml`, `.pamlod_xml`, oder `.pami` Begleitdateien. | Die Begleitdatei und ihre Asset-Familie als schreibgeschützten Kontext prüfen. Mesh-Editor bietet experimentelles **Leuchten**, Transluzenz und **Shader-Experimente** für unterstützte **Teile** mit erfassten Materialabhängigkeiten. |
+| Eine ausgewählte Datei verstehen | Öffnen **Einzelheiten**. | Zu den Details gehören Paket, Roh-/gespeicherte Größe, Komprimierung, Vorschaudiagnose, lesbare Zeichenfolgen und Importzusammenfassungen. |
 
 #### Geänderte Duplikate und aktive Zeilen
 
 - Wenn Original- und modifizierte Pakete denselben virtuellen Pfad enthalten, hält der Browser beide Zeilen sichtbar, sodass Sie genau überprüfen können, was vorhanden ist.
-- **Aktiver Mod** und **Aktives Original** markieren Sie die Zeile, die derzeit für diesen virtuellen Pfad gewinnt. **Beschattet** Zeilen haben niedrigere Priorität. **Mod hinzugefügt** bedeutet, dass die Datei nur in einem **Mod**-Paket vorhanden ist.
+- **Aktive Mod** und **Aktives Original** markieren Sie die Zeile, die derzeit für diesen virtuellen Pfad gewinnt. **Beschattet** Zeilen haben niedrigere Priorität. **Von Mod hinzugefügt** bedeutet, dass die Datei nur in einem **Mod**-Paket vorhanden ist.
 - Verwenden Sie dies, bevor Sie Dateien extrahieren oder ersetzen, damit Sie wissen, ob Sie Originalspieldaten oder einen DMM/**Mod**-Manager-Ersatz vor sich haben.
 
 #### Extrahieren oder weitergeben
@@ -384,15 +385,15 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 
 **Neuen Gegenstand erstellen** erstellt aus einer unterstützten Spielvorlage einen neuen Ausrüstungs- oder verwendbaren Gegenstand.
 
-1. **Vorlage**: Suche nach internen Namen, Gegenstandsschlüsseln, Ausrüstungstypen oder einem beliebigen verfügbaren Namen in der Spielsprache. In der Tabelle werden englische Namen angezeigt, sofern verfügbar.
-1. **Identität**Behalten Sie die zugewiesenen IDs bei oder wählen Sie „Manuell“. Englische Namen sind erforderlich; Bei fehlenden Einträgen in der Elementsprache wird auf Englisch zurückgegriffen.
+1. **Vorlage**: Suchen Sie nach internen Namen, Gegenstandsschlüsseln, Ausrüstungstypen oder einem beliebigen verfügbaren Namen in der Spielsprache. In der Tabelle werden englische Namen angezeigt, sofern verfügbar.
+1. **Identität**Behalten Sie die zugewiesenen IDs bei oder wählen Sie „Manuell“. Englische Namen sind erforderlich; Bei fehlenden Einträgen in der Gegenstandssprache wird auf Englisch zurückgegriffen.
 1. **Modell und Platzierung**: Behalten Sie die **Vorlage** bei oder importieren Sie glTF, GLB, OBJ, DAE, FBX oder einen ZIP. FBX benötigt den konfigurierten Konverter. Überprüfen Sie Platzierung, Materialien, Varianten, Farbstoffe und das Symbol.
 1. **Statistiken und Preise**: Rohspielwerte mit der **Vorlage** vergleichen. Erweiterte Statistikänderungen bleiben experimentell.
 1. **Effekte & Vorteile**: Wählen Sie spielrelevante Perks getrennt von visuellen Effekten. Standardmäßig sind höchstens vier Perks erlaubt; fünf bis acht erfordern den experimentellen Modus. Übernehmen Sie die vorbereitete Effektplatzierung, bevor Sie den **Plan erstellen**.
 1. **Verteilung**: Prüfen Sie Händler, Herstellungsrezepte, unterstützte Belohnungsquellen und Gegenstandsgruppen. Gespeicherte Verteilungswege fließen in den endgültigen Plan ein.
-1. **Ausgabe**: **Plan erstellen** liest nur Daten. Exportieren Sie ein **Mod**-Paket oder prüfen und bestätigen Sie eine Overlay-Installation. Neues Item erstellen installiert nicht in die mitgelieferten Archive.
+1. **Ausgabe**: **Plan erstellen** liest nur Daten. Exportieren Sie ein **Mod**-Paket oder prüfen und bestätigen Sie eine Overlay-Installation. Neuen Gegenstand erstellen installiert nicht in die mitgelieferten Archive.
 
-Gültige Vorlagen-Sockets bleiben erhalten.
+Gültige Vorlagen-Sockel bleiben erhalten.
 
 > [!NOTE]
 > Die Übertragung von Rüstungsgewichten benötigt eine kompatible **Vorlage** oder einen verifizierten Körper als Quelle; deaktivieren Sie die Vorlagenphysik und prüfen Sie die Warnungen unter **Plan erstellen**.
@@ -426,10 +427,10 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 
 ### Vorlage
 
-1. Beginne mit einer **Vorlage** derselben Ausrüstungsfamilie.
-1. Behalte für einen ersten Test deren Originalmodell, vergib einen Namen, wähle einen unterstützten Händlerweg und baue ein separates Paket.
+1. Beginnen Sie mit einer **Vorlage** derselben Ausrüstungsfamilie.
+1. Behalten Sie für einen ersten Test deren Originalmodell, vergeben Sie einen Namen, wählen Sie einen unterstützten Händlerweg und erstellen Sie ein separates Paket.
 
-- So prüfst du **Identität** und **Verteilung**, bevor du importierte Geometrie, Materialien oder Effekte hinzufügst.
+- So prüfen Sie **Identität** und **Verteilung**, bevor Sie importierte Geometrie, Materialien oder Effekte hinzufügen.
 
 <a id="new_item_studio-2"></a>
 
@@ -445,11 +446,11 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 
 ### Modell und Platzierung
 
-1. Importiere das Modell zusammen mit seinen referenzierten Texturen.
+1. **Importieren** Sie das Modell zusammen mit seinen referenzierten Texturen.
 
 - FBX verwendet die konfigurierte Blender-Programmdatei.
 
-1. Prüfe jedes Teil und jede Variante; Rüstungen benötigen kompatible Skin-Gewichte und eine unterstützte **Vorlage** oder einen Körperspender.
+1. Prüfen Sie jedes Teil und jede Variante; Rüstungen benötigen kompatible **Skin-Gewichte** und eine unterstützte **Vorlage** oder einen Körperspender.
 
 > [!NOTE]
 > Ein Abschnitt darf höchstens 65.535 Vertices enthalten.
@@ -461,12 +462,12 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 
 - Platzierungszahlen erlauben genaue Werte; **Einheitlich skalieren** erhält beim Ändern einer Achse die Proportionen.
 
-1. Prüfe Charakterreferenz, Größe und Anbringung aus mehreren Blickwinkeln.
-1. Wähle **Platzierung anwenden** vor **Plan erstellen** und erneut nach Änderungen am importierten Modell oder seiner Platzierung.
+1. Prüfen Sie Charakterreferenz, Größe und Anbringung aus mehreren Blickwinkeln.
+1. Wählen Sie **Platzierung anwenden** vor **Plan erstellen** und erneut nach Änderungen am importierten Modell oder seiner Platzierung.
 
 - Das Aussehen gehört zur ausgewählten Modellvariante.
 
-1. Prüfe Materialien, Texturen, **Leuchten**, Transparenz und Symbol getrennt.
+1. Prüfen Sie Materialien, Texturen, **Leuchten**, Transparenz und Symbol getrennt.
 
 - Farbstoffe für importierte Modelle sind anfangs deaktiviert.
 
@@ -474,7 +475,7 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 > - Weiche Transparenz und gemalte Ausschnitte benötigen unterschiedliche Shader; überlappende transparente Flächen und nicht unterstützte Transmission können im Spiel anders aussehen.
 > - Das Spiel zeigt auf transluzenten Teilen kein **Leuchten**.
 
-1. Beachte die Materialwarnungen im Plan.
+1. Beachten Sie die Materialwarnungen im Plan.
 
 <a id="new_item_studio-4"></a>
 
@@ -498,11 +499,11 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 
 - Gegenstandseinstellungen ergänzt Reparaturmaterialien, Gegenstandsregeln, Extraktionsbelohnungen, Verwendungsaktionen, Abklingzeiten, Aufladungen und Beträge mit voller Bitbreite.
 
-1. Lade vor der Ressourcenauswahl die Gegenstandsverweise.
+1. Laden Sie vor der Ressourcenauswahl die Gegenstandsverweise.
 
 - Leere Überschreibungen übernehmen die **Vorlage**; leere Listen löschen den Inhalt.
 
-1. Wähle unter **Vorlage** die Kategorie Verwendbare Gegenstände für unterstützte Inventargegenstände; ihr ursprüngliches Aussehen bleibt erhalten.
+1. Wählen Sie unter **Vorlage** die Kategorie Verwendbare Gegenstände für unterstützte Inventargegenstände; ihr ursprüngliches Aussehen bleibt erhalten.
 
 > [!NOTE]
 > Erweiterte **Einstellungen** benötigen item.properties Version 2.
@@ -512,7 +513,7 @@ Installierte Overlays entfernt eine ausgewählte CDMW-Installation und erhält d
 
 - Werte und passive Fertigkeiten bearbeitet Regenerationszähler und rohe stufenabhängige Parameter innerhalb vorhandener Verbesserungsstufen.
 
-1. Lade Gegenstandsverweise, füge Werteeinträge hinzu oder entferne sie und bearbeite passive Ausrüstungsfertigkeiten samt Stufen.
+1. Laden Sie Gegenstandsverweise, fügen Sie Werteeinträge hinzu oder entfernen Sie sie und bearbeiten Sie passive Ausrüstungsfertigkeiten samt Stufen.
 
 - Leere Überschreibungen übernehmen die **Vorlage**; **Zurücksetzen** stellt die Übernahme wieder her.
 - Passive Fertigkeitslisten können übernommen oder ausdrücklich geleert werden.
@@ -583,13 +584,13 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 
 ### Effekte & Vorteile
 
-1. Durchsuche die Effekte, filtere nach Kategorie oder zeitlichem Verhalten und prüfe den gewählten Effekt in der platzierten Vorschau.
-1. Prüfe Ebenen, Emitter und Anbringung und übernimm vorgemerkte Änderungen vor der Planung.
+1. Durchsuchen Sie die Effekte, filtern Sie nach Kategorie oder zeitlichem Verhalten und prüfen Sie den gewählten Effekt in der platzierten Vorschau.
+1. Prüfen Sie Ebenen, Emitter und Anbringung und übernehmen Sie vorgemerkte Änderungen vor der Planung.
 
 - Visuelle Effekte und spielerische Vorteile sind getrennt.
 
 > [!WARNING]
-> Behalte die Standardgrenze von vier Vorteilen bei, sofern du nicht ausdrücklich die experimentelle höhere Grenze testest.
+> Behalten Sie die Standardgrenze von vier Vorteilen bei, sofern Sie nicht ausdrücklich die experimentelle höhere Grenze testen.
 
 > [!NOTE]
 > Sprite-Partikel ignorieren ungenutzte Mesh-Verweise, damit fehlende Mesh-Dateien sie nicht ausblenden.
@@ -604,8 +605,8 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 
 ### Verteilung
 
-1. Lege fest, wie Spieler den Gegenstand erhalten: über einen unterstützten Händler, ein Rezept, eine Belohnung oder eine Gegenstandsgruppe.
-1. Prüfe Mengen, Preise, Zutaten und Abhängigkeiten.
+1. Legen Sie fest, wie Spieler den Gegenstand erhalten: über einen unterstützten Händler, ein Rezept, eine Belohnung oder eine Gegenstandsgruppe.
+1. Prüfen Sie Mengen, Preise, Zutaten und Abhängigkeiten.
 
 > [!WARNING]
 > Rezept- und Belohnungsänderungen bleiben experimentell.
@@ -616,8 +617,8 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 
 ### Ausgabe
 
-1. Wähle die Ausgabeart und gegebenenfalls die Basis einer vorhandenen **Mod**, dann unter dem Planstatus in Ziel die Schaltfläche **Plan erstellen**.
-1. Lies die geplanten Ergänzungen, Abhängigkeiten, Warnungen und blockierenden Fehler.
+1. Wählen Sie die Ausgabeart und gegebenenfalls die Basis einer vorhandenen **Mod**, dann unter dem Planstatus in Ziel die Schaltfläche **Plan erstellen**.
+1. Lesen Sie die geplanten Ergänzungen, Abhängigkeiten, Warnungen und blockierenden Fehler.
 
 - Änderungen am Gegenstand, an der Basis einer vorhandenen **Mod** oder an der Wahl des Gegenstandspakets verwerfen den Plan, und der Status nennt den Grund.
 - Ausgabeordner, Manager, **Mod**-Name und Overlay-Ordnernummer werden beim Schreiben angewendet und behalten den Plan bei.
@@ -629,18 +630,18 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 > - **Mod-Ordner** unterstützt CDUMM, JMM und je nach Build DMM sowie eine optionale ZIP.
 > - DMM wurde zum Testen mit einem aktualisierten Manager wieder aktiviert; die Erhaltung neuer Gegenstände und Texturen muss noch im Spiel geprüft werden.
 > - Ältere Builds sperren diesen Weg.
-> - Prüfe vor der Auswahl die installierten Versionen und Versionshinweise.
+> - Prüfen Sie vor der Auswahl die installierten Versionen und Versionshinweise.
 
 1. **Zu vorhandenem Mod hinzufügen** erweitert gezielt ein ausgewähltes Paket.
 
 - **Eingebundene Gegenstände in neue Mod aufnehmen** kopiert unterstützte Gegenstände aus installierten Overlays in ein separates Paket.
 
-1. Prüfe alle enthaltenen Gegenstände und Archive und befolge die erzeugten Hinweise zum Ersetzen und Wiederherstellen, statt Quellpakete und kombiniertes Paket gleichzeitig zu aktivieren.
+1. Prüfen Sie alle enthaltenen Gegenstände und Archive und befolgen Sie die erzeugten Hinweise zum Ersetzen und Wiederherstellen, statt Quellpakete und kombiniertes Paket gleichzeitig zu aktivieren.
 
-**Independent item package** schreibt ein portables .cditem-Autorenpaket, kein Spielarchiv.
+Unabhängiges Gegenstandspaket schreibt ein portables .cditem-Autorenpaket, kein Spielarchiv.
 
 > [!WARNING]
-> Füge es in **Mod**-Verwaltung hinzu, prüfe **Änderungen anwenden** und verwende den dokumentierten experimentellen Startweg.
+> Fügen Sie es in **Mod**-Verwaltung hinzu, prüfen Sie **Änderungen anwenden** und verwenden Sie den dokumentierten experimentellen Startweg.
 
 Die physische Installation ist eine getrennte erweiterte Aktion.
 
@@ -675,12 +676,12 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - Das erste Lesen der Archive, nachdem das Spiel oder eine **Mod** sie geändert hat, gleicht den zwischengespeicherten Archivkatalog mit den Indexdateien des Spiels ab.
 - Auf einem langsamen Laufwerk kann das bis zu einer Minute dauern; spätere Lesevorgänge verwenden das Ergebnis wieder, bis sich die Archive erneut ändern.
 
-- Meldet **Plan erstellen** nicht übernommene Änderungen, kehre zum Modell- oder Effektschritt zurück und übernimm sie.
-- Prüfe bei fehlenden Texturen die Importabhängigkeiten.
-- Lies bei fehlenden Ausgabeoptionen die Anforderungen des gewählten Managers.
+- Meldet **Plan erstellen** nicht übernommene Änderungen, kehren Sie zum Modell- oder Effektschritt zurück und übernehmen Sie sie.
+- Prüfen Sie bei fehlenden Texturen die Importabhängigkeiten.
+- Lesen Sie bei fehlenden Ausgabeoptionen die Anforderungen des gewählten Managers.
 
 > [!NOTE]
-> Halte Originalmodell, Arbeitsdateien, exportiertes Paket und Installationsbeleg getrennt, damit die Wiederherstellung nicht von der Vorschau abhängt.
+> Halten Sie Originalmodell, Arbeitsdateien, exportiertes Paket und Installationsbeleg getrennt, damit die Wiederherstellung nicht von der Vorschau abhängt.
 
 #### Referenzen
 
@@ -719,9 +720,9 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 
 <a id="icon_creator"></a>
 
-**Icon-Ersteller** Wandelt ein Quellbild mithilfe eines kompatiblen Archivziels als Format und Pfadautorität in ein Item-Icon-Asset um.
+**Icon-Ersteller** Wandelt ein Quellbild mithilfe eines kompatiblen Archivziels als Format und Pfadautorität in ein Gegenstandssymbol-Asset um.
 
-- Wähle ein Bild aus oder sende es ein, überprüfe die Passform und verwende die Abmessungen des Zielsymbols und den DDS-Vertrag.
+- Wählen Sie ein Bild aus oder senden Sie es ein, überprüfen Sie die Passform und verwenden Sie die Abmessungen des Zielsymbols und den DDS-Vertrag.
 - Generieren Sie ein Ersatzpaket für ein vorhandenes Symbol oder lassen Sie Neuen Gegenstand erstellen das Ergebnis für eine neue Geräteidentität verwenden.
 - Textur-Editor kann ein reduziertes Ergebnis direkt von seinem Modell an Icon-Ersteller senden. **Senden an** Menü.
 
@@ -750,15 +751,15 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - [Rig und Gewichte](#mesh_editor-8)
 - [Formänderung und Anpassung](#mesh_editor-9)
 - [Mesh-Bearbeitung abschließen](#mesh_editor-10)
-- [Entwürfe](#mesh_editor-11)
+- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-11)
 - [Mesh-Datei exportieren](#mesh_editor-12)
-- [Build-Mod](#mesh_editor-13)
+- [Mod erstellen](#mesh_editor-13)
 
 </details>
 
 <a id="mesh_editor"></a>
 
-**Mesh-Editor** öffnet unterstützte Archive oder lokale Netze im eingebetteten Rust/D3D12-Editor.
+**Mesh-Editor** öffnet unterstützte Archive oder lokale Meshes im eingebetteten Rust/D3D12-Editor.
 
 > [!NOTE]
 > Ein fehlender oder inkompatibler Helfer blockiert die Bearbeitung und bietet „Wiederholen“ an.
@@ -770,46 +771,46 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 - Wählen Sie „**Im Mesh-Editor öffnen**“ für ein unterstütztes PAC, PAM oder PAMLOD. Die importierte Geometrie verwendet die verfügbare Route **Free Edit**.
 - Nutzen Sie Auswahl, Transformationen, Pinsel, Topologie, Bereinigung, **Normalen**, UVs, Ebenen und Morph & Refit, soweit aktiviert. Jedes deaktivierte Bedienelement erklärt seine Einschränkung.
 - **Exact Game Asset** behält geschützte Quelldatensätze bei. **Free Edit** ermöglicht unterstützte Geometrieänderungen für eine neue validierte **Ausgabe**.
-- **Ausgabe**, neben „Beenden Sie die Netzbearbeitung“ und oben in Werkzeuge, zeigt den Weg, dem der Abschluss folgt. Öffnen Sie sie, um zwischen Exact und **Free Edit** zu wechseln, einen Paketordner für **Free Edit** zu wählen oder ein Paket in CDMW zu öffnen.
+- **Ausgabe**, neben „**Mesh-Bearbeitung abschließen**“ und oben in Werkzeuge, zeigt den Weg, dem der Abschluss folgt. Öffnen Sie sie, um zwischen Exact und **Free Edit** zu wechseln, einen Paketordner für **Free Edit** zu wählen oder ein Paket in CDMW zu öffnen.
 - Bearbeitungen und Rückgängig/Wiederholen bleiben in einer isolierten Sitzung, bis **Finish Edit Mesh** das Ergebnis validiert und veröffentlicht. Führen Sie die Validierung erneut durch, bevor Sie die geänderte Revision exportieren.
 
 1. Mit **Orbit** navigieren Sie ohne Bearbeitung: Ziehen mit der rechten Maustaste dreht die **Ansicht**, mit der mittleren verschiebt sie; das Mausrad zoomt.
 
 - **Fit** zeigt das ganze Mesh, **Frame Selected** die Auswahl.
 - **Solid (Textured)** benötigt aufgelöste Materialien.
-- **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** und **Bones** bieten Ansichten zur Prüfung.
+- **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** und **Knochen** bieten Ansichten zur Prüfung.
 
 <a id="mesh_editor-2"></a>
 
 ### Teile
 
-1. Öffne **Teile**, um **Farben pro Teil** und **Inselfarben** über beiden Listen zu finden.
+1. Öffnen Sie **Teile**, um **Farben pro Teil** und **Inselfarben** über beiden Listen zu finden.
 
 - Diese Optionen stehen auch unter Ansichtsfenster > Anzeige und außerhalb von Formänderung und **Anpassung** zur Verfügung.
-- Passende Farbfelder kennzeichnen **Teile** und Inseln; schalte die aktive Farboption aus, um zur normalen Darstellung zurückzukehren.
+- Passende Farbfelder kennzeichnen **Teile** und Inseln; schalten Sie die aktive Farboption aus, um zur normalen Darstellung zurückzukehren.
 
 - **Inselfarben** gilt in der Bearbeitungsansicht und lässt Auswahl, ausstehende Anpassungen, Texturen und Exporte unverändert.
 - Neue lokale Geometrie bleibt grau, bis ihre Inseldaten aktualisiert werden.
 
 - **Teile bei Hover öffnen** steht unter den Farboptionen in **Teile** und ist standardmäßig aus.
-- Aktiviere die Option, um die Liste beim Überfahren einer sichtbaren Oberfläche zu öffnen; gespeicherte **Einstellungen** bleiben erhalten.
+- Aktivieren Sie die Option, um die Liste beim Überfahren einer sichtbaren Oberfläche zu öffnen; gespeicherte **Einstellungen** bleiben erhalten.
 
 1. Offene Listen markieren weiterhin passende Namen und scrollen sie ins Bild.
 
-- Der gewählte Tab **Teile** oder **Netzinseln**, die Auswahl und ausstehende Anpassungen bleiben erhalten.
+- Der gewählte Tab **Teile** oder **Mesh-Inseln**, die Auswahl und ausstehende Anpassungen bleiben erhalten.
 
-- Bewege den Mauszeiger über einen Inselnamen in **Netzinseln** oder Formänderung und **Anpassung** > Mesh-Inseln auswählen, um nur diese Insel im Ansichtsfenster hervorzuheben.
+- Bewege den Mauszeiger über einen Inselnamen in **Mesh-Inseln** oder Formänderung und **Anpassung** > **Mesh-Inseln** auswählen, um nur diese Insel im Ansichtsfenster hervorzuheben.
 - Bewege den Zeiger über eine sichtbare Insel im Ansichtsfenster, um ihren Namen in den offenen Listen hervorzuheben und ins Bild zu scrollen.
 
 1. Beim Verlassen verschwindet die Markierung.
 
 - Auswahl und ausstehende Anpassungen bleiben unverändert; ausgeblendete Geometrie bleibt ausgeblendet.
 
-- **Ansicht** verbirgt Geometrie nur in der Vorschau; **Mod** oder Einschliessen steuern die Aufnahme in die **Ausgabe**.
+- **Ansicht** verbirgt Geometrie nur in der Vorschau; **Mod** oder **Einschließen** steuern die Aufnahme in die **Ausgabe**.
 
-1. Prüfe das vorbereitete Ergebnis mit **Ausgabevorschau**.
+1. Prüfen Sie das vorbereitete Ergebnis mit **Ausgabevorschau**.
 
-- **Netzinseln** erfasst nicht verbundene Bereiche eines Teils.
+- **Mesh-Inseln** erfasst nicht verbundene Bereiche eines Teils.
 
 > [!NOTE]
 > Nicht unterstützte Zuordnungen niedrigerer LODs verhindern den Ausschluss, statt zu erraten, welche Dreiecke verschwinden sollen.
@@ -830,13 +831,13 @@ Das DMM-Paket anstelle seiner ursprünglichen Beiträge aktivieren.
 > - Meshes mit neutralem Erscheinungsbild zeigen eine Warnung „Experimentell“; Importe und die **Mod**-Auswahl sind ohne zusätzliche Aktivierung verfügbar.
 > - **Position**, Maßstab oder Animation können im Spiel fehlerhaft sein.
 
-Importe behalten ihre Platzierung; beim Export wird die neutrale Darstellungstransformation mit den übertragenen Skinning-Gewichten umgekehrt.
+Importe behalten ihre Platzierung; beim Export wird die neutrale Darstellungstransformation mit den übertragenen Skin-Gewichten umgekehrt.
 
 > [!NOTE]
 > Ungültige Geometrie und fehlende Abhängigkeiten blockieren weiterhin die **Ausgabe**.
 
-- **Output Preview** zeigt das vorbereitete Ergebnis.
-- Schließen Sie die Bearbeitung ab, validieren Sie und verwenden Sie **Build Mod**, um erforderliche Begleitdateien einzuschließen.
+- **Ausgabevorschau** zeigt das vorbereitete Ergebnis.
+- Schließen Sie die Bearbeitung ab, validieren Sie und verwenden Sie **Mod erstellen**, um erforderliche Begleitdateien einzuschließen.
 - Ersatzentwürfe speichern Geometrie, Teileauswahl, Materialien und Platzierung.
 
 Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
@@ -849,19 +850,20 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 <details>
 <summary><strong>Materialexperimente</strong></summary>
 
-1. Wähle **Teile** aus und öffne **Leuchten**, **Translucency** oder **Shader-Experimente** unter ihren eigenen Inspektor-Überschriften.
+1. Öffnen Sie **Teile** oben im Inspektor und wählen Sie dort **Teile** aus.
+1. Wählen Sie **Zurück zum Inspektor** und öffnen Sie dann **Leuchten**, Transluzenz oder **Shader-Experimente** unter ihren eigenen Inspektor-Überschriften.
 
-- **Teile** kann bei der Materialbearbeitung eingeklappt bleiben.
-- **Netzinseln** beginnt eingeklappt in **Teile**.
+- Die **Teile**-Seite ersetzt den Inspektor, daher sind diese Abschnitte ausgeblendet, solange sie geöffnet ist.
+- **Mesh-Inseln** ist ein eigener Reiter auf der **Teile**-Seite.
 - Unterstützte Optionen hängen vom erfassten Quellshader und den Materialabhängigkeiten ab.
 
 > **ℹ️ Info**
 >
 > Das Spiel zeigt auf transluzenten Teilen kein **Leuchten**.
 
-1. **Apply** merkt die Änderung vor; **Restore** und **Undo/Redo** stellen frühere **Einstellungen** wieder her.
+1. **Anwenden** merkt die Änderung vor; Wiederherstellen und Rückgängig/Wiederholen stellen frühere **Einstellungen** wieder her.
 
-- Beende und prüfe die Bearbeitung und verwende **Build-Mod**, um Materialbegleitdateien einzuschließen.
+- Beenden Sie und prüfen Sie die Bearbeitung und verwenden Sie **Mod erstellen**, um Materialbegleitdateien einzuschließen.
 
 - **Teile** mit gemeinsamem Material-Wrapper benötigen übereinstimmende **Einstellungen**.
 - Inkompatible Überschreibungen vor einem anderen Experiment wiederherstellen.
@@ -875,7 +877,7 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 <summary><strong>Vertex-Parameter</strong></summary>
 
 1. **Mesh-Daten** > **Vertex-Parameter** öffnen und Vertices, Kanten, Flächen oder **Teile** wählen.
-1. **Position**, **UV-Koordinaten**, **Normalen** und Skin-Gewichte prüfen, unterstützte Änderungen eingeben und **Anwenden** wählen, um den Stapel als einen Rückgängig-Schritt zu übernehmen.
+1. **Position**, **UV-Koordinaten**, **Normalen** und **Skin-Gewichte** prüfen, unterstützte Änderungen eingeben und **Anwenden** wählen, um den Stapel als einen Rückgängig-Schritt zu übernehmen.
 
 - **Verwerfen** löscht ausstehende Eingaben.
 
@@ -884,7 +886,7 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 > - Bearbeitung hängt von Format, LOD, Quellzuordnung und Ausgabeunterstützung ab.
 > - Nicht unterstützte Kanäle bleiben schreibgeschützt; ein abgelehnter Stapel ändert keine Vertices.
 > - UV1 und Vertex-Farben sind nicht bearbeitbar.
-> - Skin-Gewichte benötigen ein unterstütztes exaktes PAC-LOD0-Layout und eine aufgelöste Knochenpalette; das separate Werkzeug Rig & Weights bleibt ausgeblendet.
+> - **Skin-Gewichte** benötigen ein unterstütztes exaktes PAC-LOD0-Layout und eine aufgelöste Knochenpalette; das separate Werkzeug Rig und Gewichte bleibt ausgeblendet.
 
 </details>
 
@@ -909,7 +911,7 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 > **ℹ️ Info**
 >
-> Abschließen und **Build-Mod** schließen das geklonte Profil, den Katalog und die Begleitdateizuordnung ein; ein einzelner PAC-Export kann diese Begleitdateien nicht enthalten.
+> Abschließen und **Mod erstellen** schließen das geklonte Profil, den Katalog und die Begleitdateizuordnung ein; ein einzelner PAC-Export kann diese Begleitdateien nicht enthalten.
 
 > **ℹ️ Info**
 >
@@ -951,7 +953,7 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 > **ℹ️ Info**
 >
-> Rig & Weights ist vorübergehend in der Werkzeugleiste ausgeblendet.
+> Rig und Gewichte ist vorübergehend in der Werkzeugleiste ausgeblendet.
 
 Die Implementierung bleibt erhalten.
 
@@ -961,17 +963,21 @@ Die Implementierung bleibt erhalten.
 
 ### Formänderung und Anpassung
 
-1. Beginne bei einem vorhandenen Gegenstand mit **Original ändern**.
-1. Lade oder bestimme das Körpermodell als Treiber, lade die Kleidungsstücke, wähle deren **Teile** und binde sie.
-1. Prüfe die Passform an Bündchen, Achseln, Gürteln und schmalen Verzierungen.
+1. Beginnen Sie bei einem vorhandenen Gegenstand mit **Im Mesh-Editor öffnen**.
+1. Laden Sie oder bestimmen Sie das Körpermodell als Treiber, laden Sie die Kleidungsstücke, wählen Sie deren **Teile** und binden Sie sie.
+1. Prüfen Sie die Passform an Bündchen, Achseln, Gürteln und schmalen Verzierungen.
 1. **Zurücksetzen** verwirft die Vorschau; **Backen** übernimmt sie.
 
 - Refit verändert Geometrie, nicht Skelett oder Animation.
 
-- **Alle aktivierten Kleidungsstücke anpassen** beginnt bei neuen Einrichtungen mit 100 % Straffheit und behält ausdrücklich gewählte **Einstellungen** für **Teile** und Mesh-Inseln bei.
+- **Backen** ist der letzte Schritt in Formänderung und **Anpassung**, nicht der Export.
+- Nach **Backen** nennt der Bereich die nächsten Schritte: Wählen Sie oben rechts **Mesh-Bearbeitung abschließen** und danach auf der folgenden Seite **Mod erstellen**.
+- Bei einer **Ausgabe** mit **Freie Bearbeitung** speichert **Mesh-Bearbeitung abschließen** stattdessen selbst das Paket.
+
+- **Alle aktivierten Kleidungsstücke anpassen** beginnt bei neuen Einrichtungen mit 100 % Straffheit und behält ausdrücklich gewählte **Einstellungen** für **Teile** und **Mesh-Inseln** bei.
 - Stofflagen bleiben getrennt; erkannte feste Accessoires und befestigte Schleifen behalten ihre Form.
 
-1. Verwende Starre Komponente für nicht erkannte harte Details.
+1. Verwenden Sie Starre Komponente für nicht erkannte harte Details.
 
 > [!NOTE]
 > - Materialnamen allein bestimmen keine Steifigkeit.
@@ -995,7 +1001,7 @@ Die Implementierung bleibt erhalten.
 > [!NOTE]
 > Kann die **Anpassung** den Ursprungskörper nicht verwenden, nennt eine Zeile unter „**Alle aktivierten Kleidungsstücke anpassen**“ den Grund; diese **Anpassung** hat dann nur den aktuellen Körper verwendet.
 
-- Diese **Anpassung** gibt Stoff nahe der Haut außerdem die Skin-Gewichte des aktuellen Körpers, sodass er sich mit diesem Körper bewegt statt mit dem, für den er gemacht wurde.
+- Diese **Anpassung** gibt Stoff nahe der Haut außerdem die **Skin-Gewichte** des aktuellen Körpers, sodass er sich mit diesem Körper bewegt statt mit dem, für den er gemacht wurde.
 
 > [!NOTE]
 > - Stoff, der frei von der Haut hängen soll, etwa ein Umhang neben dem Arm, behält seine eigenen Gewichte, und jedes starre oder kleine geschlossene Teil erhält einen einzigen Satz und verbiegt sich daher nicht.
@@ -1004,11 +1010,11 @@ Die Implementierung bleibt erhalten.
 1. Schalten Sie „**Gewichte vom Körper übernehmen**“ aus, um die Gewichte des Outfits zu behalten.
 
 - Bei voller Straffheit folgt der Stoff um die Taille den Körperkonturen, und flexible Gürtel passen sich darüber an.
-- Stelle Dolche und andere harte **Teile** auf Starre Komponente, damit sie ihrer angepassten Unterlage folgen, ohne sich zu verbiegen.
+- Stellen Sie Dolche und andere harte **Teile** auf Starre Komponente, damit sie ihrer angepassten Unterlage folgen, ohne sich zu verbiegen.
 
 - Umgeschlagene Ränder behalten ihre ursprüngliche Breite, während sich der Stoff an den Körper und andere Schichten anpasst.
 - Passende Materialnähte bleiben verbunden.
-- Prüfe vor „**Backen**“ alle Seiten; widersprüchliche Fixierungen können eine sichere **Anpassung** verhindern.
+- Prüfen Sie vor „**Backen**“ alle Seiten; widersprüchliche Fixierungen können eine sichere **Anpassung** verhindern.
 
 Die Neuanpassung erhält weiche Schattierung über Textur- und Materialnähte hinweg, ohne absichtlich harte Kanten abzurunden.
 
@@ -1017,7 +1023,7 @@ Die Neuanpassung erhält weiche Schattierung über Textur- und Materialnähte hi
 
 Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet werden.
 
-- Kleine Kappen können mit einem größeren starren Zubehörteil im selben Part verbunden bleiben, wenn ihre Inseleinstellungen übereinstimmen.
+- Kleine Kappen können mit einem größeren starren Zubehörteil im selben Teil verbunden bleiben, wenn ihre Inseleinstellungen übereinstimmen.
 - Unterschiedliche **Einstellungen**, Körperbereiche oder Schutzmasken halten Inseln unabhängig.
 
 - Große Anpassungen und Änderungen an Körperreglern können bis zu 90 Sekunden dauern.
@@ -1026,9 +1032,9 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 - Machen Sie eine schlechte Übernahme rückgängig oder laden Sie vor einer erneuten **Anpassung** die Originalmeshes.
 
-1. Beim Anpassen und Entfernen von Teilen ist folgende Reihenfolge zuverlässig: anpassen, prüfen, **Backen**, Beenden Sie die Netzbearbeitung, dann **Start next edit pass**.
+1. Beim Anpassen und Entfernen von Teilen ist folgende Reihenfolge zuverlässig: anpassen, prüfen, **Backen**, **Mesh-Bearbeitung abschließen**, dann **Nächsten Bearbeitungsdurchgang starten**.
 
-- Schließe unerwünschte **Teile** im nächsten Durchlauf aus und baue die **Mod**.
+- Schließen Sie unerwünschte **Teile** im nächsten Durchlauf aus und erstellen Sie die **Mod**.
 
 > [!NOTE]
 > Nicht unterstützte Topologie bleibt auch nach erneutem Öffnen nicht unterstützt.
@@ -1040,69 +1046,83 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 ### Mesh-Bearbeitung abschließen
 
 > [!IMPORTANT]
-> - **Finish** übernimmt eine geprüfte Revision in CDMW.
-> - Es schreibt keinen **Mod-Ordner**, installiert kein Overlay und garantiert keinen gespeicherten, wiederherstellbaren Entwurf.
-> - **Build-Mod** kann diese Prüfung verwenden, bis eine weitere Bearbeitung die Revision ändert.
-> - Kostenlose Bearbeitung verwendet einen eigenen Paketexport.
+> - Abschließen übernimmt eine geprüfte Revision in CDMW.
+> - Es schreibt keinen **Mod-Ordner** und installiert kein Overlay.
+> - Bei einem Mesh, das im Archiv-Browser geöffnet wurde, speichert es außerdem einen Entwurf, den Sie nach einem Neustart von CDMW fortsetzen können.
+> - **Mod erstellen** kann diese Prüfung verwenden, bis eine weitere Bearbeitung die Revision ändert.
+> - **Freie Bearbeitung** verwendet einen eigenen Paketexport.
 
-- **Resume current edit** setzt die übernommene Arbeitssitzung mit der Originalquelle als Referenz fort.
+- **Aktuelle Bearbeitung fortsetzen** setzt die übernommene Arbeitssitzung mit der Originalquelle als Referenz fort.
 
-1. **Start next edit pass** baut die übernommenen Spieldaten als neue Basis auf.
+1. **Nächsten Bearbeitungsdurchgang starten** baut die übernommenen Spieldaten als neue Basis auf.
 
 > [!NOTE]
-> **Add to Archive Browser** erstellt **Edited results** für die aktuelle App-Sitzung; diese Einträge bleiben nach einem Neustart von CDMW nicht erhalten.
+> **Zum Archiv-Browser hinzufügen** erstellt **Bearbeitete Ergebnisse** für die aktuelle App-Sitzung; diese Einträge bleiben nach einem Neustart von CDMW nicht erhalten.
 
 <a id="mesh_editor-11"></a>
 
-### Entwürfe
+### Gespeicherte Entwürfe und erstellte Mods
 
-- Die Entwurfswiederherstellung benötigt ein zugeordnetes Projekt und passende Quelldaten.
+- Für ein im Archiv-Browser geöffnetes Mesh wird jedes Mal ein Entwurf gespeichert, wenn Sie **Mesh-Bearbeitung abschließen** wählen, damit Sie CDMW schließen und später weitermachen können.
+- Änderungen, die im Editor noch offen sind, werden gespeichert, sobald Sie sie abschließen.
+- **Mod erstellen** bewahrt den Bearbeitungsstand außerdem zusammen mit der **Mod** auf.
 
-1. Bewahre Projektbeschreibung, Workspace-Manifest und gespeicherte Generationen zusammen auf.
+- Öffnen Sie **Entwürfe & Mods** über die Werkzeugliste. Auch **Frühere Arbeit fortsetzen...** im Mesh-Editor oder im Rechtsklickmenü eines Meshes im Archiv-Browser öffnet die Seite.
+- Jede Zeile zeigt, wann der Eintrag gespeichert wurde, seinen Namen, die Spieldatei, ob es ein Entwurf oder eine erstellte **Mod** ist, den Bearbeitungsdurchgang und ob er zu den aktuellen Spieldateien passt.
+- Wählen Sie eine Zeile und dann **Weiter bearbeiten**. CDMW wählt die Spieldatei im Archiv-Browser aus und stellt dann entfernte **Teile**, die Einrichtung von Formänderung und **Anpassung** und die angepasste Form wieder her.
+- Wählen Sie im Mesh-Editor **Entwurf benennen...**, um dem geöffneten Entwurf einen Namen zu geben und sein Projekt auszuwählen. In **Entwürfe & Mods** können Sie unter Einzelheiten einen Namen, ein Projekt oder Ihre Notizen ändern; wählen Sie dann **Änderungen speichern**.
+- Wählen Sie **Neues Projekt...**, um zusammengehörige Arbeiten zu gruppieren, und dann **In Projekt verschieben...**, um die ausgewählten Entwürfe und Mods hineinzulegen. Wenn Sie ein Projekt löschen, bleiben seine Entwürfe und Mods erhalten.
+- Wählen Sie **Duplizieren...**, um einen Entwurf zu kopieren und eine Variante auszuprobieren, ohne das Original zu ändern.
+- Wählen Sie **Löschen...**, um einen Entwurf zu entfernen. Bei einer erstellten **Mod** behält **Aus Liste entfernen...** den **Mod-Ordner**; mit **Ordner öffnen** können Sie ihre Dateien selbst löschen.
+- Wählen Sie **Mod-Ordner hinzufügen...** für eine **Mod**, die mit einer früheren Version oder von jemand anderem erstellt wurde. **Weiter bearbeiten** öffnet ihr fertiges Mesh als neuen Bearbeitungsdurchgang, mit den Materialien, dem Skelett und den Texturen des Spiels.
 
-> [!NOTE]
-> Abweichende Quelldaten verhindern die Wiederherstellung.
+- Wenn Sie eine Spieldatei öffnen, für die es schon Entwürfe gibt, fragt CDMW zuerst, noch bevor etwas geladen wird.
 
-> [!WARNING]
-> Eine wiederhergestellte ältere Generation beweist nicht, dass die neueste Bearbeitung oder das exportierte Paket wiederhergestellt wurde.
+1. Wählen Sie Fortsetzen für den neuesten Entwurf, Neu beginnen, um die Spieldatei zu bearbeiten, oder **Entwurf auswählen...**, um einen anderen zu wählen.
+
+- Ihre Entwürfe bleiben in jedem Fall erhalten.
+
+- Wenn das Spiel die Datei geändert hat, seit die Arbeit gespeichert wurde, fragt CDMW nach, bevor es mit seiner gespeicherten Kopie der früheren Datei weitermacht.
+- Der Verlauf für Rückgängig/Wiederholen wird nicht gespeichert.
+- Ein wiederhergestellter älterer Speicherstand enthält eventuell nicht die neueste Bearbeitung.
 
 <a id="mesh_editor-12"></a>
 
 ### Mesh-Datei exportieren
 
-1. Bewahre für externe Bearbeitung die exportierte GLB-, FBX- oder OBJ-Datei zusammen mit den CDMW-Begleitdateien auf.
+1. Bewahren Sie für externe Bearbeitung die exportierte GLB-, FBX- oder OBJ-Datei zusammen mit den CDMW-Begleitdateien auf.
 
 - Eine exakte Rückübernahme braucht stabile Vertex- und Gelenkidentitäten; topologieändernde Modifikatoren können sie ungültig machen.
-- Erhalte in Blender die _CDMW_VERTEX_ID-Attribute für GLB oder die CDMW_VERTEX_ID-UV-Ebene für FBX, exportiere die vorgesehenen Meshes und die Armature und schließe alle Knocheneinflüsse ein.
+- Erhalten Sie in Blender die _CDMW_VERTEX_ID-Attribute für GLB oder die CDMW_VERTEX_ID-UV-Ebene für FBX, exportieren Sie die vorgesehenen Meshes und die Armature und schließen Sie alle Knocheneinflüsse ein.
 
-1. Folge den formatspezifischen **Einstellungen** im Leitfaden zum editierbaren Austausch.
+1. Folgen Sie den formatspezifischen **Einstellungen** im Leitfaden zum editierbaren Austausch.
 
 <a id="mesh_editor-13"></a>
 
-### Build-Mod
+### Mod erstellen
 
-**Build-Mod** enthält die erforderlichen erzeugten Begleitdateien.
+**Mod erstellen** enthält die erforderlichen erzeugten Begleitdateien.
 
 > [!NOTE]
 > Der Export einer einzelnen Mesh-Datei kann fehlen, wenn die Begleitdateien nicht mitgeführt werden können.
 
 - Vorhandene Ausgabeordner und ZIPs werden nicht überschrieben.
-- Prüfe bei einem unklaren Ergebnis die fertige **Ausgabe**, bevor du es mit einem neuen Ziel erneut versuchst.
+- Prüfen Sie bei einem unklaren Ergebnis die fertige **Ausgabe**, bevor Sie es mit einem neuen Ziel erneut versuchen.
 
-1. Öffne zur Exportprüfung die tatsächlich fertiggestellte **Ausgabe** samt Abhängigkeiten und vergleiche eine bekannte Änderung.
+1. Öffnen Sie zur Exportprüfung die tatsächlich fertiggestellte **Ausgabe** samt Abhängigkeiten und vergleichen Sie eine bekannte Änderung.
 
 > [!NOTE]
 > Das Öffnen des Originalarchiveintrags oder Fortsetzen des laufenden Editors liest nicht die exportierten Bytes zurück.
 
 - Vorschau und Paketprüfung bleiben von Tests im Spiel getrennt.
 
-- **Mesh-Datei exportieren** schreibt ein separates neu erstelltes Asset. **Build Mod** schreibt ein loses Manager-Paket oder ein DMM-Archivgruppenpaket.
+- **Mesh-Datei exportieren** schreibt ein separates neu erstelltes Asset. **Mod erstellen** schreibt ein loses Manager-Paket oder ein DMM-Archivgruppenpaket.
 - Die Installation als Overlay erfordert eine Überprüfung, Bestätigung, ein geschlossenes Spiel und eine verifizierte Wiederherstellung. „Letzte Overlay-Installation wiederherstellen“ verwendet die gespeicherte Quittung.
 
 1. Texturen zum **Bearbeiten** von Texturen verwenden; Haaraussehen hat außerdem eine eigene Übergabe zur DDS-Bearbeitung.
 1. Neuen Gegenstand erstellen für eine neue Ausrüstungsidentität und Platzierung & Animationen für die Ausrüstungsplatzierung verwenden.
 
-Mesh Editor folgt der gewählten Oberflächensprache.
+Mesh-Editor folgt der gewählten Oberflächensprache.
 
 > [!NOTE]
 > Die verfügbaren Werkzeuge hängen weiterhin vom Quellformat, der gewählten LOD und dem Ausgabeweg ab.
@@ -1124,7 +1144,7 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 
 **Platzierung & Animationen** ist der fokussierte Arbeitsbereich zum Ändern der **Position** einer Waffe oder eines Rüstungsteils und des Verhaltens ihrer Zieh-/Versteckanimationen.
 
-- Überprüfe das Ziel im Ansichtsfenster, passe die unterstützten Platzierungswerte an und leite es an einen anderen kompatiblen Socket weiter.
+- Überprüfe das Ziel im Ansichtsfenster, passe die unterstützten Platzierungswerte an und leite es an einen anderen kompatiblen Sockel weiter.
 - Neuausrichtung unterstützter Zeichen-/Speicheranimationsreferenzen, ohne die Erstellung nicht unterstützter vollständiger Animationen als sicher darzustellen.
 - Wählen Sie „Vorschau vorbereiten“, vergleichen Sie „Vorher“ und „Nachher“ und überprüfen Sie Details und genaue Dateien. Bei Prüfungen wird zwischen „Bestanden“, „Warnung“, „Nicht überprüft“ und „Blockiert“ unterschieden. Nicht unterstütztes Laufzeitverhalten bleibt unbestätigt.
 - Die Änderungen für CDUMM, DMM oder JMM wurden im Paket geprüft; nicht unterstützte Graph-Swaps oder Bearbeitungen von Binärdateien variabler Länge bleiben außerhalb des definierten Workflows.
@@ -1148,8 +1168,8 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 - [Textur-Workflow-Anleitungen](#texture_workflow_guides)
 - [Texturen: Bearbeiten](#texture_editor)
 - [Texturen: Ersetzen](#replace_assistant)
-- [Texturen: Umfaerben](#texture_recolor)
-- [Prüfen und exportieren](#compare_review)
+- [Texturen: Umfärben](#texture_recolor)
+- [Prüfen & Exportieren](#compare_review)
 - [Workflow-Profile](#workflow_profiles)
 - [Geordnete Regeln](#workflow_rules)
 - [Gefundene Dateien](#workflow_matched_files)
@@ -1164,13 +1184,13 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 
 ### Texturen
 
-**Texturen** behält dieselben Dokumente, Ebenen, den Verlauf, die Auswahl und die Bindungen an Original-DDS-Dateien in **Bearbeiten**, Ersetzen, Umfaerben und Hochskalieren bei.
+**Texturen** behält dieselben Dokumente, Ebenen, den Verlauf, die Auswahl und die Bindungen an Original-DDS-Dateien in **Bearbeiten**, Ersetzen, Umfärben und Hochskalieren bei.
 
 - **Bearbeiten**: Bilder hinzufügen oder ein vorhandenes Projekt öffnen, dann den Ebeneneditor verwenden.
-- **Ersetzen**: Öffnen Sie einen Ordner mit extern bearbeiteten PNG/DDS-Dateien, ordnen Sie Originale automatisch zu und erstellen Sie eine **Mod**. **Ordner neu laden** aktualisiert den Stapel; Auswahl entfernen und Alles loeschen verwalten ihn, ohne jede Datei zu bearbeiten.
-- **Umfaerben**: **Mod-Ordner** oder ZIP hinzufügen, Textur- oder unterstützte Materialfarbziele auswählen und eine **Vorlage** prüfen.
+- **Ersetzen**: Öffnen Sie einen Ordner mit extern bearbeiteten PNG/DDS-Dateien, ordnen Sie Originale automatisch zu und erstellen Sie eine **Mod**. **Ordner neu laden** aktualisiert den Stapel; Auswahl entfernen und Alles löschen verwalten ihn, ohne jede Datei zu bearbeiten.
+- **Umfärben**: **Mod-Ordner** oder ZIP hinzufügen, Textur- oder unterstützte Materialfarbziele auswählen und eine **Vorlage** prüfen.
 - **Hochskalieren**: Konfigurierten Original-DDS-Stammordner scannen oder aktuelle Assets verwenden, Ausgabepfade, Profile, Regeln und Backend einstellen und die Richtlinie prüfen.
-- **Prüfen und exportieren**: Export bearbeiteter Bilder, Ersetzungszuordnungen, Umfärbungspakete oder Hochskalierungsausgabe auswählen. Mehrdeutige Originale müssen ausdrücklich zugeordnet werden.
+- **Prüfen & Exportieren**: Export bearbeiteter Bilder, Ersetzungszuordnungen, Umfärbungspakete oder Hochskalierungsausgabe auswählen. Mehrdeutige Originale müssen ausdrücklich zugeordnet werden.
 
 - Stapelaufträge bereiten ihre **Ausgabe** vor und übernehmen sie erst nach Erfolg.
 - Bei Abbruch oder Fehler bleibt die vorherige **Ausgabe** erhalten.
@@ -1182,9 +1202,9 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 
 #### DDS ohne Hochskalierung neu erstellen
 
-1. Festlegen **Original-DDS-Stamm**, **PNG-Stamm**, und **Ausgabe-Stamm**. Der mitgelieferte native DDS-Helfer wird automatisch ausgewählt.
+1. Festlegen **Original-DDS-Stammordner**, **PNG-Stammordner**, und **Ausgabe-Stammordner**. Der mitgelieferte native DDS-Helfer wird automatisch ausgewählt.
 1. Backend festlegen auf **Deaktiviert**.
-1. Bearbeitete PNG-Dateien unter **PNG-Stamm** unter Verwendung übereinstimmender relativer Pfade.
+1. Bearbeitete PNG-Dateien unter **PNG-Stammordner** unter Verwendung übereinstimmender relativer Pfade.
 1. Verwenden Sie **Scannen**, dann **Vorschau Policy**, dann **Starten**.
 
 #### Direkter NCNN-Upscale-Test
@@ -1199,7 +1219,7 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 1. **Erstellen** oder duplizieren Sie Workflow-Profile für sichtbare Farben, nur zur Beibehaltung technischer Karten und alle speziellen DDS-Ausgabeanforderungen.
 1. Fügen Sie weitreichende globale Regeln für allgemeine Suffixfamilien oben hinzu.
 1. Verwenden Sie **Gefundene Dateien** um genaue Pfadregeln für Ausnahmen im unteren Bereich zu erstellen.
-1. Oeffnen **Vorschau Policy** und bestätigen Sie die letzte Aktionsspalte vor der Ausführung.
+1. Öffnen **Vorschau Policy** und bestätigen Sie die letzte Aktionsspalte vor der Ausführung.
 
 <a id="texture_editor"></a>
 
@@ -1209,7 +1229,7 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 
 - Beim Wechsel zu Umfärben oder Hochskalieren bleiben Sitzungen, Verlauf, Original-DDS und Zielzuordnungen erhalten.
 
-1. Verwenden Sie **Prüfen und exportieren** für DDS-, PNG-, Projekt- oder Ersetzungspaketausgabe.
+1. Verwenden Sie **Prüfen & Exportieren** für DDS-, PNG-, Projekt- oder Ersetzungspaketausgabe.
 
 - Übergaben an Icon Creator bleiben verfügbar.
 - Einschränkungen für technische Maps gelten weiterhin.
@@ -1218,13 +1238,13 @@ Mesh Editor folgt der gewählten Oberflächensprache.
 
 ### Texturen: Ersetzen
 
-1. Oeffnen **Texturen > Ersetzen**.
+1. Öffnen **Texturen > Ersetzen**.
 
 - **Ordner öffnen** ersetzt den gemeinsamen Texturauftrag durch PNG/DDS-Dateien aus einem Ordner und seinen Unterordnern.
-- **Ordner neu laden** liest diesen Ordner nach externen Änderungen erneut ein; **Dateien hinzufuegen** fügt Dateien hinzu.
+- **Ordner neu laden** liest diesen Ordner nach externen Änderungen erneut ein; **Dateien hinzufügen** fügt Dateien hinzu.
 - Abgebrochene, fehlgeschlagene oder leere Ordnerimporte behalten den aktuellen Stapel bei.
 
-1. Wählen Sie Zeilen für **Auswahl entfernen**, oder verwenden Sie **Alles loeschen**.
+1. Wählen Sie Zeilen für **Auswahl entfernen**, oder verwenden Sie **Alles löschen**.
 
 - Kontrollkästchen bestimmen, welche Dateien exportiert werden.
 - Vor dem Schließen vorhandener Editordokumente wird einmal nachgefragt; Quelldateien und frühere Pakete bleiben erhalten.
@@ -1243,9 +1263,9 @@ Klären Sie fehlende oder mehrdeutige Originale, wählen Sie ein Paketprofil und
 
 <a id="texture_recolor"></a>
 
-### Texturen: Umfaerben
+### Texturen: Umfärben
 
-- **Texturen > Umfaerben** akzeptiert einen losen **Mod-Ordner** oder eine ZIP-Datei.
+- **Texturen > Umfärben** akzeptiert einen losen **Mod-Ordner** oder eine ZIP-Datei.
 - Die Ziele erscheinen in der gemeinsamen Asset-Liste.
 
 1. **Vorlage** und Ziele auswählen, die Farbwirkung auf der gemeinsamen Zeichenfläche prüfen und bearbeitbare Texturen bei Bedarf unter **Bearbeiten** öffnen.
@@ -1253,15 +1273,15 @@ Klären Sie fehlende oder mehrdeutige Originale, wählen Sie ein Paketprofil und
 - Aktuelle Dokumentänderungen fließen in Umfärbungsvorschau und Export ein.
 - Materialfarbziele behalten ihre Begleitdateizuordnung.
 
-1. Verwenden Sie **Prüfen und exportieren > Umfärbungspaket** zum Auswählen von Managerprofilen und **Ausgabe**.
+1. Verwenden Sie **Prüfen & Exportieren > Umfärbungspaket** zum Auswählen von Managerprofilen und **Ausgabe**.
 
 - Quellen bleiben unverändert; erfolglose Aufträge behalten die vorherige **Ausgabe**.
 
 <a id="compare_review"></a>
 
-### Prüfen und exportieren
+### Prüfen & Exportieren
 
-**Prüfen und exportieren** verwendet die ausgewählten Assets und den aktuellen Dokumentstand.
+**Prüfen & Exportieren** verwendet die ausgewählten Assets und den aktuellen Dokumentstand.
 
 - **Bearbeitete Textur**: DDS oder PNG exportieren oder das Ebenenprojekt speichern.
 - **Ersetzungszuordnungen**: öffnet den Reiter Ersetzen zum **Importieren** von Ordnern, Zuordnen von Originalen und **Erstellen** von Paketen. Wählen Sie mehrdeutige Zuordnungen ausdrücklich aus.
@@ -1293,7 +1313,7 @@ Klären Sie fehlende oder mehrdeutige Originale, wählen Sie ein Paketprofil und
 #### Starterprofile
 
 - **Starter-Farbe/Albedo**: Batch-Upscale-Basislinie für sichtbare Farbstiltexturen.
-- **Starter normal**: Preserve-First-Basislinie für Normalkarten.
+- **Basis-Normalenkarte**: Preserve-First-Basislinie für Normalkarten.
 - **Starter-Höhe/Verschiebung**: Preserve-First-Basislinie für skalare Höhen-/Verschiebungskarten.
 - **Starter Spiegelnd**: Preserve-First-Basislinie für spiegelartige Skalarmasken.
 
@@ -1339,7 +1359,7 @@ Klären Sie fehlende oder mehrdeutige Originale, wählen Sie ein Paketprofil und
 <details>
 <summary>Gefundene Dateien</summary>
 
-**Gefundene Dateien** ist eine Live-Tabelle für den aktuellen Workflow-Match-Satz: DDS-Dateien unter **Original-DDS-Stamm** die auch mit dem aktuellen Ordner-/Dateifilter übereinstimmen.
+**Gefundene Dateien** ist eine Live-Tabelle für den aktuellen Workflow-Match-Satz: DDS-Dateien unter **Original-DDS-Stammordner** die auch mit dem aktuellen Ordner-/Dateifilter übereinstimmen.
 
 #### Spalten
 
@@ -1368,7 +1388,7 @@ Klären Sie fehlende oder mehrdeutige Originale, wählen Sie ein Paketprofil und
 > **DDS-Ausgabe** Definiert die globalen Wiederherstellungsstandardwerte für Dateien, die keine Workflow-Profil-Überschreibung erhalten.
 
 - **Format**: Passen Sie das ursprüngliche DDS an oder erzwingen Sie ein unterstütztes natives DDS-Format.
-- **Groesse**: Neuaufbau auf PNG-Größe, Original-DDS-Größe oder eine benutzerdefinierte Größe.
+- **Größe**: Neuaufbau auf PNG-Größe, Original-DDS-Größe oder eine benutzerdefinierte Größe.
 - **Mipmaps**: Behalten Sie die ursprüngliche Anzahl bei, generieren Sie eine vollständige Kette, verwenden Sie einen einzelnen MIP oder erzwingen Sie eine benutzerdefinierte Anzahl.
 - **DDS-Staging**: Bei Aktivierung mit einem Hochskalierungs-Backend konvertiert die App zunächst übereinstimmende DDS-Dateien in ein Staging-PNG-Stammverzeichnis, bevor das Backend ausgeführt wird.
 
@@ -1394,7 +1414,7 @@ Die App unterstützt drei High-Level-Modi in **Hochskalierung**.
 
 - Direct-NCNN-Überschreibungen pro Datei gelten nur, wenn das ausgewählte Backend direkt ist **Real-ESRGAN NCNN**.
 - Automatische Texturregeln und Planerverhalten sind auch dann noch wichtig, wenn ein hochwertiges Backend aktiviert ist.
-- **Ausfuehrungszusammenfassung** ist die schreibgeschützte Preflight-**Ansicht** für aktuelle Quellen, Backend, Texturvoreinstellungen und Exportverhalten.
+- **Ausführungszusammenfassung** ist die schreibgeschützte Preflight-**Ansicht** für aktuelle Quellen, Backend, Texturvoreinstellungen und Exportverhalten.
 - **Vorschau Policy** ist die Planansicht pro Datei für den aktuellen Workflow-Match-Satz.
 
 </details>
@@ -1412,7 +1432,7 @@ Die App unterstützt drei High-Level-Modi in **Hochskalierung**.
 - `color_default`: sichtbare Farbtexturen. Bevorzugt sRGB-fähige Farbverarbeitung und Farbstil-MIP-Behandlung.
 - `color_cutout_alpha`: sichtbare Texturen mit ausgeschnittenem Alpha, wobei die Alphaabdeckung sorgfältiger beibehalten werden sollte.
 - `ui_alpha`: Sichtbare Texturen im UI-Stil mit Alpha.
-- `normal_bc5`: normale Karten. Linear, BC5-orientiert, Erhaltung zuerst.
+- `normal_bc5`: Normalkarten. Linear, BC5-orientiert, Erhaltung zuerst.
 - `scalar_bc4`: generische Einzelkanal-Skalar-/Maskendaten. Linear, BC4-orientiert, zuerst erhalten.
 - `scalar_high_precision_bc4`: geeignete skalare technische Karten, die den hochpräzisen technischen Pfad anstelle des generischen sichtbaren PNG-Pfads verwenden können.
 - `packed_mask_preserve_layout`: Masken und Antwortkarten für gepackte Kanäle. Zuerst beibehalten, um Kanaldrift zu vermeiden.
@@ -1474,9 +1494,9 @@ In der Praxis verwenden Sie Workflow-Profile für das benutzerorientierte Stapel
 
 ### Mod-Verwaltung
 
-1. Oeffnen **Dienstprogramme > Mod-Verwaltung** ohne zuerst ein Element zu erstellen oder die Archive „Neues Element erstellen“ zu lesen.
+1. Öffnen **Dienstprogramme > Mod-Verwaltung** ohne zuerst einen Gegenstand zu erstellen oder die Archive „Neuen Gegenstand erstellen“ zu lesen.
 
-- **Uebersicht** zeigt Installationsstatus, fehlende Archivordner und Schnellzugriffe an. **Installierte Mods** listet CDMW-Installationen mit Modellvorschau auf. **Unabhängige Gegenstände** installiert experimentelle .cditem-Pakete.
+- **Übersicht** zeigt Installationsstatus, fehlende Archivordner und Schnellzugriffe an. **Installierte Mods** listet CDMW-Installationen mit Modellvorschau auf. **Unabhängige Gegenstände** installiert experimentelle .cditem-Pakete.
 - **Umpacken** konvertiert **Mod-Ordner** oder ZIPs für einen unterstützten Manager und zeigt die Ergebnisse auf derselben Seite an.
 - **Mods zusammenführen** fasst kompatible **Mod-Ordner** in einem separaten Paket zusammen. **Mods auf Spielupdates prüfen** vergleicht aufgezeichnete Quelldaten mit dem aktuellen Spiel.
 - **Wiederherstellung** bietet Aktionen zum Neuaufbau, erneuten **Anwenden** und Neubeginn sowie die Prüfung von Änderungen an Originalarchiven vor deren Übertragung in ein Overlay.
@@ -1486,9 +1506,9 @@ In der Praxis verwenden Sie Workflow-Profile für das benutzerorientierte Stapel
 
 ### Retrofit/Repackage
 
-1. Oeffnen **Hilfsprogramme > Mod-Verwaltung > Umpacken** um vorhandene **Mod-Ordner** oder ZIPs für einen unterstützten Manager zu prüfen und zu konvertieren.
+1. Öffnen **Hilfsprogramme > Mod-Verwaltung > Umpacken** um vorhandene **Mod-Ordner** oder ZIPs für einen unterstützten Manager zu prüfen und zu konvertieren.
 
-- Öffnen Sie die vorhandene Modifikation, überprüfen Sie die erkannten Dateien und Metadaten und wählen Sie das gewünschte Ziellayout.
+- Öffnen Sie die vorhandene **Mod**, überprüfen Sie die erkannten Dateien und Metadaten und wählen Sie das gewünschte Ziellayout.
 - Das neu verpackte Ergebnis wird als separate Ausgabedatei geschrieben, anstatt die mitgelieferten Spielarchive zu verändern.
 - Überprüfen Sie das Ergebnis vor der Installation anhand der generierten Manager-Metadaten und des Ordnerberichts.
 
@@ -1496,11 +1516,11 @@ In der Praxis verwenden Sie Workflow-Profile für das benutzerorientierte Stapel
 
 ### Mod-fertige Pakete und Ausgabe
 
-Die App hält die normale Workflow-**Ausgabe** und die modifizierbare Verpackung getrennt, sodass Sie die Ergebnisse überprüfen können, bevor Sie sie in einen **Mod**-Manager einfügen.
+Die App hält die normale Workflow-**Ausgabe** und die modfähige Paketerstellung getrennt, sodass Sie die Ergebnisse überprüfen können, bevor Sie sie in einen **Mod**-Manager einfügen.
 
-- **Ausgabe-Stamm** ist der normale DDS-Ergebnisordner für Texture Workflow.
+- **Ausgabe-Stammordner** ist der normale DDS-Ergebnisordner für Textur-Workflow.
 - **Mod-bereiter Export** schreibt einen paketpräfixierten losen Baum mit `manifest.json` und optionale Manager-Metadaten, wenn dieser Exportmodus aktiviert ist.
-- **Ziel Mod Managers**: Wähle ein Profil, das das verwendete Werkzeug unterstützt. Mesh-, Textur- und neue Gegenstandspakete haben unterschiedliche Strukturen und Kompatibilitätsgrenzen. Behalte die erzeugte Ordnerstruktur und die Beschreibungsdateien bei; übertrage Metadatenregeln nicht aus einem anderen Arbeitsablauf.
+- **Ziel-Mod-Manager**: Wählen Sie ein Profil, das das verwendete Werkzeug unterstützt. Mesh-, Textur- und neue Gegenstandspakete haben unterschiedliche Strukturen und Kompatibilitätsgrenzen. Behalten Sie die erzeugte Ordnerstruktur und die Beschreibungsdateien bei; übertragen Sie Metadatenregeln nicht aus einem anderen Arbeitsablauf.
 - **Textur-Ersetzer** ist normalerweise der sauberste Pfad für eine einmalige, modifizierbare Texturausgabe, da sie mit der bearbeiteten Datei und ihren Dateien beginnt stimmt mit dem Original überein.
 - **Archiv-Browser** Patch-Workflows sind explizite, bestätigte Vorgänge mit Sicherungs-/Wiederherstellungsunterstützung, sofern implementiert. Sie sind nicht Teil des gewöhnlichen Browsens.
 
@@ -1528,12 +1548,12 @@ Empfohlene Vorgehensweise: in einen Überprüfungsordner einbauen, in Compare od
 
 - **Eingebundene Gegenstände in neue Mod aufnehmen** kopiert unterstützte Gegenstände aus installierten Overlays in ein separates Paket.
 
-1. Prüfe alle enthaltenen Gegenstände und Archive und befolge die erzeugten Hinweise zum Ersetzen und Wiederherstellen, statt Quellpakete und kombiniertes Paket gleichzeitig zu aktivieren.
+1. Prüfen Sie alle enthaltenen Gegenstände und Archive und befolgen Sie die erzeugten Hinweise zum Ersetzen und Wiederherstellen, statt Quellpakete und kombiniertes Paket gleichzeitig zu aktivieren.
 
-**Independent item package** schreibt ein portables .cditem-Autorenpaket, kein Spielarchiv.
+Unabhängiges Gegenstandspaket schreibt ein portables .cditem-Autorenpaket, kein Spielarchiv.
 
 > [!WARNING]
-> Füge es in **Mod**-Verwaltung hinzu, prüfe **Änderungen anwenden** und verwende den dokumentierten experimentellen Startweg.
+> Fügen Sie es in **Mod**-Verwaltung hinzu, prüfen Sie **Änderungen anwenden** und verwenden Sie den dokumentierten experimentellen Startweg.
 
 Die physische Installation ist eine getrennte erweiterte Aktion.
 
@@ -1574,8 +1594,8 @@ Die physische Installation ist eine getrennte erweiterte Aktion.
 
 - Der Export behält den ursprünglichen Archivpfad jeder Tabelle bei und bewahrt bei einem Fehler das bestehende Paket.
 
-- Wähle eine Sprache und optional eine Referenz, lade sie und suche anschließend nach Schlüsseln und Text oder filtere nach Gruppe.
-- Doppelklicken Sie auf die Spalte „Text“, um sie zu bearbeiten. Hervorhebungen, Tooltips mit Originaltext, **Zeile umkehren**, **Bearbeitet only**, und **Zuruecksetzen all** um den Änderungssatz eindeutig zu halten.
+- Wählen Sie eine Sprache und optional eine Referenz, laden Sie sie und suchen Sie anschließend nach Schlüsseln und Text oder filtern Sie nach Gruppe.
+- Doppelklicken Sie auf die Spalte „Text“, um sie zu bearbeiten. Hervorhebungen, Tooltips mit Originaltext, **Zeile zurücksetzen**, **Bearbeitet only**, und **Alles zurücksetzen** um den Änderungssatz eindeutig zu halten.
 - Die optionale KI-Übersetzung mit eigenem Schlüssel ist in den **Einstellungen** verfügbar; für die normale manuelle Bearbeitung ist sie nicht erforderlich.
 - Der Export speichert die bearbeitete Sprache als **Mod** für den ausgewählten unterstützten Manager. Die mitgelieferte Archivtabelle wird durch normale Bearbeitungen nicht verändert.
 
@@ -1656,7 +1676,7 @@ Die physische Installation ist eine getrennte erweiterte Aktion.
 ### Profil und Einstellungen
 
 - **Profil > Profil exportieren** schreibt sowohl die Workflow-Konfiguration als auch einen vollständigen Einstellungs-Snapshot.
-- Aktuelle Profile umfassen Pfade, Workflow-Regeln/-Profile, **Mod**-Paket-Metadaten, aktuelle Archivbrowser-Steuerelemente, Aussehen, Sprache, Startwiederherstellung, Leistung, Archiv-Cache/Indizierungseinstellungen, 3D-Vorschau-Grafiksteuerelemente, Texture-Replacer-Optionen, Texture-Editor-Pinsel-/Werkzeugeinstellungen, Sicherheitsaufforderungen und gespeicherte Fenstergeometrie.
+- Aktuelle Profile umfassen Pfade, Workflow-Regeln/-Profile, **Mod**-Paket-Metadaten, aktuelle Archiv-Browser-Steuerelemente, Aussehen, Sprache, Startwiederherstellung, Leistung, Archiv-Cache/Indizierungseinstellungen, 3D-Vorschau-Grafiksteuerelemente, Textur-Ersetzer-Optionen, Textur-Editor-Pinsel-/Werkzeugeinstellungen, Sicherheitsaufforderungen und gespeicherte Fenstergeometrie.
 
 - Ein App-Profil ist ein App-weiter Schnappschuss, kein separates Profil pro Registerkarte. Es enthält Werkzeugeinstellungen und ein getrenntes Fensterlayout in dieser einen Profildatei.
 - **Importieren Profile** stellt zuerst die Workflow-Konfiguration wieder her und lädt dann die gespeicherten App-**Einstellungen** in die Live-**Einstellungen**, den Textur-Ersatz und den Textur-Editor neu.
@@ -1702,9 +1722,9 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 - **Archivvorschau-Grenzwerte**: ungewöhnliche DDS-Layouts und sehr große Archivscans sind immer noch Best-Effort-Fälle.
 - **Technisch Texturen**: Die Preserve-First-Behandlung ist immer noch die sicherere Standardeinstellung für **Normalen**, Masken, gepackte Kanäle, Vektoren und andere präzisionsempfindliche Karten Karten.
 
-### Report a Problem
+### Problem melden
 
-- **Report a Problem** befindet sich unter Unterstützen Sie mich in der Seitenleiste und auch unter Hilfe.
+- **Problem melden** befindet sich unter Unterstützen Sie mich in der Seitenleiste und auch unter Hilfe.
 - Nenne installierte Version, genaue Aktion, Schritte zur Wiederholung, erwartetes und tatsächliches Ergebnis sowie relevante Spiel- oder Managereinstellungen.
 - Bereite Diagnoseentwurf und Screenshots vor und prüfe sie vor dem Senden.
 - Berichte gehen in einen separaten privaten Posteingang; halte Beweislinks privat.
@@ -1726,17 +1746,17 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 
 1. Die Beitragsrichtlinie des Repositorys beschreibt Entwicklungsanforderungen und Meldewege.
 
-- Beschreibe die Aufgabe, das erwartete Ergebnis und ein reproduzierbares Beispiel.
+- Beschreiben Sie die Aufgabe, das erwartete Ergebnis und ein reproduzierbares Beispiel.
 
-1. Halte Codeänderungen gezielt und führe die Prüfungen für das betroffene Verhalten aus.
+1. Halten Sie Codeänderungen gezielt und führen Sie die Prüfungen für das betroffene Verhalten aus.
 
-- Berichte Quellcode-, Paket-, Vorschau- und Spielprüfungen getrennt.
+- Berichten Sie Quellcode-, Paket-, Vorschau- und Spielprüfungen getrennt.
 
-- Aktualisiere GitHub-Wiki und Hilfe, wenn sich Abläufe, Bedienelemente, unterstützte Ausgaben oder **Grenzen** ändern.
+- Aktualisieren Sie GitHub-Wiki und Hilfe, wenn sich Abläufe, Bedienelemente, unterstützte Ausgaben oder **Grenzen** ändern.
 
-1. Halte alle 14 Oberflächensprachen auf demselben Stand.
+1. Halten Sie alle 14 Oberflächensprachen auf demselben Stand.
 
-- Die gemeinsame Dokumentationsquelle und Übersetzungskataloge versorgen beide Oberflächen; exportiere und prüfe das Wiki vor der Veröffentlichung.
+- Die gemeinsame Dokumentationsquelle und Übersetzungskataloge versorgen beide Oberflächen; exportieren Sie und prüfen Sie das Wiki vor der Veröffentlichung.
 
 1. Bewahre detaillierte Formatbefunde in der öffentlichen Forschungsreferenz und genaue Verträge in der Dokumentation der zuständigen Funktion auf.
 
@@ -1754,4 +1774,4 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 
 ---
 
-CDMW `0.11.0-alpha.25` · `c0bc041598a7`
+CDMW `0.11.0-alpha.26` · `a10bbbd2a5e3`

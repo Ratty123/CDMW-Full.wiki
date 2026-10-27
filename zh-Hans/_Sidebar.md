@@ -17,7 +17,7 @@
 - [归档浏览器](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-archive-browser)
 - [创建新物品](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-create-new-item)
 - [模型库](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-model-library)
-- [图标创建者](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-item-icons)
+- [图标创建器](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-item-icons)
 
 **创作**
 
