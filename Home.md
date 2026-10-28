@@ -328,6 +328,20 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 > [!NOTE]
 > Refreshing archives requires reopening the finder.
 
+- **Export FBX…** exports the selected models as FBX files, each with the face shape the selected appearance gives it.
+
+1. Choose an output folder; the next export starts there.
+
+- **Kliff's Character Creator look…** exports the look Khione95's Character Creator mod gives Kliff as one FBX per part (body, head, hair and beard), each with the face shape its game prefab gives it.
+- It reads the mod's files in `bin64\CharacterCreator` and changes nothing there or in your saves.
+- The button is available when the mod is installed; choose an output folder, and the result lists each part's files.
+
+Height, head scale, colours and sliders are reported but not applied to the FBX files.
+
+> [!NOTE]
+> - Only Kliff's look is read, because Damiane's and Oongka's profiles do not reach those characters in game.
+> - CDMW reads Character Creator 9.1.16 and refuses other versions.
+
 | Goal | Use | Notes |
 | --- | --- | --- |
 | Find a character or item model | Search by file stem, folder, or in-game name; use the **Item Name** column when available. | The tooltip identifies direct names and inferred navigation evidence without spending a second table column on confidence. |
@@ -1797,4 +1811,4 @@ Compact is the default; your saved layout choice is preserved.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `e4a31547fecd`
+CDMW `0.11.0-alpha.27` · `435a6497b614`

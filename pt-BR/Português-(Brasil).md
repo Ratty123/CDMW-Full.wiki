@@ -328,6 +328,20 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 > [!NOTE]
 > Reabra o buscador após atualizar os arquivos.
 
+- **Exportar FBX…** exporta os modelos selecionados como arquivos FBX, cada um com o formato de rosto que a aparência selecionada lhe dá.
+
+1. Escolha uma pasta de saída; a próxima exportação começa nela.
+
+- **Aparência de Kliff do Character Creator…** exporta a aparência que o mod Character Creator de Khione95 dá ao Kliff como um FBX por parte (corpo, cabeça, cabelo e barba), cada um com o formato de rosto que o prefab do jogo dá a ele.
+- Ele lê os arquivos do mod em `bin64\CharacterCreator` e não altera nada ali nem nos seus jogos salvos.
+- O botão fica disponível quando o mod está instalado; escolha uma pasta de saída, e o resultado lista os arquivos de cada parte.
+
+Altura, escala da cabeça, cores e controles deslizantes são informados, mas não aplicados aos arquivos FBX.
+
+> [!NOTE]
+> - Apenas a aparência de Kliff é lida, porque os perfis de Damiane e Oongka não chegam a esses personagens no jogo.
+> - O CDMW lê o Character Creator 9.1.16 e recusa outras versões.
+
 | Meta | Uso | Notas |
 | --- | --- | --- |
 | Encontre um personagem ou modelo de item | Pesquise por raiz de arquivo, pasta ou nome no jogo; use **Nome do item** coluna quando disponível. | A dica de ferramenta identifica nomes diretos e evidências de navegação inferidas sem gastar uma segunda coluna da tabela em confiança. |
@@ -1798,4 +1812,4 @@ Compacto é o padrão; sua escolha de layout salva é preservada.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `e4a31547fecd`
+CDMW `0.11.0-alpha.27` · `435a6497b614`

@@ -329,6 +329,20 @@ Yalnızca desteklenen iş akışları için.
 > [!NOTE]
 > Arşivleri yeniledikten sonra bulucuyu yeniden açın.
 
+- **FBX olarak dışa aktar…** seçili modelleri, her birine seçili görünümün verdiği yüz şekliyle FBX dosyaları olarak dışa aktarır.
+
+1. Bir çıktı klasörü seçin; sonraki dışa aktarma oradan başlar.
+
+- **Kliff'in Character Creator görünümü…** Khione95'in Character Creator modunun Kliff'e verdiği görünümü parça başına bir FBX (gövde, baş, saç ve sakal) olarak, her birini oyun prefabriğinin verdiği yüz şekliyle dışa aktarır.
+- Modun dosyalarını şu konumdan okur: `bin64\CharacterCreator` ve orada da kayıtlı oyunlarınızda da hiçbir şeyi değiştirmez.
+- Düğme, mod yüklüyken kullanılabilir; bir çıktı klasörü seçin, sonuç her parçanın dosyalarını listeler.
+
+Boy, baş ölçeği, renkler ve kaydırıcılar bildirilir ancak FBX dosyalarına uygulanmaz.
+
+> [!NOTE]
+> - Yalnızca Kliff'in görünümü okunur, çünkü Damiane ve Oongka profilleri oyunda bu karakterlere ulaşmaz.
+> - CDMW Character Creator 9.1.16'yı okur ve diğer sürümleri reddeder.
+
 | Hedef | Kullanın | Notlar |
 | --- | --- | --- |
 | Bir karakter veya öğe modeli bulun | Dosya köküne, klasöre veya oyun içi adına göre arama yapın; **Öğe Adı** mevcut olduğunda sütun. | Araç ipucu, ikinci bir tablo sütununu güvenle harcamadan doğrudan adları ve çıkarımlı gezinme kanıtlarını tanımlar. |
@@ -1792,4 +1806,4 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
 ---
 
-CDMW `0.11.0-alpha.26` · `e4a31547fecd`
+CDMW `0.11.0-alpha.27` · `435a6497b614`
