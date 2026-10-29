@@ -36,4 +36,5 @@
 
 - [Профиль и настройки](https://github.com/Ratty123/CDMW-Full/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9#guide-settings-and-profiles)
 - [Устранение неполадок и ограничения](https://github.com/Ratty123/CDMW-Full/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9#guide-troubleshooting-and-reporting)
+- [Справочник кодов ошибок](https://github.com/Ratty123/CDMW-Full/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9#guide-error-code-library)
 - [Участие в разработке](https://github.com/Ratty123/CDMW-Full/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9#guide-contributing)

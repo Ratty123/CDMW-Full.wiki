@@ -36,4 +36,5 @@
 
 - [个人资料和设置](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-settings-and-profiles)
 - [故障排除和限制](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-troubleshooting-and-reporting)
+- [错误代码库](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-error-code-library)
 - [参与贡献](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-contributing)

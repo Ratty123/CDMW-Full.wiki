@@ -36,4 +36,5 @@
 
 - [Perfil y configuración](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-settings-and-profiles)
 - [Solución de problemas y límites](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-troubleshooting-and-reporting)
+- [Biblioteca de códigos de error](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-error-code-library)
 - [Contribuir](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-contributing)

@@ -36,4 +36,5 @@
 
 - [Profil et paramètres](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-settings-and-profiles)
 - [Dépannage et limites](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-troubleshooting-and-reporting)
+- [Bibliothèque des codes d'erreur](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-error-code-library)
 - [Contribuer](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-contributing)

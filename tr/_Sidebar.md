@@ -36,4 +36,5 @@
 
 - [Profil ve Ayarlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-settings-and-profiles)
 - [Sorun Giderme ve Sınırlamalar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-troubleshooting-and-reporting)
+- [Hata Kodu Kitaplığı](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-error-code-library)
 - [Katkıda bulunma](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-contributing)
