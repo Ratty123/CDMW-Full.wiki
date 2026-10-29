@@ -1,0 +1,1072 @@
+Сообщения об ошибках текстур
+
+Индекс включает ошибки без кода, отказы проверки, предупреждения и диагностику нативных и вспомогательных программ. Ищите характерную часть сообщения вместе с кодом. Фигурные скобки и процентные заполнители обозначают значения времени выполнения, например путь, число или исходную ошибку; вводить их не нужно.
+
+В каждой группе приведены возможные причины и способы устранения, затем сообщения и отвечающие за них исходные файлы. Причина — это отправная точка, а не диагноз, доказанный одним текстом. Следуйте более точным указаниям в самой ошибке. Одинаковые сообщения могут поступать из разных инструментов.
+
+Аудит охватывает Python-код приложения, функциональные инструменты и собственные программы на Rust, C++ и .NET. Исключены модульные тесты, стенды разработки, созданные автоматически файлы и сторонние встроенные библиотеки. Запись может относиться к необязательной программе или защищённому пути, который установленная версия не использует.
+
+Некоторые ошибки содержат только исключение, системное сообщение, ответ поставщика или вывод дочернего процесса, полученные во время выполнения. Все возможные тексты не образуют конечный список CDMW. Руководство по внешним ошибкам объясняет, как определить источник и сохранить сведения для диагностики.
+
+<a id="errors-textures-missing"></a>
+
+### Отсутствующие файлы или ресурсы
+
+Исходный файл или каталог больше не существует. Проверьте настроенный путь и повторите сканирование.
+
+[`cdmw/core/archive_model_texture_reporting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_model_texture_reporting.py)
+
+- `missing`
+
+[`cdmw/core/archive_model_texture_resolution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_model_texture_resolution.py)
+
+- `missing`
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `Python executable does not exist: {python_executable}`
+- `Selected model source does not exist: {candidate}`
+- `The chaiNNer Load Images node points at a folder that does not exist: {load_dir}`
+- `chaiNNer finished, but it did not produce every planner-selected PNG in the configured PNG root. Input root: {input_root_text}. PNG root: {config.png_root}. Missing output(s): {preview_missing}{extra}. This usually means the chain is reading from a different folder, filtering a different file set, or saving elsewhere.`
+
+[`cdmw/core/final_package_texture_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_texture_plan.py)
+
+- `Complete source-owned draw slot is missing generated optional support binding(s): {display_name} ({', '.join(missing_support_roles)}).`
+- `Visible color; missing means likely grey.`
+
+[`cdmw/core/realesrgan_ncnn.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/realesrgan_ncnn.py)
+
+- `Expected planner-selected PNG does not exist: {input_png}`
+- `Real-ESRGAN NCNN input folder does not exist: {input_root}`
+
+[`cdmw/core/research_texture_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_texture_analysis.py)
+
+- `Preview statistics are unavailable for both files.`
+- `Preview statistics: unavailable.`
+- `{label}: preview statistics unavailable.`
+
+[`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
+
+- `Texture Editor project is missing required asset files: {sample}`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `PNG input does not exist: {request.input_path}`
+- `missing`
+- `missing_report_items`
+
+[`cdmw/core/texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+- `native report omitted {len(missing_jobs)} requested job(s)`
+
+[`cdmw/core/texture_pipeline/config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/config.py)
+
+- `{label} does not exist or is not a file: {path}`
+- `{label} does not exist or is not a folder: {path}`
+
+[`cdmw/core/texture_pipeline/inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+- `DDS declares DX10 metadata, but the DX10 header is missing.`
+- `DDS declares a DX10 header, but the 20-byte DX10 payload is missing.`
+- `DDS header is missing or too short.`
+- `DDS magic is missing.`
+- `DDS payload size could not be proven because required header flags are missing.`
+- `Missing DDS magic.`
+- `PNG IHDR bit depth or color type is missing.`
+- `PNG IHDR chunk is missing or invalid.`
+
+[`cdmw/core/texture_pipeline/runtime_config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/runtime_config.py)
+
+- `Real-ESRGAN NCNN model '{ncnn_model_name}' was not found in {ncnn_model_dir}.`
+- `Real-ESRGAN NCNN model '{normalized.ncnn_model_name}' was not found in {normalized.ncnn_model_dir}.`
+- `Workflow profile '{workflow_profile.label}' references missing Real-ESRGAN NCNN model '{workflow_profile.ncnn_model_name}'.`
+
+[`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
+
+- `Texture rule line {line_number} is missing the leading file pattern.`
+- `Texture workflow rule {index} is missing a pattern.`
+- `Workflow profile {index} is missing label.`
+- `Workflow profile {index} is missing profile_id.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `A required texture replacement resource is missing.`
+- `The witnessed texture registry is missing or linked.`
+
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `Native DirectXTex texture backend cd-texture-dx is missing.`
+
+[`cdmw/services/texture_job_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_job_service.py)
+
+- `Original DDS is unavailable: {item.relative_path}`
+
+[`cdmw/ui/archive_browser/mesh_dds_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_dds_preview.py)
+
+- `Imported DDS was not found: {resolved_source}`
+
+[`cdmw/ui/mesh_editor/tab_textured_view.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_textured_view.py)
+
+- `unavailable`
+
+[`cdmw/ui/texture_workflow/editor_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_bridge.py)
+
+- `Archive Browser is open. Could not find {normalized_path} in the loaded archive index.`
+- `Texture Editor source not found: {source_path}`
+
+[`cdmw/ui/texture_workflow/editor_handoff.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_handoff.py)
+
+- `Generated model icon was not found: {source_path}`
+- `Icon Creator library is unavailable.`
+- `Texture Editor export not found: {source_path}`
+
+[`cdmw/ui/texture_workflow/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workers.py)
+
+- `Could not find the archive text entry for {normalized_path}. Refresh archives and try again.`
+- `The selected reference row is missing its source path or highlight query.`
+
+[`cdmw/ui/texture_workflow/workflow_profiles_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workflow_profiles_panel.py)
+
+- `Matched files preview unavailable: {exc}`
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `partial DDS PATHC collision entry was not found for {detail}`
+- `partial DDS PATHC entry was not found for {detail}`
+- `partial DDS PATHC header is missing or invalid`
+- `partial DDS metadata was not found: {detail}`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `partial DDS PATHC collision entry was not found for {detail}`
+- `partial DDS PATHC entry was not found for {detail}`
+- `partial DDS PATHC header is missing or invalid`
+- `partial DDS metadata was not found: {detail}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+- `DDS header is missing or truncated`
+
+<a id="errors-textures-helper"></a>
+
+### Отсутствующие или несовместимые вспомогательные программы
+
+Вспомогательная программа, библиотека или необходимая среда отсутствует, заблокирована либо относится к другой сборке. Используйте полный комплект CDMW нужной версии и проверьте указанный путь к программе. Сохраните её вывод ошибок; не скачивайте отдельные DLL с посторонних сайтов.
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `chaiNNer is enabled, but the chaiNNer executable or chain path is missing.`
+
+[`cdmw/core/realesrgan_ncnn.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/realesrgan_ncnn.py)
+
+- `Real-ESRGAN NCNN is selected, but the executable, model folder, or model name is missing.`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `Native texture helper is temporarily unavailable; waiting up to {timeout_seconds}s for replacement.`
+- `native_helper_missing`
+
+<a id="errors-textures-locked"></a>
+
+### Файлы заняты
+
+Другой процесс удерживает конфликтующую блокировку файла. Закройте конкурирующую операцию и повторите попытку.
+
+[`cdmw/ui/texture_workflow/job_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/job_operations.py)
+
+- `A texture export is already running.`
+
+<a id="errors-textures-timeout"></a>
+
+### Превышение времени ожидания
+
+Операция превысила лимит времени. Проверьте последний этап и повторите после устранения причины.
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `Native texture decode is still running after {elapsed_seconds}s (timeout {resolved_timeout}s).`
+- `Native texture encode is still running after {elapsed_seconds}s (timeout {resolved_timeout}s).`
+
+[`cdmw/core/texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+- `Native texture decode is still running after {elapsed_seconds}s (timeout {timeout_seconds}s).`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `texture region acknowledgement timed out`
+
+<a id="errors-textures-cancelled"></a>
+
+### Отменённые операции
+
+Операция отменена или её владелец закрыт. Отмена не доказывает повреждение входных данных. Сохраните последний принятый результат и проверьте вывод или отчёт восстановления перед новой попыткой.
+
+[`cdmw/services/texture_job_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_job_service.py)
+
+- `Texture job cancelled.`
+
+[`cdmw/ui/texture_workflow/editor_floating_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_floating_state.py)
+
+- `Canceled floating selection.`
+
+[`cdmw/ui/texture_workflow/independent_package_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/independent_package_dialog.py)
+
+- `Operation cancelled.`
+
+[`cdmw/ui/texture_workflow/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workers.py)
+
+- `Build cancelled before start.`
+
+<a id="errors-textures-unsupported"></a>
+
+### Неподдерживаемые операции
+
+Исполнительный модуль не поддерживает операцию или входные данные. Используйте поддерживаемый путь.
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `Warning: chaiNNer exited successfully, but the PNG root did not appear to change. If this chain writes elsewhere or needs unsupported override types, verify the chain in chaiNNer directly.`
+
+[`cdmw/core/final_package_texture_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_texture_plan.py)
+
+- `Advanced or unsupported source map.`
+
+[`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
+
+- `Unsupported texture source for Texture Editor: {resolved.suffix}`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `unsupported DDS alpha mode: {self.dds_alpha_mode}`
+- `unsupported mip alpha policy: {self.mip_alpha_policy}`
+- `unsupported output pixel type: {output_pixel_type}`
+- `unsupported output pixel type: {self.output_pixel_type}`
+- `unsupported source color policy: {self.source_color_policy}`
+
+[`cdmw/core/texture_pipeline/config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/config.py)
+
+- `Unsupported {label}: {value}`
+
+[`cdmw/core/texture_pipeline/inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+- `DDS uses an unsupported RGB layout: bits={rgb_bit_count}.`
+- `DDS uses an unsupported alpha-only layout: bits={rgb_bit_count}.`
+- `DDS uses an unsupported luminance layout: bits={rgb_bit_count}.`
+- `DDS uses unsupported pixel format flags: 0x{pf_flags}.`
+- `Unsupported 32-bit RGB mask combination: R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
+- `Unsupported DDS pixel format flags: {pf_flags}`
+- `Unsupported DXGI format: {dxgi_format}`
+- `Unsupported alpha-only mask combination: bits={rgb_bit_count} R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
+- `Unsupported legacy FOURCC format: {pretty_fourcc} (numeric={read_u32_le(fourcc, 0)})`
+- `Unsupported luminance mask combination: bits={rgb_bit_count} R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
+- `Unsupported uncompressed RGB bit depth: {rgb_bit_count}`
+
+[`cdmw/core/texture_pipeline/runtime_config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/runtime_config.py)
+
+- `Unsupported custom DDS format: {dds_custom_format}`
+
+[`cdmw/domain/textures/plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/plan.py)
+
+- `Unsupported semantic override texture type: {texture_type}`
+- `Unsupported semantic override: {value}`
+- `Unsupported texture processing profile: {key}`
+
+[`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
+
+- `Texture rule line {line_number} has an unsupported format: {value}`
+- `Unsupported texture rule match mode: {value}`
+- `Unsupported workflow profile action mode: {value}`
+- `Unsupported {label}: {value}`
+- `Workflow profile '{profile.label}' has an unsupported DDS format override: {profile.format_value}`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `The texture codec or mip layout is unsupported.`
+- `The texture registry uses an unsupported mip storage layout: {path}.`
+
+[`native/cd_texture_dx/src/encode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/encode.cpp)
+
+- `unsupported DDS format`
+- `unsupported dds_alpha_mode`
+- `unsupported mip_alpha_policy`
+- `unsupported source_color_policy`
+
+[`native/cd_texture_dx/src/preview.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/preview.cpp)
+
+- `unsupported output_pixel_type`
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `PATHC header size is unsupported`
+- `unsupported partial DDS pixel format`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `PATHC header size is unsupported`
+- `unsupported partial DDS pixel format`
+
+[`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+- `DDS format is not supported for CPU material composition`
+
+<a id="errors-textures-format"></a>
+
+### Неверные или неполные данные файла
+
+Модуль чтения обнаружил неожиданный заголовок, кодировку, структуру или неполные данные. Проверьте тип файла и подходящие сопутствующие файлы; попробуйте неизменённый оригинал либо повторно экспортируйте с поддерживаемыми настройками. Ошибка разбора сама по себе не доказывает повреждение установки игры.
+
+[`cdmw/core/dds_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dds_native.py)
+
+- `DDS header is truncated`
+
+[`cdmw/core/final_package_texture_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_texture_plan.py)
+
+- `Complete source-owned draw slot has no exact generated DDS binding in parsed sidecar rows: {display_name}.`
+- `Complete source-owned draw slot has no parsed texture parameters in the patched sidecar wrapper: {display_name}.`
+
+[`cdmw/core/research_texture_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_texture_analysis.py)
+
+- `Blue channel average is low; possible swizzle or non-standard normal encoding.`
+- `Compressed DDS dimensions are not aligned to a 4x4 block size.`
+- `Grayscale technical-map range compressed noticeably after rebuild.`
+- `Original DDS preview could not be decoded for statistics.`
+- `Rebuilt DDS preview could not be decoded for statistics.`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `DDS header inspection failed: {exc}`
+- `published DDS header does not match the native encode report`
+
+[`cdmw/core/texture_pipeline/inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+- `DDS header is too short: {len(blob)} bytes.`
+- `DDS header last4 already matches 0x{effective_last4}.`
+- `DDS header last4 is 0x{crimson_last4_header}; expected 0x{effective_last4} for this path/format.`
+- `DDS header size is {header_size}, expected 124.`
+- `DDS payload is truncated: {len(blob)} byte(s), expected at least {expected_total}.`
+- `DDS payload size could not be proven for this format.`
+- `Unexpected DDS header size: {header_size}`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `The complete DDS texture could not be decoded: {exc}`
+- `The decoded texture dimensions disagree with its descriptor.`
+
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `Native DirectXTex compressed preview failed.`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `resident texture update BGRA payload size is invalid`
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `PATHC collision table is truncated`
+- `PATHC entry table is truncated`
+- `PATHC filename table is truncated`
+- `PATHC texture header table is truncated`
+- `partial DDS LZ4 block decoded to an unexpected size`
+- `partial DDS LZ4 match offset is truncated`
+- `partial DDS PATHC header index is outside the header table`
+- `partial DDS block is truncated`
+- `partial DDS header is truncated`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `PATHC collision table is truncated`
+- `PATHC entry table is truncated`
+- `PATHC filename table is truncated`
+- `PATHC texture header table is truncated`
+- `partial DDS LZ4 block decoded to an unexpected size`
+- `partial DDS LZ4 match offset is truncated`
+- `partial DDS PATHC header index is outside the header table`
+- `partial DDS block is truncated`
+- `partial DDS header is truncated`
+
+[`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+- `DDS magic or header size is invalid`
+- `DDS mip payload is truncated`
+- `RGBA8 pixel payload length does not match the requested DDS dimensions`
+- `material sidecar is not valid UTF-8`
+
+<a id="errors-textures-input"></a>
+
+### Неверные значения или выбор
+
+Обязательное значение, выбор или связь не соответствует правилам инструмента. Исправьте указанное поле, диапазон, предмет или зависимость и заново создайте план либо отчёт проверки. Используйте идентификаторы соответствующих исходных данных, не подбирайте их наугад.
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `chaiNNer chain file has an unexpected structure; skipping path analysis.`
+- `chaiNNer override JSON field 'inputs' must be a JSON object.`
+- `chaiNNer override JSON is invalid: {exc}`
+- `chaiNNer override JSON must be a JSON object.`
+
+[`cdmw/core/dds_resource_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dds_resource_limits.py)
+
+- `DDS block dimensions must be positive.`
+- `DDS dimensions must be positive: {checked_width}x{checked_height}.`
+- `{label} size factors must be positive.`
+
+[`cdmw/core/final_package_texture_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_texture_plan.py)
+
+- `Complete source-owned draw slot uses generated CD mask/color-blend data as color authority, not a native base/overlay texture: {display_name}.`
+- `Standalone PBR map is detected but must be packed or mapped to a compatible material mask.`
+- `Static texture routing is blocked for one or more source materials. The replacement placement preview can show source-material convenience textures, but the final preview can only show the validated rebuilt sidecar/DDS contract.`
+- `{text} Final preview uses the rebuilt game draw/material slots, so separate source textures cannot be shown on one merged target slot. Split the added parts across separate original draw slots, or bake/atlas those source textures into one material before export.`
+
+[`cdmw/core/realesrgan_ncnn.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/realesrgan_ncnn.py)
+
+- `No PNG files require Real-ESRGAN NCNN processing under the current plan; skipping backend stage.`
+- `Real-ESRGAN NCNN extra args are invalid: {exc}`
+- `[{index}/{total}] NCNN attempt for {rel_display} produced invalid output; retrying in tiled mode with tile size {next_tile}.`
+- `[{index}/{total}] NCNN attempt for {rel_display} produced invalid output; retrying with smaller tile size {next_tile}.`
+
+[`cdmw/core/research_texture_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_texture_analysis.py)
+
+- `Brightness range changed noticeably between original and rebuilt preview renders.`
+- `Format {info.dds_format} may be valid, but is not a common normal-map choice.`
+- `Original DDS format is float/snorm, but the current high-precision path is still not a true float-preserving runtime path.`
+- `Red/green channel range is narrow; precision may have been reduced.`
+- `Source format is precision-sensitive; the high-precision path reduces generic PNG loss risk, but careful review is still required.`
+- `Technical high-precision mask path unexpectedly rebuilt with alpha capability.`
+- `{channel} channel range collapsed in the rebuilt preview.`
+
+[`cdmw/core/texture_decode_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_decode_cache.py)
+
+- `Preview helper produced an invalid PNG: {staged_png}`
+- `Preview helper produced an invalid report sidecar: {staged_sidecar}`
+
+[`cdmw/core/texture_legacy_compat.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_legacy_compat.py)
+
+- `DDS source path is required`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `Native DDS encode input is not a valid PNG: {path}`
+- `alpha coverage reference must be between 0 and 1`
+- `dds_format is required`
+- `max_dimension cannot be negative`
+- `mip_count cannot be negative`
+- `native DDS dimension mismatch: expected {expected_width}x{expected_height}, got {item.get('width')}x{item.get('height')}`
+- `native DDS format mismatch: expected {request.dds_format}, got {reported_format or 'unknown'}`
+- `native DDS mip mismatch: expected {expected_mips}, got {item.get('mip_count')}`
+- `native texture encode requests require input and output paths`
+- `requested_mip cannot be negative`
+- `texture dimensions cannot be negative`
+
+[`cdmw/core/texture_pipeline/config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/config.py)
+
+- `{label} is required.`
+
+[`cdmw/core/texture_pipeline/inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+- `DDS dimensions are invalid: {width}x{height}.`
+- `DDS mip chain has {mip_count} level(s); {expected_mips} would be a full chain for {width}x{height}.`
+- `DDS pixel format size is {pf_size}, expected 32.`
+- `Not a PNG file or PNG signature is invalid.`
+- `Unexpected DDS pixel format size: {pf_size}`
+
+[`cdmw/core/texture_pipeline/runtime_config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/runtime_config.py)
+
+- `Custom DDS mip count must be at least 1.`
+- `Custom DDS size must be at least 1x1.`
+- `DDS staging root must be different from the final PNG root when an upscaling backend is enabled.`
+- `Mod-ready export root must be different from the main output root.`
+- `Real-ESRGAN NCNN scale must be 2, 3, or 4.`
+- `Real-ESRGAN NCNN tile size must be 0 or greater.`
+
+[`cdmw/domain/archives/texture_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/texture_composition.py)
+
+- `Invalid texture contribution inventory.`
+- `Invalid texture contribution.`
+- `Texture conflict at {path}: {'; '.join(owners)}; the composed output differs from the required bytes.`
+- `Texture conflict at {path}: {'; '.join(owners)}; {layer['label']} require different final bytes.`
+- `Texture conflict at {path}: {'; '.join(prior[1])}; {label} require different final bytes.`
+- `{label}: texture journal differs from its declared requirement: {path}.`
+
+[`cdmw/domain/textures/output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/output.py)
+
+- `semantic_decision or decision_factory is required`
+
+[`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
+
+- `Texture rule line {line_number} has an invalid action: {value}`
+- `Texture rule line {line_number} has an invalid alpha policy override: {value}`
+- `Texture rule line {line_number} has an invalid colorspace override: {value}`
+- `Texture rule line {line_number} has an invalid intermediate override: {value}`
+- `Texture rule line {line_number} has an invalid size: {value}`
+- `Texture rule line {line_number} has an invalid token: {part}`
+- `Texture workflow rule '{rule.pattern}' has an invalid alpha policy override: {rule.alpha_policy_value}`
+- `Texture workflow rule '{rule.pattern}' has an invalid colorspace override: {rule.colorspace_value}`
+- `Texture workflow rule '{rule.pattern}' has an invalid intermediate override: {rule.intermediate_value}`
+- `Texture workflow rule '{rule.pattern}' has an invalid legacy action: {rule.action}`
+- `Texture workflow rule {index} is invalid.`
+- `Texture workflow rules must be a sequence.`
+- `Workflow profile '{profile.label}' has an invalid DDS mip override: {profile.mip_value}`
+- `Workflow profile '{profile.label}' has an invalid DDS size override: {profile.size_value}`
+- `Workflow profile '{profile.label}' has an invalid NCNN scale override: {profile.ncnn_scale}`
+- `Workflow profile {index} is invalid.`
+- `Workflow profiles must be a sequence.`
+- `{field_name} must be 0 or greater.`
+
+[`cdmw/domain/textures/transparency_mask.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/transparency_mask.py)
+
+- `Invalid transparency mask compression.`
+- `Invalid transparency mask dimensions.`
+- `Invalid transparency mask pixels.`
+- `Invalid transparency mask.`
+- `Transparency masks require 8-bit pixels, at most 8192 per side and 16 megapixels.`
+
+[`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
+
+- `invalid DDS path`
+
+[`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
+
+- `An update must retain its existing texture target. Create a new package for another target.`
+- `Select a prepared DDS replacement texture.`
+- `Texture packages require an existing game texture registry.`
+- `The package selected for update changed. Load it again before reviewing.`
+- `The selected replacement texture changed. Review it again.`
+- `This editor updates one texture replacement at a time. Combined packages require their owning editor.`
+- `This texture package has additional dependencies that this editor cannot update.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `A texture replacement must be bounded DDS bytes.`
+- `A texture replacement requires its exact source dependency.`
+- `Invalid existing-texture replacement fields.`
+- `Invalid existing-texture replacement module.`
+- `Invalid texture source, descriptor or replacement digest.`
+- `Invalid witnessed texture source size.`
+- `Select between one and 128 existing texture replacements.`
+- `Texture modules require contradictory registry witnesses.`
+- `Texture replacement requires a verified original texture registry.`
+- `Texture replacement requires a witnessed shipped target: {path}.`
+- `Texture replacement targets must be existing DDS paths.`
+- `The replacement must retain the complete source DDS descriptor: {path}.`
+- `The texture package requires a different original texture registry.`
+- `The texture target is not an existing shipped resource: {path}.`
+
+[`cdmw/services/texture_job_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_job_service.py)
+
+- `A texture target must end in .dds.`
+- `Select at least one texture in the asset list.`
+- `Texture output cannot replace an original DDS directory.`
+- `Texture output directories must be separate, without nesting.`
+- `Two selected textures match the same target; review the matches first.`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `resident texture update rect is invalid`
+- `resident texture update requires session and resource ids`
+
+[`cdmw/ui/texture_workflow/asset_authoring_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/asset_authoring_panel.py)
+
+- `OpenImageIO task returned an invalid report.`
+
+[`cdmw/ui/texture_workflow/editor_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_bridge.py)
+
+- `Relative game path is required.`
+- `Relative game path must not be absolute.`
+- `Relative game path must not contain '.' or '..' segments.`
+
+[`cdmw/ui/texture_workflow/editor_history_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_history_state.py)
+
+- `Texture Editor checkpoint is invalid.`
+- `Texture Editor checkpoint metadata is invalid.`
+- `Texture Editor history cannot evict records without a retained checkpoint.`
+- `Texture Editor history entry is invalid.`
+- `Texture Editor history pixels must be RGBA.`
+
+[`cdmw/ui/texture_workflow/editor_resident_texture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_resident_texture.py)
+
+- `resident texture composite must be uint8 RGBA`
+
+[`cdmw/ui/texture_workflow/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workers.py)
+
+- `ERROR: Build start was blocked after the pre-run classification check did not fully release its worker state.`
+
+[`native/cd_texture_dx/src/encode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/encode.cpp)
+
+- `target dimensions must be positive`
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `partial DDS LZ4 match offset is invalid`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `partial DDS LZ4 match offset is invalid`
+
+[`tools/correlate_renderdoc_dds_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/correlate_renderdoc_dds_paths.py)
+
+- `not a DDS file: {path}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+- `DDS dimensions or mip count are invalid`
+
+<a id="errors-textures-limits"></a>
+
+### Ограничения ресурсов и форматов
+
+Входные данные превышают ограничение размера, количества, индексов или ресурсов. Уменьшите выборку либо экспортируйте поддерживаемыми частями. Ограничение формата может требовать другого способа работы; не убирайте защиту и не принуждайте к усечённому результату.
+
+[`cdmw/core/dds_resource_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dds_resource_limits.py)
+
+- `DDS dimensions {checked_width}x{checked_height} exceed the {DDS_MAX_DIMENSION}px resource limit.`
+- `DDS mip count {checked_mips} exceeds the maximum {max_mips} for {checked_width}x{checked_height}.`
+- `{label} exceeds the {limit}-byte resource limit.`
+- `{label} limit must be positive.`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `DDS file exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit.`
+
+[`cdmw/core/texture_pipeline/inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+- `DDS declares DX10 header, but file is too small.`
+- `File is too small to be a valid DDS.`
+
+[`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
+
+- `The replacement texture exceeds the package size limit.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `A texture resource exceeds the package size limit.`
+- `The decoded texture mip chain exceeds its resource limit.`
+- `The logical texture replacement size limit is exhausted.`
+- `The texture replacement count limit is exhausted.`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `resident texture update rect exceeds texture bounds`
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `PATHC file is too small`
+- `partial DDS LZ4 literal run is outside its buffer`
+- `partial DDS LZ4 match run is outside its output buffer`
+- `partial DDS block exceeds the resource limit`
+- `partial DDS dimensions exceed the resource limit`
+- `partial DDS exceeds the decoded resource limit`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `PATHC file is too small`
+- `partial DDS LZ4 literal run is outside its buffer`
+- `partial DDS LZ4 match run is outside its output buffer`
+- `partial DDS block exceeds the resource limit`
+- `partial DDS dimensions exceed the resource limit`
+- `partial DDS exceeds the decoded resource limit`
+
+[`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+- `DDS payload exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit`
+- `material sidecar exceeds the {MATERIAL_SIDECAR_MAX_BYTES}-byte resource limit`
+
+<a id="errors-textures-empty"></a>
+
+### Нет данных для обработки
+
+У операции нет пригодных входных данных, выборки, подходящего результата или ожидающего изменения. Проверьте фильтры и пути, загрузите нужные данные и выберите содержимое. Пустой вывод не подтверждает успешный экспорт или установку.
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `No matching NCNN model pairs were found. Expected at least one .param + .bin pair with the same base name, for example 'realesr-animevideov3.param' and 'realesr-animevideov3.bin'.`
+- `No supported model files were found. Expected one of: {', '.join(sorted(allowed))}`
+- `chaiNNer could not find valid images in {directory}. That usually means the folder is empty, the chain points at the wrong path, or the Load Images node for this chain is not configured to read the files in that directory. If your chain is meant to read DDS directly, verify that in chaiNNer. Otherwise enable 'Convert DDS to PNG before processing' and point the chain or overrides at ${staging_png_root} or another PNG folder.`
+
+[`cdmw/core/texture_editor_raster_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_raster_ops.py)
+
+- `Region export bounds are empty.`
+
+[`cdmw/core/texture_pipeline/discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/discovery.py)
+
+- `no matching PNG found`
+
+[`cdmw/core/texture_pipeline/runtime_config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/runtime_config.py)
+
+- `CSV log is enabled, but the CSV log path is empty.`
+
+[`cdmw/domain/textures/plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/plan.py)
+
+- `Semantic override cannot be empty.`
+- `Semantic override subtype cannot be empty.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `The texture target has no supported direct registry entry: {path}.`
+
+[`cdmw/ui/texture_workflow/editor_resident_texture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_resident_texture.py)
+
+- `resident texture dirty region is empty`
+
+<a id="errors-textures-conflict"></a>
+
+### Существующий или конфликтующий результат
+
+Место назначения уже существует или конфликтует с другим пакетом либо операцией. Проверьте его и выберите отдельное имя результата или предусмотренную процедуру замены. Не удаляйте неизвестные файлы и не объединяйте перекрывающиеся моды ради исчезновения предупреждения.
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `output exists and overwrite=false: {request.output_path}`
+
+[`cdmw/domain/archives/texture_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/texture_composition.py)
+
+- `Invalid or duplicate texture requirement.`
+
+[`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
+
+- `Workflow profile id '{profile.profile_id}' is duplicated.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `A duplicate or non-DDS texture target is unsupported: {path}.`
+
+<a id="errors-textures-stale"></a>
+
+### Изменённое или устаревшее состояние
+
+Источник, выбор, ревизия или результат больше не соответствует активной операции. Обновите данные из текущего источника и повторите выбор либо проверку. Сохраните принятую работу; старый ответ может намеренно игнорироваться, чтобы не затронуть новые изменения.
+
+[`cdmw/core/research_texture_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_texture_analysis.py)
+
+- `Technical high-precision path changed dimensions; verify that scalar data still aligns with the source.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `The witnessed texture source changed: {path}.`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `resident texture dimensions changed for an active resource`
+
+<a id="errors-textures-integrity"></a>
+
+### Проверки целостности и идентичности
+
+Байты, хеш, сигнатура или идентичность источника не соответствуют ожидаемым входным либо выходным данным. Сохраните оригиналы и отчёт сбоя, восстановите подходящие сопутствующие файлы и прекратите повторные записи. Не изменяйте манифесты или квитанции, чтобы скрыть расхождение.
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `PATHC checksum table is truncated`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `PATHC checksum table is truncated`
+
+<a id="errors-textures-recovery"></a>
+
+### Отказы безопасности и восстановления
+
+Операция не может подтвердить безопасность записи, отката или восстановления. Сохраните резервные копии и квитанции, изучите отчёт восстановления и следуйте документированной процедуре для конкретной цели. Не обходите подтверждение и не удаляйте материалы восстановления.
+
+[`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
+
+- `Texture Editor project save failed and rollback was incomplete. Recovery data was retained at: {recovery_paths or 'no recoverable backup path'}`
+
+<a id="errors-textures-gpu"></a>
+
+### Ошибки графики и отрисовки
+
+Модуль отрисовки не смог создать или использовать устройство, поверхность, шейдер или текстуру. Сохраните принятую работу, проверьте указанный графический модуль и поддерживаемый драйвер, затем откройте предпросмотр снова. Сообщайте о повторной потере устройства или сбоях с нативным журналом; пустой предпросмотр не доказывает отсутствие содержимого ресурса.
+
+[`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+- `DDS format or resource kind is not supported for direct 2D GPU upload`
+
+<a id="errors-textures-configuration"></a>
+
+### Настройки, схемы и версии
+
+Настройки, схема документа или протокол не соответствуют этой сборке. Используйте согласованные версии приложения и вспомогательных программ, проверьте указанную настройку и снова откройте либо экспортируйте в поддерживаемом формате. Перед изменениями сохраните исходную конфигурацию.
+
+[`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
+
+- `Texture rule line {line_number} has an invalid mip setting: {value}`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `protocol write failed`
+
+<a id="errors-textures-write"></a>
+
+### Ошибки вывода и публикации
+
+Запись, проверка или публикация результата завершилась ошибкой. Проверьте место назначения, свободное место, права и полный отчёт. Подготовленный файл не обязательно является завершённым результатом; проверьте конечный путь перед повторением, заменой или установкой.
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `No chaiNNer Save Images folder was detected. Verify that the chain writes image outputs the app can pick up.`
+- `The chain Save Images node is configured to write non-PNG output format(s): {detail}. The DDS rebuild stage expects PNG files in PNG root.`
+
+[`cdmw/core/texture_decode_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_decode_cache.py)
+
+- `Published preview cache entry failed validation: {final_png}`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `published DDS DXGI format mismatch: expected {reported_dxgi}, got {inspected.dxgi_format}`
+
+[`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
+
+- `Write an update to the explicitly selected package path.`
+- `Write portable texture packages outside the game archive folder.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `The package contains contradictory writes to its texture target: {path}.`
+
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `Native DirectXTex DDS export failed.`
+
+[`native/cd_texture_dx/src/encode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/encode.cpp)
+
+- `failed to write report`
+- `failed to write report:`
+
+[`native/cd_texture_dx/src/preview.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/preview.cpp)
+
+- `failed to write report`
+- `failed to write report:`
+
+<a id="errors-textures-internal"></a>
+
+### Неожиданные или переданные ошибки
+
+Компонент остановился или передал ошибку, точная причина которой приведена в подробностях. Запишите действие, полный текст, версию приложения или вспомогательной программы и воспроизводимые входные данные. Откройте последний принятый результат; сообщайте о повторных сбоях вместо принудительного продолжения.
+
+[`cdmw/core/archive_model_texture_base_attach.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_model_texture_base_attach.py)
+
+- `failure`
+
+[`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
+
+- `Could not inspect chaiNNer chain file: {exc}`
+- `No Python packages were requested for installation.`
+- `No obvious chaiNNer upscale node was detected in the chain. Verify that the chain actually performs an upscale step.`
+- `Original DDS root does not contain any files right now: {original_dds_root}`
+- `The chaiNNer Load Images node points at {load_dir}, but that folder does not contain any files.`
+- `The chain does not expose any detectable Load Images folder path. If it uses dynamic inputs or custom nodes, verify the input path in chaiNNer directly.`
+- `The chain loads images from a hardcoded folder that does not match this app's roots: {load_dir}`
+- `The chain references model file(s) that do not exist: {detail}`
+- `The chain saves images to a hardcoded folder that does not match the configured PNG root: {save_dir}`
+- `chaiNNer failed with exit code {return_code}. The chaiNNer CLI is documented as experimental, so confirm the chain also works in the GUI.`
+- `chaiNNer override JSON references ${staging_png_root}, but DDS staging is disabled. Enable 'Create source PNGs from DDS before processing' or remove that token from the overrides.`
+
+[`cdmw/core/final_package_texture_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_texture_plan.py)
+
+- `Complete source-owned draw slot has no exact generated source-visible color authority binding: {display_name}. CD may render through original tint/mask response until the wrapper/profile exposes _overlayColorTexture or a calibrated _colorBlendingMaskTexture path.`
+- `Complete source-owned draw slot keeps original support texture binding(s): {display_name} ({detail}).`
+- `Complete source-owned swap still inherits visible color from the game archive: {display_name} ({detail}).`
+
+[`cdmw/core/realesrgan_ncnn.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/realesrgan_ncnn.py)
+
+- `Could not inspect Real-ESRGAN NCNN output PNG: {output_png.name}`
+- `Could not validate Real-ESRGAN NCNN output PNG '{output_png.name}': {exc}`
+- `No PNG files were found for Real-ESRGAN NCNN in {input_root}. Enable DDS staging first or populate PNG root with source PNG files.`
+- `Real-ESRGAN NCNN failed for {rel_display}: {last_detail}`
+
+[`cdmw/core/research_texture_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_texture_analysis.py)
+
+- `Alpha capability changed between original and rebuilt DDS.`
+- `Alpha coverage changed by {_format_percent(alpha_delta)} between preview renders.`
+- `Alpha-channel presence changed between original and rebuilt DDS.`
+- `Average brightness shifted by {luma_delta} luma points.`
+- `Blue channel is not dominant; possible channel issue.`
+- `DDS format changed between original and rebuilt output.`
+- `Dimensions are not power-of-two.`
+- `Format {info.dds_format} is unusual for a normal map.`
+- `Grayscale technical map gained noticeable color drift in the rebuilt preview.`
+- `Normal map is marked premultiplied, which usually indicates incorrect semantic routing.`
+- `Normal map size differs from its color/albedo partner.`
+- `Normal map was routed to the generic visible-color path, which is suspicious.`
+- `Normal map was routed to the technical high-precision scalar path, which is suspicious.`
+- `Normal preview shows alpha variation; verify whether alpha stores packed data or should be preserved.`
+- `Normal-map blue channel darkened noticeably in the rebuilt preview.`
+- `Normal-map red/green midpoint drifted noticeably in the rebuilt preview.`
+- `Original appears to use alpha, but the rebuilt preview is effectively opaque.`
+- `Packed/mask channels appear flatter or more identical after rebuild.`
+- `Packed/mask channels now look nearly identical; verify channel packing.`
+- `Per-channel averages drifted: {detail}`
+- `Precision-sensitive normal format detected; PNG intermediates can hide detail loss.`
+- `Precision-sensitive normal format is not on the technical preserve path; verify planner routing.`
+- `Rebuilt DDS is substantially larger than the original, which can indicate format or mip growth.`
+- `Rebuilt DDS is substantially smaller than the original, which can indicate format or mip loss.`
+- `Rebuilt dimensions are smaller than the original DDS.`
+- `Rebuilt file has {original_dds.mip_count - rebuilt_dds.mip_count} fewer mip level(s) than the original.`
+- `Rebuilt size supports up to {rebuilt_max} mips, but only {rebuilt_dds.mip_count} are present.`
+- `Source format is precision-sensitive; PNG intermediates can hide detail loss.`
+- `Technical high-precision path rebuilt into an sRGB DDS format, which is suspicious for scalar technical data.`
+- `Technical high-precision path was used for a non-scalar texture classification; verify planner routing.`
+- `Technical high-precision scalar map did not rebuild into a typical scalar-friendly DDS format.`
+- `Technical texture appears to have used the generic visible-color path; verify planner routing.`
+- `Upscaled texture kept the same or fewer mips, which can waste added resolution.`
+- `Vector/effect-map channels appear flatter after rebuild; verify directional data.`
+- `sRGB normal maps are usually suspicious.`
+- `sRGB/linear usage changed between original and rebuilt DDS.`
+
+[`cdmw/core/texture_legacy_compat.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_legacy_compat.py)
+
+- `{argument_name} is obsolete and ignored; CDMW now uses the bundled native texture backend.`
+
+[`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+- `native helper did not produce a complete DDS file`
+- `preview_deferred_by_environment`
+
+[`cdmw/core/texture_pipeline/config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/config.py)
+
+- `{label} is not set.`
+
+[`cdmw/core/texture_pipeline/inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+- `DDS depth field is 0; preserve the target template/PATHC context for Crimson replacements.`
+- `DDS dimensions are not powers of two: {width}x{height}.`
+- `DDS format {dds_format or dxgi_format} uses DX10 metadata and should be registered through PATHC/manifest metadata.`
+- `DDS mip count field is 0; treating it as 1.`
+- `DDS uses an unknown DXGI format id: {dxgi_format}.`
+- `DDS uses an unknown legacy FOURCC: {pretty_fourcc}.`
+- `Effective Crimson last4 class is 0x{effective_last4}.`
+
+[`cdmw/core/texture_pipeline/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/preview.py)
+
+- `Could not validate high-precision staged PNG: {exc}`
+- `Native DDS display preview failed for {source_path.name}.`
+- `Native DDS display preview failed for {source_path.name}: {exc}`
+- `Native DDS preview failed for {source_path.name}.`
+- `Native DDS preview failed for {source_path.name}: {exc}`
+- `[{index}/{total}] STAGE FAIL {rel_display} -> {detail}`
+
+[`cdmw/core/texture_pipeline/runtime_config.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/runtime_config.py)
+
+- `No Real-ESRGAN NCNN models (.param + .bin) were found in {ncnn_model_dir}.`
+- `No Real-ESRGAN NCNN models (.param + .bin) were found in {normalized.ncnn_model_dir}.`
+- `Real-ESRGAN NCNN model folder is not set and no default 'models' folder was found beside the executable.`
+- `Texture workflow rule '{rule.pattern}' references unknown workflow profile id '{target_id}'.`
+- `Unknown upscale texture preset: {upscale_texture_preset}`
+
+[`cdmw/domain/textures/editor_presets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_presets.py)
+
+- `{resolved_format} is not valid for {preset.label}.`
+- `{resolved_mip_mode} mips are not valid for {preset.label}.`
+
+[`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
+
+- `Texture rule line {line_number} has an unknown key: {key}`
+
+[`cdmw/modding/scene_texture_discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_texture_discovery.py)
+
+- `Failed to discover glTF texture files for %s: %s`
+- `Failed to read OBJ material library %s: %s`
+
+[`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
+
+- `DDS inspect failed: {exc}`
+
+[`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
+
+- `Find the existing game texture before reviewing its replacement.`
+- `The replacement texture changed while it was being read.`
+- `This editor updates v2 standalone texture packages only.`
+
+[`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
+
+- `The replacement texture descriptor differs from its witnessed source.`
+- `The source texture descriptor disagrees with its registry: {path}.`
+- `The witnessed texture descriptor changed: {path}.`
+
+[`cdmw/services/texture_job_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_job_service.py)
+
+- `Choose an explicit game-relative texture target.`
+- `Choose the texture output directories before exporting.`
+- `Could not encode edited texture: {item.relative_path}`
+
+[`cdmw/ui/archive_browser/mesh_dds_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_dds_preview.py)
+
+- `Could not apply the imported DDS to the {slot_label.lower()} preview slot for {entry.basename}.`
+- `Could not prepare a model preview for {entry.basename}: {failure_reason}`
+
+[`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
+
+- `resident texture current RGBA dimensions changed`
+- `resident texture update batch has no region`
+- `resident texture update was retired`
+
+[`cdmw/ui/shell/texture_panel_persistence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/texture_panel_persistence.py)
+
+- `Unknown Texture Workflow panel: {panel}`
+
+[`cdmw/ui/texture_workflow/asset_authoring_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/asset_authoring_panel.py)
+
+- `OpenImageIO {operation_text} failed: {detail}`
+
+[`cdmw/ui/texture_workflow/editor_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_bridge.py)
+
+- `Could not open archive file in Texture Editor: {exc}`
+- `{label} is not configured. Initialize a workspace or set the path manually before sending editor output to Texture Workflow.`
+
+[`cdmw/ui/texture_workflow/editor_handoff.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_handoff.py)
+
+- `Generated model icon could not be added to Icon Creator: {exc}`
+- `Icon Creator library picker failed: {exc}`
+- `Texture Editor export could not be added to Icon Creator: {exc}`
+
+[`cdmw/ui/texture_workflow/editor_status_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_status_state.py)
+
+- `{label} failed.`
+
+[`cdmw/ui/texture_workflow/independent_package_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/independent_package_dialog.py)
+
+- `Wait for the current operation to finish, then try again.`
+
+[`cdmw/ui/texture_workflow/job_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/job_operations.py)
+
+- `Match {asset.label} to its original DDS in Review & Export first.`
+- `Wait for the current background operation before exporting.`
+- `Wait for the texture operation to finish before exporting.`
+
+[`cdmw/ui/texture_workflow/setup_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/setup_panel.py)
+
+- `Could not open any external URLs for {label}.`
+- `Could not open external URL for {label}: {url}`
+
+[`cdmw/ui/texture_workflow/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workers.py)
+
+- `Build completed with {summary.failed} failed file(s). Review the log for details.`
+- `Build could not start after the pre-run classification check.`
+- `Could not create output root: {exc}`
+- `DDS to PNG conversion completed with {summary.failed} failed file(s). Review the log for details.`
+- `Finished DDS -> PNG. Converted/planned={summary.converted}, skipped={summary.skipped}, failed={summary.failed}.`
+- `Finished. Converted/planned={summary.converted}, skipped={summary.skipped}, failed={summary.failed}.`
+- `No DDS files were found under the original root with the current filter.`
+- `Runtime/config validation warning: {exc} The semantic policy preview below is still valid, but Start would fail until this is fixed.`
+
+[`native/cd_texture_dx/src/common.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/common.cpp)
+
+- `%s failed with a C++ exception: %s`
+
+[`native/cd_texture_dx/src/encode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/encode.cpp)
+
+- `failed: 0x`
+
+[`native/cd_texture_dx/src/preview.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/preview.cpp)
+
+- `failed: 0x`
+
+[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
+
+- `could not inspect PATHC timestamp: {detail}`
+
+[`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
+
+- `could not inspect PATHC timestamp: {detail}`
+
+CDMW 0.11.0-alpha.27

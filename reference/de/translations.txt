@@ -1,0 +1,151 @@
+Übersetzungs- und Anbieterfehlermeldungen
+
+Der Meldungsindex enthält Fehler ohne Code, Prüfverweigerungen, Warnungen sowie native und Hilfsprogrammdiagnosen. Suchen Sie auch nach einem charakteristischen Teil der Meldung. Klammern und Prozentplatzhalter stehen für Laufzeitwerte wie Pfade, Zahlen oder vorgelagerte Fehler; Sie müssen diese Zeichen nicht eingeben.
+
+Jede Gruppe nennt mögliche Ursachen und Abhilfen, danach die Meldungen und ihre verantwortlichen Quelldateien. Eine Ursache ist ein Anhaltspunkt, keine allein durch den Wortlaut bewiesene Diagnose. Befolgen Sie genauere Hinweise in der tatsächlichen Fehlermeldung. Gleiche Meldungen können aus unterschiedlichen Werkzeugen stammen.
+
+Die Quellprüfung umfasst Anwendungs-Python, Funktionswerkzeuge und eigene Rust-, C++- und .NET-Hilfsprogramme. Unit-Tests, Entwicklungs-Testumgebungen, generierte Dateien und eingebundene Fremdbibliotheken sind ausgenommen. Ein Eintrag kann zu einem optionalen Hilfsprogramm oder einem geschützten Pfad gehören, den Ihre installierte Version nicht verwendet.
+
+Manche Fehler enthalten nur eine zur Laufzeit übergebene Ausnahme, Betriebssystemmeldung, Anbieterantwort oder Unterprozessausgabe. Ihre möglichen Texte bilden keine endliche CDMW-Liste. Die Hinweise zu externen Fehlern erklären, wie Sie die Quelle bestimmen und die benötigten Diagnosedetails bewahren.
+
+<a id="errors-translations-missing"></a>
+
+### Fehlende Dateien oder Ressourcen
+
+Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
+
+[`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
+
+- `Language tables changed during loading: {', '.join(missing)}`
+
+<a id="errors-translations-timeout"></a>
+
+### Zeitüberschreitungen
+
+Der Backend-Vorgang hat sein Zeitlimit überschritten. Prüfen Sie die letzte Phase und versuchen Sie es nach Beseitigung der Ursache erneut.
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `the provider timed out`
+
+<a id="errors-translations-cancelled"></a>
+
+### Abgebrochene Vorgänge
+
+Der Vorgang wurde abgebrochen oder sein Besitzer geschlossen. Ein Abbruch belegt keine beschädigte Eingabe. Bewahren Sie den letzten angenommenen Arbeitsstand auf und prüfen Sie Ausgabe oder Wiederherstellungsbericht vor einem neuen Versuch.
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `cancelled`
+
+[`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
+
+- `Export cancelled`
+
+<a id="errors-translations-format"></a>
+
+### Ungültige oder unvollständige Dateidaten
+
+Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvollständige Nutzdaten gefunden. Prüfen Sie Dateityp und passende Begleitdateien. Versuchen Sie ein unverändertes Original oder exportieren Sie mit unterstützten Einstellungen neu. Ein Lesefehler allein belegt keine beschädigte Spielinstallation.
+
+[`tools/translation_studio/language_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/language_index.py)
+
+- `Could not read archive package: {failed[0]}`
+
+<a id="errors-translations-input"></a>
+
+### Ungültige Werte oder Auswahl
+
+Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln des Werkzeugs nicht. Korrigieren Sie das genannte Feld, den Bereich, den Gegenstand oder die Abhängigkeit und erstellen Sie den Plan oder Prüfbericht erneut. Übernehmen Sie Kennungen aus den passenden Quelldaten, statt Ersatzwerte zu erraten.
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `the provider returned an unexpected reply`
+
+[`tools/translation_studio/language_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/language_index.py)
+
+- `Archive mount table is unexpectedly large: {mount_file}`
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Invalid game language code. Use a code such as eng, rus, or zho-cn.`
+- `Invalid table path. Choose a .paloc path under gamedata/stringtable/binary__.`
+
+<a id="errors-translations-empty"></a>
+
+### Keine verarbeitbaren Inhalte
+
+Dem Vorgang fehlen verwendbare Eingaben, eine Auswahl, passende Ergebnisse oder ausstehende Änderungen. Prüfen Sie Filter und Pfade, laden Sie die benötigten Daten und wählen Sie die gewünschten Inhalte. Eine leere Ausgabe belegt keinen erfolgreichen Export oder eine erfolgreiche Installation.
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Nothing to export: no lines have been changed.`
+- `Nothing to translate: no lines are in view.`
+
+<a id="errors-translations-authentication"></a>
+
+### Zugangsdaten, Berechtigungen und Kontingente
+
+Der externe Dienst hat Zugangsdaten, Zugriff oder Nutzungslimits abgelehnt. Prüfen Sie Anbieter, Kontoberechtigung und verfügbares Kontingent. Nehmen Sie niemals API-Schlüssel, Autorisierungsheader oder private Tokens in einen Bericht auf.
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `Windows account encryption was unavailable, so the API key was not written to disk. Everything else was saved, and the key still works for this session; you will need to enter it again next time.`
+
+<a id="errors-translations-configuration"></a>
+
+### Einstellungen, Schemata und Versionen
+
+Einstellungen, Dokumentschema oder Protokoll passen nicht zu diesem Build. Verwenden Sie zueinander passende Anwendungs- und Hilfsprogrammversionen, prüfen Sie die genannte Einstellung und öffnen oder exportieren Sie im unterstützten Format neu. Bewahren Sie die ursprüngliche Konfiguration vor Änderungen auf.
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `Could not save settings: {error}`
+
+<a id="errors-translations-write"></a>
+
+### Ausgabe- und Veröffentlichungsfehler
+
+Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen Sie Ziel, freien Speicherplatz, Berechtigungen und vollständigen Bericht. Eine vorbereitete Datei ist noch keine fertige Ausgabe; prüfen Sie den endgültigen Pfad vor Wiederholung, Ersetzung oder Installation.
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Export failed: {error}`
+
+<a id="errors-translations-internal"></a>
+
+### Unerwartete oder weitergegebene Fehler
+
+Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `could not reach the provider: {error.reason}`
+- `markup changed: {detail}`
+- `the model did not return this line`
+- `the provider did not return JSON`
+- `the provider returned no text -- try a smaller batch or a higher max reply tokens`
+- `the request failed`
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `line {index}: {reason}`
+
+[`tools/translation_studio/ai_translate.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_translate.py)
+
+- `the reply contained no JSON`
+
+[`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
+
+- `Language table path does not match {language}: {path}`
+- `Use a mod name without folder separators or reserved filename characters.`
+- `row {index} is not in this table`
+- `{language} is not in the archives`
+- `{wanted} is not in the archives`
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Could not list languages: {error}`
+- `Load failed: {error}`
+
+CDMW 0.11.0-alpha.27

@@ -1,0 +1,1113 @@
+Messages d'erreur des objets indépendants et du chargeur
+
+L'index comprend les erreurs sans code, les refus de validation, les avertissements et les diagnostics natifs ou d'utilitaires. Recherchez une partie distinctive du message ainsi que son code. Les accolades et les paramètres avec pourcentage représentent des valeurs d'exécution, comme un chemin, un nombre ou une erreur en amont ; ce n'est pas du texte à saisir.
+
+Chaque groupe présente les causes possibles et les étapes de résolution, puis les messages et leurs fichiers sources responsables. Une cause est une piste, pas un diagnostic prouvé par le seul libellé. Suivez toute instruction plus précise de l'erreur réelle. Un même message peut provenir de plusieurs outils.
+
+L'audit des sources couvre le Python de l'application, les outils de fonction et les utilitaires Rust, C++ et .NET du projet. Tests unitaires, bancs de développement, fichiers générés et bibliothèques tierces intégrées sont exclus. Une entrée peut appartenir à un utilitaire facultatif ou à un chemin protégé que votre version installée n'utilise pas.
+
+Certains échecs ne contiennent qu'une exception, un message système, une réponse de fournisseur ou une sortie de sous-processus fournie à l'exécution. Leurs textes possibles ne forment pas une liste CDMW finie. Le guide des erreurs externes explique comment identifier leur origine et conserver les détails nécessaires au diagnostic.
+
+<a id="errors-independent-missing"></a>
+
+### Fichiers ou ressources manquants
+
+Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et relancez l'analyse.
+
+[`cdmw/domain/virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+- `Save experiment captures are missing, reordered or from different experiments.`
+
+[`cdmw/services/independent_item_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_codec.py)
+
+- `Unknown or missing item recipe fields.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `A required item resource is missing.`
+- `The package selected for update is missing.`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `unavailable`
+
+[`cdmw/services/virtual_loader_standalone.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_standalone.py)
+
+- `A game or mod source is missing: {path}. Apply changes again.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `The virtual archive is missing its metadata or payload pair.`
+- `The virtual mount list is missing.`
+- `Virtual recovery is missing the matching identity ledger.`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Missing virtual mount list`
+- `Test mode is unavailable in the production runtime`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Imported module unavailable`
+
+[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+
+- `Installation lane unavailable`
+
+<a id="errors-independent-timeout"></a>
+
+### Délais dépassés
+
+L'opération du moteur a dépassé son délai. Examinez la dernière étape et réessayez après correction de la cause.
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Steam session binding timed out`
+
+<a id="errors-independent-cancelled"></a>
+
+### Opérations annulées
+
+L'opération a été annulée ou son propriétaire fermé. Une annulation ne prouve pas que l'entrée est corrompue. Conservez le dernier travail accepté et examinez la sortie ou le rapport de récupération avant de recommencer.
+
+[`cdmw/ui/new_item/virtual_loader_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/virtual_loader_page.py)
+
+- `Loader setup cancelled. Apply or launch to try again.`
+
+<a id="errors-independent-unsupported"></a>
+
+### Opérations non prises en charge
+
+Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez une voie compatible.
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `Combining semantic exports with unannotated mod folders is unsupported; retain the original .cditem contributors.`
+- `Semantic export requires retained .cditem contributors for every payload. Mixed foreign or untyped overlay exports remain unsupported.`
+- `Unsupported external package metadata: {path} in {folder}.`
+- `Unsupported metadata in merged output: {path}.`
+- `Unsupported mounted archive folder for independent items: {name}.`
+- `{package.identity}: semantic export relocation is unsupported.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `Unsupported identity namespace.`
+- `Unsupported independent item identity profile.`
+- `Unsupported mounted archive folder for independent items: {name}.`
+- `{identity}: semantic export bindings differ from retained identities; relocation is unsupported.`
+
+[`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
+
+- `The stock editor changed an unsupported ItemInfo field.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `Local dye mask files are not supported in independent packages. Clear the custom dye mask before exporting.`
+- `The game archive layout is unsupported for independent items.`
+- `Unsafe or unsupported package entry.`
+- `Unsupported independent item package version or fields.`
+- `Unsupported owned resource: {path}`
+- `Unsupported package resource path: {value}`
+- `Unsupported prepared model side file.`
+- `Unsupported shared metadata change.`
+- `Unsupported shared table: {name}`
+
+[`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
+
+- `Unsupported XML declaration.`
+
+[`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
+
+- `Unsupported independent resource format: {path}`
+- `XML entities are unsupported`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `This executable build is not supported by the diagnostic runtime.`
+- `Unsupported runtime session status.`
+- `Unsupported session path length.`
+
+[`cdmw/services/virtual_loader_standalone.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_standalone.py)
+
+- `Unsupported launcher profile status.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Unsupported virtual profile.`
+
+[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
+
+- `Linked composition paths are unsupported`
+- `Unsupported composition record`
+- `Unsupported input:`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Linked virtual paths are unsupported`
+- `Unsupported launcher`
+- `Unsupported manifest`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Unsupported PE`
+
+[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+
+- `Unsupported executable build`
+
+<a id="errors-independent-format"></a>
+
+### Données de fichier invalides ou incomplètes
+
+Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou des données incomplètes. Confirmez le type de fichier et les fichiers associés correspondants, puis essayez un original inchangé ou réexportez avec des réglages pris en charge. Une erreur d'analyse ne prouve pas à elle seule que l'installation du jeu est corrompue.
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `Semantic export payloads, flags or original baselines disagree with retained package recompilation.`
+- `{package.title}: the retained legacy resource graph is incomplete.`
+- `{paths[0]}: incomplete external table.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `The package has an incomplete game dependency graph.`
+
+[`cdmw/services/independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+- `Decoded contribution references still reach borrowed source resources.`
+
+[`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
+
+- `The stock override package has an incomplete or changed dependency graph.`
+- `Typed ItemInfo edits require exact table-body and header dependencies.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `Truncated item package resource.`
+
+[`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
+
+- `The effect reference graph did not decode completely.`
+
+[`cdmw/services/virtual_loader_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_cache.py)
+
+- `Private archive payload bounds failed validation.`
+
+[`cdmw/services/virtual_loader_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_process.py)
+
+- `Virtual preparation returned an incomplete result. Prepare again.`
+- `Virtual preparation returned an invalid or incomplete result. Prepare again.`
+
+[`cdmw/services/virtual_loader_receipts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_receipts.py)
+
+- `The session receipt chain is incomplete or changed.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `The retained attempt contains unexpected or incomplete files.`
+
+[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
+
+- `Text is not valid UTF-8`
+- `Truncated composition record`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Truncated manifest`
+- `Truncated path`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Invalid DOS header`
+
+[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+
+- `Truncated runtime handshake`
+
+<a id="errors-independent-input"></a>
+
+### Valeurs ou sélections invalides
+
+Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+
+[`cdmw/domain/virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+- `Invalid or changed save experiment capture.`
+- `The absent-provider load starts with the original selected save bytes.`
+- `The baseline selects the provider virtually.`
+- `The selected save bytes did not change during the reported load-only case.`
+- `The selected save bytes stayed unchanged during the restored-provider load-only case. Different bytes, including possible autosaves, leave this sequence inconsistent and unverified.`
+
+[`cdmw/domain/virtual_save_lineage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_lineage.py)
+
+- `Invalid save-commit evidence.`
+- `Invalid save-file fingerprint.`
+- `Invalid save-lineage context.`
+- `Invalid save-set membership.`
+- `Save requirements need a package UUID.`
+
+[`cdmw/domain/virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+- `Invalid or changed session receipt.`
+
+[`cdmw/services/independent_item_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_codec.py)
+
+- `Invalid item recipe text.`
+- `Invalid value type in {name}.`
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `An untyped installed overlay cannot be included in a semantic export.`
+- `Another mod changes this file, and the item was built against the game's own copy. CDMW cannot combine changes to this kind of file; disable the other mod to load this item.`
+- `Both table files are required to verify a changed table.`
+- `Invalid external package metadata {path}: {exc}`
+- `Required prefab metadata changed.`
+- `Required record {key} was changed or removed.`
+- `Required {name} record {number} was changed or removed.`
+- `Select an external mod folder separate from the game installation.`
+- `Semantic export requires recompilation against the current witnessed baseline.`
+- `The retained package texture requirements disagree with its ownership layer.`
+- `The texture replacement requires different final bytes.`
+- `Use Apply changes in Mods to update the virtual profile. Archive export cannot include its shared files.`
+- `{folder}: this texture registry requires recorded texture ownership. Use Merge with the original CDMW export before selecting this folder.`
+- `{names}: different replacements of {path}; their original baselines are required. Use Merge to compare recorded mod baselines.`
+- `{path}: semantic export contributors require different source baselines.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `A batch contains two different versions of the same item. Select one version.`
+- `An existing item package cannot discard its owned objects by becoming a record-edit package.`
+- `Cannot read identity profile: {exc}`
+- `Identity deletion requires a prepared change.`
+- `Identity deletion requires explicit confirmation.`
+- `Invalid asset reservations.`
+- `Invalid independent item metadata.`
+- `Invalid independent item reservation.`
+- `Invalid symbolic identity.`
+- `Select an installed physical item to rebuild.`
+- `Select at least one saved identity.`
+- `Select between one and 128 item packages.`
+- `This profile would change a retained item identity. Existing save identities cannot be renumbered.`
+- `{package.title} ({identity}): an owned asset name is already reserved by {asset_owner(path)}: {path}. The package cannot be installed without changing its identity.`
+- `{package.title}: the installed compiler is different or unrecorded. Use Rebuild selected item to regenerate it while retaining its IDs.`
+
+[`cdmw/services/independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+- `Select between one and 128 packages for isolation inspection.`
+
+[`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
+
+- `Choose an unblocked stock item.`
+- `Field packages must be authored against shipped game tables.`
+- `Stock overrides can select existing localization references or clear the secondary description. New localized text requires an independent new item.`
+- `Stock overrides require shipped source resources.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `Independent packages cannot carry the shared change: {path}`
+- `Independent packages cannot modify existing reward consumers or include another mod base.`
+- `Independent packages require verified source dependencies.`
+- `Invalid independent item package: {exc}`
+- `Invalid independent item recipe.`
+- `Invalid item package title.`
+- `Invalid package resource path.`
+- `Invalid prepared model.`
+- `Invalid prepared variant binding.`
+- `Invalid prepared variants.`
+- `Portable items must use symbolic identities.`
+- `Select Independent item package and rebuild the plan first.`
+- `Select the existing package explicitly before updating it.`
+
+[`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
+
+- `Copied template physics requires unchanged cloth and model-property bindings.`
+- `Copied template physics requires unchanged mesh geometry and skin/cloth bindings. Disable template physics for a replacement model.`
+- `Owned physics must accompany its exact model path.`
+
+[`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
+
+- `An effect reference requires a fixed-length name.`
+- `Invalid owned texture {path}: {exc}`
+
+[`cdmw/services/virtual_loader_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_cache.py)
+
+- `Invalid virtual build cache record.`
+
+[`cdmw/services/virtual_loader_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_composition.py)
+
+- `A selected package changed during preparation: {path}. Apply changes again.`
+- `Cannot read source: {path}. Apply changes again.`
+- `New textures require a verified game texture registry.`
+- `Select at most 128 external mod folders.`
+- `Select at most 128 item packages and 128 mod folders, including disabled entries.`
+
+[`cdmw/services/virtual_loader_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_process.py)
+
+- `The semantic export game executable selection changed.`
+- `The semantic export requires its exact known game executable.`
+
+[`cdmw/services/virtual_loader_receipts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_receipts.py)
+
+- `A proposed session input is not a regular file.`
+- `The session receipt location is not a directory.`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `A catalogue witness conflicts with a required source guard.`
+- `A diagnostic game launch requires explicit review.`
+- `A mounted archive or selected mod folder changed. Prepare the profile again.`
+- `A single installed Steam client is required for the verified game launch.`
+- `Invalid runtime process identity.`
+- `Invalid runtime session progress.`
+- `Runtime removal requires review of its exact target.`
+- `The existing compatible ASI bootstrap is required. Its installation is separate.`
+- `The runtime changed or its ownership is unknown. Removal is refused.`
+- `blocked`
+
+[`cdmw/services/virtual_loader_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_save_evidence.py)
+
+- `A captured runtime file is not a regular file.`
+- `Capture inputs and the output parent must be existing directories.`
+- `Select one or more distinct save files for the baseline.`
+- `The baseline must select the virtual provider and existing save files.`
+- `The selected save files changed between experiment stages.`
+
+[`cdmw/services/virtual_loader_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_smoke.py)
+
+- `The smoke test launches the game and requires Windows.`
+
+[`cdmw/services/virtual_loader_standalone.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_standalone.py)
+
+- `Invalid launcher profile status.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `An interrupted profile was changed externally; automatic recovery is refused.`
+- `Invalid disabled virtual selection paths.`
+- `Invalid retained virtual package name.`
+- `Invalid virtual catalogue guard.`
+- `Invalid virtual catalogue guards.`
+- `Invalid virtual file map.`
+- `Invalid virtual identity binding.`
+- `Invalid virtual installation guard.`
+- `Invalid virtual inventory entry.`
+- `Invalid virtual ownership.`
+- `Invalid virtual profile JSON.`
+- `Invalid virtual profile inputs.`
+- `Invalid virtual profile path.`
+- `Invalid virtual recovery targets.`
+- `Invalid virtual selection paths.`
+- `Invalid virtual source guard.`
+- `Invalid virtual source inventory.`
+- `Virtual profile paths cannot pass through links or junctions.`
+- `Virtual recovery did not establish the selected ledger bytes.`
+- `Virtual recovery did not select a verified state.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `An experiment input must be a plain regular file.`
+- `Copied-save inputs and output parents must be existing plain directories.`
+- `Game, working copy, original recovery and retained attempt must be separate folders.`
+- `Invalid copied-save member observations.`
+- `Select bounded relative save-member paths.`
+- `Select canonical relative save-member paths using forward slashes.`
+- `Select one to 32 copied save members.`
+- `Selected working and original recovery members must be independent copies, without hard links.`
+- `The baseline must select the virtual provider and matching original recovery members.`
+
+[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
+
+- `Cannot identify lock directory`
+- `Cannot identify the runtime`
+- `Cannot inspect a composition source`
+- `Cannot list the change sets`
+- `Cannot open a composition source`
+- `Cannot pin a composed file`
+- `Cannot read`
+- `Cannot resolve the game folder`
+- `Cannot retire an earlier composition`
+- `Invalid composition file`
+- `Invalid composition files`
+- `Invalid composition group`
+- `Invalid composition record text`
+- `The composition record cannot be read back`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `A standalone profile cannot name a session host or launcher`
+- `Cannot identify executable`
+- `Cannot identify lock directory`
+- `Cannot normalize path`
+- `Invalid catalogue guard`
+- `Invalid game root`
+- `Invalid installation lock`
+- `Invalid launcher descriptor`
+- `Invalid logical depth`
+- `Invalid map size`
+- `Invalid path length`
+- `Invalid session identity`
+- `Invalid source guard`
+- `Map targets must be archives or game metadata`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Cannot claim Steam session`
+- `Cannot create bounded trace`
+- `Cannot open a profile source`
+- `Cannot pin a prepared item file`
+- `Cannot pin runtime module`
+- `Cannot pin snapshot file`
+- `Cannot protect import slot`
+- `Cannot retain runtime lease`
+- `Invalid import descriptor`
+- `Invalid import directory`
+- `Invalid import name`
+- `Steam session binding was refused`
+- `Unverified startup path; virtual loading refused. Loader callout`
+
+[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+
+- `An existing game cannot claim a new session`
+- `Cannot await runtime`
+- `Cannot create readiness event`
+- `Cannot create session pipe`
+- `Cannot encode session owner`
+- `Cannot exclude an existing game process`
+- `Cannot grant Steam runtime claim`
+- `Cannot identify game process`
+- `Cannot identify process creation time`
+- `Cannot identify runtime process`
+- `Cannot identify session owner`
+- `Cannot inspect active game processes`
+- `Cannot inspect catalogue source`
+- `Cannot pin catalogue source`
+- `Cannot pin launch input`
+- `Cannot protect session pipe`
+- `Cannot request the Steam game launch`
+- `Cannot resume fixture process`
+- `Cannot start fixture executable`
+- `Cannot transfer runtime lease`
+- `Cannot verify Steam parent`
+- `Controlled loading requires a separately reviewed host opt-in`
+- `Game launch blocked: startup timing, Steam handoff and save tests are not verified`
+- `Invalid Steam runtime claim`
+- `Runtime refused activation`
+
+<a id="errors-independent-limits"></a>
+
+### Limites des ressources et des formats
+
+L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. Réduisez la sélection concernée ou exportez en parties prises en charge. Une limite du format peut imposer un autre flux de travail ; ne retirez pas la protection et ne forcez pas un résultat tronqué.
+
+[`cdmw/domain/virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+- `Save experiment capture exceeds its size limit.`
+
+[`cdmw/domain/virtual_save_lineage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_lineage.py)
+
+- `Save set exceeds the supported observation size.`
+
+[`cdmw/domain/virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+- `Session receipt exceeds its size limit or is not immutable bytes.`
+
+[`cdmw/services/independent_item_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_codec.py)
+
+- `Item recipe contains too many values.`
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `External package metadata exceeds its size limit: {path}.`
+- `External package metadata exceeds the comparison size limit.`
+- `Mod comparison exceeds its memory limit. Compare fewer mods.`
+- `{label}: resource exceeds comparison size limit: {path}.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `The identity profile exceeds the supported size.`
+- `The retained rebuild package is missing or too large.`
+- `The retained recovery package exceeds the supported size.`
+- `The selected packages exceed the batch size limit. Import a smaller batch.`
+- `The selected semantic exports exceed the package or comparison size limit.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `An item resource exceeds the package size limit.`
+- `Item package exceeds the supported size.`
+- `Item package metadata exceeds the supported size.`
+
+[`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
+
+- `The model property file exceeds the physics audit limit.`
+
+[`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
+
+- `The item dependency graph exceeds the supported size.`
+
+[`cdmw/services/virtual_loader_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_cache.py)
+
+- `Private archive index exceeds the reusable bounds.`
+- `Private output exceeds the reusable byte limit.`
+- `Private output grew beyond the reusable byte limit.`
+
+[`cdmw/services/virtual_loader_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_composition.py)
+
+- `The composed virtual profile exceeds its supported size.`
+
+[`cdmw/services/virtual_loader_receipts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_receipts.py)
+
+- `The session receipt chain exceeds its size limit.`
+- `The session receipt directory exceeds its size limit.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Virtual profile exceeds its size limit.`
+- `Virtual redirection is limited to prepared archive and metadata files.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `The copied-save file set exceeds its supported bounds.`
+- `The experiment record exceeds its size limit.`
+- `The retained attempt manifest exceeds its size limit.`
+- `The session receipt exceeds its size limit.`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Import exceeds image`
+
+<a id="errors-independent-empty"></a>
+
+### Aucun élément à traiter
+
+L'opération ne dispose d'aucune entrée, sélection, correspondance ou modification en attente exploitable. Vérifiez filtres et chemins, chargez les données requises et sélectionnez le contenu voulu. Une sortie vide ne prouve pas la réussite d'un export ou d'une installation.
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `{path}: semantic export has no matching original source witness.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `An installed table has no matching directory.`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `No supported file imports`
+
+<a id="errors-independent-conflict"></a>
+
+### Sortie existante ou conflictuelle
+
+La destination existe déjà ou entre en conflit avec un autre paquet ou une autre opération. Examinez-la et choisissez un nom de sortie distinct ou le remplacement explicite prévu par l'outil. Ne supprimez pas de fichiers inconnus et ne combinez pas de mods qui se chevauchent pour faire disparaître l'avertissement.
+
+[`cdmw/domain/virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+- `Duplicate capture key.`
+
+[`cdmw/domain/virtual_save_lineage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_lineage.py)
+
+- `Invalid or duplicate save-file fingerprint.`
+- `Invalid or duplicate save-provider requirements.`
+
+[`cdmw/domain/virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+- `Duplicate session receipt key.`
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `{package.title}; {', '.join(external.labels(paths))}; {body}: owned record {int.from_bytes(sorted(overlap)[0], 'little')} is also supplied by another mod.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `Conflicting asset reservations.`
+- `Conflicting or invalid model identity.`
+- `Conflicting or out-of-range identity reservations.`
+- `Duplicate identity profile key.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `Duplicate or missing package entries.`
+- `Duplicate package metadata key.`
+- `Duplicate prepared variant binding.`
+- `The source contains conflicting resource versions.`
+
+[`cdmw/services/virtual_loader_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_composition.py)
+
+- `The virtual selection contains duplicate paths.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Duplicate virtual profile field.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `Selected save-member paths contain duplicates or case aliases.`
+
+<a id="errors-independent-stale"></a>
+
+### État modifié ou périmé
+
+La source, la sélection, la révision ou le résultat ne correspond plus à l'opération active. Actualisez depuis la source actuelle et recommencez la sélection ou la validation. Conservez le travail accepté ; une ancienne réponse peut être ignorée volontairement plutôt qu'appliquée à des modifications plus récentes.
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `Texture conflict at {path}: {owner}; {consumer} requires the complete resource unchanged.`
+
+[`cdmw/services/virtual_loader_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_composition.py)
+
+- `Source index changed since parsing: {path}.`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `A game or mod source changed: {path}. Apply changes again.`
+- `The native runtime sources changed. Rebuild the runtime before using it.`
+
+[`cdmw/services/virtual_loader_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_sources.py)
+
+- `Archive catalogue source changed: {path}. Apply changes again.`
+- `Source changed during preparation: {path}.`
+- `Source index has conflicting parsed revisions: {path}.`
+- `Source payload has conflicting revisions: {payload.entry.path}.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Prepared generation or file identities disagree.`
+- `The active virtual profile does not match its retained generation.`
+- `The prepared generation already exists; prepare a fresh profile.`
+- `Virtual recovery does not match its retained generation manifest.`
+- `Virtual recovery found a changed generation file.`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `No live session host; stale activation refused`
+
+<a id="errors-independent-integrity"></a>
+
+### Contrôles d'intégrité et d'identité
+
+Les octets, l'empreinte, la signature ou l'identité de la source ne correspondent pas à l'entrée ou à la sortie attendue. Conservez les originaux et le rapport d'échec, restaurez les fichiers associés correspondants et cessez les écritures répétées. Ne modifiez pas un manifeste ou un reçu pour masquer l'écart.
+
+[`cdmw/domain/virtual_save_lineage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_lineage.py)
+
+- `Save lineage requires an exact SHA-256 identity.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `The item identity reservation is missing.`
+- `{package.title} ({package.identity}): ItemInfo name hash collides under ASCII lowercasing (0x{checksum}): CDI_{package.identity}; already reserved by {owner}: {name}. Resolve the conflicting item names before installing.`
+- `{prefix}An asset hash collides with another resource: {path}; already reserved by {details}.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `A v2 package requires a v2-aware editor. Refusing to discard its modules or provenance.`
+- `Invalid game dependency checksum.`
+- `Item resource failed its checksum or size check.`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `Runtime setup requires review of its exact target and checksum.`
+- `The virtual runtime does not match its build provenance.`
+- `Unsupported virtual runtime provenance.`
+- `Windows security software blocked a CDMW virtual-loader runtime file. The launch was stopped. Check Windows Security Protection history and have this build reviewed; CDMW cannot establish that this is a false positive. After the detection is resolved, restart CDMW to retry. File: {path} SHA-256: {checksum}`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Invalid virtual file checksum.`
+
+[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
+
+- `SHA256 failed`
+- `SHA256 unavailable`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Cannot pin input file for hashing`
+- `SHA256 finalization failed`
+- `SHA256 initialization failed`
+- `SHA256 unavailable`
+- `SHA256 update failed`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Snapshot checksum mismatch`
+
+[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+
+- `Snapshot checksum mismatch`
+
+<a id="errors-independent-recovery"></a>
+
+### Refus de sécurité et de récupération
+
+L'opération ne peut pas établir qu'une écriture, un retour arrière ou une restauration est sûr. Conservez sauvegardes et reçus, examinez le rapport de récupération et suivez la procédure documentée pour cette cible précise. Ne contournez pas la confirmation et ne retirez pas les données de récupération.
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `An independent item reservation is missing. Restore the matching identity backup before continuing.`
+- `An item identity mapping failed its checksum. Restore the matching identity backup before continuing.`
+- `Identity deletion failed; recovery requires backup {backup_dir}: {rollback_error}`
+- `Independent item ownership and identity mappings disagree. Restore their matching backup before continuing.`
+
+[`cdmw/services/virtual_loader_receipts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_receipts.py)
+
+- `The backup and proposed session context do not match.`
+- `The receipt backup belongs to a different installation.`
+- `The receipt backup exceeds its observation size limit.`
+- `The receipt backup has ambiguous file membership.`
+- `The receipt backup has invalid file fingerprints.`
+- `The receipt backup has unsupported file membership.`
+- `The receipt backup is outside owned recovery storage.`
+- `The receipt backup manifest is not a regular file.`
+- `The receipt backup manifest is unavailable or changed.`
+- `The receipt backup manifest is unsupported.`
+- `The receipt does not have the verified backup file facts.`
+- `The save folder changed after the session backup.`
+- `The selected backup file identities changed.`
+- `The selected backup members changed.`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `Controlled virtual loading requires an explicitly reviewed launch plan and save backup.`
+- `Runtime recovery material failed verification.`
+
+[`cdmw/services/virtual_loader_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_saves.py)
+
+- `Save backups do not support linked folders or files.`
+- `The save backup could not be verified. Prepare the launch again.`
+- `The save files changed during backup. Close the game and try again.`
+- `The save folder exceeds the supported backup size or file count.`
+- `The saved game changed after backup. Prepare the launch again.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Virtual profile recovery is required. Publication: {publication_error}. Recovery: {recovery_error}. Recovery material: {backup}`
+- `Virtual recovery material failed readback.`
+- `Virtual recovery material failed validation.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `Supply the exact backup manifest and its SHA-256 together.`
+- `The backup manifest does not match the reviewed baseline profile.`
+- `The retained backup association changed.`
+- `The retained backup does not match the selected original recovery files.`
+- `The retained backup manifest changed during inspection.`
+
+<a id="errors-independent-configuration"></a>
+
+### Réglages, schémas et versions
+
+Les réglages, le schéma du document ou le protocole ne correspondent pas à cette compilation. Utilisez des versions correspondantes de l'application et des utilitaires, vérifiez le réglage indiqué et rouvrez ou réexportez au format pris en charge. Conservez la configuration d'origine avant de la modifier.
+
+[`cdmw/services/independent_item_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_codec.py)
+
+- `Invalid v1 {name} setting: {exc}`
+- `The item contains a setting that cannot be shared safely.`
+- `The {name} setting cannot be represented by v1.`
+- `Unsupported portable enum setting.`
+- `Unsupported portable setting: {type(value).__name__}.`
+
+[`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
+
+- `Change at least one combat or item setting before writing a stock package.`
+- `Stack count cannot be edited through both legacy and inventory settings.`
+
+[`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
+
+- `Physics settings inside a render material are unverified.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `Capture parameters do not match the reviewed experiment protocol.`
+- `Invalid or changed copied-save experiment protocol.`
+- `Put the protocol and reports outside every game or copied-save input folder.`
+- `The captures do not belong to the reviewed experiment protocol.`
+- `The pre-load files or provider context do not match the experiment protocol.`
+- `The prepared baseline changed. Prepare a new experiment protocol.`
+- `Use the exact previous capture named by the experiment protocol.`
+- `Use the exact protocol and absent_saved capture paths.`
+- `Use the exact reviewed protocol path.`
+
+<a id="errors-independent-write"></a>
+
+### Échecs de sortie et de publication
+
+L'écriture, la validation ou la publication de la sortie a échoué. Vérifiez destination, espace libre, autorisations et rapport complet. Un fichier préparé n'est pas forcément une sortie terminée ; vérifiez le chemin final avant de réessayer, remplacer ou installer quoi que ce soit.
+
+[`cdmw/domain/virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+- `The reported absent-provider save has different selected bytes; this alone does not prove a game write.`
+- `The restored-provider case retains the attempted-save bytes. A failed or unknown attempt does not establish a committed save.`
+
+[`cdmw/services/virtual_loader_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_cache.py)
+
+- `Private output failed its retained integrity check.`
+
+[`cdmw/services/virtual_loader_receipts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_receipts.py)
+
+- `The published session receipt failed readback.`
+
+[`cdmw/services/virtual_loader_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_smoke.py)
+
+- `Publish the launcher profile first.`
+
+[`cdmw/services/virtual_loader_standalone.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_standalone.py)
+
+- `Close Crimson Desert before publishing the launcher profile.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `Close Crimson Desert before publishing a virtual profile.`
+- `Virtual profile committed after verified recovery: {publication_error}`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `A retained-copy output directory changed during publication.`
+- `The retained attempt changed before publication.`
+
+[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
+
+- `Cannot publish the composition`
+- `Cannot write a composed file`
+- `Cannot write the composition record`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Cannot publish session manifest`
+- `Cannot write session manifest`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `: {detail}. Apply changes in CDMW and publish the profile again.`
+- `Cannot start trace writer`
+
+<a id="errors-independent-internal"></a>
+
+### Échecs inattendus ou transmis
+
+Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+
+[`cdmw/domain/virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+- `Supply one ordered save experiment, starting at baseline.`
+- `The restored-provider load starts with the newly written copy, not the original recovery save.`
+
+[`cdmw/services/independent_item_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_codec.py)
+
+- `Item recipe is nested too deeply.`
+- `The v1 runtime adapter for {name} needs an explicit compatibility translation.`
+- `Unknown item recipe type.`
+- `Unknown v1 enum value for {name}.`
+
+[`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
+
+- `A semantic export contributor changed during compilation.`
+- `Archive folder changed: {name}. Scan again.`
+- `Archive resource escapes its mod folder: {label}.`
+- `Archive resource escapes its mod folder: {name}.`
+- `Mod folder changed: {folder}. Scan again.`
+- `Rebuild the installed package with the current compiler before semantic export.`
+- `Retained semantic export package disagrees with its ownership.`
+- `Table layout changed.`
+- `The retained independent package does not match its ownership history.`
+- `The retained package field operations disagree with its ownership layer.`
+- `The retained virtual package does not match the saved profile and item identities.`
+- `{', '.join(external.labels((path,)))}: an owned asset is already supplied by another mod: {path}.`
+- `{labels}: {paths[0]}: ItemInfo directory key {number} differs from record key {record_key}.`
+- `{labels}: {paths[0]}: record {number} has no complete ItemInfo key.`
+- `{package.title}: incompatible game dependency {path}. Use the matching game version or an updated package.`
+- `{package.title}: the texture journal differs from its witnessed original and replacement.`
+- `{package.title}; {', '.join(external.labels(paths))}; {body}: owned record {int.from_bytes(key, 'little')} is also supplied by another mod.`
+- `{path}: semantic export recipes disagree on their original baseline.`
+- `{relative} changed during comparison. Scan again.`
+
+[`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
+
+- `An installed overlay occupies an identity in the incoming profile.`
+- `Another installed item retains this identity in its compilation. Rebuild or remove that item before deleting this identity.`
+- `Another installed overlay depends on this item. Remove that dependent overlay before updating it.`
+- `Close Crimson Desert before deleting saved identities.`
+- `Identity profiles use the .cdprofile extension.`
+- `Remove the item from the virtual profile before installing it into archives.`
+- `Remove this item from Mods and apply the changes before deleting its saved identity.`
+- `The identity profile changed during preparation. Refresh and prepare again.`
+- `The installed compilation record disagrees with its ownership layer.`
+- `The reserved model identity is occupied.`
+- `The retained rebuild package has changed outside CDMW.`
+- `The retained recovery package has changed outside CDMW.`
+- `The saved identities or installation changed. Refresh and review the deletion again.`
+- `This game has no verified texture registry for the new icon or textures.`
+- `This item is not installed.`
+- `This saved identity no longer exists. Refresh the list.`
+- `Unknown item deployment target.`
+- `{package.title}: incompatible game dependency {path}. Use the matching game version or an updated package.`
+- `{package.title}: remove the installed contribution before using this item in a virtual profile. Its identity will be retained.`
+
+[`cdmw/services/independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+- `Acquisition changes add membership to existing shop or item-group records.`
+- `Isolation inspection did not assess every compiled contribution.`
+- `No final resource ownership assessment was captured.`
+- `The contribution depends on other packages with exact installation pins.`
+- `The package does not define a new inventory item.`
+- `The package intentionally owns assignments to existing game content.`
+- `The resource graph lists unverified boundaries or a partial edge inventory.`
+- `This backend composes shared game files. Native independent registration and resource discovery are not proven.`
+- `Unknown isolation inspection backend.`
+
+[`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
+
+- `A stock dependency changed during validation.`
+- `Choose either complete drop defaults or the separate socket controls.`
+
+[`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
+
+- `Independent item changes an existing {name} record.`
+- `Independent item packages use the .cditem extension.`
+- `Independent packages may borrow only shipped game resources. Rebuild against the clean game baseline.`
+- `Independent packages support adding shop stock, not replacing existing stock.`
+- `The clean game catalogue changed during snapshot validation.`
+- `The clean game catalogue changed while building its snapshot.`
+- `The destination changed during package export.`
+- `The package changed while it was being read.`
+- `The package contains unreferenced resources.`
+- `The package has no verified game dependencies.`
+- `The package resource inventory does not match its contents.`
+- `The shipped item tables contain custom items. Restore a clean game baseline before using independent packages.`
+- `The staged package failed final identity and content readback.`
+
+[`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
+
+- `Independent packages can only copy unchanged template physics.`
+- `Owned physics has no unambiguous template mesh binding.`
+- `The template cloth dependency could not be verified: {problem}`
+
+[`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
+
+- `An effect type-name boundary is ambiguous.`
+- `Incompatible owned mesh {path}: {exc}`
+- `The complete effect reference layout is unverified: {path}`
+- `The complete prefab reference layout is unverified: {path}`
+- `The owned mesh has no verified target binding: {path}`
+- `The owned texture format is unverified: {path}`
+- `The renamed effect failed its structural check.`
+- `The template has an unresolved part binding: {part.stem}`
+- `Unknown model property root`
+- `Unknown model resource boundary: {path}`
+- `Unresolved item dependency: {path}`
+- `Unverified model property layout: {path}`
+
+[`cdmw/services/virtual_loader_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_cache.py)
+
+- `Private archive index failed validation.`
+- `Private resource inventory failed validation.`
+
+[`cdmw/services/virtual_loader_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_process.py)
+
+- `Virtual preparation failed ({code}).`
+
+[`cdmw/services/virtual_loader_receipts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_receipts.py)
+
+- `Ambiguous save file spelling.`
+- `Another observer is updating this session receipt. Try again.`
+- `The session receipt belongs to another attempt.`
+- `The session receipt directory contains an unknown entry.`
+- `changed-during-read`
+- `not-regular-file`
+
+[`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
+
+- `A file with the runtime name is not owned by this setup. It will not be overwritten.`
+- `A prepared virtual file changed: {relative}. Apply changes again.`
+- `Apply changes again to rebuild this profile with the current compiler. Existing item IDs will be retained.`
+- `Build the CDMW virtual runtime before preparing its setup.`
+- `Close Crimson Desert before changing its runtime setup.`
+- `Close Crimson Desert before removing its runtime.`
+- `Close Crimson Desert before starting a virtual session.`
+- `Install the reviewed diagnostic runtime before starting a trace.`
+- `Prepare a virtual profile first.`
+- `The controlled launch plan changed. Review it again.`
+- `The diagnostic launch plan changed. Review it again.`
+- `The launch plan changed. Review it again.`
+- `The mounted installation changed. Prepare the profile again.`
+- `The retained session host changed outside CDMW.`
+- `The runtime setup changed after review.`
+- `The virtual profile changed before launch. Review it again.`
+
+[`cdmw/services/virtual_loader_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_save_evidence.py)
+
+- `Capture each experiment stage in order, starting at baseline.`
+- `Choose a new capture path; existing reports are never replaced.`
+- `Choose an outcome for this stage, bounded notes and at most 32 save files.`
+- `Close the game before capturing a save experiment.`
+- `The experiment provider changed.`
+- `The save copy or prepared context changed during capture. Try again with stable inputs.`
+- `Use a separate save copy and put the report outside both input folders.`
+
+[`cdmw/services/virtual_loader_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_saves.py)
+
+- `The game save folder changed. Prepare the launch again.`
+- `The game save folder could not be found. Start the game normally and create a save first.`
+
+[`cdmw/services/virtual_loader_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_smoke.py)
+
+- `Apply a virtual profile in CDMW first.`
+- `Close Crimson Desert before running the smoke test.`
+
+[`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
+
+- `A staged snapshot file failed readback.`
+- `A virtual profile file was replaced by a directory.`
+- `Committed profile diagnostic delivery failed.`
+- `Prepared ownership does not match its identity reservations.`
+- `Prepared virtual files failed validation.`
+- `Recover the interrupted virtual profile transaction first.`
+- `Retained virtual recovery evidence changed during verification.`
+- `The virtual compilation record disagrees with the profile.`
+- `The virtual map contains a case-insensitive path collision.`
+- `The virtual package dependency graph disagrees with the profile.`
+- `Virtual ownership and saved item identities disagree. Recover their matching ledgers.`
+- `Virtual profile path escapes the installation.`
+- `Virtual profile restored and verified after journal cleanup reported: %s`
+- `Virtual recovery journal preservation failed verification.`
+- `Virtual recovery ledgers changed during verification.`
+- `Virtual recovery ownership and identity ledgers disagree.`
+- `Virtual recovery still has an active transaction journal.`
+
+[`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
+
+- `Choose a new experiment output; existing files and folders are never replaced.`
+- `Close the game before preparing a copied-save experiment.`
+- `Close the game before retaining a copied save attempt.`
+- `Copied output is retained, but its complete manifest could not be verified. Preserve it for inspection: {destination}`
+- `Copied-save members contain case aliases.`
+- `The capture identity does not match the reviewed experiment.`
+- `The copied files or prepared context changed during experiment preflight.`
+- `The copied save attempt changed during retention.`
+- `The retained attempt manifest does not match absent_saved.`
+- `The retained original recovery copy changed. Preserve it before continuing.`
+- `The retained post-attempt copied files changed.`
+- `The working copy changed after absent_saved. Do not substitute another save.`
+- `Use bounded plain paths for the copied-save experiment.`
+- `Use disposable copies outside the live save folder.`
+
+[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
+
+- `Packages conflict:`
+- `Path is not valid Unicode`
+- `Unreadable change set (`
+- `Unreadable input:`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Input read failed`
+
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+
+- `Import slot changed or protection restore failed`
+- `Readiness handshake failed`
+
+[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+
+- `Runtime handshake read failed`
+- `Runtime readiness failed; no verified Steam game acknowledged this session`
+- `Session pipe failed`
+
+CDMW 0.11.0-alpha.27

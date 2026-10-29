@@ -1,0 +1,2090 @@
+物品制作错误消息
+
+消息索引包含没有代码的错误、验证拒绝、警告及原生或辅助程序诊断。除代码外，也可搜索消息中有辨识度的片段。花括号和百分号占位符表示路径、数值或上游错误等运行时值，并非需要输入的文字。
+
+每组先列出可能的原因与处理步骤，再列出消息及负责生成它们的源文件。原因只是排查线索，不能仅凭文字确诊。实际错误如有更具体的说明，请优先遵循。同一消息可能来自不同工具。
+
+源码审计涵盖应用Python代码、功能工具，以及项目自有的Rust、C++和.NET辅助程序。不包括单元测试、开发测试框架、生成文件和随项目提供的第三方库。条目可能属于可选辅助程序，或已安装版本未使用的受保护路径。
+
+有些故障只包含运行时提供的异常、操作系统消息、服务商响应或子进程输出。所有可能的文本无法组成有限的CDMW清单。外部错误说明介绍如何识别来源，以及保留诊断所需的详情。
+
+<a id="errors-items-missing"></a>
+
+### 文件或资源缺失
+
+源文件或目录已不存在。请检查配置的路径并重新扫描。
+
+[`cdmw/domain/new_item/compilation_storage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/compilation_storage.py)
+
+- `Invalid or missing shared compilation context. Restore the matching overlay inventory.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `ItemInfo record {row.key} has a missing or ambiguous stat {selector[1:]}.`
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `{reference['owner']}/{reference['id']}: missing or incompatible exported object {reference['package']}/{reference['symbol']}.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `A socket unlock material is missing from the active item table.`
+
+[`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
+
+- `Missing behavior animation dependency.`
+- `Missing behavior prefab dependency.`
+- `Missing behavior texture dependency {path}.`
+- `Missing {table} dependency {key}.`
+
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `Underlying parts is experimental and needs in-game A/B testing. The preview does not simulate these rules; other equipment, cut volumes or missing body geometry can still hide skin or hair.`
+- `{part.prefab_path}: no exact SkinnedMeshComponent for visibility selection: {', '.join(sorted(missing))}.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `A secondary description language is unavailable in this source.`
+- `Map icon texture binding is missing or ambiguous.`
+- `Missing or ambiguous {language} localization dependency {key}.`
+- `Missing or blocked item definition dependency {key}.`
+- `Missing {table} dependency {key}.`
+
+[`cdmw/services/new_item_eye_cover.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover.py)
+
+- `{wrapper.submesh_name}: missing EyeCover source texture {source}.`
+
+[`cdmw/services/new_item_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_materials.py)
+
+- `Translucency materials were not found in the exported model: {detail}`
+- `{name}: the declared emissive texture is unavailable: {candidate}`
+- `{target}: source materials for the baked atlas are unavailable: {', '.join(missing)}`
+
+[`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
+
+- `Source folder does not exist.`
+
+[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+
+- `Mounted archive is missing or outside the game folder: {pamt}`
+- `Mounted item {key} is missing required assets: {detail}`
+- `Mounted material {path} is missing a required texture: {texture}`
+- `The underlying game ItemInfo table is unavailable. Use the original mod folder instead.`
+
+[`cdmw/services/new_item_overlay_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_overlay_preview.py)
+
+- `Installed item {item_key} is missing from the currently mounted item table.`
+
+[`cdmw/services/new_item_recipes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipes.py)
+
+- `A recipe tool or knowledge requirement is missing from the active tables.`
+
+[`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
+
+- `Loose root does not exist or is not a folder: {root}`
+- `The primary variant's exact model binding is unavailable.`
+
+[`cdmw/services/new_item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_settings.py)
+
+- `Missing extraction reward {key}.`
+- `Missing item-use action {key}.`
+- `Missing or ambiguous itemgroupinfo dependency {entry.group_key}.`
+- `Missing or blocked material item {key}.`
+- `Missing or blocked repair resource {entry.resource_item}.`
+- `Missing or blocked reward item {entry.item_key}.`
+- `Missing {table} dependency {key}.`
+
+[`cdmw/services/new_item_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shader_controls.py)
+
+- `Shader material bindings were not found: {detail}`
+
+[`cdmw/services/new_item_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_surface.py)
+
+- `Surface material bindings were not found: {detail}`
+
+[`cdmw/services/new_item_template_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_materials.py)
+
+- `{row.submesh_name}: cannot prepare {purpose}; missing texture {path}.`
+
+[`cdmw/services/new_item_template_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_model.py)
+
+- `Template material bindings were not found: {detail}`
+
+[`cdmw/services/new_item_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_translucency.py)
+
+- `{part.name}: the source base colour for the translucent atlas is unavailable.`
+
+[`cdmw/services/new_item_transparency_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_transparency_paint.py)
+
+- `The source material document is unavailable for transparency painting.`
+
+[`cdmw/services/new_item_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_variants.py)
+
+- `The selected variant's skeleton is missing or ambiguous.`
+
+[`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
+
+- `NI-MISSING-SOURCE`
+
+[`cdmw/ui/new_item/rust_ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_actions.py)
+
+- `This choice is unavailable.`
+- `This navigation key is unavailable.`
+- `This page is unavailable.`
+- `This table action is unavailable.`
+
+[`cdmw/ui/new_item/shader_controls_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/shader_controls_editor.py)
+
+- `Source material information is unavailable; shader experiments are disabled.`
+
+[`cdmw/ui/new_item/template_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_dependencies.py)
+
+- `The archive catalogue is unavailable. Refresh the archives.`
+
+[`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
+
+- `Skipping missing mod archive folders: {detail}`
+- `The icon source {source} does not exist.`
+
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `Missing PAZ file: {detail}`
+
+[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
+
+- `the member's data is missing`
+
+[`tools/new_item_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/new_item_corpus.py)
+
+- `Required corpus archive could not be read: {path}: {error}`
+- `Required game corpus is unavailable: {root}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
+
+- `Missing New Item UI option value`
+- `Missing New Item UI session`
+- `Missing New Item input`
+
+<a id="errors-items-timeout"></a>
+
+### 超时
+
+后端操作超时。请查看最后阶段，解决原因后重试。
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/capture.rs)
+
+- `UI capture mapping timed out`
+
+<a id="errors-items-cancelled"></a>
+
+### 已取消的操作
+
+操作已取消，或其所属窗口/对象已关闭。取消不代表输入损坏。请保留最后接受的工作成果，并在再次尝试前检查输出或恢复报告。
+
+[`cdmw/ui/new_item/controller_preview_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_preview_mixin.py)
+
+- `Imported model preview cancelled`
+- `Template preview cancelled`
+
+[`cdmw/ui/new_item/effect_item_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_item_source.py)
+
+- `Item effect preview cancelled`
+
+[`cdmw/ui/new_item/item_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview.py)
+
+- `Operation cancelled.`
+
+[`cdmw/ui/new_item/item_preview_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview_materials.py)
+
+- `Item preview material upgrade cancelled.`
+
+[`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
+
+- `Operation cancelled.`
+
+[`cdmw/ui/new_item/overlay_manager_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/overlay_manager_dialog.py)
+
+- `Change cancelled. The installed overlays are unchanged.`
+- `Operation finished or cancelled. Refresh to read the installed state.`
+- `Starting fresh cancelled. The saved overlay set is unchanged.`
+
+<a id="errors-items-unsupported"></a>
+
+### 不支持的操作
+
+后端不支持所请求的操作或输入。请使用受支持的方式。
+
+[`cdmw/domain/new_item/effect_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/effect_authoring.py)
+
+- `Unsupported emitter field: {key}`
+
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `Unsupported application storage descriptor.`
+- `Unsupported default-subitem discriminator.`
+- `Unsupported item behavior list length.`
+- `Unsupported item behavior record fields.`
+- `Unsupported item behavior text.`
+- `Unsupported item.behavior field.`
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `Unsupported item definition list.`
+- `Unsupported item definition record fields.`
+- `Unsupported item.definition fields.`
+- `Unsupported secondary description translations.`
+
+[`cdmw/domain/new_item/item_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_inventory.py)
+
+- `Unsupported item inventory entry type.`
+- `Unsupported item inventory list.`
+- `Unsupported item.inventory fields.`
+- `Unsupported material group fields.`
+- `Unsupported reserve slot fields.`
+
+[`cdmw/domain/new_item/item_properties.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_properties.py)
+
+- `Unsupported item property fields.`
+
+[`cdmw/domain/new_item/item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_settings.py)
+
+- `Unsupported item quantity fields.`
+- `Unsupported item quantity selector.`
+- `Unsupported item-use action list.`
+- `Unsupported quantity edit list.`
+- `Unsupported quantity edit type.`
+- `Unsupported repair entry type.`
+- `Unsupported repair entry.`
+- `Unsupported repair list.`
+
+[`cdmw/domain/new_item/item_stats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_stats.py)
+
+- `Unsupported equipment passive skill fields.`
+- `Unsupported equipment passive skill list.`
+- `Unsupported equipment passive skill type.`
+- `Unsupported item stat family.`
+- `Unsupported item stat override list.`
+- `Unsupported item stat override type.`
+- `Unsupported item stat selector fields.`
+- `Unsupported item.stats fields.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `ItemInfo record {record} has an unsupported prefix layout.`
+- `ItemInfo record {record} has an unsupported row layout.`
+- `ItemInfo record {row.key} has an unsupported stat-block layout.`
+- `Unsupported ItemInfo field; arbitrary offsets are not accepted.`
+- `Unsupported ItemInfo operation fields or kind.`
+- `Unsupported ItemInfo target or adapter.`
+
+[`cdmw/domain/new_item/iteminfo_overrides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_overrides.py)
+
+- `Unsupported declared ItemInfo operation.`
+- `Unsupported declared ItemInfo selector.`
+- `Unsupported declared ItemInfo source identity.`
+- `Unsupported declared ItemInfo target.`
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `Unsupported reference kind, ownership or lifetime.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `Map icon texture is missing or unsupported.`
+- `Unsupported UI texture registry XML.`
+- `Unsupported UI texture registry declaration.`
+
+[`cdmw/services/new_item_equipment_bonuses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_equipment_bonuses.py)
+
+- `Unsupported equipment bonus or level: {bonus.buff_key}, {bonus.parameter}`
+
+[`cdmw/services/new_item_eye_cover_overlap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover_overlap.py)
+
+- `Cannot turn off the character visibility test in this existing package safely. Export to a new mod folder for the off comparison.`
+
+[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+
+- `Unsupported metadata inside a mounted archive: {path}`
+- `Unsupported mounted archive folder: {name}. Use the original mod folder instead.`
+
+[`cdmw/services/new_item_recipe_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipe_outputs.py)
+
+- `Recipe output {reward_key} has an unsupported reward layout.`
+
+[`cdmw/services/new_item_reward_acquisition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_reward_acquisition.py)
+
+- `The selected item-producing reward consumer is unsupported or missing.`
+
+[`cdmw/services/new_item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_settings.py)
+
+- `Unsupported dependency key width.`
+- `Unsupported use-action reference width.`
+
+[`cdmw/ui/new_item/panels_template.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_template.py)
+
+- `Unsupported`
+
+[`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
+
+- `NI-UNSUPPORTED-FORMAT`
+
+[`cdmw/ui/new_item/rust_ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_actions.py)
+
+- `The {action} action is unsupported for this control.`
+- `This cell is read-only.`
+- `This number is read-only.`
+
+[`cdmw/ui/new_item/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/tab.py)
+
+- `unsupported part-prefab table layout`
+
+[`cdmw/workers/new_item_authoring_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_authoring_index.py)
+
+- `Unsupported authoring index: {kind}`
+
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `Unsupported archive compression type {detail} for {detail}`
+- `Unsupported archive encryption type for {detail}`
+
+[`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
+
+- `nested Texture elements are unsupported`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `Unsupported icon registry in {detail}: {detail}`
+- `Unsupported table directory layout.`
+
+[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
+
+- `unsupported part-prefab table layout; {detail}`
+
+[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
+
+- `That compression method is not supported`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
+
+- `Unsupported New Item image colour format`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/view.rs)
+
+- `Unsupported control {unknown}: {}`
+- `Unsupported control: {unknown}`
+
+<a id="errors-items-format"></a>
+
+### 无效或不完整的文件数据
+
+读取器发现异常的文件头、编码、布局或不完整的数据。请确认文件类型和匹配的配套文件，再尝试未经修改的原件，或使用支持的设置重新导出。仅有解析错误并不能证明游戏安装已损坏。
+
+[`cdmw/core/new_item_record.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/new_item_record.py)
+
+- `Truncated static record`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `The template's socket boundary has not been decoded.`
+- `{template.internal_name}'s stat block did not decode, so its socket items cannot be replaced.`
+- `{template.internal_name}'s stat block did not decode; stats and prices cannot be edited on this template.`
+
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `The edited visibility components did not decode identically.`
+- `{part.prefab_path}: visibility requires a complete, unambiguous component decode.`
+
+[`cdmw/services/new_item_effect_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_effect_planning.py)
+
+- `{effect_path} did not decode fully ({document.walk_note}); its look cannot be edited`
+
+[`cdmw/services/new_item_eye_cover.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover.py)
+
+- `{part_name}: cannot decode the EyeCover source texture.`
+
+[`cdmw/services/new_item_glow_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_glow_surface.py)
+
+- `{part_name}: cannot decode the base colour for Glow.`
+
+[`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
+
+- `Incomplete table pair in mod base: {path}`
+
+[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+
+- `Mounted overlay {name} has an incomplete ItemInfo table pair.`
+
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `The source item table already contains custom items: {detail}. Their records would be included in the exported tables. To create a separate mod, unmount existing item mods and read the archives again before building the plan. To combine mounted items, select Include mounted items in a new mod and rebuild. To extend a mod folder, select it with Add to existing mod. Source: {snapshot.iteminfo.payload_entry.pamt_path}`
+- `the rebuilt stat block did not parse back the way it was written`
+- `{self.template.string_key} has no decoded stat block; stats, prices and socket items cannot be edited`
+
+[`cdmw/services/new_item_prices.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_prices.py)
+
+- `Cannot remove the price contribution of undecoded perk {perk.string_key}.`
+
+[`cdmw/services/new_item_provenance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_provenance.py)
+
+- `Invalid parsed archive index digest.`
+
+[`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
+
+- `ItemInfo row {row.row_id} did not decode: {exc}`
+- `StoreInfo did not decode: {exc}`
+
+[`cdmw/services/new_item_template_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_materials.py)
+
+- `{row.submesh_name}: cannot decode material texture {item.source_texture_path}.`
+
+[`cdmw/ui/new_item/dye_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/dye_preview.py)
+
+- `This variant has no decoded dye preset.`
+
+[`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
+
+- `NI-DECODE-FAILED`
+
+[`cdmw/ui/new_item/template_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_dependencies.py)
+
+- `The archive worker returned incomplete template dependencies.`
+
+[`cdmw/ui/new_item/workflow_header.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/workflow_header.py)
+
+- `WorkflowHeader requires at least one step`
+
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `is truncated.`
+- `short read from {detail}`
+
+[`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
+
+- `the change set has trailing bytes`
+- `the change set is truncated`
+
+[`native/cdmw_item_composer/src/lz4_block.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/lz4_block.cpp)
+
+- `a match offset is truncated`
+
+[`native/cdmw_item_composer/src/overlay_archive.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_archive.cpp)
+
+- `overlay paths must be UTF-8`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `Incomplete table row directory.`
+
+[`native/cdmw_item_composer/src/pabgh_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pabgh_table.cpp)
+
+- `PABGH row table count {detail} does not fit the payload.`
+
+[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
+
+- `'ascii' codec can't decode a PAPGT name`
+- `a PAPGT header holds the directory count in one byte`
+- `a PAPGT header is twelve bytes`
+
+[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
+
+- `buffer is too short to hold the header`
+- `is not UTF-8`
+- `the reserved header is eight bytes`
+
+[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
+
+- `every texture header must be header_size bytes`
+
+[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
+
+- `Corrupt extra field`
+- `Corrupt unicode path extra field (0x7075)`
+- `Corrupt unicode path extra field (0x7075): invalid utf-8 bytes`
+- `Truncated central directory`
+- `Truncated file header`
+
+[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
+
+- `truncated request`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
+
+- `Invalid New Item image encoding`
+
+<a id="errors-items-input"></a>
+
+### 无效的值或选择
+
+必需的值、选择或关系不符合工具规则。请修正指出的字段、范围、物品或依赖项，再重新生成计划或验证报告。使用对应源数据中的标识符，不要猜测替代值。
+
+[`cdmw/domain/new_item/allocation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/allocation.py)
+
+- `no free item key in {key_range.start}..{key_range.stop - 1}`
+- `replacement digit must be one digit`
+
+[`cdmw/domain/new_item/authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+- `Animated glow cannot share a part with translucency.`
+- `Animated glow requires Plain PBR materials for imported models.`
+- `Bonuses require a valid BuffInfo key and signed parameter level.`
+- `Choose a supported reward consumer, entry and quantity range.`
+- `Each slot needs an item key and positive unlock amount; values must fit u32.`
+- `Recipe outputs require valid quantities and enhancement levels.`
+- `Template placement must be an affine transform.`
+- `Template placement must have positive scale.`
+- `Template placement needs a finite 4 by 4 matrix.`
+- `Translucency requires Plain PBR materials for imported models.`
+
+[`cdmw/domain/new_item/body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/body_visibility.py)
+
+- `Underlying skin and hair choices must be booleans.`
+
+[`cdmw/domain/new_item/compilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/compilation.py)
+
+- `Invalid independent item compiler record.`
+- `Invalid independent mod compilation record.`
+
+[`cdmw/domain/new_item/effect_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/effect_authoring.py)
+
+- `An emitter field cannot be set twice.`
+- `Colour curves require 2 to 128 RGB samples.`
+- `Curves require 2 to 128 finite samples in range.`
+- `Emitter colour must contain three values between 0 and 1.`
+- `Emitter factors must be between 0.05 and 20.`
+- `Emitter indices must be distinct and between 0 and 127.`
+- `Emitter visibility must be a boolean.`
+- `Invalid emitter order.`
+- `Invalid value for emitter field {key}.`
+- `{key} requires a whole number.`
+
+[`cdmw/domain/new_item/independent.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/independent.py)
+
+- `Invalid independent item identity.`
+- `Reserved {namespace} identity {value} is now occupied. Restore the matching profile; existing items cannot be renumbered.`
+
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `Item behavior flags require booleans.`
+- `Item behavior requires a closed nonempty fields object.`
+- `Prefab scale requires finite float32 values.`
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `Clearing a secondary description cannot select a source item.`
+- `Invalid item definition text.`
+- `Invalid secondary description language.`
+- `Item definition flags require booleans.`
+- `Item definition requires an explicit override.`
+- `Item faction validity requires a boolean.`
+
+[`cdmw/domain/new_item/item_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_inventory.py)
+
+- `Item inventory flags require booleans.`
+- `Item inventory requires an explicit override.`
+
+[`cdmw/domain/new_item/item_properties.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_properties.py)
+
+- `An item properties module must contain an explicit override.`
+- `{name} must be an integer in 0..{maximum}, or inherit the template.`
+
+[`cdmw/domain/new_item/item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_settings.py)
+
+- `{name} must be a boolean or inherit.`
+- `{name} must be an integer in {minimum}..{maximum}.`
+- `{name} requires exactly three values.`
+
+[`cdmw/domain/new_item/item_stats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_stats.py)
+
+- `Item stats require an explicit override.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `Invalid ItemInfo field selector.`
+- `Invalid ItemInfo operation identity.`
+- `Invalid ItemInfo operation owner.`
+- `Invalid ItemInfo stat selector.`
+- `ItemInfo assignments require an exact source-row digest.`
+- `ItemInfo assignments require source-based preconditions.`
+- `ItemInfo modules require at least one operation.`
+- `{operation.target}: expected {operation.expect}, found {value} in the source.`
+- `{selector}: expected {value_type} values in {minimum}..{maximum}.`
+
+[`cdmw/domain/new_item/iteminfo_overrides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_overrides.py)
+
+- `Declared ItemInfo operations require an exact source digest.`
+- `Invalid operation identity.`
+- `Invalid operation owner.`
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `An installation reference requires an exact declared package pin.`
+- `Invalid compiled package dependency graph.`
+- `Invalid or ambiguous exported object symbol.`
+- `Invalid package.links module fields.`
+- `Invalid required package pin.`
+- `{pin['owner']}: required package {pin['package']} release/content differs from its exact pin.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `A placement price is a non-negative 32-bit integer.`
+- `An English display name is required; other languages default to it.`
+- `Animated glow cannot share a part with translucency.`
+- `Animated glow requires Plain PBR materials for imported models.`
+- `Drop defaults and separate socket overrides cannot both own the same field.`
+- `Enchant level {edit.level} is negative.`
+- `Invalid layer name or visibility.`
+- `Invalid underlying-parts choice.`
+- `Inventory-use templates keep their source appearance; equipment model and effect authoring require an equipment template.`
+- `Stem {stem} cannot be used: {reason}.`
+- `Surface edits require an imported model with Plain PBR materials.`
+- `The description key must differ from the name key.`
+- `The listed item groups are ignored while the template's groups are selected.`
+- `Translucency requires Plain PBR materials for imported models.`
+- `{edit.status_key} is not a StatusInfo key.`
+- `{name} must be an integer in 0..{maximum}.`
+
+[`cdmw/domain/new_item/surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/surface.py)
+
+- `Surface colour, roughness and metallic values must be between 0 and 1.`
+
+[`cdmw/domain/new_item/translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/translucency.py)
+
+- `Select at least one material part for translucency.`
+- `Translucency thickness and extinction must be between 0 and 1.`
+- `Transparency masks must name unique selected parts.`
+
+[`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
+
+- `Blocked {table} dependency {key}.`
+
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `A visibility string is shared with an unselected field; refusing to change that field.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `Blocked {table} dependency {key}.`
+
+[`cdmw/services/new_item_dyes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_dyes.py)
+
+- `A dye mapping must use exact source and target submesh names.`
+- `Cannot keep the template dyes for {model}: the edited material for {part.name} no longer has the template's dye wiring. Select this variant under Preview > Variant, then map its dye parts or click Clear dyes.`
+- `Dye channels require three supported slot indices.`
+
+[`cdmw/services/new_item_effect_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_effect_planning.py)
+
+- `the archives have no {effect_path}, so its look cannot be edited`
+
+[`cdmw/services/new_item_effect_targets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_effect_targets.py)
+
+- `{path} cannot carry the visual effect: {exc}`
+
+[`cdmw/services/new_item_equipment_bonuses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_equipment_bonuses.py)
+
+- `Bonus enhancement levels must be unique and present in the item.`
+- `BuffInfo is blocked by the game`
+
+[`cdmw/services/new_item_eye_cover.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover.py)
+
+- `{part_name}: cannot encode the EyeCover texture.`
+
+[`cdmw/services/new_item_eye_cover_overlap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover_overlap.py)
+
+- `Cannot prepare the global character visibility test: {exc}`
+- `The global character visibility test requires the game's character render definition.`
+
+[`cdmw/services/new_item_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_materials.py)
+
+- `Invalid RGB glow DDS: {path.name}: {info.reason}`
+- `{source.name}: animated/RGB glow requires a separate material part; split this atlas before applying it.`
+
+[`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
+
+- `DMM field JSON cannot be read as ordinary mod files. For a CDMW export, import cdmw-source/cdmw-semantic.cditem instead.`
+- `Invalid or oversized field JSON manifest.`
+- `This semantic export retains required package intent. Import it through CDMW or select it in Merge; it cannot be used as an ordinary mod folder or a New Item base.`
+
+[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+
+- `Cannot read the installed archive list (meta/0.papgt). Read the archives again.`
+- `No separate mounted overlay archives were found. Items written into the shipped archives cannot be recovered by this option; use their original mod folder.`
+- `Only the current mounted result is preserved; already overwritten changes cannot be recovered automatically.`
+- `The shipped archives also contain custom items; their original assets cannot be isolated. Use the original mod folder. Item IDs: {detail}`
+
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `A socket unlock material is not an item in the active tables.`
+- `Cannot copy prefab {item.path}: {exc}`
+- `Cannot prepare equipment visibility rules: {exc}`
+- `enchant level {level} for {what} is negative`
+- `the archives have no multichangeinfo table, so the item cannot get enhancement rows of its own`
+- `{item.path} names none of the family's meshes, so it cannot be re-pathed`
+
+[`cdmw/services/new_item_provenance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_provenance.py)
+
+- `Source index cannot be read: {path}.`
+
+[`cdmw/services/new_item_recipe_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipe_outputs.py)
+
+- `A recipe output is selected more than once.`
+- `Select a supported recipe output that produces the new item.`
+
+[`cdmw/services/new_item_recipes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipes.py)
+
+- `A recipe input must name an existing item or item group.`
+- `Recipe {choice.recipe_key} cannot be authored: {detail}`
+
+[`cdmw/services/new_item_reward_acquisition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_reward_acquisition.py)
+
+- `Reward routes must identify distinct supported operations.`
+- `Reward weight must fit the stored unsigned value.`
+
+[`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
+
+- `Expected a New Item input message.`
+- `Expected a bounded integer.`
+- `Expected a finite number.`
+- `Expected bounded text without NUL characters.`
+- `Invalid numeric value: {value}`
+- `Invalid presentation JSON: {error}`
+
+[`cdmw/services/new_item_rust_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_runtime.py)
+
+- `The Rust New Item interface cannot start: {reason}.`
+
+[`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
+
+- `A combined mod from mounted items must be written to a new folder. Choose another mod name.`
+- `Cannot create a separate mod from source tables containing other custom items: {detail}. Unmount existing item mods and read the archives again before building the plan, or rebuild with Include mounted items in a new mod or Add to existing mod.`
+- `Installing a new item into the game archives requires explicit confirmation.`
+
+[`cdmw/services/new_item_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shader_controls.py)
+
+- `Parts sharing an output material must all use the same shader controls.`
+- `Shader controls affect a whole atlas material. Select all its parts or import them separately.`
+
+[`cdmw/services/new_item_shops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shops.py)
+
+- `The same shop operation is selected more than once.`
+- `The selected shop entry no longer matches the reviewed item.`
+- `The shop line keeps its unlock requirement: the buyer needs the knowledge of {name} before it sells (the shop shows "Knowledge" until then).`
+
+[`cdmw/services/new_item_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_skinning.py)
+
+- `A verified character body with compatible skin weights is required for this armour import.`
+
+[`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
+
+- `the archives have no complete {stem} table pair for the selected item-data layout`
+
+[`cdmw/services/new_item_template_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_model.py)
+
+- `Template placement requires complete independent PAC vertex records at every LOD.`
+
+[`cdmw/services/new_item_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_translucency.py)
+
+- `{part.name}: cannot prepare the source colour for translucency: {exc}`
+- `{wrapper_name}: translucent and opaque parts share one atlas. Select all of its materials for translucency or import them as separate parts.`
+
+[`cdmw/services/new_item_transparency_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_transparency_paint.py)
+
+- `The transparency painter cannot read texture {path}.`
+
+[`cdmw/services/new_item_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_variants.py)
+
+- `A variant binding can be selected only once.`
+- `Cannot copy prefab {part.prefab_path}: {exc}`
+- `Dye authoring requires a complete model material file.`
+- `No collision-free identity is available for the selected variant.`
+- `The import's skin palette differs from the selected variant's target rig.`
+- `The rigid target requires its single attachment slot; this import changes the skin binding.`
+- `The selected variant is not an exact prefab/model binding of this item.`
+- `The selected variant prefab has no exact model binding to repoint.`
+
+[`cdmw/ui/new_item/controller_task_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_task_mixin.py)
+
+- `The snapshot finished with an unexpected result.`
+
+[`cdmw/ui/new_item/controller_variant_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_variant_mixin.py)
+
+- `Select an exact variant binding from this template.`
+
+[`cdmw/ui/new_item/dye_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/dye_preview.py)
+
+- `Dye-material preview requires the resident Preview Core.`
+- `Select a model variant first.`
+
+[`cdmw/ui/new_item/effect_workspace_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_workspace_authoring.py)
+
+- `Thumbnail capture failed: the viewport rejected the request.`
+
+[`cdmw/ui/new_item/item_behavior_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_behavior_editor.py)
+
+- `Invalid behavior value, range or record structure.`
+
+[`cdmw/ui/new_item/item_preview_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview_materials.py)
+
+- `A progressive material upgrade requires a placement scene.`
+
+[`cdmw/ui/new_item/item_settings_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_settings_editor.py)
+
+- `Expected a whole number.`
+
+[`cdmw/ui/new_item/item_stats_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_stats_editor.py)
+
+- `Invalid stat or passive skill value.`
+
+[`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
+
+- `Run imported skin preflight against the selected template before Apply placement.`
+
+[`cdmw/ui/new_item/panels_model_preview_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_model_preview_mixin.py)
+
+- `The icon could not be made from that selection: {exc}`
+
+[`cdmw/ui/new_item/recipe_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/recipe_editor.py)
+
+- `Invalid recipe ingredient`
+- `Invalid recipe output`
+- `Select an output that produces the new item`
+- `Unknown knowledge requirement`
+
+[`cdmw/ui/new_item/reward_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/reward_editor.py)
+
+- `Check the reward quantity range and raw weight.`
+- `This reward entry already has a selected operation.`
+
+[`cdmw/ui/new_item/rust_ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_actions.py)
+
+- `A selection range must stay inside one tree branch.`
+- `Expected a boolean value.`
+- `Expected structured control input.`
+- `Invalid dialog bounds.`
+- `Invalid icon selection.`
+- `Invalid range parent.`
+- `Invalid splitter sizes.`
+- `The icon selection must remain inside the captured image.`
+- `The table rejected this check state.`
+- `The table rejected this edit.`
+- `This row cannot be selected.`
+- `This text cannot be edited to that value.`
+- `Unknown selection mode.`
+
+[`cdmw/ui/new_item/rust_ui_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_bridge.py)
+
+- `New Item input must run on its owning UI thread.`
+
+[`cdmw/ui/new_item/rust_ui_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_models.py)
+
+- `Invalid model row path.`
+- `The selected column is no longer present.`
+- `The selected row is no longer present.`
+
+[`cdmw/ui/new_item/rust_ui_portals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_portals.py)
+
+- `Invalid viewport layout scale.`
+- `Invalid viewport layout.`
+- `Invalid viewport occlusions.`
+- `Invalid viewport rectangle.`
+- `Invalid viewport slot.`
+
+[`cdmw/ui/new_item/rust_ui_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_tab.py)
+
+- `Invalid presentation state acknowledgement.`
+
+[`cdmw/ui/new_item/template_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_dependencies.py)
+
+- `Template textures must be prepared on a preview worker.`
+
+[`cdmw/ui/new_item/transparency_painter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/transparency_painter.py)
+
+- `Mask dimensions must match the selected target.`
+
+[`cdmw/ui/new_item/workflow_header.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/workflow_header.py)
+
+- `blocked`
+
+[`cdmw/workers/new_item_cleanup_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_cleanup_worker.py)
+
+- `Effect cleanup must name a directly owned package.`
+- `Preview cleanup must stay inside its output root.`
+
+[`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
+
+- `Cannot read archive index {pamt}; New Item needs a complete source catalogue: {error}`
+- `Independent packages cannot include a mod base.`
+
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `Invalid PAZ index {detail} for {detail}`
+
+[`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
+
+- `not a change set`
+- `the change set has an invalid {detail} mark`
+- `the change set names an invalid path`
+
+[`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
+
+- `Texture elements must be self-closing`
+- `invalid flat icon registry XML: mismatched tag`
+- `invalid flat icon registry XML: the file ends inside a tag`
+- `invalid flat icon registry XML: unclosed element`
+- `invalid flat icon registry XML: unterminated attribute value`
+
+[`native/cdmw_item_composer/src/inflate.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/inflate.cpp)
+
+- `invalid deflate stream: {detail}`
+
+[`native/cdmw_item_composer/src/itemgroupinfo.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/itemgroupinfo.cpp)
+
+- `: expected the NUL and 08 80 tag after the name`
+
+[`native/cdmw_item_composer/src/lz4_block.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/lz4_block.cpp)
+
+- `LZ4 block is invalid: {detail}`
+
+[`native/cdmw_item_composer/src/overlay_archive.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_archive.cpp)
+
+- `'I' format requires 0 <= number <= 4294967295`
+- `ushort format requires 0 <= number <= 65535`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `'I' format requires 0 <= number <= 4294967295`
+- `Both table files are required to compose {detail}.`
+
+[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
+
+- `the per-record tag prefix is not a supported part-prefab layout`
+
+[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
+
+- `ushort format requires 0 <= number <= 65535`
+
+[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
+
+- `cannot read {detail}`
+- `not a compose request`
+- `not a merge request`
+- `not an overlay request`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
+
+- `Headless New Item UI requires --new-item-ui-report`
+- `Invalid New Item UI manifest`
+- `Invalid New Item UI size`
+- `Invalid image buffer size`
+- `New Item UI requires an embedded parent HWND`
+- `New Item UI requires its session/document path`
+- `New Item session message mismatch`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/view.rs)
+
+- `This page contains controls that Create New Item cannot display. Please report the affected workflow.`
+
+<a id="errors-items-limits"></a>
+
+### 资源与格式限制
+
+输入超出大小、数量、索引或资源限制。请缩小相关选择，或按支持的部分分批导出。格式限制可能需要改用其他流程；不要移除保护检查或强行生成被截断的结果。
+
+[`cdmw/core/new_item_record.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/new_item_record.py)
+
+- `Static record list exceeds the supported bound`
+- `Static record string exceeds the supported bound`
+
+[`cdmw/domain/new_item/authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+- `The selected perks need more slots. Increase capacity or explicitly remove perks.`
+
+[`cdmw/domain/new_item/effect_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/effect_authoring.py)
+
+- `{key} minimum cannot exceed its maximum.`
+
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `Item behavior integer is outside its storage range.`
+- `Item behavior signed counter is outside its storage range.`
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `Item definition integer is outside its range.`
+
+[`cdmw/domain/new_item/item_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_inventory.py)
+
+- `Item inventory value is outside its integer range.`
+
+[`cdmw/domain/new_item/item_stats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_stats.py)
+
+- `Item stat value is outside its integer range.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `ItemInfo record {record} is missing or exceeds the adapter row limit.`
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `The active package dependency graph exceeds its package or link budget.`
+- `The package dependency inventory exceeds its budget.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `A stock count is 1 or more (0xFFFFFFFF for unlimited).`
+- `The selected perks need more slots. Increase capacity or explicitly remove perks.`
+
+[`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
+
+- `Drop socket count exceeds the declared item list.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `UI texture registry data exceeds its bound.`
+- `UI texture registry scan exceeds its bound.`
+
+[`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
+
+- `New Item manifest is too large: {manifest}`
+
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `The selected perks need more slots. Increase capacity or explicitly remove perks.`
+- `{name} is written as {value}; shipped equipment carries it between {low} and {high}. A value that far outside the game's own range has crashed the game on purchase (an item carrying AttackSpeedRate at 10,000, where the game's own rows hold 30 to 90 million, 2026-08-19). The tables read fine either way, so nothing shows until the item is bought.`
+
+[`cdmw/services/new_item_recipe_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipe_outputs.py)
+
+- `Recipe output quantity or enhancement is out of range.`
+
+[`cdmw/services/new_item_recipes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipes.py)
+
+- `Recipe quantities and enhancement levels are out of range.`
+
+[`cdmw/services/new_item_resource_copies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_resource_copies.py)
+
+- `An independent owned resource exceeds the per-file size limit.`
+- `The independent owned resources exceed the file-count limit.`
+- `The independent owned resources exceed the total size limit.`
+
+[`cdmw/services/new_item_reward_acquisition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_reward_acquisition.py)
+
+- `Reward entry, quantity or enhancement is out of range.`
+
+[`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
+
+- `Helper input exceeds its byte limit.`
+- `Presentation message exceeds its byte limit.`
+- `Presentation state exceeds its byte limit.`
+
+[`cdmw/services/new_item_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shader_controls.py)
+
+- `Material sidecar exceeds the supported size limit.`
+
+[`cdmw/ui/new_item/effect_recipe_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_recipe_panel.py)
+
+- `Effect recipe exceeds 2 MB.`
+
+[`cdmw/ui/new_item/item_settings_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_settings_editor.py)
+
+- `Integer is outside the supported range.`
+- `Integer text is too long.`
+
+[`cdmw/ui/new_item/rust_ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_actions.py)
+
+- `This number is outside the control's allowed range.`
+
+[`cdmw/ui/new_item/rust_ui_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_document.py)
+
+- `The presentation exceeds its control-tree limit.`
+
+[`cdmw/ui/new_item/rust_ui_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_models.py)
+
+- `The table has {columns} columns; the limit is {MAX_COLUMNS}.`
+
+[`cdmw/ui/new_item/template_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_dependencies.py)
+
+- `The template exceeds the bounded preview component limit.`
+- `The template exceeds the bounded preview dependency limit.`
+
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `Exceeded the maximum number of bytes that can be encrypted with ChaCha20 for this nonce.`
+- `archive entry is too large to compose`
+- `is too small to be a valid .pamt file.`
+
+[`native/cdmw_item_composer/src/lz4_block.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/lz4_block.cpp)
+
+- `LZ4 input exceeds the block size limit`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `tuple index out of range`
+
+[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
+
+- `PAPGT is too small to hold a header`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
+
+- `New Item document changed beyond its limit`
+- `New Item document exceeds its limit`
+- `New Item message exceeds its limit.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/model.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/model.rs)
+
+- `Presentation control-tree limit exceeded.`
+- `Presentation image limit exceeded.`
+
+<a id="errors-items-empty"></a>
+
+### 没有可处理的内容
+
+操作没有可用的输入、选择、匹配结果或待处理更改。请检查筛选条件与路径，加载所需数据并选择目标内容。输出为空并不能证明导出或安装成功。
+
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `An empty default subitem cannot carry a value.`
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `An empty seal target cannot carry a payload.`
+
+[`cdmw/domain/new_item/iteminfo_overrides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_overrides.py)
+
+- `Empty ItemInfo contribution.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `The {code} display name is empty; leave the language out to fall back to English.`
+
+[`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
+
+- `Empty behavior animation dependency.`
+
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `The selected equipment has no supported shrink or postfix rules to override.`
+
+[`cdmw/services/new_item_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_materials.py)
+
+- `the import owns no material wrapper with a base colour texture; nothing to route`
+
+[`cdmw/services/new_item_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_variants.py)
+
+- `The variant import contains no supported mesh geometry.`
+
+[`cdmw/ui/new_item/controller_task_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_task_mixin.py)
+
+- `The archive list is empty; scan the archives first.`
+
+[`cdmw/ui/new_item/item_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview.py)
+
+- `there is nothing to show`
+
+[`cdmw/ui/new_item/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/tab.py)
+
+- `The archive list is empty and no game folder is set. Set the game folder in the Archive Browser first, then come back.`
+
+[`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
+
+- `The archive list is empty and no package root was given.`
+
+[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
+
+- `PATHC declares more empty headers than an entry can address`
+
+[`native/cdmw_item_composer/src/storeinfo.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/storeinfo.cpp)
+
+- `stock condition data must be empty (legacy) or eight bytes (current)`
+
+<a id="errors-items-conflict"></a>
+
+### 已存在或冲突的输出
+
+目标已存在，或与其他包或操作冲突。请先检查，再选择独立的输出名称或使用工具明确提供的替换流程。不要为了消除警告而删除未知文件或合并相互覆盖的模组。
+
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `Duplicate currency unit.`
+- `Duplicate item behavior group.`
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `Duplicate item definition entry.`
+
+[`cdmw/domain/new_item/item_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_inventory.py)
+
+- `Duplicate item inventory entry.`
+
+[`cdmw/domain/new_item/item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_settings.py)
+
+- `Duplicate item quantity edit.`
+- `Duplicate item-use action.`
+
+[`cdmw/domain/new_item/item_stats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_stats.py)
+
+- `Duplicate equipment passive skill.`
+- `Duplicate item stat override.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `Duplicate ItemInfo operation: {operation.label}.`
+
+[`cdmw/domain/new_item/iteminfo_overrides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_overrides.py)
+
+- `Duplicate ItemInfo operation identity.`
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `Invalid or duplicate installation reference.`
+- `Invalid, self-referencing or duplicate required package pin.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `An item named {name} already exists.`
+- `Localisation key {value} already exists.`
+- `a model family with that stem already exists`
+
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `This item changes shared equipment descriptors. To combine several custom items, use the previous exported mod as the base; independently exported copies of these descriptors can overwrite each other's rules.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `Map icon registry has conflicting filename attributes.`
+
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `{path} already exists in the archives; a new item must not overwrite it`
+
+[`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
+
+- `Duplicate message field: {key}`
+
+[`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
+
+- `A mod folder or ZIP already exists for {root.name}. Choose another mod name or add to the existing mod.`
+
+[`cdmw/ui/new_item/item_definition_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_definition_editor.py)
+
+- `Invalid definition value, range or duplicate entry.`
+
+[`cdmw/ui/new_item/item_inventory_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_inventory_editor.py)
+
+- `Invalid inventory value or duplicate entry.`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `Duplicate primary keys in an overlay table.`
+- `Overlay conflict in {detail}; overlapping file edits cannot be separated safely.`
+
+<a id="errors-items-stale"></a>
+
+### 已变更或过期的状态
+
+来源、选择、修订或结果不再与当前操作匹配。请从当前来源刷新，并重新选择或验证。保留已接受的工作；旧响应可能被有意忽略，以免覆盖更新的编辑。
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `Inventory routing requires its complete source-generation array.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `{operation.target}: compiled source changed.`
+- `{operation.target}: the source row changed.`
+
+[`cdmw/domain/new_item/iteminfo_overrides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_overrides.py)
+
+- `The compiled declared ItemInfo source changed.`
+- `The declared ItemInfo source row changed.`
+- `The declared ItemInfo source value changed.`
+
+[`cdmw/services/new_item_acquisition_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_acquisition_index.py)
+
+- `The active game generation has no complete {name} table.`
+
+[`cdmw/services/new_item_dyes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_dyes.py)
+
+- `The active game generation has no complete dye table.`
+
+[`cdmw/services/new_item_equipment_bonuses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_equipment_bonuses.py)
+
+- `The active game generation has no complete BuffInfo table.`
+
+[`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
+
+- `Incompatible mod base {folder}: {'legacy' if current else 'current'} item tables cannot extend the active {'current' if current else 'legacy'} generation. Rebuild the affected items; the folder is preserved. Items: {', '.join(affected) or 'see the base ItemInfo table'}. Paths: {', '.join(rejected)}`
+- `This mod's source data changed. Use Check mods for game updates and review or rebuild it before adding items. Changed files: {detail}`
+
+[`cdmw/services/new_item_provenance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_provenance.py)
+
+- `Source changed during validation: {path}. Build the plan again.`
+- `Source changed while reading: {entry.path}.`
+- `Source changed while reading: {path}.`
+- `Source changed: {path}. Read the archives and build the plan again.`
+- `Source changed: {source.entry.path}. Build the plan again.`
+- `Source index changed since parsing: {path}. Read the archives again.`
+- `Source index has conflicting parsed revisions: {path}.`
+
+[`cdmw/ui/new_item/controller_model_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_model_mixin.py)
+
+- `The Mesh Editor revision could not be captured safely.`
+
+[`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
+
+- `The Mesh Editor revision could not be captured safely.`
+
+[`cdmw/ui/new_item/rust_ui_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_bridge.py)
+
+- `Duplicate or out-of-order presentation input.`
+
+[`cdmw/ui/new_item/template_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_dependencies.py)
+
+- `The template archive source changed. Refresh the archives.`
+
+[`tools/new_item_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/new_item_corpus.py)
+
+- `Required {generation} corpus table {stem} is unavailable in {root}`
+
+<a id="errors-items-integrity"></a>
+
+### 完整性与身份检查
+
+字节、哈希、签名或来源身份与预期输入或输出不匹配。请保留原件和失败报告，恢复匹配的配套文件，并停止反复写入。不要修改清单或操作凭据来掩盖差异。
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `{identity}: missing required package {provider}; select its exact release in the same deployment.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `Equipment compatibility hash has no source definition.`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `repeated texture checksums`
+
+[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
+
+- `PAPGT checksum does not match its body`
+
+<a id="errors-items-recovery"></a>
+
+### 安全与恢复拒绝
+
+操作无法证明写入、回滚或恢复是安全的。请保留备份和操作凭据，检查恢复报告，并按文档对该具体目标执行恢复流程。不要绕过确认或删除恢复资料。
+
+[`cdmw/ui/new_item/panels_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_output.py)
+
+- `Nothing to move: no archive file differs from the oldest backup of it, so the shipped archives carry no installed item.`
+
+<a id="errors-items-gpu"></a>
+
+### 图形与渲染故障
+
+渲染器无法创建或使用设备、表面、着色器或纹理资源。请保留已接受的工作，检查报告的图形后端和支持的驱动程序，再重新打开预览。若设备丢失或崩溃反复发生，请附上原生日志报告；空白预览不代表资源为空。
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/capture.rs)
+
+- `New Item UI GPU validation failed: {error}`
+
+<a id="errors-items-configuration"></a>
+
+### 设置、架构与版本
+
+设置、文档架构或协议与此构建的要求不符。请使用匹配的应用和辅助程序版本，检查指出的设置，并以支持的格式重新打开或导出。修改前先保留原配置。
+
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `Unsupported item behavior settings type.`
+
+[`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
+
+- `Unsupported item definition settings type.`
+
+[`cdmw/domain/new_item/item_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_inventory.py)
+
+- `Unsupported item inventory settings type.`
+
+[`cdmw/domain/new_item/item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_settings.py)
+
+- `Item settings require an explicit override.`
+- `Unsupported item settings fields.`
+- `Unsupported item settings type or version.`
+
+[`cdmw/domain/new_item/item_stats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_stats.py)
+
+- `Unsupported item stat settings type.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `A quantity cannot be edited through both legacy and full-width settings.`
+- `Stack count cannot be edited through both legacy and inventory settings.`
+
+[`cdmw/domain/new_item/surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/surface.py)
+
+- `Invalid surface settings.`
+- `Surface settings must name unique material parts.`
+
+[`cdmw/domain/new_item/translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/translucency.py)
+
+- `Parts sharing one material cannot use different surface settings. Keep them as separate materials.`
+- `Parts sharing one material cannot use different translucency settings. Keep them as separate materials.`
+- `Translucency settings must name unique selected parts.`
+- `Translucent surface settings must name unique selected parts.`
+
+[`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
+
+- `Unsupported New Item presentation protocol.`
+
+[`cdmw/services/new_item_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_surface.py)
+
+- `Parts sharing one material need the same surface settings.`
+
+[`cdmw/ui/new_item/rust_ui_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_document.py)
+
+- `Editable text exceeds the protocol limit.`
+
+<a id="errors-items-write"></a>
+
+### 输出与发布失败
+
+写入、验证或发布输出失败。请检查目标、可用空间、权限及完整报告。暂存文件不一定是已完成的输出；重试、替换或安装前请核实最终路径。
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `ItemInfo record {record}: a write changed unassigned data.`
+
+[`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
+
+- `Direct archive installation is no longer available. Use Install as an overlay or write a mod folder.`
+
+[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
+
+- `cannot write {detail}`
+
+<a id="errors-items-internal"></a>
+
+### 意外或转发的故障
+
+组件已停止，或转发了具体原因位于附带详情中的错误。请记录操作、完整消息、应用或辅助程序版本以及可复现的输入。重新打开最后接受的工作成果；遇到反复故障应报告，而不是强行执行。
+
+[`cdmw/core/new_item_record.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/new_item_record.py)
+
+- `Unproven static record boundary`
+
+[`cdmw/domain/new_item/allocation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/allocation.py)
+
+- `both the template stem and the new stem are needed`
+- `item key {candidate} is already used`
+- `item keys are positive`
+- `item keys fit a u32`
+- `no free stem of the shape {head}{replacement_digit}...{tail}`
+- `template stem {stem} has no digit run to vary`
+- `the new stem equals the template stem`
+- `{stem} is not part of the {template} family`
+
+[`cdmw/domain/new_item/authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+- `At most eight socket slots fit the supported row.`
+- `Choose a supported variant material route.`
+- `Choose each enhancement level at most once.`
+- `Choose each valid source recipe once.`
+- `Dye assignments need exact names and three supported slot indices.`
+- `Recipe inputs need a supported item or group and a positive quantity.`
+- `Variant glow needs three color components and a supported intensity.`
+- `warning`
+
+[`cdmw/domain/new_item/effect_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/effect_authoring.py)
+
+- `An effect supports at most 128 emitter slots.`
+- `Choose a relative DDS archive path.`
+
+[`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
+
+- `ItemInfo record {record}: an assigned value failed round-trip validation.`
+- `The ItemInfo operation budget is exhausted.`
+- `{operation.target}: compiled layout changed.`
+
+[`cdmw/domain/new_item/iteminfo_overrides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_overrides.py)
+
+- `A composed ItemInfo assignment failed validation.`
+- `The ItemInfo operation budget is exhausted.`
+
+[`cdmw/domain/new_item/mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/mod_package.py)
+
+- `This mod has no single legacy item recipe.`
+
+[`cdmw/domain/new_item/package_links.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/package_links.py)
+
+- `A package permits only one package.links module.`
+- `Ambiguous package provider {identity}.`
+- `Forbidden package dependency cycle: {detail}`
+- `Only the owned legacy item can be exported with installation lifetime.`
+- `The compiled package dependency graph disagrees with retained identity bindings.`
+- `{identity}/{symbol}: exported item has no verified identity binding.`
+
+[`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+- `A generated icon on the template's model will look like the template's icon; that is allowed, but check it is what you want.`
+- `A look edits the cloned effect's named colours, brightness, particle scale, spawn counts and lifetimes in place; which of them the game honours is unproven until the first in-game look.`
+- `A stem was given but the item keeps the template's model and icon, so it is not used.`
+- `Adding a stock entry is not available in this build; swap an existing entry instead.`
+- ``An effect is named `<stem>.<kind>.effect`, with a shipped level, action, gimmick, system or sequencer reference.``
+- `An item supports at most 16 effect layers.`
+- `At most {MAX_SOCKET_ITEMS} socket items fit the row.`
+- `Choose a store.`
+- `Choose a template item.`
+- `Choose which stock entry the new item replaces.`
+- `Cloned enhancement rows are unproven in game; sharing the template's rows is the verified form.`
+- `Give the item an internal name.`
+- `Internal names are ASCII letters, digits and underscores, starting with a letter, at most 64 characters.`
+- `Item key {spec.item_key} is already used.`
+- `Item keys are positive 32-bit integers.`
+- `Item {edit.item_key} is priced twice.`
+- `Item {template.key} is not in the table.`
+- `Level {edit.level} of {template.internal_name} has no buy price in item {edit.item_key}.`
+- `Level {edit.level} of {template.internal_name} has no {edit.status_key} entry; adding stats needs the stat-block rebuild, which this build does not have.`
+- `Level {edit.level} prices item {edit.item_key} twice.`
+- `Level {edit.level} sets stat {edit.status_key} twice.`
+- `Localisation keys are short ASCII identifiers.`
+- `Max stack count is a positive 32-bit integer.`
+- `Model stems are lowercase letters, digits and underscores, at most 64 characters, no path separators.`
+- `No shipped effect is named {stem}.`
+- `No shipped item carries more than {MAX_SHIPPED_SOCKET_ITEMS} socket items; more is unproven in game.`
+- `No shop placement: the item will exist but nothing in the game hands it out.`
+- `No shop price is set. Add one before placing the item in a shop.`
+- `Not Abyss Gear socket items (nothing shipped embeds them): {', '.join((str(k) for k in odd))}.`
+- `Not item keys: {', '.join((str(k) for k in unknown))}.`
+- `Prices are unsigned 32-bit; {edit.price} is not.`
+- `Socket items are positive 32-bit item keys.`
+- `Stat values are signed 32-bit; {edit.value} is not.`
+- `StoreInfo entries carry no price of their own; the shop prices the item from its buy-price list, so this price is not written.`
+- `The clone needs its own internal name.`
+- `The effect look's colour is three components between 0 and 1.`
+- `The effect look's {name} is a factor between 0.05 and 20 (1 = as shipped).`
+- `The effect position is three metre-scale numbers within 5 of the item's origin.`
+- `The effect rotation is three Euler degrees about the item's axes (x, then y, then z), each within 180.`
+- `The effect scale is a factor between 0.01 and 10.`
+- `The game derives this key from the item key; a different key is carried in the row but the name stays blank in game. Leave it unset to allocate the derived one.`
+- `The item enhances through the template's own transition rows, which name the template.`
+- `The new model family needs its own stem.`
+- `The snapshot describes a different template than the spec names.`
+- `The template has a description; the clone needs a description key too (leave both keys unset to allocate them together).`
+- `The visual effect is grafted into every compatible prefab the item owns as an EffectComponent. Compatibility is checked structurally; verify the final placement and fit in game.`
+- `There is no store named {store}.`
+- `Unknown item group key(s): {', '.join((str(k) for k in unknown))}.`
+- `{code} is not one of the shipped language tables.`
+- `{store} does not stock {placement.old_item_name}.`
+- `{template.internal_name} has no equip type; only equipment can be cloned into a new item.`
+- `{template.internal_name} has no price in item {edit.item_key}.`
+- `{template.internal_name} owns no prefab stems to clone (all of its parts are borrowed).`
+
+[`cdmw/domain/new_item/surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/surface.py)
+
+- `Surface colour needs three RGB channels.`
+
+[`cdmw/domain/new_item/translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/translucency.py)
+
+- `Parts sharing one material need the same transparency mask. Import them separately to paint each part.`
+
+[`cdmw/services/new_item_acquisition_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_acquisition_index.py)
+
+- `Static table round trip failed`
+
+[`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
+
+- `Behavior prefab has no qualified PAPPT binding.`
+- `Unqualified behavior StringInfo reference.`
+
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `Experimental visibility: {part.prefab_path}, {obj.name} has {'an unknown shrink tag ' + repr(old) if old else 'no explicit shrink tag'}; its geometry-cut rule is unchanged. Only applicable whole-part hide rules can be adjusted.`
+- `Generated variant {stem} matches an existing hide suffix; choose another item name.`
+- `No isolated equipment visibility identity is available for {part.prefab_path}.`
+- `No unused {len(source_tag)}-byte visibility tag is available for {source_tag}.`
+- `Whole-part skin/hair hiding is shared by all mesh bindings in a prefab. Those choices are combined for that prefab.`
+- `{part.prefab_path}: component {obj.name} has ambiguous mesh bindings.`
+- `{part.prefab_path}: component {obj.name} has ambiguous shrink tags.`
+
+[`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
+
+- `A numeric localization reference disagrees with its text key.`
+- `Choose a source item with an independent numeric secondary description.`
+- `Equipment slot or index has no source definition.`
+- `Map icon has no qualified StringInfo binding.`
+
+[`cdmw/services/new_item_dyes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_dyes.py)
+
+- `A renamed imported dye part needs an explicit RGB mask for its UV layout.`
+- `A target submesh has more than one dye assignment.`
+- `Dye mask changed while reading: {path}.`
+- `Dye mask changed: {path}. Refresh the preview and build the plan again.`
+- `Template dyes were omitted for {old_model}: the imported materials do not support the template dye setup. Add explicit dye mappings to enable dyes.`
+- `The new model's dye identity collides with an existing record.`
+- `This variant has no shipped dye preset to copy.`
+
+[`cdmw/services/new_item_effect_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_effect_planning.py)
+
+- `The chosen look edits nothing this effect carries (no colour, brightness, scale, spawn count or lifetime member); the clone draws as shipped.`
+- `The effect names {emitter_path}, which the archives do not have; the clone keeps naming the shipped emitter.`
+- `Visual effect layers are grafted into owned prefabs; verify their combined placement and appearance in game.`
+- `{effect_path}: the emitter recipe could not be compiled: {exc}`
+- `{new_path}: effect layer {layer.name or layer.stem} could not be grafted: {exc}`
+
+[`cdmw/services/new_item_equipment_bonuses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_equipment_bonuses.py)
+
+- `A bonus may occur only once per enhancement level.`
+- `BuffInfo round trip failed`
+
+[`cdmw/services/new_item_eye_cover_overlap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover_overlap.py)
+
+- `Global character visibility test: affects every material using transparent surface blending, including character eyes. Render order and lighting remain unverified; test in game. Remove this test mod for the stock comparison.`
+- `The base mod already includes the global character visibility test. Use a base without that test for an off comparison.`
+
+[`cdmw/services/new_item_glow_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_glow_surface.py)
+
+- `{part_name}: could not encode the base colour for Glow.`
+
+[`cdmw/services/new_item_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_materials.py)
+
+- `Enable Plain PBR materials to export animated or RGB glow.`
+- `Enable Plain PBR materials to export translucency.`
+- `Experimental SkinnedMeshTranslucent: thickness and extinction control absorption. Viewport transmission is approximate; game refraction and lighting may differ.`
+- `Painted transparency needs separate material textures. Import these atlas parts separately before painting.`
+- `The DDS encoder produced no RGB glow map for {path.name}.`
+- `plain-PBR route: {exc}`
+- `the DDS encoder produced nothing for the factor-only _sp`
+- `the DDS encoder produced nothing for the solid glow map`
+- `the DDS encoder produced nothing for {png.name}`
+- `the import carries {len(xml_keys)} .pac_xml sidecar(s), not one`
+- `{source.name}: emissive atlas could not be preserved: {'; '.join(report.errors)}`
+- `{source.name}: source {source.alpha_mode}{detail} opacity is retained in the base DDS, but the plain-PBR game shader has no verified mapping for this alpha mode; the exported material does not support the source transparency behavior.`
+- `{source.name}: the source is double-sided; the plain-PBR export has no verified two-sided game shader mapping.`
+- `{source_name}: RGB glow needs a source glow texture.`
+- `{source_name}: translucent emission keeps the emissive map, colour and strength, but the game's translucent shader does not draw glow.`
+- `{wrapper.submesh_name}: no source metallic/roughness map is known, so the Builder's mask stands in as _sp; its roughness was clamped towards matte.`
+- `{wrapper.submesh_name}: the import gave it no base colour texture, so its material is left as the Builder wrote it.`
+- `{wrapper.submesh_name}: the template's material glows and your model brought no emissive map, so the glow is off. Choose the parts that glow on the Model step if you want it.`
+
+[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+
+- `Mounted file is not in the current archive catalogue: {path}. Read the archives again.`
+- `Mounted overlay file is hidden by a shipped archive: {path}. Review the mount order first.`
+- `Mounted overlay {name} contains no readable files.`
+- `Mounted overlay {name} refers to an archive outside its folder.`
+- `Mounted overlays already conflict: {label} (item {key}) from {name} is hidden or overwritten by another table. Merge the original mod folders to resolve this first.`
+- `Mounted texture registration is ambiguous or does not match its DDS: {path}`
+- `No added items were found in the active mounted tables. Read the archives again or use a separate mod.`
+- `The mounted textures have no readable meta/0.pathc registry. Use the original mod folder.`
+
+[`cdmw/services/new_item_overlay_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_overlay_preview.py)
+
+- `Installed item {item_key} has no previewable model.`
+- `This overlay is no longer mounted. Refresh Installed overlays.`
+
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `No icon registry ({ICON_REGISTRY_PATH}) in the archives; the generated icon will not draw until it is registered there.`
+- `No texture registry (meta/0.pathc) was found beside the archives; the new textures will not draw when installed directly until it is rebuilt.`
+- `The item has {len(own)} enhancement row(s) of its own; cloned rows are unproven in game.`
+- `The row carries {len(added_stats)} stat(s) the template lacks ({', '.join(names)}); the game reads the stat block as a list, so it should take them, but a rebuilt list is unproven in game until the first check.`
+- `The row carries {len(levels) - len(row.enchant_levels)} enchant level(s) the template lacks; a rebuilt ladder is unproven in game.`
+- `The row carries {len(slots)} socket slots; no shipped item carries more than {MAX_SHIPPED_SOCKET_SLOTS}, so a list that long is unproven in game.`
+- `The row carries {len(sockets)} socket items; no shipped item carries more than 4, so that many is unproven in game.`
+- `The template has no {role} at {item.path}; the clone goes without one.`
+- `The {language} table has no localization for perk {source.string_key}: {old_key}`
+- `a generated icon needs the spec's stem to be allocated`
+- `enchant level {level} for {what} skips level {len(levels)}; levels are added one at a time`
+- `icon registry: {exc}`
+- `texture registry: {exc}`
+- `texture {request.path}: {exc}`
+- `the built icon is named {self.icon.icon_string}, the plan needs {self.icon_string}`
+- `the imported build carries no rebuilt mesh data`
+- `the spec asks for a generated icon but no icon was built`
+- `the spec imports a model but no build was given`
+- `the spec needs a stem and none is allocated`
+- `the spec's {name} is not allocated`
+- `the template has no enchant level to copy for {what}`
+- `the {language} table has no entry {template.desc_key} for the template's description`
+- `the {language} table has no entry {template.name_key} for the template's name`
+- `{len(unshipped)} of the chosen perks are carried by no shipped item ({', '.join(labels[:4])}{', ...' if len(labels) > 4 else ''}); whether an equipment row may hold them is unproven in game.`
+- `{part.prefab_path} names no mesh to re-path to the imported model`
+- `{path} is added twice`
+- `{self.template.string_key} has no enhancement rows of its own to clone; the item shares whatever its template lists.`
+- `{self.template.string_key} has no icon file to shape the new one after`
+- `{self.template.string_key} owns no part-prefab records to clone`
+- `{self.template.string_key}'s family has no .pac to replace`
+- `{template.string_key} has no name key to copy the category from`
+
+[`cdmw/services/new_item_provenance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_provenance.py)
+
+- `Archive catalogue omits an original index witness. Read the archives again.`
+- `Source index no longer matches its catalogue: {path}. Read the archives again.`
+
+[`cdmw/services/new_item_recipes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipes.py)
+
+- `A recipe can be customized only once.`
+- `The ItemInfo recipe-list boundary is ambiguous.`
+- `The declared recipe references disagree with their source.`
+- `This template has no proven recipe-list boundary for new connections.`
+
+[`cdmw/services/new_item_resource_copies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_resource_copies.py)
+
+- `Ambiguous private texture source binding.`
+- `Texture {source} retains its source binding: {exc}`
+
+[`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
+
+- `Unknown presentation action.`
+
+[`cdmw/services/new_item_rust_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_runtime.py)
+
+- `The installed Rust helper does not contain the New Item interface. Rebuild the native helpers before opening this tool.`
+
+[`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
+
+- `Choose a new output folder outside the game installation for the combined mod.`
+- `The archive mutation service is not available in this window.`
+- `The plan changes nothing.`
+- `The plan names no archive to install into.`
+- `Unknown loose-mod manager profile {manager}; one of {', '.join(LOOSE_EXPORT_PROFILES)}`
+- `the spec asks for a generated icon; give an icon or an image to build one from`
+- `{GAME_EXECUTABLE} is running; close the game before installing, its archives are open.`
+- `{snapshot.row(spec.template_key).string_key} has no icon file to shape the new one after`
+
+[`cdmw/services/new_item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_settings.py)
+
+- `A material has no GimmickInfo dependency.`
+- `A reserve slot has no ReserveSlotInfo dependency.`
+- `An equipment passive has no SkillInfo dependency.`
+- `An item stat has no StatusInfo dependency.`
+- `The extraction reward did not round-trip.`
+- `Unqualified item-use action identity.`
+- `{table} has an unqualified row identity.`
+
+[`cdmw/services/new_item_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shader_controls.py)
+
+- `Painted transparency needs separate material textures. Import these atlas parts separately before painting.`
+- `Parts sharing an atlas material need the same shader controls.`
+- `Parts sharing an output material need the same shader controls.`
+
+[`cdmw/services/new_item_shops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shops.py)
+
+- `StoreInfo entries carry no price of their own; the shop prices the item from its buy-price list, so the placement price was not written. Use a buy-price edit.`
+- `There is no store named {placement.store_name}`
+- `there is no item named {placement.old_item_name}`
+
+[`cdmw/services/new_item_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_skinning.py)
+
+- `No verified character body is available for this target skeleton.`
+- `Turn off Template cloth / physics for five or six skeletal influences, or explicitly reduce to four and review loss.`
+
+[`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
+
+- `item {item_key} is not in ItemInfo`
+- `no archive entries were given`
+- `the archives have no English localisation table`
+- `the archives have no entry {path}`
+- `the archives have no {PAPPT_PATH}`
+- `there is no localisation table for {language}`
+- `there is no store named {name}`
+- `{entry.path} is not where the workbench last saw it ({moved}). The game's archives have been rewritten since they were read -- a mod manager mounting or unmounting them will do that -- so read the archives again before building.`
+
+[`cdmw/services/new_item_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_surface.py)
+
+- `{wrapper.submesh_name}: surface editing needs the owned {role} texture.`
+- `{wrapper.submesh_name}: surface texture binding is ambiguous.`
+
+[`cdmw/services/new_item_template_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_materials.py)
+
+- `Ambiguous layered material binding: {row.submesh_name}`
+- `{material}: could not encode the {role} texture.`
+- `{row.submesh_name}: the layered material could not produce a base colour texture.`
+- `{row.submesh_name}: the layered surface maps could not be prepared; check the material's detail masks.`
+
+[`cdmw/services/new_item_template_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_model.py)
+
+- `The template has no editable model.`
+- `{row.submesh_name}: RGB glow needs a source glow texture.`
+
+[`cdmw/services/new_item_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_translucency.py)
+
+- `Enable Plain PBR materials to export translucency.`
+- `the import carries {len(xml_keys)} .pac_xml sidecar(s), not one`
+- `{name}: the DDS encoder produced nothing for the translucent base colour.`
+- `{source.name}: translucent colour atlas could not be preserved: {'; '.join(report.errors)}`
+
+[`cdmw/services/new_item_transparency_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_transparency_paint.py)
+
+- `Apply the placement before painting this imported model's transparency.`
+- `Enable Plain PBR materials to export translucency.`
+- `Enable transparency on this part before painting its mask.`
+- `Painted transparency needs separate material textures. Import these atlas parts separately before painting.`
+- `This part uses several surface maps. Import it as separate materials before painting.`
+- `This part uses several texture layouts. Import it as separate materials to paint each texture.`
+- `This part uses several transparency maps. Import it as separate materials before painting.`
+
+[`cdmw/services/new_item_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_variants.py)
+
+- `Apply the imported model for {appearance.model_path} before planning.`
+- `No applied model for {old}`
+- `The imported skin weights reference bones outside the target palette.`
+- `Turn off Template cloth / physics to transfer this armour's weights from the character body.`
+
+[`cdmw/ui/new_item/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
+
+- `Apply the imported placement for {state.appearance.model_path} in step 3.`
+- `{self.model_import.label} is imported but its placement is not applied yet: step 3, Apply the placement.`
+
+[`cdmw/ui/new_item/controller_model_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_model_mixin.py)
+
+- `Mesh Editor changes could not be used: {message}`
+- `Skin weights could not be prepared: {message}`
+- `The model could not be read: {message}`
+- `The model or material changed. Close this painter and reopen it for the current part.`
+- `The placement could not be built: {message}`
+- `The shader changed while painting.`
+- `Unknown transparency mode.`
+- `Unknown transparency painting target.`
+
+[`cdmw/ui/new_item/controller_variant_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_variant_mixin.py)
+
+- `This template has no model variant to dye.`
+
+[`cdmw/ui/new_item/dye_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/dye_preview.py)
+
+- `Apply this variant's model before previewing its dye material.`
+- `Customize this variant's dye assignments first.`
+- `The authored dye material could not be rendered; the existing viewport remains available.`
+
+[`cdmw/ui/new_item/effect_item_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_item_source.py)
+
+- `{exc} Return to Model & Placement > Appearance and restore shader controls for the affected part.`
+
+[`cdmw/ui/new_item/effect_recipe_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_recipe_panel.py)
+
+- `Keep up to 64 saved recipes and 8 MB of recipe data in the local library.`
+
+[`cdmw/ui/new_item/effect_workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_workspace.py)
+
+- `Effect metadata could not be indexed: {message}`
+- `Effects could not be loaded: {message}`
+- `{reason} Apply these numeric placement values without a visual review?`
+
+[`cdmw/ui/new_item/effect_workspace_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_workspace_authoring.py)
+
+- `Thumbnail capture failed: {message}`
+
+[`cdmw/ui/new_item/item_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview.py)
+
+- `Fast textures remain visible; full textures failed to load: {failure}`
+- `The material preview ended without a package.`
+- `The resident viewport is not available here.`
+- `The resident viewport is not available here. ({self._host_error})`
+- `new_item_direct_texture_tier_failed; continuing with full quality`
+
+[`cdmw/ui/new_item/item_preview_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview_materials.py)
+
+- `The progressive geometry package is not workspace-owned.`
+- `The progressive geometry package is outside this preview workspace.`
+
+[`cdmw/ui/new_item/mod_merge_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/mod_merge_dialog.py)
+
+- `Wait for the current operation to finish, then try again.`
+
+[`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
+
+- `Imported weights belong to another template variant; import against this variant again.`
+
+[`cdmw/ui/new_item/overlay_manager_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/overlay_manager_dialog.py)
+
+- `Wait for the current operation to finish, then refresh.`
+
+[`cdmw/ui/new_item/panels_model_preview_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_model_preview_mixin.py)
+
+- `the icon could not be written to {target}`
+
+[`cdmw/ui/new_item/panels_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_output.py)
+
+- `Overlay installation failed: {message}`
+- `The mod was created, but its folder could not be opened: {root}`
+
+[`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
+
+- `Copy error report`
+- `NI-ACCESS-DENIED`
+- `NI-READ-FAILED`
+
+[`cdmw/ui/new_item/rust_ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_actions.py)
+
+- `Editable text is not paged.`
+- `The text does not satisfy this field's validator.`
+- `This cell has no editable check state.`
+- `This column has an automatic width.`
+- `This control does not accept text edits.`
+- `This link is not part of the current control.`
+- `This row is disabled.`
+- `This table does not support sorting.`
+- `This table has no context menu.`
+
+[`cdmw/ui/new_item/rust_ui_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_bridge.py)
+
+- `Complete the active dialog before editing the item.`
+- `Complete the file or colour dialog before editing the item.`
+- `The New Item presentation session has ended.`
+
+[`cdmw/ui/new_item/rust_ui_registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_registry.py)
+
+- `This control changed; review its current value and try again.`
+- `This control is currently disabled.`
+- `This control is no longer available.`
+
+[`cdmw/ui/new_item/rust_ui_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_tab.py)
+
+- `The Rust interface could not prepare this page: {error}`
+- `The Rust interface could not start: {self._process.errorString()}`
+- `The Rust interface did not finish starting within 30 seconds.`
+- `The Rust interface is not consuming state updates.`
+- `The Rust interface reported a different session.`
+- `The Rust interface stopped acknowledging updates. Use Retry to reopen the same workspace.`
+- `Unknown Rust presentation message.`
+
+[`cdmw/ui/new_item/state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/state.py)
+
+- `Choose a template item first.`
+
+[`cdmw/ui/new_item/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/tab.py)
+
+- `Another mesh was opened while this model was being prepared.`
+- `Archive read failed: {message}`
+- `Effect indexing failed: {message}`
+- `Enter an archive folder number from 0036 to 9999, or leave it blank for Auto.`
+- `No deferred page {index}`
+- `The archive mutation service is not available in this window.`
+- `The archives could not be read for a new item. {message}`
+
+[`cdmw/ui/new_item/template_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_cache.py)
+
+- `Template textures could not be prepared: {getattr(attempt, 'fallback_reason', 'native preview failed')}`
+
+[`cdmw/ui/new_item/template_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_dependencies.py)
+
+- `The archive catalogue changed. Refresh the archives.`
+
+[`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
+
+- `Choose either mounted items or an existing mod folder as the base.`
+- `No image in {source} matched the new item closely enough; pick a file instead.`
+- `No package tables (0.pamt) were found under {root}.`
+- `The archive mutation service is not available in this window.`
+
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `Archive patching does not support compression type {detail} yet.`
+- `ChaCha20 decryption validation failed for {detail}`
+- `ChaCha20 keys for non-ASCII file names follow Python's Unicode case folding`
+- `DDS entries are not composed`
+- `a path outside the indexed set was looked up: {detail}`
+- `could not open {detail}`
+- `encrypted DDS entries are not composed`
+- `partial PAR containers are not composed`
+- `the mount list names a directory twice`
+
+[`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
+
+- `the change set names {detail} twice`
+
+[`native/cdmw_item_composer/src/composer_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/composer_internal.hpp)
+
+- `Overlay conflict in {detail}; both installs change the same record.`
+
+[`native/cdmw_item_composer/src/composition.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/composition.cpp)
+
+- `no free archive directory name is left under the package root`
+- `the game has no mount list`
+
+[`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
+
+- `icon registry: {detail}`
+
+[`native/cdmw_item_composer/src/itemgroupinfo.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/itemgroupinfo.cpp)
+
+- `: the digit string runs past the row`
+- `: the repeated key reads`
+- `item group {detail}: the name runs past the row`
+- `members run past the row`
+- `row is too short for a key and a name length`
+- `sub-groups run past the row`
+
+[`native/cdmw_item_composer/src/overlay_archive.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_archive.cpp)
+
+- `'{detail}' is longer than a name record can hold (255 bytes)`
+- `'{detail}' names no file`
+- `an overlay file needs a path`
+- `an overlay needs at least one file`
+
+[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
+
+- `Ambiguous added shop entries in {detail} for item {detail}.`
+- `Table layout changed in {detail}.`
+- `int too big to convert`
+
+[`native/cdmw_item_composer/src/pabgh_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pabgh_table.cpp)
+
+- `PABGH table is too short to contain a row count.`
+
+[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
+
+- `'ascii' codec can't encode a PAPGT name`
+- `PAPGT directory count {detail} leaves no string table size`
+- `PAPGT does not end where the string table for {detail} directories says it should`
+- `PAPGT name is not terminated`
+- `PAPGT name offset is past the string table`
+
+[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
+
+- `, which does not fit the table`
+- `flag runs past the table`
+- `flags run past the table`
+- `has length`
+- `head record count runs past the table`
+- `is`
+- `is not NUL-terminated`
+- `original layout:`
+- `part`
+- `part count does not fit a byte`
+- `runs past the table`
+- `tag prefix does not match`
+- `the walk ends before the end of the table`
+
+[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
+
+- `PATHC counts describe {detail} bytes but the buffer holds {detail}`
+- `buffer is too short for a PATHC head`
+- `collision rows are 24 bytes`
+
+[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
+
+- `Bad zip file: {detail}`
+- `ZIP64 archives are not read`
+- `ZIP64 members are not read`
+- `a member whose stream runs past its directory size or ends unfinished`
+- `bzip2, LZMA and Zstandard members are not read`
+- `cp437 file names outside ASCII are not read`
+
+[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
+
+- `trailing request bytes`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
+
+- `New Item image dimensions differ`
+- `The New Item host closed its input stream.`
+- `Unknown New Item UI option: {other}`
+- `Unknown New Item host message`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/model.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/model.rs)
+
+- `The New Item presentation session does not match.`
+
+CDMW 0.11.0-alpha.27

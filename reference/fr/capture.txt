@@ -1,0 +1,174 @@
+Messages d'erreur de capture et de recherche
+
+L'index comprend les erreurs sans code, les refus de validation, les avertissements et les diagnostics natifs ou d'utilitaires. Recherchez une partie distinctive du message ainsi que son code. Les accolades et les paramètres avec pourcentage représentent des valeurs d'exécution, comme un chemin, un nombre ou une erreur en amont ; ce n'est pas du texte à saisir.
+
+Chaque groupe présente les causes possibles et les étapes de résolution, puis les messages et leurs fichiers sources responsables. Une cause est une piste, pas un diagnostic prouvé par le seul libellé. Suivez toute instruction plus précise de l'erreur réelle. Un même message peut provenir de plusieurs outils.
+
+L'audit des sources couvre le Python de l'application, les outils de fonction et les utilitaires Rust, C++ et .NET du projet. Tests unitaires, bancs de développement, fichiers générés et bibliothèques tierces intégrées sont exclus. Une entrée peut appartenir à un utilitaire facultatif ou à un chemin protégé que votre version installée n'utilise pas.
+
+Certains échecs ne contiennent qu'une exception, un message système, une réponse de fournisseur ou une sortie de sous-processus fournie à l'exécution. Leurs textes possibles ne forment pas une liste CDMW finie. Le guide des erreurs externes explique comment identifier leur origine et conserver les détails nécessaires au diagnostic.
+
+<a id="errors-capture-missing"></a>
+
+### Fichiers ou ressources manquants
+
+Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et relancez l'analyse.
+
+[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+- `Source mod directory is missing: {source}`
+
+[`tools/capture_crimson_renderdoc_frame.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/capture_crimson_renderdoc_frame.py)
+
+- `game_exe_missing`
+- `renderdoccmd_not_found`
+
+[`tools/export_renderdoc_candidate_truth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/export_renderdoc_candidate_truth.py)
+
+- `candidate rank not found: {rank}`
+
+[`tools/process_renderdoc_capture_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/process_renderdoc_capture_reports.py)
+
+- `rdc_not_found`
+- `renderdoccmd_not_found`
+
+[`tools/trigger_renderdoc_capture_api.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/trigger_renderdoc_capture_api.py)
+
+- `rustc_not_found`
+
+<a id="errors-capture-helper"></a>
+
+### Utilitaires manquants ou incompatibles
+
+Un utilitaire, une bibliothèque ou un environnement requis manque, est bloqué ou provient d'une autre compilation. Utilisez une distribution CDMW complète et correspondante, puis vérifiez le chemin de l'exécutable indiqué. Conservez sa sortie d'erreur ; ne téléchargez pas de DLL isolées sur des sites sans rapport.
+
+[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+- `Crimson Desert executable is missing: {exe}`
+
+<a id="errors-capture-timeout"></a>
+
+### Délais dépassés
+
+L'opération du moteur a dépassé son délai. Examinez la dernière étape et réessayez après correction de la cause.
+
+[`cdmw/ui/mesh_editor/tab_dotnet_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_capture.py)
+
+- `Deterministic .NET icon capture timed out.`
+
+<a id="errors-capture-unsupported"></a>
+
+### Opérations non prises en charge
+
+Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez une voie compatible.
+
+[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+- `Unsupported mouse button: {button}`
+
+[`cdmw/workers/research_analysis_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/research_analysis_workers.py)
+
+- `Unsupported research detail kind: {request.kind}`
+
+<a id="errors-capture-format"></a>
+
+### Données de fichier invalides ou incomplètes
+
+Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou des données incomplètes. Confirmez le type de fichier et les fichiers associés correspondants, puis essayez un original inchangé ou réexportez avec des réglages pris en charge. Une erreur d'analyse ne prouve pas à elle seule que l'installation du jeu est corrompue.
+
+[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+- `Could not read game client bounds.`
+
+<a id="errors-capture-input"></a>
+
+### Valeurs ou sélections invalides
+
+Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+
+[`cdmw/rendering/renderdoc_truth_pass.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/renderdoc_truth_pass.py)
+
+- `RenderDoc truth JSON must be an object`
+
+[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+- `Refusing to sync anything except TestRunSword.`
+
+[`cdmw/workers/research_analysis_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/research_analysis_workers.py)
+
+- `Mip detail requires an output root.`
+- `Research analysis snapshots require dataclass rows.`
+
+[`tools/export_renderdoc_candidate_truth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/export_renderdoc_candidate_truth.py)
+
+- `--draw-candidates-json or --dispatch-candidates-json required`
+
+[`tools/process_renderdoc_capture_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/process_renderdoc_capture_reports.py)
+
+- `--capture-xml and --blob-zip required unless --rdc is supplied`
+
+<a id="errors-capture-limits"></a>
+
+### Limites des ressources et des formats
+
+L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. Réduisez la sélection concernée ou exportez en parties prises en charge. Une limite du format peut imposer un autre flux de travail ; ne retirez pas la protection et ne forcez pas un résultat tronqué.
+
+[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+- `Preview has too many highlights; raise roughness or reduce specular/environment reflection.`
+
+<a id="errors-capture-empty"></a>
+
+### Aucun élément à traiter
+
+L'opération ne dispose d'aucune entrée, sélection, correspondance ou modification en attente exploitable. Vérifiez filtres et chemins, chargez les données requises et sélectionnez le contenu voulu. Une sortie vide ne prouve pas la réussite d'un export ou d'une installation.
+
+[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+- `Game client bounds were empty.`
+
+<a id="errors-capture-internal"></a>
+
+### Échecs inattendus ou transmis
+
+Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+
+[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+- `Captured game client area.`
+- `Could not capture game window: {exc}`
+- `Could not launch Crimson Desert: {exc}`
+- `Could not map game client point to screen.`
+- `Could not move cursor inside game window.`
+- `Could not send key {key_label} to game window.`
+- `Focused game window and clicked inside client area.`
+- `Game window did not have focus after prompt interaction.`
+- `Game window did not have focus; skipped key {key_label}.`
+- `Game window did not have focus; skipped window capture.`
+- `Game window did not have focus; skipped {button_key} mouse click.`
+- `In-game window capture is only available on Windows.`
+- `Key send is only available on Windows.`
+- `Launched Crimson Desert process.`
+- `Mouse input is only available on Windows.`
+- `No running Crimson Desert game window was found.`
+- `Sent key {key_label} to game window.`
+- `Sent {button_key} mouse click to game window.`
+- `Start/load the game, then rerun capture or pass --launch-game when launch is intended.`
+- `Window capture is only available on Windows.`
+- `Window interaction is only available on Windows.`
+
+[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+- `Preview has more blue than the reference; check gem base/emissive color and possible red/blue channel swizzle.`
+- `Preview has weaker masked detail contrast than the reference; increase masked detail contrast before brightness hacks.`
+- `Preview is brighter than the reference; lower source brightness or compress the metal base tone response.`
+- `Preview is darker than the reference; raise source brightness slightly or lift the neutral metal base/tone response.`
+- `Preview is less saturated than the reference; increase tint strength or masked green/gold/silver layer visibility.`
+- `Preview is more saturated than the reference; reduce tint strength or masked layer saturation.`
+- `Preview lacks highlights; lower roughness or raise specular/environment reflection.`
+- `Reference contains gold that preview under-represents; raise masked gold strength or mask contrast.`
+- `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
+- `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
+- `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
+
+CDMW 0.11.0-alpha.27

@@ -1,0 +1,405 @@
+パッケージと復旧のエラーメッセージ
+
+メッセージ索引にはコードのないエラー、検証による拒否、警告、ネイティブ／ヘルパーの診断が含まれます。コードだけでなく特徴的な文言でも検索してください。波括弧やパーセント形式のプレースホルダーはパス、数値、元のエラーなどの実行時値を表し、入力すべき文字列ではありません。
+
+各グループには考えられる原因と対処手順、その後にメッセージと発生元のソースファイルを示します。原因は調査の手掛かりであり、文面だけで確定した診断ではありません。実際のエラーにより具体的な指示があれば従ってください。同じメッセージが別のツールから出ることもあります。
+
+ソース監査の対象はアプリのPython、機能ツール、プロジェクト製のRust、C++、.NETヘルパーです。単体テスト、開発用テストハーネス、生成ファイル、同梱された外部ライブラリは除外します。任意のヘルパーや、インストール済み版で使われない保護された経路の項目もあります。
+
+一部の障害は、実行時に渡された例外、OSのメッセージ、プロバイダーの応答、子プロセスの出力だけを含みます。発生しうる文面を有限のCDMW一覧にすることはできません。外部エラーの説明では、発生元の識別方法と診断に必要な情報の残し方を案内します。
+
+<a id="errors-packages-missing"></a>
+
+### ファイルまたはリソースの欠落
+
+ソースファイルまたはフォルダーが存在しません。設定されたパスを確認して再スキャンしてください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `Could not find PAPGT root index at {papgt_path}.`
+- `Could not find archive metadata file {pamt_path}.`
+- `Could not find archive payload file {expected_paz_path}.`
+- `Could not find archive payload file {paz_path}.`
+- `Could not locate {request.entry.path} inside {pamt_path.name}.`
+- `DirectXTex native DDS rebuild unavailable for {entry.path}: {exc}`
+- `PAMT {pamt_path.name} is missing PAZ table entry {mutable_record.paz_index}.`
+- `PAMT {pamt_path.name} is missing PAZ table entry {paz_index}.`
+- `Replacement DDS was not found: {resolved_path}`
+- `Replacement PNG was not found: {resolved_png}`
+
+[`cdmw/core/mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package.py)
+
+- `Field-JSON skipped missing DDS payload: {payload_text}`
+
+[`cdmw/core/mod_package_retrofit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package_retrofit.py)
+
+- `Could not find matching archive target for binary check: {target_path}`
+- `Missing payload skipped: {mapping.source_path}`
+- `Missing target path for binary compatibility check.`
+- `Payload path was not found in the current game index: {normalized}`
+
+[`cdmw/services/archive_mutation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mutation_service.py)
+
+- `Could not find PAPGT root index at {papgt_path}.`
+
+[`cdmw/ui/tools/mod_management_overview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_management_overview.py)
+
+- `Checking missing archive references...`
+- `Cleaning missing archive references...`
+- `No missing mod references to clean.`
+- `Required game archives are missing: {value_0}. Verify the game files before continuing.`
+
+[`cdmw/workers/mod_package_retrofit_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mod_package_retrofit_workers.py)
+
+- `Source folder does not exist.`
+
+<a id="errors-packages-locked"></a>
+
+### 使用中のファイル
+
+別のプロセスが競合するファイルロックを保持しています。競合する操作を終了して再試行してください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `{pamt_path.name} file-name block length is truncated.`
+
+[`cdmw/services/mod_management_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_management_inventory.py)
+
+- `Crimson Desert is already running.`
+
+<a id="errors-packages-cancelled"></a>
+
+### キャンセルされた処理
+
+処理がキャンセルされたか、処理の所有元が閉じられました。キャンセルは入力の破損を示しません。最後に受理された作業を保存し、再試行前に出力や復旧レポートを確認してください。
+
+[`cdmw/ui/tools/mod_management.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_management.py)
+
+- `Operation finished or cancelled. Review the results before continuing.`
+
+[`cdmw/ui/tools/mod_management_overview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_management_overview.py)
+
+- `Cleanup cancelled. The archive list is unchanged.`
+
+<a id="errors-packages-unsupported"></a>
+
+### 未対応の操作
+
+バックエンドは要求された操作や入力に対応していません。対応する方法を使用してください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `Direct archive patching for Partial DDS entries is not supported yet. Write a mod-ready loose replacement instead.`
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `Unsupported v2 item properties fields.`
+- `Unsupported v2 package fields.`
+
+[`cdmw/workers/mod_package_retrofit_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mod_package_retrofit_workers.py)
+
+- `Unsupported retrofit task: {self.kind}`
+
+<a id="errors-packages-format"></a>
+
+### 無効または不完全なファイルデータ
+
+読み取り側が想定外のヘッダー、エンコーディング、構造、または不完全なデータを検出しました。ファイル種別と対応する関連ファイルを確認し、未変更の原本を試すか、対応設定で再出力してください。解析エラーだけでゲームのインストール破損とは判断できません。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `{pamt_path.name} directory block length is truncated.`
+- `{pamt_path.name} file table is truncated.`
+- `{pamt_path.name} file table length is truncated.`
+- `{pamt_path.name} folder table is truncated.`
+- `{pamt_path.name} folder table length is truncated.`
+
+[`cdmw/core/mod_package_retrofit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package_retrofit.py)
+
+- `Binary bytes differ for {target_path}: source and archive payload differ byte-for-byte.`
+- `Failed to read archive payload bytes for {target_path}: {exc}`
+- `No game-content payload files were detected.`
+- `Zip payload copy failed: {exc}`
+
+[`cdmw/ui/tools/mod_package_retrofit_view.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_package_retrofit_view.py)
+
+- `Payload paths will be preserved unless the selected manager profile requires a wrapper folder.`
+
+<a id="errors-packages-input"></a>
+
+### 無効な値または選択
+
+必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `Archive entry {request.entry.path} points at {entry_paz_path.name}, but the current PAMT record expects {expected_paz_path.name}.`
+- `Archive patching currently requires all modified entries to come from the same package root.`
+- `{entry.path} is not a DDS archive entry.`
+
+[`cdmw/core/mod_package_retrofit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package_retrofit.py)
+
+- `Possible binary mismatch for {target_path}: source size {source_size} vs archive size {archive_size}`
+- `Select at least two packages to merge.`
+
+[`cdmw/services/archive_mutation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mutation_service.py)
+
+- `Archive mutations require an ArchiveMutationPlan.`
+- `Archive patch requires explicit confirmation.`
+- `Archive patching currently requires all modified entries to come from the same package root.`
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `Invalid ItemInfo field module.`
+- `Invalid module type or version.`
+- `Invalid optional metadata key.`
+- `Invalid optional package metadata.`
+- `Invalid owned item recipe.`
+- `Invalid required capability version.`
+- `Invalid required feature inventory.`
+- `Invalid v2 module fields.`
+- `Invalid v2 module inventory.`
+- `Invalid v2 package release identity.`
+- `Item behavior requires one module and its owned legacy item.`
+- `Item definition requires one module and its owned legacy item.`
+- `Item inventory requires one module and its owned legacy item.`
+- `Item properties require one module and its owned legacy item.`
+- `Item stats require one module and its owned legacy item.`
+- `Module {symbol} omits its required capability {name}@{version}.`
+- `Optional behavior requires an implemented explicit alternative; it cannot be silently omitted.`
+- `Optional metadata must be an object.`
+- `Package links require an implemented content module.`
+- `Select an original v1 package for migration.`
+
+[`cdmw/services/mesh_service_refit_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_refit_recovery.py)
+
+- `Restore fitting shape cannot replace body Parts.`
+- `Restore fitting shape requires explicit island identities.`
+- `Restore fitting shape: Part {index} cannot prove its excluded face identities.`
+- `Restore fitting shape: Part {index} has derived or ambiguous selected vertices.`
+- `Restore fitting shape: Part {index} has invalid source lineage.`
+- `Restore fitting shape: Part {index} selected topology no longer matches its source.`
+- `Select garment Parts or islands before restoring fitting shape.`
+
+[`cdmw/services/overlay_target_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/overlay_target_recovery.py)
+
+- `Overlay target has an unexpected link: {path}`
+- `Overlay target is not a regular file: {path}`
+
+<a id="errors-packages-limits"></a>
+
+### リソースと形式の上限
+
+入力がサイズ、個数、インデックス、リソースの上限を超えています。対象の選択を減らすか、対応する単位に分けて出力してください。形式の上限には別の作業手順が必要な場合があります。保護チェックを外したり、切り詰めた結果を強行したりしないでください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `{pamt_path} is too small to be a valid PAMT file.`
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `The logical package resource size limit is exhausted.`
+
+<a id="errors-packages-empty"></a>
+
+### 処理できる内容がない
+
+利用できる入力、選択、一致する結果、保留中の変更がありません。フィルターとパスを確認し、必要なデータを読み込んで対象を選択してください。出力が空でも、エクスポートやインストールの成功を意味しません。
+
+[`cdmw/services/mesh_service_refit_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_refit_recovery.py)
+
+- `Restore fitting shape has no selected included garment surface.`
+
+<a id="errors-packages-conflict"></a>
+
+### 既存または競合する出力
+
+出力先が既に存在するか、別のパッケージや処理と競合しています。内容を確認し、別の出力名を選ぶか、ツールが用意した明示的な置き換え手順を使用してください。警告を消すために不明なファイルを削除したり、重複するModを統合したりしないでください。
+
+[`cdmw/core/mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package.py)
+
+- `Field-JSON skipped duplicate DDS vpath: {normalized_vpath}`
+
+[`cdmw/core/mod_package_retrofit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package_retrofit.py)
+
+- `Cannot merge packages with duplicate payload paths: {preview}`
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `Duplicate ItemInfo operation identity.`
+- `Invalid or duplicate module identity.`
+
+[`cdmw/workers/mod_package_retrofit_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mod_package_retrofit_workers.py)
+
+- `Retrofit conversion produced duplicate output paths.`
+
+<a id="errors-packages-stale"></a>
+
+### 変更済みまたは古い状態
+
+元データ、選択、リビジョン、結果が現在の処理と一致しなくなっています。現在の元データから更新し、選択や検証をやり直してください。受理済みの作業は保存してください。古い応答は新しい編集に適用せず、意図的に無視する場合があります。
+
+[`cdmw/core/mod_package_retrofit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package_retrofit.py)
+
+- `Removed stale new-path marker for existing current-game path: {source_path}`
+
+[`cdmw/services/mesh_service_refit_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_refit_recovery.py)
+
+- `Restore fitting shape preview is stale; the mesh changed.`
+- `Restore fitting shape: Part {index} has a stale island identity.`
+
+<a id="errors-packages-integrity"></a>
+
+### 整合性と識別情報の検査
+
+バイト列、ハッシュ、署名、元データの識別情報が想定する入力や出力と一致していません。原本と失敗レポートを保存し、対応する関連ファイルを復元して、繰り返しの書き込みを止めてください。不一致を隠すためにマニフェストや処理記録を編集しないでください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `PAMT checksum verification failed for {pamt_path.name}: stored=0x{stored_pamt_crc} computed=0x{computed_pamt_crc}`
+- `PAPGT checksum verification failed: stored=0x{stored_papgt_crc} computed=0x{computed_papgt_crc}`
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `The v1 migration provenance does not match the retained legacy content.`
+- `V1 migration provenance requires its retained legacy module.`
+
+<a id="errors-packages-recovery"></a>
+
+### 安全確認と復旧による拒否
+
+書き込み、ロールバック、復元の安全性を確認できません。バックアップと処理記録を保存し、復旧レポートを確認して、その対象に対応する復元手順に従ってください。確認を回避したり、復旧用データを削除したりしないでください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `Archive patch backup directory was not found: {resolved}`
+- `Backup manifest was not found under {backup_dir}.`
+- `Patch failed. Restoring files from backup: {backup_dir}`
+
+[`cdmw/services/archive_mutation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mutation_service.py)
+
+- `A backup needs at least one file.`
+- `Archive backup restore requires explicit confirmation.`
+
+[`cdmw/services/overlay_target_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/overlay_target_recovery.py)
+
+- `Overlay target changed before rollback cleanup: {path}`
+- `Rollback did not remove its created target: {path}`
+- `Rollback did not restore {path}`
+- `The overlay backup did not preserve every original target`
+- `The overlay backup does not match its original target: {original}`
+- `The overlay backup manifest is missing or invalid: {manifest_path}`
+
+[`cdmw/ui/tools/mod_management.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_management.py)
+
+- `Nothing in the shipped archives differs from the oldest backup of it, so there is nothing to move.`
+
+<a id="errors-packages-configuration"></a>
+
+### 設定、スキーマ、バージョン
+
+設定、文書スキーマ、プロトコルがこのビルドの想定と一致していません。アプリとヘルパーのバージョンを揃え、指定の設定を確認し、対応形式で開き直すか再出力してください。変更前に元の設定を保存してください。
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `Stack count cannot be edited through both legacy and inventory settings.`
+
+<a id="errors-packages-write"></a>
+
+### 出力と公開の失敗
+
+出力の書き込み、検証、公開に失敗しました。出力先、空き容量、権限、レポート全文を確認してください。準備されたファイルは完成した出力とは限りません。再試行、置き換え、インストールの前に最終パスを確認してください。
+
+[`cdmw/services/archive_mutation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mutation_service.py)
+
+- `Archive mutation plan meta files accept MetaFileWrite values only.`
+
+<a id="errors-packages-internal"></a>
+
+### 予期しない、または転送された障害
+
+コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+
+[`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
+
+- `Archive entry {request.entry.path} no longer points at PAZ index {request.entry.paz_index}; current PAMT record points at PAZ index {mutable_record.paz_index}.`
+- `Archive patching does not support compression type {compression_type} yet.`
+- `LZ4 support is not available in this build.`
+- `Native DDS rebuild failed for {entry.path}.`
+- `No archive modifications were provided.`
+- `Package group {package_group} is not present under {package_root}.`
+
+[`cdmw/core/mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package.py)
+
+- `Field-JSON manifest contains no DDS asset targets.`
+
+[`cdmw/core/mod_package_retrofit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_package_retrofit.py)
+
+- `CDUMM merge only supports the CDUMM manager target.`
+- `Converted zip was not created.`
+- `Could not repair compact path without loaded archive index: {normalized}`
+- `Could not repair compact path{group_note}: {normalized}`
+
+[`cdmw/services/archive_mutation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mutation_service.py)
+
+- `Archive mutation plan additions accept ArchiveAddRequest values only.`
+- `Archive mutation plans accept ArchivePatchRequest values only.`
+- `No archive modifications were provided.`
+
+[`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)
+
+- `A package permits only one package.links module.`
+- `A retained package provider disagrees with its ownership history.`
+- `Optional package metadata is too deeply nested.`
+- `The ItemInfo operation budget is exhausted.`
+- `The legacy adapter permits one module named item.`
+- `The operation kind does not match its frozen capability.`
+- `The package contains unreferenced resources.`
+- `The v1 source content no longer matches its digest.`
+
+[`cdmw/services/mesh_service_refit_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_refit_recovery.py)
+
+- `Apply or Cancel Restore fitting shape before editing or finishing.`
+- `Bake or Reset the current preview before restoring fitting shape.`
+- `Choose a matching unbaked PAC for Restore fitting shape.`
+- `No Restore fitting shape preview is pending.`
+- `Preview Restore fitting shape before applying it.`
+- `Restore fitting shape: Part {index} has ambiguous vertex identity.`
+- `Restore fitting shape: Part {index} has changed vertex identity without retained lineage.`
+- `Restore fitting shape: Part {index} has lost its source asset identity.`
+- `Restore fitting shape: Part {index} has lost its source identity.`
+- `Restore fitting shape: Part {index} has no loaded source identity.`
+- `Restore fitting shape: Part {index} has unknown source vertices.`
+- `Restore fitting shape: Part {index} is a body Part.`
+
+[`cdmw/services/mod_management_inventory.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_management_inventory.py)
+
+- `Choose the installed Crimson Desert game folder.`
+- `Recover the interrupted virtual profile transaction first.`
+- `The saved profile changed. Refresh the mod list before launching.`
+
+[`cdmw/services/overlay_target_recovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/overlay_target_recovery.py)
+
+- `Overlay target changed after preparation: {path}`
+- `Overlay target changed before its mutation: {path}`
+- `Overlay target changed while preserving recovery bytes: {original}`
+- `Overlay target does not match its attempted mutation: {path}`
+- `Overlay targets changed before scoped recovery`
+- `Recovery copy changed for {path}`
+- `Unknown contents at {path}; preserve this target for recovery`
+
+[`cdmw/ui/tools/mod_management.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_management.py)
+
+- `Point the workbench at the game folder first.`
+- `The archive mutation service is not available in this window.`
+- `The archives could not be read: {message}`
+
+[`cdmw/ui/tools/mod_package_retrofit_widget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/mod_package_retrofit_widget.py)
+
+- `Retrofit {action} failed: {message}`
+
+[`cdmw/workers/mod_package_retrofit_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mod_package_retrofit_workers.py)
+
+- `Retrofit output appeared during conversion: {existing[0]}`
+
+CDMW 0.11.0-alpha.27

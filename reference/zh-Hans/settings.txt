@@ -1,0 +1,353 @@
+设置与启动错误消息
+
+消息索引包含没有代码的错误、验证拒绝、警告及原生或辅助程序诊断。除代码外，也可搜索消息中有辨识度的片段。花括号和百分号占位符表示路径、数值或上游错误等运行时值，并非需要输入的文字。
+
+每组先列出可能的原因与处理步骤，再列出消息及负责生成它们的源文件。原因只是排查线索，不能仅凭文字确诊。实际错误如有更具体的说明，请优先遵循。同一消息可能来自不同工具。
+
+源码审计涵盖应用Python代码、功能工具，以及项目自有的Rust、C++和.NET辅助程序。不包括单元测试、开发测试框架、生成文件和随项目提供的第三方库。条目可能属于可选辅助程序，或已安装版本未使用的受保护路径。
+
+有些故障只包含运行时提供的异常、操作系统消息、服务商响应或子进程输出。所有可能的文本无法组成有限的CDMW清单。外部错误说明介绍如何识别来源，以及保留诊断所需的详情。
+
+<a id="errors-settings-missing"></a>
+
+### 文件或资源缺失
+
+源文件或目录已不存在。请检查配置的路径并重新扫描。
+
+[`cdmw/core/iteminfo_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/iteminfo_settings.py)
+
+- `The selected full-width quantity is missing or ambiguous.`
+
+[`cdmw/core/upscale_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_profiles.py)
+
+- `Source root does not exist: {resolved_source}`
+
+[`cdmw/services/modify_original_workspace_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/modify_original_workspace_service.py)
+
+- `Modify Original draft is unavailable or belongs to a different source asset`
+
+[`cdmw/ui/localization_catalogs_v2.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization_catalogs_v2.py)
+
+- `Built-in UI plural {spec.code}/{source} is missing {sorted(missing_categories)}.`
+- `Packaged UI language catalog is missing: {path.name}`
+
+[`tools/calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+- `game_exe_missing`
+- `window_not_found`
+
+<a id="errors-settings-helper"></a>
+
+### 辅助程序缺失或不兼容
+
+辅助程序、库或必需的运行环境缺失、被阻止或来自其他构建。请使用完整且匹配的CDMW发行包，并检查报告的可执行文件路径。保留辅助程序的错误输出，不要从无关网站下载单独的DLL。
+
+[`cdmw/modding/pac_xml_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_xml_profiles.py)
+
+- `PAC XML runtime ABI structural compare unavailable: {status or 'unknown'}.`
+
+<a id="errors-settings-timeout"></a>
+
+### 超时
+
+后端操作超时。请查看最后阶段，解决原因后重试。
+
+[`cdmw/ui/shell/startup_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/startup_controller.py)
+
+- `WARNING: Startup splash timed out waiting for first archive paint.`
+
+[`tools/calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+- `gameplay_timeout`
+- `menu_timeout`
+
+<a id="errors-settings-cancelled"></a>
+
+### 已取消的操作
+
+操作已取消，或其所属窗口/对象已关闭。取消不代表输入损坏。请保留最后接受的工作成果，并在再次尝试前检查输出或恢复报告。
+
+[`cdmw/ui/shell/startup_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/startup_controller.py)
+
+- `Archive package root selection cancelled.`
+
+[`cdmw/ui/shell/workspace_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/workspace_controller.py)
+
+- `Workflow root cleanup cancelled.`
+
+<a id="errors-settings-unsupported"></a>
+
+### 不支持的操作
+
+后端不支持所请求的操作或输入。请使用受支持的方式。
+
+[`cdmw/domain/localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/localization.py)
+
+- `Unsupported frozen translation entry: {entry}`
+- `Unsupported plural rule: {rule}`
+
+<a id="errors-settings-format"></a>
+
+### 无效或不完整的文件数据
+
+读取器发现异常的文件头、编码、布局或不完整的数据。请确认文件类型和匹配的配套文件，再尝试未经修改的原件，或使用支持的设置重新导出。仅有解析错误并不能证明游戏安装已损坏。
+
+[`cdmw/services/localization_file_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/localization_file_service.py)
+
+- `Language file is not valid UTF-8 JSON: {exc}`
+
+[`cdmw/ui/localization_catalogs_v2.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization_catalogs_v2.py)
+
+- `Built-in UI catalog {path.name} declares {payload_code}, expected {spec.code}.`
+- `Could not read packaged UI language catalog {path.name}: {exc}`
+
+[`cdmw/ui/shell/profile_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/profile_controller.py)
+
+- `Could not read profile file: {exc}`
+- `Profile file is not valid UTF-8 JSON.`
+
+<a id="errors-settings-input"></a>
+
+### 无效的值或选择
+
+必需的值、选择或关系不符合工具规则。请修正指出的字段、范围、物品或依赖项，再重新生成计划或验证报告。使用对应源数据中的标识符，不要猜测替代值。
+
+[`cdmw/domain/localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/localization.py)
+
+- `Invalid translation placeholder: {field_name}`
+- `Plural count must be finite: {value}`
+- `Plural count must be numeric: {value}`
+- `Plural translation for {source} requires an 'other' category.`
+- `Translation for {source} must be a string or plural object.`
+- `Translation templates require named placeholders.`
+
+[`cdmw/modding/pac_xml_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_xml_profiles.py)
+
+- `{wrapper.wrapper_name or '<unnamed>'} {ref.parameter_name}: texture {ref.texture_path} does not match expected suffix {expected}.`
+
+[`cdmw/modding/pbd_profile_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pbd_profile_edit.py)
+
+- `Physics XML cannot be edited without preserving its structure.`
+- `Select every part sharing this physics profile assignment.`
+
+[`cdmw/services/localization_file_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/localization_file_service.py)
+
+- `Language file must be a JSON object.`
+- `Language file must contain a translations object.`
+- `Translation for {key} must be a string or plural-category object.`
+- `Translation for {source} must be a string or plural-category object.`
+- `Version-1 translation for {key} must be a string.`
+
+[`cdmw/ui/localization_catalogs_v2.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization_catalogs_v2.py)
+
+- `Invalid built-in UI translation {code}/{source}: {exc}`
+- `Invalid native UI source-key inventory.`
+- `Packaged UI language catalog {path.name} is not a JSON object.`
+
+[`cdmw/ui/settings_helper_discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/settings_helper_discovery.py)
+
+- `Asset authoring helper discovery returned an invalid report.`
+
+[`cdmw/ui/shell/profile_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/profile_controller.py)
+
+- `Diagnostic bundle worker returned an invalid result.`
+- `Profile file is invalid. Expected a JSON object.`
+- `Profile worker returned an invalid document.`
+
+[`cdmw/ui/shell/startup_path_task_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/startup_path_task_controller.py)
+
+- `Auto-detect failed: {result.error}. Use Browse to select the folder manually.`
+
+<a id="errors-settings-limits"></a>
+
+### 资源与格式限制
+
+输入超出大小、数量、索引或资源限制。请缩小相关选择，或按支持的部分分批导出。格式限制可能需要改用其他流程；不要移除保护检查或强行生成被截断的结果。
+
+[`cdmw/services/localization_file_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/localization_file_service.py)
+
+- `Language file exceeds the {LANGUAGE_TRANSLATION_MAX_COUNT}-translation safety limit.`
+- `Language key exceeds the {LANGUAGE_KEY_MAX_CHARS}-character safety limit.`
+- `Language output exceeds the {LANGUAGE_FILE_MAX_BYTES}-byte safety limit.`
+- `Language output exceeds the {LANGUAGE_TRANSLATION_MAX_COUNT}-translation safety limit.`
+- `Translation for {key} exceeds the {LANGUAGE_VALUE_MAX_CHARS}-character safety limit.`
+
+[`cdmw/ui/localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization.py)
+
+- `Translation snapshot exceeds {max_keys} keys.`
+- `Translation snapshot is {len(encoded)} bytes; limit is {max_bytes}.`
+
+[`cdmw/ui/shell/profile_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/profile_controller.py)
+
+- `Profile file exceeds the {PROFILE_IMPORT_MAX_BYTES}-byte limit.`
+- `Profile file is too large ({size} bytes; maximum {PROFILE_IMPORT_MAX_BYTES}).`
+
+<a id="errors-settings-conflict"></a>
+
+### 已存在或冲突的输出
+
+目标已存在，或与其他包或操作冲突。请先检查，再选择独立的输出名称或使用工具明确提供的替换流程。不要为了消除警告而删除未知文件或合并相互覆盖的模组。
+
+[`cdmw/modding/pbd_profile_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pbd_profile_edit.py)
+
+- `Generated physics profile name or path already exists.`
+
+[`cdmw/ui/localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization.py)
+
+- `Ignored duplicate language pack {existing[2].name}; {language_file.name} owns {normalized}.`
+- `Ignored duplicate language pack {language_file.name}; {existing[2].name} owns {normalized}.`
+
+<a id="errors-settings-stale"></a>
+
+### 已变更或过期的状态
+
+来源、选择、修订或结果不再与当前操作匹配。请从当前来源刷新，并重新选择或验证。保留已接受的工作；旧响应可能被有意忽略，以免覆盖更新的编辑。
+
+[`cdmw/modding/pac_xml_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_xml_profiles.py)
+
+- `PAC XML runtime ABI changed: _subMeshResources ItemID/IdBase sequence differs.`
+- `PAC XML runtime ABI changed: _subMeshResources binding order/name/shader differs ({source_bindings} source binding(s), {payload_bindings} payload binding(s)).`
+- `PAC XML runtime ABI changed: material parameter names/types/ItemIDs/indexes differ ({source_params} source parameter(s), {payload_params} payload parameter(s)).`
+- `PAC XML runtime ABI changed: wrapper order/name/shader differs ({source_wrappers} source wrapper(s), {payload_wrappers} payload wrapper(s)).`
+
+[`cdmw/modding/pbd_profile_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pbd_profile_edit.py)
+
+- `Physics profile edit source is missing or has changed.`
+
+[`cdmw/services/modify_original_workspace_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/modify_original_workspace_service.py)
+
+- `Modify Original source fingerprint changed before the workspace opened`
+
+[`cdmw/ui/themes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/themes.py)
+
+- `QLabel#ArchiveCacheStatusChip { color: {theme['text']}; background: {theme['field_alt']}; border: 1px solid {theme['border']}; border-radius: 4px; padding: 3px 6px; } QLabel#HintLabel[healthState="healthy"] { color: {theme['accent']}; border-color: {theme['accent']}; font-weight: 700; } QLabel#HintLabel[healthState="building"] { color: {theme['accent']}; border-color: {theme['accent']}; font-weight: 600; } QLabel#HintLabel[healthState="missing"], QLabel#HintLabel[healthState="stale"] { color: {theme['warning_text']}; border-color: {theme['warning_border']}; font-weight: 600; } QLabel#HintLabel[healthState="unhealthy"] { color: {theme['error']}; border-color: {theme['error']}; font-weight: 700; } QCheckBox, QRadioButton { spacing: 8px; } QCheckBox::indicator, QGroupBox::indicator, QRadioButton::indicator { width: 16px; height: 16px; border-radius: 4px; border: 2px solid {theme['border_strong']}; background: {theme['field']}; } QRadioButton::indicator { border-radius: 10px; } QCheckBox::indicator:checked, QGroupBox::indicator:checked, QRadioButton::indicator:checked { background: {theme['accent']}; border: 2px solid {theme['accent']}; } QCheckBox::indicator:hover, QGroupBox::indicator:hover, QRadioButton::indicator:hover, QCheckBox::indicator:focus, QGroupBox::indicator:focus, QRadioButton::indicator:focus { border-color: {theme['text_strong']}; } QCheckBox::indicator:disabled, QGroupBox::indicator:disabled, QRadioButton::indicator:disabled { background: {theme['button_disabled']}; border-color: {theme['button_disabled_text']}; } QCheckBox::indicator:checked:disabled, QGroupBox::indicator:checked:disabled, QRadioButton::indicator:checked:disabled { background: {theme['button_disabled_text']}; } QProgressBar { border: 1px solid {theme['border_strong']}; border-radius: 4px; background: {theme['field']}; font-weight: 600; text-align: center; min-height: {metrics['progress_min_h']}px; } QProgressBar::chunk { border-radius: 3px; background: {theme['accent']}; } QLabel#HintLabel { color: {theme['text_muted']}; background: transparent; } {detail} QLabel#ArchivePreviewHealthLabel { color: {theme['text_muted']}; background: transparent; } QLabel#ArchivePreviewHealthLabel[working="true"] { color: {theme['text_strong']}; background: {theme['accent_soft']}; border: 1px solid {theme['border']}; border-radius: 4px; padding: 2px 6px; font-weight: 600; } QLabel#ArchivePreviewHealthLabel[attention="true"] { color: {theme['warning_text']}; background: {theme['warning_bg']}; border: 1px solid {theme['warning_border']}; border-radius: 4px; padding: 2px 6px; font-weight: 600; } QLabel#WarningBadge { color: {theme['warning_text']}; background: {theme['warning_bg']}; border: 1px solid {theme['warning_border']}; border-radius: 4px; padding: 4px 8px; font-weight: 600; } QLabel#ActiveBadge { color: {theme['accent_text']}; background: {theme['accent']}; border: 1px solid {theme['accent']}; border-radius: 4px; padding: 4px 8px; font-weight: 600; } QLabel#WarningText { color: {theme['warning_text']}; background: transparent; } QLabel#WarningLabel { color: {theme['warning_text']}; background: transparent; } QLabel#CompactPathValue { color: {theme['text_strong']}; background: transparent; }`
+
+<a id="errors-settings-gpu"></a>
+
+### 图形与渲染故障
+
+渲染器无法创建或使用设备、表面、着色器或纹理资源。请保留已接受的工作，检查报告的图形后端和支持的驱动程序，再重新打开预览。若设备丢失或崩溃反复发生，请附上原生日志报告；空白预览不代表资源为空。
+
+[`cdmw/ui/themes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/themes.py)
+
+- `QLabel#MetricChip { color: {theme['text_strong']}; background: {theme['field_alt']}; border: 1px solid {theme['border']}; border-radius: 4px; padding: 3px 8px; font-weight: 600; } QLabel#MetricChip[chipRole="format"], QLabel#MetricChip[chipRole="info"] { color: {theme['text_strong']}; background: {theme['accent_soft']}; border-color: {theme['accent']}; } QLabel#MetricChip[chipRole="ready"] { color: {theme['accent_text']}; background: {theme['accent']}; border-color: {theme['accent']}; } QLabel#MetricChip[chipRole="warn"] { color: {theme['warning_text']}; background: {theme['warning_bg']}; border-color: {theme['warning_border']}; } QLabel#MetricChip[chipRole="block"] { color: {theme['error']}; background: {theme['warning_bg']}; border-color: {theme['warning_border']}; } QLabel#ItemFinderIconPreview, QLabel#DDSDetailThumbnail { color: {theme['text_muted']}; background: {theme['preview_bg']}; border: 1px solid {theme['border_strong']}; border-radius: 6px; } QPlainTextEdit#HkxLineNumbers { color: {theme['text_muted']}; background: {theme['field_alt']}; border: 1px solid {theme['border']}; } QFrame#AssignmentSummary { background: {theme['surface_alt']}; border: 1px solid {theme['border']}; border-radius: 6px; } QLabel#AssignmentTitle { color: {theme['accent']}; background: transparent; font-weight: 600; } QLabel#AssignmentWarning { color: {theme['warning_text']}; background: transparent; font-weight: 600; } QFrame#ArchiveSwapBanner { background: {theme['warning_bg']}; border: 1px solid {theme['warning_border']}; border-radius: 4px; } QLabel#ArchiveSwapBannerLabel { color: {theme['warning_text']}; background: transparent; } QLabel#StatusLabel { color: {theme['text_muted']}; background: transparent; } QLabel#StatusLabel[error="true"] { color: {theme['error']}; } QLabel#PreviewLabel { border: 1px solid {theme['border_strong']}; border-radius: 5px; background: {theme['preview_bg']}; color: {theme['text_muted']}; padding: 8px; } QFrame#MeshEditorDraftChoiceCard { background: {theme['surface']}; border: 1px solid {theme['border_strong']}; border-radius: 6px; } QFrame#MeshEditorDraftChoiceCard QLabel { background: transparent; border: none; }`
+
+<a id="errors-settings-configuration"></a>
+
+### 设置、架构与版本
+
+设置、文档架构或协议与此构建的要求不符。请使用匹配的应用和辅助程序版本，检查指出的设置，并以支持的格式重新打开或导出。修改前先保留原配置。
+
+[`cdmw/services/localization_file_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/localization_file_service.py)
+
+- `Language schema_version must be an integer.`
+- `Unsupported language schema_version: {schema_version}.`
+
+[`cdmw/ui/localization_catalogs_v2.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization_catalogs_v2.py)
+
+- `Built-in UI language {code} must use schema_version 2.`
+
+[`cdmw/ui/shell/profile_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/profile_controller.py)
+
+- `Profile file contains no profile data to import. A profile needs workflow configuration fields or an app settings snapshot; importing this file would only reset the current setup to defaults.`
+- `Profile setting '{key}' must be a boolean.`
+- `Profile setting '{key}' must be an integer.`
+- `Profile setting '{key}' must be text.`
+- `Profile settings contain an empty key.`
+- `Profile settings must be a JSON object.`
+
+<a id="errors-settings-internal"></a>
+
+### 意外或转发的故障
+
+组件已停止，或转发了具体原因位于附带详情中的错误。请记录操作、完整消息、应用或辅助程序版本以及可复现的输入。重新打开最后接受的工作成果；遇到反复故障应报告，而不是强行执行。
+
+[`cdmw/app/bootstrap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/app/bootstrap.py)
+
+- `CDMW could not enable automatic cleanup of its helper processes. Startup stopped before launching any helpers. Windows did not accept the application job object.`
+- `CDMW could not enable automatic cleanup of its helper processes. Startup stopped before launching any helpers. {detail}`
+- `Choose isolated renderer host without --cli or --gui.`
+- `Choose only one of --cli or --gui.`
+- `Legacy isolated renderer hosts were removed; model previews use the resident Preview renderer.`
+- `Use --cditem-device-tests without other application modes or options.`
+
+[`cdmw/app/startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/app/startup_smoke.py)
+
+- `Mesh Editor packaged evidence failed: {type(exc).__name__}: {exc}`
+
+[`cdmw/core/iteminfo_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/iteminfo_settings.py)
+
+- `The full-width quantity edit did not round-trip.`
+- `Unknown ItemInfo policy flag value.`
+- `Unqualified price item wrapper.`
+
+[`cdmw/core/upscale_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_profiles.py)
+
+- `Failed to copy {source_file}`
+
+[`cdmw/domain/localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/localization.py)
+
+- `Plural translation for {source} has no categories.`
+- `Plural translation {category} for {source} is blank.`
+- `Plural translation {category} placeholders do not match {source}.`
+- `Translation for {source} is blank.`
+- `Translation placeholders do not match {source}.`
+- `Unknown plural category {raw_category} for {source}.`
+
+[`cdmw/modding/pac_xml_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_xml_profiles.py)
+
+- `Material authority review: unknown material-response parameter {_authority_parameter_location(parameter)} ({parameter.parameter_type}).`
+- `Material authority review: {len(unknown) - 12} more unknown response parameter(s).`
+- `PAC XML runtime ABI changed: wrapper ItemID sequence differs.`
+- `Protected PBD simulation material refs removed from PAC XML.`
+- `{left.wrapper_name or '<unnamed>'}: protected PAC XML param removed: {removed}.`
+- `{left.wrapper_name or '<unnamed>'}: protected PAC XML wrapper removed.`
+- `{left.wrapper_name or '<unnamed>'}: protected shader changed from {left.shader_name or '<none>'} to {right.shader_name or '<none>'}.`
+- `{prefix}: {len(inherited) - 12} more inherited target-side influence parameter(s).`
+- `{wrapper.wrapper_name or '<unnamed>'} {ref.parameter_name}: stock runtime {old.texture_path} replaced by mod-owned {ref.texture_path} without explicit opt-in.`
+
+[`cdmw/modding/pbd_profile_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pbd_profile_edit.py)
+
+- `Physics profile assignment is ambiguous or does not match the PAC.`
+
+[`cdmw/services/localization_file_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/localization_file_service.py)
+
+- `Translate only values in the translations object and keep the English keys and named placeholders unchanged. Plural objects use CLDR category names. Longer text can make buttons, tabs, and dialogs look crowded or clipped.`
+
+[`cdmw/services/modify_original_workspace_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/modify_original_workspace_service.py)
+
+- `OBJ export did not produce an editable clone file.`
+
+[`cdmw/ui/localization_catalogs_v2.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization_catalogs_v2.py)
+
+- `Built-in UI catalog {spec.code} does not match English: {detail}`
+- `Built-in UI language {code} has no translations object.`
+- `Built-in UI language {spec.code} has no translations object.`
+
+[`cdmw/ui/settings_helper_discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/settings_helper_discovery.py)
+
+- `Asset authoring helper discovery failed: {exc}`
+- `Asset authoring helper version check failed: {message}`
+
+[`cdmw/ui/shell/app_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/app_startup.py)
+
+- `Unknown GUI startup smoke target: {target}`
+
+[`cdmw/ui/shell/profile_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/profile_controller.py)
+
+- `Could not open crash reports folder: {crash_reports_dir}`
+- `ERROR: {exc}`
+
+[`cdmw/ui/shell/settings_autosave.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/settings_autosave.py)
+
+- `Unknown Texture Workflow panel: {panel}`
+
+[`tools/calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+- `e_send_failed`
+- `existing_game_window_running`
+- `play_key_no_effect`
+- `pre_e_interaction_failed`
+- `window_capture_failed`
+
+CDMW 0.11.0-alpha.27

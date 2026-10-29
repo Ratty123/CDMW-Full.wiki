@@ -1,0 +1,151 @@
+翻訳とプロバイダーのエラーメッセージ
+
+メッセージ索引にはコードのないエラー、検証による拒否、警告、ネイティブ／ヘルパーの診断が含まれます。コードだけでなく特徴的な文言でも検索してください。波括弧やパーセント形式のプレースホルダーはパス、数値、元のエラーなどの実行時値を表し、入力すべき文字列ではありません。
+
+各グループには考えられる原因と対処手順、その後にメッセージと発生元のソースファイルを示します。原因は調査の手掛かりであり、文面だけで確定した診断ではありません。実際のエラーにより具体的な指示があれば従ってください。同じメッセージが別のツールから出ることもあります。
+
+ソース監査の対象はアプリのPython、機能ツール、プロジェクト製のRust、C++、.NETヘルパーです。単体テスト、開発用テストハーネス、生成ファイル、同梱された外部ライブラリは除外します。任意のヘルパーや、インストール済み版で使われない保護された経路の項目もあります。
+
+一部の障害は、実行時に渡された例外、OSのメッセージ、プロバイダーの応答、子プロセスの出力だけを含みます。発生しうる文面を有限のCDMW一覧にすることはできません。外部エラーの説明では、発生元の識別方法と診断に必要な情報の残し方を案内します。
+
+<a id="errors-translations-missing"></a>
+
+### ファイルまたはリソースの欠落
+
+ソースファイルまたはフォルダーが存在しません。設定されたパスを確認して再スキャンしてください。
+
+[`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
+
+- `Language tables changed during loading: {', '.join(missing)}`
+
+<a id="errors-translations-timeout"></a>
+
+### タイムアウト
+
+バックエンド操作が制限時間を超えました。最後の段階を確認し、原因を解決してから再試行してください。
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `the provider timed out`
+
+<a id="errors-translations-cancelled"></a>
+
+### キャンセルされた処理
+
+処理がキャンセルされたか、処理の所有元が閉じられました。キャンセルは入力の破損を示しません。最後に受理された作業を保存し、再試行前に出力や復旧レポートを確認してください。
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `cancelled`
+
+[`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
+
+- `Export cancelled`
+
+<a id="errors-translations-format"></a>
+
+### 無効または不完全なファイルデータ
+
+読み取り側が想定外のヘッダー、エンコーディング、構造、または不完全なデータを検出しました。ファイル種別と対応する関連ファイルを確認し、未変更の原本を試すか、対応設定で再出力してください。解析エラーだけでゲームのインストール破損とは判断できません。
+
+[`tools/translation_studio/language_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/language_index.py)
+
+- `Could not read archive package: {failed[0]}`
+
+<a id="errors-translations-input"></a>
+
+### 無効な値または選択
+
+必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `the provider returned an unexpected reply`
+
+[`tools/translation_studio/language_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/language_index.py)
+
+- `Archive mount table is unexpectedly large: {mount_file}`
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Invalid game language code. Use a code such as eng, rus, or zho-cn.`
+- `Invalid table path. Choose a .paloc path under gamedata/stringtable/binary__.`
+
+<a id="errors-translations-empty"></a>
+
+### 処理できる内容がない
+
+利用できる入力、選択、一致する結果、保留中の変更がありません。フィルターとパスを確認し、必要なデータを読み込んで対象を選択してください。出力が空でも、エクスポートやインストールの成功を意味しません。
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Nothing to export: no lines have been changed.`
+- `Nothing to translate: no lines are in view.`
+
+<a id="errors-translations-authentication"></a>
+
+### 認証情報、権限、使用枠
+
+外部サービスが認証情報、アクセス権、または使用制限を理由に拒否しました。選択したプロバイダー、アカウント権限、残りの使用枠を確認してください。APIキー、認証ヘッダー、秘密トークンをレポートに含めないでください。
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `Windows account encryption was unavailable, so the API key was not written to disk. Everything else was saved, and the key still works for this session; you will need to enter it again next time.`
+
+<a id="errors-translations-configuration"></a>
+
+### 設定、スキーマ、バージョン
+
+設定、文書スキーマ、プロトコルがこのビルドの想定と一致していません。アプリとヘルパーのバージョンを揃え、指定の設定を確認し、対応形式で開き直すか再出力してください。変更前に元の設定を保存してください。
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `Could not save settings: {error}`
+
+<a id="errors-translations-write"></a>
+
+### 出力と公開の失敗
+
+出力の書き込み、検証、公開に失敗しました。出力先、空き容量、権限、レポート全文を確認してください。準備されたファイルは完成した出力とは限りません。再試行、置き換え、インストールの前に最終パスを確認してください。
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Export failed: {error}`
+
+<a id="errors-translations-internal"></a>
+
+### 予期しない、または転送された障害
+
+コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+
+[`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
+
+- `could not reach the provider: {error.reason}`
+- `markup changed: {detail}`
+- `the model did not return this line`
+- `the provider did not return JSON`
+- `the provider returned no text -- try a smaller batch or a higher max reply tokens`
+- `the request failed`
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `line {index}: {reason}`
+
+[`tools/translation_studio/ai_translate.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_translate.py)
+
+- `the reply contained no JSON`
+
+[`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
+
+- `Language table path does not match {language}: {path}`
+- `Use a mod name without folder separators or reserved filename characters.`
+- `row {index} is not in this table`
+- `{language} is not in the archives`
+- `{wanted} is not in the archives`
+
+[`tools/translation_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/tab.py)
+
+- `Could not list languages: {error}`
+- `Load failed: {error}`
+
+CDMW 0.11.0-alpha.27

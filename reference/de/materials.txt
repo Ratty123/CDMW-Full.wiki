@@ -1,0 +1,863 @@
+Materialfehlermeldungen
+
+Der Meldungsindex enthält Fehler ohne Code, Prüfverweigerungen, Warnungen sowie native und Hilfsprogrammdiagnosen. Suchen Sie auch nach einem charakteristischen Teil der Meldung. Klammern und Prozentplatzhalter stehen für Laufzeitwerte wie Pfade, Zahlen oder vorgelagerte Fehler; Sie müssen diese Zeichen nicht eingeben.
+
+Jede Gruppe nennt mögliche Ursachen und Abhilfen, danach die Meldungen und ihre verantwortlichen Quelldateien. Eine Ursache ist ein Anhaltspunkt, keine allein durch den Wortlaut bewiesene Diagnose. Befolgen Sie genauere Hinweise in der tatsächlichen Fehlermeldung. Gleiche Meldungen können aus unterschiedlichen Werkzeugen stammen.
+
+Die Quellprüfung umfasst Anwendungs-Python, Funktionswerkzeuge und eigene Rust-, C++- und .NET-Hilfsprogramme. Unit-Tests, Entwicklungs-Testumgebungen, generierte Dateien und eingebundene Fremdbibliotheken sind ausgenommen. Ein Eintrag kann zu einem optionalen Hilfsprogramm oder einem geschützten Pfad gehören, den Ihre installierte Version nicht verwendet.
+
+Manche Fehler enthalten nur eine zur Laufzeit übergebene Ausnahme, Betriebssystemmeldung, Anbieterantwort oder Unterprozessausgabe. Ihre möglichen Texte bilden keine endliche CDMW-Liste. Die Hinweise zu externen Fehlern erklären, wie Sie die Quelle bestimmen und die benötigten Diagnosedetails bewahren.
+
+<a id="errors-materials-missing"></a>
+
+### Fehlende Dateien oder Ressourcen
+
+Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
+
+[`cdmw/core/final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+
+- `DDS payload bytes and source file are unavailable.`
+
+[`cdmw/core/item_dye_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_dye_material.py)
+
+- `The dye mask parameter is missing or repeated`
+
+[`cdmw/core/material_authority_build_artifacts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_build_artifacts.py)
+
+- `Canonical emissive Material Authority state is missing its intensity.`
+- `Material Authority build is missing its acknowledged fingerprint.`
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `Channel visualization missing for material-bound DDS output: {target_path}.`
+- `DDS validation is missing a DDS format for {target_path}.`
+- `DDS validation is missing dimensions for {target_path}.`
+- `DDS validation missing for {target_path}.`
+- `Final DDS missing for routed material binding: {material_name}.`
+- `Generated DDS output is missing source conversion note: {target_path}.`
+- `Material routing row is incomplete for {material_name}: {', '.join(missing_route_fields) if missing_route_fields else 'missing output path'}.`
+- `Material/mask DDS conversion policy is missing packed channel semantics: {target_path}.`
+- `Normal DDS conversion policy is missing normal-Y requirement: {target_path}.`
+- `Normal DDS output is missing recorded normal-Y policy: {target_path}.`
+- `PAC/XML inherited target influence has {len(missing_identities)} unmatched neutralization action row(s): {sidecar_path}.`
+- `PAC/XML sidecar output is missing edit-summary evidence: {target_path}.`
+- `PAC/XML sidecar structural comparison is missing or unavailable: {target_path}.`
+- `Report is missing package root evidence.`
+- `Report is missing source path evidence.`
+- `Source material alpha/opacity diagnostics missing for {material_name}.`
+- `Source material channel diagnostics missing for {material_name}.`
+- `Source material classification missing for {material_name}.`
+- `Source material emissive diagnostics missing for {material_name}.`
+- `Source material roughness/metalness diagnostics missing for {material_name}.`
+- `Source material submesh/section evidence missing for {material_name}.`
+- `Source material texture facts missing for {material_name}.`
+- `Source texture channel statistics missing for {material_name}: {texture_name}.`
+- `Source texture color-space assumption missing for {material_name}: {texture_name}.`
+- `Source texture image format missing for {material_name}: {texture_name}.`
+- `Source texture resolution missing for {material_name}: {texture_name}.`
+- `Texture output is missing conversion policy evidence: {target_path}.`
+- `Visible color DDS conversion policy is missing channel order: {target_path}.`
+
+[`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
+
+- `Shader material bindings were not found: {detail}`
+
+[`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
+
+- `Glow material bindings were not found: {detail}`
+- `Translucency material bindings were not found: {detail}`
+
+[`cdmw/domain/mesh/material_export_safety.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/material_export_safety.py)
+
+- `Corpus-proven target wrapper support missing: source material {source_name} requires {', '.join(missing)}, but generated wrapper {target_name} does not prove it.`
+
+[`cdmw/modding/material_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_profiles.py)
+
+- `Complete swap probe source package is missing: {source_package}`
+
+[`cdmw/modding/material_rebuilt_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_rebuilt_payloads.py)
+
+- `Cannot atlas/bake {target_name}: missing source slot {slot_kind} for {material_name}.`
+- `Cannot atlas/bake {target_name}: missing source texture set {material_name}.`
+
+[`cdmw/modding/material_sidecar_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_sidecar_patching.py)
+
+- `Could not find _parameters vector for injected texture target: {target_name}`
+- `Could not find sidecar material wrapper for injected texture target: {target_name}`
+- `Could not find {old_parameter_name} texture parameter by path for {rename.target_material_name}: {texture_path}`
+- `Could not find {old_parameter_name} texture parameter for {target_name}: {texture_path}`
+
+[`cdmw/modding/material_sidecar_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_sidecar_payloads.py)
+
+- `Authoritative donor material recipe could not find donor wrapper for {target_name or 'target wrapper'}.`
+- `Could not clone material wrapper for source-owned section {target_name}; donor wrapper {donor_name} was not found.`
+- `Donor material behavior could not find donor wrapper for {target_name or 'target wrapper'}.`
+- `Donor material profile could not find donor wrapper for {target_name or 'target wrapper'}.`
+- `Donor material source target wrapper was not found: {target_name}.`
+- `{missing_count} donor material texture reference(s) had no readable local DDS source; the patched sidecar may rely on files already present in the target archive.`
+
+[`cdmw/modding/material_source_driven.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_source_driven.py)
+
+- `Could not find an original DDS template for {source_slot.slot_kind} source {source_slot.source_path.name}.`
+
+[`cdmw/modding/material_texture_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_texture_payloads.py)
+
+- `Manual texture slot target was not found in original bindings: {target_path}`
+- `Manual texture source file is missing: {source_path_text}`
+- `Missing base-color parameter injection was requested, but no existing base/overlay texture parameter was available to clone.`
+- `Source-material texture override file is missing: {source_path_text}`
+
+[`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
+
+- `Native DirectXTex DDS encode failed for {missing.input_path.name}.`
+
+[`cdmw/services/preview_material_status.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/preview_material_status.py)
+
+- `Missing material textures: {detail}`
+
+[`cdmw/ui/archive_browser/material_sidecar_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_actions.py)
+
+- `Archive dependencies are unavailable for texture resolution.`
+
+[`cdmw/ui/archive_browser/material_sidecar_document_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_document_controller.py)
+
+- `Material sidecar editor is unavailable: {exc}`
+
+[`cdmw/ui/archive_browser/material_sidecar_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_editor_dialog.py)
+
+- `Material sidecar editor is unavailable: {exc}`
+
+[`cdmw/ui/mesh_editor/tab_dotnet_material_commit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_commit.py)
+
+- `atomic resident material state commit is unavailable`
+
+[`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
+
+- `DDS candidate skipped:missing header:`
+
+[`tools/build_mesh_material_profile_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/build_mesh_material_profile_corpus.py)
+
+- `Representative {category} PAC is missing: {virtual_path}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
+
+- `Preview Core material graph is missing its base layer`
+
+<a id="errors-materials-cancelled"></a>
+
+### Abgebrochene Vorgänge
+
+Der Vorgang wurde abgebrochen oder sein Besitzer geschlossen. Ein Abbruch belegt keine beschädigte Eingabe. Bewahren Sie den letzten angenommenen Arbeitsstand auf und prüfen Sie Ausgabe oder Wiederherstellungsbericht vor einem neuen Versuch.
+
+[`cdmw/rendering/material_combiner_images.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/material_combiner_images.py)
+
+- `Material preview synthesis cancelled.`
+
+[`cdmw/services/mesh_dotnet_material_compiler.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_material_compiler.py)
+
+- `Mesh .NET resident material compilation cancelled.`
+
+[`cdmw/services/mesh_dotnet_material_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_material_package.py)
+
+- `Mesh .NET material package synthesis cancelled.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
+
+- `Preview load cancelled`
+
+<a id="errors-materials-unsupported"></a>
+
+### Nicht unterstützte Vorgänge
+
+Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwenden Sie einen unterstützten Weg.
+
+[`cdmw/core/item_dye_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_dye_material.py)
+
+- `The material's model-property boundaries are unsupported`
+
+[`cdmw/domain/textures/material_authority_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/material_authority_state.py)
+
+- `Blocked: {message or 'Material Authority cannot be represented safely.'}`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `resident material parameter has an unsupported value`
+
+[`cdmw/services/pac_material_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/pac_material_graph.py)
+
+- `unsupported`
+
+<a id="errors-materials-format"></a>
+
+### Ungültige oder unvollständige Dateidaten
+
+Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvollständige Nutzdaten gefunden. Prüfen Sie Dateityp und passende Begleitdateien. Versuchen Sie ein unverändertes Original oder exportieren Sie mit unterstützten Einstellungen neu. Ein Lesefehler allein belegt keine beschädigte Spielinstallation.
+
+[`cdmw/core/archive_mesh_import_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_materials.py)
+
+- `Material Authority exact build state is incomplete.`
+
+[`cdmw/core/final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+
+- `Uncompressed DDS channel order detected: {channel_order.upper()}. Verify RGBA/BGRA expectations.`
+
+[`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
+
+- `{name}: source parameter type does not match the decoded shader.`
+- `{name}: the source texture binding is incomplete.`
+
+[`cdmw/modding/material_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_profiles.py)
+
+- `Complete swap probe variant {variant.name} produced no package payloads.`
+- `Complete swap probe variants did not produce distinct material-mask payloads.`
+
+[`cdmw/modding/material_rebuilt_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_rebuilt_payloads.py)
+
+- `PAC-driven texture payloads were built, but no .pac_xml sidecar changes were applied. This is expected only when texture paths are overwritten in-place.`
+
+[`cdmw/modding/material_sidecar_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_sidecar_payloads.py)
+
+- `Generated {len(sidecar_payloads)} donor material sidecar patch payload(s).`
+- `Included {len(payloads)} donor material recipe texture file(s).`
+
+[`cdmw/modding/material_source_driven.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_source_driven.py)
+
+- `PAC XML runtime profile parser skipped {PurePosixPath(sidecar_path).name}: {exc}`
+
+[`cdmw/modding/material_texture_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_texture_payloads.py)
+
+- `Applied {len(payloads)} manual texture slot override(s).`
+- `Texture contract warning: generated payload overrides stock/shared shader texture {target_path}; this can tint the model, add grime/speckles, or affect shared material layers. This is manual-only and should not be produced by conservative auto-routing.`
+- `{source_slot.source_path.name}: baking source {adjustment} by re-encoding DDS source.`
+
+[`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
+
+- `Native DirectXTex DDS decode failed for {channel}.`
+
+[`cdmw/ui/archive_browser/material_sidecar_editor_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_editor_helpers.py)
+
+- `Could not read material sidecar: {error}`
+
+[`cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py)
+
+- `Compiled material payload could not be sent.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
+
+- `Preview Core material DDS {path} could not be decoded: {error}`
+- `Preview Core material DDS {} was not decoded`
+
+<a id="errors-materials-input"></a>
+
+### Ungültige Werte oder Auswahl
+
+Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln des Werkzeugs nicht. Korrigieren Sie das genannte Feld, den Bereich, den Gegenstand oder die Abhängigkeit und erstellen Sie den Plan oder Prüfbericht erneut. Übernehmen Sie Kennungen aus den passenden Quelldaten, statt Ersatzwerte zu erraten.
+
+[`cdmw/core/archive_mesh_import_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_materials.py)
+
+- `Full Import Model Replacement requires generated target material sidecar output.`
+
+[`cdmw/core/final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+
+- `Source material has no metalness texture or scalar hint; preview/export must use defaults or target response.`
+- `Source material has no roughness texture or scalar hint; preview/export must use defaults or target response.`
+
+[`cdmw/core/item_dye_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_dye_material.py)
+
+- `Every dye assignment must name an exact target material submesh`
+
+[`cdmw/core/material_authority_build_artifacts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_build_artifacts.py)
+
+- `Canonical emissive Material Authority state has an invalid color.`
+- `Generated Material Authority sidecar cannot represent {material_name}: {detail}.`
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `Material authority report is not a JSON object: {report_path}`
+- `Packed material-mask channel visualization does not match expected semantics: {target_path}.`
+- `Packed material-mask conversion policy does not match expected semantics: {target_path}.`
+
+[`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
+
+- `Cannot identify the material shader.`
+- `EyeCover requires Create New Item texture preparation.`
+- `EyeCover requires an explicit {name} binding; its game default uses a face texture.`
+- `Painted cutouts require owned mask texture preparation.`
+- `{family.label} requires {family.shader} or a compatible plain material with a base colour texture.`
+
+[`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
+
+- `Surface overrides must belong to selected translucent materials.`
+
+[`cdmw/domain/textures/material_authority_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/material_authority_state.py)
+
+- `Material Authority controls must be classified exactly once.`
+- `Material Authority fingerprints require finite values.`
+
+[`cdmw/modding/material_rebuilt_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_rebuilt_payloads.py)
+
+- `Cannot atlas/bake {target_name}: atlas padding leaves no drawable area.`
+- `Cannot atlas/bake {target_name}: no original DDS template exists for {role}.`
+- `Cannot atlas/bake {target_name}: no source material names were recorded.`
+- `Cannot atlas/bake {target_name}: source {slot_kind} texture for {material_name} is unreadable: {source_slot.source_path} ({exc}).`
+- `No replacement texture set was selected for rebuilt draw section {target_name}.`
+- `{target_path} expects a packed material/mask texture; using {source_slot.slot_kind} source {source_slot.source_path.name}. Bake or pack metallic/roughness/AO into the game's expected mask layout for best results.`
+
+[`cdmw/modding/material_sidecar_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_sidecar_payloads.py)
+
+- `{target_name}: cannot inject _overlayColorTexture because no compatible base texture template was found.`
+
+[`cdmw/modding/material_source_driven.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_source_driven.py)
+
+- `No replacement texture set was selected for rebuilt draw section {target_name}.`
+- `Strict source-owned routing cannot choose a texture fallback for factor-only material {texture_set.material_name} on {target_name}: multiple source texture sets are available ({names}). Choose a source material override or split the draw section.`
+
+[`cdmw/modding/material_texture_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_texture_payloads.py)
+
+- `DDS replacement {source_slot.source_path.name} differs from target template: {', '.join(mismatch_parts)}.`
+- `Manual texture override role mismatch: {target_path} expects {slot_kind.replace('_', ' ')}, but {source_path.name} looks like {source_role.replace('_', ' ')}.`
+- `Native DDS encode failed or produced an invalid DDS{detail}.`
+- `Source-material texture override is not a supported image file: {source_path_text}`
+- `Source-material texture override role mismatch: {source_material_name} expects {normalized_slot.replace('_', ' ')}, but {source_path.name} looks like {source_role.replace('_', ' ')}.`
+- `Texture contract warning: {parameter_name or 'material parameter'} expects {expected_role.replace('_', ' ')}, but the generated DDS at {texture_path} came from a {generated_role.replace('_', ' ')} source{source_note}.`
+- `{source_png.name}: native DDS encode produced an invalid DDS ({native_encode_error}).`
+
+[`cdmw/modding/material_texture_routing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_texture_routing.py)
+
+- `Texture routing blocker: source-owned draw section {target_name} still contains multiple replacement material sets ({', '.join(candidate_names)}). Draw-section cloning must split these before export.`
+
+[`cdmw/modding/mesh_interchange_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_materials.py)
+
+- `Separate material maps use different UV bindings; they cannot share a packed texture.`
+
+[`cdmw/modding/scene_material_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_material_audit.py)
+
+- `Alpha mode is active without a separate opacity texture; base alpha must be preserved.`
+
+[`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
+
+- `External preview image batch cannot contain DDS input.`
+- `Generated DDS failed readback: {info.reason or 'invalid DDS metadata'}`
+- `Generated DDS has the wrong preview contract: expected {output_format}/{expected_mips} mips/{'srgb' if output_srgb else 'linear'}, got {info.format_name}/{info.mip_count} mips/{'srgb' if info.srgb else 'linear'}`
+- `Generated DDS has the wrong preview dimensions: expected {expected_width}x{expected_height}, got {info.width}x{info.height}`
+- `Source {channel} DDS failed readback: {source_info.reason or 'invalid DDS metadata'}`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `committed resident material resource must be a DDS file`
+- `resident material parameter must be finite`
+- `resident texture resource id is required`
+
+[`cdmw/ui/archive_browser/material_sidecar_document_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_document_controller.py)
+
+- `Material sidecar worker returned invalid data.`
+
+[`cdmw/ui/archive_browser/material_sidecar_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_editor_dialog.py)
+
+- `Material sidecar export preparation returned invalid data.`
+- `Preview material preview rejected the canonical package.`
+
+[`cdmw/ui/archive_browser/material_sidecar_editor_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_editor_helpers.py)
+
+- `Material edit cannot be previewed yet: {error}`
+- `Preview warning: Material Values uses an approximate CDMW preview shader. It cannot exactly match Crimson Desert's in-game material, lighting, dye, and post-process rendering, so colors shown here may differ in game. Test the exported mod in game before trusting final colors.`
+
+[`cdmw/ui/mesh_editor/tab_archive_material_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_archive_material_context.py)
+
+- `Archive material context returned an invalid texture package.`
+
+[`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
+
+- `rejected`
+
+[`native/cdmw_preview_core/src/owners/material_selection.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_selection.cpp)
+
+- `rejected cross-component candidate`
+- `rejected cross-part candidate`
+- `rejected cross-slot candidate`
+- `rejected cross-wrapper candidate`
+- `rejected layer-only height candidate`
+- `rejected layer-only material-response candidate`
+- `rejected layer-selector mask candidate`
+- `rejected placeholder candidate`
+- `rejected support-only skin detail candidate`
+
+[`tools/audit_pac_xml_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_pac_xml_material_authority.py)
+
+- `Resume report must contain a JSON object: {args.out_json}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
+
+- `Painted material channel requires one owned source texture`
+- `Preview Core composed texture ownership LOD is invalid`
+
+<a id="errors-materials-limits"></a>
+
+### Ressourcen- und Formatgrenzen
+
+Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze. Verkleinern Sie die betroffene Auswahl oder exportieren Sie unterstützte Teilmengen. Eine Formatgrenze kann einen anderen Ablauf erfordern; entfernen Sie nicht die Schutzprüfung und erzwingen Sie kein abgeschnittenes Ergebnis.
+
+[`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
+
+- `Material sidecar exceeds the supported size limit.`
+
+[`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
+
+- `Glow material sidecar exceeds the supported size limit.`
+- `Translucency material sidecar exceeds the supported size limit.`
+
+[`cdmw/modding/material_rebuilt_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_rebuilt_payloads.py)
+
+- `Cannot atlas/bake {target_name}: atlas size {atlas_width}x{atlas_height} exceeds 4096.`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `resident material parameter sequence is too large`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
+
+- `Preview Core composed resources exceed the total texture byte safety limit`
+- `Preview Core decoded material sources exceed the 512 MiB limit`
+- `Preview Core material LOD exceeds this platform`
+- `Preview Core material dimensions exceed this platform`
+- `Preview Core material source offset overflowed`
+- `Preview Core resized material size exceeds this platform`
+- `Preview Core resized material size overflowed`
+- `Preview Core resized material sources exceed the 512 MiB limit`
+- `Preview Core source DDS byte count exceeds this platform`
+- `Preview Core source DDS byte count overflowed`
+- `Preview Core source DDS count exceeds this platform`
+- `Preview Core source DDS decode count overflowed`
+- `Preview Core source DDS reference count overflowed`
+
+<a id="errors-materials-empty"></a>
+
+### Keine verarbeitbaren Inhalte
+
+Dem Vorgang fehlen verwendbare Eingaben, eine Auswahl, passende Ergebnisse oder ausstehende Änderungen. Prüfen Sie Filter und Pfade, laden Sie die benötigten Daten und wählen Sie die gewünschten Inhalte. Eine leere Ausgabe belegt keinen erfolgreichen Export oder eine erfolgreiche Installation.
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `Ready generated route has no matching texture output row: {material_name} -> {route_output_path}.`
+
+[`cdmw/modding/material_source_driven.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_source_driven.py)
+
+- `PAC XML corpus index unavailable or empty: {root_note}.`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `resident material state update is empty`
+- `resident material update has no valid targets or parameters`
+
+[`native/cdmw_preview_core/src/owners/material_binding_build.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_binding_build.cpp)
+
+- `native material index: no matching .pac_xml/.pam_xml/.pamlod_xml/.pami/.material/.technique/.prefab sidecar`
+
+<a id="errors-materials-conflict"></a>
+
+### Vorhandene oder widersprüchliche Ausgabe
+
+Das Ziel existiert bereits oder kollidiert mit einem anderen Paket oder Vorgang. Prüfen Sie es und wählen Sie einen getrennten Ausgabenamen oder den vorgesehenen Ersetzungsablauf. Löschen Sie keine unbekannten Dateien und kombinieren Sie keine überlappenden Mods, um die Warnung zu unterdrücken.
+
+[`cdmw/core/item_dye_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_dye_material.py)
+
+- `Duplicate material binding in a model property`
+
+[`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
+
+- `Ambiguous duplicate material parameter: {name}`
+
+<a id="errors-materials-stale"></a>
+
+### Geänderter oder veralteter Zustand
+
+Quelle, Auswahl, Revision oder Ergebnis passen nicht mehr zum aktiven Vorgang. Aktualisieren Sie aus der aktuellen Quelle und wiederholen Sie Auswahl oder Prüfung. Bewahren Sie angenommene Arbeit auf; alte Antworten werden gegebenenfalls bewusst ignoriert, statt neuere Änderungen zu überschreiben.
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `PAC/XML submesh binding order/count changed from source: {target_path}.`
+- `PAC/XML wrapper order/count changed from source: {target_path}.`
+- `PAC/XML wrapper/submesh ItemID or IdBase changed from source: {target_path}.`
+
+[`cdmw/modding/material_source_driven.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_source_driven.py)
+
+- `Complete external swap removed stale original material wrapper(s) from rebuilt PAC XML: {detail}`
+- `Complete external swap removed stale original material wrapper(s) from rebuilt PAC XML: {detail} ...`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `stale resident material revision: expected {int(expected_mesh_revision)}, current {session.revision}`
+
+<a id="errors-materials-integrity"></a>
+
+### Integritäts- und Identitätsprüfungen
+
+Bytes, Hash, Signatur oder Quellidentität stimmen nicht mit der erwarteten Ein- oder Ausgabe überein. Bewahren Sie Originale und Fehlerbericht auf, stellen Sie passende Begleitdateien wieder her und stoppen Sie wiederholte Schreibversuche. Ändern Sie kein Manifest oder Protokoll, um die Abweichung zu verbergen.
+
+[`cdmw/core/material_authority_build_artifacts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_build_artifacts.py)
+
+- `Resolved Material Authority DDS hash changed before Build Mod.`
+- `Resolved Material Authority binding is missing a readable hashed DDS artifact.`
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `PAC/XML sidecar output is missing bytes or sha256 evidence: {target_path}.`
+- `Specular-glossiness material output lacks conversion provenance: {target_path}.`
+- `Texture output is missing bytes or sha256 evidence: {target_path}.`
+- `Texture output is missing payload/source provenance evidence: {target_path}.`
+
+[`cdmw/modding/material_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_profiles.py)
+
+- `Complete swap probe variants changed geometry; expected identical mesh payload hashes.`
+
+[`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
+
+- `Content-addressed Material Authority DDS cache hash mismatch.`
+- `Published Material Authority DDS failed hash readback.`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `committed resident material DDS failed hash readback`
+- `resident material DDS hash does not match the resolved state`
+
+<a id="errors-materials-configuration"></a>
+
+### Einstellungen, Schemata und Versionen
+
+Einstellungen, Dokumentschema oder Protokoll passen nicht zu diesem Build. Verwenden Sie zueinander passende Anwendungs- und Hilfsprogrammversionen, prüfen Sie die genannte Einstellung und öffnen oder exportieren Sie im unterstützten Format neu. Bewahren Sie die ursprüngliche Konfiguration vor Änderungen auf.
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `Material authority report is missing preview settings evidence.`
+- `Material authority report preview settings are missing final/tool preview mesh/texture evidence.`
+- `Material authority report preview settings are missing normal-Y policy evidence.`
+- `Material authority report preview settings are missing source preview mesh/texture evidence.`
+- `Texture conversion policy role mismatch for {target_path}: {detail}.`
+- `Unsupported material authority report schema: {schema or '<missing>'}.`
+
+<a id="errors-materials-write"></a>
+
+### Ausgabe- und Veröffentlichungsfehler
+
+Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen Sie Ziel, freien Speicherplatz, Berechtigungen und vollständigen Bericht. Eine vorbereitete Datei ist noch keine fertige Ausgabe; prüfen Sie den endgültigen Pfad vor Wiederholung, Ersetzung oder Installation.
+
+[`cdmw/core/material_authority_build_artifacts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_build_artifacts.py)
+
+- `Material Authority build has no exact DDS artifacts to publish.`
+
+[`cdmw/core/material_sidecar_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_sidecar_package.py)
+
+- `Refusing to publish material sidecar package outside the export root: {package_root}`
+
+[`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
+
+- `DDS cache write failed:`
+
+<a id="errors-materials-internal"></a>
+
+### Unerwartete oder weitergegebene Fehler
+
+Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
+
+[`cdmw/core/archive_mesh_import_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_materials.py)
+
+- `Full Import Model Replacement could not generate a patched target material sidecar.`
+- `Material Authority exact build failed closed: {exc}`
+
+[`cdmw/core/final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+
+- `DDS has multiple material binding roles; verify routing is intentional.`
+- `Normal Y policy is recorded for preview/export review.`
+- `Normal source filename did not declare green_up/directx; verify Y was not flipped incorrectly.`
+- `Normal texture is not BC5; verify tangent-space XY packing and normal Y policy.`
+- `Normal texture uses an sRGB format; normals should be linear.`
+- `Same DDS is bound to both base/color and emissive parameters; source emissive authority is ambiguous.`
+- `Same DDS is bound to visible color/emissive and technical material roles.`
+- `Source material declares alpha but no opacity/alpha texture slot is present.`
+- `Source material has emissive scalar/color data but no emissive texture.`
+- `Source material has no base-color texture in the package preview model.`
+- `Source material has no emissive texture or scalar hint.`
+- `Source material has vertex alpha opacity data.`
+- `Source material has vertex color data that can tint or replace base color.`
+- `Source packed material texture alpha channel carries technical data, not visible opacity.`
+- `Source texture alpha channel carries visible opacity evidence.`
+- `Specular/gloss texture appears to be used as base color; verify source workflow routing.`
+- `Specular/glossiness source channels will derive roughness/metalness for Crimson material masks.`
+- `Technical/material slot uses sRGB format; packed scalar channels should be linear.`
+- `Visible color DDS is not marked sRGB; verify intended color space.`
+- `Visible color slot uses a scalar/vector technical DDS format.`
+
+[`cdmw/core/item_dye_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_dye_material.py)
+
+- `No proven dye material for {entry.source_submesh}, property {property_index}`
+- `The dye mask parameter has an ambiguous resource binding`
+- `{wrapper.submesh_name}: this dye mapping would replace the edited material. Remove its dye mapping or restore its appearance edits.`
+
+[`cdmw/core/material_authority_build_artifacts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_build_artifacts.py)
+
+- `Build Mod Material Authority DDS failed byte-for-byte readback.`
+- `Canonical Material Authority parameters conflict on shared target material {target_name}.`
+- `Canonical Material Authority parameters have no Build Mod material target.`
+- `Canonical Material Authority parameters have no generated sidecar readback.`
+- `Resolved Material Authority artifact has no Build Mod target: {binding.get('material_name', '')} {channel}.`
+
+[`cdmw/core/material_authority_report_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_authority_report_check.py)
+
+- `Blocking material authority risk flag(s): {detail}`
+- `DDS validation failed for {target_path}: {status}.`
+- `DDS validation warning for {target_path}: {', '.join(finding_codes) or 'warning'}.`
+- `PAC/XML inherited target influence lacks neutralization action rows: {sidecar_path}.`
+- `PAC/XML parameter ABI names, types, ItemIDs, or indexes changed: {target_path}.`
+- `PAC/XML wrapper order does not match _subMeshResources binding order: {sidecar_path}.`
+- `PAC/XML wrapper order rows exist but no _subMeshResources binding evidence was recorded.`
+- `Ready generated route has no requested/resolved output path: {material_name}.`
+- `Report has PAC/XML authority rows but no sidecar output artifact rows.`
+- `Report has no PAC/XML sidecar authority rows.`
+- `Report has no material routing rows.`
+- `Report has no target section rows.`
+- `Report has no texture output rows.`
+- `Review material authority risk flag: {flag}.`
+- `Role diagnostic warning for {target_path}: {code}.`
+- `Source material diagnostic warning for {material_name}: {code}.`
+- `Source material section has no geometry counts for {material_name}.`
+- `Source preview has more visible texture sets than final/tool preview ({source_texture_value}/{final_texture_value}).`
+- `Texture conversion source-route diagnostic warning for {target_path}: {code}.`
+- `Texture output targets stock/shared runtime texture path: {target_path}.`
+- `Texture route references stock/shared runtime texture path: {material_name}.`
+- `Texture route used basename-only diagnostic matching: {material_name}.`
+- `Visible base-color output is still very dark for {target_path} (luma mean {luma_mean}) after recorded Material Authority brightness/tone adjustment (auto {auto_brightness}%, source {source_brightness}%, tone {tone_contrast}%).`
+- `Visible base-color output is very dark for {target_path} (luma mean {luma_mean}); no Material Authority brightness/tone adjustment was recorded.`
+- `Visible-color channel visualization does not match DDS channel order for {target_path}.`
+
+[`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
+
+- `Ambiguous material binding: {name}`
+- `Dye roughness is inactive because the source hair dye alpha is zero. This edit will not enable dye or change its colour.`
+- `The static material has no parameter block.`
+- `World-object and equipment shaders use different vertex pipelines.`
+- `{field.label}: the owned texture override was not prepared.`
+
+[`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
+
+- `The material has no editable parameter vector.`
+- `a plain material needs a base colour texture`
+- `no material wrappers were found in the sidecar`
+- `translucency needs thickness and extinction in 0..1`
+- `{wrapper.submesh_name}: this material has no base colour texture. Convert it to Plain PBR before using translucency.`
+
+[`cdmw/modding/material_rebuilt_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_rebuilt_payloads.py)
+
+- `CD Runtime Approx divergence for atlas {target_name}/{texture_set.material_name}: {reason}.`
+- `Complete source-owned swap baked material atlas for {target_name}: {', '.join(material_names)}.`
+- `Failed to build baked atlas texture for {target_name} {role}: {exc}`
+- `Failed to build replacement texture for {target_path}: {exc}`
+- `Material Authority Placeholder Safe Test: kept {skipped_placeholder_count} runtime placeholder material wrapper(s) unpatched to avoid source glow flicker.`
+- `PAC XML rebuild: repurposed _colorBlendingMaskTexture as _overlayColorTexture for {target_name}.`
+- `PAC-driven material sidecar had no rebuilt draw sections with geometry to bind.`
+- `PAC-driven material sidecar rebuild preserved unmodified material parameters and patched only resolved texture bindings.`
+- `PAC-driven material sidecar rebuild used source-color faithful mode: inherited tint/grime/detail/color-blend layers were neutralized on active rebuilt draw sections.`
+- `Preserved helper material wrapper {target_name}; automatic texture routing does not patch _black/_inside-style parts.`
+- `Rebuilt draw section {target_name} has no direct texture parameters in the original sidecar; base/normal/material slots may need manual sidecar authoring.`
+- `Texture target could not be resolved in archive: {target_path}`
+- `{target_name}: base color source {texture_set.slots['base'].source_path.name} is available, but no compatible template was found for automatic PAC XML base-color injection.`
+
+[`cdmw/modding/material_replacer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_replacer.py)
+
+- `Neutralized inherited material layers for {neutralized_wrappers} material wrapper(s), {neutralized_parameters} parameter edit(s).`
+- `Removed {removed_count} unmapped original texture parameter(s) from rebuilt material sidecar.`
+- `Sidecar did not contain texture path: {old_value}`
+
+[`cdmw/modding/material_sidecar_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_sidecar_payloads.py)
+
+- `Authoritative donor material recipe for {target_name or 'target wrapper'} needs matching .pac_xml wrappers ({donor_kind or 'unknown'} -> {target_kind or 'unknown'}).`
+- `Authoritative donor material recipe graft made no changes for {target_name or 'target wrapper'}.`
+- `Authoritative donor material recipe grafted: {getattr(plan, 'donor_material_name', '') or getattr(plan, 'donor_submesh_name', '')} -> {target_name or 'target wrapper'}; donor texture/shader parameters replaced inherited target material bindings.`
+- `Donor material behavior for {target_name or 'target wrapper'} needs matching .pac_xml wrappers; falling back to donor texture binding ({donor_kind or 'unknown'} -> {target_kind or 'unknown'}).`
+- `Donor material behavior graft made no changes for {target_name or 'target wrapper'}.`
+- `Donor material behavior grafted: {getattr(plan, 'donor_material_name', '') or getattr(plan, 'donor_submesh_name', '')} -> {target_name or 'target wrapper'}.`
+- `Donor material behavior used target-compatible texture parameters: {getattr(plan, 'donor_material_name', '') or getattr(plan, 'donor_submesh_name', '')} -> {target_name or 'target wrapper'}.`
+- `Donor material profile for {target_name or 'target wrapper'} needs matching .pac_xml wrappers ({donor_kind or 'unknown'} -> {target_kind or 'unknown'}).`
+- `Donor material profile graft made no changes for {target_name or 'target wrapper'}.`
+- `Donor material profile grafted: {getattr(plan, 'donor_material_name', '') or getattr(plan, 'donor_submesh_name', '')} -> {target_name or 'target wrapper'}; preserved {restored_count} target base/normal texture binding(s).`
+- `Donor material source could not patch .pac_xml because no target material sidecar was available.`
+- `Donor material source did not modify target wrapper: {target_name}.`
+- `Donor material texture could not be read: {source_path.name}: {exc}`
+- `Donor texture binding found no compatible target parameters for {target_name or 'target wrapper'}.`
+- `Donor texture binding patched target material wrapper: {target_name or 'target wrapper'}.`
+- `Failed to build injected base-color texture for {target_name}: {exc}`
+- `PAC XML rebuild: added _overlayColorTexture for {target_name} using {base_slot.source_path.name}.`
+- `PAC XML wrapper rebuild: cloned source-owned material wrapper(s) in-place: {detail}`
+- `PAC XML wrapper rebuild: cloned source-owned material wrapper(s) in-place: {detail} ...`
+- `Patched sidecar {PurePosixPath(sidecar_path).name} did not apply any texture path or parameter changes.`
+- `Removed original target texture parameters from patched material sidecar for: {detail}`
+- `Removed original target texture parameters from patched material sidecar for: {detail}...`
+- `Skipped unchanged rebuilt sidecar {PurePosixPath(sidecar_path).name}; no texture parameters were patched or pruned.`
+- `{target_name}: could not infer output path for injected base color texture.`
+
+[`cdmw/modding/material_source_driven.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_source_driven.py)
+
+- `Accent glow applied: {_profile_accent_glow_strength(material_profile)}% ({_profile_accent_glow_intensity(material_profile)} emissive intensity) on {glow_wrappers} source-owned wrapper(s).`
+- `CD Runtime Approx divergence for {texture_set.material_name}: {reason}.`
+- `Complete external swap applied calibrated scratch/shine scalar profile {material_profile.name} to {applied_scalar_wrappers} material wrapper(s).`
+- `Complete external swap derived scratch roughness/metallic values from source PBR map(s) for {applied_scalar_wrappers} material wrapper(s): {', '.join(sorted(applied_sources))}.`
+- `Complete external swap reordered _subMeshResources wrappers to match rebuilt PAC draw sections.`
+- `Complete external swap reset inherited target shader/material response for {neutralized_wrappers} source-driven material wrapper(s), {neutralized_parameters} parameter edit(s).`
+- `Complete external swap updated _subMeshResources IdBase for source-owned material wrapper IDs.`
+- `Complete swap generated CD runtime material mask from source PBR/factors for {source_slot.material_name} using profile {material_profile.name}.`
+- `Edge relief generated {source_slot.slot_kind} support for {source_slot.material_name}: {output_texture_path}.`
+- `Failed to build source-driven replacement texture for {source_slot.source_path.name}: {exc}`
+- `Material Authority PBR Source Test: using direct source bindings, high material roughness, source metalness, and no inherited dye/detail layer color pipeline.`
+- `Material Authority target-safe preserve applied: {detail}`
+- `Material Authority target-safe preserve applied: {detail} ...`
+- `Material Authority target-safe preserve neutralized inherited tint/layer scalar response for {target_safe_neutralized_wrappers} material wrapper(s), {target_safe_neutralized_parameters} parameter edit(s).`
+- `Material Authority: source base uses working-mod overlay ItemID and source material mask is routed through _detailMaskTexture to avoid the glossy color-blend response.`
+- `Material authority brute force: preserving target shader texture parameter slots and repointing them to source-derived DDS.`
+- `Material authority detail preserve: keeping target CD height/material/detail layer texture parameters.`
+- `Material authority runtime XML: preserved original PAC XML wrapper order, helper/protected wrappers, IDs, and inactive material blocks.`
+- `Material authority runtime XML: preserving target/corpus PAC XML shader, wrapper order, stock masks, detail, height, grime, dye, and PBD response; patching compatible direct source slots only.`
+- `Material authority source color + relief: source color authoritative; target relief/support preserved.`
+- `Material authority true source: original PAC/XML supplies draw ABI and protected hooks only; active source-owned wrappers use source or neutral generated visible material bindings.`
+- `Neutralized inherited material layers for {neutralized_wrappers} source-driven material wrapper(s), {neutralized_parameters} parameter edit(s).`
+- `PAC XML corpus index failed to load: {exc}`
+- `PAC XML corpus index ready: {corpus_index.xml_count} XML; {corpus_index.wrapper_count} wrappers; {corpus_index.parameter_count} params; paired models {corpus_index.paired_model_count}.`
+- `PAC XML profile cache: sqlite v2; lazy template lookup.`
+- `PAC XML runtime profile: unsafe target shader/profile on {target_name}; using matched corpus template {match.template_path or '<none>'} ({match.template_shader_family or 'unknown shader'}).`
+- `PAC XML source-driven patch: complete external swap reset target shader/material response and used source texture roles where possible.`
+- `PAC XML source-driven patch: preserved original shader wrappers and rebound compatible direct texture slots only.`
+- `PAC XML source-driven patch: source-color faithful mode neutralized inherited tint/grime/detail/color-blend layers on patched wrappers.`
+- `PAC XML source-driven patch: source-color faithful mode was enabled, but no inherited material layers matched the patched wrappers.`
+- `PAC XML texture contract warning: {warning}`
+- `Preserved helper material wrapper {target_name}; automatic source texture routing does not patch _black/_inside-style parts. Use Advanced original-DDS overrides only if you intentionally want to edit that helper shader.`
+- `Skipped source-driven sidecar {PurePosixPath(sidecar_path).name}; no compatible material wrapper texture slot could be patched.`
+- `Skipped {skipped_count} generated source texture(s) because no compatible original shader parameter used them.`
+- `Source emissive material parameters applied on {glow_wrappers} source-owned wrapper(s).`
+- `Strict source-owned routing found no real source texture set for factor-only material {texture_set.material_name} on {target_name}.`
+- `Strict source-owned routing inherited real source texture set {fallback.material_name} for factor-only material {texture_set.material_name} on {target_name}.`
+- `Visible gem-sensitive material wrapper(s) changed in a gem/emissive PAC XML: {detail} .... Validate gem color separately before treating the edit as blade/body-only.`
+- `Visible gem-sensitive material wrapper(s) changed in a gem/emissive PAC XML: {detail}. Validate gem color separately before treating the edit as blade/body-only.`
+
+[`cdmw/modding/material_texture_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_texture_payloads.py)
+
+- `Applied {applied_count} source-material texture override(s).`
+- `Could not infer an original-style base color path for {target_material_name}; skipping injected _overlayColorTexture.`
+- `Crimson DDS note for {label}: {finding.message}`
+- `Crimson DDS warning for {label}: {finding.message}`
+- `Crimson DDS warning for {vpath or dds_source.name}: could not inspect DDS quirks: {exc}`
+- `DDS encoder did not produce {produced.name}`
+- `Failed to build injected base-color texture for {target_material_name}: {exc}`
+- `Failed to build manual replacement texture for {target_path}: {exc}`
+- `Inverted green channel for green-up normal map: {source_png.name}`
+- `Manual texture override targets stock/shared shader texture {target_path}; this can tint the model, add grime/speckles, or affect shared material layers. Use only when intentionally editing a shader/detail layer.`
+- `Manual texture slot target could not be resolved in archive: {target_path}`
+- `Sidecar patch: added _overlayColorTexture for {target_material_name} using {base_slot.source_path.name}.`
+- `Source-material texture override for {source_material_name} did not specify a recognizable texture slot.`
+- `Texture contract warning: _normalTexture points at a non-normal-looking DDS path: {texture_path}.`
+- `Texture contract warning: generated DDS is not referenced by the patched material sidecar: {texture_path}.`
+- `{source_png.name}: normal map output uses BC5_UNORM instead of template format {output_format}.`
+- `{source_png.name}: output DDS size {output_width}x{output_height} is smaller than source {source_width}x{source_height}.`
+- `{texture_set.material_name}: {len(pbr_slots)} standalone PBR source map(s) were detected but not auto-bound because Crimson Desert material sidecars expect packed game mask textures such as _ma/_mg/_sp. {detail}`
+- `{texture_set.material_name}: {len(pbr_slots)} standalone PBR source map(s) were detected but not auto-bound because Crimson Desert material sidecars expect packed game mask textures such as _ma/_mg/_sp. {detail} ...`
+- `{texture_set.material_name}: {len(unused_slots)} source texture(s) were not mapped to existing material parameters: {detail}`
+- `{texture_set.material_name}: {len(unused_slots)} source texture(s) were not mapped to existing material parameters: {detail} ...`
+
+[`cdmw/modding/material_texture_routing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_texture_routing.py)
+
+- `Texture set {inferred_texture_set.material_name} was matched to renamed source {_source_submesh_display_name(source_submesh, source_index)} for {mapping.target_submesh_name}.`
+- `Texture set {texture_set.material_name} was matched from source texture {texture_name or _source_submesh_display_name(source_submesh, source_index)} for {mapping.target_submesh_name}.`
+
+[`cdmw/modding/mesh_interchange_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_materials.py)
+
+- `Companion texture path escapes the exported package.`
+
+[`cdmw/modding/scene_material_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_material_audit.py)
+
+- `Filename/tag evidence looks like an axe, but mesh/material evidence looks like a mixed character asset.`
+- `Material class is ambiguous; keep evidence in the authority report.`
+- `Material has support textures but no explicit base/albedo slot.`
+- `Model has mixed category evidence; verify the intended subpart before replacement.`
+- `No external texture files were discovered.`
+- `Specular-glossiness workflow needs conversion before Crimson metallic/roughness export.`
+- `Textures were found but no clear visible base/diffuse texture was identified.`
+
+[`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
+
+- `Native DirectXTex DDS encode failed for {channel}.`
+
+[`cdmw/services/mesh_dotnet_material_compiler.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_material_compiler.py)
+
+- `PAC material graph could not be compiled: {detail}`
+
+[`cdmw/services/mesh_material_publication.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_publication.py)
+
+- `failed`
+
+[`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
+
+- `mesh edit session is closed`
+- `resident material resource update has no bindings`
+
+[`cdmw/ui/archive_browser/material_sidecar_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_actions.py)
+
+- `Unresolved texture path: {texture_path}`
+
+[`cdmw/ui/archive_browser/material_sidecar_editor_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_editor_helpers.py)
+
+- `Live material preview refresh could not start: {error}`
+- `Material Edit Failed`
+- `Preview material preview could not start: {error}`
+- `Preview material preview package validation failed: {detail}`
+- `Preview material preview process error: {error_text}`
+
+[`cdmw/ui/mesh_editor/tab_archive_material_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_archive_material_context.py)
+
+- `Archive material context belongs to a different archive entry.`
+
+[`cdmw/ui/mesh_editor/tab_dotnet_material_commit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_commit.py)
+
+- `Could not commit resident material parameters for export: {exc}`
+- `Could not commit resident material resources for export: {exc}`
+
+[`cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py)
+
+- `Could not compile resident PAC materials for the {self._dotnet_material_role_label(role)} pane: {message}`
+
+[`cdmw/ui/mesh_editor/tab_dotnet_material_parameters.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_parameters.py)
+
+- `Could not send resident Mesh Editor material parameters.`
+- `Mesh material parameter update failed; keeping the last applied values: {message}`
+
+[`cdmw/ui/mesh_editor/tab_dotnet_material_roles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_roles.py)
+
+- `failed`
+- `{label} pane material update failed: {detail}`
+
+[`native/cdmw_preview_core/src/owners/material_binding_build.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_binding_build.cpp)
+
+- `native material sidecar read failed:`
+
+[`native/cdmw_preview_core/src/owners/material_graph_cache.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_graph_cache.cpp)
+
+- `archive directory scan changed ordinary path identities`
+- `could not reserve path self-test directory`
+
+[`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
+
+- `DDS read failed:`
+
+[`tools/audit_pac_xml_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_pac_xml_material_authority.py)
+
+- `PAC_XML audit source has no readable owner`
+
+[`tools/build_mesh_material_profile_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/build_mesh_material_profile_corpus.py)
+
+- `Representative hair PAC resolved no source DDS resources: {entry.path}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
+
+- `Preview Core material worker could not start: {error}`
+- `Preview Core material worker failed`
+- `Preview Core material worker returned no result`
+- `Preview Core source DDS worker could not start: {error}`
+- `Preview Core source DDS worker panicked`
+
+CDMW 0.11.0-alpha.27
