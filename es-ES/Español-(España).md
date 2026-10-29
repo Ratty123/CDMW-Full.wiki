@@ -1831,7 +1831,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=470b7b76136cd5ef3bc13c9a2f9fabed83c2655407410bab83a1ab47fb900efb)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
