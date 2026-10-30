@@ -350,4 +350,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `pre_e_interaction_failed`
 - `window_capture_failed`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

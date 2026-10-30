@@ -860,4 +860,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

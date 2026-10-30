@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "en",
-  "source_build": "0.11.0-alpha.28",
+  "source_build": "0.11.0-alpha.29",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "The message index includes errors without a code, validation refusals, warnings and native/helper diagnostics. Search a distinctive part of the message as well as its code. Braces and percent placeholders represent runtime values such as a path, number or upstream error; they are not text you must type.\n\nEach group gives likely causes and recovery steps, followed by the messages and their owning source files. A cause is a starting point, not a diagnosis proved by the wording alone. Follow a more specific instruction in the actual error. Repeated messages can come from different tools.\n\nThe source audit includes application Python, feature tools and first-party Rust, C++ and .NET helpers. Unit tests, development harnesses, generated files and vendored libraries are excluded. A source entry can belong to an optional helper or a guarded path that your installed release does not use.\n\nSome failures contain only an exception, operating-system message, provider response or subprocess output supplied at runtime. Their possible text is not a finite CDMW list. The external-error guidance explains how to identify the source and retain the details needed for diagnosis.",
   "areas": {

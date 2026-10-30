@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "de",
-  "source_build": "0.11.0-alpha.28",
+  "source_build": "0.11.0-alpha.29",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "Der Meldungsindex enthält Fehler ohne Code, Prüfverweigerungen, Warnungen sowie native und Hilfsprogrammdiagnosen. Suchen Sie auch nach einem charakteristischen Teil der Meldung. Klammern und Prozentplatzhalter stehen für Laufzeitwerte wie Pfade, Zahlen oder vorgelagerte Fehler; Sie müssen diese Zeichen nicht eingeben.\n\nJede Gruppe nennt mögliche Ursachen und Abhilfen, danach die Meldungen und ihre verantwortlichen Quelldateien. Eine Ursache ist ein Anhaltspunkt, keine allein durch den Wortlaut bewiesene Diagnose. Befolgen Sie genauere Hinweise in der tatsächlichen Fehlermeldung. Gleiche Meldungen können aus unterschiedlichen Werkzeugen stammen.\n\nDie Quellprüfung umfasst Anwendungs-Python, Funktionswerkzeuge und eigene Rust-, C++- und .NET-Hilfsprogramme. Unit-Tests, Entwicklungs-Testumgebungen, generierte Dateien und eingebundene Fremdbibliotheken sind ausgenommen. Ein Eintrag kann zu einem optionalen Hilfsprogramm oder einem geschützten Pfad gehören, den Ihre installierte Version nicht verwendet.\n\nManche Fehler enthalten nur eine zur Laufzeit übergebene Ausnahme, Betriebssystemmeldung, Anbieterantwort oder Unterprozessausgabe. Ihre möglichen Texte bilden keine endliche CDMW-Liste. Die Hinweise zu externen Fehlern erklären, wie Sie die Quelle bestimmen und die benötigten Diagnosedetails bewahren.",
   "areas": {

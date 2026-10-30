@@ -171,4 +171,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
 - `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

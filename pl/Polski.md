@@ -304,6 +304,13 @@ Wypróbuj nazwy funkcji, nazwy kart, typy plików, etykiety pól lub objawy, tak
 - Nie każdy format archiwum można edytować.
 - Obsługa przeglądania i podglądu jest szersza niż obsługa łatek, więc użyj widocznych akcji obok podglądu, aby zobaczyć, co jest aktualnie dostępne dla wybranego wpisu.
 
+#### Zbiorczy eksport OBJ / FBX
+
+1. Zaznacz wiersze plików PAC, PAM lub PAMLOD za pomocą Ctrl lub Shift. Foldery i inne typy plików są pomijane.
+1. Otwórz Eksportuj i wybierz Eksportuj zaznaczone jako OBJ... lub Eksportuj zaznaczone jako FBX..., a następnie wybierz folder wyjściowy.
+1. Każdy model otrzymuje nowy folder ze znalezionymi plikami powiązanymi. Istniejące foldery są zachowywane. OBJ zachowuje współrzędne źródłowe. Eksport PAC do FBX bez użytecznego szkieletu kończy się błędem, chyba że włączono Zezwalaj na FBX bez szkieletu.
+1. Modele są eksportowane pojedynczo. Anuluj zachowuje ukończone eksporty i zatrzymuje pozostałą pracę. Sprawdź wyniki końcowe każdego modelu i użyj Kopiuj raport, aby udostępnić błędy lub ostrzeżenia.
+
 <a id="archive_guides"></a>
 
 ### Przeglądarka archiwów — przewodniki
@@ -1845,7 +1852,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](https:
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=ad40b8dcf93c84981c9b9e20a00acd53c28f1ccc18646f165db7f7d899917da1)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=0e08fed02717c160d288b7cf7afac6868526a6009d75fd89db5ddfbdc2e37944)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -6114,4 +6121,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

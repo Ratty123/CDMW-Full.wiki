@@ -306,6 +306,13 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Die Durchsuchungs- und Vorschauunterstützung ist umfassender als die Patchunterstützung.
 - Verwenden Sie daher die sichtbaren Aktionen neben der Vorschau, um zu sehen, was derzeit für den ausgewählten Eintrag verfügbar ist.
 
+#### OBJ-/FBX-Stapelexport
+
+1. Wählen Sie PAC-, PAM- oder PAMLOD-Dateizeilen mit Strg oder Umschalt aus. Ordner und andere Dateitypen werden ausgeschlossen.
+1. Öffnen Sie Export und wählen Sie Auswahl als OBJ exportieren... oder Auswahl als FBX exportieren... und anschließend einen Ausgabeordner.
+1. Jedes Modell erhält einen neuen Ordner mit seinen aufgelösten referenzierten Dateien. Vorhandene Ordner bleiben erhalten. OBJ behält die Quellkoordinaten bei. Der PAC-Export als FBX schlägt ohne verwendbares Skelett fehl, sofern FBX ohne Skelett zulassen nicht aktiviert ist.
+1. Modelle werden nacheinander exportiert. Abbrechen erhält abgeschlossene Exporte und stoppt die verbleibende Arbeit. Prüfen Sie die abschließenden Ergebnisse je Modell und verwenden Sie Bericht kopieren, um Fehler oder Warnungen zu teilen.
+
 <a id="archive_guides"></a>
 
 ### Archiv-Browserhandbücher
@@ -1851,7 +1858,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](https://
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=24a4dd6f6dcb09c84f1a3e38dd6e3cec6c8e1f932f1ce4057d49e30c9bf54a80)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=b0d4a47d2cf439613d9b780df565c419c688bce7860f26abdb733757f62ca82b)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -6120,4 +6127,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

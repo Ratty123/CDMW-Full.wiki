@@ -304,6 +304,13 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 - Nem todo formato de arquivo é editável.
 - O suporte à navegação e visualização é mais amplo do que o suporte a patches, portanto, use as ações visíveis ao lado da visualização para ver o que está atualmente disponível para a entrada selecionada.
 
+#### Exportação OBJ / FBX em lote
+
+1. Selecione linhas de arquivos PAC, PAM ou PAMLOD com Ctrl ou Shift. Pastas e outros tipos de arquivo são excluídos.
+1. Abra Exportar e escolha Exportar selecionados como OBJ... ou Exportar selecionados como FBX... e, em seguida, escolha uma pasta de saída.
+1. Cada modelo recebe uma nova pasta com seus arquivos referenciados encontrados. As pastas existentes são preservadas. OBJ mantém as coordenadas originais. A exportação de PAC para FBX falha sem um esqueleto utilizável, a menos que Permitir FBX sem esqueleto esteja ativado.
+1. Os modelos são exportados um de cada vez. Cancelar mantém as exportações concluídas e interrompe o trabalho restante. Revise os resultados finais de cada modelo e use Copiar relatório para compartilhar falhas ou avisos.
+
 <a id="archive_guides"></a>
 
 ### Guias do Navegador de arquivos
@@ -1846,7 +1853,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](htt
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=80543fcc60460676abd8925159b5953966446d5ad8aea312aca4d60044196e17)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=2fe1c9d5d4f020877c1df461092d70fa63aa4c035e874bcb5863a8eca2dd4698)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -6115,4 +6122,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

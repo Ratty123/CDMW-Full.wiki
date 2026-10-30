@@ -7375,4 +7375,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

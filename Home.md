@@ -304,6 +304,13 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 - Not every archive format is editable.
 - Browsing and preview support is broader than patch support, so use the visible actions beside the preview to see what is currently available for the selected entry.
 
+#### Batch OBJ / FBX export
+
+1. Select PAC, PAM or PAMLOD file rows with Ctrl or Shift. Folders and other file types are excluded.
+1. Open Export and choose Export Selected as OBJ... or Export Selected as FBX..., then choose an output folder.
+1. Each model gets a new folder with its resolved referenced files. Existing folders are preserved. OBJ keeps source coordinates. PAC export to FBX fails without a usable skeleton unless Allow FBX without a skeleton is enabled.
+1. Export runs one model at a time. Cancel keeps completed exports and stops remaining work. Review the final per-model results and use Copy Report to share failures or warnings.
+
 <a id="archive_guides"></a>
 
 ### Archive Browser Guides
@@ -1845,7 +1852,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=1bd8b5176b49bad650e7a9f75cae2aaf102bd96e4638488101c073c417d0e426)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=fd534311facc689701dab510c3520882475bc035bcdf6972c45cdbe5502ca24c)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -6114,4 +6121,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

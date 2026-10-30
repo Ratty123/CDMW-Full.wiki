@@ -350,4 +350,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `pre_e_interaction_failed`
 - `window_capture_failed`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

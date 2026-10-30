@@ -304,6 +304,13 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 - No todos los formatos de archivo son editables.
 - La compatibilidad con navegación y vista previa es más amplia que la compatibilidad con parches, así que utilice las acciones visibles junto a la vista previa para ver qué está disponible actualmente para la entrada seleccionada.
 
+#### Exportación OBJ / FBX por lotes
+
+1. Seleccione filas de archivos PAC, PAM o PAMLOD con Ctrl o Mayús. Se excluyen carpetas y otros tipos de archivo.
+1. Abra Exportar y elija Exportar selección como OBJ... o Exportar selección como FBX...; después, elija una carpeta de salida.
+1. Cada modelo recibe una carpeta nueva con sus archivos referenciados localizados. Se conservan las carpetas existentes. OBJ mantiene las coordenadas originales. La exportación de PAC a FBX falla sin un esqueleto utilizable, salvo que esté habilitado Permitir FBX sin esqueleto.
+1. Los modelos se exportan de uno en uno. Cancelar conserva las exportaciones completadas y detiene el trabajo restante. Revise los resultados finales de cada modelo y use Copiar informe para compartir fallos o advertencias.
+
 <a id="archive_guides"></a>
 
 ### Guías del Explorador de archivos
@@ -1847,7 +1854,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=00b53c02c6defcb370df1b68f7a31bf20c2a979fbfd7e31db052e4513894dd3d)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=4c0f3a6ac33b3b61ab7cdd437e54205c312d4f464cd7a4ac79acde9158e550a8)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -6116,4 +6123,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

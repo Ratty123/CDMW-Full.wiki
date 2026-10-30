@@ -3821,4 +3821,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{mesh_object.name}: {len(unknown)} vertex group(s) name no bone, e.g. {unknown[:5]}`
 - `{mesh_object.name}: {unweighted} vertex/vertices belong to no vertex group`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

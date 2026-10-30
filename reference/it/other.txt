@@ -3821,4 +3821,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `{mesh_object.name}: {len(unknown)} vertex group(s) name no bone, e.g. {unknown[:5]}`
 - `{mesh_object.name}: {unweighted} vertex/vertices belong to no vertex group`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

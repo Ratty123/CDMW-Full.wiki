@@ -2087,4 +2087,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.11.0-alpha.28
+CDMW 0.11.0-alpha.29

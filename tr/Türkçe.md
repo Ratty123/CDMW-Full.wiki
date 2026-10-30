@@ -305,6 +305,13 @@ Yalnızca desteklenen iş akışları için.
 - Her arşiv biçimi düzenlenemez.
 - Göz atma ve önizleme desteği, yama desteğinden daha kapsamlıdır; bu nedenle, seçilen giriş için şu anda nelerin mevcut olduğunu görmek için önizlemenin yanındaki görünür eylemleri kullanın.
 
+#### Toplu OBJ / FBX dışa aktarımı
+
+1. Ctrl veya Shift ile PAC, PAM veya PAMLOD dosya satırlarını seçin. Klasörler ve diğer dosya türleri hariç tutulur.
+1. Dışa aktar menüsünü açıp Seçilenleri OBJ olarak dışa aktar... veya Seçilenleri FBX olarak dışa aktar... seçeneğini, ardından bir çıktı klasörünü seçin.
+1. Her model, bulunan başvurulan dosyalarıyla yeni bir klasöre yerleştirilir. Mevcut klasörler korunur. OBJ kaynak koordinatlarını korur. İskeletsiz FBX dosyalarına izin ver etkin değilse kullanılabilir iskeleti olmayan PAC modelinin FBX olarak dışa aktarımı başarısız olur.
+1. Modeller sırayla dışa aktarılır. İptal, tamamlanan dışa aktarımları korur ve kalan işi durdurur. Model başına sonuçları inceleyin; hataları veya uyarıları paylaşmak için Raporu kopyala seçeneğini kullanın.
+
 <a id="archive_guides"></a>
 
 ### Arşiv Tarayıcısı Kılavuzları
@@ -1843,7 +1850,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=60ec1e981296eb48a0dac71c02c2bf858619a7ede0615d60afc84731274b6f59)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=a35ee6af0fc08d165224b5e0537e091109b2627cbef5c08d7f7bb68efdc0ff01)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -6109,4 +6116,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

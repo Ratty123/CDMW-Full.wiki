@@ -304,6 +304,13 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 - Tous les formats d'archive ne sont pas modifiables.
 - La prise en charge de la navigation et de l'aperçu est plus large que la prise en charge des correctifs, utilisez donc les actions visibles à côté de l'aperçu pour voir ce qui est actuellement disponible pour l'entrée sélectionnée.
 
+#### Exportation OBJ / FBX par lot
+
+1. Sélectionnez des lignes de fichiers PAC, PAM ou PAMLOD avec Ctrl ou Maj. Les dossiers et les autres types de fichiers sont exclus.
+1. Ouvrez Exporter et choisissez Exporter la sélection en OBJ... ou Exporter la sélection en FBX..., puis choisissez un dossier de sortie.
+1. Chaque modèle reçoit un nouveau dossier contenant ses fichiers référencés trouvés. Les dossiers existants sont conservés. OBJ conserve les coordonnées sources. L’exportation PAC vers FBX échoue sans squelette utilisable, sauf si Autoriser les FBX sans squelette est activé.
+1. Les modèles sont exportés un par un. Annuler conserve les exportations terminées et arrête le travail restant. Consultez les résultats finaux par modèle et utilisez Copier le rapport pour partager les échecs ou les avertissements.
+
 <a id="archive_guides"></a>
 
 ### Guides du navigateur d'archives
@@ -1847,7 +1854,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=a29622cde2d137392bb6917fecc9bc3e542c701285aaddba88f68e086750feec)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=08926da2516529b6055eec0694a4f9efd91944814e72a7340c0d7478928807de)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -6116,4 +6123,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`

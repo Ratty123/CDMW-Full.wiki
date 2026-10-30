@@ -304,6 +304,13 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 - Non tutti i formati di archivio sono modificabili.
 - Il supporto per la navigazione e l'anteprima è più ampio rispetto al supporto delle patch, quindi utilizza le azioni visibili accanto all'anteprima per vedere cosa è attualmente disponibile per la voce selezionata.
 
+#### Esportazione OBJ / FBX in serie
+
+1. Seleziona le righe dei file PAC, PAM o PAMLOD con Ctrl o Maiusc. Cartelle e altri tipi di file sono esclusi.
+1. Apri Esporta e scegli Esporta selezionati come OBJ... o Esporta selezionati come FBX..., quindi scegli una cartella di destinazione.
+1. Ogni modello riceve una nuova cartella con i file referenziati individuati. Le cartelle esistenti vengono conservate. OBJ mantiene le coordinate originali. L’esportazione da PAC a FBX non riesce senza uno scheletro utilizzabile, a meno che Consenti FBX senza scheletro sia attivato.
+1. I modelli vengono esportati uno alla volta. Annulla conserva le esportazioni completate e interrompe il lavoro rimanente. Controlla i risultati finali per ogni modello e usa Copia rapporto per condividere errori o avvisi.
+
 <a id="archive_guides"></a>
 
 ### Guide di Esplora archivi
@@ -1845,7 +1852,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=1dd1af39dddea14fd3ff1eacb5aa02e0d96f5a50c6669e52b15a9e182aa47ef5)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=516ebedd7fb9dd58520e1838f88effdeb731a016a3f79071d4804b2a0d417532)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -6114,4 +6121,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.11.0-alpha.28` · `25638369d5f0`
+CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
