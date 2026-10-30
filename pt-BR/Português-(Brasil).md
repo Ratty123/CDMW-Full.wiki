@@ -301,6 +301,14 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 - O Localizador de itens mostra os ícones de navios e os vínculos de modelos recuperados; ícones indisponíveis mantêm o bloco com uma letra.
 - O Buscador de corpos e rostos lê os nomes dos personagens do jogo base e do DLC.
 
+Se a prévia de um DDS mostrar bytes brutos, abra Detalhes e inclua no relato o caminho do arquivo e a linha que começa com Decoded preview failed.
+
+> [!NOTE]
+> As strings legíveis por si só não identificam o erro de decodificação.
+
+- Reabra a entrada DDS ou escolha Atualizar para tentar novamente uma prévia que falhou.
+- A exibição de bytes brutos não é salva como uma prévia bem-sucedida.
+
 - Nem todo formato de arquivo é editável.
 - O suporte à navegação e visualização é mais amplo do que o suporte a patches, portanto, use as ações visíveis ao lado da visualização para ver o que está atualmente disponível para a entrada selecionada.
 
@@ -1804,6 +1812,41 @@ Compacto é o padrão; sua escolha de layout salva é preservada.
 - **Limites de visualização de arquivo**: layouts DDS incomuns e varreduras de arquivos muito grandes ainda são casos de melhor esforço.
 - **Texturas técnicas**: o manuseio preservar primeiro ainda é o padrão mais seguro para normais, máscaras, canais compactados, vetores e outros mapas sensíveis à precisão.
 
+<a id="dds-raw-preview"></a>
+
+### Bytes brutos no lugar da prévia DDS
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+- Este aviso pode aparecer para entradas DDS no Navegador de arquivos quando a decodificação normal da prévia falha.
+- O CDMW exibe os bytes armazenados no arquivo em vez da imagem decodificada.
+
+> [!NOTE]
+> É um aviso sobre a exibição alternativa, não um código de erro numerado, e por si só não comprova que o DDS está corrompido.
+
+1. Abra Detalhes para a entrada selecionada.
+1. Copie a linha completa do erro, incluindo o texto após os dois-pontos. `Decoded preview failed: ...`
+1. Inclua no relato o caminho completo da entrada no arquivo, o pacote, a versão do CDMW e a ação que provocou o aviso.
+
+O erro original pode estar relacionado à descompactação do arquivo, à reconstrução de um DDS parcial ou ao auxiliar DDS nativo.
+
+> [!NOTE]
+> Use esse erro para escolher o próximo passo; este aviso de exibição alternativa não indica uma solução universal.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+São fragmentos imprimíveis encontrados em dados binários, não o erro de decodificação.
+
+> [!NOTE]
+> As sequências ilegíveis não identificam a causa.
+
+`String scan truncated to keep the preview responsive.`
+
+A busca para após os primeiros 128 KB para manter a prévia responsiva.
+
+> [!NOTE]
+> Isso não significa que o próprio arquivo DDS esteja truncado.
+
 Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#error_code_library).
 
 ### Relatar um problema
@@ -1853,7 +1896,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](htt
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=2fe1c9d5d4f020877c1df461092d70fa63aa4c035e874bcb5863a8eca2dd4698)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=6a3f126f99742130a4d47ee55484eade65c13cd2b1aa273b91e7fa090d6370ee)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -2855,6 +2898,7 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 **`native_decode_failed`**
 
 - [Dados de arquivo inválidos ou incompletos](#errors-recovery-format)
+- `native texture decode item failed`
 
 **Fonte**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -3979,7 +4023,7 @@ Esses resultados vêm da leitura de malhas, revisão de importação, validaçã
 
 **`sidecar_warning`**
 
-- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+- `Sidecar import warning.`
 
 **Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4271,7 +4315,7 @@ Esses códigos indicam que um painel não pode fornecer um resumo ou validação
 
 **`rebuild_worker_failed`**
 
-- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+- `Rebuild report failed.`
 
 **Fonte**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
@@ -5885,9 +5929,18 @@ Se não houver código ou detalhe útil, use Relatar um problema e anexe o relat
 <details>
 <summary><strong>Orientações para resolver as mensagens</strong></summary>
 
+<a id="errors-recovery-preview"></a>
+
+#### Prévia alternativa de bytes brutos
+
+Abra Detalhes e copie a linha completa Decoded preview failed, o caminho do arquivo selecionado e o pacote. Inclua a versão do CDMW e a ação no relato. As sequências dos bytes armazenados não identificam a causa nem comprovam corrupção do arquivo. O limite de 128 KB se aplica à busca de texto, não ao arquivo. Consulte o erro original antes de escolher uma solução.
+
+</details>
+
 <a id="errors-recovery-missing"></a>
 
-#### Arquivos ou recursos ausentes
+<details>
+<summary><strong>Arquivos ou recursos ausentes</strong></summary>
 
 Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
 
@@ -6122,4 +6175,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
+CDMW `0.11.0-alpha.29` · `96fc4bbcde93`

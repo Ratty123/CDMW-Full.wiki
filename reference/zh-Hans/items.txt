@@ -122,6 +122,14 @@
 
 - `The selected variant's skeleton is missing or ambiguous.`
 
+[`cdmw/ui/new_item/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
+
+- `missing family files: {', '.join(missing)}`
+
+[`cdmw/ui/new_item/effect_library_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_library_model.py)
+
+- `Missing: {path}`
+
 [`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
 
 - `NI-MISSING-SOURCE`
@@ -900,10 +908,6 @@
 
 - `Mask dimensions must match the selected target.`
 
-[`cdmw/ui/new_item/workflow_header.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/workflow_header.py)
-
-- `blocked`
-
 [`cdmw/workers/new_item_cleanup_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_cleanup_worker.py)
 
 - `Effect cleanup must name a directly owned package.`
@@ -1272,6 +1276,10 @@
 
 - `Invalid inventory value or duplicate entry.`
 
+[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
+
+- `PAMT has duplicate or invalid PAZ identifiers`
+
 [`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
 
 - `Duplicate primary keys in an overlay table.`
@@ -1631,6 +1639,13 @@
 - `{effect_path}: the emitter recipe could not be compiled: {exc}`
 - `{new_path}: effect layer {layer.name or layer.stem} could not be grafted: {exc}`
 
+[`cdmw/services/new_item_effect_targets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_effect_targets.py)
+
+- `The archives have no visual-effect donor prefab: {EFFECT_DONOR_PREFAB}.`
+- `The template's model family could not be read: {exc}`
+- `The visual-effect donor prefab could not be read: {exc}`
+- `This template owns no clonable prefab that can carry a visual effect.`
+
 [`cdmw/services/new_item_equipment_bonuses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_equipment_bonuses.py)
 
 - `A bonus may occur only once per enhancement level.`
@@ -1653,6 +1668,7 @@
 - `Painted transparency needs separate material textures. Import these atlas parts separately before painting.`
 - `The DDS encoder produced no RGB glow map for {path.name}.`
 - `plain-PBR route: {exc}`
+- `replace`
 - `the DDS encoder produced nothing for the factor-only _sp`
 - `the DDS encoder produced nothing for the solid glow map`
 - `the DDS encoder produced nothing for {png.name}`
@@ -1679,7 +1695,9 @@
 
 [`cdmw/services/new_item_overlay_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_overlay_preview.py)
 
+- `A mounted archive is outside the game package.`
 - `Installed item {item_key} has no previewable model.`
+- `The overlay folder is outside the game package.`
 - `This overlay is no longer mounted. Refresh Installed overlays.`
 
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
@@ -1747,6 +1765,7 @@
 - `The archive mutation service is not available in this window.`
 - `The plan changes nothing.`
 - `The plan names no archive to install into.`
+- `The previous archive group escapes the mod package.`
 - `Unknown loose-mod manager profile {manager}; one of {', '.join(LOOSE_EXPORT_PROFILES)}`
 - `the spec asks for a generated icon; give an icon or an image to build one from`
 - `{GAME_EXECUTABLE} is running; close the game before installing, its archives are open.`
@@ -1776,6 +1795,7 @@
 
 [`cdmw/services/new_item_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_skinning.py)
 
+- `Armour weights were transferred from the character body. Check fit and deformation; cloth simulation is not rebuilt.{detail}`
 - `No verified character body is available for this target skeleton.`
 - `Turn off Template cloth / physics for five or six skeletal influences, or explicitly reduce to four and review loss.`
 
@@ -1810,6 +1830,7 @@
 [`cdmw/services/new_item_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_translucency.py)
 
 - `Enable Plain PBR materials to export translucency.`
+- `Experimental SkinnedMeshTranslucent: thickness and extinction control absorption. Viewport transmission is approximate; game refraction and lighting may differ.`
 - `the import carries {len(xml_keys)} .pac_xml sidecar(s), not one`
 - `{name}: the DDS encoder produced nothing for the translucent base colour.`
 - `{source.name}: translucent colour atlas could not be preserved: {'; '.join(report.errors)}`
@@ -1892,9 +1913,14 @@
 
 - `Wait for the current operation to finish, then try again.`
 
+[`cdmw/ui/new_item/mod_update_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/mod_update_dialog.py)
+
+- `Wait for the current operation to finish, then try again.`
+
 [`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
 
 - `Imported weights belong to another template variant; import against this variant again.`
+- `replace`
 
 [`cdmw/ui/new_item/overlay_manager_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/overlay_manager_dialog.py)
 
@@ -1908,6 +1934,7 @@
 
 - `Overlay installation failed: {message}`
 - `The mod was created, but its folder could not be opened: {root}`
+- `The plan could not be built: {message}`
 
 [`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
 
@@ -1948,6 +1975,7 @@
 - `The Rust interface reported a different session.`
 - `The Rust interface stopped acknowledging updates. Use Retry to reopen the same workspace.`
 - `Unknown Rust presentation message.`
+- `replace`
 
 [`cdmw/ui/new_item/state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/state.py)
 
@@ -1971,6 +1999,10 @@
 
 - `The archive catalogue changed. Refresh the archives.`
 
+[`cdmw/ui/new_item/transparency_painter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/transparency_painter.py)
+
+- `Another material operation is still finishing. Try again shortly.`
+
 [`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
 
 - `Choose either mounted items or an existing mod folder as the base.`
@@ -1983,6 +2015,8 @@
 - `Archive patching does not support compression type {detail} yet.`
 - `ChaCha20 decryption validation failed for {detail}`
 - `ChaCha20 keys for non-ASCII file names follow Python's Unicode case folding`
+- `Compact VFS offset is outside the name block`
+- `Compact VFS path is too deep`
 - `DDS entries are not composed`
 - `a path outside the indexed set was looked up: {detail}`
 - `could not open {detail}`

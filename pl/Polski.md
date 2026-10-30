@@ -301,6 +301,14 @@ Wypróbuj nazwy funkcji, nazwy kart, typy plików, etykiety pól lub objawy, tak
 - Wyszukiwarka przedmiotów pokazuje odczytane ikony statków i odnośniki do modeli; niedostępne ikony pozostają kafelkami z literą.
 - Wyszukiwarka ciał i twarzy odczytuje nazwy postaci zarówno z gry podstawowej, jak i z DLC.
 
+Jeśli podgląd pliku DDS wyświetla surowe bajty, otwórz Szczegóły i dołącz do zgłoszenia ścieżkę pliku oraz wiersz zaczynający się od Decoded preview failed.
+
+> [!NOTE]
+> Same czytelne ciągi znaków nie pozwalają ustalić błędu dekodowania.
+
+- Otwórz ponownie wpis DDS lub wybierz Odśwież, aby ponowić nieudany podgląd.
+- Zastępczy widok surowych bajtów nie jest zapisywany jako prawidłowy podgląd.
+
 - Nie każdy format archiwum można edytować.
 - Obsługa przeglądania i podglądu jest szersza niż obsługa łatek, więc użyj widocznych akcji obok podglądu, aby zobaczyć, co jest aktualnie dostępne dla wybranego wpisu.
 
@@ -1803,6 +1811,40 @@ Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 - **Limity podglądu archiwum**: nietypowe układy DDS i bardzo duże skany archiwów są nadal najlepszymi przypadkami.
 - **Tekstury techniczne**: obsługa najpierw zachowania jest nadal bezpieczniejszym ustawieniem domyślnym dla normalnych, masek, kanałów upakowanych, wektorów i innych elementów wrażliwych na precyzję mapy.
 
+<a id="dds-raw-preview"></a>
+
+### Surowe bajty zamiast podglądu DDS
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+- To ostrzeżenie może pojawić się przy wpisach DDS w Przeglądarce archiwów, gdy standardowe dekodowanie podglądu się nie powiedzie.
+- CDMW wyświetla wtedy bajty zapisane w archiwum zamiast zdekodowanego obrazu.
+- Jest to ostrzeżenie o widoku zastępczym, a nie numerowany kod błędu.
+- Samo w sobie nie dowodzi uszkodzenia DDS.
+
+1. Otwórz Szczegóły wybranego wpisu.
+1. Skopiuj cały wiersz błędu, łącznie z tekstem po dwukropku. `Decoded preview failed: ...`
+1. W zgłoszeniu podaj pełną ścieżkę wpisu w archiwum, pakiet, wersję CDMW oraz czynność, która wywołała ostrzeżenie.
+
+Właściwy błąd może dotyczyć dekompresji archiwum, odtwarzania częściowego DDS lub natywnego narzędzia pomocniczego DDS.
+
+> [!NOTE]
+> Wybierz następny krok na podstawie tego błędu; ostrzeżenie o widoku zastępczym nie wskazuje jednego uniwersalnego rozwiązania.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+To fragmenty zawierające drukowalne znaki znalezione w danych binarnych, a nie błąd dekodowania.
+
+> [!NOTE]
+> Nieczytelne ciągi znaków nie wskazują przyczyny.
+
+`String scan truncated to keep the preview responsive.`
+
+Wyszukiwanie kończy się po pierwszych 128 KB, aby podgląd pozostał responsywny.
+
+> [!NOTE]
+> Nie oznacza to, że sam plik DDS jest ucięty.
+
 Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](https://github.com/Ratty123/CDMW-Full/wiki/Polski#error_code_library).
 
 ### Zgłoś problem
@@ -1852,7 +1894,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](https:
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=0e08fed02717c160d288b7cf7afac6868526a6009d75fd89db5ddfbdc2e37944)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=deb2d13f9f2979af8a13c1317a1677358f54d54cfa91d7276655bb733fb0497a)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -2854,6 +2896,7 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 **`native_decode_failed`**
 
 - [Nieprawidłowe lub niekompletne dane pliku](#errors-recovery-format)
+- `native texture decode item failed`
 
 **Źródło**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -3978,7 +4021,7 @@ Wyniki pochodzą z odczytu siatki, kontroli importu, walidacji operacji i ekspor
 
 **`sidecar_warning`**
 
-- Szczegóły wskazują wadliwą wartość lub zależność. Postępuj zgodnie ze wskazówkami odzyskiwania w tej sekcji.
+- `Sidecar import warning.`
 
 **Źródło**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4270,7 +4313,7 @@ Panel nie może dostarczyć bieżącego podsumowania lub walidacji. Nie wolno pr
 
 **`rebuild_worker_failed`**
 
-- Szczegóły wskazują wadliwą wartość lub zależność. Postępuj zgodnie ze wskazówkami odzyskiwania w tej sekcji.
+- `Rebuild report failed.`
 
 **Źródło**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
@@ -5884,9 +5927,18 @@ Gdy nie ma kodu ani przydatnych szczegółów, użyj Zgłoś problem i dołącz 
 <details>
 <summary><strong>Wskazówki rozwiązywania błędów</strong></summary>
 
+<a id="errors-recovery-preview"></a>
+
+#### Zastępczy podgląd surowych bajtów
+
+Otwórz Szczegóły i skopiuj cały wiersz Decoded preview failed, wybraną ścieżkę archiwum oraz pakiet. W zgłoszeniu podaj wersję CDMW i wykonaną czynność. Ciągi znaków z zapisanych bajtów nie wskazują przyczyny ani nie dowodzą uszkodzenia pliku. Limit 128 KB dotyczy wyszukiwania tekstu, a nie pliku. Przed wyborem rozwiązania sprawdź właściwy błąd.
+
+</details>
+
 <a id="errors-recovery-missing"></a>
 
-#### Brakujące pliki lub zasoby
+<details>
+<summary><strong>Brakujące pliki lub zasoby</strong></summary>
 
 Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i ponów skanowanie.
 
@@ -6121,4 +6173,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
+CDMW `0.11.0-alpha.29` · `96fc4bbcde93`

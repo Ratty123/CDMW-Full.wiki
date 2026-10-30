@@ -89,6 +89,7 @@
 
 [`cdmw/core/archive_patching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_patching.py)
 
+- `Compact or extended PAMT indexes are read-only; archive patching is not supported for this layout.`
 - `Direct archive patching for Partial DDS entries is not supported yet. Write a mod-ready loose replacement instead.`
 
 [`cdmw/services/independent_mod_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_mod_package.py)

@@ -302,6 +302,14 @@ Yalnızca desteklenen iş akışları için.
 - Öğe Bulucu, bulunan gemi simgelerini ve model bağlantılarını gösterir; simge bulunamazsa harfli kutu korunur.
 - Vücut ve Yüz Bulucu, karakter adlarını hem temel oyundan hem de DLC’den okur.
 
+DDS önizlemesinde ham baytlar görünüyorsa Ayrıntılar bölümünü açın ve raporunuza dosya yolunu ve Decoded preview failed ile başlayan satırı ekleyin.
+
+> [!NOTE]
+> Okunabilir dizeler tek başına kod çözme hatasını belirlemez.
+
+- Başarısız önizlemeyi yeniden denemek için DDS girdisini tekrar açın veya Yenile seçeneğini kullanın.
+- Yedek olarak gösterilen ham baytlar başarılı önizleme olarak kaydedilmez.
+
 - Her arşiv biçimi düzenlenemez.
 - Göz atma ve önizleme desteği, yama desteğinden daha kapsamlıdır; bu nedenle, seçilen giriş için şu anda nelerin mevcut olduğunu görmek için önizlemenin yanındaki görünür eylemleri kullanın.
 
@@ -1801,6 +1809,41 @@ Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 - **Arşiv önizleme sınırları**: alışılmadık DDS düzenleri ve çok büyük arşiv taramaları hâlâ en iyi çaba gerektiren durumlardır.
 - **Teknik dokular**: ilk koruma işlemi normaller, maskeler, paketlenmiş kanallar, vektörler ve diğer hassas duyarlı haritalar için hala daha güvenli varsayılandır.
 
+<a id="dds-raw-preview"></a>
+
+### DDS önizlemesi yerine ham baytlar
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+- Arşiv Tarayıcısı’nda DDS girdilerinin normal önizleme kod çözümü başarısız olduğunda bu uyarı görünebilir.
+- CDMW, kodu çözülmüş görüntü yerine arşivde depolanan baytları gösterir.
+
+> [!NOTE]
+> Bu, alternatif gösterime geçildiğini belirten bir uyarıdır; numaralı bir hata kodu değildir ve tek başına DDS dosyasının bozuk olduğunu kanıtlamaz.
+
+1. Seçili girdi için Ayrıntılar’ı açın.
+1. İki noktadan sonraki metin dâhil hata satırının tamamını kopyalayın. `Decoded preview failed: ...`
+1. Raporunuza arşiv girdisinin tam yolunu, paketi, CDMW sürümünü ve uyarıyı tetikleyen işlemi ekleyin.
+
+Asıl hata arşivin açılması, kısmi DDS’nin yeniden oluşturulması veya yerel DDS yardımcısıyla ilgili olabilir.
+
+> [!NOTE]
+> Sonraki adımı bu hataya göre seçin; bu alternatif gösterim uyarısı her duruma uyan tek bir çözüm belirtmez.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+Bunlar ikili verilerde bulunan yazdırılabilir parçalardır; kod çözme hatası değildir.
+
+> [!NOTE]
+> Anlamsız karakter dizileri nedeni belirlemez.
+
+`String scan truncated to keep the preview responsive.`
+
+Önizlemenin yanıt vermeye devam etmesi için tarama ilk 128 KB’den sonra durur.
+
+> [!NOTE]
+> Bu, DDS dosyasının kendisinin kesilmiş olduğu anlamına gelmez.
+
 Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplığı](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#error_code_library).
 
 ### Sorun Bildir
@@ -1850,7 +1893,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=a35ee6af0fc08d165224b5e0537e091109b2627cbef5c08d7f7bb68efdc0ff01)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=90c808ac9a25a1e651861f4d9dfc1e9da2fcc9ad355ac6629b013a0cc75cdad5)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -2852,6 +2895,7 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 **`native_decode_failed`**
 
 - [Geçersiz veya eksik dosya verileri](#errors-recovery-format)
+- `native texture decode item failed`
 
 **Kaynak**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -3976,7 +4020,7 @@ Bulgular ağ ayrıştırma, içe aktarma incelemesi, işlem doğrulaması ve dı
 
 **`sidecar_warning`**
 
-- Ek ayrıntı, başarısız değeri veya bağımlılığı belirtir. Bu bölümün kurtarma yönergelerini izleyin.
+- `Sidecar import warning.`
 
 **Kaynak**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4268,7 +4312,7 @@ Panel güncel özet veya doğrulama sonucu sağlayamıyor. Eski Python görünt�
 
 **`rebuild_worker_failed`**
 
-- Ek ayrıntı, başarısız değeri veya bağımlılığı belirtir. Bu bölümün kurtarma yönergelerini izleyin.
+- `Rebuild report failed.`
 
 **Kaynak**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
@@ -5882,9 +5926,18 @@ Kod veya yararlı ayrıntı gösterilmiyorsa Sorun Bildir'i kullanın ve gözden
 <details>
 <summary><strong>İleti çözüm kılavuzu</strong></summary>
 
+<a id="errors-recovery-preview"></a>
+
+#### Ham baytlarla alternatif önizleme
+
+Ayrıntılar’ı açın ve Decoded preview failed satırının tamamını, seçili arşiv yolunu ve paketi kopyalayın. Raporunuza CDMW sürümünü ve işlemi ekleyin. Depolanan baytlardan alınan diziler nedeni belirlemez veya dosyanın bozuk olduğunu kanıtlamaz. 128 KB sınırı dosyaya değil metin taramasına uygulanır. Bir çözüm seçmeden önce asıl hatayı inceleyin.
+
+</details>
+
 <a id="errors-recovery-missing"></a>
 
-#### Eksik dosyalar veya kaynaklar
+<details>
+<summary><strong>Eksik dosyalar veya kaynaklar</strong></summary>
 
 Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip yeniden tarayın.
 
@@ -6116,4 +6169,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
+CDMW `0.11.0-alpha.29` · `96fc4bbcde93`

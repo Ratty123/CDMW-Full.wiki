@@ -55,6 +55,10 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 [`cdmw/ui/archive_browser/attachment_placement_diff_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_placement_diff_dialog.py)
 
 - `2H sword hip placement XML was not found; package will contain animation aliases only.`
+- `<span style='font-weight:700;'>PartInOut XML missing</span> descriptor patch unavailable`
+- `<span style='font-weight:700;'>character socket XML missing</span> socket profile patch unavailable`
+- `<span style='font-weight:700;'>target slot metadata unavailable</span> {escape(pac_xml_note)}`
+- `<span style='font-weight:700;'>target-only patch unavailable</span> {escape(prefab_note)}`
 - `Attachment comparison is unavailable: {exc}`
 - `Current: no existing target icon path. Source: not used. Final: unavailable.`
 - `Current: {target_icon_entry.path}. Source: {message} Final: unavailable.`
@@ -81,6 +85,11 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 - `Current: {target_path}. Source: {message} Final: unavailable.`
 - `Generated from replacement preview: {output_name}.{library_note} Final: no resolved target icon path, so export attachment is unavailable.`
 
+[`cdmw/ui/archive_browser/static_replacement_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_diagnostics.py)
+
+- `manifest: unavailable`
+- `{label}: unavailable`
+
 [`cdmw/ui/archive_browser/static_replacement_dialog_accept_dispatch_callbacks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_accept_dispatch_callbacks.py)
 
 - `Build Mod callback is unavailable.`
@@ -102,6 +111,12 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 
 - `Expert overrides active: {names}. Normal WYSIWYG synchronization is unavailable.`
 
+[`cdmw/ui/archive_browser/static_replacement_dialog_mesh_diagnostics_callbacks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_mesh_diagnostics_callbacks.py)
+
+- `material groups unavailable: {exc}`
+- `preview model unavailable: {exc}`
+- `source geometry unavailable: {exc}`
+
 [`cdmw/ui/archive_browser/static_replacement_dialog_source_role_tree_callbacks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_source_role_tree_callbacks.py)
 
 - `Resident part action is unavailable: {action_key}.`
@@ -109,6 +124,21 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 [`cdmw/ui/archive_browser/static_replacement_manual_material_profile.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_manual_material_profile.py)
 
 - `<div style='line-height:1.35;'><div style='font-weight:700; margin-bottom:4px;'>Texture impact</div><div style=' margin-bottom:6px;'><b>Conditional:</b> controls need matching source maps/factors and target sidecar slots. If missing, the change may only affect generated metadata, or may have no visible in-game effect.</div><table cellspacing='0' cellpadding='3' style='border-collapse:collapse;'><tr><td><span style=' font-weight:700;'>Color</span></td><td>base DDS <span style=''>*_base*.dds / _overlayColorTexture</span></td><td style=''>Affects source albedo/color.</td></tr><tr><td><span style=' font-weight:700;'>Emissive</span></td><td>emissive DDS <span style=''>*_emi.dds</span></td><td style=''>Only when source has emissive.</td></tr><tr><td><span style=' font-weight:700;'>PBR mask</span></td><td>material mask DDS <span style=''>*_ma.dds / _detailMaskTexture</span></td><td style=''>Roughness, metal, AO, mask alpha. Shared masks affect every part using that DDS.</td></tr><tr><td><span style=' font-weight:700;'>Shader</span></td><td>sidecar XML <span style=''>no separate DDS</span></td><td style=''>Shader roughness/metal/shine, neutral tint, invert, force nonmetal.</td></tr><tr><td><span style=' font-weight:700;'>Height</span></td><td>support DDS <span style=''>*_disp.dds / *_mg.dds</span></td><td style=''>Only when support maps write or preserve height/detail.</td></tr></table><div style=' margin-top:5px;'>Exact output filenames appear in the build notes.</div></div>`
+
+[`cdmw/ui/archive_browser/static_replacement_material_authority_history.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_material_authority_history.py)
+
+- `Unavailable until the resident .NET material-parameter channel is Ready.`
+- `Unavailable while Mesh Editor is active: this control requires a texture/resource rebind. Close Mesh Editor to use the existing package preview path.`
+
+[`cdmw/ui/archive_browser/static_replacement_mesh_edit_live_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_live_preview.py)
+
+- `Preview unavailable`
+- `native mesh edit commands unavailable`
+
+[`cdmw/ui/archive_browser/static_replacement_mesh_edit_payload.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_payload.py)
+
+- `native static triangle group unavailable`
+- `native static vertex update group unavailable`
 
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_selection.py)
 
@@ -158,6 +188,10 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 
 - `{len(self.bindings)} rows, {self.resolved_count} fully resolved, {len(self.missing_body_sockets)} missing body socket, {len(self.missing_child_sockets)} missing child socket`
 
+[`tools/placement_studio/scene_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/scene_preparation.py)
+
+- `Weapon geometry unavailable; socket positions remain visible`
+
 [`tools/placement_studio/window_armour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_armour.py)
 
 - `No game install — armour unavailable`
@@ -171,6 +205,16 @@ Brakuje programu pomocniczego, biblioteki lub wymaganego środowiska, element je
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_selection.py)
 
 - `Mesh .NET editor helper unavailable; preview cannot start.`
+
+<a id="errors-placement-timeout"></a>
+
+### Przekroczone limity czasu
+
+Operacja przekroczyła limit czasu. Sprawdź ostatni etap i ponów po usunięciu przyczyny.
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_d3d11_package_lifecycle_part_02.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_d3d11_package_lifecycle_part_02.py)
+
+- `Preview startup timeout waiting for status.`
 
 <a id="errors-placement-cancelled"></a>
 
@@ -189,6 +233,10 @@ Operację anulowano lub zamknięto jej właściciela. Anulowanie nie dowodzi usz
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_texture_original_texture_material_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_texture_original_texture_material_part_01.py)
 
 - `Original texture preview cancelled.`
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_prompt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_prompt.py)
+
+- `cancelled during application shutdown`
 
 [`cdmw/ui/archive_browser/static_replacement_source_part_import_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_source_part_import_state.py)
 
@@ -293,6 +341,17 @@ Moduł wykonawczy nie obsługuje żądanej operacji lub danych. Użyj obsługiwa
 - `Unsupported PAC section storage`
 - `Unsupported embedded bone flags`
 
+[`tools/placement_studio/event_timeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/event_timeline.py)
+
+- `This action also changes equipment or docking through unsupported events`
+
+[`tools/placement_studio/paac_events.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_events.py)
+
+- `All-parts mode is unsupported`
+- `Event execution flags are unsupported`
+- `Event interval is unsupported`
+- `Event uses an unsupported execution branch`
+
 [`tools/placement_studio/paac_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_layout.py)
 
 - `Action tail records are unsupported`
@@ -333,14 +392,20 @@ Czytnik znalazł nieoczekiwany nagłówek, kodowanie lub układ albo niepełne d
 
 - `Could not read iteminfo.pabgh companion for full behavior package.`
 - `Could not read placement source payload: {donor.path}`
+- `Full behavior mode could not read ItemInfo or EquipTypeInfo tables.`
 - `ItemInfo header companion could not be read; patched iteminfo.pabgb will still be exported.`
 - `No placement source package payloads could be read.`
 - `No universal 2H sword animation alias payloads could be read from original archives.`
+- `True 1H mode could not read ItemInfo or EquipTypeInfo tables from original archives.`
 - `True 1H/offhand export is disabled after in-game crash testing. The current ItemInfo-only patch is incomplete; it does not safely resolve the equip-state/offhand logic.`
 
 [`cdmw/ui/archive_browser/attachment_safe_placement_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_safe_placement_dialog.py)
 
 - `No placement package payloads could be built.`
+
+[`cdmw/ui/archive_browser/static_replacement_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_diagnostics.py)
+
+- `manifest: invalid payload`
 
 [`cdmw/ui/archive_browser/static_replacement_dialog_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_helpers.py)
 
@@ -349,6 +414,11 @@ Czytnik znalazł nieoczekiwany nagłówek, kodowanie lub układ albo niepełne d
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_controls_history.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_controls_history.py)
 
 - `native deferred history result did not include preview payload; Python mesh replacement is disabled`
+
+[`cdmw/ui/archive_browser/static_replacement_mesh_edit_metrics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_metrics.py)
+
+- `Native sparse history current snapshot failed; Python snapshot fallback is disabled.`
+- `Native sparse history restore failed; Python restore fallback is disabled.`
 
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_payload_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_payload_apply.py)
 
@@ -419,7 +489,9 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 
 [`cdmw/modding/asset_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/asset_replacement.py)
 
+- `Color blending masks affect export, but the current preview shader cannot reproduce the blend layer exactly.`
 - `Select the linked .pam/.pac mesh to perform geometry replacement; this sidecar is used for material and texture mapping.`
+- `Skin detail masks affect the character shader, but the alignment preview cannot reproduce that shader exactly.`
 - `{extension or 'unknown'} is not a supported replacement mesh format.`
 
 [`cdmw/modding/material_replacement_pipeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_replacement_pipeline.py)
@@ -507,6 +579,8 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 
 [`cdmw/ui/archive_browser/attachment_placement_diff_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_placement_diff_dialog.py)
 
+- `<span style='font-weight:700;'>ItemInfo behavior blocked</span> {escape(behavior_patch.blocking_reason)}`
+- `<span style='font-weight:700;'>WeaponBehaviorSwapAnalysis</span> per-target full behavior needs proven prefab/actionchart authority; unsafe prefab resize is blocked by default. Class-wide actionchart tool is under Advanced: Class-Wide Tools.`
 - `Blocked donor file row outside explicit advanced mode: {action}: {donor.path} -> {target.path}`
 - `Custom item icon target was not a resolved archive entry.`
 - `Full behavior blocked: source role/socket metadata would resize target prefab. {exc}`
@@ -516,6 +590,12 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 
 - `Context resolver returned an unexpected result.`
 - `Preview rejected the placement package.`
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_geometry_history_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_geometry_history_part_01.py)
+
+- `Active Mesh Editor geometry history restore requires native history execution; Python state restore fallback is disabled.`
+- `Active Mesh Editor geometry restore requires a Preview refresh; software preview fallback is disabled.`
+- `Native geometry history snapshot failed; Python full-mesh snapshot fallback blocked while native mesh core is available.`
 
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_original_copy_payload_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_original_copy_payload_part_01.py)
 
@@ -527,6 +607,10 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 - `Active Mesh Editor source enable preview requires Preview refresh; Python preview rebuild fallback is disabled.`
 - `Active Mesh Editor source-part transform changes require native geometry execution; Python adjustment mutation fallback is disabled.`
 
+[`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_static_preview_refresh_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_static_preview_refresh_part_01.py)
+
+- `Active Mesh Editor static preview refresh requires Preview; Python preview rebuild fallback is disabled.`
+
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_source_part_mutation_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_source_part_mutation_part_01.py)
 
 - `Active Mesh Editor source-part material routing requires native material execution; Python routing mutation fallback is disabled.`
@@ -536,6 +620,10 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_source_part_mutation_part_02.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_source_part_mutation_part_02.py)
 
 - `Scene import returned an unexpected result.`
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_transform_drag_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_transform_drag_part_01.py)
+
+- `Active Mesh Editor source-part {kind} changes require native geometry execution; Python adjustment mutation fallback is disabled.`
 
 [`cdmw/ui/archive_browser/static_replacement_dialog_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_helpers.py)
 
@@ -568,12 +656,17 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 
 - `Mesh Editor action blocked outside selected scope: {action_text}.`
 
+[`cdmw/ui/archive_browser/static_replacement_mesh_edit_controls_history.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_controls_history.py)
+
+- `Active Mesh Editor source enable changes require native part-state execution; Python source adjustment mutation fallback is disabled.`
+
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_live_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_live_preview.py)
 
 - `Active Mesh Editor live preview requires Preview; Python preview rebuild fallback is disabled.`
 
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_payload.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_payload.py)
 
+- `Python preview fallback blocked while native mesh core is available`
 - `mesh edit selection sidecar requires 32-bit array('i')`
 - `mesh edit weight sidecar requires 32-bit array('f')`
 
@@ -611,6 +704,12 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 [`cdmw/ui/archive_browser/static_replacement_source_part_assignment_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_source_part_assignment_state.py)
 
 - `Added mesh parts must be attached to an original target before final PAC/PAM export. Preview-only parts are shown in Live Alignment Preview only. {displayed_sources} Select the added part in Geometry, choose a target, then use Add To Target.`
+- `Preview-only parts are visible in this session but are blocked from final PAC/PAM export.`
+
+[`cdmw/ui/archive_browser/static_replacement_sparse_history.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_sparse_history.py)
+
+- `Python edited source mesh clone fallback blocked while native mesh core is available`
+- `Python mesh history snapshot fallback blocked while native mesh core is available`
 
 [`cdmw/ui/archive_browser/static_replacement_viewport_display_modes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_viewport_display_modes.py)
 
@@ -927,6 +1026,7 @@ Operacja nie ma użytecznych danych wejściowych, zaznaczenia, pasującego wynik
 [`tools/placement_studio/window_constraints.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_constraints.py)
 
 - `Nothing to export: the rig is unchanged.`
+- `{label} does not ship a .papr, so there is nothing to tune here. Only {count} of the game's characters have one — the four playable rigs and sixteen creatures. Pick one of those to see this tab populated, or use Rig behaviour, which covers every rig.`
 
 [`tools/placement_studio/window_rig_behaviour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_rig_behaviour.py)
 
@@ -982,6 +1082,10 @@ Miejsce docelowe już istnieje lub koliduje z innym pakietem albo operacją. Spr
 - `Prepared mesh replacement Morph & Refit state is stale: expected revision {int(expected_morph_session_revision)}, current revision {session.morph_session_revision}.`
 - `Prepared mesh replacement geometry layers are stale: expected revision {int(expected_geometry_layer_revision)}, current revision {session.geometry_layer_revision}.`
 - `Prepared mesh replacement is stale: expected revision {prepared.expected_revision}, current revision {session.revision}.`
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_geometry_history_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_geometry_history_part_01.py)
+
+- `Preview mesh edit commands are unavailable; preview is stale. Retry the preview to resync.`
 
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_original_copy_payload_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_original_copy_payload_part_01.py)
 
@@ -1259,10 +1363,15 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`cdmw/ui/archive_browser/attachment_placement_diff_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_placement_diff_dialog.py)
 
 - `Animation alias planning failed.`
+- `Choose a 1H/2H source weapon before using full behavior mode.`
 - `Choose a custom icon source file or folder.`
 - `Choose an existing resolved target icon path before building a custom item icon.`
+- `Full behavior mode needs iteminfo.pabgb/.pabgh and equiptypeinfo.pabgb/.pabgh.`
 - `Original 2H sword hip placement XML could not be read.`
+- `Original twohandsword_upper.paac could not be read for animation reference scanning.`
 - `Target .pac_xml sidecar could not be read.`
+- `True 1H mode needs original iteminfo.pabgb/.pabgh and equiptypeinfo.pabgb/.pabgh.`
+- `Universal 2H sword animation aliases need the original actionchart/bin__/upperaction/1_pc/1_phm/twohandsword_upper.paac entry.`
 
 [`cdmw/ui/archive_browser/attachment_safe_placement_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_safe_placement_dialog.py)
 
@@ -1285,10 +1394,28 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `could not encode generated item icon: {target}`
 
+[`cdmw/ui/archive_browser/static_replacement_d3d11_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_d3d11_cache.py)
+
+- `replace`
+
+[`cdmw/ui/archive_browser/static_replacement_d3d11_status_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_d3d11_status_state.py)
+
+- `Preview status read failed: {error}`
+
+[`cdmw/ui/archive_browser/static_replacement_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_diagnostics.py)
+
+- `manifest read error: {exc}`
+
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_d3d11_package_lifecycle_part_02.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_d3d11_package_lifecycle_part_02.py)
 
 - `partial status file: {exc}`
+- `replace`
 - `unchanged status file`
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_geometry_history_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_remaining_geometry_history_part_01.py)
+
+- `Native geometry history restore failed; Python restore fallback is disabled.`
+- `Native geometry normal recompute failed; Python normal fallback is disabled.`
 
 [`cdmw/ui/archive_browser/static_replacement_dialog_callbacks_texture_original_texture_material_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_callbacks_texture_original_texture_material_part_01.py)
 
@@ -1298,6 +1425,10 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `Choose an existing resolved target icon path before building a custom item icon.`
 
+[`cdmw/ui/archive_browser/static_replacement_dialog_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_helpers.py)
+
+- `replace`
+
 [`cdmw/ui/archive_browser/static_replacement_dialog_material_authority_callbacks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_material_authority_callbacks.py)
 
 - `Resident material resource update failed; previous resources remain active: {message}`
@@ -1305,6 +1436,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`cdmw/ui/archive_browser/static_replacement_dialog_prompt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_prompt.py)
 
 - `Mesh Replacement Builder setup failed: {error_text}`
+- `unknown error`
+
+[`cdmw/ui/archive_browser/static_replacement_dialog_prompt_shell.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_prompt_shell.py)
+
+- `replace`
 
 [`cdmw/ui/archive_browser/static_replacement_dialog_sections_texture_material_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_sections_texture_material_part_01.py)
 
@@ -1317,6 +1453,10 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`cdmw/ui/archive_browser/static_replacement_dialog_ui_sections.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_dialog_ui_sections.py)
 
 - `late-bound UI object {self._name} is not available`
+
+[`cdmw/ui/archive_browser/static_replacement_material_authority_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_material_authority_controls.py)
+
+- `replace`
 
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_action_bar.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_action_bar.py)
 
@@ -1331,6 +1471,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_metrics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_metrics.py)
 
 - `Native live stroke snapshot failed; Python full-mesh live stroke clone fallback is disabled.`
+- `Native normal recompute failed; Python normal fallback is disabled.`
+
+[`cdmw/ui/archive_browser/static_replacement_mesh_edit_morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_morph.py)
+
+- `Native morph-slider bake snapshot failed; Python full-mesh bake clone fallback is disabled.`
 
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_selection.py)
 
@@ -1363,6 +1508,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `Add Mesh Part Failed`
 
+[`cdmw/ui/archive_browser/static_replacement_source_part_properties_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_source_part_properties_state.py)
+
+- `MeshReplacementPropertiesWarnings`
+- `Warnings`
+
 [`cdmw/ui/archive_browser/static_replacement_sparse_history.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_sparse_history.py)
 
 - `Native edited source mesh clone failed.`
@@ -1382,6 +1532,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `native {edit_result.action} result did not include submesh counts; Python working mesh hydration is disabled`
 - `static replacement edit session has no compatibility mesh; Python working mesh hydration is disabled`
+
+[`cdmw/ui/new_item/effect_placement_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_placement_package.py)
+
+- `The item's model could not be read for the placement preview.`
+- `The placement preview could not be built: {message}`
 
 [`tools/paa_motion/encode.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/encode.py)
 
@@ -1588,6 +1743,14 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`tools/placement_studio/rig_behaviour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/rig_behaviour.py)
 
 - `{GAME_PATH} is not in the archives`
+
+[`tools/placement_studio/scene_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/scene_preparation.py)
+
+- `Attachment deformation: Unverified — {error}`
+- `Unverified After preview: {file.path}: {error}`
+- `Unverified blend dependency: {path}: {error}`
+- `Unverified preview: {path}: {error}`
+- `Weapon geometry: {error}`
 
 [`tools/placement_studio/session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/session.py)
 

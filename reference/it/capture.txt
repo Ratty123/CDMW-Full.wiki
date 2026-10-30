@@ -14,6 +14,10 @@ Alcuni errori contengono solo un'eccezione, un messaggio del sistema, una rispos
 
 Un file o una cartella di origine non esiste più. Controlla il percorso configurato e ripeti la scansione.
 
+[`cdmw/core/research_classification.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_classification.py)
+
+- `- Entry metadata unavailable in the current archive view.`
+
 [`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
 
 - `Source mod directory is missing: {source}`
@@ -133,6 +137,12 @@ L'operazione non dispone di ingressi, selezioni, risultati corrispondenti o modi
 
 Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei dettagli allegati. Registra azione, messaggio completo, versione dell'applicazione/ausiliario e ingresso riproducibile. Riapri l'ultimo lavoro accettato; segnala errori ripetuti invece di forzare l'operazione.
 
+[`cdmw/core/research_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_references.py)
+
+- `Referenced by UI XML with GetRect {first.rect_width}x{first.rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
+- `Referenced by UI XML with GetRect {rect_width}x{rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
+- `replace`
+
 [`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
 
 - `Captured game client area.`
@@ -170,5 +180,9 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
 - `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
 - `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
+
+[`tools/extract_renderdoc_shader_blobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/extract_renderdoc_shader_blobs.py)
+
+- `replace`
 
 CDMW 0.11.0-alpha.29

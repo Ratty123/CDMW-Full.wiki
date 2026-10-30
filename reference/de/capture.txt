@@ -14,6 +14,10 @@ Manche Fehler enthalten nur eine zur Laufzeit übergebene Ausnahme, Betriebssyst
 
 Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
 
+[`cdmw/core/research_classification.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_classification.py)
+
+- `- Entry metadata unavailable in the current archive view.`
+
 [`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
 
 - `Source mod directory is missing: {source}`
@@ -133,6 +137,12 @@ Dem Vorgang fehlen verwendbare Eingaben, eine Auswahl, passende Ergebnisse oder 
 
 Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
 
+[`cdmw/core/research_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_references.py)
+
+- `Referenced by UI XML with GetRect {first.rect_width}x{first.rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
+- `Referenced by UI XML with GetRect {rect_width}x{rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
+- `replace`
+
 [`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
 
 - `Captured game client area.`
@@ -170,5 +180,9 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
 - `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
 - `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
+
+[`tools/extract_renderdoc_shader_blobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/extract_renderdoc_shader_blobs.py)
+
+- `replace`
 
 CDMW 0.11.0-alpha.29

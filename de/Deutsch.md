@@ -302,6 +302,14 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Der Gegenstandsfinder zeigt ermittelte Schiffssymbole und Modellverknüpfungen; bei nicht verfügbaren Symbolen bleibt die Buchstabenkachel erhalten.
 - Die Körper- und Gesichtssuche liest Charakternamen aus dem Grundspiel und dem DLC.
 
+Wenn eine DDS-Vorschau Rohbytes anzeigt, öffnen Sie Einzelheiten und geben Sie in Ihrem Bericht den Dateipfad und die mit Decoded preview failed beginnende Zeile an.
+
+> [!NOTE]
+> Lesbare Zeichenfolgen allein geben keinen Aufschluss über den Dekodierungsfehler.
+
+- Öffnen Sie den DDS-Eintrag erneut oder wählen Sie Aktualisieren, um eine fehlgeschlagene Vorschau erneut zu versuchen.
+- Die ersatzweise Anzeige von Rohbytes wird nicht als erfolgreiche Vorschau gespeichert.
+
 - Nicht jedes Archivformat kann bearbeitet werden.
 - Die Durchsuchungs- und Vorschauunterstützung ist umfassender als die Patchunterstützung.
 - Verwenden Sie daher die sichtbaren Aktionen neben der Vorschau, um zu sehen, was derzeit für den ausgewählten Eintrag verfügbar ist.
@@ -1809,6 +1817,40 @@ Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalte
 - **Archivvorschau-Grenzwerte**: ungewöhnliche DDS-Layouts und sehr große Archivscans sind immer noch Best-Effort-Fälle.
 - **Technisch Texturen**: Die Preserve-First-Behandlung ist immer noch die sicherere Standardeinstellung für **Normalen**, Masken, gepackte Kanäle, Vektoren und andere präzisionsempfindliche Karten Karten.
 
+<a id="dds-raw-preview"></a>
+
+### Rohbytes statt einer DDS-Vorschau
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+- Diese Warnung kann bei DDS-Einträgen im Archiv-Browser erscheinen, wenn die normale Dekodierung der Vorschau fehlschlägt.
+- CDMW zeigt dann die gespeicherten Archivbytes statt des dekodierten Bildes an.
+- Es handelt sich um eine Warnung zum Ersatzverfahren, nicht um einen nummerierten Fehlercode.
+- Sie allein beweist nicht, dass die DDS-Datei beschädigt ist.
+
+1. Öffnen Sie Einzelheiten für den ausgewählten Eintrag.
+1. Kopieren Sie die vollständige Fehlerzeile einschließlich des Textes nach dem Doppelpunkt. `Decoded preview failed: ...`
+1. Geben Sie in Ihrem Bericht den vollständigen Pfad des Archiveintrags, das Paket, die CDMW-Version und die Aktion an, die die Warnung ausgelöst hat.
+
+Der zugrunde liegende Fehler kann die Archivdekomprimierung, die Rekonstruktion einer partiellen DDS-Datei oder das native DDS-Hilfsprogramm betreffen.
+
+> [!NOTE]
+> Richten Sie den nächsten Schritt nach diesem Fehler aus; die Warnung zum Ersatzverfahren nennt keine allgemeingültige Lösung.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+Dies sind druckbare Textfragmente aus Binärdaten, nicht der Dekodierungsfehler.
+
+> [!NOTE]
+> Unleserliche Zeichenfolgen lassen keinen Rückschluss auf die Ursache zu.
+
+`String scan truncated to keep the preview responsive.`
+
+Die Suche endet nach den ersten 128 KB, damit die Vorschau reaktionsfähig bleibt.
+
+> [!NOTE]
+> Das bedeutet nicht, dass die DDS-Datei selbst abgeschnitten ist.
+
 Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#error_code_library).
 
 ### Problem melden
@@ -1858,7 +1900,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](https://
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=b0d4a47d2cf439613d9b780df565c419c688bce7860f26abdb733757f62ca82b)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=18091aa2669e12ad5b3f0c343c2c8b459adf5d512b7080b465c9f0fc0ee1e165)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -2860,6 +2902,7 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 **`native_decode_failed`**
 
 - [Ungültige oder unvollständige Dateidaten](#errors-recovery-format)
+- `native texture decode item failed`
 
 **Quelle**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -3984,7 +4027,7 @@ Diese Befunde stammen aus Netzlesen, Importprüfung, Operationsvalidierung und E
 
 **`sidecar_warning`**
 
-- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+- `Sidecar import warning.`
 
 **Quelle**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4276,7 +4319,7 @@ Diese Codes bedeuten, dass ein Bereich keine aktuelle Übersicht oder Validierun
 
 **`rebuild_worker_failed`**
 
-- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+- `Rebuild report failed.`
 
 **Quelle**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
@@ -5890,9 +5933,18 @@ Wenn kein Code oder hilfreiches Detail erscheint, verwenden Sie Problem melden u
 <details>
 <summary><strong>Hinweise zur Fehlerbehebung</strong></summary>
 
+<a id="errors-recovery-preview"></a>
+
+#### Ersatzvorschau mit Rohbytes
+
+Öffnen Sie Einzelheiten und kopieren Sie die vollständige Zeile Decoded preview failed sowie den ausgewählten Archivpfad und das Paket. Geben Sie die CDMW-Version und die ausgeführte Aktion im Bericht an. Zeichenfolgen aus den gespeicherten Bytes nennen weder die Ursache noch beweisen sie eine Dateibeschädigung. Die Grenze von 128 KB gilt für die Textsuche, nicht für die Datei. Richten Sie eine mögliche Lösung nach dem zugrunde liegenden Fehler aus.
+
+</details>
+
 <a id="errors-recovery-missing"></a>
 
-#### Fehlende Dateien oder Ressourcen
+<details>
+<summary><strong>Fehlende Dateien oder Ressourcen</strong></summary>
 
 Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
 
@@ -6127,4 +6179,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
+CDMW `0.11.0-alpha.29` · `96fc4bbcde93`

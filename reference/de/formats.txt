@@ -8,6 +8,20 @@ Die Quellprüfung umfasst Anwendungs-Python, Funktionswerkzeuge und eigene Rust-
 
 Manche Fehler enthalten nur eine zur Laufzeit übergebene Ausnahme, Betriebssystemmeldung, Anbieterantwort oder Unterprozessausgabe. Ihre möglichen Texte bilden keine endliche CDMW-Liste. Die Hinweise zu externen Fehlern erklären, wie Sie die Quelle bestimmen und die benötigten Diagnosedetails bewahren.
 
+<a id="errors-formats-preview"></a>
+
+### Ersatzvorschau mit Rohbytes
+
+Öffnen Sie Einzelheiten und kopieren Sie die vollständige Zeile Decoded preview failed sowie den ausgewählten Archivpfad und das Paket. Geben Sie die CDMW-Version und die ausgeführte Aktion im Bericht an. Zeichenfolgen aus den gespeicherten Bytes nennen weder die Ursache noch beweisen sie eine Dateibeschädigung. Die Grenze von 128 KB gilt für die Textsuche, nicht für die Datei. Richten Sie eine mögliche Lösung nach dem zugrunde liegenden Fehler aus.
+
+[`cdmw/core/archive_binary_preview_common_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview_common_0.py)
+
+- `String scan truncated to keep the preview responsive.`
+
+[`cdmw/core/archive_hkx_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_preview.py)
+
+- `String scan truncated to keep the preview responsive.`
+
 <a id="errors-formats-missing"></a>
 
 ### Fehlende Dateien oder Ressourcen
@@ -57,6 +71,19 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 - `Could not find the matching XML tuning slot.`
 - `Could not find the matching mesh primitive tuple in XML.`
 - `Could not find the matching shape.`
+
+[`cdmw/ui/archive_browser/hkx_editor_dialog_physics_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_editor_dialog_physics_part_01.py)
+
+- `Missing semantics:`
+- `Missing/source: {item.text(5)}`
+
+[`cdmw/ui/archive_browser/hkx_editor_dialog_workspace_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_editor_dialog_workspace_part_01.py)
+
+- `- missing real metadata: {detail}`
+
+[`cdmw/ui/archive_browser/prefab_inspector_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/prefab_inspector_dialog.py)
+
+- `{companion.role} ({companion.detail}) is MISSING: nothing at {companion.path}`
 
 [`native/cd_hkx/src/editing.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/editing.rs)
 
@@ -227,6 +254,10 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 ### Ungültige oder unvollständige Dateidaten
 
 Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvollständige Nutzdaten gefunden. Prüfen Sie Dateityp und passende Begleitdateien. Versuchen Sie ein unverändertes Original oder exportieren Sie mit unterstützten Einstellungen neu. Ein Lesefehler allein belegt keine beschädigte Spielinstallation.
+
+[`cdmw/core/archive_hkx.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx.py)
+
+- `Preview truncated to the first 128 bones.`
 
 [`cdmw/core/archive_hkx_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_editing.py)
 
@@ -600,6 +631,15 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 
 - `{prefix}, but no HKX physics overlay targets were recovered for this model. Try another related model if Show in 3D still cannot highlight rows.{bone_note}{placement_note}`
 
+[`cdmw/ui/archive_browser/hkx_editor_dialog_wiring_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_editor_dialog_wiring_part_01.py)
+
+- `Blocked by policy: Havok XML import, array count edits, reference edits, string edits, and topology edits.`
+- `Blocked edited rows: {len(blocked_rows)}`
+
+[`cdmw/ui/archive_browser/hkx_editor_dialog_workspace_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_editor_dialog_workspace_part_01.py)
+
+- `- rejected structural changes: {len(_frame.rejected)}`
+
 [`cdmw/ui/archive_browser/hkx_xml_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_xml_export_controller.py)
 
 - `Edited HKX XML export returned invalid data.`
@@ -903,12 +943,37 @@ Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen
 
 Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
 
+[`cdmw/core/archive_binary_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview.py)
+
+- `ignore`
+
+[`cdmw/core/archive_binary_preview_common_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview_common_0.py)
+
+- `ignore`
+
+[`cdmw/core/archive_binary_preview_paa_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview_paa_0.py)
+
+- `ignore`
+- `strict`
+
+[`cdmw/core/archive_binary_preview_papr_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview_papr_0.py)
+
+- `ignore`
+
 [`cdmw/core/archive_binary_preview_paseq_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview_paseq_0.py)
 
 - `Exact sequence record semantics and no-edit rebuilds are not proven.`
 - `No declared timing field was recovered; timeline timing remains candidate-only.`
 - `No model, skeleton, rig, or scene context lane was recovered.`
 - `No referenced .paa/.hkx/.motionblending animation lane was recovered.`
+
+[`cdmw/core/archive_binary_preview_sidecar_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_binary_preview_sidecar_0.py)
+
+- `ignore`
+
+[`cdmw/core/archive_hkx.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx.py)
+
+- `replace`
 
 [`cdmw/core/archive_hkx_copy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_copy.py)
 
@@ -921,6 +986,8 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/core/archive_hkx_editable_geometry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_editable_geometry.py)
 
 - `Havok 2024.2 mass-property field names are not fully recovered yet.`
+- `hknp capsule shape object field names are not fully recovered yet.`
+- `hknp shape object field names are not fully recovered yet.`
 - `hknpCapsuleShape radius/endpoints are fixed-size edits only; do not add endpoint rows.`
 
 [`cdmw/core/archive_hkx_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_editing.py)
@@ -952,6 +1019,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/core/archive_hkx_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_parser.py)
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1}.`
+- `ignore`
 
 [`cdmw/core/archive_hkx_patch_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_patch_ops.py)
 
@@ -966,11 +1034,24 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `{field_name}[{position}] does not match a current ITEM record.`
 - `{name}[{index}] contains a non-numeric value.`
 
+[`cdmw/core/archive_hkx_record_layout_fields_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_record_layout_fields_0.py)
+
+- `replace`
+
+[`cdmw/core/archive_hkx_schema_helpers_1.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_schema_helpers_1.py)
+
+- `ignore`
+
 [`cdmw/core/crimson_formats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/crimson_formats.py)
 
 - `Prefab layout is not fully byte-accounted.`
 - `Prefab string length prefix changed before patching.`
 - `Prefab string length prefix changed before rebuilding.`
+- `ignore`
+
+[`cdmw/core/hkx_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/hkx_native.py)
+
+- `replace`
 
 [`cdmw/core/paloc_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/paloc_format.py)
 
@@ -1169,6 +1250,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `ERROR: {message}`
 - `HKX editor could not build an editable XML document.`
+- `replace`
 
 [`cdmw/ui/archive_browser/hkx_editor_dialog_collision_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_editor_dialog_collision_part_01.py)
 

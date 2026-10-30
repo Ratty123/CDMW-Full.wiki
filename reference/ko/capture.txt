@@ -14,6 +14,10 @@
 
 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
 
+[`cdmw/core/research_classification.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_classification.py)
+
+- `- Entry metadata unavailable in the current archive view.`
+
 [`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
 
 - `Source mod directory is missing: {source}`
@@ -133,6 +137,12 @@
 
 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
 
+[`cdmw/core/research_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/research_references.py)
+
+- `Referenced by UI XML with GetRect {first.rect_width}x{first.rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
+- `Referenced by UI XML with GetRect {rect_width}x{rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
+- `replace`
+
 [`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
 
 - `Captured game client area.`
@@ -170,5 +180,9 @@
 - `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
 - `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
 - `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
+
+[`tools/extract_renderdoc_shader_blobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/extract_renderdoc_shader_blobs.py)
+
+- `replace`
 
 CDMW 0.11.0-alpha.29

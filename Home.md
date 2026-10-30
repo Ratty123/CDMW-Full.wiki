@@ -301,6 +301,14 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 - Item Finder shows recovered ship icons and model links; unavailable icons keep a letter tile.
 - Body & Face Finder reads character names from both the base game and DLC.
 
+If a DDS preview shows raw bytes, open Details and include the file path and the Decoded preview failed line in your report.
+
+> [!NOTE]
+> Readable strings alone do not identify the decoding error.
+
+- Reopen the DDS entry or choose Refresh to retry a failed preview.
+- Raw-byte fallbacks are not saved as successful previews.
+
 - Not every archive format is editable.
 - Browsing and preview support is broader than patch support, so use the visible actions beside the preview to see what is currently available for the selected entry.
 
@@ -1803,6 +1811,41 @@ Compact is the default; your saved layout choice is preserved.
 - **Archive preview limits**: unusual DDS layouts and very large archive scans are still best-effort cases.
 - **Technical textures**: preserve-first handling is still the safer default for normals, masks, packed channels, vectors, and other precision-sensitive maps.
 
+<a id="dds-raw-preview"></a>
+
+### Raw bytes instead of a DDS preview
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+- This warning can appear for DDS entries in Archive Browser when normal preview decoding fails.
+- CDMW displays the stored archive bytes instead of the decoded image.
+
+> [!NOTE]
+> It is a fallback warning, not a numbered error code, and does not by itself prove that the DDS is corrupt.
+
+1. Open Details for the selected entry.
+1. Copy the complete error line, including the text after the colon. `Decoded preview failed: ...`
+1. **Include** the full archive entry path, package, CDMW version and the action that triggered the warning in your report.
+
+The underlying error may concern archive decompression, partial DDS reconstruction or the native DDS helper.
+
+> [!NOTE]
+> Use that error to choose the next step; this fallback message does not identify one universal fix.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+These are printable fragments found in binary data, not the decoding error.
+
+> [!NOTE]
+> Garbled strings do not identify the cause.
+
+`String scan truncated to keep the preview responsive.`
+
+The scan stops after the first 128 KB to keep the preview responsive.
+
+> [!NOTE]
+> This does not mean that the DDS file itself is truncated.
+
 Look up named errors and warnings in the [Error Code Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_code_library).
 
 ### Report a Problem
@@ -1852,7 +1895,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=fd534311facc689701dab510c3520882475bc035bcdf6972c45cdbe5502ca24c)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=027116cef0e96f57e204ddae94acf9149a264278b82ec902200686351da33c59)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -2854,6 +2897,7 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 **`native_decode_failed`**
 
 - [Invalid or incomplete file data](#errors-recovery-format)
+- `native texture decode item failed`
 
 **Source**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -3978,7 +4022,7 @@ These findings come from mesh parsing, import review, operation validation and e
 
 **`sidecar_warning`**
 
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
+- `Sidecar import warning.`
 
 **Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4270,7 +4314,7 @@ These codes mean a panel cannot provide a current summary or validation result. 
 
 **`rebuild_worker_failed`**
 
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
+- `Rebuild report failed.`
 
 **Source**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
@@ -5884,9 +5928,18 @@ When no code or useful detail is shown, use Report a Problem and attach the revi
 <details>
 <summary><strong>Message recovery guidance</strong></summary>
 
+<a id="errors-recovery-preview"></a>
+
+#### Raw-byte preview fallback
+
+Open Details and copy the complete Decoded preview failed line, selected archive path and package. Include the CDMW version and action in your report. Stored-byte strings do not identify the cause or prove file corruption. The 128 KB limit applies to the text scan, not the file. Follow the underlying error before choosing a fix.
+
+</details>
+
 <a id="errors-recovery-missing"></a>
 
-#### Missing files or resources
+<details>
+<summary><strong>Missing files or resources</strong></summary>
 
 A source file or directory no longer exists. Check the configured path and rescan.
 
@@ -6121,4 +6174,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
+CDMW `0.11.0-alpha.29` · `96fc4bbcde93`

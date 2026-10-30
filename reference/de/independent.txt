@@ -22,6 +22,11 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 
 - `Unknown or missing item recipe fields.`
 
+[`cdmw/services/independent_item_native_resources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_native_resources.py)
+
+- `The captured source mount is missing.`
+- `The resource ownership assessment is missing.`
+
 [`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
 
 - `A required item resource is missing.`
@@ -83,6 +88,7 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 [`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
 
 - `Combining semantic exports with unannotated mod folders is unsupported; retain the original .cditem contributors.`
+- `Review the conflicts or unsupported data before merging.`
 - `Semantic export requires retained .cditem contributors for every payload. Mixed foreign or untyped overlay exports remain unsupported.`
 - `Unsupported external package metadata: {path} in {folder}.`
 - `Unsupported metadata in merged output: {path}.`
@@ -174,6 +180,10 @@ Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvolls
 [`cdmw/services/independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
 
 - `Decoded contribution references still reach borrowed source resources.`
+
+[`cdmw/services/independent_item_native_resources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_native_resources.py)
+
+- `The private resource index is truncated.`
 
 [`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
 
@@ -293,6 +303,11 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 [`cdmw/services/independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
 
 - `Select between one and 128 packages for isolation inspection.`
+
+[`cdmw/services/independent_item_native_resources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_native_resources.py)
+
+- `A shared definition, registry or archive carrier cannot enter a private resource image.`
+- `The compiled resource representation flags are invalid.`
 
 [`cdmw/services/independent_item_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_operations.py)
 
@@ -414,6 +429,10 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Selected working and original recovery members must be independent copies, without hard links.`
 - `The baseline must select the virtual provider and matching original recovery members.`
 
+[`cdmw/ui/new_item/independent_items_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/independent_items_page.py)
+
+- `This permanently deletes the selected saved identities and frees their reserved IDs. Old saves may stop recognizing these items or refer to another item if an ID is reused. Reinstalling a package may assign different IDs. Saves are not edited.`
+
 [`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
 
 - `Cannot identify lock directory`
@@ -528,6 +547,13 @@ Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze
 - `The retained recovery package exceeds the supported size.`
 - `The selected packages exceed the batch size limit. Import a smaller batch.`
 - `The selected semantic exports exceed the package or comparison size limit.`
+
+[`cdmw/services/independent_item_native_resources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_native_resources.py)
+
+- `The private resource archive exceeds its size limit.`
+- `The private resource images exceed the batch size limit.`
+- `The private resource payload is empty, mutable or exceeds the size limit.`
+- `The private resources exceed the package size or member limit.`
 
 [`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
 
@@ -790,6 +816,11 @@ Der Vorgang kann die Sicherheit eines Schreib-, Rollback- oder Wiederherstellung
 - `The retained backup does not match the selected original recovery files.`
 - `The retained backup manifest changed during inspection.`
 
+[`cdmw/ui/new_item/independent_items_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/independent_items_page.py)
+
+- `{detail}{detail} A verified backup will be created first. Close the game before continuing. Game folder: {prepared.package_root} Permanently delete these saved identities?`
+- `{detail}{detail} A verified backup will be created first. Close the game before continuing. Game folder: {prepared.package_root} Permanently delete this saved identity?`
+
 <a id="errors-independent-configuration"></a>
 
 ### Einstellungen, Schemata und Versionen
@@ -977,7 +1008,8 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Independent packages can only copy unchanged template physics.`
 - `Owned physics has no unambiguous template mesh binding.`
-- `The template cloth dependency could not be verified: {problem}`
+- `The template cloth dependency could not be verified: {context.problem}`
+- `The template cloth dependency could not be verified: {detail}`
 
 [`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
 
@@ -1051,6 +1083,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Apply a virtual profile in CDMW first.`
 - `Close Crimson Desert before running the smoke test.`
 
+[`cdmw/services/virtual_loader_standalone.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_standalone.py)
+
+- `replace`
+
 [`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
 
 - `A staged snapshot file failed readback.`
@@ -1087,6 +1123,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `The working copy changed after absent_saved. Do not substitute another save.`
 - `Use bounded plain paths for the copied-save experiment.`
 - `Use disposable copies outside the live save folder.`
+
+[`cdmw/ui/new_item/independent_items_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/independent_items_page.py)
+
+- `This permanently deletes the saved identity and frees its reserved IDs. Old saves may stop recognizing this item or refer to another item if an ID is reused. Reinstalling the package may assign different IDs. Saves are not edited.`
 
 [`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
 

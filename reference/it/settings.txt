@@ -284,6 +284,8 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/core/upscale_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_profiles.py)
 
 - `Failed to copy {source_file}`
+- `This preset broadens technical-map eligibility, but unsafe technical upscaling still depends on planner/backend rules unless the expert override is enabled. Expect more failures, darker output, or broken shading unless you verify the results carefully.`
+- `ignore`
 
 [`cdmw/domain/localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/localization.py)
 
@@ -300,6 +302,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Material authority review: {len(unknown) - 12} more unknown response parameter(s).`
 - `PAC XML runtime ABI changed: wrapper ItemID sequence differs.`
 - `Protected PBD simulation material refs removed from PAC XML.`
+- `ignore`
 - `{left.wrapper_name or '<unnamed>'}: protected PAC XML param removed: {removed}.`
 - `{left.wrapper_name or '<unnamed>'}: protected PAC XML wrapper removed.`
 - `{left.wrapper_name or '<unnamed>'}: protected shader changed from {left.shader_name or '<none>'} to {right.shader_name or '<none>'}.`

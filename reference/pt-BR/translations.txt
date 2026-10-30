@@ -61,6 +61,11 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 [`tools/translation_studio/ai_job.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_job.py)
 
 - `the provider returned an unexpected reply`
+- `{self.rejected} left alone (markup changed or line dropped)`
+
+[`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
+
+- `Request {result.number}: {len(result.accepted)} applied, {len(result.rejected)} left alone`
 
 [`tools/translation_studio/language_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/language_index.py)
 
@@ -122,17 +127,26 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 - `could not reach the provider: {error.reason}`
 - `markup changed: {detail}`
+- `replace`
 - `the model did not return this line`
 - `the provider did not return JSON`
 - `the provider returned no text -- try a smaller batch or a higher max reply tokens`
 - `the request failed`
+- `{self.failed_batches} request(s) failed`
 
 [`tools/translation_studio/ai_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_panel.py)
 
+- `Request {result.number} failed: {result.error}`
+- `Request {result.number}: {len(result.accepted)} applied`
 - `line {index}: {reason}`
+
+[`tools/translation_studio/ai_provider.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_provider.py)
+
+- `replace`
 
 [`tools/translation_studio/ai_translate.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/ai_translate.py)
 
+- `replace`
 - `the reply contained no JSON`
 
 [`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)

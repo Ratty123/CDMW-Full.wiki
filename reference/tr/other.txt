@@ -38,6 +38,12 @@ Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip
 
 - `Full replacement is missing a required texture: {row.material_name} {row.parameter_name or row.role} -> {row.texture_path}. This operation owns every texture in the package, so committing it would write a binding with no file behind it.`
 
+[`cdmw/core/final_package_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_builder.py)
+
+- `Color authority: source-owned {source_owned_color_count}, inherited {inherited_color_count}, missing {missing_color_count}`
+- `Missing final DDS payload path(s): {len(_dedupe(missing_paths))}`
+- `Sidecar texture refs used: {len(binding_rows)}; found {ready_binding_count}; missing {missing_binding_count}`
+
 [`cdmw/core/final_package_pac_xml_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_pac_xml_preflight.py)
 
 - `_subMeshResources IdBase {idbase} is lower than source-owned material wrapper ItemID {required} in {PurePosixPath(sidecar_path).name}.`
@@ -234,6 +240,7 @@ Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip
 
 [`cdmw/ui/character_finder/creator_look.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/creator_look.py)
 
+- `Not in the loaded archives: {', '.join(missing)}`
 - `{path} is missing; reinstall Character Creator.`
 
 [`cdmw/ui/item_icons/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/item_icons/tab.py)
@@ -257,6 +264,10 @@ Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip
 [`cdmw/ui/replace_assistant/review_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/replace_assistant/review_dialog.py)
 
 - `<h3>{escape(title)}</h3><p>Unavailable.</p>`
+
+[`cdmw/workers/character_context_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_context_workers.py)
+
+- `Character Context presentation deformation was unavailable for {component.entry.path}: {exc}`
 
 [`cdmw/workers/directory_scan_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/directory_scan_workers.py)
 
@@ -541,6 +552,10 @@ Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullan�
 
 - `unsupported StoreInfo layout {layout}`
 
+[`cdmw/core/stringinfo_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/stringinfo_table.py)
+
+- `Compact StringInfo is read-only; its table rewrite contract is not supported.`
+
 [`cdmw/core/upscale_postprocess.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_postprocess.py)
 
 - `Unsupported post-upscale correction mode: {mode}`
@@ -794,6 +809,7 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 
 [`cdmw/core/papgt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papgt_format.py)
 
+- `Compact PAPGT directory table is truncated`
 - `a PAPGT header holds the directory count in one byte; {len(directories)} will not fit`
 - `a PAPGT header is twelve bytes`
 
@@ -850,6 +866,7 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 
 [`cdmw/core/text_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/text_search.py)
 
+- `Preview truncated to the first {format(len(preview_text), ',')} character(s) to keep the viewer responsive.`
 - `Warning: could not read {entry.path}: {exc}`
 - `Warning: could not read {path}: {exc}`
 
@@ -1058,6 +1075,7 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/core/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/appearance_composite.py)
 
 - `No related appearance XML was selected; preview uses the selected file's own model evidence only.`
+- `No renderable model PAC/PAM/PAMLOD was resolved for the selected file.`
 - `{message} Experimental mismatch output is enabled.`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
@@ -1118,6 +1136,7 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/core/final_package_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_builder.py)
 
 - `Final preview is showing fewer visible texture set(s) than the replacement placement preview ({final_visible_texture_count}/{source_visible_texture_count}). This usually means imported source materials were merged into fewer game draw slots, or the final sidecar/DDS paths could not be validated. Use separate original target slots where possible, or bake/atlas the source textures when parts must share one slot.`
+- `Material Authority: True Source Authority; original visible/support influence is blocked for active source-owned wrappers.`
 
 [`cdmw/core/final_package_pac_xml_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_pac_xml_preflight.py)
 
@@ -1236,6 +1255,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 - `Cannot locate the model resource path attribute.`
 
+[`cdmw/core/papgt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papgt_format.py)
+
+- `Compact PAPGT string table or trailer has invalid bounds`
+
 [`cdmw/core/pappt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pappt_format.py)
 
 - `record {index} tag prefix at 0x{pos} is {actual}, expected {tag_prefix.hex(' ')}{where}`
@@ -1268,8 +1291,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 [`cdmw/core/recolor_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/recolor_variants.py)
 
+- `At least one output profile must be enabled.`
 - `Current recolor template does not match the selected texture target.`
 - `Output path exists and is not a folder: {final_root}`
+- `Output root cannot be inside the source mod package.`
 - `Selected target is locked for safe recolor variants.`
 - `Template import must contain a JSON array or a templates array.`
 
@@ -1906,6 +1931,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 - `The standalone worker returned an invalid lookup result.`
 
+[`cdmw/ui/safe_upscale_wizard.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/safe_upscale_wizard.py)
+
+- `Even with a good preset, the selected model can still shift brightness or contrast. Use Compare on a small sample before running a large batch.`
+
 [`cdmw/ui/shell/compact/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/compact/registry.py)
 
 - `Compact tool categories must match the stable category order.`
@@ -1938,6 +1967,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/workers/character_context_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_context_workers.py)
 
 - `No exact authored appearance references this model; heuristic matches were not auto-selected.`
+
+[`cdmw/workers/character_finder_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_finder_workers.py)
+
+- `Combined body/head preview. Separate facial components remain available in Faces; replacing the embedded head requires customization support.`
 
 [`cdmw/workers/hair_catalogue_icons.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/hair_catalogue_icons.py)
 
@@ -2194,6 +2227,10 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `Input arming exceeded its bounded pre-dispatch interval.`
 
+[`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
+
+- `Path-mismatch validation is limited until Original DDS root and PNG root are configured. DDS staging validation is also limited until DDS staging root is configured when staging is enabled.`
+
 [`cdmw/services/effect_library_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_library_store.py)
 
 - `Effect recipe exceeds 2 MB.`
@@ -2231,6 +2268,10 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `Attachment payload exceeds the {limit}-byte safety limit: {entry.path}`
 - `Attachment payload exceeds the {limit}-byte safety limit: {source_path}`
+
+[`cdmw/workers/attachment_loose_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/attachment_loose_workers.py)
+
+- `Target loose support scan exceeded its safety limit; choose a smaller package root.`
 
 <a id="errors-other-empty"></a>
 
@@ -2384,6 +2425,10 @@ Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip a
 - `Duplicate semantic export metadata key.`
 - `Duplicate semantic export payload path or invalid flags.`
 - `Duplicate semantic export source path.`
+
+[`cdmw/core/papgt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papgt_format.py)
+
+- `Compact PAPGT has an invalid or duplicate directory name`
 
 [`cdmw/core/recolor_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/recolor_variants.py)
 
@@ -2782,9 +2827,12 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Could not build {model_entry.path}: {exc}`
 - `Could not prove target/donor body-family compatibility from archive paths.`
 - `Donor material sidecar was not resolved; the package will only replace the model bytes.`
+- `Material sidecar scan failed for {model_entry.path}: {exc}`
 - `No appearance components were recovered.`
 - `No renderable model PAC/PAM/PAMLOD was resolved for this appearance component.`
 - `Part-hide helper is context-only; exact body clipping is not simulated.`
+- `Texture preview binding failed for {model_entry.path}: {exc}`
+- `replace`
 - `{override.label}: {component.section} / {component.prefab_name} uses {override_models or 'no renderable override model'} instead of {original_models or 'the unresolved app XML model'}.`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
@@ -2798,6 +2846,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `External helper exited %s: %s`
 - `Processing stopped by user.`
 - `helper stdout does not support line reads`
+- `replace`
 
 [`cdmw/core/dmm_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dmm_item_fields.py)
 
@@ -2866,6 +2915,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Resolved to the kept original archive DDS at the exact final sidecar path.`
 - `This will likely be grey in-game for: {detail}`
 - `This will likely be grey in-game for: {detail} ...`
+- `ignore`
 
 [`cdmw/core/final_package_pac_xml_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_pac_xml_preflight.py)
 
@@ -2874,6 +2924,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Complete source-owned swap PAC runtime ABI has a suspiciously small section 0 ({int(sec0.get('size', 0) or 0)} bytes); original descriptor/metadata tail was likely rebuilt instead of preserved.`
 - `Complete source-owned swap PAC runtime ABI validation failed: {exc}`
 - `_subMeshResources in {PurePosixPath(sidecar_path).name} has material wrapper ItemID(s) but no IdBase.`
+- `ignore`
 
 [`cdmw/core/item_icon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_icon.py)
 
@@ -2900,6 +2951,9 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/core/item_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_index.py)
 
 - `Item-name search: the iteminfo.pabgh row directory could not be read ({exc}); falling back to the marker scan, which finds fewer items.`
+- `Named table row does not repeat its directory key.`
+- `ignore`
+- `replace`
 
 [`cdmw/core/item_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_layout.py)
 
@@ -3008,6 +3062,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `The semantic export changed after review.`
 - `The semantic export changed while reading.`
 - `The semantic export folder changed after review.`
+- `strict`
 
 [`cdmw/core/multichangeinfo_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/multichangeinfo_table.py)
 
@@ -3062,7 +3117,9 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 [`cdmw/core/pat_decoder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pat_decoder.py)
 
+- `ignore`
 - `no .pat files found`
+- `replace`
 - `{Path(virtual_path).name}: no renderable PAT draw records`
 
 [`cdmw/core/pathc_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pathc_format.py)
@@ -3087,6 +3144,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `no PoseModifierDataList sections found{where}`
 - `span {span} is outside the document`
+- `strict`
 - `value {replacement} would break the markup`
 
 [`cdmw/core/projectile_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/projectile_package.py)
@@ -3115,7 +3173,9 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Only DDS texture targets can be opened in the visual recolor preview.`
 - `Recolor output ZIP was not staged: {staged_zip}`
 - `Template does not match any editable targets in this package.`
+- `Template does not match any editable targets.`
 - `Zip member scan failed: {exc}`
+- `replace`
 
 [`cdmw/core/replace_assistant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/replace_assistant.py)
 
@@ -3182,11 +3242,13 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Replacement is {len(replacement)} byte(s), but the fixed-size field allows {original_length}.`
 - `Row {index} is {len(row_bytes)} byte(s), shorter than the {key_width}-byte key.`
 - `Row {index} repeats key {key.hex()} which the table already holds.`
+- `replace`
 
 [`cdmw/core/text_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/text_search.py)
 
 - `Enter a search string or regular expression.`
 - `[{index}/{len(results)}] FAIL {result.relative_path} -> {exc}`
+- `replace`
 
 [`cdmw/core/weapon_swap_templates.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/weapon_swap_templates.py)
 
@@ -3222,9 +3284,13 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `PAC XML structural validation failed: wrappers, shaders, IDs, indexes, or parameter order changed.`
 - `Unknown PAC XML editor row: {row_id}`
 - `Unterminated XML tag at character {start}.`
+- `strict`
 
 [`cdmw/domain/xml_text.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/xml_text.py)
 
+- `ignore`
+- `replace`
+- `strict`
 - `windows-mojibake`
 
 [`cdmw/modding/pabv_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pabv_parser.py)
@@ -3312,6 +3378,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `glTF inverse-bind matrix count differs from joint count.`
 
+[`cdmw/modding/scene_gltf_embedded_images.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_gltf_embedded_images.py)
+
+- `ignore`
+
 [`cdmw/modding/scene_gltf_geometry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_gltf_geometry.py)
 
 - `glTF accessor count is outside supported bounds.`
@@ -3363,6 +3433,9 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 [`cdmw/modding/working_mod_recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/working_mod_recipe.py)
 
+- `package read failed: {exc}`
+- `replace`
+- `tar could not list 7z archive`
 - `{child}: read failed: {exc}`
 - `{name}: tar extract failed`
 
@@ -3536,6 +3609,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
 - `Could not resolve chain path: {exc}`
+- `replace`
+
+[`cdmw/services/diagnostics_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostics_service.py)
+
+- `replace`
 
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
@@ -3614,6 +3692,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Choose a game archive folder to read installed overlays.`
 - `Mounted archive is outside the game folder: {record.name}`
 
+[`cdmw/services/problem_report_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_diagnostics.py)
+
+- `replace`
+
 [`cdmw/services/problem_report_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_service.py)
 
 - `Attach at most three screenshots.`
@@ -3689,6 +3771,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `Item icon library scan failed: {message}`
 - `Item icon {request.action} failed: {message}`
+- `Warning: {record.warning}`
 
 [`cdmw/ui/recolor_variants_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/recolor_variants_tab.py)
 
@@ -3714,11 +3797,24 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/ui/replace_assistant/remote_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/replace_assistant/remote_catalogue.py)
 
 - `Archive auto-match failed: {message}`
+- `Archive worker request failed.`
+- `Choose Archive DDS.`
 - `ERROR: Archive auto-match failed: {message}`
 - `The standalone worker returned the wrong prepared archive entry.`
+- `ambiguous archive basename fallback ({count_text} matches); Choose Archive DDS.`
+- `ambiguous archive path match; Choose Archive DDS.`
+- `archive session changed; run Auto-Match again`
+
+[`cdmw/ui/replace_assistant/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/replace_assistant/workers.py)
+
+- `ignore`
 
 [`cdmw/ui/shell/dashboard_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/dashboard_controller.py)
 
+- `Cache Status: Healthy. Built the standalone archive catalogue.`
+- `Cache Status: Healthy. Loaded the reusable standalone archive catalogue.`
+- `Cache Status: Unhealthy. Archive cache could not be validated.`
+- `Cache Status: Unknown. The standalone archive worker will validate the cache when Archive Browser opens.`
 - `Could not inspect archive cache: {exc}`
 - `{reason} CDMW will rebuild the archive cache from the current game files now. This can happen after a game update, after adding or removing mod archives, or after repeatedly editing/replacing archive files while testing.`
 
@@ -3746,6 +3842,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Tool: choose where the problem happened.`
 - `actual`
 - `game_involved`
+- `ignore`
 - `input_item`
 - `input_source`
 - `install_method`
@@ -3775,6 +3872,15 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `ERROR: {message}`
 
+[`cdmw/workers/appearance_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/appearance_workers.py)
+
+- `ignore`
+
+[`cdmw/workers/attachment_loose_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/attachment_loose_workers.py)
+
+- `Target loose support scan failed: {exc}`
+- `ignore`
+
 [`cdmw/workers/character_finder_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_finder_workers.py)
 
 - `The geometry preview could not be prepared.`
@@ -3792,6 +3898,14 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `Background utility task failed: %s`
 
+[`tools/audit_crimson_shader_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_crimson_shader_corpus.py)
+
+- `replace`
+
+[`tools/extract_crimson_shader_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/extract_crimson_shader_corpus.py)
+
+- `replace`
+
 [`tools/match_item_icon_reference.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/match_item_icon_reference.py)
 
 - `Archive request failed: {self.failures[request_id]}`
@@ -3801,6 +3915,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `dxc produced no disassembly`
 - `no stride-40 record load found`
+
+[`tools/report_crimson_normal_y_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/report_crimson_normal_y_policy.py)
+
+- `ignore`
 
 [`tools/report_format_decode_progress.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/report_format_decode_progress.py)
 

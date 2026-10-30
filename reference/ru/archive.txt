@@ -8,6 +8,40 @@
 
 Некоторые ошибки содержат только исключение, системное сообщение, ответ поставщика или вывод дочернего процесса, полученные во время выполнения. Все возможные тексты не образуют конечный список CDMW. Руководство по внешним ошибкам объясняет, как определить источник и сохранить сведения для диагностики.
 
+<a id="dds-raw-preview"></a>
+
+### Необработанные байты вместо предпросмотра DDS
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+Это предупреждение может появиться для записей DDS в Браузере архивов, если обычное декодирование предпросмотра завершилось ошибкой. CDMW показывает сохранённые байты архива вместо декодированного изображения. Это предупреждение о запасном способе отображения, а не числовой код ошибки. Само по себе оно не доказывает повреждение DDS.
+
+1. Откройте Подробности для выбранной записи.
+1. Скопируйте строку ошибки целиком, включая текст после двоеточия. `Decoded preview failed: ...`
+1. Укажите в отчёте полный путь записи в архиве, пакет, версию CDMW и действие, вызвавшее предупреждение.
+
+Исходная ошибка может быть связана с распаковкой архива, восстановлением частичного DDS или нативным вспомогательным инструментом DDS. Выбирайте следующий шаг по этой ошибке: предупреждение о запасном отображении не указывает на универсальное решение.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+Это печатные фрагменты, найденные в двоичных данных, а не ошибка декодирования. Нечитаемые строки не позволяют определить причину.
+
+`String scan truncated to keep the preview responsive.`
+
+Поиск останавливается после первых 128 KB, чтобы предпросмотр оставался отзывчивым. Это не означает, что сам файл DDS усечён.
+
+<a id="errors-archive-preview"></a>
+
+### Запасной предпросмотр необработанных байтов
+
+Откройте Подробности и скопируйте полную строку Decoded preview failed, выбранный путь архива и пакет. Укажите в отчёте версию CDMW и выполненное действие. Строки из сохранённых байтов не определяют причину и не доказывают повреждение файла. Ограничение 128 KB относится к поиску текста, а не к файлу. Перед выбором решения изучите исходную ошибку.
+
+[`cdmw/core/archive_preview_result_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_result_builder.py)
+
+- `Decoded preview failed: {exc}`
+- `Raw bytes`
+- `Showing raw stored bytes because the decoded preview path failed.`
+
 <a id="errors-archive-missing"></a>
 
 ### Отсутствующие файлы или ресурсы
@@ -22,9 +56,11 @@
 [`cdmw/core/archive_asset_family.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_asset_family.py)
 
 - `Missing`
+- `Not found in current index.`
 
 [`cdmw/core/archive_attachment_iteminfo.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_iteminfo.py)
 
+- `EquipTypeInfo missing source sword type(s): {detail}`
 - `EquipTypeInfo records were unavailable.`
 
 [`cdmw/core/archive_audio.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_audio.py)
@@ -63,6 +99,10 @@
 
 - `Missing DDS header.`
 
+[`cdmw/core/archive_mesh_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_export.py)
+
+- `OBJ retains source coordinates because the PAC bone palette is unresolved; neutral appearance is unavailable.`
+
 [`cdmw/core/archive_mesh_import_build_stages.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_build_stages.py)
 
 - `Cannot export {state.entry.path}: required companion {paired_entry.path} could not be rebuilt. No replacement package was written. {exc}`
@@ -74,6 +114,7 @@
 [`cdmw/core/archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
 
 - `Missing UVs can make textures invisible or incorrect in-game.`
+- `Original binding is missing from the selected sidecar for {label}.`
 - `{len(missing)} original sidecar binding locator(s) are missing from the selected local sidecar set. Missing bindings can leave textures, masks, or support maps unassigned.`
 
 [`cdmw/core/archive_model_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_model_references.py)
@@ -83,6 +124,10 @@
 [`cdmw/core/archive_name_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_name_search.py)
 
 - `name-search shard missing: {group.relative_pamt_path}`
+
+[`cdmw/core/archive_preview_result_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_result_builder.py)
+
+- `DDS metadata unavailable: {exc}`
 
 [`cdmw/core/archive_preview_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_support.py)
 
@@ -100,6 +145,7 @@
 - `Archive cache is unavailable; performing a full rescan.`
 - `Archive package root does not exist or is not a folder: {root}`
 - `Item icon thumbnail source was not found: {source_path}`
+- `missing old cache metadata`
 - `{cache_label.capitalize()} is missing entry rows; will try another cache or rescan.`
 - `{cache_label.capitalize()} is missing source metadata; will try another cache or rescan.`
 
@@ -138,6 +184,11 @@
 - `Target rig comparison was unavailable: {exc}`
 - `Validated weapon placement could not be produced because source or target prefab metadata is missing.`
 
+[`cdmw/ui/archive_browser/appearance_swap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_swap.py)
+
+- `Missing donor textures:`
+- `Target material sidecar path: {plan.target_sidecar_path or 'derived path unavailable'}`
+
 [`cdmw/ui/archive_browser/asset_family_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/asset_family_panel.py)
 
 - `Missing`
@@ -160,6 +211,9 @@
 
 [`cdmw/ui/archive_browser/binary_sidecar_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/binary_sidecar_actions.py)
 
+- `Hard decoder corpus proof: {hard_proof.get('status') or 'unknown'} | missing: {', '.join(missing_hard_targets[:6])}`
+- `PTCH/fixup proof: {ptch_proof.get('status') or 'unknown'} | missing: {', '.join(missing_observations[:6])}`
+- `Representative real HKX corpus: {real_plan.get('status') or 'unknown'} | missing: {', '.join(missing_roles[:6])}`
 - `Structured sidecar editor is unavailable: {exc}`
 
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
@@ -185,6 +239,10 @@
 - `Mesh Builder {mode_name} startup smoke is missing the viewport display control.`
 - `Synthetic Mesh Builder catalogue selection is unavailable.`
 
+[`cdmw/ui/archive_browser/mesh_direct_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_direct_patch.py)
+
+- `Missing final texture path examples:`
+
 [`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
 
 - `Mesh export is unavailable: {exc}`
@@ -205,11 +263,11 @@
 [`cdmw/ui/archive_browser/mesh_patch_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_patch_flow.py)
 
 - `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures.`
-- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing direct archive patch despite material authority report blocker(s): {blockers}`
-- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing direct archive patch despite material preflight blocker(s): {blockers}`
+- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing direct archive patch despite material authority report blocker(s): {detail}`
+- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing direct archive patch despite material preflight blocker(s): {detail}`
 - `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing direct archive patch even though final package preflight could not be built.`
-- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing loose export despite material authority report blocker(s): {blockers}`
-- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing loose export despite material preflight blocker(s): {blockers}`
+- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing loose export despite material authority report blocker(s): {detail}`
+- `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing loose export despite material preflight blocker(s): {detail}`
 - `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures. Continuing loose export even though final package preflight could not be built.`
 - `Mesh replacement is unavailable: {exc}`
 
@@ -223,6 +281,7 @@
 
 [`cdmw/ui/archive_browser/preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_cache.py)
 
+- `pathc:missing`
 - `{path_value}:missing`
 
 [`cdmw/ui/archive_browser/remote_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_controller.py)
@@ -254,6 +313,11 @@
 
 - `Full archive worker is missing: {candidate}`
 - `Full archive worker was not found. Searched: {searched}`
+
+[`cdmw/workers/archive_preview_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/archive_preview_workers.py)
+
+- `Preview package unavailable`
+- `The canonical preview cache root is unavailable.`
 
 [`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
 
@@ -336,6 +400,11 @@
 ### Файлы заняты
 
 Другой процесс удерживает конфликтующую блокировку файла. Закройте конкурирующую операцию и повторите попытку.
+
+[`cdmw/core/archive_attachment_iteminfo.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_iteminfo.py)
+
+- `Universal 2H sword behavior patch changed ItemInfo file length; export blocked.`
+- `Universal true 1H ItemInfo patch changed ItemInfo file length; export blocked.`
 
 [`cdmw/core/archive_entry_addition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_addition.py)
 
@@ -481,6 +550,10 @@
 
 Исполнительный модуль не поддерживает операцию или входные данные. Используйте поддерживаемый путь.
 
+[`cdmw/core/archive_asset_family.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_asset_family.py)
+
+- `Read-only placement evidence; XML/binary placement writes remain gated.`
+
 [`cdmw/core/archive_entry_addition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_addition.py)
 
 - `Folder {folder_path} is not in this PAMT (new folders are not supported yet).`
@@ -499,6 +572,10 @@
 
 - `Unsupported mesh export format: {export_format}`
 
+[`cdmw/core/archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+- `One or more selected local sidecar files could not be mapped to their original archive targets. Those files cannot be validated or patched safely.`
+
 [`cdmw/core/archive_name_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_name_search.py)
 
 - `unsupported native name-search index version: {version}`
@@ -510,6 +587,7 @@
 [`cdmw/core/archive_scan_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_scan_cache.py)
 
 - `Cache compression mode is not supported.`
+- `unsupported old format`
 
 [`cdmw/domain/archives/catalogue_wire.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_wire.py)
 
@@ -557,6 +635,7 @@
 
 [`native/cdmw_archive_accelerator/src/main.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_accelerator/src/main.cpp)
 
+- `DLC ItemInfo row directory is unsupported: {detail}`
 - `unsupported PALOC container version`
 
 [`native/cdmw_archive_core/include/cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
@@ -630,6 +709,10 @@
 
 - `The archive lookup kind is not supported.`
 
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs)
+
+- `Unsupported PALOC container version`
+
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs)
 
 - `Unsupported worker operation '{request.Operation}'.`
@@ -683,6 +766,10 @@
 
 [`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
 
+- `Compact VFS parent distance is truncated.`
+- `Compact VFS text is truncated.`
+- `Compact VFS text length is truncated.`
+- `PAMT extension table is truncated.`
 - `{context}: archive LZ4 decompression failed: {exc}`
 - `{context}: archive LZ4 decompression requires the lz4 package`
 - `{pamt_path.name} directory block is truncated.`
@@ -705,6 +792,7 @@
 [`cdmw/core/archive_media_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_media_preview.py)
 
 - `Bundled vgmstream decoder is not available in this build.`
+- ``Playback is best-effort through Qt Multimedia. Some Wwise `.wem` variants may still fail if the local backend cannot decode them.``
 
 [`cdmw/core/archive_mesh_appearance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_appearance.py)
 
@@ -714,6 +802,10 @@
 
 - `Cannot convert {entry.path}: the archive returned incomplete mesh data (PartialRaw). Export a complete mesh or select its PAMLOD companion explicitly.`
 - `Matched skeleton {skeleton_entry.path} could not be parsed: {exc}`
+
+[`cdmw/core/archive_mesh_import_supplemental.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_supplemental.py)
+
+- `{path.name}: material definition parse failed ({exc}); policy={policy}`
 
 [`cdmw/core/archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
 
@@ -758,6 +850,10 @@
 
 - `Texture sidecar cache metadata could not be read; falling back to the full cache payload: {exc}`
 
+[`cdmw/core/archive_structured_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_structured_preview.py)
+
+- `- Payload: {int(seqmt_metadata.get('decoded_frame_count') or 0)} frame record(s), {int(seqmt_metadata.get('frame_record_size') or 0)} byte(s) each, {'complete' if payload_complete else 'truncated'}`
+
 [`cdmw/core/archive_wwise_bank_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_preview.py)
 
 - `Sound {selected_index} could not be decoded: {error}`
@@ -793,6 +889,7 @@
 [`cdmw/services/replace_from_archive_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/replace_from_archive_service.py)
 
 - `Replace from Archive produced no writable payloads.`
+- `path is not a safe game-relative payload path`
 
 [`cdmw/ui/archive_browser/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_composite.py)
 
@@ -826,6 +923,10 @@
 - `Archive extraction summary: extracted={extracted}, decompressed={decompressed}, renamed={renamed}, failed={failed}.`
 - `Archive extraction summary: extracted={payload.exported}, renamed_reported={renamed}, skipped={payload.skipped}, failed={payload.failed}.`
 
+[`cdmw/ui/archive_browser/mesh_batch_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_batch_export_controller.py)
+
+- `The model dependencies are incomplete or no longer match the selection.`
+
 [`cdmw/ui/archive_browser/mesh_direct_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_direct_patch.py)
 
 - `could not read {resolved_source}: {exc}`
@@ -840,7 +941,11 @@
 
 [`cdmw/ui/archive_browser/mesh_patch_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_patch_flow.py)
 
-- `Material authority report check blocked export because generated package evidence is incomplete: {blockers}`
+- `Material authority report check blocked export because generated package evidence is incomplete: {detail}`
+
+[`cdmw/ui/archive_browser/preview_result.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_result.py)
+
+- `The model decoder completed, but no canonical Preview package was published. The legacy renderer is not used as a fallback.`
 
 [`cdmw/ui/archive_browser/remote_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_preview_dependencies.py)
 
@@ -955,6 +1060,13 @@
 - `could not read Archive Lite index size: {detail}`
 - `is truncated`
 
+[`native/common/pamt_compact.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/common/pamt_compact.hpp)
+
+- `Compact VFS parent distance is truncated`
+- `Compact VFS text is truncated`
+- `Compact VFS text length is truncated`
+- `PAMT extension table is truncated`
+
 [`tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchivePatAnalyzer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchivePatAnalyzer.cs)
 
 - `PAT payload is shorter than the 48-byte header.`
@@ -985,11 +1097,20 @@
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemSources.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemSources.cs)
 
+- `Compact archive mount table is truncated.`
 - `Incomplete {stem} table pair in {selected.SourcePamt}.`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveLookupService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveLookupService.cs)
 
 - `Archive lookup index header is invalid.`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs)
+
+- `PALOC LZ4 length is truncated`
+- `PALOC LZ4 match offset is truncated`
+- `PALOC compressed size does not match its bytes`
+- `PALOC container header is truncated`
+- `PALOC decoded size does not match its payload`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexService.cs)
 
@@ -1035,6 +1156,16 @@
 [`cdmw/core/archive_accelerator.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_accelerator.py)
 
 - `native browser-state accelerator report invalid: {exc}`
+
+[`cdmw/core/archive_asset_family.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_asset_family.py)
+
+- `Weak relationship hint; review before treating as required.`
+
+[`cdmw/core/archive_attachment_iteminfo.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_iteminfo.py)
+
+- `Ambiguous ItemInfo source sword row(s); export blocked instead of guessing. {detail}`
+- `Full behavior swap is blocked for mixed weapon families: {target_record.equip_type_name or target_weapon_class} -> {source_equip_record.name}.`
+- `Universal true 1H ItemInfo patch blocked instead of guessing. {detail}`
 
 [`cdmw/core/archive_attachment_patches.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_patches.py)
 
@@ -1082,6 +1213,9 @@
 
 - `ChaCha20 support requires the cryptography package. Install it with: pip install cryptography`
 - `Invalid PAZ index {paz_index} for {pamt_path}`
+- `PAMT extension table contains an invalid extension.`
+- `PAMT extension table has invalid bounds or terminators.`
+- `{pamt_path.name} has an invalid extension index {extension_index}.`
 
 [`cdmw/core/archive_index_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_index_cache.py)
 
@@ -1091,12 +1225,14 @@
 
 - `Archive path is invalid: {request.entry.path}`
 - `Could not export selected related file {entry.path}: {exc}`
+- `Invalid selected related file path: {entry.path}`
 - `Refusing to clear loose export folder outside the selected export root: {resolved_package_root}`
 - `Refusing to clear loose export parent directory: {resolved_package_root}`
 - `Skipping selected supplemental file with an invalid target path: {spec.source_path.name}`
 
 [`cdmw/core/archive_media_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_media_preview.py)
 
+- `- Requires PATHC/manifest registration: {'Yes' if crimson_info.requires_pathc else 'No'}`
 - `Loose file preview from: {resolved_path} This loose file type cannot be previewed as an image.`
 
 [`cdmw/core/archive_mesh_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_export.py)
@@ -1112,6 +1248,7 @@
 [`cdmw/core/archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
 
 - `Recovered {len(mapped)} selected supplemental target path(s).`
+- `The original archive sidecar bindings could not be recovered for the selected sidecar target(s).`
 - `selected_sidecar_bindings`
 - `selected_sidecar_targets`
 - `{len(added)} extra sidecar binding locator(s) were added compared with the original archive sidecar. This is allowed, but it should be reviewed if the model is expected to remain game-compatible.`
@@ -1121,6 +1258,11 @@
 
 - `Archive mount table is unexpectedly large: {path}`
 - `name-search shard metadata is invalid`
+
+[`cdmw/core/archive_preview_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_support.py)
+
+- `- Invalid mappings: {collection.invalid_mapping_count}`
+- `Mapping types: direct={collection.direct_mapping_count}, collision={collection.collision_mapping_count}, unknown={collection.unknown_mapping_count}, invalid={collection.invalid_mapping_count}.`
 
 [`cdmw/core/archive_relationships.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_relationships.py)
 
@@ -1137,11 +1279,16 @@
 - `Archive cache row shape is invalid.`
 - `Archive cache rows are invalid.`
 - `Texture sidecar cache metadata is invalid.`
+- `invalid old cache rows`
 
 [`cdmw/core/archive_sidecar_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_sidecar_cache.py)
 
 - `Texture sidecar cache entry references are invalid.`
 - `Texture sidecar cache rows are invalid.`
+
+[`cdmw/core/archive_structured_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_structured_preview.py)
+
+- `- 0x{int(row.get('offset') or 0)} {row.get('constraint_type') or 'constraint_candidate'}: {context}; expr={row.get('expression') or ''}{sequence_text}{gap_text}{scalar_text}{match_text} (field={row.get('field_confidence') or 'unknown'}, record={row.get('record_confidence') or 'unknown'}, solver={row.get('solver_status') or 'blocked'})`
 
 [`cdmw/domain/archives/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue.py)
 
@@ -1213,6 +1360,10 @@
 - `Archive page does not match the requested query, range or session.`
 - `Body & Face Finder requires an updated archive helper. Rebuild the archive worker or install a current CDMW build, then reopen the archives.`
 - `compatibility_entry requires one bounded ArchiveEntryDto.`
+
+[`cdmw/services/archive_mesh_batch_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_batch_export.py)
+
+- `Select a PAC, PAM or PAMLOD model and OBJ or FBX output.`
 
 [`cdmw/services/archive_mesh_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_comparison.py)
 
@@ -1342,8 +1493,8 @@
 
 [`cdmw/ui/archive_browser/mesh_patch_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_patch_flow.py)
 
-- `Final package texture preflight blocked direct archive patch because the package contract would not be WYSIWYG: {blockers}`
-- `Final package texture preflight blocked export because the package contract would not be WYSIWYG: {blockers}`
+- `Final package texture preflight blocked direct archive patch because the package contract would not be WYSIWYG: {detail}`
+- `Final package texture preflight blocked export because the package contract would not be WYSIWYG: {detail}`
 - `Mesh replacement build blocked by final package texture preflight.`
 
 [`cdmw/ui/archive_browser/mod_ready_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mod_ready_export.py)
@@ -1364,6 +1515,10 @@
 [`cdmw/ui/archive_browser/preview_dotnet_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_dotnet_lifecycle.py)
 
 - `The preview renderer refused the display change ({reason}); the viewport still shows the previous view.`
+
+[`cdmw/ui/archive_browser/preview_result.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_result.py)
+
+- `Preview rejected the prepared package.`
 
 [`cdmw/ui/archive_browser/reference_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/reference_preview.py)
 
@@ -1424,6 +1579,7 @@
 [`cdmw/workers/archive_preview_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/archive_preview_native.py)
 
 - `Character presentation submesh {submesh_index} contains invalid geometry`
+- `Native Rejected Texture Candidates: {detail}`
 
 [`cdmw/workers/mesh_archive_refit_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_archive_refit_worker.py)
 
@@ -1476,6 +1632,12 @@
 - `Archive Lite archive index string range is invalid`
 - `Archive Lite basename index ranges are invalid`
 - `Archive dependency index ranges are invalid`
+
+[`native/common/pamt_compact.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/common/pamt_compact.hpp)
+
+- `PAMT entry has an invalid extension index`
+- `PAMT extension table contains an invalid extension`
+- `PAMT extension table has invalid bounds or terminators`
 
 [`tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchivePatAnalyzer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchivePatAnalyzer.cs)
 
@@ -1542,14 +1704,20 @@
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemSources.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemSources.cs)
 
+- `Archive mount directory name is invalid.`
 - `Archive mount name offset is invalid.`
 - `Archive mount table is unexpectedly large.`
 - `Archive mount table layout is invalid.`
+- `Compact archive mount table layout is invalid.`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveLookupService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveLookupService.cs)
 
 - `Archive lookup key count is invalid.`
 - `Archive lookup posting count is invalid.`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs)
+
+- `PALOC LZ4 match offset is invalid`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexService.cs)
 
@@ -1596,6 +1764,10 @@
 
 Входные данные превышают ограничение размера, количества, индексов или ресурсов. Уменьшите выборку либо экспортируйте поддерживаемыми частями. Ограничение формата может требовать другого способа работы; не убирайте защиту и не принуждайте к усечённому результату.
 
+[`cdmw/core/archive_attachment_iteminfo.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_iteminfo.py)
+
+- `Target ItemInfo equip-type offset is outside the table payload.`
+
 [`cdmw/core/archive_attachment_patches.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_patches.py)
 
 - `{field.field_name} replacement is too long for the prefab placement profile patch.`
@@ -1618,6 +1790,8 @@
 
 [`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
 
+- `Compact VFS parent distance is too large.`
+- `Compact VFS path depth exceeds 255 records.`
 - `{pamt_path} is too small to be a valid .pamt file.`
 
 [`cdmw/core/archive_mesh_appearance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_appearance.py)
@@ -1641,6 +1815,10 @@
 [`cdmw/core/archive_sidecar_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_sidecar_cache.py)
 
 - `Texture sidecar cache entry index is out of range.`
+
+[`cdmw/core/archive_structured_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_structured_preview.py)
+
+- `Preview truncated to {format_byte_size(ARCHIVE_TEXT_PREVIEW_LIMIT)}.`
 
 [`cdmw/domain/archives/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue.py)
 
@@ -1767,6 +1945,11 @@
 - `is too large`
 - `material parameter source limit exceeded`
 
+[`native/common/pamt_compact.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/common/pamt_compact.hpp)
+
+- `Compact VFS parent distance is too large`
+- `PAMT has too many extensions`
+
 [`tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchiveContentBinary.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchiveContentBinary.cs)
 
 - `Read at 0x{offset:X} exceeds the analyzed payload ({data.Length:N0} bytes).`
@@ -1793,6 +1976,10 @@
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexBuilder.cs)
 
 - `Archive name source '{entry.Path}' exceeds the bounded decode limit.`
+- `PALOC LZ4 length is out of bounds`
+- `PALOC LZ4 literal run is outside its buffer`
+- `PALOC LZ4 match run is outside its output buffer`
+- `PALOC uncompressed size is out of bounds`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveSession.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveSession.cs)
 
@@ -1849,6 +2036,10 @@
 [`cdmw/services/archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
 
 - `Structure children require an empty query token and package-root hierarchy mode.`
+
+[`cdmw/services/archive_mesh_batch_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_batch_export.py)
+
+- `No usable skeleton was found. Mesh-only FBX export was not enabled.`
 
 [`cdmw/services/replace_from_archive_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/replace_from_archive_service.py)
 
@@ -1992,6 +2183,10 @@
 
 - `{clean} already exists in {label}; patch it instead of adding it.`
 
+[`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
+
+- `{pamt_path.name} has duplicate or invalid PAZ identifiers.`
+
 [`cdmw/domain/archives/catalogue_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_operations.py)
 
 - `entry_ids must not contain duplicates.`
@@ -2028,9 +2223,25 @@
 
 - `A reusable character package must preserve exact virtual paths. Run the export again and choose Overwrite Existing or Clear Root.`
 
+[`native/cdmw_archive_accelerator/src/main.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_accelerator/src/main.cpp)
+
+- `PAMT has duplicate or invalid PAZ identifiers`
+
+[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
+
+- `PAMT has duplicate or invalid PAZ identifiers`
+
+[`native/cdmw_full_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/pamt_index.cpp)
+
+- `PAMT has duplicate or invalid PAZ identifiers`
+
 [`tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchiveContentRegistry.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchiveContentRegistry.cs)
 
 - `Duplicate archive content capability: {extension}`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemSources.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemSources.cs)
+
+- `Archive mount directory is duplicated.`
 
 <a id="errors-archive-stale"></a>
 
@@ -2106,6 +2317,10 @@
 
 - `Archive backend response was invalidated by a newer UI generation.`
 - `unknown_or_stale_request`
+
+[`cdmw/workers/archive_preview_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/archive_preview_workers.py)
+
+- `{str(getattr(payload, 'detail_text', '') or '').rstrip()} Canonical Preview package generation failed: {exc}`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveCacheStore.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveCacheStore.cs)
 
@@ -2240,6 +2455,7 @@
 
 [`cdmw/ui/archive_browser/patch_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/patch_actions.py)
 
+- `A backup of the touched archive files will be created before anything is written.`
 - `{backup_dir} does not contain a backup_manifest.json file.`
 
 <a id="errors-archive-configuration"></a>
@@ -2373,12 +2589,32 @@
 - `Native archive accelerator scan failed; using Python fallback ({stderr[:300]}).`
 - `native browser-state accelerator failed rc={completed.returncode}: {detail}`
 - `native browser-state accelerator launch failed: {exc}`
+- `replace`
+
+[`cdmw/core/archive_asset_family.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_asset_family.py)
+
+- `ignore`
+
+[`cdmw/core/archive_attachment_iteminfo.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_iteminfo.py)
+
+- `Full behavior swap needs a resolved source equip type. {reason}`
+- `Full behavior swap needs a resolved target ItemInfo row. {target_reason}`
+- `No TwoHandSword or TwoHandGiantSword ItemInfo rows were found to patch.`
+- `No conservative PHM 2H sword -> 1H sword animation aliases could be resolved.`
+- `No original archive paths were available.`
+- `Universal 2H sword behavior needs EquipTypeInfo rows for {target_name or 'OneHandSword'} and {', '.join(clean_source_names) or '2H swords'}.`
+- `Universal 2H sword behavior needs iteminfo.pabgb data.`
+- `Universal true 1H sword behavior needs EquipTypeInfo rows for {target_equip_type_name or 'OneHandSword'} and {', '.join(clean_source_names) or '2H swords'}.`
+- `Universal true 1H sword behavior needs iteminfo.pabgb data.`
+- `ignore`
+- `replace`
 
 [`cdmw/core/archive_attachment_patches.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_patches.py)
 
 - `Changing a socket name to a different length needs a prefab this tool can read all the way through, and this one stopped: {exc}. Same-length replacements still work, and do not move any bytes.`
 - `Prefab placement profile fields were not proven safe to edit.`
 - `Prefab socket-name fields were not proven safe to edit.`
+- `ignore`
 - `{field.field_name} contains characters that are unsafe for this prefab string slot.`
 - `{field.field_name} is not editable in a prefab placement profile patch.`
 
@@ -2404,8 +2640,14 @@
 - `{name}: the rebuilt PAMT changed the folder count.`
 - `{name}: the rebuilt PAMT does not hold the old entries plus the additions.`
 
+[`cdmw/core/archive_entry_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_store.py)
+
+- `surrogatepass`
+
 [`cdmw/core/archive_extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_extraction.py)
 
+- `Archive extraction complete: {extracted} extracted, {failed} failed.`
+- `Extracted {index} / {total} with {failed} failure(s): {entry.path}`
 - `Partial PAM geometry block has inconsistent sizes.`
 - `Partial PAMLOD geometry block has inconsistent sizes or offsets.`
 - `Partial PAMLOD geometry blocks do not match the archive size.`
@@ -2413,10 +2655,16 @@
 - `This entry uses Partial DDS reconstruction, but the lz4 Python package is not installed.`
 - `[{index}/{total}] FAIL {entry.path} -> {exc}`
 
+[`cdmw/core/archive_filtering.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_filtering.py)
+
+- `ignore`
+
 [`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
 
 - `ChaCha20 decryption validation failed for {entry.path}`
+- `Compact VFS parent precedes the name block.`
 - `No .pamt files were found under {package_root}.`
+- `replace`
 
 [`cdmw/core/archive_index_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_index_cache.py)
 
@@ -2438,6 +2686,11 @@
 - `Warning: active file authority audit failed: {exc}`
 - `Warning: could not include related file {related_entry.path}: {exc}`
 
+[`cdmw/core/archive_media_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_media_preview.py)
+
+- `replace`
+- `strict`
+
 [`cdmw/core/archive_mesh_appearance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_appearance.py)
 
 - `Authored appearance descriptor could not be resolved: {authored_descriptor.path}`
@@ -2457,6 +2710,10 @@
 
 - `Round-trip edit supports OBJ, GLB, glTF, or FBX with a CDMW companion.`
 - `The imported palette extension no longer matches the template/PAB.`
+
+[`cdmw/core/archive_mesh_import_supplemental.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_supplemental.py)
+
+- `replace`
 
 [`cdmw/core/archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
 
@@ -2481,6 +2738,7 @@
 - `Zero-padded PAC reconstruction failed: {exc}`
 - `Zero-padded PAMLOD reconstruction failed: {exc}`
 - `Zero-padded Partial reconstruction failed: {exc}`
+- `ignore`
 
 [`cdmw/core/archive_name_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_name_search.py)
 
@@ -2490,6 +2748,7 @@
 - `item alias signature changed`
 - `native name-search index entry count does not match`
 - `native name-search index has trailing data`
+- `replace`
 
 [`cdmw/core/archive_overlay.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_overlay.py)
 
@@ -2497,6 +2756,18 @@
 - `an overlay needs at least one file`
 - `{item.path} names no file`
 - `{text} is longer than a name record can hold (255 bytes)`
+
+[`cdmw/core/archive_preview_result_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_result_builder.py)
+
+- `Model preview fallback`
+- `Visual PAT preview failed to recover geometry: {exc}`
+- `Visual model preview failed to recover geometry: {exc}`
+- `Visual preview is not available for this model format yet.`
+- `replace`
+
+[`cdmw/core/archive_preview_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_support.py)
+
+- `replace`
 
 [`cdmw/core/archive_relationships.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_relationships.py)
 
@@ -2525,6 +2796,7 @@
 - `cache format changed`
 - `entry count changed`
 - `format changed`
+- `replace`
 - `shard path changed`
 - `{cache_label.capitalize()} could not be loaded; will try another cache or rescan: {exc}`
 - `{cache_label.capitalize()} could not be read; will try another cache or rescan: {exc}`
@@ -2545,6 +2817,11 @@
 - `Detected PAR animation data. Visual animation preview is not available yet.`
 - `Detected PAR effect or emitter data. Real effect playback is not available yet.`
 - `Detected PAR model data. Visual model preview is not available yet.`
+- `ignore`
+
+[`cdmw/core/archive_wwise_bank.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank.py)
+
+- `replace`
 
 [`cdmw/domain/archives/catalogue_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_operations.py)
 
@@ -2558,6 +2835,10 @@
 [`cdmw/domain/archives/discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/discovery.py)
 
 - `Enter a folder path relative to the game folder, without wildcards or '..'.`
+
+[`cdmw/domain/archives/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/format.py)
+
+- `replace`
 
 [`cdmw/domain/archives/iteminfo_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/iteminfo_composition.py)
 
@@ -2594,6 +2875,11 @@
 - `Recovery query did not return a query handle.`
 - `The archive worker exited before this operation could start.`
 - `This archive operation was superseded.`
+
+[`cdmw/services/archive_mesh_batch_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_batch_export.py)
+
+- `No unused output folder is available for this model.`
+- `The exporter did not produce any files.`
 
 [`cdmw/services/archive_mesh_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_comparison.py)
 
@@ -2689,6 +2975,7 @@
 
 - `Archive catalogue changed before verification. Refresh the archives.`
 - `Archive catalogue changed during verification. Refresh the archives.`
+- `Archive verification failed.`
 - `Archive verification omitted source indexes.`
 - `Archive verification produced no complete result ({code}).`
 
@@ -2754,8 +3041,10 @@
 
 [`cdmw/ui/archive_browser/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_composite.py)
 
+- `Composite Context`
 - `Could not build the composite preview plan: {exc}`
 - `Display-only preview: no archive or game files are modified.`
+- `Preview composite preparation failed: {exc}`
 
 [`cdmw/ui/archive_browser/appearance_swap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_swap.py)
 
@@ -2770,6 +3059,10 @@
 
 - `Could not build preview for {label}.`
 - `Preview failed for {label}: {message}`
+
+[`cdmw/ui/archive_browser/attachment_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_package.py)
+
+- `ignore`
 
 [`cdmw/ui/archive_browser/attachment_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_plan.py)
 
@@ -2819,8 +3112,15 @@
 
 [`cdmw/ui/archive_browser/mesh_direct_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_direct_patch.py)
 
+- `Import preview`
+- `Loose export`
+- `Patched archive`
 - `Skipping generated supplemental patch target without an existing archive entry: {target_path or getattr(spec, 'source_path', '')}`
 - `Skipping generated supplemental patch target {target_entry.path}: {reason}`
+- `This rebuilt mesh has been patched directly into the scanned game archives.`
+- `This rebuilt mesh has been written to the mod-ready package at {loose_package_root}.`
+- `This rebuilt mesh has been written to the mod-ready package at {loose_package_root}. The preview is using final package texture paths where they could be validated.`
+- `This rebuilt mesh preview has not been written back to the game archives yet.`
 
 [`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
 
@@ -2844,6 +3144,10 @@
 
 - `<span style=''>Placement values could not be read automatically: {escape(str(exc))}</span>`
 
+[`cdmw/ui/archive_browser/mesh_swap_scope_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_swap_scope_preflight.py)
+
+- `replace`
+
 [`cdmw/ui/archive_browser/model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/model.py)
 
 - `ArchiveBrowserTreeView owns its archive models.`
@@ -2861,6 +3165,7 @@
 
 - `Full preview failed after fast preview: {failure}`
 - `Preview update failed; the previous model remains visible: {message}`
+- `Resident package update failed.`
 - `Texture loading failed; the untextured model remains available: {message}`
 - `failed`
 
@@ -2871,7 +3176,10 @@
 [`cdmw/ui/archive_browser/preview_result.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_result.py)
 
 - `Archive preview failed: {exc}`
+- `Loose File Preview`
 - `Preview package validation failed.`
+- `Preview package validation failed: {detail}`
+- `Using external loose-file preview from {result.loose_file_path}.`
 
 [`cdmw/ui/archive_browser/progress.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/progress.py)
 
@@ -2898,6 +3206,7 @@
 
 [`cdmw/ui/archive_browser/remote_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_preview_dependencies.py)
 
+- `Archive preview lookup failed.`
 - `The archive worker did not prepare every bounded preview dependency.`
 - `The archive worker returned preview candidates for the wrong entry.`
 
@@ -2913,6 +3222,10 @@
 
 - `ERROR: {error_text}`
 - `Texture sidecar indexing failed: {message}`
+
+[`cdmw/ui/archive_browser/source_mix_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_mix_actions.py)
+
+- `replace`
 
 [`cdmw/ui/archive_browser/source_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_picker_dialog.py)
 
@@ -2965,12 +3278,18 @@
 
 - `Character presentation submesh {submesh_index} has {len(vertices)} vertices but {len(normals)} normals`
 
+[`cdmw/workers/archive_preview_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/archive_preview_workers.py)
+
+- `Preview package failed`
+
 [`cdmw/workers/mesh_archive_refit_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_archive_refit_worker.py)
 
 - `Archive Refit source preparation returned no mesh`
 
 [`native/cdmw_archive_accelerator/src/main.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_accelerator/src/main.cpp)
 
+- `Compact VFS offset is outside the name block`
+- `Compact VFS path is too deep`
 - `could not open PAZ {detail}`
 - `could not open entries TSV`
 - `could not open {detail}`
@@ -3042,6 +3361,8 @@
 
 [`native/cdmw_preview_core/src/owners/archive_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/archive_index.cpp)
 
+- `Compact VFS offset is outside the name block`
+- `Compact VFS path is too deep`
 - `could not create PAMT index cache`
 - `could not determine PAMT size`
 - `could not finalize PAMT index cache`
@@ -3056,6 +3377,11 @@
 - `could not seek Archive Lite archive index string`
 - `could not seek Archive Lite basename index records`
 - `could not seek Archive index record`
+
+[`native/common/pamt_compact.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/common/pamt_compact.hpp)
+
+- `Compact VFS parent precedes the name block`
+- `PAMT extension is not ASCII`
 
 [`tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchivePatAnalyzer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.Archive.Content/ArchivePatAnalyzer.cs)
 

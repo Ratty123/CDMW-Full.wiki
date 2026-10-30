@@ -301,6 +301,14 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 - La Recherche d’objets affiche les icônes de navires et les liens vers les modèles retrouvés ; les icônes indisponibles restent représentées par une lettre.
 - La Recherche de corps et visages lit les noms des personnages du jeu de base et du DLC.
 
+Si l’aperçu d’un DDS affiche des octets bruts, ouvrez Détails et joignez à votre rapport le chemin du fichier et la ligne commençant par Decoded preview failed.
+
+> [!NOTE]
+> Les chaînes lisibles seules ne permettent pas d’identifier l’erreur de décodage.
+
+- Rouvrez l’entrée DDS ou choisissez Actualiser pour relancer un aperçu ayant échoué.
+- L’affichage de secours des octets bruts n’est pas enregistré comme un aperçu réussi.
+
 - Tous les formats d'archive ne sont pas modifiables.
 - La prise en charge de la navigation et de l'aperçu est plus large que la prise en charge des correctifs, utilisez donc les actions visibles à côté de l'aperçu pour voir ce qui est actuellement disponible pour l'entrée sélectionnée.
 
@@ -1805,6 +1813,40 @@ Compact est le choix par défaut ; votre disposition enregistrée est conservée
 - **Limites d'aperçu d'archive**: les mises en page DDS inhabituelles et les analyses d'archives très volumineuses restent des cas de meilleure qualité.
 - **Textures techniques**: la gestion de la préservation en premier est toujours la valeur par défaut la plus sûre pour les normales, les masques, les canaux compressés, les vecteurs et autres cartes sensibles à la précision.
 
+<a id="dds-raw-preview"></a>
+
+### Octets bruts au lieu de l’aperçu DDS
+
+`Showing raw stored bytes because the decoded preview path failed.`
+
+- Cet avertissement peut apparaître pour les entrées DDS du Navigateur d’archives lorsque le décodage normal de l’aperçu échoue.
+- CDMW affiche alors les octets stockés dans l’archive à la place de l’image décodée.
+- Il s’agit d’un avertissement signalant un affichage de secours, et non d’un code d’erreur numéroté.
+- Il ne prouve pas à lui seul que le DDS est endommagé.
+
+1. Ouvrez Détails pour l’entrée sélectionnée.
+1. Copiez la ligne d’erreur complète, y compris le texte après les deux-points. `Decoded preview failed: ...`
+1. Indiquez dans votre rapport le chemin complet de l’entrée d’archive, le paquet, la version de CDMW et l’action ayant déclenché l’avertissement.
+
+L’erreur sous-jacente peut concerner la décompression de l’archive, la reconstruction d’un DDS partiel ou l’utilitaire DDS natif.
+
+> [!NOTE]
+> Appuyez-vous sur cette erreur pour choisir l’étape suivante ; cet avertissement d’affichage de secours ne fournit pas de solution universelle.
+
+`Readable strings from the first 128.0 KB of binary data:`
+
+Ce sont des fragments imprimables trouvés dans les données binaires, pas l’erreur de décodage.
+
+> [!NOTE]
+> Les chaînes illisibles ne permettent pas d’identifier la cause.
+
+`String scan truncated to keep the preview responsive.`
+
+La recherche s’arrête après les 128 premiers KB pour que l’aperçu reste réactif.
+
+> [!NOTE]
+> Cela ne signifie pas que le fichier DDS lui-même est tronqué.
+
 Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des codes d'erreur](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#error_code_library).
 
 ### Signaler un problème
@@ -1854,7 +1896,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=08926da2516529b6055eec0694a4f9efd91944814e72a7340c0d7478928807de)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=cc61266db22d841bfe7048c84ef5281304ca2e202110f49c67b85010ec765be0)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -2856,6 +2898,7 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 **`native_decode_failed`**
 
 - [Données de fichier invalides ou incomplètes](#errors-recovery-format)
+- `native texture decode item failed`
 
 **Source**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -3980,7 +4023,7 @@ Ces résultats viennent de l'analyse de maillages, de la revue d'import, de la v
 
 **`sidecar_warning`**
 
-- Le détail associé identifie la valeur ou dépendance en échec. Suivez les conseils de récupération de cette section.
+- `Sidecar import warning.`
 
 **Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4272,7 +4315,7 @@ Ces codes indiquent qu'un panneau ne peut fournir un résumé ou une validation 
 
 **`rebuild_worker_failed`**
 
-- Le détail associé identifie la valeur ou dépendance en échec. Suivez les conseils de récupération de cette section.
+- `Rebuild report failed.`
 
 **Source**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
@@ -5886,9 +5929,18 @@ Si aucun code ou détail utile n'apparaît, utilisez Signaler un problème et jo
 <details>
 <summary><strong>Guide de résolution des messages</strong></summary>
 
+<a id="errors-recovery-preview"></a>
+
+#### Aperçu de secours en octets bruts
+
+Ouvrez Détails et copiez la ligne complète Decoded preview failed, le chemin d’archive sélectionné et le paquet. Indiquez la version de CDMW et l’action dans votre rapport. Les chaînes extraites des octets stockés n’identifient pas la cause et ne prouvent pas que le fichier est endommagé. La limite de 128 KB s’applique à la recherche de texte, pas au fichier. Consultez l’erreur sous-jacente avant de choisir une solution.
+
+</details>
+
 <a id="errors-recovery-missing"></a>
 
-#### Fichiers ou ressources manquants
+<details>
+<summary><strong>Fichiers ou ressources manquants</strong></summary>
 
 Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et relancez l'analyse.
 
@@ -6123,4 +6175,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.11.0-alpha.29` · `0ab68c00d4cd`
+CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
