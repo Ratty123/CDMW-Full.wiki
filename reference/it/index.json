@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "it",
-  "source_build": "0.11.0-alpha.27",
+  "source_build": "0.11.0-alpha.28",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "L'indice include errori senza codice, rifiuti di convalida, avvisi e diagnostica nativa o dei programmi ausiliari. Cerca una parte distintiva del messaggio oltre al codice. Parentesi graffe e segnaposto percentuali rappresentano valori di esecuzione come percorsi, numeri o errori precedenti; non sono testo da digitare.\n\nOgni gruppo presenta cause possibili e rimedi, seguiti dai messaggi e dai file sorgente responsabili. Una causa è un indizio, non una diagnosi dimostrata dal solo testo. Segui eventuali istruzioni più specifiche dell'errore effettivo. Lo stesso messaggio può provenire da strumenti diversi.\n\nL'analisi copre il Python dell'applicazione, gli strumenti delle funzionalità e gli ausiliari Rust, C++ e .NET del progetto. Sono esclusi test unitari, ambienti di prova di sviluppo, file generati e librerie esterne incorporate. Una voce può appartenere a un ausiliario facoltativo o a un percorso protetto non usato dalla versione installata.\n\nAlcuni errori contengono solo un'eccezione, un messaggio del sistema, una risposta del fornitore o l'output di un sottoprocesso fornito durante l'esecuzione. I testi possibili non formano un elenco CDMW finito. La guida agli errori esterni spiega come identificarne l'origine e conservare i dettagli diagnostici necessari.",
   "areas": {

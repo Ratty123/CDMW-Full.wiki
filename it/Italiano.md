@@ -281,11 +281,25 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 - Anteprima DDS/immagini supportati, file simili a testo, risorse strutturate come `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, riepiloghi HKX/Havok, audio/video e risorse del modello come `.pam`, `.pamlod`, e `.pac`.
 - Estrai i contenuti selezionati o filtrati in cartelle separate.
 - Usa **Ricerca oggetto** quando un nome/categoria/icona è un punto di partenza migliore di un percorso grezzo; le categorie di armature ed equipaggiamenti per cavalli vengono dedotte dai nomi degli oggetti, dagli ID e dai metadati del gioco, ove possibile.
+- In Ricerca oggetto, seleziona Navi per sfogliare equipaggiamento, progetti e materiali navali. Seleziona Solo oggetti del DLC per mostrare i nuovi oggetti di qualsiasi categoria; gli oggetti del gioco base aggiornati dal DLC sono esclusi. I conteggi delle categorie seguono la casella e il filtro viene ricordato alla riapertura. Cancella lo reimposta.
+- Gli ingranaggi dell’Abisso inseribili negli alloggiamenti si trovano in Progression / Reward, sotto Skill o Stat. Le indicazioni dello slot di equipaggiamento non collocano questi oggetti nelle categorie delle armature.
 - Usa **Ricerca corpi e volti** per esplorare modelli e varianti, incluse creature e cavalcature, con miniature e un'anteprima interattiva indipendente.
 - Ispeziona le texture del modello di riferimento, esporta le mesh supportate come OBJ/FBX con dipendenze oppure aprine una direttamente in Editor di mesh. Sostituzione/anteprima di importazione, scambio, modifica dei materiali e passaggi di strumenti per le texture non sono azioni mesh di Esplora archivi.
 - Usa [Posizionamento e animazioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#placement_studio) per rivedere il posizionamento delle apparecchiature supportate, i socket e le sostituzioni delle animazioni.
 - Ispeziona ed estrai le voci DDS senza modificarle, applica patch alle voci audio supportate e ripristina i backup creati da operazioni di patch non relative alle texture supportate.
 - Usa Texture per modificare, ricolorare, aumentare la risoluzione e verificare le sostituzioni.
+
+- DLC di ottobre 2026: analizza l’intera cartella del gioco per includere dlc/dlc_01.
+- La consultazione e l’estrazione supportano gli indici compatti degli archivi, inclusi i nomi di oggetti e personaggi del DLC.
+- La modifica diretta degli archivi, l’installazione di overlay e **Crea** nuovo oggetto non sono supportate per questa nuova struttura.
+
+1. Mantieni intatti gli archivi originali.
+
+> [!WARNING]
+> Un’estrazione riuscita non dimostra il supporto alla modifica o all’utilizzo nel gioco per ogni tipo di file.
+
+- Ricerca oggetto mostra le icone delle navi e i collegamenti ai modelli recuperati; se un’icona non è disponibile, mantiene il riquadro con una lettera.
+- Ricerca corpi e volti legge i nomi dei personaggi sia dal gioco base sia dal DLC.
 
 - Non tutti i formati di archivio sono modificabili.
 - Il supporto per la navigazione e l'anteprima è più ampio rispetto al supporto delle patch, quindi utilizza le azioni visibili accanto all'anteprima per vedere cosa è attualmente disponibile per la voce selezionata.
@@ -330,6 +344,8 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 
 > [!NOTE]
 > Riapri la ricerca dopo aver aggiornato gli archivi.
+
+Le anteprime mantengono la forma del viso selezionata quando condividono uno scheletro, mentre i visi senza modifiche alla forma mantengono la geometria originale.
 
 - **Esporta FBX…** esporta i modelli selezionati come file FBX, ciascuno con la forma del viso che gli dà l'aspetto selezionato.
 
@@ -1829,7 +1845,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=742e904cb571c8fc66fb58ba1409649ed169c9f39e52c3160210f6836d6115b8)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=1dd1af39dddea14fd3ff1eacb5aa02e0d96f5a50c6669e52b15a9e182aa47ef5)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -6098,4 +6114,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

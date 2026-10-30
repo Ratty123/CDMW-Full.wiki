@@ -2087,4 +2087,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.11.0-alpha.27
+CDMW 0.11.0-alpha.28

@@ -282,11 +282,25 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Vorschau unterstützter DDS/Bilder, textähnlicher Dateien, strukturierter Assets wie `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, HKX/Havok-Zusammenfassungen, Audio/Video und Modellressourcen wie `.pam`, `.pamlod`, und `.pac`.
 - Ausgewählte oder gefilterte Inhalte in einzelne Ordner extrahieren.
 - Verwenden Sie **Gegenstandsfinder** wenn ein Name/eine Kategorie/ein Symbol besser ist Ausgangspunkt als ein Rohpfad; Rüstungs- und Pferdeausrüstungskategorien werden nach Möglichkeit aus Gegenstandsnamen, IDs und Spielmetadaten abgeleitet.
+- Wählen Sie im Gegenstandsfinder Schiffe, um Schiffsausrüstung, Baupläne und Materialien zu durchsuchen. Aktivieren Sie Nur DLC-Gegenstände, um in jeder Kategorie neu hinzugekommene Gegenstände anzuzeigen; vom DLC aktualisierte Gegenstände des Grundspiels sind ausgeschlossen. Die Kategorieanzahlen richten sich nach dem Kontrollkästchen. Der Filter bleibt beim erneuten Öffnen des Finders erhalten. Leeren setzt ihn zurück.
+- Sockelbare Abyss-Ausrüstung finden Sie unter Progression / Reward in Skill oder Stat. Hinweise auf Ausrüstungsplätze ordnen diese Gegenstände nicht den Rüstungskategorien zu.
 - Verwenden Sie **Körper- und Gesichtssuche** zum Durchsuchen von Charaktermodellen und Aussehensvarianten einschließlich Kreaturen und Reittieren, mit Miniaturen und eigener interaktiver Vorschau.
 - Referenzierte Modelltexturen untersuchen, unterstützte Meshes als OBJ/FBX mit Abhängigkeiten exportieren oder eines direkt in Mesh-Editor öffnen. Ersetzen/**Import**-Vorschau, Austauschen, Materialbearbeitung und Übergabe von Texturwerkzeugen sind keine Mesh-Aktionen der Kategorie Archiv-Browser.
 - Verwenden Sie [Platzierung & Animationen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#placement_studio) um unterstützte Ausrüstungsplatzierung, Anbindungspunkte und Animationsersetzungen zu prüfen.
 - DDS-Einträge untersuchen und extrahieren, ohne sie hier zu bearbeiten, unterstützte Audioeinträge patchen und Backups wiederherstellen, die durch unterstützte Patch-Operationen (außer Texturen) erstellt wurden.
 - Texturen zum **Bearbeiten**, Umfärben, Hochskalieren und Prüfen von Ersetzungen verwenden.
+
+- DLC vom Oktober 2026: Scannen Sie den gesamten Spielordner, um dlc/dlc_01 einzubeziehen.
+- Kompakte Archivindizes sowie Gegenstands- und Charakternamen des DLC werden beim Durchsuchen und Extrahieren unterstützt.
+- Direktes Patchen der Archive, die Installation von Overlays und „Neuen Gegenstand erstellen“ werden für dieses neue Layout nicht unterstützt.
+
+1. Lassen Sie die Originalarchive unverändert.
+
+> [!WARNING]
+> Erfolgreiches Extrahieren belegt keine Bearbeitungsunterstützung oder Kompatibilität im Spiel für jeden Dateityp.
+
+- Der Gegenstandsfinder zeigt ermittelte Schiffssymbole und Modellverknüpfungen; bei nicht verfügbaren Symbolen bleibt die Buchstabenkachel erhalten.
+- Die Körper- und Gesichtssuche liest Charakternamen aus dem Grundspiel und dem DLC.
 
 - Nicht jedes Archivformat kann bearbeitet werden.
 - Die Durchsuchungs- und Vorschauunterstützung ist umfassender als die Patchunterstützung.
@@ -333,6 +347,9 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 
 > [!NOTE]
 > Nach einer Archivaktualisierung muss die Suche erneut geöffnet werden.
+
+- Vorschauen behalten bei gemeinsam genutzten Skeletten die ausgewählte Gesichtsform bei.
+- Gesichter ohne Formanpassungen behalten ihre ursprüngliche Geometrie.
 
 - **FBX exportieren…** exportiert die ausgewählten Modelle als FBX-Dateien, jeweils mit der Gesichtsform, die die gewählte Erscheinung ihnen gibt.
 
@@ -1834,7 +1851,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](https://
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=fc6315ce3acfeb5df7d1e874226b21dccb36c66367aeb3db4d36aab303719918)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=24a4dd6f6dcb09c84f1a3e38dd6e3cec6c8e1f932f1ce4057d49e30c9bf54a80)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -6103,4 +6120,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

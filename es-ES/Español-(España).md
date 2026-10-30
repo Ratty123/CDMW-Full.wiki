@@ -281,11 +281,25 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 - **Vista** previa de DDS/imágenes admitidas, archivos tipo texto y activos estructurados como `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, resúmenes de HKX/Havok, audio/vídeo y recursos de modelos como `.pam`, `.pamlod`, y `.pac`.
 - Extraer contenido seleccionado o filtrado a carpetas sueltas.
 - Uso **Buscador de elementos** cuando un nombre/categoría/icono es un mejor punto de partida que una ruta sin formato; Las categorías de armaduras y equipo para caballos se infieren a partir de nombres de objetos, ID y metadatos del juego cuando sea posible.
+- En el Buscador de elementos, selecciona Barcos para explorar equipo, planos y materiales de barcos. Marca Solo objetos del DLC para mostrar los objetos nuevos en cualquier categoría; se excluyen los objetos del juego base actualizados por el DLC. Los recuentos de las categorías reflejan la casilla y el filtro se recuerda al volver a abrir el buscador. Limpiar lo restablece.
+- Encontrarás los engranajes del Abismo que se insertan en ranuras en Progression / Reward, dentro de Skill o Stat. Las referencias a espacios de equipo no colocan estos objetos en categorías de armadura.
 - Uso **Buscador de cuerpos y rostros** para explorar modelos y variantes de apariencia, incluidas criaturas y monturas, con miniaturas y una vista previa interactiva independiente.
 - Inspecciona las texturas de los modelos referenciados, exporta las mallas compatibles como OBJ/FBX con dependencias, o abre una directamente en el Editor de mallas. Las operaciones de reemplazo/importación-vista previa, intercambio, edición de materiales y transferencia de herramientas de textura no son acciones de malla del Explorador de archivos.
 - Uso [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#placement_studio) para revisar la ubicación de los equipos admitidos, los zócalos y los reemplazos de animaciones.
 - Inspecciona y extrae las entradas DDS sin editarlas aquí, parchea las entradas de audio compatibles y restaura las copias de seguridad creadas por las operaciones de parcheo sin textura compatibles.
 - Usa Texturas para editar, recolorear, ampliar resolución y revisar sustituciones.
+
+- DLC de octubre de 2026: analiza la carpeta completa del juego para incluir dlc/dlc_01.
+- La exploración y extracción admiten los índices de archivos compactos, incluidos los nombres de objetos y personajes del DLC.
+- Los parches directos de archivos, la instalación de superposiciones y Crear nuevo objeto no son compatibles con esta nueva estructura.
+
+1. Mantén intactos los archivos originales.
+
+> [!WARNING]
+> Una extracción correcta no demuestra que todos los tipos de archivo se puedan editar o utilizar en el juego.
+
+- El Buscador de elementos muestra los iconos y enlaces a modelos de barcos recuperados; si un icono no está disponible, conserva la ficha con una letra.
+- El Buscador de cuerpos y rostros lee los nombres de personajes tanto del juego base como del DLC.
 
 - No todos los formatos de archivo son editables.
 - La compatibilidad con navegación y vista previa es más amplia que la compatibilidad con parches, así que utilice las acciones visibles junto a la vista previa para ver qué está disponible actualmente para la entrada seleccionada.
@@ -330,6 +344,8 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 
 > [!NOTE]
 > Al actualizar los archivos, hay que reabrir el buscador.
+
+Las vistas previas conservan la forma facial seleccionada al compartir un esqueleto, y los rostros sin ajustes de forma conservan su geometría original.
 
 - **Exportar FBX…** exporta los modelos seleccionados como archivos FBX, cada uno con la forma de cara que le da la apariencia seleccionada.
 
@@ -1831,7 +1847,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=470b7b76136cd5ef3bc13c9a2f9fabed83c2655407410bab83a1ab47fb900efb)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=00b53c02c6defcb370df1b68f7a31bf20c2a979fbfd7e31db052e4513894dd3d)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -6100,4 +6116,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

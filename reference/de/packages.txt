@@ -402,4 +402,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Retrofit output appeared during conversion: {existing[0]}`
 
-CDMW 0.11.0-alpha.27
+CDMW 0.11.0-alpha.28

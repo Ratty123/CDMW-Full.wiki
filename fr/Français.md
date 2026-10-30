@@ -281,11 +281,25 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 - Aperçu des DDS/images pris en charge, des fichiers de type texte, des ressources structurées telles que `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, résumés HKX/Havok, audio/vidéo et éléments de modèle tels que `.pam`, `.pamlod`, et `.pac`.
 - Extraire le contenu sélectionné ou filtré vers des dossiers libres.
 - Utilisez **Recherche d’objets** quand un nom/une catégorie/une icône est un meilleur point de départ qu'un chemin brut ; Les catégories d'armures et d'équipements équestres sont déduites des noms d'objets, des identifiants et des métadonnées du jeu lorsque cela est possible.
+- Dans la recherche d’objets, sélectionnez Navires pour parcourir les équipements, plans et matériaux de navires. Cochez Objets du DLC uniquement pour afficher les nouveaux objets de chaque catégorie ; les objets du jeu de base modifiés par le DLC sont exclus. Les nombres affichés par catégorie suivent cette case et le filtre est conservé à la réouverture. Effacer le réinitialise.
+- Les engrenages de l’Abysse à sertir se trouvent dans Progression / Reward, sous Skill ou Stat. Les indications d’emplacement d’équipement ne classent pas ces objets parmi les armures.
 - Utilisez **Recherche de corps et visages** pour parcourir les modèles et variantes, y compris les créatures et montures, avec des miniatures et un aperçu interactif indépendant.
 - Inspectez les textures du modèle référencé, exportez les maillages pris en charge au format OBJ/FBX avec les dépendances, ou ouvrez-en un directement dans Éditeur de maillage. Le remplacement/l'aperçu d'importation, l'échange, l'édition de matériaux et les transferts d'outils de texture ne sont pas des actions de maillage Navigateur d'archives.
 - Utilisez [Placement et animations](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#placement_studio) pour examiner le placement des équipements pris en charge, les sockets et les remplacements d'animations.
 - Inspectez et extrayez les entrées DDS sans les modifier ici, corrigez les entrées audio prises en charge et restaurez les sauvegardes créées par les opérations de correction non liées à la texture prises en charge.
 - Utilisez Textures pour modifier, recolorer, agrandir et vérifier les remplacements.
+
+- DLC d’octobre 2026 : analysez le dossier complet du jeu pour inclure dlc/dlc_01.
+- La consultation et l’extraction prennent en charge les index d’archives compacts, ainsi que les noms des objets et personnages du DLC.
+- La modification directe des archives, l’installation de surcouches et la création de nouveaux objets ne sont pas prises en charge pour cette nouvelle structure.
+
+1. Conservez les archives d’origine intactes.
+
+> [!WARNING]
+> Une extraction réussie ne garantit pas la prise en charge de l’édition ni la compatibilité en jeu de chaque type de fichier.
+
+- La Recherche d’objets affiche les icônes de navires et les liens vers les modèles retrouvés ; les icônes indisponibles restent représentées par une lettre.
+- La Recherche de corps et visages lit les noms des personnages du jeu de base et du DLC.
 
 - Tous les formats d'archive ne sont pas modifiables.
 - La prise en charge de la navigation et de l'aperçu est plus large que la prise en charge des correctifs, utilisez donc les actions visibles à côté de l'aperçu pour voir ce qui est actuellement disponible pour l'entrée sélectionnée.
@@ -330,6 +344,9 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 
 > [!NOTE]
 > Rouvrez la recherche après l'actualisation des archives.
+
+- Les aperçus conservent la forme de visage sélectionnée lorsque le squelette est partagé.
+- Les visages sans ajustement de forme conservent leur géométrie d’origine.
 
 - **Exporter en FBX…** exporte les modèles sélectionnés en fichiers FBX, chacun avec la forme de visage que lui donne l'apparence sélectionnée.
 
@@ -1830,7 +1847,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=a33b025550d7184b6fe291627f001bf795b83029c4cd7a940de589a94048c2ec)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=a29622cde2d137392bb6917fecc9bc3e542c701285aaddba88f68e086750feec)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -6099,4 +6116,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

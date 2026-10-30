@@ -1069,4 +1069,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 - `could not inspect PATHC timestamp: {detail}`
 
-CDMW 0.11.0-alpha.27
+CDMW 0.11.0-alpha.28

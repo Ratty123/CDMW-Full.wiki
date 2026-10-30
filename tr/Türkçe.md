@@ -282,11 +282,25 @@ Yalnızca desteklenen iş akışları için.
 - Desteklenen DDS/resimleri, metin benzeri dosyaları, yapılandırılmış varlıkları önizleyin: `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, HKX/Havok özetleri, ses/video ve model öğeleri gibi `.pam`, `.pamlod`, ve `.pac`.
 - Seçilen veya filtrelenen içeriği ayrı dosyalı klasörlere çıkarın.
 - Kullanın **Öğe Bulucu** bir ad/kategori/simge ham yoldan daha iyi bir başlangıç ​​noktası olduğunda; zırh ve at teçhizatı kategorileri, mümkün olduğunda öğe adlarından, kimliklerden ve oyun meta verilerinden çıkarılır.
+- Öğe Bulucu’da Gemiler’i seçerek gemi ekipmanlarını, planlarını ve malzemelerini inceleyin. Her kategoride yalnızca yeni eklenen eşyaları görmek için Yalnızca DLC eşyaları kutusunu işaretleyin; DLC tarafından güncellenen temel oyun eşyaları dahil edilmez. Kategori sayıları kutunun durumuna göre değişir ve bulucuyu yeniden açtığınızda filtre korunur. Temizle düğmesi filtreyi sıfırlar.
+- Yuvalara takılabilen Abyss Gear öğelerini Progression / Reward altında Skill veya Stat grubunda bulabilirsiniz. Ekipman yuvası bilgileri bu öğeleri zırh kategorilerine taşımaz.
 - Kullanın **Vücut ve Yüz Bulucu** ile yaratıklar ve binekler dahil karakter modellerini ve görünüm çeşitlerini, küçük resimler ve bağımsız etkileşimli önizlemeyle inceleyin.
 - Referans verilen model dokularını inceleyin, desteklenen meshleri bağımlılıklarıyla birlikte OBJ/FBX olarak dışa aktarın veya birini doğrudan Mesh Düzenleyici'de açın. Değiştirme/içe aktarma önizlemesi, takas, malzeme düzenleme ve doku aracı aktarımları Arşiv Tarayıcısı mesh eylemleri değildir.
 - Kullanın [Yerleştirme ve Animasyonlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#placement_studio) desteklenen donanım yerleşimini, soketleri ve animasyon değiştirmelerini incelemek için.
 - Burada düzenlemeden DDS girdilerini inceleyin ve çıkarın, desteklenen ses girdilerini yamalayın ve desteklenen doku dışı yama işlemleriyle oluşturulan yedekleri geri yükleyin.
 - Düzenleme, renk değiştirme, çözünürlük artırma ve değiştirme incelemesi için Dokular’ı kullanın.
+
+- Ekim 2026 DLC’si: dlc/dlc_01 klasörünü dahil etmek için oyun klasörünün tamamını tarayın.
+- Göz atma ve çıkarma, kompakt arşiv dizinlerini ve DLC eşya ve karakter adlarını destekler.
+- Arşivlere doğrudan yama uygulama, katman kurulumu ve Yeni Öğe **Oluştur** bu yeni düzen için desteklenmez.
+
+1. Özgün arşivleri değiştirmeyin.
+
+> [!WARNING]
+> Başarılı çıkarma, her dosya türünün düzenlenebildiğini veya oyunda çalıştığını kanıtlamaz.
+
+- Öğe Bulucu, bulunan gemi simgelerini ve model bağlantılarını gösterir; simge bulunamazsa harfli kutu korunur.
+- Vücut ve Yüz Bulucu, karakter adlarını hem temel oyundan hem de DLC’den okur.
 
 - Her arşiv biçimi düzenlenemez.
 - Göz atma ve önizleme desteği, yama desteğinden daha kapsamlıdır; bu nedenle, seçilen giriş için şu anda nelerin mevcut olduğunu görmek için önizlemenin yanındaki görünür eylemleri kullanın.
@@ -331,6 +345,8 @@ Yalnızca desteklenen iş akışları için.
 
 > [!NOTE]
 > Arşivleri yeniledikten sonra bulucuyu yeniden açın.
+
+Önizlemeler ortak bir iskelet kullanıldığında seçilen yüz şeklini korur; şekil ayarı olmayan yüzler özgün geometrilerini korur.
 
 - **FBX olarak dışa aktar…** seçili modelleri, her birine seçili görünümün verdiği yüz şekliyle FBX dosyaları olarak dışa aktarır.
 
@@ -1827,7 +1843,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=b99ec217a20ac883c9d81b0a4be535b6238a30eb6e87c19396ada7824dc0658a)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=60ec1e981296eb48a0dac71c02c2bf858619a7ede0615d60afc84731274b6f59)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -6093,4 +6109,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

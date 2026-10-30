@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "pl",
-  "source_build": "0.11.0-alpha.27",
+  "source_build": "0.11.0-alpha.28",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "Indeks zawiera błędy bez kodów, odmowy walidacji, ostrzeżenia oraz komunikaty natywne i programów pomocniczych. Wyszukuj charakterystyczną część komunikatu oraz kod. Nawiasy klamrowe i znaczniki procentowe oznaczają wartości z czasu wykonania, np. ścieżkę, liczbę lub wcześniejszy błąd; nie trzeba ich wpisywać.\n\nKażda grupa podaje możliwe przyczyny i sposoby naprawy, a następnie komunikaty i odpowiedzialne pliki źródłowe. Przyczyna jest wskazówką, a nie diagnozą potwierdzoną samym tekstem. Stosuj dokładniejsze instrukcje z rzeczywistego błędu. Ten sam komunikat może pochodzić z różnych narzędzi.\n\nAudyt obejmuje kod Python aplikacji, narzędzia funkcji i własne programy Rust, C++ oraz .NET. Nie obejmuje testów jednostkowych, środowisk testowych programistów, plików generowanych ani dołączonych bibliotek zewnętrznych. Wpis może dotyczyć opcjonalnego programu lub chronionej ścieżki, której zainstalowana wersja nie używa.\n\nNiektóre awarie zawierają wyłącznie wyjątek, komunikat systemowy, odpowiedź dostawcy lub wyjście podprocesu otrzymane podczas działania. Ich możliwe teksty nie tworzą skończonej listy CDMW. Poradnik błędów zewnętrznych wyjaśnia, jak rozpoznać źródło i zachować szczegóły potrzebne do diagnozy.",
   "areas": {

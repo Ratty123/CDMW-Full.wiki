@@ -281,11 +281,25 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 - Preview supported DDS/images, text-like files, structured assets such as `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, HKX/Havok summaries, audio/video, and model assets such as `.pam`, `.pamlod`, and `.pac`.
 - Extract selected or filtered content to loose folders.
 - Use **Item Finder** when a name/category/icon is a better starting point than a raw path; armor and horse gear categories are inferred from item names, IDs, and game metadata where possible.
+- In Item Finder, select Ships to browse ship equipment, blueprints and materials. Tick Only DLC items to show newly introduced items in any category; existing base-game items updated by DLC are excluded. Category counts follow the checkbox, and the filter is remembered when you reopen the finder. Clear resets it.
+- Find socketable Abyss Gear under Progression / Reward, in Skill or Stat. Equipment-slot hints do not place these items in armor categories.
 - Use **Body & Face Finder** to browse character models and appearance variants, including creatures and mounts, with thumbnails and an independent interactive preview.
 - Inspect referenced model textures, export supported meshes as OBJ/FBX with dependencies, or open one directly in Mesh Editor. Replacement/import-preview, swap, material editing, and texture-tool handoffs are not Archive Browser mesh actions.
 - Use [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#placement_studio) to review supported equipment placement, sockets, and animation replacements.
 - Inspect and extract DDS entries without editing them here, patch supported audio entries, and restore backups created by supported non-texture patch operations.
 - Use Textures for editing, recolor, upscaling, and replacement review.
+
+- October 2026 DLC: scan the complete game folder to include dlc/dlc_01.
+- Browsing and extraction support compact archive indexes, including DLC item and character names.
+- Direct archive patching, overlay installation and **Create** New Item are not supported for this new layout.
+
+1. Keep the original archives unchanged.
+
+> [!WARNING]
+> Successful extraction does not establish editing or in-game support for every file type.
+
+- Item Finder shows recovered ship icons and model links; unavailable icons keep a letter tile.
+- Body & Face Finder reads character names from both the base game and DLC.
 
 - Not every archive format is editable.
 - Browsing and preview support is broader than patch support, so use the visible actions beside the preview to see what is currently available for the selected entry.
@@ -330,6 +344,8 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 
 > [!NOTE]
 > Refreshing archives requires reopening the finder.
+
+Previews keep the selected face shape when sharing a skeleton, and faces without shape adjustments keep their original geometry.
 
 - **Export FBX…** exports the selected models as FBX files, each with the face shape the selected appearance gives it.
 
@@ -1829,7 +1845,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=30bca6cb42ac86467d976e3e59d8f36b11775677970141c5528db2471ef4c916)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=1bd8b5176b49bad650e7a9f75cae2aaf102bd96e4638488101c073c417d0e426)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -6098,4 +6114,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

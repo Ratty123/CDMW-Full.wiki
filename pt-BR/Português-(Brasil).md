@@ -281,11 +281,25 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 - Visualizar DDS/imagens compatíveis, arquivos semelhantes a texto, ativos estruturados como `.app_xml`, `.prefabdata_xml`, `.prefab`, `.levelinfo`, `.palevel`, `.roadsector`, `.road`, `.nav`, `.pabc`, `.pabv`, `.pabgb`, `.pabgh`, resumos HKX/Havok, áudio/vídeo e ativos de modelo, como `.pam`, `.pamlod`, e `.pac`.
 - Extraia o conteúdo selecionado ou filtrado para pastas soltas.
 - Uso **Localizador de itens** quando um nome/categoria/ícone é um ponto de partida melhor do que um caminho bruto; as categorias de armaduras e equipamentos para cavalos são inferidas a partir de nomes de itens, IDs e metadados do jogo sempre que possível.
+- No localizador de itens, selecione Navios para ver equipamentos, projetos e materiais de navios. Marque Somente itens do DLC para mostrar os novos itens em qualquer categoria; os itens do jogo base atualizados pelo DLC são excluídos. As contagens das categorias acompanham a caixa de seleção, e o filtro é lembrado ao reabrir o localizador. Limpar o redefine.
+- As engrenagens do Abismo que podem ser encaixadas ficam em Progression / Reward, nos grupos Skill ou Stat. As indicações de espaço de equipamento não colocam esses itens nas categorias de armadura.
 - Uso **Buscador de corpos e rostos** para explorar modelos e variantes, incluindo criaturas e montarias, com miniaturas e uma visualização interativa independente.
 - Inspecione texturas de modelos referenciados, exporte malhas compatíveis como OBJ/FBX com dependências ou abra uma diretamente no Editor de malha. Substituição/visualização de importação, troca, edição de materiais e transferência de ferramentas de textura não são ações de malha do Navegador de arquivos.
 - Uso [Posicionamento e animações](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#placement_studio) para revisar o posicionamento de equipamentos suportados, soquetes e substituições de animação.
 - Inspecione e extraia entradas DDS sem editá-las aqui, aplique patches em entradas de áudio compatíveis e restaure backups criados por operações de patch não texturizadas compatíveis.
 - Use Texturas para editar, recolorir, aumentar a resolução e revisar substituições.
+
+- DLC de outubro de 2026: examine a pasta completa do jogo para incluir dlc/dlc_01.
+- A navegação e a extração oferecem suporte aos índices compactos de arquivos, incluindo nomes de itens e personagens do DLC.
+- A alteração direta dos arquivos, a instalação de sobreposições e **Criar** novo item não são compatíveis com essa nova estrutura.
+
+1. Mantenha os arquivos originais intactos.
+
+> [!WARNING]
+> Uma extração bem-sucedida não comprova suporte à edição ou ao uso no jogo para todos os tipos de arquivo.
+
+- O Localizador de itens mostra os ícones de navios e os vínculos de modelos recuperados; ícones indisponíveis mantêm o bloco com uma letra.
+- O Buscador de corpos e rostos lê os nomes dos personagens do jogo base e do DLC.
 
 - Nem todo formato de arquivo é editável.
 - O suporte à navegação e visualização é mais amplo do que o suporte a patches, portanto, use as ações visíveis ao lado da visualização para ver o que está atualmente disponível para a entrada selecionada.
@@ -330,6 +344,8 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 
 > [!NOTE]
 > Reabra o buscador após atualizar os arquivos.
+
+As prévias mantêm o formato de rosto selecionado ao compartilhar um esqueleto, e os rostos sem ajustes de formato mantêm a geometria original.
 
 - **Exportar FBX…** exporta os modelos selecionados como arquivos FBX, cada um com o formato de rosto que a aparência selecionada lhe dá.
 
@@ -1830,7 +1846,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](htt
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=b485fb7fe6e7d8c4fae55846117cc1dfdbdb3284783d4c859b639771da0bc681)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=80543fcc60460676abd8925159b5953966446d5ad8aea312aca4d60044196e17)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -6099,4 +6115,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.11.0-alpha.27` · `f1152140c2db`
+CDMW `0.11.0-alpha.28` · `25638369d5f0`

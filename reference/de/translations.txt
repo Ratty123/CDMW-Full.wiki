@@ -148,4 +148,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Could not list languages: {error}`
 - `Load failed: {error}`
 
-CDMW 0.11.0-alpha.27
+CDMW 0.11.0-alpha.28

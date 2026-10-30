@@ -2087,4 +2087,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.11.0-alpha.27
+CDMW 0.11.0-alpha.28
