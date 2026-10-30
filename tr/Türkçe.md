@@ -1795,6 +1795,8 @@ Ayarların sol listesindeki beş sayfa şunlardır: **Kurulum**, **Genel**, **Yo
 
 Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
 
+“Kompakt” düzeninde, topluluk davetini varsayılan tarayıcınızda açmak için kenar çubuğunda “Yardım” üzerindeki Discord’u seçin.
+
 <a id="settings_files"></a>
 
 ### Ayarlar, Dosyalar ve Bağımlılıklar
@@ -6200,4 +6202,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

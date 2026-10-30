@@ -1797,6 +1797,8 @@ Physical installation is a separate advanced action.
 
 Compact is the default; your saved layout choice is preserved.
 
+In Compact, choose Discord above Help in the sidebar to open the community invite in your default browser.
+
 <a id="settings_files"></a>
 
 ### Settings, Files & Dependencies
@@ -6202,4 +6204,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

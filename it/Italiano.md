@@ -1797,6 +1797,8 @@ L'installazione fisica è un'azione avanzata separata.
 
 Compatto è il valore predefinito; il layout salvato viene mantenuto.
 
+Nel layout «Compatto», seleziona Discord sopra «Aiuto» nella barra laterale per aprire l’invito alla community nel browser predefinito.
+
 <a id="settings_files"></a>
 
 ### Impostazioni, file e dipendenze
@@ -6202,4 +6204,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

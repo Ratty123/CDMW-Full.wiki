@@ -1799,6 +1799,8 @@ Les paramètres comportent cinq pages dans la liste de gauche : **Configuration*
 
 Compact est le choix par défaut ; votre disposition enregistrée est conservée.
 
+Dans la disposition « Compacte », choisissez Discord au-dessus de « Aide » dans la barre latérale pour ouvrir l’invitation à la communauté dans votre navigateur par défaut.
+
 <a id="settings_files"></a>
 
 ### Paramètres, fichiers et dépendances
@@ -6203,4 +6205,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

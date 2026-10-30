@@ -1798,6 +1798,8 @@ As **Configurações** têm cinco páginas na lista à esquerda: **Configuraçã
 
 Compacto é o padrão; sua escolha de layout salva é preservada.
 
+No layout “Compacto”, selecione Discord acima de “Ajuda” na barra lateral para abrir o convite da comunidade no navegador padrão.
+
 <a id="settings_files"></a>
 
 ### Configurações, arquivos e dependências
@@ -6203,4 +6205,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

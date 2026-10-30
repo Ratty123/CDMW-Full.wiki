@@ -1803,6 +1803,8 @@ Die **Einstellungen** enthalten in der linken Liste fünf Seiten: **Einrichtung*
 
 Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalten.
 
+Wählen Sie im Layout „Kompakt“ in der Seitenleiste Discord oberhalb von „Hilfe“, um die Einladung zur Community in Ihrem Standardbrowser zu öffnen.
+
 <a id="settings_files"></a>
 
 ### Einstellungen, Dateien & Abhängigkeiten
@@ -6207,4 +6209,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

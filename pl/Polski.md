@@ -1797,6 +1797,8 @@ Instalacja fizyczna jest osobnym działaniem zaawansowanym.
 
 Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
 
+W układzie „Kompaktowy” wybierz Discord nad pozycją „Pomoc” na pasku bocznym, aby otworzyć zaproszenie do społeczności w domyślnej przeglądarce.
+
 <a id="settings_files"></a>
 
 ### Ustawienia, pliki i zależności
@@ -6201,4 +6203,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`

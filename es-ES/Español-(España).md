@@ -1799,6 +1799,8 @@ La instalación física es una acción avanzada independiente.
 
 Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
 
+En el diseño «Compacto», selecciona Discord encima de «Ayuda» en la barra lateral para abrir la invitación a la comunidad en tu navegador predeterminado.
+
 <a id="settings_files"></a>
 
 ### Configuración, archivos y dependencias
@@ -6204,4 +6206,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
+CDMW `0.11.0-alpha.29` · `d3586f6afa0c`
