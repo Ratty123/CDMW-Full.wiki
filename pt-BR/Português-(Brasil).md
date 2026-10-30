@@ -231,7 +231,7 @@ Somente para fluxos de trabalho suportados.
 ##### Onde as configurações são armazenadas?
 
 - O arquivo de configuração e o cache são armazenados ao lado do executável ou do checkout de origem local.
-- Consulte [Configurações, arquivos e dependências](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#profile_settings).
+- Consulte [Configurações, arquivos e dependências](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#settings_files).
 
 ##### Por que a pesquisa não encontra meu tópico?
 
@@ -393,8 +393,11 @@ Altura, escala da cabeça, cores e controles deslizantes são informados, mas n�
 
 #### Extrair ou entregar
 
-- **Exportar selecionado** é o caminho mais seguro para um pequeno número de arquivos.
-- **Exportar tudo** em bom estado ou filtrada é útil depois de verificar se o filtro corresponde exatamente ao que você espera.
+- Selecione arquivos de qualquer tipo com Ctrl ou Shift, clique com o botão direito em uma linha selecionada e escolha Extrair selecionado. É possível combinar formatos diferentes.
+- Escolha Extrair filtrado em Ações ou no menu de contexto de um arquivo para extrair todos os resultados da pesquisa aplicada, incluindo páginas não carregadas. Primeiro aplique os filtros alterados com Pesquisar.
+- Clique com o botão direito em uma pasta e escolha Exportar pasta... para extrair o conteúdo correspondente e as subpastas.
+- Defina a pasta de Extrair em **Locais dos arquivos** e confira o destino e as opções para arquivos existentes. Os arquivos mantêm os formatos e caminhos de pasta originais; a conversão OBJ/FBX é separada.
+- A seleção de arquivos individuais é limitada a 4.096 linhas. Para conjuntos maiores, use Extrair filtrado ou Exportar pasta....
 - Extrai imagens DDS compatíveis quando necessário e, em seguida, abre a ferramenta de textura dedicada diretamente. Navegador de arquivos mantém o processamento de textura fora de sua superfície de ação normal.
 
 - O patch de arquivo é intencionalmente separado da navegação normal.
@@ -1758,6 +1761,7 @@ A instalação física é uma ação avançada separada.
 
 - [Perfil e configurações](#profile_settings)
 - [Janela e layout](#window_layout)
+- [Configurações, arquivos e dependências](#settings_files)
 
 </details>
 
@@ -1793,6 +1797,30 @@ As **Configurações** têm cinco páginas na lista à esquerda: **Configuraçã
 1. Escolha Compacto ou Clássico em **Configurações** > Aparência > Layout e reinicie.
 
 Compacto é o padrão; sua escolha de layout salva é preservada.
+
+<a id="settings_files"></a>
+
+### Configurações, arquivos e dependências
+
+O aplicativo armazena suas configurações locais e cache de arquivo ao lado do executável ou da fonte local. checkout.
+
+- **Arquivo de configuração**: `CrimsonDesertModWorkbench.cfg`
+- **Cache de arquivo**: `workspace/cache`
+- **README**: `README.md`
+- **Licença**: `LICENSE`
+- **Avisos de terceiros**: `THIRD_PARTY_NOTICES.md`
+
+#### Requisitos externos
+
+- **cd-texture-dx.exe** está incluído e é necessário para visualização de DDS, conversão de DDS para PNG, visualização de comparação e DDS reconstruir.
+- **Real-ESRGAN NCNN** e **chaiNNer** são back-ends opcionais.
+
+#### Referências
+
+- [Projeto Microsoft DirectXTex](https://github.com/microsoft/DirectXTex)
+- [página de download do chaiNNer](https://chainner.app/download/)
+- [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Desempacotador do Deserto Carmesim](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Conteúdo](#contents)
 
@@ -1896,7 +1924,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](htt
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=6a3f126f99742130a4d47ee55484eade65c13cd2b1aa273b91e7fa090d6370ee)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=0d1807d27dd9b6872971a2f92c77a5b81803d5381fc302f02fba33af6e043200)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -6153,11 +6181,11 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 - Diferencie verificações de código-fonte, pacote, visualização e jogo.
 
-- Atualize o Wiki do GitHub e a documentação da Ajuda quando mudarem fluxos, controles, saídas suportadas ou limitações.
+1. Mantenha a Ajuda e a Wiki do GitHub alinhadas nos 14 idiomas sempre que uma delas for editada.
 
-1. Mantenha os 14 idiomas da interface alinhados.
-
-- A fonte compartilhada da documentação e os catálogos de tradução alimentam as duas versões; exporte e confira o Wiki antes de publicar.
+- Antes de exportar, compare a última Wiki publicada com a fonte compartilhada da documentação e incorpore à Ajuda e às traduções as correções feitas somente no GitHub.
+- Gere novamente e confira todos os guias e referências de diagnóstico; depois de uma atualização autorizada, verifique a Wiki publicada.
+- Os executáveis existentes mantêm a Ajuda incluída na compilação até serem compilados novamente.
 
 1. Mantenha descobertas detalhadas sobre formatos na referência pública de pesquisa e os contratos exatos na documentação da funcionalidade responsável.
 
@@ -6175,4 +6203,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

@@ -231,7 +231,7 @@ Solo para flujos de trabajo compatibles.
 ##### ¿Dónde se almacenan las configuraciones?
 
 - El archivo de configuración y el caché se almacenan junto al archivo ejecutable o de origen local.
-- Consulte [Configuraciones, archivos y dependencias](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#profile_settings).
+- Consulte [Configuraciones, archivos y dependencias](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Latinoam%C3%A9rica%29#settings_files).
 
 ##### ¿Por qué la búsqueda no encuentra mi tema?
 
@@ -393,8 +393,11 @@ La altura, la escala de la cabeza, los colores y los controles deslizantes se in
 
 #### Extraer o entregar
 
-- **Exportar seleccionado** es la ruta más segura para una pequeña cantidad de archivos.
-- **Exportar todo** o una extracción filtrada es útil después de verificar que el filtro coincida exactamente con lo que espera.
+- Selecciona archivos de cualquier tipo con Ctrl o Mayús, haz clic derecho en una fila seleccionada y elige Extraer seleccionado. Se pueden combinar distintos formatos.
+- Elige Extraer filtrados en Acciones o en el menú contextual de un archivo para extraer todos los resultados de la búsqueda aplicada, incluidas las páginas sin cargar. Aplica primero los filtros modificados con Buscar.
+- Haz clic derecho en una carpeta y elige Exportar carpeta... para extraer su contenido coincidente y sus subcarpetas.
+- Configura la carpeta de Extracto en **Ubicaciones de archivo** y revisa el destino y las opciones para archivos existentes. Los archivos conservan sus formatos y rutas de carpetas originales; la conversión OBJ/FBX es independiente.
+- La selección de archivos individuales está limitada a 4096 filas. Para conjuntos más grandes, usa Extraer filtrados o Exportar carpeta....
 - Extraiga las imágenes DDS compatibles cuando sea necesario y, a continuación, abra directamente la herramienta de texturas dedicada. Explorador de archivos mantiene el procesamiento de texturas fuera de su superficie de acción normal.
 
 - El parche de archivo está intencionalmente separado de la navegación normal.
@@ -1759,6 +1762,7 @@ La instalación física es una acción avanzada independiente.
 
 - [Perfil y configuración](#profile_settings)
 - [Ventana y diseño](#window_layout)
+- [Configuraciones, archivos y dependencias](#settings_files)
 
 </details>
 
@@ -1794,6 +1798,30 @@ La instalación física es una acción avanzada independiente.
 1. Elige Compacto o Clásico en **Configuración** > Apariencia > Diseño y reinicia.
 
 Compacto es el valor predeterminado; se conserva el diseño que hayas guardado.
+
+<a id="settings_files"></a>
+
+### Configuraciones, archivos y dependencias
+
+La aplicación almacena su configuración local y el archivo caché junto al ejecutable. o pago de fuente local.
+
+- **Archivo de configuración**: `CrimsonDesertModWorkbench.cfg`
+- **Caché de archivo**: `workspace/cache`
+- **README**: `README.md`
+- **Licencia**: `LICENSE`
+- **Avisos de terceros**: `THIRD_PARTY_NOTICES.md`
+
+#### Requisitos externos
+
+- **cd-texture-dx.exe** se incluye y es necesario para la vista previa de DDS, la conversión de DDS a PNG, la vista previa de comparación y la reconstrucción de DDS.
+- **Real-ESRGAN NCNN** y **chaiNNer** son servidores opcionales.
+
+#### Referencias
+
+- [Proyecto Microsoft DirectXTex](https://github.com/microsoft/DirectXTex)
+- [página de descarga de chaiNNer](https://chainner.app/download/)
+- [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Desempaquetador Crimson Desert](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Contenido](#contents)
 
@@ -1897,7 +1925,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=669ed5c96d35aa9fb1335093d49690724612f0729c02d56cdba97306e063ce8a)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=9ce735a8bbab766e851b11f435dd5127ee6a0b0d0718b3a2232523b4efa9fb5d)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -6154,11 +6182,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - Distingue las comprobaciones del código fuente, paquete, vista previa y juego.
 
-- Actualiza el Wiki de GitHub y la documentación de Ayuda cuando cambien los flujos, controles, salidas compatibles o limitaciones.
+1. Mantén la Ayuda y el Wiki de GitHub sincronizados en los 14 idiomas cada vez que se edite cualquiera de ellos.
 
-1. Mantén alineadas las 14 variantes de idioma de la interfaz.
-
-- La fuente compartida de documentación y los catálogos de traducción alimentan ambas versiones; exporta y comprueba el Wiki antes de publicarlo.
+- Antes de exportar, compara el último Wiki publicado con la fuente compartida de documentación e incorpora a la Ayuda y sus traducciones las correcciones que solo estén en GitHub.
+- Vuelve a generar y revisar todas las guías y referencias de diagnóstico; después de una actualización autorizada, verifica el Wiki publicado.
+- Los ejecutables existentes conservan la Ayuda incluida al compilarlos hasta que se vuelvan a compilar.
 
 1. Conserva los hallazgos detallados sobre formatos en la referencia pública de investigación y los contratos exactos en la documentación de la función responsable.
 
@@ -6176,4 +6204,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

@@ -2278,6 +2278,10 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 - `invalid neutral appearance bone palette`
 - `invalid neutral appearance matrices`
 
+[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
+
+- `Part '{name}' came back with {actual} vertices; the game mesh has {expected}, so its edits cannot be matched vertex for vertex. Blender drops vertices that no face uses, and adding, deleting or splitting geometry changes the count; use a replacement import for those.`
+
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
 - `Island exclusion cannot preserve an invisible part at LOD {lod_index}.`
@@ -4389,9 +4393,9 @@ A operação não tem entrada, seleção, resultado correspondente ou alteraçã
 
 - `Cannot transfer displacement from an empty source mesh.`
 
-[`cdmw/modding/mesh_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_importer.py)
+[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
 
-- `OBJ split vertex {source_index} has no matching source normal; use topology replacement.`
+- `Part '{name}': split vertex {source_index} has no matching source normal, and its corners differ by more than 30 degrees, a hard edge the game mesh cannot hold. Shade it smooth in Blender, or use topology replacement.`
 
 [`cdmw/modding/mesh_native_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_outputs.py)
 
@@ -4866,7 +4870,7 @@ A origem, seleção, revisão ou resultado não corresponde mais à operação a
 
 [`cdmw/modding/mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
 
-- `OBJ sidecar topology changed for submesh {submesh_index}: expected {expected_vertices} source vertices, got {actual_vertices}.`
+- `OBJ sidecar topology changed for part '{name}' (submesh {submesh_index}): expected {expected_vertices} source vertices, got {actual_vertices}. Blender drops vertices that no face uses; adding or deleting geometry needs a replacement import.`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
@@ -5991,7 +5995,11 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `OBJ round-trip changed protected PAC vertex bytes for submesh {submesh_index} vertex {vertex_index} at record bytes {start}:{end}.`
 - `OBJ round-trip changed the PAC file size; protected vertex-byte preservation could not be proven.`
 - `OBJ round-trip could not prove protected PAC vertex-byte preservation for submesh {submesh_index} vertex {vertex_index}: source record is outside the file.`
-- `OBJ split vertex {source_index} changes {attr}; use topology replacement.`
+
+[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
+
+- `Part '{name}': split vertex {source_index} changes {attr} {key}; use topology replacement.`
+- `Part '{name}': split vertex {source_index} changes {attr}; use topology replacement.`
 
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 

@@ -231,7 +231,7 @@ Solo per flussi di lavoro supportati.
 ##### Dove sono archiviate le impostazioni?
 
 - Il file di configurazione e la cache sono archiviati accanto all'eseguibile o al checkout della sorgente locale.
-- Vedi [Impostazioni, file e dipendenze](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#profile_settings).
+- Vedi [Impostazioni, file e dipendenze](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#settings_files).
 
 ##### Perché la ricerca non trova il mio argomento?
 
@@ -393,8 +393,11 @@ Altezza, scala della testa, colori e cursori vengono indicati ma non applicati a
 
 #### Estrai o trasferisci
 
-- **Esporta selezionato** è il percorso più sicuro per un numero limitato di file.
-- **Esporta tutto** o filtrata è utile dopo aver verificato che il filtro corrisponda esattamente a ciò che ti aspetti.
+- Seleziona file di qualsiasi tipo con Ctrl o Maiusc, fai clic destro su una riga selezionata e scegli Estrai i selezionati. È possibile combinare formati diversi.
+- Scegli Estrai i filtrati da Azioni o dal menu contestuale di un file per estrarre tutti i risultati della ricerca applicata, comprese le pagine non caricate. **Applica** prima i filtri modificati con Cerca.
+- Fai clic destro su una cartella e scegli Esporta cartella... per estrarne i contenuti corrispondenti e le sottocartelle.
+- Imposta la cartella di Estratto in **Posizioni degli archivi**, quindi verifica la destinazione e le opzioni per i file esistenti. I file mantengono i formati e i percorsi originali; la conversione OBJ/FBX è separata.
+- La selezione di singoli file è limitata a 4096 righe. Per insiemi più grandi usa Estrai i filtrati o Esporta cartella....
 - Estrae le immagini DDS/supportate quando necessario, quindi apre direttamente lo strumento texture dedicato. Esplora archivi mantiene l'elaborazione delle texture al di fuori della sua normale superficie di azione.
 
 - L'applicazione delle patch all'archivio è intenzionalmente separata dalla normale navigazione.
@@ -1757,6 +1760,7 @@ L'installazione fisica è un'azione avanzata separata.
 
 - [Profilo e impostazioni](#profile_settings)
 - [Finestra & layout](#window_layout)
+- [Impostazioni, file e dipendenze](#settings_files)
 
 </details>
 
@@ -1792,6 +1796,30 @@ L'installazione fisica è un'azione avanzata separata.
 1. Scegli Compatto o Classico in **Impostazioni** > Aspetto > Layout, quindi riavvia.
 
 Compatto è il valore predefinito; il layout salvato viene mantenuto.
+
+<a id="settings_files"></a>
+
+### Impostazioni, file e dipendenze
+
+L'app memorizza le impostazioni locali e la cache di archivio accanto all'eseguibile o al checkout dell'origine locale.
+
+- **File di configurazione**: `CrimsonDesertModWorkbench.cfg`
+- **Cache di archivio**: `workspace/cache`
+- **README**: `README.md`
+- **Licenza**: `LICENSE`
+- **Di terze parti avvisi**: `THIRD_PARTY_NOTICES.md`
+
+#### Requisiti esterni
+
+- **cd-texture-dx.exe** è fornito in bundle e richiesto per l'anteprima DDS, la conversione da DDS a PNG, l'anteprima di confronto e la ricostruzione DDS.
+- **Real-ESRGAN NCNN** e **chaiNNer** sono backend opzionali.
+
+#### Riferimenti
+
+- [Progetto Microsoft DirectXTex](https://github.com/microsoft/DirectXTex)
+- [pagina di download di chaiNNer](https://chainner.app/download/)
+- [Real-ESRGAN NCNN Vulcano](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Crimson Desert Disimballatore](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Contenuto](#contents)
 
@@ -1895,7 +1923,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=662f670df73c01a2fc3feb03923f8bcfb735f0d122f0f679c394e670cfbe74a9)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=f7868e87ea2b248708c53d7ef1b04bb30b546d78d31305cbb0466b81f564d39d)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -6152,11 +6180,11 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - Distingui i controlli su sorgenti, pacchetto, anteprima e gioco.
 
-- Aggiorna il Wiki GitHub e la documentazione della Guida quando cambiano flussi, comandi, output supportati o limiti.
+1. Mantieni la Guida e il Wiki di GitHub allineati in tutte le 14 lingue ogni volta che viene modificato uno dei due.
 
-1. Mantieni allineate le 14 lingue dell'interfaccia.
-
-- La sorgente comune della documentazione e i cataloghi di traduzione alimentano entrambe le versioni; esporta e controlla il Wiki prima della pubblicazione.
+- Prima di esportare, confronta l’ultima versione pubblicata del Wiki con la fonte condivisa della documentazione e riporta nella Guida e nelle sue traduzioni le correzioni presenti solo su GitHub.
+- Rigenera e verifica ogni guida e riferimento diagnostico, quindi controlla il Wiki pubblicato dopo un aggiornamento autorizzato.
+- Gli eseguibili esistenti mantengono la Guida inclusa al momento della compilazione finché non vengono ricompilati.
 
 1. Conserva i risultati dettagliati sui formati nel riferimento pubblico di ricerca e i contratti esatti nella documentazione della funzionalità responsabile.
 
@@ -6174,4 +6202,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

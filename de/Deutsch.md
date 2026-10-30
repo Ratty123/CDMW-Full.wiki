@@ -231,7 +231,7 @@ Nur für unterstützte Workflows.
 ##### Wo werden die Einstellungen gespeichert?
 
 - Die Konfigurationsdatei und der Cache werden neben der ausführbaren Datei oder dem Auschecken der lokalen Quelle gespeichert.
-- Siehe [Einstellungen, Dateien & Abhängigkeiten](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#profile_settings).
+- Siehe [Einstellungen, Dateien & Abhängigkeiten](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#settings_files).
 
 ##### Warum findet die Suche mein Thema nicht?
 
@@ -397,8 +397,11 @@ Größe, Kopfskalierung, Farben und Schieberegler werden angezeigt, aber nicht a
 
 #### Extrahieren oder weitergeben
 
-- **Auswahl exportieren** ist der sicherste Pfad für eine kleine Anzahl von Dateien.
-- **Alle exportieren** oder die gefilterte Extraktion ist nützlich, nachdem Sie überprüft haben, dass der Filter genau Ihren Erwartungen entspricht.
+- Wählen Sie mit Strg oder Umschalt beliebige Dateitypen aus, klicken Sie mit der rechten Maustaste auf eine ausgewählte Zeile und wählen Sie Auswahl extrahieren. Unterschiedliche Formate können gemeinsam ausgewählt werden.
+- Wählen Sie Gefilterte extrahieren unter Aktionen oder im Kontextmenü einer Datei, um alle Ergebnisse der angewendeten Suche zu extrahieren, einschließlich noch nicht geladener Seiten. Wenden Sie geänderte Filter zuerst mit Suchen an.
+- Klicken Sie mit der rechten Maustaste auf einen Ordner und wählen Sie Ordner exportieren..., um seine passenden Inhalte und Unterordner zu extrahieren.
+- Legen Sie unter **Archivspeicherorte** den Ordner für Extrahieren fest und prüfen Sie dann das Ziel und die Optionen für vorhandene Dateien. Die Dateien behalten ihre ursprünglichen Formate und Ordnerpfade; die OBJ/FBX-Konvertierung erfolgt separat.
+- Die Auswahl einzelner Dateien ist auf 4.096 Zeilen begrenzt. Verwenden Sie für größere Mengen Gefilterte extrahieren oder Ordner exportieren....
 - Extrahieren Sie bei Bedarf unterstützte DDS/Bilder und öffnen Sie anschließend direkt das zugehörige Texturwerkzeug. Archiv-Browser hält die Texturverarbeitung von seiner normalen Aktionsfläche fern.
 
 - Archiv-Patches werden absichtlich vom normalen Durchsuchen getrennt.
@@ -1763,6 +1766,7 @@ Die physische Installation ist eine getrennte erweiterte Aktion.
 
 - [Profil und Einstellungen](#profile_settings)
 - [Fenster & Layout](#window_layout)
+- [Einstellungen, Dateien & Abhängigkeiten](#settings_files)
 
 </details>
 
@@ -1798,6 +1802,30 @@ Die **Einstellungen** enthalten in der linken Liste fünf Seiten: **Einrichtung*
 1. Unter **Einstellungen** > Darstellung > Anordnung Kompakt oder Klassisch auswählen und neu starten.
 
 Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalten.
+
+<a id="settings_files"></a>
+
+### Einstellungen, Dateien & Abhängigkeiten
+
+Die App speichert ihre lokalen **Einstellungen** und den Archivcache neben dem Auschecken der ausführbaren Datei oder der lokalen Quelle.
+
+- **Konfigurationsdatei**: `CrimsonDesertModWorkbench.cfg`
+- **Archiv-Cache**: `workspace/cache`
+- **README**: `README.md`
+- **Lizenz**: `LICENSE`
+- **Hinweise von Drittanbietern**: `THIRD_PARTY_NOTICES.md`
+
+#### Externe Anforderungen
+
+- **cd-texture-dx.exe** ist gebündelt und für die DDS-Vorschau, die DDS-zu-PNG-Konvertierung und den Vergleich erforderlich Vorschau und DDS-Neuerstellung.
+- **Real-ESRGAN NCNN** und **chaiNNer** sind optionale Backends.
+
+#### Referenzen
+
+- [Microsoft DirectXTex-Projekt](https://github.com/microsoft/DirectXTex)
+- [chaiNNer-Downloadseite](https://chainner.app/download/)
+- [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Crimson Desert-Entpacker](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Inhalt](#contents)
 
@@ -1900,7 +1928,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](https://
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=18091aa2669e12ad5b3f0c343c2c8b459adf5d512b7080b465c9f0fc0ee1e165)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=374477db37877a05aa27957e2d353be958d94ad6a796f96e1b940c0c6ff3f9e4)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -6157,11 +6185,11 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - Berichten Sie Quellcode-, Paket-, Vorschau- und Spielprüfungen getrennt.
 
-- Aktualisieren Sie GitHub-Wiki und Hilfe, wenn sich Abläufe, Bedienelemente, unterstützte Ausgaben oder **Grenzen** ändern.
+1. Halten Sie die Hilfe und das GitHub-Wiki in allen 14 Sprachen auf demselben Stand, sobald eine der beiden Seiten bearbeitet wird.
 
-1. Halten Sie alle 14 Oberflächensprachen auf demselben Stand.
-
-- Die gemeinsame Dokumentationsquelle und Übersetzungskataloge versorgen beide Oberflächen; exportieren Sie und prüfen Sie das Wiki vor der Veröffentlichung.
+- Vergleichen Sie vor dem Export das aktuell veröffentlichte Wiki mit der gemeinsamen Dokumentationsquelle und übernehmen Sie Korrekturen, die nur auf GitHub stehen, in die Hilfe und ihre Übersetzungen.
+- Erzeugen und prüfen Sie alle Anleitungen und Diagnosereferenzen erneut und kontrollieren Sie nach einer genehmigten Aktualisierung das veröffentlichte Wiki.
+- Vorhandene Programmdateien behalten die bei ihrer Erstellung gebündelte Hilfe, bis sie neu gebaut werden.
 
 1. Bewahre detaillierte Formatbefunde in der öffentlichen Forschungsreferenz und genaue Verträge in der Dokumentation der zuständigen Funktion auf.
 
@@ -6179,4 +6207,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

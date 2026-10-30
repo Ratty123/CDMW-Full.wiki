@@ -231,7 +231,7 @@ Only for supported workflows.
 ##### Where are settings stored?
 
 - The config file and cache are stored beside the executable or local source checkout.
-- See [Settings, Files & Dependencies](https://github.com/Ratty123/CDMW-Full/wiki/Home#profile_settings).
+- See [Settings, Files & Dependencies](https://github.com/Ratty123/CDMW-Full/wiki/Home#settings_files).
 
 ##### Why does search not find my topic?
 
@@ -393,8 +393,11 @@ Height, head scale, colours and sliders are reported but not applied to the FBX 
 
 #### Extract or hand off
 
-- **Export Selected** is the safest path for a small number of files.
-- **Export All** or filtered extraction is useful after you verify the filter matches exactly what you expect.
+- Select any file types with Ctrl or Shift, then right-click a selected row and choose Extract Selected. Mixed formats are supported.
+- Choose Extract Filtered from Actions or a file's right-click menu to extract every result of the applied search, including unloaded pages. **Apply** changed filters with Search first.
+- Right-click a folder and choose Export Folder... to extract its matching contents and subfolders.
+- Set the Extract folder in **Archive Locations**, then review the destination and existing-file options. Files keep their original formats and folder paths; OBJ/FBX conversion is separate.
+- Individual file selections are limited to 4,096 rows. Use Extract Filtered or Export Folder... for larger sets.
 - Extract supported DDS/images when needed, then open the dedicated texture tool directly. Archive Browser keeps texture processing out of its normal action surface.
 
 - Archive patching is intentionally separate from normal browsing.
@@ -1757,6 +1760,7 @@ Physical installation is a separate advanced action.
 
 - [Profile & Settings](#profile_settings)
 - [Window & Layout](#window_layout)
+- [Settings, Files & Dependencies](#settings_files)
 
 </details>
 
@@ -1792,6 +1796,30 @@ Physical installation is a separate advanced action.
 1. Choose Compact or Classic in **Settings** > Appearance > Layout, then restart.
 
 Compact is the default; your saved layout choice is preserved.
+
+<a id="settings_files"></a>
+
+### Settings, Files & Dependencies
+
+The app stores its local settings and archive cache beside the executable or local source checkout.
+
+- **Config file**: `CrimsonDesertModWorkbench.cfg`
+- **Archive cache**: `workspace/cache`
+- **README**: `README.md`
+- **License**: `LICENSE`
+- **Third-party notices**: `THIRD_PARTY_NOTICES.md`
+
+#### External requirements
+
+- **cd-texture-dx.exe** is bundled and required for DDS preview, DDS-to-PNG conversion, compare preview, and DDS rebuild.
+- **Real-ESRGAN NCNN** and **chaiNNer** are optional backends.
+
+#### References
+
+- [Microsoft DirectXTex project](https://github.com/microsoft/DirectXTex)
+- [chaiNNer download page](https://chainner.app/download/)
+- [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Crimson Desert Unpacker](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Contents](#contents)
 
@@ -1895,7 +1923,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=027116cef0e96f57e204ddae94acf9149a264278b82ec902200686351da33c59)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=df35221367da383dd30ec15db8b798e061637e345840265ca9a943fff2b7fbde)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -6152,11 +6180,11 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - Report source, packaged, preview and game checks separately.
 
-- Update the GitHub Wiki and Help documentation when workflows, controls, output support or limitations change.
+1. Keep Help and the GitHub Wiki aligned in all 14 languages whenever either is edited.
 
-1. Keep all 14 interface locales aligned.
-
-- The shared documentation source and translation catalogues supply both surfaces; export and check the Wiki before publication.
+- Before exporting, compare the latest published Wiki with the shared documentation source and bring any GitHub-only corrections back into Help and its translations.
+- Regenerate and check every guide and diagnostic reference, then verify the published Wiki after an authorized update.
+- Existing executables keep the Help they were built with until rebuilt.
 
 1. Keep detailed format findings in the public research reference and exact contracts in their owning feature documentation.
 
@@ -6174,4 +6202,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

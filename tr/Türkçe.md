@@ -232,7 +232,7 @@ Yalnızca desteklenen iş akışları için.
 
 - Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ödemesinin yanında saklanır.
 - Bkz.
-- [Ayarlar, Dosyalar ve Bağımlılıklar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#profile_settings).
+- [Ayarlar, Dosyalar ve Bağımlılıklar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#settings_files).
 
 ##### Arama neden konumu bulamıyor?
 
@@ -394,8 +394,11 @@ Boy, baş ölçeği, renkler ve kaydırıcılar bildirilir ancak FBX dosyaların
 
 #### Çıkartın veya devredin
 
-- **Seçileni Dışa Aktar** az sayıda dosya için en güvenli yoldur.
-- **Tümünü Dışa Aktar** 'de yaşar veya filtrenin tam olarak beklediğinizle eşleştiğini doğruladıktan sonra filtrelenmiş çıkarma kullanışlıdır.
+- Ctrl veya Shift ile herhangi bir türdeki dosyaları seçin, seçili bir satıra sağ tıklayın ve Seçilenleri Çıkart seçeneğini seçin. Farklı biçimler birlikte seçilebilir.
+- Yüklenmemiş sayfalar dahil, uygulanan aramanın tüm sonuçlarını çıkarmak için Eylemler menüsünden veya dosyanın sağ tıklama menüsünden Filtrelenenleri Çıkart seçeneğini seçin. Değiştirdiğiniz filtreleri önce Ara ile uygulayın.
+- Bir klasöre sağ tıklayın ve eşleşen içeriğini ve alt klasörlerini çıkarmak için Klasörü Dışa Aktar... seçeneğini seçin.
+- **Arşiv Konumları** bölümünde Çıkart klasörünü ayarlayın, ardından hedefi ve mevcut dosya seçeneklerini inceleyin. Dosyalar özgün biçimlerini ve klasör yollarını korur; OBJ/FBX dönüştürme ayrı bir işlemdir.
+- Tek tek dosya seçimi 4.096 satırla sınırlıdır. Daha büyük kümeler için Filtrelenenleri Çıkart veya Klasörü Dışa Aktar... kullanın.
 - Gerektiğinde desteklenen DDS/görüntüleri çıkarın, ardından özel doku aracını doğrudan açın. Arşiv Tarayıcısı, doku işlemeyi normal işlem yüzeyinin dışında tutar.
 
 - Arşiv yaması kasıtlı olarak normal taramadan ayrıdır.
@@ -1755,6 +1758,7 @@ Fiziksel kurulum ayrı bir gelişmiş işlemdir.
 
 - [Profil ve Ayarlar](#profile_settings)
 - [Pencere ve Düzen](#window_layout)
+- [Ayarlar, Dosyalar ve Bağımlılıklar](#settings_files)
 
 </details>
 
@@ -1790,6 +1794,30 @@ Ayarların sol listesindeki beş sayfa şunlardır: **Kurulum**, **Genel**, **Yo
 1. **Ayarlar** > **Görünüm** > Düzen bölümünde Kompakt veya Klasik seçeneğini seçin, ardından yeniden başlatın.
 
 Varsayılan düzen Kompakt’tır; kaydettiğiniz düzen seçimi korunur.
+
+<a id="settings_files"></a>
+
+### Ayarlar, Dosyalar ve Bağımlılıklar
+
+Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın veya yerel kaynak kontrolünün yanında saklar.
+
+- **Yapılandırma dosyası**: `CrimsonDesertModWorkbench.cfg`
+- **Arşiv önbelleği**: `workspace/cache`
+- **README**: `README.md`
+- **Lisans**: `LICENSE`
+- **Üçüncü taraf bildirimleri**: `THIRD_PARTY_NOTICES.md`
+
+#### Harici gereksinimler
+
+- **cd-texture-dx.exe** DDS önizlemesi, DDS'den PNG'ye dönüştürme, karşılaştırma önizlemesi ve DDS'yi yeniden oluşturma için paketlenir ve gereklidir.
+- **Real-ESRGAN NCNN** ve **chaiNNer** isteğe bağlı arka uçlardır.
+
+#### Referanslar
+
+- [Microsoft DirectXTex projesi](https://github.com/microsoft/DirectXTex)
+- [chaiNNer indirme sayfası](https://chainner.app/download/)
+- [Gerçek-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Kızıl Çöl Paket Açıcı](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ İçerik](#contents)
 
@@ -1893,7 +1921,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=90c808ac9a25a1e651861f4d9dfc1e9da2fcc9ad355ac6629b013a0cc75cdad5)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=e3876893bd891f3bb6417a651240da236e2311897a31f263dcd642ed96c5fe2d)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -6150,8 +6178,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - Kaynak, paketlenmiş uygulama, önizleme ve oyun kontrollerini ayrı bildirin.
 
-- İş akışları, denetimler, desteklenen çıktılar veya sınırlamalar değiştiğinde GitHub Wiki'yi ve Yardım belgelerini güncelleyin. 14 arayüz dilini uyumlu tutun.
-- Ortak belge kaynağı ve çeviri katalogları her iki sürümü besler; yayımlamadan önce Wiki'yi dışa aktarıp kontrol edin.
+1. Yardım veya GitHub Wiki her düzenlendiğinde ikisini de 14 dilin tamamında uyumlu tutun.
+
+- Dışa aktarmadan önce en son yayımlanan Wiki ile ortak belge kaynağını karşılaştırın ve yalnızca GitHub’da yapılan düzeltmeleri Yardım’a ve çevirilerine aktarın.
+- Tüm kılavuzları ve tanılama başvurularını yeniden oluşturup denetleyin; izin verilen bir güncellemeden sonra yayımlanan Wiki’yi doğrulayın.
+- Mevcut çalıştırılabilir dosyalar, yeniden derlenene kadar derlendikleri sırada içerdikleri Yardım’ı korur.
 
 1. Ayrıntılı biçim bulgularını genel araştırma başvurusunda, kesin sözleşmeleri ilgili özelliğin belgelerinde tutun.
 
@@ -6169,4 +6200,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

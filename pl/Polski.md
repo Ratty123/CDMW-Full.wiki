@@ -231,7 +231,7 @@ Tylko w przypadku obsługiwanych przepływów pracy.
 ##### Gdzie są przechowywane ustawienia?
 
 - Plik konfiguracyjny i pamięć podręczna są przechowywane obok pliku wykonywalnego lub źródła lokalnego.
-- Zobacz [Ustawienia, pliki i zależności](https://github.com/Ratty123/CDMW-Full/wiki/Polski#profile_settings).
+- Zobacz [Ustawienia, pliki i zależności](https://github.com/Ratty123/CDMW-Full/wiki/Polski#settings_files).
 
 ##### Dlaczego wyszukiwanie nie znajduje mojego tematu?
 
@@ -393,8 +393,11 @@ Wzrost, skala głowy, kolory i suwaki są podawane, ale nie są stosowane do pli
 
 #### Wyodrębnij lub przekaż
 
-- **Eksportuj wybrane** to najbezpieczniejsza ścieżka dla małej liczby plików.
-- **Eksportuj wszystko** lub ekstrakcja filtrowana jest przydatna po sprawdzeniu, czy filtr pasuje dokładnie do oczekiwań.
+- Zaznacz pliki dowolnych typów za pomocą Ctrl lub Shift, kliknij prawym przyciskiem myszy zaznaczony wiersz i wybierz Wyodrębnij wybrane. Można łączyć różne formaty.
+- Wybierz Wyodrębnij przefiltrowane w menu Działania lub menu kontekstowym pliku, aby wypakować wszystkie wyniki zastosowanego wyszukiwania, również z niewczytanych stron. Najpierw zastosuj zmienione filtry przyciskiem Szukaj.
+- Kliknij folder prawym przyciskiem myszy i wybierz Eksportuj folder..., aby wypakować pasującą zawartość i podfoldery.
+- Ustaw folder dla opcji Ekstrakt w sekcji **Lokalizacje archiwów**, a następnie sprawdź miejsce docelowe i opcje dotyczące istniejących plików. Pliki zachowują oryginalne formaty i ścieżki folderów; konwersja OBJ/FBX jest osobną operacją.
+- Zaznaczanie pojedynczych plików jest ograniczone do 4096 wierszy. Dla większych zestawów użyj Wyodrębnij przefiltrowane lub Eksportuj folder....
 - Wyodrębnij obsługiwany plik DDS/images w razie potrzeby, a następnie otwórz bezpośrednio dedykowane narzędzie do teksturowania. Przeglądarka archiwów utrzymuje przetwarzanie tekstur poza normalną powierzchnią działania.
 
 - Łatanie archiwum jest celowo oddzielone od normalnego przeglądania.
@@ -1757,6 +1760,7 @@ Instalacja fizyczna jest osobnym działaniem zaawansowanym.
 
 - [Profil i ustawienia](#profile_settings)
 - [Okno i układ](#window_layout)
+- [Ustawienia, pliki i zależności](#settings_files)
 
 </details>
 
@@ -1792,6 +1796,30 @@ Instalacja fizyczna jest osobnym działaniem zaawansowanym.
 1. Wybierz układ kompaktowy lub klasyczny w **Ustawienia** > Wygląd > Układ, a następnie uruchom ponownie.
 
 Domyślny jest układ kompaktowy; zapisany wybór układu zostaje zachowany.
+
+<a id="settings_files"></a>
+
+### Ustawienia, pliki i zależności
+
+Aplikacja przechowuje swoje ustawienia lokalne i pamięć podręczną archiwum obok pliku wykonywalnego lub źródła lokalnego.
+
+- **Plik konfiguracyjny**: `CrimsonDesertModWorkbench.cfg`
+- **Pamięć podręczna archiwum**: `workspace/cache`
+- **README**: `README.md`
+- **Licencja**: `LICENSE`
+- **Uwagi od osób trzecich**: `THIRD_PARTY_NOTICES.md`
+
+#### Wymagania zewnętrzne
+
+- **cd-texture-dx.exe** jest dołączony i wymagany do podglądu DDS, konwersji DDS do PNG, porównaj podgląd i przebudowa DDS.
+- **Real-ESRGAN NCNN** i **chaiNNer** są opcjonalnymi backendami.
+
+#### Referencje
+
+- [Projekt Microsoft DirectXTex](https://github.com/microsoft/DirectXTex)
+- [strona pobierania chaiNNer](https://chainner.app/download/)
+- [Prawdziwy-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Rozpakowywanie Crimson Desert](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Zawartość](#contents)
 
@@ -1894,7 +1922,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](https:
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=deb2d13f9f2979af8a13c1317a1677358f54d54cfa91d7276655bb733fb0497a)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=3011b15e8f838ae85ffc66791b7bb3f2f8b2bca8d94cd502c2f61cbea39bf236)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -6151,11 +6179,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - Osobno raportuj kontrole źródeł, pakietu, podglądu i gry.
 
-- Aktualizuj Wiki GitHub i dokumentację Pomocy przy zmianach procesów, elementów sterowania, obsługiwanych wyników lub ograniczeń.
+1. Utrzymuj zgodność Pomocy i Wiki na GitHubie we wszystkich 14 językach po każdej zmianie którejkolwiek z nich.
 
-1. Utrzymuj zgodność wszystkich 14 języków interfejsu.
-
-- Wspólne źródło dokumentacji i katalogi tłumaczeń zasilają obie wersje; wyeksportuj i sprawdź Wiki przed publikacją.
+- Przed eksportem porównaj najnowszą opublikowaną Wiki ze wspólnym źródłem dokumentacji i przenieś poprawki dostępne tylko na GitHubie do Pomocy oraz jej tłumaczeń.
+- Wygeneruj ponownie i sprawdź wszystkie poradniki oraz materiały diagnostyczne, a po autoryzowanej aktualizacji zweryfikuj opublikowaną Wiki.
+- Istniejące pliki wykonywalne zachowują Pomoc dołączoną podczas kompilacji aż do ponownego skompilowania.
 
 1. Szczegółowe ustalenia dotyczące formatów przechowuj w publicznym dokumencie badawczym, a dokładne kontrakty w dokumentacji odpowiedzialnej funkcji.
 
@@ -6173,4 +6201,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`

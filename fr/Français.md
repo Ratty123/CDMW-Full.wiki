@@ -231,7 +231,7 @@ Uniquement pour les workflows pris en charge.
 ##### Où sont stockés les paramètres ?
 
 - Le fichier de configuration et le cache sont stockés à côté de l'exécutable ou de l'extraction de la source locale.
-- Voir [Paramètres, fichiers et dépendances](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#profile_settings).
+- Voir [Paramètres, fichiers et dépendances](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#settings_files).
 
 ##### Pourquoi la recherche ne trouve-t-elle pas mon sujet ?
 
@@ -394,8 +394,11 @@ La taille, l'échelle de la tête, les couleurs et les curseurs sont indiqués m
 
 #### Extraire ou transférer
 
-- **Exporter la sélection** est le chemin le plus sûr pour un petit nombre de fichiers.
-- **Exporter tout** ou filtrée est utile après avoir vérifié que le filtre correspond exactement à ce que vous attendez.
+- Sélectionnez tous types de fichiers avec Ctrl ou Maj, puis faites un clic droit sur une ligne sélectionnée et choisissez Extraire la sélection. Vous pouvez mélanger les formats.
+- Choisissez Extraire les éléments filtrés dans Actions ou dans le menu contextuel d’un fichier pour extraire tous les résultats de la recherche appliquée, y compris les pages non chargées. Appliquez d’abord les filtres modifiés avec Rechercher.
+- Faites un clic droit sur un dossier et choisissez Exporter le dossier... pour extraire son contenu correspondant aux filtres et ses sous-dossiers.
+- Définissez le dossier Extrait dans **Emplacements des archives**, puis vérifiez la destination et les options pour les fichiers existants. Les fichiers conservent leurs formats et chemins de dossiers d’origine ; la conversion OBJ/FBX est distincte.
+- La sélection de fichiers individuels est limitée à 4 096 lignes. Pour des ensembles plus volumineux, utilisez Extraire les éléments filtrés ou Exporter le dossier....
 - Extrayez les images DDS/compatibles si nécessaire, puis ouvrez directement l'outil de texture dédié. Navigateur d'archives maintient le traitement des textures en dehors de sa surface d'action normale.
 
 - Le correctif d'archive est intentionnellement séparé de la navigation normale.
@@ -1759,6 +1762,7 @@ L'installation physique est une action avancée distincte.
 
 - [Profil et paramètres](#profile_settings)
 - [Fenêtre et disposition](#window_layout)
+- [Paramètres, fichiers et dépendances](#settings_files)
 
 </details>
 
@@ -1794,6 +1798,30 @@ Les paramètres comportent cinq pages dans la liste de gauche : **Configuration*
 1. Choisissez Compact ou Classique dans **Paramètres** > Apparence > Disposition, puis redémarrez.
 
 Compact est le choix par défaut ; votre disposition enregistrée est conservée.
+
+<a id="settings_files"></a>
+
+### Paramètres, fichiers et dépendances
+
+L'application stocke ses paramètres locaux et son cache d'archives à côté du extraction d'un exécutable ou d'une source locale.
+
+- **Fichier de configuration**: `CrimsonDesertModWorkbench.cfg`
+- **Cache d'archives**: `workspace/cache`
+- **README**: `README.md`
+- **Licence**: `LICENSE`
+- **Avis de tiers**: `THIRD_PARTY_NOTICES.md`
+
+#### Exigences externes
+
+- **cd-texture-dx.exe** est fourni et requis pour l'aperçu DDS, la conversion DDS en PNG, la comparaison. aperçu et reconstruction DDS.
+- **Real-ESRGAN NCNN** et **chaiNNer** sont des backends facultatifs.
+
+#### Références
+
+- [Projet Microsoft DirectXTex](https://github.com/microsoft/DirectXTex)
+- [page de téléchargement de chaiNNer](https://chainner.app/download/)
+- [Réel-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
+- [Déballeur du désert cramoisi](https://www.nexusmods.com/crimsondesert/mods/62)
 
 [↑ Contenu](#contents)
 
@@ -1896,7 +1924,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=cc61266db22d841bfe7048c84ef5281304ca2e202110f49c67b85010ec765be0)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=2d2e51d9cd6498e365a6331aaa361381156989bed3f10216c55a9062215e7047)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -6153,11 +6181,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - Distinguez vérifications du code source, du paquet, de l'aperçu et du jeu.
 
-- Mettez à jour le Wiki GitHub et l'aide lorsque les flux de travail, commandes, sorties prises en charge ou limitations changent.
+1. Gardez l’aide et le Wiki GitHub alignés dans les 14 langues dès que l’un des deux est modifié.
 
-1. Alignez les 14 langues de l'interface.
-
-- La source commune de documentation et les catalogues de traduction alimentent les deux présentations ; exportez et vérifiez le Wiki avant publication.
+- Avant l’export, comparez le dernier Wiki publié avec la source commune de documentation et reportez dans l’aide et ses traductions les corrections présentes uniquement sur GitHub.
+- Régénérez et vérifiez tous les guides et références de diagnostic, puis contrôlez le Wiki publié après une mise à jour autorisée.
+- Les exécutables existants conservent l’aide intégrée lors de leur compilation jusqu’à leur recompilation.
 
 1. Conservez les résultats détaillés sur les formats dans la référence publique de recherche et les contrats exacts dans la documentation du composant responsable.
 
@@ -6175,4 +6203,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.11.0-alpha.29` · `96fc4bbcde93`
+CDMW `0.11.0-alpha.29` · `485a6dbe01c2`
