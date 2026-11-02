@@ -246,6 +246,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Effect placement preview cancelled`
 
+[`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
+
+- `The import was cancelled`
+
 [`tools/placement_studio/attachment_binding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/attachment_binding.py)
 
 - `Attachment inspection cancelled`
@@ -304,10 +308,6 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 - `Nothing was changed: {error or 'cancelled'}`
 - `Preparation cancelled`
 
-[`tools/placement_studio/window_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_editing.py)
-
-- `Package cancelled — nothing was written`
-
 <a id="errors-placement-unsupported"></a>
 
 ### Operaciones no compatibles
@@ -351,11 +351,6 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `Event execution flags are unsupported`
 - `Event interval is unsupported`
 - `Event uses an unsupported execution branch`
-
-[`tools/placement_studio/paac_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_layout.py)
-
-- `Action tail records are unsupported`
-- `Structured chart condition tables are unsupported`
 
 <a id="errors-placement-format"></a>
 
@@ -451,11 +446,6 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 [`tools/placement_studio/paac_events.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_events.py)
 
 - `Truncated attachment event`
-
-[`tools/placement_studio/paac_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_layout.py)
-
-- `Invalid chart string encoding`
-- `Truncated chart section at {self.pos}: {size} bytes`
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -724,6 +714,13 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `The resident viewport rejected the placement package.`
 
+[`tools/paa_motion/edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/edit.py)
+
+- `A bone transform cannot be inverted`
+- `Join a full animation, not a distance (LOD) copy`
+- `Speed must be above zero`
+- `Start from a full animation, not a distance (LOD) copy`
+
 [`tools/paa_motion/encode.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/encode.py)
 
 - `bounds span must be {span} bytes for these flags, got {len(bounds)}`
@@ -733,6 +730,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`tools/paa_motion/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/format.py)
 
 - `not a PAR container{where}`
+
+[`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
+
+- `Use a full animation as the template, not a distance (LOD) copy`
 
 [`tools/paa_motion/timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/timing.py)
 
@@ -850,12 +851,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`tools/placement_studio/paac_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_layout.py)
 
-- `Invalid chart action array length`
-- `Invalid chart action array offset`
-- `Invalid chart action count`
 - `Invalid chart action duration`
-- `Invalid chart string boundary`
-- `Invalid event sequence index`
 - `Non-finite event time`
 
 [`tools/placement_studio/packaging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/packaging.py)
@@ -865,6 +861,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Package destination is not a folder: {root}`
 - `Package destination must stay inside the selected folder: {destination}`
 - `Package manager destinations must be unique`
+- `Two kinds of change edit the same file, so they cannot share one mod: {detail}`
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -905,7 +902,15 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`tools/placement_studio/window_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_editing.py)
 
 - `No defined socket matches the {len(chart_socket)} characters of {chart_socket}, so the draw animation cannot be retargeted yet. A socket of exactly that length unblocks it.`
-- `Package blocked — see the errors`
+
+[`tools/placement_studio/window_save.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_save.py)
+
+- `Remove every change you have made here and go back to the game as it is? This cannot be undone.`
+- `Remove “{title}” from your changes? This cannot be undone.`
+
+[`tools/placement_studio/window_tasks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_tasks.py)
+
+- `Shared by {len(shared)} slots ({names}{more}). Changing it moves all of them, so a mod cannot be saved from that change. To move just this item, use Carried at, which gives it a point of its own.`
 
 <a id="errors-placement-limits"></a>
 
@@ -1025,12 +1030,7 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 
 [`tools/placement_studio/window_constraints.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_constraints.py)
 
-- `Nothing to export: the rig is unchanged.`
 - `{label} does not ship a .papr, so there is nothing to tune here. Only {count} of the game's characters have one — the four playable rigs and sixteen creatures. Pick one of those to see this tab populated, or use Rig behaviour, which covers every rig.`
-
-[`tools/placement_studio/window_rig_behaviour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_rig_behaviour.py)
-
-- `Nothing to export: the descriptor is unchanged.`
 
 <a id="errors-placement-conflict"></a>
 
@@ -1062,6 +1062,10 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 
 - `Package destination already exists: {root}`
 - `Package destination already exists; confirm replacement or choose another name: {root}`
+
+[`tools/placement_studio/window_save.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_save.py)
+
+- `{outcome.destination} already exists. Replace it with this version? {kept}`
 
 <a id="errors-placement-stale"></a>
 
@@ -1225,14 +1229,6 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
 - `{path} changed but is not a descriptor file the selected operation may write`
 - `{path} changed but is not a socket file the selected operation may write`
-
-[`tools/placement_studio/window_constraints.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_constraints.py)
-
-- `Export failed: {error}`
-
-[`tools/placement_studio/window_rig_behaviour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_rig_behaviour.py)
-
-- `Export failed: {error}`
 
 <a id="errors-placement-internal"></a>
 
@@ -1538,6 +1534,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The item's model could not be read for the placement preview.`
 - `The placement preview could not be built: {message}`
 
+[`tools/paa_motion/edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/edit.py)
+
+- `Mirroring needs the character's skeleton`
+- `Reach needs a hand or foot with an arm or leg above it`
+- `Reach needs the character's skeleton`
+- `The render was replaced by a newer edit`
+- `This is a distance (LOD) copy of an animation, stored in a lossy format. Edit the full animation instead; the game builds the distance copy from it.`
+
 [`tools/paa_motion/encode.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/encode.py)
 
 - `a channel holds at most 65,535 keys, got {len(keys)}`
@@ -1562,6 +1566,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `prelude runs past the end of the buffer`
 - `{count} keys at 0x{pos} run past the end of the buffer`
 - `{count} packed keys at 0x{pos} run past the end`
+
+[`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
+
+- `No animated node in the file matches a bone of this character. Export from the file Placement & Animations wrote, and keep the bone names.`
+- `The .glb has no JSON chunk`
+- `The .gltf points at a buffer outside its own folder`
+- `The file has no animation in it`
+- `The file has {len(animations)} animation(s)`
 
 [`tools/paa_motion/timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/timing.py)
 
@@ -1607,6 +1619,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `No pinned vanilla baseline at {base}. Run: placement_studio extract`
 - `Not in pinned vanilla baseline: {game_path}`
+- `The game was updated while its files were being checked; reopen to retry`
 
 [`tools/placement_studio/documents.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/documents.py)
 
@@ -1698,10 +1711,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Offset {offset} does not hold {old}`
 - `Patch changed file length`
 
-[`tools/placement_studio/paac_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/paac_layout.py)
-
-- `Unconsumed chart bytes`
-
 [`tools/placement_studio/packaging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/packaging.py)
 
 - `Unknown manager profile`
@@ -1779,10 +1788,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Could not apply: {error}`
 
-[`tools/placement_studio/window_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_editing.py)
-
-- `Every change in this session was made outside an operation. Move an item with Swap animations… so the change can be scoped, reviewed and packaged on its own.`
-
 [`tools/placement_studio/window_playback.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_playback.py)
 
 - `Playback stopped: {error}`
@@ -1799,4 +1804,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

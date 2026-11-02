@@ -414,6 +414,7 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 [`cdmw/ui/mesh_editor/saved_work_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_page.py)
 
 - `Mod folder not found`
+- `Package file not found`
 - `Source file not found`
 
 [`cdmw/ui/mesh_editor/shell_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/shell_bridge.py)
@@ -887,6 +888,10 @@ Un utilitaire, une bibliothèque ou un environnement requis manque, est bloqué 
 
 Un autre processus verrouille le fichier de manière incompatible. Fermez l'opération concurrente puis réessayez.
 
+[`cdmw/modding/mesh_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_parser.py)
+
+- `PAMLOD {filename or '(unnamed)'}: the part descriptors do not account for the stated level blocks with {PAMLOD_VERTEX_STRIDE}-byte vertices.`
+
 [`cdmw/ui/mesh_editor/startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/startup_smoke.py)
 
 - `Mesh Editor startup smoke failed: loaded file validation blocked rebuild.`
@@ -1333,6 +1338,12 @@ Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez u
 
 - `Unsupported model preview renderer: {backend}`
 
+[`cdmw/services/pab_skeleton_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/pab_skeleton_edit_service.py)
+
+- `Skeleton Edit JSON version {payload.get('version')} is not supported.`
+- `The bones list was changed. Existing bones are read-only; add new bones under add_bones.`
+- `Unsupported skeleton edit {type(edit).__name__}.`
+
 [`cdmw/ui/mesh_editor/actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/actions.py)
 
 - `Unsupported Mesh Editor action commands: {invalid_commands}`
@@ -1552,6 +1563,7 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 - `Not a valid PAM file: bad magic {data[:4]}`
 - `PAC parse failed while inspecting layout: {exc}`
 - `PAM parse failed while inspecting layout: {exc}`
+- `PAMLOD geometry blocks are still LZ4-compressed; read the archive entry decoded.`
 - `PAMLOD parse failed while inspecting layout: {exc}`
 - `{function}() takes the mesh payload as bytes, not a path. Read it first: {function}(path.read_bytes(), str(path))`
 
@@ -1582,6 +1594,17 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 - `PAMT target {target_index} header is truncated`
 - `PAMT target {target_index} name is truncated`
 - `Skeleton variation requires a parsed skeleton`
+
+[`cdmw/modding/skeleton_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/skeleton_writer.py)
+
+- `Core-bone flag array is truncated.`
+- `Core-bone flags must be present exactly when header bit 0x02 is set.`
+- `Header flags 0x{flags} include bits no shipped skeleton uses.`
+- `Not a PAR 1.5 skeleton (expected the 'PAR ' 1.5 header with bytes 0-9).`
+- `Secondary parent array is truncated.`
+- `Secondary parents must be present exactly when header bit 0x10 is set.`
+- `Volume flags need header bit 0x04.`
+- `{len(data) - cursor} undecoded bytes remain at 0x{cursor}.`
 
 [`cdmw/modding/static_mesh_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_analysis.py)
 
@@ -1956,6 +1979,8 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/core/model_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/model_catalogue.py)
 
+- `Mirror download file name {filename} is not a plain file name.`
+- `Mirror model id {uid} is not a plain file name.`
 - `Selected mirror model does not expose a downloadable archive URL.`
 - `Selected mirror model does not expose an importable model archive.`
 
@@ -2278,10 +2303,6 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `invalid neutral appearance bone palette`
 - `invalid neutral appearance matrices`
 
-[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
-
-- `Part '{name}' came back with {actual} vertices; the game mesh has {expected}, so its edits cannot be matched vertex for vertex. Blender drops vertices that no face uses, and adding, deleting or splitting geometry changes the count; use a replacement import for those.`
-
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
 - `Island exclusion cannot preserve an invisible part at LOD {lod_index}.`
@@ -2473,6 +2494,18 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `PAMT target {name} bone {bone_index} contains a non-finite transform`
 - `Skeleton transform requires ten floats`
 - `Skeleton variation requires a resolved PAC bone palette`
+
+[`cdmw/modding/skeleton_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/skeleton_writer.py)
+
+- `Bone names must be 1-255 printable ASCII characters.`
+- `Bone {index} ({raw.name}) has a non-finite transform value.`
+- `Bone {index} name must be 1-255 printable ASCII characters.`
+- `Per-bone tail arrays must have one entry per bone.`
+- `Rotation must be a unit quaternion (length {norm}).`
+- `Scale components must be non-zero.`
+- `Secondary parent {secondary_parent} must name an existing bone or -1.`
+- `The {label} must be {size} finite numbers.`
+- `The {label} must be {size} numbers.`
 
 [`cdmw/modding/static_mesh_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_analysis.py)
 
@@ -2744,11 +2777,13 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Direct preview requires a conserved Preview Core material graph.`
 - `Effect preview texture archive path is invalid.`
 - `Effect preview texture is not a bounded DDS resource: {archive_path}`
+- `LOD {lod['level']} part '{part['name']}': {count} source UVs are not finite numbers and are drawn at 0.`
 - `Preview Core manifest is not an object.`
 - `Preview Core material graph contains an invalid batch.`
 - `Preview Core material graph contains an invalid layer.`
 - `Preview Core normalization is invalid.`
 - `Preview Core package contains an invalid batch.`
+- `Preview refused: LOD {lod['level']} part '{part['name']}' has a vertex {channel[:-1]} that is not a finite number, so its geometry was not read correctly.`
 - `preview manifest is not an object`
 
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
@@ -2898,10 +2933,12 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
-- `Keep imported weights needs the selected template's unique matching skeleton.`
 - `Skinning choices must identify each imported part uniquely.`
 - `Template part restrictions cannot select a body region.`
 - `The selected template donor parts are invalid.`
+- `The selected template has no unique matching skeleton.`
+- `The selected template's skeleton is not a complete fixed-layout PAB.`
+- `The skeleton edit cannot be applied to {resolved}: {exc}`
 - `{part.name} has an invalid imported joint.`
 
 [`cdmw/services/mesh_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_translucency.py)
@@ -2923,6 +2960,16 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `Model preview worker request must be a JSON object.`
 - `Model preview worker wrote an invalid result.`
+
+[`cdmw/services/pab_skeleton_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/pab_skeleton_edit_service.py)
+
+- `A skeleton edit recipe must add at least one bone.`
+- `Added bone {number}: core must be 0 or 1.`
+- `Added bone {number}: {key} must be {len(default)} numbers.`
+- `Invalid skeleton edit recipe.`
+- `Segment length must be greater than zero.`
+- `This is not a Skeleton Edit JSON document.`
+- `add_bones must be a list.`
 
 [`cdmw/ui/mesh_editor/actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/actions.py)
 
@@ -2955,6 +3002,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/ui/mesh_editor/saved_work_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_bridge.py)
 
+- `This item package no longer exists, so it cannot be reopened.`
 - `This mod's folder no longer exists, so it cannot be reopened.`
 
 [`cdmw/ui/mesh_editor/shell_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/shell_bridge.py)
@@ -3942,6 +3990,13 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 
 - `PABC record table exceeds file size: count={record_count} stride={PABC_RECORD_STRIDE} size={len(data)}`
 
+[`cdmw/modding/skeleton_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/skeleton_writer.py)
+
+- `A skeleton cannot exceed {PAB_MAX_BONES} bones.`
+- `Bone index {bone} is out of range (0-{len(self.bones) - 1}).`
+- `Bone {index} parent {bone.parent_index} is out of range.`
+- `Document header flags or bone count are out of range.`
+
 [`cdmw/modding/static_mesh_output_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_output_plan.py)
 
 - `Atlas/bake target {runtime_target_name} would contain {vertex_count} vertices; PAC draw sections support at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}.`
@@ -4028,6 +4083,9 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 - `guarded material image is outside the 64 MiB limit`
 - `material luminance image dimensions are outside the limit`
 - `material luminance image is outside the 64 MiB limit`
+- `material synthesis exceeded the 768 MiB aggregate limit`
+- `material synthesis would exceed the 768 MiB aggregate limit`
+- `{encode_channel} encoding would exceed the 768 MiB aggregate limit`
 
 [`cdmw/services/mesh_rust_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_document.py)
 
@@ -4393,9 +4451,9 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 
 - `Cannot transfer displacement from an empty source mesh.`
 
-[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
+[`cdmw/modding/mesh_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_importer.py)
 
-- `Part '{name}': split vertex {source_index} has no matching source normal, and its corners differ by more than 30 degrees, a hard edge the game mesh cannot hold. Shade it smooth in Blender, or use topology replacement.`
+- `OBJ split vertex {source_index} has no matching source normal; use topology replacement.`
 
 [`cdmw/modding/mesh_native_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_outputs.py)
 
@@ -4621,6 +4679,10 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 - `PABC duplicate table does not match the primary record table`
 - `PAMT target name is duplicated: {name}`
 
+[`cdmw/modding/skeleton_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/skeleton_writer.py)
+
+- `Bone {name} already exists.`
+
 [`cdmw/services/mesh_free_edit_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_free_edit_output.py)
 
 - `Free Edit output already exists: {target}`
@@ -4689,6 +4751,10 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 [`cdmw/services/mesh_service_resident_transaction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_resident_transaction.py)
 
 - `Resident interaction transaction has duplicate or non-finite vertex data.`
+
+[`cdmw/services/pab_skeleton_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/pab_skeleton_edit_service.py)
+
+- `Bone {taken[0]} already exists; choose another prefix.`
 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
@@ -4870,7 +4936,7 @@ La source, la sélection, la révision ou le résultat ne correspond plus à l'o
 
 [`cdmw/modding/mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
 
-- `OBJ sidecar topology changed for part '{name}' (submesh {submesh_index}): expected {expected_vertices} source vertices, got {actual_vertices}. Blender drops vertices that no face uses; adding or deleting geometry needs a replacement import.`
+- `OBJ sidecar topology changed for submesh {submesh_index}: expected {expected_vertices} source vertices, got {actual_vertices}.`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
@@ -5112,6 +5178,15 @@ Les octets, l'empreinte, la signature ou l'identité de la source ne corresponde
 [`cdmw/modding/pac_cloth_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_preview.py)
 
 - `Collision preview inputs need bone hashes; legacy indices need a matching source rig.`
+
+[`cdmw/modding/skeleton_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/skeleton_writer.py)
+
+- `Bone {name} has the same name hash as {bone.name}.`
+- `Bone {name} hashes below {PAB_MAX_BONES}; volume keys would read it as an index.`
+- `Bone {old.name} is bound by name hash outside this skeleton; renaming it would unbind it.`
+- `Bone {old.name} stores a hash that is not the PA checksum of its name.`
+- `Volume key {count} would turn from a name hash into a bone index.`
+- `Volume key {volume.bone_key} would turn from a name hash into a bone index.`
 
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
@@ -5754,7 +5829,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/core/model_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/model_catalogue.py)
 
-- `Downloaded archive does not contain an importable OBJ, DAE, glTF, GLB, or local mesh source.`
+- `Downloaded archive does not contain an importable OBJ, FBX, DAE, glTF, GLB, or local mesh source.`
 - `Model archive member compression ratio is unsafe: {member.filename}`
 - `Model archive needs more free disk space than is available.`
 - `Model download did not create a temporary output file.`
@@ -5995,11 +6070,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `OBJ round-trip changed protected PAC vertex bytes for submesh {submesh_index} vertex {vertex_index} at record bytes {start}:{end}.`
 - `OBJ round-trip changed the PAC file size; protected vertex-byte preservation could not be proven.`
 - `OBJ round-trip could not prove protected PAC vertex-byte preservation for submesh {submesh_index} vertex {vertex_index}: source record is outside the file.`
-
-[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
-
-- `Part '{name}': split vertex {source_index} changes {attr} {key}; use topology replacement.`
-- `Part '{name}': split vertex {source_index} changes {attr}; use topology replacement.`
+- `OBJ split vertex {source_index} changes {attr}; use topology replacement.`
 
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
@@ -6096,6 +6167,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `PAMLOD LOD0 entry rebuild supports at most 65535 vertices per entry.`
 - `PAMLOD topology-changing rebuild is currently supported for LOD0 only.`
 
+[`cdmw/modding/mesh_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_parser.py)
+
+- `PAMLOD %s has no consistent level block table; scanning for its layout`
+- `PAMLOD {filename or '(unnamed)'}: level {lod_i} part {entry_index} indexes vertex {highest} of {e['nv']}.`
+
 [`cdmw/modding/mesh_refit_reference.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_refit_reference.py)
 
 - `The reference body has no surface to fit against.`
@@ -6131,6 +6207,20 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Skeleton transform contains a zero quaternion`
 - `Skeleton transform contains a zero scale`
 - `Skeleton transform matrix is singular`
+
+[`cdmw/modding/skeleton_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/skeleton_writer.py)
+
+- `A PAB serializes one to three volume sets.`
+- `A core bone needs a core parent; no shipped skeleton has otherwise.`
+- `Bone {bone} is {'ambiguous' if matches else 'not in this skeleton'}.`
+- `Bone {index} name is not printable ASCII.`
+- `The bind transform is singular.`
+- `The core-bone flag is 0 or 1.`
+- `The edited skeleton changes the source skeleton; only appended bones can be combined.`
+- `This skeleton has no core-bone flag array.`
+- `Two edits add bone {added.bone.name} with different definitions; give the bones different names in one of them.`
+- `Volume parameters do not match its shape.`
+- `Volume set {len(sets)}: {exc}`
 
 [`cdmw/modding/static_mesh_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_analysis.py)
 
@@ -6449,6 +6539,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Preview Core material layer lost its wrapper owner identity.`
 - `Preview Core visible layer lost its source parameter identity.`
 - `preview manifest {key} does not match`
+- `rust_preview_material_synthesis_budget source=%s parts=%d`
 
 [`cdmw/services/mesh_rust_preview_promotion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_promotion.py)
 
@@ -6652,7 +6743,9 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
 - `Choose a verified character body resolved through this target's snapshot.`
-- `Keep imported weights needs a complete fixed-layout target skeleton.`
+- `The skeleton edit is for {skeleton_edit.path}, but this template binds to {resolved}.`
+- `{error} {absent}: added to {elsewhere}, but this model binds to {rig}. Add the same bones to this variant's skeleton with Add bones… in the Rig row.`
+- `{error} {absent}: not in {rig}. To weight to new bones, add them with Add bones… in the Rig row, then import again.`
 - `{part.name} has no imported weights to preserve; choose template transfer.`
 - `{part.name} has weights without their imported rig identity.`
 
@@ -6673,6 +6766,17 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Model preview worker failed with exit code {returncode}.`
 - `replace`
 - `{source.suffix or 'This file'} does not contain an importable model: {', '.join(sorted(IMPORTABLE_MODEL_EXTENSIONS))}.`
+
+[`cdmw/services/pab_skeleton_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/pab_skeleton_edit_service.py)
+
+- `A chain has 1 to 64 bones.`
+- `Added bone {number} ({edit.name or 'unnamed'}): {exc}`
+- `Added bone {number} has unknown fields: {', '.join(sorted(unknown))}.`
+- `Added bone {number} needs a parent and a name.`
+- `Skeleton Edit JSON is not valid JSON: {exc}`
+- `The chain needs a direction.`
+- `This Skeleton Edit JSON was exported from a different version of the skeleton. Export it again.`
+- `{edit.bone} is part of the source skeleton. Meshes, clips, appearance variations, sockets and Havok files name it, so renaming it would unbind them. Rename only bones added in this edit.`
 
 [`cdmw/services/shader_controls_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/shader_controls_preview.py)
 
@@ -6945,6 +7049,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/ui/shell/model_library_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/model_library_bridge.py)
 
+- `Archive preview failed: {message}`
 - `External Model`
 - `Model library import failed: {message}`
 - `This is a model-library preview. It has not been imported or written into any game archive.`
@@ -7608,4 +7713,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

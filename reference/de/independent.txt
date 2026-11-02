@@ -51,6 +51,10 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 - `Missing virtual mount list`
 - `Test mode is unavailable in the production runtime`
 
+[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
+
+- `The game's resource loader classes were not found`
+
 [`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
 
 - `Imported module unavailable`
@@ -87,9 +91,9 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 
 [`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
 
-- `Combining semantic exports with unannotated mod folders is unsupported; retain the original .cditem contributors.`
+- `Combining semantic exports with unannotated mod folders is unsupported; retain the original .cdmw contributors.`
 - `Review the conflicts or unsupported data before merging.`
-- `Semantic export requires retained .cditem contributors for every payload. Mixed foreign or untyped overlay exports remain unsupported.`
+- `Semantic export requires retained .cdmw contributors for every payload. Mixed foreign or untyped overlay exports remain unsupported.`
 - `Unsupported external package metadata: {path} in {folder}.`
 - `Unsupported metadata in merged output: {path}.`
 - `Unsupported mounted archive folder for independent items: {name}.`
@@ -129,7 +133,6 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 
 [`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
 
-- `This executable build is not supported by the diagnostic runtime.`
 - `Unsupported runtime session status.`
 - `Unsupported session path length.`
 
@@ -153,13 +156,13 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 - `Unsupported launcher`
 - `Unsupported manifest`
 
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
+[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
 
 - `Unsupported PE`
 
-[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
+[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
 
-- `Unsupported executable build`
+- `Unsupported PE`
 
 <a id="errors-independent-format"></a>
 
@@ -224,6 +227,10 @@ Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvolls
 
 - `Truncated manifest`
 - `Truncated path`
+
+[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
+
+- `Invalid DOS header`
 
 [`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
 
@@ -297,6 +304,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Select at least one saved identity.`
 - `Select between one and 128 item packages.`
 - `This profile would change a retained item identity. Existing save identities cannot be renumbered.`
+- `the item cannot be made without the DLC ({error})`
 - `{package.title} ({identity}): an owned asset name is already reserved by {asset_owner(path)}: {path}. The package cannot be installed without changing its identity.`
 - `{package.title}: the installed compiler is different or unrecorded. Use Rebuild selected item to regenerate it while retaining its IDs.`
 
@@ -326,10 +334,11 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Invalid item package title.`
 - `Invalid package resource path.`
 - `Invalid prepared model.`
+- `Invalid prepared skeleton edit path.`
+- `Invalid prepared skeleton edit: {exc}`
 - `Invalid prepared variant binding.`
 - `Invalid prepared variants.`
 - `Portable items must use symbolic identities.`
-- `Select Independent item package and rebuild the plan first.`
 - `Select the existing package explicitly before updating it.`
 
 [`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
@@ -354,6 +363,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `New textures require a verified game texture registry.`
 - `Select at most 128 external mod folders.`
 - `Select at most 128 item packages and 128 mod folders, including disabled entries.`
+- `The game cannot be asked for {unservable[0]} by path, so it cannot be served. Rename the file in its mod or package.`
 
 [`cdmw/services/virtual_loader_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_process.py)
 
@@ -407,6 +417,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Invalid virtual inventory entry.`
 - `Invalid virtual ownership.`
 - `Invalid virtual profile JSON.`
+- `Invalid virtual profile game build.`
 - `Invalid virtual profile inputs.`
 - `Invalid virtual profile path.`
 - `Invalid virtual recovery targets.`
@@ -467,6 +478,13 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Invalid source guard`
 - `Map targets must be archives or game metadata`
 
+[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
+
+- `Cannot allocate a served path`
+- `Cannot open a resource loader slot`
+- `Invalid served resource count`
+- `Invalid served resource path`
+
 [`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
 
 - `Cannot claim Steam session`
@@ -477,6 +495,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Cannot pin snapshot file`
 - `Cannot protect import slot`
 - `Cannot retain runtime lease`
+- `Cannot size a prepared item file`
 - `Invalid import descriptor`
 - `Invalid import directory`
 - `Invalid import name`
@@ -666,6 +685,10 @@ Das Ziel existiert bereits oder kollidiert mit einem anderen Paket oder Vorgang.
 [`cdmw/services/virtual_save_experiment_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_save_experiment_protocol.py)
 
 - `Selected save-member paths contain duplicates or case aliases.`
+
+[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
+
+- `Invalid or duplicate resource path`
 
 <a id="errors-independent-stale"></a>
 
@@ -930,6 +953,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/services/independent_item_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_compatibility.py)
 
 - `A semantic export contributor changed during compilation.`
+- `Another mod changes shipped bones of this skeleton ({exc}); disable the other mod to load this item.`
 - `Archive folder changed: {name}. Scan again.`
 - `Archive resource escapes its mod folder: {label}.`
 - `Archive resource escapes its mod folder: {name}.`
@@ -943,11 +967,15 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `{', '.join(external.labels((path,)))}: an owned asset is already supplied by another mod: {path}.`
 - `{labels}: {paths[0]}: ItemInfo directory key {number} differs from record key {record_key}.`
 - `{labels}: {paths[0]}: record {number} has no complete ItemInfo key.`
-- `{package.title}: incompatible game dependency {path}. Use the matching game version or an updated package.`
+- `{package.title} was made on a game with DLC content this game does not have ({names}). Install that DLC to use this item.`
 - `{package.title}: the texture journal differs from its witnessed original and replacement.`
 - `{package.title}; {', '.join(external.labels(paths))}; {body}: owned record {int.from_bytes(key, 'little')} is also supplied by another mod.`
 - `{path}: semantic export recipes disagree on their original baseline.`
 - `{relative} changed during comparison. Scan again.`
+
+[`cdmw/services/independent_item_dlc.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_dlc.py)
+
+- `The plan read no shipped game files.`
 
 [`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
 
@@ -968,7 +996,8 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `This item is not installed.`
 - `This saved identity no longer exists. Refresh the list.`
 - `Unknown item deployment target.`
-- `{package.title}: incompatible game dependency {path}. Use the matching game version or an updated package.`
+- `{package.title} was made on a game with DLC content this game does not have ({names}). Install that DLC to use this item.`
+- `{package.title} was made on a game without the DLC content this game has ({names}), which changes what it adds: {shown}. Update the package with Create New Item on this game to use it here.`
 - `{package.title}: remove the installed contribution before using this item in a virtual profile. Its identity will be retained.`
 
 [`cdmw/services/independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
@@ -990,8 +1019,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 [`cdmw/services/independent_item_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_package.py)
 
+- `CDMW packages use the .cdmw extension.`
+- `Choose Item package · .cdmw and rebuild the plan first.`
 - `Independent item changes an existing {name} record.`
-- `Independent item packages use the .cditem extension.`
+- `Independent item changes shipped bones of {path}: {exc}`
 - `Independent packages may borrow only shipped game resources. Rebuild against the clean game baseline.`
 - `Independent packages support adding shop stock, not replacing existing stock.`
 - `The clean game catalogue changed during snapshot validation.`
@@ -1003,6 +1034,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `The package resource inventory does not match its contents.`
 - `The shipped item tables contain custom items. Restore a clean game baseline before using independent packages.`
 - `The staged package failed final identity and content readback.`
+- `{package.title}: only Create New Item packages can be rebuilt ({extra}).`
 
 [`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
 
@@ -1046,10 +1078,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 [`cdmw/services/virtual_loader_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_runtime.py)
 
-- `A file with the runtime name is not owned by this setup. It will not be overwritten.`
 - `A prepared virtual file changed: {relative}. Apply changes again.`
 - `Apply changes again to rebuild this profile with the current compiler. Existing item IDs will be retained.`
 - `Build the CDMW virtual runtime before preparing its setup.`
+- `Choose the installed Crimson Desert game folder.`
 - `Close Crimson Desert before changing its runtime setup.`
 - `Close Crimson Desert before removing its runtime.`
 - `Close Crimson Desert before starting a virtual session.`
@@ -1062,6 +1094,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `The retained session host changed outside CDMW.`
 - `The runtime setup changed after review.`
 - `The virtual profile changed before launch. Review it again.`
+- `{target(root, RUNTIME_PATH)} was not installed by CDMW, so it is left alone. Remove or rename it, then choose Apply changes again.`
 
 [`cdmw/services/virtual_loader_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_save_evidence.py)
 
@@ -1139,6 +1172,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Input read failed`
 
+[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
+
+- `Served path is not valid Unicode`
+
 [`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
 
 - `Import slot changed or protection restore failed`
@@ -1150,4 +1187,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Runtime readiness failed; no verified Steam game acknowledged this session`
 - `Session pipe failed`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

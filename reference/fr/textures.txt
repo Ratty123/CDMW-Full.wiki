@@ -487,6 +487,10 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Preview helper produced an invalid PNG: {staged_png}`
 - `Preview helper produced an invalid report sidecar: {staged_sidecar}`
 
+[`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
+
+- `Not a Texture Editor project: {resolved.name}`
+
 [`cdmw/core/texture_legacy_compat.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_legacy_compat.py)
 
 - `DDS source path is required`
@@ -991,6 +995,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `sRGB normal maps are usually suspicious.`
 - `sRGB/linear usage changed between original and rebuilt DDS.`
 
+[`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
+
+- `Texture Editor project has an unreadable version: {data.get('version')}`
+- `{resolved.name} was saved by a newer version of the Texture Editor (project version {project_version}; this build reads up to {_PROJECT_VERSION}).`
+
 [`cdmw/core/texture_legacy_compat.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_legacy_compat.py)
 
 - `{argument_name} is obsolete and ignored; CDMW now uses the bundled native texture backend.`
@@ -1183,4 +1192,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `ignore`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

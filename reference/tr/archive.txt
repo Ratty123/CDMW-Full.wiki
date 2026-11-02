@@ -79,7 +79,8 @@ Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip
 
 - `Missing PAZ file: {entry.paz_file}`
 - `Partial DDS header is missing or invalid.`
-- `Prepared archive source is unavailable for {entry.path}: {path}`
+- `Prepared archive source is unavailable for {entry.path}: {path} (path length: {len(str(path))}; read failed: {exc})`
+- `Prepared archive source is unavailable for {entry.path}: {path} (path length: {len(str(path))}; stat failed: {exc})`
 
 [`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
 
@@ -183,6 +184,10 @@ Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip
 - `Staged package manifest is missing beneath: {resolved}`
 - `Target rig comparison was unavailable: {exc}`
 - `Validated weapon placement could not be produced because source or target prefab metadata is missing.`
+
+[`cdmw/ui/archive_browser/action_chart_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_editor_dialog.py)
+
+- `These names are not in the game's archives or in this chart: {detail} A clip or file that does not exist cannot play, and a socket or part the character does not have does nothing. Apply anyway?`
 
 [`cdmw/ui/archive_browser/appearance_swap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_swap.py)
 
@@ -589,6 +594,10 @@ Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullan�
 - `Cache compression mode is not supported.`
 - `unsupported old format`
 
+[`cdmw/core/archive_shader_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_shader_preview.py)
+
+- `PASC version {version} is not supported (version 8 is)`
+
 [`cdmw/domain/archives/catalogue_wire.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_wire.py)
 
 - `Unsupported archive contract value: {type(value).__name__}`
@@ -632,6 +641,10 @@ Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullan�
 [`cdmw/services/replace_from_archive_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/replace_from_archive_service.py)
 
 - `No target material-sidecar path was resolved; source materials cannot be mapped safely.`
+
+[`cdmw/ui/archive_browser/asset_family_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/asset_family_panel.py)
+
+- `{phase} · {state.scanned}/{state.total} · Skipped: {state.skipped} · Unreadable: {state.unreadable} · Unsupported banks: {state.unsupported_banks}`
 
 [`native/cdmw_archive_accelerator/src/main.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_accelerator/src/main.cpp)
 
@@ -737,7 +750,13 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 [`cdmw/core/archive_audio.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_audio.py)
 
 - `Bundled vgmstream decoder is not available in this build.`
+- `This voice line is chosen by name while the game runs, and the game tells Wwise which codec to decode it with (Wwise Vorbis), so converted audio would not play. Use a .wem made with your own Wwise install.`
 - `vgmstream-cli could not decode this Wwise stream.`
+- `{bank.path}: {undecoded} object(s) this reader does not decode hold media id {source_id}; refusing to change that media.`
+
+[`cdmw/core/archive_dlc_metadata_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_dlc_metadata_preview.py)
+
+- `The gimmick cache header is truncated.`
 
 [`cdmw/core/archive_entry_addition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_addition.py)
 
@@ -787,7 +806,7 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 - `No archive payloads were provided for mesh mod-ready loose export.`
 - `No archive payloads were provided for mod-ready loose export.`
 - `VERIFY LOOSE MOD TARGET: package metadata expects payloads under {files_root or 'files'}/, but found {PurePosixPath(*relative_parts_for_layout).as_posix()}.`
-- `VERIFY LOOSE MOD TARGET: package metadata is game-relative but payloads are under files/. Pick the CDUMM/files-wrapper profile if the manager expects files/.`
+- `VERIFY LOOSE MOD TARGET: package metadata is game-relative but payloads are under files/. DMM reads payloads from the game-relative folders, not from files/.`
 
 [`cdmw/core/archive_media_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_media_preview.py)
 
@@ -825,6 +844,8 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 
 [`cdmw/core/archive_preview_result_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_result_builder.py)
 
+- `The action chart could not be decoded: {exc}`
+- `The reflection object could not be decoded: {exc}`
 - `This archive DDS is stored as truncated type 1 data. The image shown here is a padded best-effort preview and may be corrupted, noisy, or incomplete.`
 
 [`cdmw/core/archive_preview_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_support.py)
@@ -846,6 +867,10 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 - `Compressed cache requires lz4, but python-lz4 is not available.`
 - `Native full archive scan failed; using Python parser: {exc}`
 
+[`cdmw/core/archive_shader_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_shader_preview.py)
+
+- `PASC header size or payload offset does not match the entry`
+
 [`cdmw/core/archive_sidecar_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_sidecar_cache.py)
 
 - `Texture sidecar cache metadata could not be read; falling back to the full cache payload: {exc}`
@@ -854,9 +879,25 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 
 - `- Payload: {int(seqmt_metadata.get('decoded_frame_count') or 0)} frame record(s), {int(seqmt_metadata.get('frame_record_size') or 0)} byte(s) each, {'complete' if payload_complete else 'truncated'}`
 
+[`cdmw/core/archive_wwise_bank_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_edit.py)
+
+- `HIRC object {node.object_id} (type {node.kind}) is not decoded and may refer to media {source_id}; refusing to change that media.`
+- `Object {edit.object_id} did not decode exactly; refusing to edit it.`
+- `Object {object_id} has no decoded property bundle; refusing to change it.`
+- `Object {old.object_id} decodes differently after the change; nothing was written.`
+- `Object {old.object_id} decodes differently after the edit; nothing was written.`
+- `The original or replacement media header cannot be read to size its stream prefix.`
+
 [`cdmw/core/archive_wwise_bank_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_preview.py)
 
 - `Sound {selected_index} could not be decoded: {error}`
+
+[`cdmw/core/archive_wwise_bank_variations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_variations.py)
+
+- `Object {object_id} is not a decoded {label}.`
+- `The bank does not start with its header; refusing to rebuild it.`
+- `The bank header is not 40 bytes plus zero padding; refusing to resize it.`
+- `The rebuilt bank does not decode; nothing was written.`
 
 [`cdmw/domain/archives/catalogue_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_operations.py)
 
@@ -878,6 +919,10 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 
 - `{detail} [truncated]`
 
+[`cdmw/services/archive_reference_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_reference_search.py)
+
+- `Reference search received an incomplete archive page.`
+
 [`cdmw/services/archive_verification_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_verification_process.py)
 
 - `Archive verification returned incomplete index witnesses.`
@@ -890,6 +935,15 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 
 - `Replace from Archive produced no writable payloads.`
 - `path is not a safe game-relative payload path`
+
+[`cdmw/ui/archive_browser/action_chart_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_actions.py)
+
+- `Could not read the character action packages: {result}`
+- `Could not read {folder}: {result}`
+
+[`cdmw/ui/archive_browser/action_chart_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_editor_dialog.py)
+
+- `Could not read the clip: {outcome.message}`
 
 [`cdmw/ui/archive_browser/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_composite.py)
 
@@ -942,6 +996,10 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 [`cdmw/ui/archive_browser/mesh_patch_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_patch_flow.py)
 
 - `Material authority report check blocked export because generated package evidence is incomplete: {detail}`
+
+[`cdmw/ui/archive_browser/patch_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/patch_actions.py)
+
+- `This voice line is chosen by name while the game runs, and the game tells Wwise to decode it as Wwise Vorbis, so only the .wem is replaced and it must be a Wwise Vorbis .wem made with your own Wwise install.`
 
 [`cdmw/ui/archive_browser/preview_result.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_result.py)
 
@@ -1217,6 +1275,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `PAMT extension table has invalid bounds or terminators.`
 - `{pamt_path.name} has an invalid extension index {extension_index}.`
 
+[`cdmw/core/archive_impostor_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_impostor_preview.py)
+
+- `not a {IMPOSTOR_SIZE}-byte IMP descriptor`
+
 [`cdmw/core/archive_index_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_index_cache.py)
 
 - `Archive path lookup cache rows are invalid.`
@@ -1281,6 +1343,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `Texture sidecar cache metadata is invalid.`
 - `invalid old cache rows`
 
+[`cdmw/core/archive_shader_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_shader_preview.py)
+
+- `not a PASC shader cache entry`
+
 [`cdmw/core/archive_sidecar_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_sidecar_cache.py)
 
 - `Texture sidecar cache entry references are invalid.`
@@ -1289,6 +1355,50 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/core/archive_structured_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_structured_preview.py)
 
 - `- 0x{int(row.get('offset') or 0)} {row.get('constraint_type') or 'constraint_candidate'}: {context}; expr={row.get('expression') or ''}{sequence_text}{gap_text}{scalar_text}{match_text} (field={row.get('field_confidence') or 'unknown'}, record={row.get('record_confidence') or 'unknown'}, solver={row.get('solver_status') or 'blocked'})`
+
+[`cdmw/core/archive_ui_resource_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_ui_resource_preview.py)
+
+- `not a RIFF ACON animated cursor`
+- `not a TrueType or OpenType font`
+- `{normalized or 'this file'} is not a font or animated cursor`
+
+[`cdmw/core/archive_wwise_bank_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_edit.py)
+
+- `A playlist weight cannot be negative.`
+- `A property bundle stores the same id twice; refusing to rebuild it.`
+- `A range needs a (min, max) pair, not {change.value}.`
+- `An object cannot store more than 255 properties.`
+- `Bank version {graph.version} is not version {SUPPORTED_BANK_VERSION}; refusing to edit it.`
+- `Change target {change.target} is not a property or range name.`
+- `Effect {node.object_id} loads media {source_id} as plugin data, not as a sound; refusing to change it.`
+- `Media {source_id} is both held in memory and prefetched or streamed in this bank; no shipped bank does that, so it is refused.`
+- `Object {node.object_id} does not store its ranges right after its properties.`
+- `Object {node.object_id} has no randomizer range for {name}.`
+- `Object {node.object_id} has no randomizer ranges.`
+- `Playlist entry {rest} is not an object id.`
+- `Range minimum {low} is above its maximum {high}.`
+- `Range {rest} is not an editable property bound.`
+- `The bank embeds only a prefix of media {source_id} but holds it in memory; refusing.`
+- `The bank has bytes after its last chunk; refusing to rebuild it.`
+- `The bank has more than one media table; refusing to rebuild it.`
+- `The bank's HIRC objects do not frame completely; refusing to edit it.`
+- `The embedded prefix of media {source_id} is not a prefix of the original file.`
+- `The media table size is not a whole number of records.`
+- `The media's length is unknown, so its stream prefix cannot be scaled.`
+- `The replacement is not a RIFF/WAVE Wwise media file.`
+- `{value} is not a finite number.`
+- `{value} must be a whole number.`
+
+[`cdmw/core/archive_wwise_bank_variations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_variations.py)
+
+- `A playlist weight cannot be negative.`
+- `A sound must come before the container that lists it.`
+- `Sound {sound.object_id} is also named by object {others[0]}; refusing to remove it.`
+- `Sound {sound.object_id} is not a child of container {container.object_id}.`
+- `Sound {template_sound_id} is not a child of container {container_id}.`
+- `The bank has bytes after its last chunk; refusing to rebuild it.`
+- `The bank has {len(matches)} HIRC objects with id {object_id}; expected one {label}.`
+- `The bank's chunk list is not the shipped shape; refusing to rebuild it.`
 
 [`cdmw/domain/archives/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue.py)
 
@@ -1412,6 +1522,13 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `Archive cleanup requires explicit confirmation.`
 - `Archive mount table is unexpectedly large.`
 
+[`cdmw/services/archive_reference_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_reference_search.py)
+
+- `Reference search received a mismatched archive lookup.`
+- `Reference search received a mismatched archive page.`
+- `Reference search received a mismatched archive search batch.`
+- `Reference search received an unexpected archive response.`
+
 [`cdmw/services/archive_verification_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_verification_process.py)
 
 - `Cannot control archive verification: {control_errors[0]}`
@@ -1437,6 +1554,18 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `The selected source did not contain recoverable mesh parts.`
 - `The selected source mesh could not be read: {exc}`
 - `{action.role} has an invalid target path: {exc}`
+
+[`cdmw/ui/archive_browser/action_chart_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_actions.py)
+
+- `Cannot edit {prepared.path}: {exc}`
+
+[`cdmw/ui/archive_browser/action_chart_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_editor_dialog.py)
+
+- `The edit was refused: {outcome.message}`
+
+[`cdmw/ui/archive_browser/action_chart_link_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_link_dialog.py)
+
+- `A clip path must be plain ASCII text of at most {MAX_STRING_BYTES} characters.`
 
 [`cdmw/ui/archive_browser/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_composite.py)
 
@@ -1501,6 +1630,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 - `Parent export root is required.`
 
+[`cdmw/ui/archive_browser/pab_json_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/pab_json_actions.py)
+
+- `Wrote Skeleton Edit JSON: {exported} Add new child bones under add_bones, then use Import Skeleton Edit JSON. Existing bones cannot be renamed, removed or reordered.`
+
 [`cdmw/ui/archive_browser/pac_xml_editor_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/pac_xml_editor_composition.py)
 
 - `{detail} The XML structure is valid, but these runtime relationships cannot be proven. Continue to mod-package export?`
@@ -1540,6 +1673,11 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/ui/archive_browser/remote_related_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_related_export.py)
 
 - `Archive worker returned an invalid related-set lookup.`
+
+[`cdmw/ui/archive_browser/sound_bank_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/sound_bank_editor.py)
+
+- `A new value is not a number: {error}`
+- `A range needs two numbers, minimum then maximum.`
 
 [`cdmw/ui/archive_browser/source_mix_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_mix_actions.py)
 
@@ -2029,6 +2167,10 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `Static replacement changed the parsed output submesh count after mapped or empty draw sections were rebuilt. This is expected when replacing a mesh with a different part layout; review the static mapping summary if parts are missing.`
 
+[`cdmw/core/archive_wwise_bank_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_edit.py)
+
+- `Object {node.object_id} stores no {change.target}; nothing to remove.`
+
 [`cdmw/domain/archives/content_capabilities.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/content_capabilities.py)
 
 - `No usable extension rows were found in the manifest at {path}.`
@@ -2222,6 +2364,10 @@ Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip a
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
 
 - `A reusable character package must preserve exact virtual paths. Run the export again and choose Overwrite Existing or Clear Root.`
+
+[`cdmw/ui/archive_browser/pab_bone_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/pab_bone_editor_dialog.py)
+
+- `Bone {clash} already exists; choose another prefix.`
 
 [`native/cdmw_archive_accelerator/src/main.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_accelerator/src/main.cpp)
 
@@ -2455,7 +2601,6 @@ Baytlar, özet, imza veya kaynak kimliği beklenen giriş ya da çıktıyla eşl
 
 [`cdmw/ui/archive_browser/patch_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/patch_actions.py)
 
-- `A backup of the touched archive files will be created before anything is written.`
 - `{backup_dir} does not contain a backup_manifest.json file.`
 
 <a id="errors-archive-configuration"></a>
@@ -2522,9 +2667,17 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 
 - `Could not write active file authority audit: {exc}`
 
+[`cdmw/core/archive_wwise_bank_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_edit.py)
+
+- `Object {node.object_id} plays media {source_id} through plugin 0x{source.plugin_id}, not a codec this writer can retarget.`
+
 [`cdmw/domain/archives/mutation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/mutation.py)
 
 - `A meta file write needs a relative path inside the package root.`
+
+[`cdmw/ui/archive_browser/action_chart_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_editor_dialog.py)
+
+- `The export failed, and your edits are kept: {outcome.message}`
 
 [`cdmw/ui/archive_browser/binary_sidecar_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/binary_sidecar_actions.py)
 
@@ -2537,6 +2690,10 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
 - `Archive export failed: {message}`
+
+[`cdmw/ui/archive_browser/game_table_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/game_table_actions.py)
+
+- `Name the mod before writing it.`
 
 [`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
 
@@ -2621,6 +2778,17 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/core/archive_audio.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_audio.py)
 
 - `Archive audio patching currently supports .wav and .wem targets only, not {entry.extension}.`
+- `No loose {source_id}.wem is in the archive listing.`
+- `This voice line is chosen by name while the game runs and keeps the codec the game asks for; the replacement .wem uses a different codec. Encode it as Wwise Vorbis.`
+- `{entry.path} does not embed media {source_id}.`
+
+[`cdmw/core/archive_dlc_metadata_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_dlc_metadata_preview.py)
+
+- `No DLC metadata inspector for {normalized or 'this file'}.`
+- `The DLC id is not ASCII text.`
+- `The DLC id length does not match the file size.`
+- `The file ends inside a 32-bit field.`
+- `The key count does not match the file size.`
 
 [`cdmw/core/archive_entry_addition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_addition.py)
 
@@ -2760,6 +2928,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/core/archive_preview_result_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_result_builder.py)
 
 - `Model preview fallback`
+- `The colour atlas could not be shown: {exc}`
+- `The file could not be read as a font or cursor: {exc}`
+- `The impostor descriptor could not be read: {exc}`
+- `The shader container could not be read: {exc}`
 - `Visual PAT preview failed to recover geometry: {exc}`
 - `Visual model preview failed to recover geometry: {exc}`
 - `Visual preview is not available for this model format yet.`
@@ -2783,6 +2955,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Source index inventory does not match its resident catalogue. Refresh the archives.`
 - `Source index no longer matches its resident catalogue: {pamt}. Refresh the archives.`
 
+[`cdmw/core/archive_reverse_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_reverse_references.py)
+
+- `replace`
+
 [`cdmw/core/archive_scan_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_scan_cache.py)
 
 - `Archive cache check failed; will rescan instead: {exc}`
@@ -2801,6 +2977,21 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `{cache_label.capitalize()} could not be loaded; will try another cache or rescan: {exc}`
 - `{cache_label.capitalize()} could not be read; will try another cache or rescan: {exc}`
 
+[`cdmw/core/archive_shader_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_shader_preview.py)
+
+- `DXBC declares {total_size} bytes but {len(container)} are present`
+- `PSV0 resource record of {bind_size} bytes`
+- `chunk {index} runs past the container`
+- `chunk {index} starts outside the container`
+- `implausible DXBC chunk count {count}`
+- `implausible root signature counts`
+- `no DXBC container`
+- `read past end at 0x{offset}`
+- `replace`
+- `root signature container has no RTS0 chunk`
+- `root signature runs past its chunk: {exc}`
+- `unknown root signature version {version}`
+
 [`cdmw/core/archive_sidecar_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_sidecar_cache.py)
 
 - `Texture sidecar cache check failed; rebuilding it now: {exc}`
@@ -2816,10 +3007,85 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `Detected PAR animation data. Visual animation preview is not available yet.`
 - `Detected PAR effect or emitter data. Real effect playback is not available yet.`
-- `Detected PAR model data. Visual model preview is not available yet.`
 - `ignore`
 
+[`cdmw/core/archive_ui_resource_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_ui_resource_preview.py)
+
+- `animated cursor has no frames`
+- `chunk {tag} runs past its list`
+- `font table runs past the file at 0x{offset}`
+- `implausible cmap group`
+- `replace`
+- `table {tag} runs past the file`
+
 [`cdmw/core/archive_wwise_bank.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank.py)
+
+- `Embedded media {media.source_id} is not inside the bank's DATA chunk.`
+- `replace`
+
+[`cdmw/core/archive_wwise_bank_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_edit.py)
+
+- `Edit target {edit.target} is not recognised.`
+- `Embedded media {item.source_id} does not read back intact; nothing was written.`
+- `Embedded media {item.source_id} runs past the DATA chunk.`
+- `Media {source.source_id} is prefetched or streamed; its original file is needed to size the new prefix.`
+- `No shipped object of type {node.kind} stores {change.target}, so it is not added to object {node.object_id}.`
+- `Object {node.object_id} does not store {rest}; adding a property changes the object's size.`
+- `Object {node.object_id} has no fixed-size value named {rest}.`
+- `Object {node.object_id} has no playlist entry {child}.`
+- `Object {old.object_id} changed although it was not edited; nothing was written.`
+- `Object {old.object_id} does not read back its properties; nothing was written.`
+- `Property {name} is not one with a measured, fixed type.`
+- `Property {rest} is not one with a measured, fixed type.`
+- `Replacement media format 0x{tag} is not one this game's banks play (Wwise Vorbis, Wwise ADPCM or PCM).`
+- `The bank does not embed media {source_id}.`
+- `The bank embeds media {source_id}; replace the embedded copy instead.`
+- `The bank embeds no media.`
+- `The bank embeds only a stream prefix of media {source_id}; its original file is needed to cut a new one.`
+- `The bank has no HIRC object {edit.object_id}.`
+- `The bank has no HIRC object {object_id}.`
+- `The bank has {len(matches)} HIRC objects with id {edit.object_id}; the edit is ambiguous.`
+- `The bank has {len(matches)} HIRC objects with id {object_id}; the change is ambiguous.`
+- `The bank's stream prefix of {original_size} bytes does not end on a packet boundary of the original media.`
+- `The bank's stream prefix of {original_size} bytes does not fit the original media.`
+- `The edited bank no longer frames like the original; nothing was written.`
+- `The rebuilt bank does not frame like the original; nothing was written.`
+- `The rebuilt media table lists different sounds; nothing was written.`
+- `The replacement media has no data chunk.`
+- `{value} does not fit a 32-bit float.`
+- `{value} does not fit this field: {error}`
+
+[`cdmw/core/archive_wwise_bank_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_plan.py)
+
+- `Adding a variation needs a media builder.`
+- `Sound {request.template_sound_id} is not in this bank.`
+- `The media sound {request.template_sound_id} plays is not available.`
+
+[`cdmw/core/archive_wwise_bank_variations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_bank_variations.py)
+
+- `Container {container.object_id} does not store its playlist right after its children.`
+- `Container {container.object_id} lists sound {sound.object_id} more than once.`
+- `Container {container.object_id} would be left without sounds.`
+- `Embedded media {item.source_id} runs past the DATA chunk.`
+- `No unused id could be made for {name}.`
+- `Sound {template_sound_id} does not play media through a codec; pick another sibling.`
+- `The added sound does not read back; nothing was written.`
+- `The bank already embeds media {variation.media[0]}.`
+- `The container does not list the added sound; nothing was written.`
+- `The new {label} id {value} is already used in this bank.`
+- `The rebuilt bank lists different objects; nothing was written.`
+
+[`cdmw/core/archive_wwise_hirc.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_hirc.py)
+
+- `action type 0x{node.action_type} is not modelled`
+- `body ended at {reader.pos}, {node.end - reader.pos} bytes before the declared end`
+- `list of {value} items of {item_size} bytes passes the object end`
+- `music playlist item count does not match its tree`
+- `music playlist nests deeper than 64 levels`
+- `read of {size} bytes at {start} passes the object end {self.end}`
+- `variable-size integer longer than five bytes`
+
+[`cdmw/core/archive_wwise_stream.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_stream.py)
 
 - `replace`
 
@@ -2971,6 +3237,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `The cleaned archive list differs from the reviewed change.`
 - `The original archive list was not restored.`
 
+[`cdmw/services/archive_reference_search.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_reference_search.py)
+
+- `Reference search preparation omitted a requested file.`
+
 [`cdmw/services/archive_verification_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_verification_process.py)
 
 - `Archive catalogue changed before verification. Refresh the archives.`
@@ -3038,6 +3308,12 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `{action.role} has no source archive entry.`
 - `{action.role} has no target archive entry.`
 - `{role} companion {source_entry.basename} has no resolved target path and was skipped.`
+
+[`cdmw/ui/archive_browser/action_chart_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_actions.py)
+
+- `Could not open {chart_path}: {result}`
+- `The export has no destination.`
+- `{chart_path} is not in the game archives.`
 
 [`cdmw/ui/archive_browser/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_composite.py)
 
@@ -3153,6 +3429,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `ArchiveBrowserTreeView owns its archive models.`
 - `Remote archive model does not provide the browser model contract.`
 
+[`cdmw/ui/archive_browser/pab_bone_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/pab_bone_editor_dialog.py)
+
+- `Could not save the draft: {exc}`
+- `Fix the error above to see it.`
+
 [`cdmw/ui/archive_browser/pac_xml_editor_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/pac_xml_editor_composition.py)
 
 - `{unresolved_count} referenced asset path(s) are unresolved in the current archive indexes.`
@@ -3218,10 +3499,19 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `Warning: archive folder filters could not be loaded from the worker: {detail}`
 
+[`cdmw/ui/archive_browser/scan_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/scan_lifecycle.py)
+
+- `Could not save the folder exclusion: {exc}`
+
 [`cdmw/ui/archive_browser/sidecar_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/sidecar_index.py)
 
 - `ERROR: {error_text}`
 - `Texture sidecar indexing failed: {message}`
+
+[`cdmw/ui/archive_browser/sound_bank_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/sound_bank_editor.py)
+
+- `Enter one number for the property.`
+- `{item.target} of object {item.object_id} takes a whole number.`
 
 [`cdmw/ui/archive_browser/source_mix_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_mix_actions.py)
 
@@ -3460,6 +3750,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Archive session is not open or has expired.`
 - `Could not register the archive session.`
 
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveTextSearchService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveTextSearchService.cs)
+
+- `Byte search does not take a regular expression.{detail}`
+
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ExportPathPolicy.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ExportPathPolicy.cs)
 
 - `Archive path contains a NUL character.`
@@ -3492,4 +3786,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

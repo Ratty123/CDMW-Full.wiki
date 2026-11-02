@@ -243,6 +243,10 @@ The settings, document schema or protocol does not match what this build expects
 - `Language schema_version must be an integer.`
 - `Unsupported language schema_version: {schema_version}.`
 
+[`cdmw/services/settings_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/settings_service.py)
+
+- `Settings could not be saved.`
+
 [`cdmw/ui/localization_catalogs_v2.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/localization_catalogs_v2.py)
 
 - `Built-in UI language {code} must use schema_version 2.`
@@ -353,4 +357,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `pre_e_interaction_failed`
 - `window_capture_failed`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

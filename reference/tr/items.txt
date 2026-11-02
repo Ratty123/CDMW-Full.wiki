@@ -355,6 +355,10 @@ Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullan�
 - `Unsupported archive compression type {detail} for {detail}`
 - `Unsupported archive encryption type for {detail}`
 
+[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
+
+- `Unsupported bone offset table: {detail}.`
+
 [`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
 
 - `nested Texture elements are unsupported`
@@ -466,6 +470,11 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 - `is truncated.`
 - `short read from {detail}`
 
+[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
+
+- `a malformed attribute`
+- `not UTF-8`
+
 [`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
 
 - `the change set has trailing bytes`
@@ -490,6 +499,7 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 [`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
 
 - `'ascii' codec can't decode a PAPGT name`
+- `Compact PAPGT directory table is truncated`
 - `a PAPGT header holds the directory count in one byte`
 - `a PAPGT header is twelve bytes`
 
@@ -638,6 +648,7 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `An English display name is required; other languages default to it.`
 - `Animated glow cannot share a part with translucency.`
 - `Animated glow requires Plain PBR materials for imported models.`
+- `DMM can only add stock lines, so a Swap placement cannot be sent to DMM or written as a DMM mod folder. Choose Add to shop for an item that goes to DMM.`
 - `Drop defaults and separate socket overrides cannot both own the same field.`
 - `Enchant level {edit.level} is negative.`
 - `Invalid layer name or visibility.`
@@ -708,7 +719,8 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 [`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
 
-- `DMM field JSON cannot be read as ordinary mod files. For a CDMW export, import cdmw-source/cdmw-semantic.cditem instead.`
+- `CDMW cannot find its record of the items in {folder.name}. Its files were changed after export, or it was exported on another computer. Export the new item to a new mod instead.`
+- `DMM field JSON cannot be read as ordinary mod files. For a CDMW export, import cdmw-source/cdmw-semantic.cdmw instead.`
 - `Invalid or oversized field JSON manifest.`
 - `This semantic export retains required package intent. Import it through CDMW or select it in Merge; it cannot be used as an ordinary mod folder or a New Item base.`
 
@@ -722,6 +734,9 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
 - `A socket unlock material is not an item in the active tables.`
+- `Cannot add the model's bones to {path}: {exc}`
+- `Cannot add the model's bones to {path}: {exc} {labels} were weighted to different versions of these bones. Select each variant so its model is weighted to the current bones, then build the plan again.`
+- `Cannot carry the template's bone offsets: {exc}`
 - `Cannot copy prefab {item.path}: {exc}`
 - `Cannot prepare equipment visibility rules: {exc}`
 - `enchant level {level} for {what} is negative`
@@ -804,6 +819,7 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `Cannot copy prefab {part.prefab_path}: {exc}`
 - `Dye authoring requires a complete model material file.`
 - `No collision-free identity is available for the selected variant.`
+- `The import's skin palette differs from the selected variant's target rig and the bones the item adds to it.`
 - `The import's skin palette differs from the selected variant's target rig.`
 - `The rigid target requires its single attachment slot; this import changes the skin binding.`
 - `The selected variant is not an exact prefab/model binding of this item.`
@@ -817,6 +833,13 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 - `Select an exact variant binding from this template.`
 
+[`cdmw/ui/new_item/draft_file.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/draft_file.py)
+
+- `The draft cannot be opened by this version of CDMW: {exc}`
+- `The draft holds a number that is not finite.`
+- `The draft holds a value that cannot be saved: {type(value).__name__}.`
+- `This is not a Create New Item draft.`
+
 [`cdmw/ui/new_item/dye_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/dye_preview.py)
 
 - `Dye-material preview requires the resident Preview Core.`
@@ -825,6 +848,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/ui/new_item/effect_workspace_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_workspace_authoring.py)
 
 - `Thumbnail capture failed: the viewport rejected the request.`
+
+[`cdmw/ui/new_item/game_tables_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/game_tables_editor.py)
+
+- `This row exists only in the DLC copy; a DMM mod cannot change it.`
 
 [`cdmw/ui/new_item/item_behavior_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_behavior_editor.py)
 
@@ -922,6 +949,11 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 - `Invalid PAZ index {detail} for {detail}`
 
+[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
+
+- `expected one BoneOffsetByPrefab section, found`
+- `mismatched end tag`
+
 [`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
 
 - `not a change set`
@@ -957,6 +989,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 
 - `'I' format requires 0 <= number <= 4294967295`
 - `Both table files are required to compose {detail}.`
+
+[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
+
+- `Compact PAPGT string table or trailer has invalid bounds`
 
 [`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
 
@@ -1083,6 +1119,11 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `Material sidecar exceeds the supported size limit.`
 
+[`cdmw/ui/new_item/draft_file.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/draft_file.py)
+
+- `The draft is too large to read.`
+- `The draft is too large to save.`
+
 [`cdmw/ui/new_item/effect_recipe_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_recipe_panel.py)
 
 - `Effect recipe exceeds 2 MB.`
@@ -1192,6 +1233,10 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `The archive list is empty and no package root was given.`
 
+[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
+
+- `an empty section without a closing tag`
+
 [`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
 
 - `PATHC declares more empty headers than an entry can address`
@@ -1268,6 +1313,16 @@ Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip a
 
 - `A mod folder or ZIP already exists for {root.name}. Choose another mod name or add to the existing mod.`
 
+[`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
+
+- `ItemInfo has an inconsistent or duplicate row identity.`
+- `{name} has conflicting base/DLC identities for key {entry.row_id}.`
+- `{name} has duplicate row {entry.row_id}.`
+
+[`cdmw/services/new_item_tables.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_tables.py)
+
+- `{name} has conflicting base/DLC identities for key {entry.row_id}.`
+
 [`cdmw/ui/new_item/item_definition_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_definition_editor.py)
 
 - `Invalid definition value, range or duplicate entry.`
@@ -1284,6 +1339,10 @@ Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip a
 
 - `Duplicate primary keys in an overlay table.`
 - `Overlay conflict in {detail}; overlapping file edits cannot be separated safely.`
+
+[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
+
+- `Compact PAPGT has an invalid or duplicate directory name`
 
 <a id="errors-items-stale"></a>
 
@@ -1440,6 +1499,10 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 - `Translucency settings must name unique selected parts.`
 - `Translucent surface settings must name unique selected parts.`
 
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `{label} uses the finished model from the item package, which already has its translucency, surface and shader settings written in. Import the source model again in step 3 to change them.`
+
 [`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
 
 - `Unsupported New Item presentation protocol.`
@@ -1447,6 +1510,20 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 [`cdmw/services/new_item_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_surface.py)
 
 - `Parts sharing one material need the same surface settings.`
+
+[`cdmw/ui/new_item/continue_launch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/continue_launch.py)
+
+- `The kept settings belong to another template than the package. Remove the package from the list and add it again to continue from the package itself.`
+
+[`cdmw/ui/new_item/draft_file.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/draft_file.py)
+
+- `The draft holds an unsupported setting: {type(value).__name__}.`
+- `The draft names a setting type outside CDMW: {module_name}.`
+- `The draft names an unknown setting type.`
+- `The draft's {kind.__name__} setting is not valid here: {exc}`
+- `This version of CDMW has no setting type {qualname}.`
+- `{kind.__name__} is not a setting type.`
+- `{qualname} is not a setting type.`
 
 [`cdmw/ui/new_item/rust_ui_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/rust_ui_document.py)
 
@@ -1466,6 +1543,10 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 
 - `Direct archive installation is no longer available. Use Install as an overlay or write a mod folder.`
 
+[`cdmw/services/new_item_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_table_edits.py)
+
+- `Game table edits are written to DMM mod folders only. Clear them on the Game tables tab to write an item package.`
+
 [`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
 
 - `cannot write {detail}`
@@ -1478,6 +1559,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 [`cdmw/core/new_item_record.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/new_item_record.py)
 
+- `Unknown or ambiguous static record identity.`
 - `Unproven static record boundary`
 
 [`cdmw/domain/new_item/allocation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/allocation.py)
@@ -1682,6 +1764,10 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `{wrapper.submesh_name}: the import gave it no base colour texture, so its material is left as the Builder wrote it.`
 - `{wrapper.submesh_name}: the template's material glows and your model brought no emissive map, so the glow is off. Choose the parts that glow on the Model step if you want it.`
 
+[`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
+
+- `Incompatible mod base {folder}: {path} uses a different static-table format. Rebuild the affected items for this game version; the folder is preserved.`
+
 [`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
 
 - `Mounted file is not in the current archive catalogue: {path}. Read the archives again.`
@@ -1728,6 +1814,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `{len(unshipped)} of the chosen perks are carried by no shipped item ({', '.join(labels[:4])}{', ...' if len(labels) > 4 else ''}); whether an equipment row may hold them is unproven in game.`
 - `{part.prefab_path} names no mesh to re-path to the imported model`
 - `{path} is added twice`
+- `{path} is shared by every character on that rig. {PAB_APPEND_NOTES[2]} {PAB_APPEND_NOTES[3]}`
 - `{self.template.string_key} has no enhancement rows of its own to clone; the item shares whatever its template lists.`
 - `{self.template.string_key} has no icon file to shape the new one after`
 - `{self.template.string_key} owns no part-prefab records to clone`
@@ -1779,7 +1866,6 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `An item stat has no StatusInfo dependency.`
 - `The extraction reward did not round-trip.`
 - `Unqualified item-use action identity.`
-- `{table} has an unqualified row identity.`
 
 [`cdmw/services/new_item_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shader_controls.py)
 
@@ -1801,6 +1887,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 [`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
 
+- `DLC ItemInfo identity differs from its directory.`
 - `item {item_key} is not in ItemInfo`
 - `no archive entries were given`
 - `the archives have no English localisation table`
@@ -1814,6 +1901,15 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `{wrapper.submesh_name}: surface editing needs the owned {role} texture.`
 - `{wrapper.submesh_name}: surface texture binding is ambiguous.`
+
+[`cdmw/services/new_item_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_table_edits.py)
+
+- `The game archives have no {table} table.`
+
+[`cdmw/services/new_item_tables.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_tables.py)
+
+- `{name} has an unqualified row identity.`
+- `{name} has no source for row {key}.`
 
 [`cdmw/services/new_item_template_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_materials.py)
 
@@ -1857,6 +1953,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Apply the imported placement for {state.appearance.model_path} in step 3.`
 - `{self.model_import.label} is imported but its placement is not applied yet: step 3, Apply the placement.`
 
+[`cdmw/ui/new_item/controller_continue_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_continue_mixin.py)
+
+- `Choose the item's template before continuing it.`
+- `The package is written, but Drafts & Mods could not list it: {type(exc).__name__}: {exc}`
+
 [`cdmw/ui/new_item/controller_model_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_model_mixin.py)
 
 - `Mesh Editor changes could not be used: {message}`
@@ -1871,6 +1972,16 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/ui/new_item/controller_variant_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_variant_mixin.py)
 
 - `This template has no model variant to dye.`
+
+[`cdmw/ui/new_item/draft_file.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/draft_file.py)
+
+- `Only a Create New Item draft can be saved.`
+- `The draft file is damaged.`
+- `The draft holds a damaged table.`
+- `The draft holds an unknown choice for {kind.__name__}.`
+- `The draft holds an unknown value.`
+- `The draft holds damaged binary data.`
+- `The draft is nested too deeply.`
 
 [`cdmw/ui/new_item/dye_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/dye_preview.py)
 
@@ -1895,6 +2006,12 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 [`cdmw/ui/new_item/effect_workspace_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_workspace_authoring.py)
 
 - `Thumbnail capture failed: {message}`
+
+[`cdmw/ui/new_item/game_tables_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/game_tables_editor.py)
+
+- `0 or 1`
+- `{int(rule.minimum)} to {int(rule.maximum)}`
+- `{rule.minimum} to {rule.maximum}`
 
 [`cdmw/ui/new_item/item_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview.py)
 
@@ -1990,6 +2107,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `No deferred page {index}`
 - `The archive mutation service is not available in this window.`
 - `The archives could not be read for a new item. {message}`
+- `{launch.title} could not be continued: {exc}`
 
 [`cdmw/ui/new_item/template_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_cache.py)
 
@@ -2023,6 +2141,22 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `encrypted DDS entries are not composed`
 - `partial PAR containers are not composed`
 - `the mount list names a directory twice`
+
+[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
+
+- `a prefab entry without PrefabName`
+- `a repeated attribute`
+- `a tag without a name`
+- `an attribute without a value`
+- `an end tag that does not close`
+- `an end tag without an element`
+- `an unclosed element`
+- `an unquoted attribute value`
+- `an unterminated attribute value`
+- `an unterminated comment`
+- `declarations and processing instructions`
+- `larger than 4 MiB`
+- `the file ends inside a tag`
 
 [`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
 
@@ -2074,6 +2208,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `PAPGT does not end where the string table for {detail} directories says it should`
 - `PAPGT name is not terminated`
 - `PAPGT name offset is past the string table`
+- `the game checks its archive mount list since the October 2026 update and will not start with a private archive group added`
 
 [`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
 
@@ -2121,4 +2256,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

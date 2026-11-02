@@ -65,7 +65,7 @@
 | --- | --- |
 | Beni | [Crea nuovo oggetto](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#new_item_studio), [Esplora archivi](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#archive_browser), [Libreria di modelli](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#model_library), e [Creatore di icone](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#icon_creator) |
 | Creazione | [Editor di mesh](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#mesh_editor), [Posizionamento e animazioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#placement_studio), e [Texture](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#workflow_overview) |
-| Utilità | [Gestione delle mod](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#mod_management) (incluso [Riconfeziona](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#mod_package_retrofit)), [Esplora formato](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#format_explorer), [Traduzioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#translation_studio), [Ricerca](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#research), e [Ricerca di testo](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#text_search) |
+| Utilità | [Gestione delle mod](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#mod_management), [Esplora formato](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#format_explorer), [Traduzioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#translation_studio), [Ricerca](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#research), e [Ricerca di testo](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#text_search) |
 
 - Alla prima esecuzione, seguire le istruzioni [Lista di controllo per la prima esecuzione](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#first_run_checklist).
 - L’Area di lavoro compatta è il layout del primo avvio; una scelta Compatta o Classica salvata resta prioritaria.
@@ -147,7 +147,7 @@ Se qualcosa fallisce, apri [Risoluzione dei problemi e limiti](https://github.co
 | Nome | Percorso |
 |---|---|
 | [Sfoglia archivi](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-archive-browser) | Beni > Sfoglia archivi |
-| [Crea nuovo oggetto](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-create-new-item) | Beni > **Crea** nuovo oggetto |
+| [Crea nuovo oggetto](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-create-new-item) | Beni > Crea nuovo oggetto |
 | [Libreria di modelli](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-model-library) | Beni > Libreria di modelli |
 | [Icone degli oggetti](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-item-icons) | Beni > Icone degli oggetti |
 | [Editor di mesh](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-mesh-editor) | Creazione > Editor di mesh |
@@ -250,6 +250,8 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 
 - [Esplora archivi](#archive_browser)
 - [Guide di Esplora archivi](#archive_guides)
+- [Ispettore prefab](#prefab_inspector)
+- [Editor della fisica HKX](#hkx_physics_editor)
 
 </details>
 
@@ -265,6 +267,18 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 > - L'indicizzazione globale facoltativa dei file associati può richiedere molto tempo poiché legge molti file associati dei materiali per creare connessioni di texture inverse.
 > - Se la abiliti, lasciala completare; il conteggio dei lavoratori e il comportamento della cache sono configurati in **Impostazioni > Prestazioni**.
 
+- Le scansioni della cartella del gioco ignorano .CrimsonModsCache e bin64/.CrimsonModsCache per impostazione predefinita.
+- Gli elenchi di esclusione personalizzati salvati restano invariati.
+- Per escludere la cache manualmente, aggiungi bin64/.CrimsonModsCache in **Impostazioni** > Percorsi > Cartelle ignorate, quindi ricarica o aggiorna gli archivi.
+- Nessun file viene eliminato.
+
+- Se una scansione non riesce, la finestra di errore mostra il percorso dell’archivio interessato quando il processo in background lo fornisce.
+- Per una cartella di mod o backup riconosciuta, Escludi cartella e aggiorna salva la cartella in Cartelle ignorate e avvia una nuova scansione.
+
+> [!NOTE]
+> - Nessun file viene eliminato.
+> - Questa azione non è disponibile per gli archivi originali del gioco e le cartelle sconosciute; controlla Dettagli e verifica l’installazione se necessario.
+
 | Zona | A cosa serve | Azioni tipiche |
 | --- | --- | --- |
 | File di archivio | Indice sfogliabile delle voci dei pacchetti. | Filtra, ordina colonne, ridimensiona colonne, cambia formato semplice/cartelle/categorie, seleziona file o cartelle e leggere il **Stato** colonna per lo stato mod attiva/originale/duplicato shadowed. |
@@ -273,7 +287,7 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 | Dettagli | Metadati strutturati e diagnostica. | Controlla dimensioni, compressione, etichette dei pacchetti, stringhe, riepiloghi di importazione, anteprima della diagnostica e avvisi. |
 | Ricerca oggetto | Ricerca visiva degli oggetti supportata da informazioni sull'oggetto, localizzazione, icone e relazioni di archivio. | Cerca per nome/categoria dell'oggetto, sfoglia le icone, torna alle voci di archivio e scegli un'origine di posizionamento dalle risorse dell'oggetto risolte. |
 | Azioni mesh | Ispezione, esportazione e creazione diretta di mesh. | Apri in Editor di mesh, esporta OBJ/FBX e le relative dipendenze, ispeziona i riferimenti e mantieni separati i flussi di lavoro di posizionamento/posizionamento HKX non correlati. |
-| Posizionamento e animazioni | posizionamento dell'attrezzatura e revisione dell'animazione. | aprire l'area di lavoro dedicata da Authoring. Le azioni HKX sono temporaneamente assenti dai menu Strumenti e contestuali dei file; l'ispezione in sola lettura rimane disponibile. |
+| Posizionamento e animazioni | posizionamento dell'attrezzatura e revisione dell'animazione. | Apri l'area di lavoro dedicata da Creazione. I file di fisica HKX si aprono nell'Editor della fisica HKX dal menu Strumenti o dal menu contestuale del file. |
 
 - Scansiona le radici dei pacchetti e memorizza nella cache locale l'indice dell'archivio scoperto.
 - Filtra per percorso, pacchetto, cartella, probabile ruolo, dimensione e anteprima, quindi passa dalla navigazione semplice a quella ad albero secondo necessità.
@@ -286,25 +300,41 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 - Usa **Ricerca corpi e volti** per esplorare modelli e varianti, incluse creature e cavalcature, con miniature e un'anteprima interattiva indipendente.
 - Ispeziona le texture del modello di riferimento, esporta le mesh supportate come OBJ/FBX con dipendenze oppure aprine una direttamente in Editor di mesh. Sostituzione/anteprima di importazione, scambio, modifica dei materiali e passaggi di strumenti per le texture non sono azioni mesh di Esplora archivi.
 - Usa [Posizionamento e animazioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#placement_studio) per rivedere il posizionamento delle apparecchiature supportate, i socket e le sostituzioni delle animazioni.
-- Ispeziona ed estrai le voci DDS senza modificarle, applica patch alle voci audio supportate e ripristina i backup creati da operazioni di patch non relative alle texture supportate.
+- Usa [Ispettore prefab](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#prefab_inspector) per modificare ciò di cui è composto un prefab e salvarlo come mod.
+- Ispeziona ed estrai le voci DDS senza modificarle e ripristina i backup creati da operazioni di patch non relative alle texture supportate.
+- Sostituisci suoni e modifica banchi di suoni come mod DMM con file separati: **Importa WAV come mod con file separati** su un `.wem`, e **Sostituisci suono incorporato come mod con file separati** o **Modifica banco di suoni come mod con file separati** su un `.bnk`. Gli archivi del gioco installato non vengono modificati. Vedi [Guide di Esplora archivi](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#archive_guides).
 - Usa Texture per modificare, ricolorare, aumentare la risoluzione e verificare le sostituzioni.
 
-- DLC di ottobre 2026: analizza l’intera cartella del gioco per includere dlc/dlc_01.
-- La consultazione e l’estrazione supportano gli indici compatti degli archivi, inclusi i nomi di oggetti e personaggi del DLC.
-- La modifica diretta degli archivi, l’installazione di overlay e **Crea** nuovo oggetto non sono supportate per questa nuova struttura.
+- DLC di ottobre 2026: esegui la scansione dell’intera cartella del gioco per includere dlc/dlc_01.
+- Esplorazione, estrazione e Crea nuovo oggetto supportano le tabelle compatte del gioco base e del DLC.
+- Le tabelle DLC vuote vengono ignorate; quelle incomplete con dati continuano a bloccare il caricamento.
+- Crea nuovo oggetto esporta cartelle mod DMM e pacchetti oggetto .cdmw; gli altri gestori di mod non sono supportati dopo l’aggiornamento.
+- La modifica diretta degli archivi e l’installazione tramite overlay restano indisponibili.
 
-1. Mantieni intatti gli archivi originali.
+> [!NOTE]
+> I controlli di esportazione non dimostrano la compatibilità nel gioco.
 
-> [!WARNING]
-> Un’estrazione riuscita non dimostra il supporto alla modifica o all’utilizzo nel gioco per ogni tipo di file.
+Una tabella delle estensioni PAMT compatta può omettere il byte zero finale se la dimensione dichiarata corrisponde esattamente.
+
+> [!NOTE]
+> Le tabelle non valide vengono comunque rifiutate; la scrittura negli archivi resta non supportata.
 
 - Ricerca oggetto mostra le icone delle navi e i collegamenti ai modelli recuperati; se un’icona non è disponibile, mantiene il riquadro con una lettera.
 - Ricerca corpi e volti legge i nomi dei personaggi sia dal gioco base sia dal DLC.
+
+- Il DLC include copie proprie di circa 13.500 file di base, soprattutto texture, dati dei livelli e modelli.
+- Il browser degli archivi, le anteprime e gli editor aprono la copia del DLC, che il gioco dovrebbe caricare al posto del file di base.
+- La ricerca per nome dell'oggetto trova anche gli oggetti del DLC.
+- I pacchetti di texture possono sostituire texture incluse solo nel DLC; un pacchetto del genere richiede il DLC installato.
+- Le voci audio offrono **Importa** WAV come mod con file separati, che scrive una mod con file separati per DMM invece di modificare gli archivi del gioco.
 
 Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella segnalazione il percorso del file e la riga che inizia con Decoded preview failed.
 
 > [!NOTE]
 > Le sole stringhe leggibili non permettono di identificare l’errore di decodifica.
+
+- I file preparati dagli archivi e la cache delle anteprime DDS supportano percorsi Windows lunghi senza modificare le impostazioni di Windows.
+- Se l’accesso continua a non riuscire, Dettagli mostra l’errore del sistema operativo e la lunghezza del percorso.
 
 - Riapri la voce DDS o scegli Aggiorna per riprovare un’anteprima non riuscita.
 - La visualizzazione dei byte grezzi non viene salvata come anteprima riuscita.
@@ -312,7 +342,12 @@ Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella seg
 - Non tutti i formati di archivio sono modificabili.
 - Il supporto per la navigazione e l'anteprima è più ampio rispetto al supporto delle patch, quindi utilizza le azioni visibili accanto all'anteprima per vedere cosa è attualmente disponibile per la voce selezionata.
 
+- Se le texture a cui fa riferimento un modello non sono disponibili, l’anteprima ne mostra la geometria con l’avviso Texture non disponibili.
+- Le texture predefinite di un altro materiale non vengono riutilizzate.
+
 #### Esportazione OBJ / FBX in serie
+
+L’esportazione OBJ supporta caratteri cinesi e altri caratteri non inglesi nei nomi delle cartelle e dei file di destinazione, indipendentemente dalla lingua dell’interfaccia.
 
 1. Seleziona le righe dei file PAC, PAM o PAMLOD con Ctrl o Maiusc. Cartelle e altri tipi di file sono esclusi.
 1. Apri Esporta e scegli Esporta selezionati come OBJ... o Esporta selezionati come FBX..., quindi scegli una cartella di destinazione.
@@ -340,6 +375,109 @@ Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella seg
 - Utilizza i filtri di inclusione per ciò che desideri e i filtri di esclusione per le famiglie rumorose.
 - Per mesh e file associati, fai clic su **Famiglia di asset** per caricare texture correlate, XML, file associati di materiali, scheletri e metadati solo quando necessario.
 - Usa **Ricerca oggetto** per la ricerca basata su nome/icona/categoria quando il percorso dell'archivio è sconosciuto.
+
+#### Ricerca inversa dei riferimenti
+
+1. Seleziona una texture, un suono, una clip di animazione, uno spazio di fusione, un grafico delle azioni o una sequenza, apri Famiglia di asset e fai clic su Trova riferimenti per cercare nei file supportati degli archivi caricati.
+1. Esamina Riferimenti confermati separatamente da Ipotesi basate sul nome. I file che fanno riferimento compaiono in Usato da e Famiglia di asset senza diventare automaticamente dipendenze di esportazione.
+
+Riferimenti confermati identifica percorsi espliciti o ID multimediali Wwise.
+
+> [!NOTE]
+> Un ID non identifica la lingua o la sostituzione dell’archivio usata durante l’esecuzione.
+
+Le catene complete di eventi, musica e attivatori di gioco non vengono ricostruite.
+
+Le ricerche dei suoni controllano prima i banchi e i metadati testuali.
+
+> [!NOTE]
+> Gli ID dei banchi corrispondono ai nomi numerici dei file .wem; i suoni con un nome richiedono un riferimento al percorso o al nome del file.
+
+- I grafici delle azioni, gli spazi di fusione e le sequenze memorizzano clip e sottografici rispetto alle cartelle da cui il gioco li legge.
+- Questi percorsi contano come riferimenti confermati e la Famiglia di asset di un grafico delle azioni elenca le clip, gli spazi di fusione, i sottografici e i prefab che nomina.
+
+#### Modificare un grafico delle azioni
+
+1. In Esplora archivi, fai clic su **Grafici delle azioni** e scegli **Trova grafico delle azioni per personaggio...**, seleziona lo slot d'arma di un personaggio e fai clic su **Modifica grafico**. Puoi anche fare clic con il pulsante destro su un grafico delle azioni (.paac) e scegliere **Modifica grafico delle azioni...**.
+1. Sotto ogni slot, la ricerca elenca i grafici inclusi dal grafico dello slot. Il grafico riprodotto dipende dalle armi equipaggiate, quindi controlla lo slot di quell'equipaggiamento e i suoi grafici inclusi: la posa di riposo di Kliff con due armi viene da dualweapon_upper, incluso dal suo grafico SubWeapon.
+1. Nella scheda Animazioni, seleziona un'animazione. Cambia la sua clip o il suo spazio di fusione e fai clic su **Imposta per questa animazione**; le altre animazioni che riproducono la stessa clip mantengono la loro.
+1. **Usa durata della clip** imposta la Fine clip dell'animazione sulla durata della clip nel campo Clip. **Mostra in Esplora archivi** trova quella clip per visualizzarne l'anteprima mentre l'editor resta aperto.
+1. Fai clic su **Altri grafici che riproducono questa clip...** per vedere quali altri grafici riproducono la clip selezionata e quali personaggi li usano. Il gioco sceglie un grafico in base al personaggio e all'arma in mano, quindi seleziona ogni grafico che deve cambiare e fai clic su **Cambia nei grafici selezionati**; all'esportazione ricevono lo stesso cambio di clip nella stessa mod.
+1. Digita nuovi valori di tempo nella colonna Nuovo sotto Temporizzazione. La velocità del grafico, sopra le schede, scala l'intero grafico.
+1. Alcuni movimenti, come schivate e capriole, possono essere riprodotti dal grafico della parte inferiore del corpo del personaggio (per Kliff, basic_lower). Se una modifica dei tempi non si vede nel gioco, controlla anche quel grafico.
+1. In Eventi del fotogramma, seleziona un evento per cambiare il suo socket, la parte dell'equipaggiamento, l'effetto, il prefab o il sequencer, oppure la modalità e il tempo di transizione di un evento socket. Scegli Solo questa animazione o Ogni animazione che usa questo evento, poi fai clic su **Imposta campi dell'evento**.
+1. Nella scheda Nomi e percorsi, scegli una tabella, seleziona una voce e fai clic su **Sostituisci ovunque** per cambiarne ogni uso nel grafico.
+1. Fai clic su **Applica e rileggi**. Le tabelle e l'elenco delle modifiche mostrano ora cosa contiene il grafico modificato.
+1. Fai clic su **Esporta mod DMM...**, dai un nome alla mod e fai clic su **Invia a DMM**, poi attivala in DMM e fai clic su Mount. **Salva cartella mod...** scrive la stessa cartella della mod altrove.
+1. Per distribuire più grafici come un'unica mod, esporta ogni grafico con lo stesso nome di mod con Mantieni gli altri grafici già presenti in una mod con questo nome selezionato. Per continuare una mod in seguito, fai clic su **Grafici delle azioni**, scegli **Apri mod di grafici delle azioni...** e seleziona la sua cartella.
+
+Possono cambiare solo i campi elencati sopra.
+
+> [!NOTE]
+> - Rami, condizioni e il resto dei contenuti degli eventi del fotogramma restano quelli originali, e le tabelle condivise commonactioninfo non possono essere modificate.
+> - CDMW avvisa quando una clip, uno spazio di fusione o un sequencer non è negli archivi del gioco, o quando un nome di socket, parte o effetto non è nel grafico; un socket o una parte che il personaggio non ha non fa nulla.
+
+Se una nuova clip è più lunga o più corta, regola i tempi di inizio e fine dell'animazione.
+
+> [!WARNING]
+> I cambi di clip (dopo aver modificato ogni grafico che riproduce la clip), la velocità del grafico e le finestre di velocità hanno funzionato nel gioco; gli altri valori di tempo e le modifiche agli eventi non sono ancora stati provati nel gioco.
+
+- Famiglia di asset elenca i metadati degli eventi di una clip, il suo LOD di distanza e le copie nelle altre lingue del doppiaggio come Struttura del percorso.
+- Una clip di sincronizzazione labiale e la battuta vocale con lo stesso nome e la stessa lingua sono abbinate come Nome della battuta; nessuno dei due file nomina l'altro.
+- I dettagli dei suoni Wwise mostrano codec, durata, punti di loop e marcatori.
+
+> [!NOTE]
+> La ricerca è di sola lettura e può essere annullata.
+
+I file oltre 32 MiB vengono saltati; la ricerca continua in gruppi limitati senza un limite fisso al totale dei byte letti, fino a 2.000 risultati.
+
+> [!NOTE]
+> Controlla i conteggi dei file saltati, illeggibili e non supportati; nessuna corrispondenza non significa che la risorsa sia inutilizzata.
+
+#### Modifica valori delle tabelle di gioco
+
+1. In Esplora archivi, fai clic con il pulsante destro su una tabella dati di gioco (`.staticinfoheader` o `.staticinfobody`), come inventory o dropsetinfo, e scegli **Modifica valori delle tabelle di gioco...**.
+1. Scegli una tabella e fai clic su **Carica tabella**, poi seleziona una riga. Digita parte di un nome o una chiave per filtrare le righe.
+1. Seleziona un valore, digita il nuovo valore e fai clic su **Imposta valore**. L’elenco delle modifiche raccoglie tutte le modifiche di questa mod, in tutte le tabelle.
+1. Dai un nome alla mod e fai clic su **Scrivi mod DMM…**, poi attivala in DMM e fai clic su Mount.
+
+- I valori proposti sono le dimensioni delle borse, le probabilità di drop e le quantità nei set di drop, la probabilità che un PNG lasci cadere il proprio equipaggiamento, l’esperienza per ogni livello, i livelli e i tempi di ricarica delle abilità, gli aumenti della taglia, i limiti dei mercenari e le opzioni di gameplay.
+- Le probabilità di drop sono espresse in milionesimi: 1.000.000 significa ogni volta.
+
+> [!NOTE]
+> - Le righe modificate dal DLC mantengono gli altri valori del DLC, e le righe presenti solo nel DLC non si possono modificare, perché DMM non accetta la copia di una tabella del DLC contenuta in una mod.
+> - Per distribuire modifiche alle tabelle con un nuovo oggetto, usa **Modifiche alle tabelle di gioco…** nel passaggio Statistiche di Crea nuovo oggetto; i pacchetti di oggetti (.cdmw) non le contengono.
+
+Nessuna di queste modifiche è stata provata in gioco.
+
+#### Sostituire suoni e modificare banchi di suoni
+
+1. Per sostituire un suono, fai clic destro su un `.wem` e scegli **Importa WAV come mod con file separati**, oppure fai clic destro su un `.bnk` e scegli **Sostituisci suono incorporato come mod con file separati** per scegliere uno dei suoni che contiene.
+1. Scegli il nuovo audio. Un `.wem` creato con la tua installazione di Wwise viene usato così com'è; l'altro audio diventa PCM non compresso con i canali e la frequenza di campionamento dell'originale, che occupa diverse volte di più.
+1. CDMW trova ogni banco di suoni che riproduce quel suono e li scrive insieme al nuovo file in un'unica mod, così i banchi descrivono la nuova dimensione e il nuovo formato. La prima scansione di tutti i banchi può richiedere un minuto.
+1. Per cambiare i valori memorizzati in un banco, fai clic destro su un `.bnk` e scegli **Modifica banco di suoni come mod con file separati**. Modifica volume, intonazione, filtri, ritardi, numero di ripetizioni o pesi della playlist nella colonna **Nuovo** oppure aggiungi o rimuovi queste proprietà. Puoi anche aggiungere un suono a un contenitore casuale (una copia di uno dei suoi suoni che riproduce il tuo audio) o rimuoverne uno.
+1. Scegli la cartella di esportazione, poi copia la mod nella cartella mod di DMM, attivala e fai clic su Mount.
+
+- Su un bus, Volume influisce solo sui suoni instradati direttamente a quel bus; BusVolume è il volume proprio del bus.
+- La musica mantiene la durata del clip del suono originale: una sostituzione più lunga viene tagliata e una più corta è seguita da silenzio. Il messaggio di completamento lo segnala.
+- DMM tratta i file in una cartella di lingua (ad esempio `sound\windows\english(us)\`) come variante linguistica e li usa solo quando quella lingua è selezionata in DMM.
+
+> [!WARNING]
+> - **Limiti:** CDMW non può codificare Wwise Vorbis da solo.
+> - Una battuta vocale con nome (un `.wem` con un nome invece di un numero) accetta solo un file Wwise Vorbis `.wem`, perché è il gioco a decidere come decodificarlo; la sostituzione di una battuta di questo tipo non è ancora stata provata nel gioco, e nemmeno la rimozione di un suono da un contenitore.
+> - I suoni che un banco trasmette in streaming solo con un prefisso non riconosciuto, o che vengono riprodotti tramite le sorgenti esterne del gioco, vengono rifiutati.
+> - Modifiche ai valori, proprietà aggiunte, suoni sostituiti, PCM e suoni aggiunti ai contenitori sono stati provati nel gioco tramite DMM.
+
+#### Aggiungi ossa a uno scheletro
+
+1. Fai clic destro su uno scheletro `.pab` e scegli **Aggiungi ossa...**.
+1. Scegli l'osso a cui agganciare le nuove ossa, nell'albero o nelle viste frontale e laterale, poi fai clic su **Aggiungi osso figlio** o **Aggiungi catena...** e imposta l'offset di ogni nuovo osso.
+1. Fare clic **Salva come mod...** per scrivere un pacchetto sciolto pronto per la mod, oppure **Salva bozza...** per continuare più tardi.
+1. Per un nuovo oggetto, scegli invece **Aggiungi ossa...** nella riga Rig di Crea nuovo oggetto, così un modello importato può essere pesato sulle nuove ossa e l'oggetto le include.
+
+> [!WARNING]
+> - **Sperimentale:** uno scheletro con ossa aggiunte non è stato provato nel gioco.
+> - Le nuove ossa non hanno animazione né fisica proprie, le ossa originali non si possono rinominare, rimuovere o riordinare, e un'altra mod che sostituisce lo stesso file di scheletro sovrascrive le ossa aggiunte.
 
 #### Trova corpi e volti
 
@@ -398,10 +536,79 @@ Altezza, scala della testa, colori e cursori vengono indicati ma non applicati a
 - Fai clic destro su una cartella e scegli Esporta cartella... per estrarne i contenuti corrispondenti e le sottocartelle.
 - Imposta la cartella di Estratto in **Posizioni degli archivi**, quindi verifica la destinazione e le opzioni per i file esistenti. I file mantengono i formati e i percorsi originali; la conversione OBJ/FBX è separata.
 - La selezione di singoli file è limitata a 4096 righe. Per insiemi più grandi usa Estrai i filtrati o Esporta cartella....
+- Le esportazioni attendono che ogni file sia sul disco prima di segnalare il completamento. Disattiva **Impostazioni > Prestazioni > Sicurezza dell'esportazione** per esportazioni di molti file molto più veloci; un'interruzione di corrente o un arresto anomalo del sistema subito dopo un'esportazione di questo tipo può lasciare alcuni file esportati vuoti o incompleti.
 - Estrae le immagini DDS/supportate quando necessario, quindi apre direttamente lo strumento texture dedicato. Esplora archivi mantiene l'elaborazione delle texture al di fuori della sua normale superficie di azione.
 
 - L'applicazione delle patch all'archivio è intenzionalmente separata dalla normale navigazione.
 - Le azioni di patch vengono visualizzate solo per i formati supportati e utilizzano la conferma esplicita più backup/ripristino dove disponibile.
+- L'audio viene invece scritto come mod DMM con file separati.
+
+<a id="prefab_inspector"></a>
+
+### Ispettore prefab
+
+- Un prefab elenca le parti di cui è composto un oggetto: la sua mesh e gli altri file, i socket, gli effetti e la posizione di ogni parte.
+- L’ispettore prefab mostra questo elenco e ti permette di modificarlo.
+- Gli archivi del gioco non vengono mai modificati; il risultato viene salvato come mod.
+
+#### Aprire un prefab
+
+1. In Esplora archivi, fai clic con il pulsante destro su un file .prefab e scegli **Apri l’ispettore prefab...** La barra di avanzamento mostra la lettura del file e l’indicizzazione degli archivi.
+1. Seleziona **Solo le righe che posso modificare** per nascondere tutto ciò che non puoi modificare.
+
+Ogni oggetto è un’intestazione con i suoi file, testi e valori sotto.
+
+#### Modificarlo
+
+- Fai doppio clic su un percorso di file per digitarne uno nuovo, oppure scegli **Scambia con un altro file...** per sceglierlo tra i file di quel tipo presenti nel gioco. Va bene qualsiasi lunghezza.
+- Fai doppio clic su un testo, come il nome di un socket, un tag o un alias, per modificarlo. Lascia vuota una riga per cancellarla.
+- Fai doppio clic su un posizionamento per spostarlo, ruotarlo o ridimensionarlo. Ogni voce di un elenco di posizionamenti ha la propria riga.
+- Fai doppio clic su un numero, un interruttore o un vettore per modificarlo. I valori la cui struttura non è confermata, come i colori, vengono mostrati ma non possono essere modificati.
+- Fai clic con il pulsante destro su un oggetto e scegli **Duplica questo oggetto** o **Rimuovi questo oggetto**. Queste azioni vengono applicate subito, quindi prima salva o annulla le modifiche alle righe.
+- Fai clic con il pulsante destro su una riga e scegli **Annulla questa riga**, oppure fai clic su **Annulla tutte le modifiche** per ricominciare.
+
+#### Salvarlo
+
+1. Fai clic su **Salva modifiche...**, leggi l’elenco delle modifiche e gli eventuali avvisi, quindi conferma.
+1. Chiudi la finestra e scegli come salvare: **Pacchetto oggetto (.cdmw)...** crea un nuovo pacchetto oggetto per la pagina Mod, **Aggiungi a pacchetto oggetto...** aggiunge la modifica a un pacchetto esistente come versione successiva e **Cartella di file separati...** crea una cartella mod per DMM.
+
+Con **Aggiungi a pacchetto oggetto...**, il prefab può usare una mesh aggiunta dall’oggetto del pacchetto stesso.
+
+Per riutilizzare le modifiche, **Esporta JSON di modifica del prefab...** le salva come file di testo e **Importa JSON di modifica del prefab...** ne applica uno al prefab selezionato e offre gli stessi tre modi per salvare.
+
+> [!WARNING]
+> - **Limitazioni:** Il caricamento in gioco dei prefab modificati non è stato testato.
+> - Circa lo 0,5% dei prefab viene letto solo in parte; in questi, un percorso di file può essere sostituito solo da uno della stessa identica lunghezza e non si può modificare nient’altro.
+> - Un pacchetto oggetto non si carica dopo un aggiornamento del gioco che modifica il prefab originale, se la modifica è stata fatta sulla versione di un altro mod o se un percorso punta a un file che né il gioco né il pacchetto forniscono.
+> - I prefab salvati con **Duplica questo oggetto** o **Rimuovi questo oggetto** nella versione 0.11.0-alpha.31 o precedenti sono danneggiati; rifai quelle modifiche partendo dalla copia del gioco.
+
+<a id="hkx_physics_editor"></a>
+
+### Editor della fisica HKX
+
+- L'Editor della fisica HKX mostra un file di fisica Havok in modo chiaro e salva le tue modifiche come mod DMM.
+
+1. Seleziona un file HKX in Esplora archivi, poi scegli Strumenti > Fisica/HKX > Modifica fisica HKX, oppure usa il menu contestuale del file.
+
+| Scheda | Cosa puoi cambiare |
+| --- | --- |
+| Panoramica | Che cos'è il file, quanti giunti e nomi contiene e i passaggi per creare una mod. |
+| Giunti | Quanto ogni giunto del ragdoll o del sistema fisico si piega, si torce e oscilla, in gradi, e quanto è rigido. La rigidità di tutti i giunti si può scalare in una volta. |
+| Nomi | Nomi di corpi, ossa e giunti, di qualsiasi lunghezza. |
+| Collisione | Un oggetto può prendere l'intero file di collisione di un altro dello stesso tipo. |
+
+#### Creare una mod per il ragdoll
+
+1. Seleziona un file nella cartella character/bin__/havokphysics e apri l'editor.
+1. Scegli un giunto nella scheda Giunti e cambiane i valori. Il valore originale è mostrato accanto a ciascuno.
+1. Fai clic su Salva come mod DMM, scegli una cartella e un nome, poi attiva la mod in DMM e fai clic su Mount.
+1. Provala nel gioco e cambia una sola cosa alla volta.
+
+> [!WARNING]
+> - **Limiti:** la fisica modificata non è stata provata nel gioco.
+> - Le forme di collisione non si possono ridimensionare né modificare una per una, e non si possono aggiungere corpi, giunti o tessuti; nessun file HKX contiene tessuti.
+> - Rinominare una sezione del file, uno scheletro o un osso può far smettere di funzionare un file.
+> - Il salvataggio non modifica mai gli archivi del gioco.
 
 #### Riferimenti
 
@@ -420,12 +627,13 @@ Altezza, scala della testa, colori e cursori vengono indicati ma non applicati a
 
 - [Modello](#new_item_studio-1)
 - [Identità](#new_item_studio-2)
-- [Modello e posizionamento](#new_item_studio-3)
-- [Statistiche e prezzi](#new_item_studio-4)
-- [Effetti e vantaggi](#new_item_studio-5)
-- [Distribuzione](#new_item_studio-6)
-- [Uscita](#new_item_studio-7)
-- [Risoluzione dei problemi](#new_item_studio-8)
+- [Riprendi un pacchetto](#new_item_studio-3)
+- [Modello e posizionamento](#new_item_studio-4)
+- [Statistiche e prezzi](#new_item_studio-5)
+- [Effetti e vantaggi](#new_item_studio-6)
+- [Distribuzione](#new_item_studio-7)
+- [Uscita](#new_item_studio-8)
+- [Risoluzione dei problemi](#new_item_studio-9)
 
 </details>
 
@@ -433,37 +641,32 @@ Altezza, scala della testa, colori e cursori vengono indicati ma non applicati a
 
 **Crea nuovo oggetto** crea un nuovo equipaggiamento o oggetto utilizzabile da un modello di gioco supportato.
 
+- DLC di ottobre 2026: esegui la scansione dell’intera cartella del gioco per includere dlc/dlc_01.
+- Esplorazione, estrazione e Crea nuovo oggetto supportano le tabelle compatte del gioco base e del DLC.
+- Le tabelle DLC vuote vengono ignorate; quelle incomplete con dati continuano a bloccare il caricamento.
+- Crea nuovo oggetto esporta cartelle mod DMM e pacchetti oggetto .cdmw; gli altri gestori di mod non sono supportati dopo l’aggiornamento.
+- La modifica diretta degli archivi e l’installazione tramite overlay restano indisponibili.
+
+> [!NOTE]
+> I controlli di esportazione non dimostrano la compatibilità nel gioco.
+
 1. **Modello**: cerca nomi interni, chiavi oggetto, tipi di equipaggiamento o qualsiasi nome disponibile nella lingua del gioco. La tabella mostra i nomi inglesi quando disponibili.
 1. **Identità**: mantieni gli ID assegnati o scegli Manuale. Sono richiesti nomi inglesi; le voci mancanti nella lingua degli oggetti ricadono nell'inglese.
 1. **Modello e posizionamento**: mantieni il modello o importa glTF, GLB, OBJ, DAE, FBX o ZIP. FBX necessita del convertitore configurato. Controlla il posizionamento, i materiali, le varianti, i coloranti e l'icona.
 1. **Statistiche e prezzi**: confronta i valori grezzi del gioco con il modello. Le modifiche avanzate alle statistiche rimangono sperimentali.
 1. **Effetti e vantaggi**: scegli i vantaggi di gioco separatamente dagli effetti visivi. Quattro vantaggi è il limite predefinito; dalle cinque alle otto richiede la modalità sperimentale. Applicare il posizionamento dell'effetto scenico prima della pianificazione.
 1. **Distribuzione**: controlla negozi, ricette di fabbricazione, fonti di ricompense supportate e gruppi di oggetti. I percorsi di distribuzione salvati sono inclusi nel piano finale.
-1. **Uscita**: **Costruisci piano** è in sola lettura. Esporta un pacchetto mod oppure controlla e conferma un'installazione come overlay. **Crea** nuovo oggetto non installa negli archivi originali del gioco.
+1. **Uscita**: Crea piano è un’operazione di sola lettura. Esporta una cartella mod DMM o un pacchetto oggetto .cdmw.
 
 I punti di aggancio validi del modello vengono preservati.
 
 > [!NOTE]
-> Il trasferimento dei pesi dell'armatura richiede un modello compatibile o un corpo donatore verificato; disabilita la fisica del modello e controlla gli avvisi di **Crea** piano.
+> Il trasferimento dei pesi dell'armatura richiede un modello compatibile o un corpo donatore verificato; disabilita la fisica del modello e controlla gli avvisi di Crea piano.
 
 - Ogni sezione della mesh è limitata a 65,535 vertici.
 - Le tinture dei modelli importati sono disattivate per impostazione predefinita.
 
-Overlay installati rimuove un'installazione CDMW selezionata preservando le altre.
-
-> [!NOTE]
-> I conflitti nei file condivisi e le dipendenze delle ricette possono bloccare la rimozione.
-
-- Unisci mod scrive un pacchetto DMM separato da cartelle mod compatibili.
-
-> [!NOTE]
-> I conflitti bloccano l'esportazione.
-
-1. Usa il pacchetto unito al posto dei pacchetti di origine.
-
-- Controlla le mod dopo gli aggiornamenti del gioco confronta gli originali registrati con il gioco attuale.
-
-1. Esamina i conflitti prima di scrivere un pacchetto DMM aggiornato separato; le mod di origine e i file di gioco restano invariati.
+Gli overlay degli archivi sono disattivati perché incompatibili con l’aggiornamento DLC.
 
 > [!NOTE]
 > Gli effetti sono anteprime approssimative e non aggiungono danni elementali.
@@ -491,6 +694,20 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 - Aggiornare un pacchetto indipendente esistente richiede di conservare esplicitamente l'identità del pacchetto selezionato.
 
 <a id="new_item_studio-3"></a>
+
+### Riprendi un pacchetto
+
+- **Bozze e mod** elenca ogni pacchetto oggetto .cdmw che scrivi qui.
+
+1. Scegli lì **Continua a modificare** per riaprire l'oggetto con le impostazioni con cui è stato scritto.
+
+- Costruisci il piano, poi scegli Aggiorna il pacchetto ripreso nel passaggio **Uscita** per riscriverlo con la stessa identità.
+
+- Un oggetto ripreso mantiene il modello finito del pacchetto, con posizionamento e materiali così come sono stati scritti.
+- Per cambiarne posizionamento, trasparenza, superficie o impostazioni dello shader, importa di nuovo il modello sorgente.
+- Un'icona personalizzata la cui immagine è stata spostata mantiene l'icona del pacchetto finché non scegli un'altra immagine.
+
+<a id="new_item_studio-4"></a>
 
 ### Modello e posizionamento
 
@@ -525,7 +742,7 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 
 1. Leggi gli avvisi sui materiali del piano.
 
-<a id="new_item_studio-4"></a>
+<a id="new_item_studio-5"></a>
 
 ### Statistiche e prezzi
 
@@ -545,7 +762,7 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 > [!NOTE]
 > Le ricette di equipaggiamento senza modifiche mantengono la compatibilità v1; le impostazioni estese richiedono il lettore v2 corrispondente.
 
-- **Impostazioni** dell’oggetto aggiunge materiali di riparazione, regole degli oggetti, ricompense di estrazione, azioni d’uso, tempi di ricarica, cariche e importi a larghezza completa.
+- Impostazioni dell’oggetto aggiunge materiali di riparazione, regole degli oggetti, ricompense di estrazione, azioni d’uso, tempi di ricarica, cariche e importi a larghezza completa.
 
 1. Carica i riferimenti degli oggetti prima di scegliere le risorse.
 
@@ -628,7 +845,7 @@ Overlay installati rimuove un'installazione CDMW selezionata preservando le altr
 
 Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 
-<a id="new_item_studio-5"></a>
+<a id="new_item_studio-6"></a>
 
 ### Effetti e vantaggi
 
@@ -649,7 +866,7 @@ Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 - Le particelle a durata infinita, come la fiamma di Torch 4, restano nell’anteprima dove termina la loro durata definita e continuano a riprodurre la loro animazione; il modo in cui il gioco le muove in seguito non è decodificato.
 - Ciclo, attivo per impostazione predefinita, riproduce di nuovo gli effetti che si riproducono una sola volta.
 
-<a id="new_item_studio-6"></a>
+<a id="new_item_studio-7"></a>
 
 ### Distribuzione
 
@@ -661,67 +878,34 @@ Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 
 - Un record valido senza una distribuzione funzionante potrebbe non diventare mai disponibile durante il gioco normale.
 
-<a id="new_item_studio-7"></a>
+<a id="new_item_studio-8"></a>
 
 ### Uscita
 
-1. Scegli il tipo di output ed eventuale mod esistente usata come base, poi seleziona **Costruisci piano** sotto lo stato del piano in Destinazione.
-1. Leggi aggiunte previste, dipendenze, avvisi ed errori bloccanti.
+> [!NOTE]
+> Crea piano è un’operazione di sola lettura.
 
-- Le modifiche all'oggetto, alla mod esistente usata come base o alla scelta del pacchetto oggetto annullano il piano, e lo stato ne indica il motivo.
-- Cartella di output, gestore, nome della mod e numero della cartella overlay vengono applicati durante la scrittura e mantengono il piano.
+1. Controlla i file previsti, gli avvisi e gli errori prima di esportare.
+
+> [!WARNING]
+> - Cartella della mod · DMM scrive una cartella mod per DMM (Definitive Mod Manager), con uno ZIP facoltativo.
+> - Aggiungi la cartella in DMM e montala lì.
+
+**Invia a DMM** scrive la stessa mod direttamente nella cartella mod di DMM.
 
 > [!NOTE]
-> **Costruisci piano** è in sola lettura; esportare una cartella, scrivere un pacchetto e installare un overlay sono azioni separate.
+> La prima volta, scegli la cartella di DMM, quella che contiene DMM.exe, se CDMW non la trova.
 
-> [!WARNING]
-> - JMM è obsoleto; la compatibilità non può essere garantita.
-> - Per le versioni attuali del gioco preferisci DMM o CDUMM.
+Poi attiva la mod in DMM e fai clic su Mount.
 
-> [!WARNING]
-> - **Cartella della mod** supporta CDUMM, JMM e, secondo la build, DMM, con ZIP facoltativo.
-> - DMM è stato riattivato per prove con un gestore aggiornato; la conservazione di nuovi oggetti e texture deve ancora essere verificata nel gioco.
-> - Le build precedenti disattivano questo percorso.
-> - Controlla versioni installate e note di rilascio prima di sceglierlo.
+1. **Aggiungi a una mod esistente** estende il pacchetto selezionato.
+1. Controlla gli oggetti e i file inclusi prima di esportare.
 
-1. **Aggiungi a una mod esistente** estende deliberatamente un pacchetto selezionato.
+- Pacchetto oggetto · .cdmw scrive un pacchetto portabile che conserva l’identità dell’oggetto.
 
-- **Includi oggetti montati in una nuova mod** copia gli oggetti supportati degli overlay installati in un pacchetto separato.
+1. Aggiungilo nella pagina Mod di Gestione delle mod e scegli **Invia a DMM**; DMM lo carica nel gioco.
 
-1. Controlla tutti gli oggetti e gli archivi inclusi e segui le istruzioni generate di sostituzione e ripristino, invece di attivare insieme i pacchetti originali e quello combinato.
-
-Pacchetto oggetto indipendente scrive un pacchetto di creazione portatile .cditem, non un archivio del gioco.
-
-> [!WARNING]
-> Aggiungilo in Gestione delle mod, controlla **Applica modifiche** e usa il percorso di avvio sperimentale documentato.
-
-L'installazione fisica è un'azione avanzata separata.
-
-> [!NOTE]
-> Conflitti di proprietà irrisolti, dipendenze mancanti e moduli non supportati restano bloccati.
-
-> [!WARNING]
-> In File condivisi, analizza gli oggetti indipendenti installati negli archivi, attiva JSON dei campi DMM V3 (sperimentale), quindi Esporta oggetti installati.
-
-- Unisci mod offre la stessa opzione per le esportazioni semantiche conservate.
-- L’opzione è inizialmente disattivata.
-
-> [!NOTE]
-> Sono supportati solo modelli e icone esistenti; le modifiche non supportate vengono rifiutate.
-
-- Le nuove scorte vengono aggiunte in fondo.
-
-1. **Importa** o riesporta cdmw-source/cdmw-semantic.cditem tramite CDMW per mantenere identità originali, ID assegnati e prove delle dipendenze.
-
-Attiva il pacchetto DMM al posto dei contributi originali.
-
-> [!NOTE]
-> DMM non impone gli hash delle sorgenti al montaggio: riesporta dopo gli aggiornamenti del gioco e controlla il registro.
-
-> [!WARNING]
-> Il montaggio DMM, il comportamento nel gioco e la compatibilità dei salvataggi restano da verificare.
-
-<a id="new_item_studio-8"></a>
+<a id="new_item_studio-9"></a>
 
 ### Risoluzione dei problemi
 
@@ -754,8 +938,8 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 
 - **Specchia** e **Locale** passano dal catalogo mirror alle tue cartelle di modelli e viceversa. **Fonti** mostra le impostazioni del catalogo o le cartelle della vista corrente, e **Filtri** aggiunge filtri per licenza, autore, formato e per colonna. Entrambi i pannelli possono essere nascosti.
 - Utilizzare filtri e anteprima prima di selezionare una sorgente; la libreria non sovrascrive automaticamente una risorsa distribuita.
-- I modelli che richiedono un download o un'importazione vengono risolti prima che **Crea** nuovo oggetto apra il suo passaggio **Modello**.
-- Posizionamento, revisione dei materiali, pianificazione dell'output e qualsiasi decisione di modifica dell'archivio rimangono in **Crea** nuovo oggetto.
+- I modelli che richiedono un download o un'importazione vengono risolti prima che Crea nuovo oggetto apra il suo passaggio Modello.
+- Posizionamento, revisione dei materiali, pianificazione dell'output e qualsiasi decisione di modifica dell'archivio rimangono in Crea nuovo oggetto.
 
 #### Riferimenti
 
@@ -774,7 +958,7 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 **Creatore di icone** trasforma un'immagine sorgente in una risorsa icona oggetto utilizzando un target di archivio compatibile come autorità di formato e percorso.
 
 - Scegli o invia un'immagine, verifica la sua compatibilità e utilizza le dimensioni dell'icona di destinazione e il contratto DDS.
-- Genera un pacchetto sostitutivo per un'icona esistente oppure lascia che **Crea** nuovo oggetto utilizzi il risultato per una nuova identità dell'apparecchiatura.
+- Genera un pacchetto sostitutivo per un'icona esistente oppure lascia che Crea nuovo oggetto utilizzi il risultato per una nuova identità dell'apparecchiatura.
 - Editor di texture può inviare un risultato appiattito direttamente a Creatore di icone dal suo **Invia a** menu.
 
 #### Riferimenti
@@ -833,6 +1017,9 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 - **Solid (Textured)** richiede materiali risolti.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** e **Ossa** offrono viste di ispezione.
 
+- I modelli molto grandi con molti materiali compongono i materiali solo finché rientrano nel limite di texture di 768 MiB.
+- Le parti rimanenti mostrano le texture di gioco semplici e la riga di stato indica quante parti usano materiali semplificati.
+
 <a id="mesh_editor-2"></a>
 
 ### Parti
@@ -882,7 +1069,7 @@ Attiva il pacchetto DMM al posto dei contributi originali.
 
 > [!WARNING]
 > - Le mesh dall’aspetto neutro mostrano un avviso Sperimentale; le importazioni e l’inclusione nella mod sono disponibili senza un pulsante aggiuntivo di attivazione.
-> - **Posizione**, scala o animazione potrebbero essere errate nel gioco.
+> - Posizione, scala o animazione potrebbero essere errate nel gioco.
 
 Le importazioni mantengono il posizionamento; l’esportazione inverte la trasformazione della visualizzazione neutra usando i pesi di skinning trasferiti.
 
@@ -914,12 +1101,12 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 >
 > Il gioco non mostra il bagliore sulle parti traslucide.
 
-1. **Applica** prepara la modifica; **Ripristina** e Annulla/Ripeti recuperano le impostazioni precedenti.
+1. **Applica** prepara la modifica; Ripristina e Annulla/Ripeti recuperano le impostazioni precedenti.
 
 - Termina, convalida e usa **Costruisci mod** per includere i file associati dei materiali.
 
 - Le parti che condividono un contenitore di materiale richiedono impostazioni corrispondenti.
-- **Ripristina** le modifiche incompatibili prima di scegliere un altro esperimento.
+- Ripristina le modifiche incompatibili prima di scegliere un altro esperimento.
 - Le anteprime approssimano gli shader del gioco; rifrazione, illuminazione e animazione possono differire nel gioco.
 
 </details>
@@ -958,9 +1145,9 @@ La sostituzione supporta un file PAC, PAM o PAMLOD compatibile alla volta.
 
 **Modifica**
 
-1. In **Modifica** profilo per la mod, scegli il gruppo di assegnazione condiviso e il profilo originale, poi seleziona i valori grezzi da sovrascrivere.
+1. In Modifica profilo per la mod, scegli il gruppo di assegnazione condiviso e il profilo originale, poi seleziona i valori grezzi da sovrascrivere.
 
-- **Applica** modifica profilo e **Ripristina** assegnazione profilo supportano Annulla/Ripeti.
+- Applica modifica profilo e Ripristina assegnazione profilo supportano Annulla/Ripeti.
 
 > **ℹ️ Informazioni**
 >
@@ -1025,9 +1212,9 @@ L'implementazione è conservata.
 
 - **Bake** è l’ultimo passaggio di Modellazione e adattamento, non l’esportazione.
 - Dopo **Bake**, il pannello indica i passaggi successivi: scegli **Termina la modifica della mesh** in alto a destra, poi **Costruisci mod** nella pagina che si apre.
-- Con l’output **Modifica libera**, **Termina la modifica della mesh** salva direttamente il pacchetto.
+- Con l’output **Modifica libera**, Termina la modifica della mesh salva direttamente il pacchetto.
 
-- **Adatta** tutti gli indumenti attivi avvia le nuove configurazioni con aderenza al 100% e conserva le scelte esplicite per parti e isole della mesh.
+- Adatta tutti gli indumenti attivi avvia le nuove configurazioni con aderenza al 100% e conserva le scelte esplicite per parti e isole della mesh.
 - Gli strati di tessuto restano separati; gli accessori solidi riconosciuti e i fiocchi collegati mantengono la forma.
 
 1. Usa Componente rigido per i dettagli rigidi non riconosciuti.
@@ -1078,11 +1265,11 @@ Il riadattamento mantiene una sfumatura uniforme lungo le giunzioni di texture e
 Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 - Le piccole estremità possono restare unite a un accessorio rigido più grande nella stessa parte quando le impostazioni delle isole coincidono.
-- **Impostazioni**, regioni del corpo o maschere di protezione diverse mantengono le isole indipendenti.
+- Impostazioni, regioni del corpo o maschere di protezione diverse mantengono le isole indipendenti.
 
 - Gli adattamenti complessi e le modifiche ai cursori del corpo possono richiedere fino a 90 secondi.
 
-1. Controlla polsini, ascelle, cinture e decorazioni sottili prima di **Bake**; le pieghe complesse possono ancora richiedere correzioni manuali.
+1. Controlla polsini, ascelle, cinture e decorazioni sottili prima di Bake; le pieghe complesse possono ancora richiedere correzioni manuali.
 
 - Annulla un'applicazione errata o ricarica le mesh originali prima di riprovare.
 
@@ -1100,7 +1287,7 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 ### Termina la modifica della mesh
 
 > [!IMPORTANT]
-> - **Termina la modifica della mesh** accetta una revisione convalidata in CDMW.
+> - Termina la modifica della mesh accetta una revisione convalidata in CDMW.
 > - Non scrive una cartella mod e non installa un overlay.
 > - Per una mesh aperta da Esplora archivi, salva anche una bozza che puoi continuare dopo aver riavviato CDMW.
 > - **Costruisci mod** può riutilizzare la convalida finché un'altra modifica non cambia la revisione.
@@ -1129,6 +1316,9 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 - Scegli **Duplica...** per copiare una bozza e provare una variante senza modificare l'originale.
 - Scegli **Elimina...** per rimuovere una bozza. Per una mod costruita, **Rimuovi dall'elenco...** mantiene la cartella della mod; usa **Apri cartella** per eliminare tu stesso i suoi file.
 - Scegli **Aggiungi cartella della mod...** per una mod costruita con una versione precedente o da qualcun altro. **Continua a modificare** apre la sua mesh finita come nuovo passaggio di modifica, con i materiali, lo scheletro e le texture del gioco.
+- Crea nuovo oggetto elenca ogni pacchetto oggetto .cdmw che scrive, con le impostazioni con cui è stato scritto. Seleziona il pacchetto e scegli **Continua a modificare** per aprirlo in Crea nuovo oggetto.
+- Scegli Aggiungi pacchetto oggetto... per un .cdmw scritto con una versione precedente o da qualcun altro. **Continua a modificare** ricostruisce poi le sue impostazioni dal pacchetto. I pacchetti creati da altri strumenti, come i pacchetti di prefab o di texture, sono elencati ma non possono essere ripresi.
+- Per un pacchetto oggetto, **Rimuovi dall'elenco...** mantiene il file .cdmw e rimuove solo le sue impostazioni salvate.
 
 - Quando apri un file di gioco che ha già delle bozze, CDMW ti chiede cosa fare prima di caricare qualsiasi cosa.
 
@@ -1155,12 +1345,8 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 ### Costruisci mod
 
-- DMM, CDUMM e JMM sono i principali gestori di mod supportati.
-- Le strutture disponibili dipendono dallo strumento di esportazione; Field-JSON è un formato di uscita e gli overlay CDMW sono un percorso di installazione separato.
-
-> [!WARNING]
-> - JMM è obsoleto; la compatibilità non può essere garantita.
-> - Per le versioni attuali del gioco preferisci DMM o CDUMM.
+- **Costruisci mod** scrive pacchetti di file sciolti per DMM (Definitive Mod Manager).
+- Gli altri gestori di mod non sono supportati dopo l’aggiornamento del DLC di ottobre 2026.
 
 **Costruisci mod** include i file associati generati necessari.
 
@@ -1171,7 +1357,6 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 - Se l'esito è incerto, ispeziona l'output finale prima di riprovare con una nuova destinazione.
 
 - Dopo un Adattamento, **Costruisci mod** esclude il corpo su cui è stato adattato l'abbigliamento, anche in un passaggio di modifica successivo, così la mod cambia solo l'abbigliamento e le altre mod del corpo continuano a funzionare.
-- Anche Installa come overlay lo esclude.
 - Per includere anche le modifiche che hai fatto al corpo, attiva **Includi il corpo** nella finestra **Costruisci mod**.
 
 1. Per verificare un'esportazione, riapri l'output effettivamente completato con le sue dipendenze e confronta una modifica nota.
@@ -1181,11 +1366,12 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 - Aspetto dell'anteprima e convalida del pacchetto restano distinti dalle prove nel gioco.
 
-- **Esporta file mesh** scrive una risorsa ricostruita separata. **Costruisci mod** scrive un pacchetto di file separati per gestori mod o un pacchetto di gruppi di archivio DMM.
-- l'installazione come overlay richiede revisione, conferma, un gioco chiuso e un ripristino verificato. **Ripristina** l'ultima installazione overlay utilizza la ricevuta salvata.
+- **Esporta file mesh** scrive una risorsa ricostruita separata.
+- Gli overlay degli archivi sono disattivati perché incompatibili con l’aggiornamento DLC.
+- Gruppo archivio DMM scrive la mesh come gruppo di archivi in una cartella di pacchetto che DMM fornisce per percorso; nel gioco non viene installato nulla. Le acconciature vengono sempre create in questo modo, insieme alla loro scelta dal barbiere.
 
 1. Usa Texture per modificare le texture; Aspetto capelli offre anche un passaggio dedicato alla modifica DDS.
-1. Usa **Crea** nuovo oggetto per una nuova identità di equipaggiamento e Posizionamento & Animazioni per il posizionamento dell'equipaggiamento.
+1. Usa Crea nuovo oggetto per una nuova identità di equipaggiamento e Posizionamento & Animazioni per il posizionamento dell'equipaggiamento.
 
 Editor di mesh segue la lingua selezionata per l'interfaccia.
 
@@ -1228,12 +1414,49 @@ Editor di mesh segue la lingua selezionata per l'interfaccia.
 
 <a id="placement_studio"></a>
 
-**Posizionamento e animazioni** è l'area di lavoro focalizzata per modificare la posizione di un'arma o di un pezzo di armatura e il comportamento del suo percorso di animazione di estrazione/riponimento.
+- **Posizionamento e animazioni** cambia dove un personaggio porta un’arma e le relative animazioni, poi salva il risultato come mod per DMM.
+- La vista 3D è a sinistra; le schede a destra sono **Posizione**, **Animazioni**, **Modifica animazione**, **Armatura**, **Il tuo mod**, **Avanzate** e **Aiuto**.
 
-- Rivedi la destinazione nella viewport, regola i valori di posizionamento supportati e instradala a un altro socket compatibile.
-- Riassegna i riferimenti di animazione di disegno/archiviazione supportati senza presentare come sicura la creazione di animazioni complete non supportate.
-- scegli Prepara anteprima, confronta Prima e Dopo e controlla i dettagli e i file esatti. I controlli distinguono Superato, Avviso, Non verificato e Bloccato; il comportamento di runtime non supportato rimane non verificato.
-- Modifiche esaminate dal pacchetto per CDUMM, DMM o JMM; gli scambi di grafici non supportati o le modifiche binarie a lunghezza variabile rimangono al di fuori del flusso di lavoro consentito.
+**Sposta un’arma altrove sul corpo**
+
+1. Scegli **Carattere** e **Arma** in alto. Lo slot corrispondente viene selezionato per te.
+1. Su **Posizione**, scegli un punto in **Portata su**. L’arma si sposta lì quando viene riposta e riceve un punto di attacco proprio, così nient’altro si muove con lei.
+1. Imposta **Mostra arma** a **Metti via**, prova le armature nella scheda **Armatura** e premi **Controlla compenetrazioni**.
+1. Facoltativo: in **Animazioni**, scegli **Usa le animazioni di un’altra arma…** per assegnarle un’estrazione che raggiunga il nuovo punto. Vedi ogni file che cambierebbe e puoi guardare il risultato prima di modificare qualcosa.
+
+**Perfeziona posizione o angolo**
+
+- **Posizione > Regolazione fine** mostra già il punto di attacco che mantiene l’oggetto come appare sullo schermo. Usa i pulsanti **Sposta** e **Passaggio**, inserisci un **Angolo**, oppure scegli **Sposta**, **Ruota** o **Inclinazione** e trascina nella vista.
+- La nota sotto il nome del punto indica cos’altro si muove con esso. Un punto di attacco condiviso da più slot non può essere salvato dopo una modifica, perché li sposterebbe tutti; sposta l’oggetto con **Portata su** invece.
+
+**Modifica un’animazione o creane una nuova**
+
+1. Riproduci l’animazione in **Animazioni**, apri **Modifica animazione** e scegli **Modifica l’animazione in riproduzione**. **Crea una nuova animazione da questa posa** crea invece una nuova animazione dalla posa sullo schermo.
+1. Scegli un **Osso**, oppure fai clic sulla sua articolazione nella vista, sposta la testina di riproduzione sulla linea temporale in cima alla scheda e **Girare** o **Sposta** l’osso. Ogni modifica inserisce un fotogramma chiave per quell’osso in quell’istante, in aggiunta all’animazione; tra i fotogrammi chiave l’osso passa gradualmente dall’uno al successivo. Trascina un fotogramma chiave sulla linea temporale per spostarlo a un altro istante, oppure fai clic destro per rimuoverlo.
+1. Per posizionare una mano o un piede, usa **Raggiungi un punto con una mano o un piede**: **Sposta** la mano o il piede e il braccio o la gamba si piega per raggiungere quel punto. **Fissa qui** mantiene la mano o il piede fermo, come un piede a terra o una mano su un’impugnatura, finché non usi **Rilascia qui**. Se il corpo si allontana oltre la portata del braccio o della gamba, l’arto si distende verso quel punto.
+1. Modifica **Velocità** o il tratto di animazione usato, riproducila al contrario, mantieni la posa finale, cambia la **Distanza percorsa**, **Specchia sinistra e destra**, oppure riprendi una parte del corpo, ad esempio le braccia, dall’animazione selezionata in **Animazioni**. Il personaggio mostra ogni modifica mentre la fai.
+1. **Accoda un’altra animazione a questa** riproduce l’animazione selezionata in **Animazioni** subito dopo. Le due si mescolano durante la **Dissolvenza**, e il personaggio prosegue dal punto in cui termina la prima, rivolto nella stessa direzione.
+1. Per animare in Blender, scegli **Esporta per Blender…**, importa il .glb in Blender, anima le articolazioni, esporta in glTF 2.0 con l’animazione e scegli **Importa da Blender…**. Le ossa vengono abbinate per nome.
+1. Controlla **Sostituisce**, che indica l’animazione del gioco da sostituire, poi scegli **Aggiungi a «Il tuo mod»**. Il gioco continua a richiedere quel file e riceve il nuovo movimento; le copie per la distanza (LOD) non vengono modificate.
+
+**Salva il mod**
+
+1. Aperto **Il tuo mod**. Ogni modifica è descritta con parole semplici; deseleziona ciò che vuoi escludere oppure rimuovilo.
+1. Dai un nome al mod e scegli **Direttamente nella cartella mod di DMM** o **Una cartella a mia scelta**, poi premi **Salva come mod**.
+1. In DMM, seleziona il mod e premi Mount. Il README.txt del mod elenca cosa controllare nel gioco.
+
+> [!WARNING]
+> **Avanzate** contiene l’elenco completo dei punti di attacco con i relativi effetti, la creazione di nuovi punti, Ossa guidate (sperimentale: il gioco potrebbe non leggere questi file), Comportamento del rig, reindirizzamento dei grafici delle azioni e file modificati esatti.
+
+> [!WARNING]
+> - **Sperimentale:** le animazioni modificate e nuove, Raggiungi, Fissa, le unioni e la regolazione dei tempi, e i mod salvati da **Il tuo mod** non sono ancora stati provati nel gioco.
+> - Controlla il risultato nel gioco prima di farci affidamento.
+
+A ogni apertura la scheda confronta le proprie copie dei file con il gioco installato e le rinnova dopo un aggiornamento.
+
+> [!NOTE]
+> - Le modifiche precedenti a un aggiornamento non possono essere salvate.
+> - Anteprime e controlli in questo strumento non dimostrano il comportamento nel gioco; prova il mod nel gioco.
 
 #### Riferimenti
 
@@ -1580,40 +1803,48 @@ In pratica, utilizza i profili del flusso di lavoro per il comportamento batch r
 
 ### Gestione delle mod
 
-1. Aperto **Utilità > Gestione delle mod** senza creare un oggetto o leggere prima gli archivi **Crea** nuovo oggetto.
+- DMM (Definitive Mod Manager) carica gli oggetti di CDMW nel gioco.
+- Gestione delle mod tiene un elenco di pacchetti di oggetti .cdmw e li invia a DMM come un’unica mod.
 
-- **Panoramica** mostra lo stato delle installazioni, le cartelle di archivi mancanti e le scorciatoie. **Mod installate** elenca le installazioni CDMW con anteprime dei modelli. **Oggetti indipendenti** installa pacchetti sperimentali .cditem.
-- **Riconfeziona** converte cartelle o ZIP di mod per un gestore supportato e mostra i risultati nella stessa pagina.
-- **Unisci mod** combina cartelle mod compatibili in un pacchetto separato. **Controlla i mod dopo gli aggiornamenti del gioco** confronta i dati sorgente registrati con il gioco corrente.
-- **Recupero** offre azioni per ricostruire, riapplicare e ricominciare, e controlla le modifiche agli archivi originali prima di spostarle in un overlay.
-- La rimozione e il ripristino richiedono revisione e conferma, quindi preservare il flusso di lavoro di backup e rollback esistente. L'anteprima non scrive negli archivi del gioco.
+1. In Mod, scegli Aggiungi pacchetti di oggetti e seleziona i file .cdmw.
+1. Seleziona i pacchetti da inviare, oppure non selezionarne nessuno per inviarli tutti, e scegli **Invia a DMM**. La prima volta, scegli la cartella di DMM, quella che contiene DMM.exe, se CDMW non la trova.
+1. In DMM, attiva la mod chiamata CDMW items, fai clic su Mount e avvia il gioco da DMM.
+
+- I pacchetti salvati prima dell’introduzione dell’estensione .cdmw terminano con .cditem.
+- Vengono comunque caricati e non richiedono alcuna conversione.
+
+- Un nuovo invio sostituisce CDMW items.
+
+1. Tieni tutti i tuoi oggetti CDMW in quell’unica mod: una mod DMM contiene tabelle complete di oggetti e negozi, quindi due mod di questo tipo sostituiscono gli oggetti l’una dell’altra.
+
+- Ogni oggetto mantiene il suo ID da un invio all’altro, così i salvataggi ritrovano i propri oggetti; CDMW registra gli ID nella cartella .cdmw dentro la cartella del gioco.
+
+Dopo un aggiornamento del gioco, invia di nuovo gli oggetti.
+
+> [!NOTE]
+> Un pacchetto rifiutato per una dipendenza di gioco incompatibile va prima aggiornato in Crea nuovo oggetto.
+
+Una mod DMM che sostituisce le tabelle degli oggetti o dei negozi può nascondere gli oggetti di CDMW.
 
 <a id="mod_package_retrofit"></a>
 
 ### Retrofit/Repackage
 
-1. Aperto **Utilità > Gestione delle mod > Riconfeziona** per controllare e convertire cartelle o ZIP di mod esistenti per un gestore supportato.
-
-- Apri la mod esistente, rivedi i file e i metadati rilevati e scegli il layout di destinazione desiderato.
-- Scrivi il risultato riconfezionato come output separato anziché modificare gli archivi di gioco distribuiti.
-- Utilizzare i metadati del gestore e il report della cartella generati per esaminare il risultato prima dell'installazione.
+- La conversione delle mod tra gestori di mod non è più disponibile.
+- Dall’aggiornamento del DLC di ottobre 2026 CDMW scrive mod solo per DMM (Definitive Mod Manager) e i nuovi oggetti anche come pacchetti .cdmw.
 
 <a id="mod_packaging"></a>
 
 ### Creazione pacchetti mod & output
 
-- DMM, CDUMM e JMM sono i principali gestori di mod supportati.
-- Le strutture disponibili dipendono dallo strumento di esportazione; Field-JSON è un formato di uscita e gli overlay CDMW sono un percorso di installazione separato.
-
-> [!WARNING]
-> - JMM è obsoleto; la compatibilità non può essere garantita.
-> - Per le versioni attuali del gioco preferisci DMM o CDUMM.
+- **Costruisci mod** scrive pacchetti di file sciolti per DMM (Definitive Mod Manager).
+- Gli altri gestori di mod non sono supportati dopo l’aggiornamento del DLC di ottobre 2026.
 
 L'app mantiene separati l'output del flusso di lavoro normale e il pacchetto pronto per la modifica in modo da poter esaminare i risultati prima di inserirli in un gestore mod.
 
 - **Radice di uscita** è la normale cartella dei risultati DDS per Texture Workflow.
 - **Esportazione pronta per le mod** scrive un albero di file separati con prefisso pacchetto con `manifest.json` e metadati del gestore opzionali quando la modalità di esportazione è abilitata.
-- **Gestori mod di destinazione**: seleziona un profilo supportato dallo strumento che produce il pacchetto. I pacchetti di mesh, texture e nuovi oggetti hanno strutture e limiti di compatibilità diversi. Mantieni intatti la struttura delle cartelle e i descrittori generati; non copiare le regole dei metadati da un altro flusso di lavoro.
+- **Gestori mod di destinazione**: i pacchetti vengono scritti per DMM. I pacchetti di mesh, texture e nuovi oggetti hanno strutture e limiti di compatibilità diversi. Mantieni intatti la struttura delle cartelle e i descrittori generati; non copiare le regole dei metadati da un altro flusso di lavoro.
 - **Sostitutivo della texture** è solitamente il percorso più pulito per l'output di texture una tantum pronto per il mod perché inizia dal file modificato e dalla sua corrispondenza originale.
 - **Esplora archivi** i flussi di lavoro delle patch sono operazioni esplicite e confermate con supporto di backup/ripristino dove implementato. Non fanno parte della normale navigazione.
 
@@ -1637,21 +1868,12 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 - Cambiare il nome della cartella mod modifica i metadati del pacchetto, non l'identità dell'oggetto.
 - Aggiornare un pacchetto indipendente esistente richiede di conservare esplicitamente l'identità del pacchetto selezionato.
 
-1. **Aggiungi a una mod esistente** estende deliberatamente un pacchetto selezionato.
+1. **Aggiungi a una mod esistente** estende il pacchetto selezionato.
+1. Controlla gli oggetti e i file inclusi prima di esportare.
 
-- **Includi oggetti montati in una nuova mod** copia gli oggetti supportati degli overlay installati in un pacchetto separato.
+- Pacchetto oggetto · .cdmw scrive un pacchetto portabile che conserva l’identità dell’oggetto.
 
-1. Controlla tutti gli oggetti e gli archivi inclusi e segui le istruzioni generate di sostituzione e ripristino, invece di attivare insieme i pacchetti originali e quello combinato.
-
-Pacchetto oggetto indipendente scrive un pacchetto di creazione portatile .cditem, non un archivio del gioco.
-
-> [!WARNING]
-> Aggiungilo in Gestione delle mod, controlla **Applica modifiche** e usa il percorso di avvio sperimentale documentato.
-
-L'installazione fisica è un'azione avanzata separata.
-
-> [!NOTE]
-> Conflitti di proprietà irrisolti, dipendenze mancanti e moduli non supportati restano bloccati.
+1. Aggiungilo nella pagina Mod di Gestione delle mod e scegli **Invia a DMM**; DMM lo carica nel gioco.
 
 #### Riferimenti
 
@@ -1699,6 +1921,8 @@ L'installazione fisica è un'azione avanzata separata.
 
 - Cerca con anteprima e contesto di corrispondenza colorato per sintassi.
 - Lavora con dati di archivio o cartelle di file separati.
+- In Filtro del percorso, il testo semplice corrisponde in qualsiasi punto del percorso. Con \* o ? come caratteri jolly, \*.xml corrisponde ai nomi dei file e object/\* corrisponde a quella cartella a qualsiasi profondità.
+- Con Regex attivato, ^ e $ indicano l'inizio e la fine di ogni riga.
 - Esporta i risultati corrispondenti preservando la struttura delle cartelle.
 
 #### Riferimenti
@@ -1735,12 +1959,31 @@ L'installazione fisica è un'azione avanzata separata.
 
 ### Ricerca
 
-**Ricerca** è la superficie di analisi per famiglie di texture raggruppate e revisioni pesanti di metadati.
+Ricerca risorse studia le texture nella vista attuale di Esplora archivi: come si raggruppano in set, di che tipo è ogni texture, cosa vi fa riferimento e come le tue texture ricostruite si confrontano con gli originali.
 
-- Ispeziona le famiglie DDS raggruppate e i relativi ruoli semantici dedotti.
-- Usa **Resolver sconosciuto** per rivedere e assegnare classificazioni incerte.
-- Apri analisi DDS, report, riferimenti e note locali.
-- Rivedi i riepiloghi del pianificatore/percorso/profilo e il contesto a livello di famiglia prima di impegnarti in rischiose modifiche al flusso di lavoro.
+> [!NOTE]
+> Legge soltanto gli archivi e non modifica i file del gioco.
+
+1. Carica gli archivi in Esplora archivi e filtralo sui file che vuoi studiare.
+1. Apri Ricerca risorse in Utilità e fai clic su **Aggiorna la ricerca**. Set di texture, Revisione della classificazione, Mappa termica e Analisi della texture mostrano questa istantanea finché non aggiorni di nuovo; Riferimenti cerca nell'archivio corrente e Vincoli dell'interfaccia utente ha una propria scansione.
+1. Scegli una pagina nella riga delle schede. Nella maggior parte delle pagine il pannello File di archivio a destra elenca gli stessi file; selezionane uno per vederne l'anteprima. Revisione della classificazione e Analisi della texture mostrano invece lì i propri dettagli.
+
+| Pagina | Cosa mostra | Cosa fare |
+| --- | --- | --- |
+| Set di texture | Texture correlate raggruppate in set e il tipo assegnato a ciascuna texture. | Seleziona un set e fai clic su **Estrai insieme selezionato** per estrarre insieme le sue texture e i file sidecar. |
+| Revisione della classificazione | Texture che non è stato possibile classificare con sicurezza, con anteprima e i motivi di ogni suggerimento. | Scegli un'etichetta. In Salva per, scegli questo file, i file sconosciuti di questa famiglia o i file sconosciuti delle famiglie selezionate. Rimuovi da elimina di nuovo le etichette salvate. |
+| Riferimenti | Materiali, sidecar e file XML che puntano a una texture, oppure le texture usate da un materiale. | Fai clic su **Trova riferimenti** in File di archivio o fai doppio clic su un file. Puoi anche digitare un percorso nell'archivio e fare clic su Risolvi. |
+| Vincoli dell'interfaccia utente | Texture dell'interfaccia la cui dimensione a schermo è fissata da un riquadro GetRect nell'XML dell'interfaccia del gioco. | Fai clic su **Scansione riferimenti UI Rect**. Ingrandire solo una texture del genere non la rende più grande nel gioco. |
+| Mappa termica | Dove si concentrano le texture, ordinate per area di sistema, cartella e pacchetto. | Passa il mouse su una riga per vedere percorsi di esempio. |
+| Analisi della texture | Catene di mip, normal map e budget di memoria delle tue texture ricostruite confrontate con gli originali. | In Texture, imposta entrambe le cartelle DDS, quella degli originali e quella delle tue texture ricostruite, poi aggiorna. Seleziona una riga per i dettagli o esporta il report in CSV o JSON. |
+| Note | Le tue note e i tuoi tag su file di archivio, risultati di Ricerca di testo o file confrontati. | Scegli una destinazione, scrivi la nota e fai clic su **Salva nota**. Le note vengono salvate accanto all'EXE. |
+
+- Le etichette salvate restano su questo PC.
+- Le scansioni successive e le policy delle texture usate durante la build le riutilizzano.
+
+> [!WARNING]
+> - I tipi di texture e i riferimenti derivano da nomi di file, percorsi e file sidecar.
+> - Considerali indizi da verificare, non la prova di come il gioco usa una texture.
 
 #### Riferimenti
 
@@ -1771,7 +2014,7 @@ L'installazione fisica è un'azione avanzata separata.
 - **Profilo > Esporta profilo** scrive sia la configurazione del flusso di lavoro che uno snapshot completo delle impostazioni.
 - I profili correnti includono percorsi, regole/profili del flusso di lavoro, metadati del pacchetto mod, controlli attuali di Esplora archivi, aspetto, lingua, ripristino all'avvio, prestazioni, cache di archivio/preferenze di indicizzazione, controlli grafici di anteprima 3D, opzioni di sostituzione texture, preferenze del pennello/strumento Texture Editor, istruzioni di sicurezza e geometria della finestra salvata.
 
-- Un profilo dell'app è un'istantanea dell'intera app, non un profilo separato per scheda. **Include** le preferenze per strumento e il layout della finestra separata all'interno di quel file di profilo.
+- Un profilo dell'app è un'istantanea dell'intera app, non un profilo separato per scheda. Include le preferenze per strumento e il layout della finestra separata all'interno di quel file di profilo.
 - **Importa profilo** ripristina prima la configurazione del flusso di lavoro, quindi ricarica le impostazioni dell'app salvate nei controlli **Impostazioni** live, Sostituzione texture ed Editor texture.
 - L'importazione rifiuta un file che non contiene né campi di configurazione né un'istantanea delle impostazioni, anziché accettarlo e ripristinando silenziosamente la configurazione ai valori predefiniti. Un profilo la cui istantanea delle impostazioni è vuota lascia inalterate le impostazioni memorizzate invece di cancellarle.
 - I profili non salvano archivi aperti, documenti attivi o sessioni di progetto per scheda.
@@ -1804,6 +2047,9 @@ Nel layout «Compatto», seleziona Discord sopra «Aiuto» nella barra laterale 
 ### Impostazioni, file e dipendenze
 
 L'app memorizza le impostazioni locali e la cache di archivio accanto all'eseguibile o al checkout dell'origine locale.
+
+- L’eseguibile portatile per Windows si chiama CDMW.exe.
+- La versione è indicata in Informazioni o nelle proprietà del file di Windows; il file delle impostazioni mantiene il nome CrimsonDesertModWorkbench.cfg.
 
 - **File di configurazione**: `CrimsonDesertModWorkbench.cfg`
 - **Cache di archivio**: `workspace/cache`
@@ -1925,7 +2171,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=f7868e87ea2b248708c53d7ef1b04bb30b546d78d31305cbb0466b81f564d39d)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=23cb8f451dca50c443786ae260a4c8a99d81ce5fd697a4280865f7ab7b265c99)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -4711,6 +4957,12 @@ Questi codici provengono dalla specifica dell'oggetto e dalle regole di modifica
 
 **Fonte**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
+**`placement.swap_not_for_dmm`**
+
+- `DMM can only add stock lines, so a Swap placement cannot be sent to DMM or written as a DMM mod folder. Choose Add to shop for an item that goes to DMM.`
+
+**Fonte**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
 **`price.duplicate`**
 
 - `Item {edit.item_key} is priced twice.`
@@ -5206,6 +5458,12 @@ Questi diagnostici provengono da ispezione dei materiali importati, sintesi dell
 - Il dettaglio allegato identifica il valore o la dipendenza in errore. Segui le indicazioni di ripristino di questa sezione.
 
 **Fonte**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+
+**`material_synthesis_budget_exceeded`**
+
+- Il dettaglio allegato identifica il valore o la dipendenza in errore. Segui le indicazioni di ripristino di questa sezione.
+
+**Fonte**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
 **`material_synthesis_fallback`**
 
@@ -6204,4 +6462,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.11.0-alpha.29` · `d3586f6afa0c`
+CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`

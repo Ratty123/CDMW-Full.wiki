@@ -805,6 +805,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Texture contract warning: generated DDS is not referenced by the patched material sidecar: {texture_path}.`
 - `ignore`
 - `replace`
+- `{source_png.name}: colour texture output uses BC7_UNORM instead of template format {output_format}.`
 - `{source_png.name}: normal map output uses BC5_UNORM instead of template format {output_format}.`
 - `{source_png.name}: output DDS size {output_width}x{output_height} is smaller than source {source_width}x{source_height}.`
 - `{texture_set.material_name}: {len(pbr_slots)} standalone PBR source map(s) were detected but not auto-bound because Crimson Desert material sidecars expect packed game mask textures such as _ma/_mg/_sp. {detail}`
@@ -935,4 +936,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.11.0-alpha.29
+CDMW 0.12.0-alpha.1

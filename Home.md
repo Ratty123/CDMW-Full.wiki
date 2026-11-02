@@ -65,7 +65,7 @@
 | --- | --- |
 | Assets | [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#new_item_studio), [Archive Browser](https://github.com/Ratty123/CDMW-Full/wiki/Home#archive_browser), [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#model_library), and [Icon Creator](https://github.com/Ratty123/CDMW-Full/wiki/Home#icon_creator) |
 | Authoring | [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#mesh_editor), [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#placement_studio), and [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#workflow_overview) |
-| Utilities | [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#mod_management) (including [Repackage](https://github.com/Ratty123/CDMW-Full/wiki/Home#mod_package_retrofit)), [Format Explorer](https://github.com/Ratty123/CDMW-Full/wiki/Home#format_explorer), [Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#translation_studio), [Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#research), and [Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#text_search) |
+| Utilities | [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#mod_management), [Format Explorer](https://github.com/Ratty123/CDMW-Full/wiki/Home#format_explorer), [Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#translation_studio), [Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#research), and [Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#text_search) |
 
 - On a first run, follow the [First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#first_run_checklist).
 - Compact Workspace is the first-run layout; a saved Compact or Classic choice remains authoritative.
@@ -147,14 +147,14 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 | Name | Path |
 |---|---|
 | [Browse Archives](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-archive-browser) | Assets > Browse Archives |
-| [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item) | Assets > **Create** New Item |
+| [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item) | Assets > Create New Item |
 | [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-model-library) | Assets > Model Library |
 | [Item Icons](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-item-icons) | Assets > Item Icons |
 | [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > Mesh Editor |
 | [Drafts & Mods](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > **Drafts & Mods** |
 | [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations) | Authoring > Placement & Animations |
 | [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures) | Authoring > Textures |
-| [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management) | Utilities > **Mod** Management |
+| [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management) | Utilities > Mod Management |
 | [Inspect File Formats](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research) | Utilities > Inspect File Formats |
 | [Edit Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search) | Utilities > **Edit** Translations |
 | [Asset Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research) | Utilities > Asset Research |
@@ -250,6 +250,8 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 
 - [Archive Browser](#archive_browser)
 - [Archive Browser Guides](#archive_guides)
+- [Prefab Inspector](#prefab_inspector)
+- [HKX Physics Editor](#hkx_physics_editor)
 
 </details>
 
@@ -265,6 +267,18 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 > - Optional global sidecar indexing can take a long time because it reads many material sidecars to build reverse texture connections.
 > - If you enable it, let it complete; worker count and cache behavior are configured in **Settings > Performance**.
 
+- Game-folder scans ignore .CrimsonModsCache and bin64/.CrimsonModsCache by default.
+- Saved custom exclusion lists stay unchanged.
+- To exclude the cache manually, add bin64/.CrimsonModsCache in **Settings** > Paths > Ignored folders, then reload or refresh the archives.
+- No files are deleted.
+
+- If a scan fails, the error window shows the failing archive path when the worker provides it.
+- For a recognised mod or backup folder, Exclude folder and refresh saves that folder in Ignored folders and starts a new scan.
+
+> [!NOTE]
+> - This does not delete files.
+> - Original game archives and unknown folders do not receive this shortcut; review Details and verify the installation when appropriate.
+
 | Area | What it is for | Typical actions |
 | --- | --- | --- |
 | Archive Files | Browsable index of package entries. | Filter, sort columns, resize columns, switch Flat/Folders/Categories, select files or folders, and read the **State** column for active mod/original/shadowed duplicate status. |
@@ -273,7 +287,7 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 | Details | Structured metadata and diagnostics. | Check sizes, compression, package labels, strings, import summaries, preview diagnostics, and warnings. |
 | Item Finder | Visual item lookup backed by iteminfo, localization, icons, and archive relationships. | Search by item name/category, browse icons, jump back to archive entries, and choose a placement source from resolved item assets. |
 | Mesh Actions | Inspection, export, and direct mesh authoring. | **Open in Mesh Editor**, export OBJ/FBX and dependencies, inspect references, and keep unrelated HKX/placement workflows separate. |
-| Placement & Animations | Equipment placement and animation review. | Open the dedicated workspace from Authoring. HKX actions are temporarily absent from the Tools and file context menus; read-only inspection remains available. |
+| Placement & Animations | Equipment placement and animation review. | Open the dedicated workspace from Authoring. HKX physics files open in the HKX Physics Editor from the Tools menu or the file's context menu. |
 
 - Scan package roots and cache the discovered archive index locally.
 - Filter by path, package, folder, likely role, size, and previewability, then switch between flat and tree browsing as needed.
@@ -286,25 +300,41 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 - Use **Body & Face Finder** to browse character models and appearance variants, including creatures and mounts, with thumbnails and an independent interactive preview.
 - Inspect referenced model textures, export supported meshes as OBJ/FBX with dependencies, or open one directly in Mesh Editor. Replacement/import-preview, swap, material editing, and texture-tool handoffs are not Archive Browser mesh actions.
 - Use [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#placement_studio) to review supported equipment placement, sockets, and animation replacements.
-- Inspect and extract DDS entries without editing them here, patch supported audio entries, and restore backups created by supported non-texture patch operations.
+- Use [Prefab Inspector](https://github.com/Ratty123/CDMW-Full/wiki/Home#prefab_inspector) to change what a prefab is built from and save it as a mod.
+- Inspect and extract DDS entries without editing them here, and restore backups created by supported non-texture patch operations.
+- Replace sounds and edit sound banks as DMM loose mods: **Import WAV as Loose Mod** on a `.wem`, and **Replace Embedded Sound as Loose Mod** or **Edit Sound Bank as Loose Mod** on a `.bnk`. The installed game archives are not changed. See [Archive Browser Guides](https://github.com/Ratty123/CDMW-Full/wiki/Home#archive_guides).
 - Use Textures for editing, recolor, upscaling, and replacement review.
 
 - October 2026 DLC: scan the complete game folder to include dlc/dlc_01.
-- Browsing and extraction support compact archive indexes, including DLC item and character names.
-- Direct archive patching, overlay installation and **Create** New Item are not supported for this new layout.
+- Browsing, extraction and Create New Item support the compact base and DLC tables.
+- Empty DLC tables are skipped; incomplete nonempty tables still stop loading.
+- Create New Item exports DMM mod folders and .cdmw item packages; other mod managers are not supported after the update.
+- Direct archive patching and overlay installation remain unavailable.
 
-1. Keep the original archives unchanged.
+> [!NOTE]
+> Export checks do not establish in-game compatibility.
 
-> [!WARNING]
-> Successful extraction does not establish editing or in-game support for every file type.
+A compact PAMT extension table may omit its final zero byte if its declared size matches exactly.
+
+> [!NOTE]
+> Invalid tables are still rejected; archive writes remain unsupported.
 
 - Item Finder shows recovered ship icons and model links; unavailable icons keep a letter tile.
 - Body & Face Finder reads character names from both the base game and DLC.
+
+- The DLC ships its own copies of about 13,500 base files, mostly textures, level data and models.
+- Archive Browser, previews and the editors open the DLC's copy, which the game is expected to load instead of the base file.
+- Searching by item name also finds DLC items.
+- Texture packages can replace textures that only the DLC ships; such a package needs the DLC installed.
+- Audio entries offer **Import** WAV as Loose **Mod**, which writes a loose mod for DMM instead of changing the game archives.
 
 If a DDS preview shows raw bytes, open Details and include the file path and the Decoded preview failed line in your report.
 
 > [!NOTE]
 > Readable strings alone do not identify the decoding error.
+
+- Prepared archive files and DDS preview caches support long Windows paths without changing Windows settings.
+- If access still fails, Details includes the operating-system error and path length.
 
 - Reopen the DDS entry or choose Refresh to retry a failed preview.
 - Raw-byte fallbacks are not saved as successful previews.
@@ -312,7 +342,12 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 - Not every archive format is editable.
 - Browsing and preview support is broader than patch support, so use the visible actions beside the preview to see what is currently available for the selected entry.
 
+- If a model's referenced textures are unavailable, Preview shows its geometry with a Textures unavailable warning.
+- Texture defaults from another material are not reused.
+
 #### Batch OBJ / FBX export
+
+OBJ export supports Chinese and other non-English characters in output folder and file names, regardless of the interface language.
 
 1. Select PAC, PAM or PAMLOD file rows with Ctrl or Shift. Folders and other file types are excluded.
 1. Open Export and choose Export Selected as OBJ... or Export Selected as FBX..., then choose an output folder.
@@ -340,6 +375,109 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 - Use inclusion filters for what you want and exclusion filters for noisy families.
 - For meshes and sidecars, click **Asset Family** to load related textures, XML, material sidecars, skeletons, and metadata only when needed.
 - Use **Item Finder** for name/icon/category-based lookup when the archive path is unknown.
+
+#### Reverse reference search
+
+1. Select a texture, sound, animation clip, blend space, action chart or sequence, open Asset Family, and click Find references to search supported files in the loaded archives.
+1. Review Confirmed references separately from Name-based guesses. Incoming files appear in Used By and Asset Family without becoming automatic export dependencies.
+
+Confirmed references identifies explicit paths or Wwise media IDs.
+
+> [!NOTE]
+> An ID does not identify the language or archive override used at runtime.
+
+Complete event, music and gameplay-trigger chains are not reconstructed.
+
+Sound searches check banks and text metadata first.
+
+> [!NOTE]
+> Bank IDs match numeric .wem filenames; named sounds need a path or filename reference.
+
+- Action charts, blend spaces and sequences store clips and sub-charts relative to the folders the game reads them from.
+- Those paths count as confirmed references, and an action chart's Asset Family lists the clips, blend spaces, sub-charts and prefabs it names.
+
+#### Edit an action chart
+
+1. In Archive Browser, click **Action Charts** and choose **Find Action Chart by Character...**, select a character's weapon slot and click **Edit Chart**. You can also right-click an action chart (.paac) and choose **Edit Action Chart...**.
+1. Under each slot, the finder lists the charts that slot's chart includes. Which chart plays depends on the weapons equipped, so check the slot for that loadout and its included charts: Kliff's dual-wield idle comes from dualweapon_upper, which his SubWeapon chart includes.
+1. On the Animations tab, select an animation. Change its clip or blend space and click **Set for This Animation**; other animations that play the same clip keep theirs.
+1. **Use Clip Length** sets the animation's Clip end to the length of the clip in the Clip field. **Show in Archive Browser** finds that clip so you can preview it while the editor stays open.
+1. Click **Other Charts Playing This Clip...** to see which other charts play the selected clip and which characters use them. The game picks a chart from the character and the weapon in hand, so tick every chart that should change and click **Change in Ticked Charts**; they get the same clip change in the same mod when you export.
+1. Type new timing values in the New column under Timing. The chart speed rate above the tabs scales the whole chart.
+1. Some moves, such as dodges and rolls, may play from the character's lower-body chart (for Kliff, basic_lower). If a timing change does not show in game, check that chart too.
+1. Under Frame events, select an event to change its socket, equipment part, effect, prefab or sequencer, or a socket event's mode and blend time. Choose Only this animation or Every animation using this event, then click **Set Event Fields**.
+1. On the Names and Paths tab, choose a table, select an entry and click **Replace Everywhere** to change every use of it in the chart.
+1. Click **Apply and Re-read**. The tables and the changes list now show what the edited chart holds.
+1. Click **Export DMM Mod...**, name the mod and click **Send to DMM**, then enable it in DMM and click Mount. **Save Mod Folder...** writes the same mod folder somewhere else.
+1. To ship several charts as one mod, export each chart under the same mod name with Keep the other charts already in a mod with this name ticked. To continue a mod later, click **Action Charts**, choose **Open Action Chart Mod...** and select its folder.
+
+Only the fields listed above can change.
+
+> [!NOTE]
+> - Branches, conditions and other frame-event contents stay as shipped, and the shared commonactioninfo tables cannot be edited.
+> - CDMW warns when a clip, blend space or sequencer is not in the game's archives, or when a socket, part or effect name is not in the chart; a socket or part the character does not have does nothing.
+
+If a new clip is longer or shorter, adjust the animation's start and end times.
+
+> [!WARNING]
+> Clip changes (once every chart that plays the clip was changed), the chart speed rate and speed windows worked in game; other timing values and event edits have not been tested in game yet.
+
+- Asset Family lists a clip's event metadata, distance LOD and other voice-language copies as Path layout.
+- A lip-sync clip and the voice line with the same name and language are paired as Line name; neither file names the other.
+- Wwise sound details show the codec, length, loop points and markers.
+
+> [!NOTE]
+> The search is read-only and cancellable.
+
+Files above 32 MiB are skipped; searches continue in bounded batches without a fixed total byte limit, up to 2,000 results.
+
+> [!NOTE]
+> Review skipped, unreadable and unsupported counts; no matches does not mean unused.
+
+#### Edit game table values
+
+1. In Archive Browser, right-click a game data table (`.staticinfoheader` or `.staticinfobody`), such as inventory or dropsetinfo, and choose **Edit Game Table Values...**.
+1. Pick a table and click **Load table**, then select a row. Type part of a name or a key to filter the rows.
+1. Select a value, type the new value and click **Set value**. The changes list collects every change for this mod, across tables.
+1. Name the mod and click **Write DMM Mod…**, then enable it in DMM and click Mount.
+
+- Offered values are bag sizes, drop chances and quantities in drop sets, the chance an NPC drops its equipment, the experience for each level, skill levels and cooldowns, bounty increases, mercenary limits and gameplay switches.
+- Drop chances are in millionths: 1,000,000 is every time.
+
+> [!NOTE]
+> - Rows the DLC changes keep the DLC's other values, and rows that exist only in the DLC cannot be changed, because DMM does not take a mod's copy of a DLC table.
+> - To ship table changes with a new item, use **Game table changes…** on Create New Item's Stats step; item packages (.cdmw) do not carry them.
+
+None of these changes have been tested in game.
+
+#### Replace sounds and edit sound banks
+
+1. To replace a sound, right-click a `.wem` and choose **Import WAV as Loose Mod**, or right-click a `.bnk` and choose **Replace Embedded Sound as Loose Mod** to pick one of the sounds it carries.
+1. Pick the new audio. A `.wem` made with your own Wwise install is used as it is; other audio becomes uncompressed PCM with the original's channels and sample rate, which is several times larger.
+1. CDMW finds every sound bank that plays that sound and writes them with the new file into one mod, so the banks describe the new size and format. This can take a minute on the first scan of all banks.
+1. To change a bank's stored values, right-click a `.bnk` and choose **Edit Sound Bank as Loose Mod**. Change volume, pitch, filters, delays, loop counts or playlist weights in the **New** column, add or remove those properties, or add a sound to a random container (a copy of one of its sounds playing your audio) or remove one.
+1. Choose the export folder, then copy the mod into DMM's mods folder, enable it and Mount.
+
+- On a bus, Volume only affects sounds routed straight to that bus; BusVolume is the bus's own volume.
+- Music keeps the original sound's clip length: a longer replacement is cut off and a shorter one is followed by silence. The completion message says so.
+- DMM treats files in a language folder (for example `sound\windows\english(us)\`) as a language variant and only uses them when that language is selected in DMM.
+
+> [!WARNING]
+> - **Limits:** CDMW cannot encode Wwise Vorbis itself.
+> - A named voice line (a `.wem` with a name instead of a number) accepts only a Wwise Vorbis `.wem`, because the game decides how it is decoded; replacing one has not been tested in game yet, and neither has removing a sound from a container.
+> - Sounds that a bank only streams with an unrecognised prefix, or that play through the game's external sources, are refused.
+> - Value edits, added properties, swapped sounds, PCM and added container sounds were tested in game through DMM.
+
+#### Add bones to a skeleton
+
+1. Right-click a `.pab` skeleton and choose **Add Bones...**.
+1. Pick the bone to hang new bones from, in the tree or on the front and side views, then click **Add Child Bone** or **Add Chain...** and set each new bone's offset.
+1. Click **Save as Mod...** to write a mod-ready loose package, or **Save Draft...** to continue later.
+1. For a new item, choose **Add bones...** in Create New Item's Rig row instead, so an imported model can be weighted to the new bones and the item ships them.
+
+> [!WARNING]
+> - **Experimental:** a skeleton with added bones has not been tested in game.
+> - New bones have no animation or physics of their own, shipped bones cannot be renamed, removed or reordered, and another mod that replaces the same skeleton file overrides the added bones.
 
 #### Find bodies and faces
 
@@ -398,10 +536,79 @@ Height, head scale, colours and sliders are reported but not applied to the FBX 
 - Right-click a folder and choose Export Folder... to extract its matching contents and subfolders.
 - Set the Extract folder in **Archive Locations**, then review the destination and existing-file options. Files keep their original formats and folder paths; OBJ/FBX conversion is separate.
 - Individual file selections are limited to 4,096 rows. Use Extract Filtered or Export Folder... for larger sets.
+- Exports wait until every file is on disk before reporting success. Turn off **Settings > Performance > Export safety** for much faster exports of many files; a power loss or system crash right after such an export can leave some exported files empty or incomplete.
 - Extract supported DDS/images when needed, then open the dedicated texture tool directly. Archive Browser keeps texture processing out of its normal action surface.
 
 - Archive patching is intentionally separate from normal browsing.
 - Patch actions only appear for supported formats and use explicit confirmation plus backup/restore where available.
+- Audio is written as DMM loose mods instead.
+
+<a id="prefab_inspector"></a>
+
+### Prefab Inspector
+
+- A prefab lists the parts an item or object is built from: its mesh and other files, sockets, effects, and where each part sits.
+- Prefab Inspector shows that list and lets you change it.
+- The game's archives are never changed; you save the result as a mod.
+
+#### Open a prefab
+
+1. In Archive Browser, right-click a .prefab file and choose **Open Prefab Inspector...** The progress bar shows the file being read and the archives being indexed.
+1. Tick **Only rows I can change** to hide everything you cannot edit.
+
+Each object is a heading with its files, text and values below it.
+
+#### Change it
+
+- Double-click a file path to type a new one, or choose **Swap for another file...** to pick from the files of that kind in the game. Any length is fine.
+- Double-click text such as a socket name, tag or alias to change it. Leave a row empty to clear it.
+- Double-click a placement to move, rotate or rescale it. Each entry of a placement list has its own row.
+- Double-click a number, switch or vector to change it. Values whose layout is not confirmed, such as colours, are shown but cannot be changed.
+- Right-click an object and choose **Duplicate this object** or **Remove this object**. These apply at once, so save or undo row changes first.
+- Right-click a row and choose **Undo this row**, or click **Undo all changes** to start again.
+
+#### Save it
+
+1. Click **Save changes...**, read the list of changes and any warnings, and confirm.
+1. Close the window and choose how to save: **Item Package (.cdmw)...** writes a new item package for the Mods page, **Add to Item Package...** adds the edit to an existing package as its next release, and **Loose Folder...** writes a mod folder for DMM.
+
+With **Add to Item Package...**, the prefab can use a mesh that the package's own item adds.
+
+To reuse edits, **Export Prefab Edit JSON...** saves them as a text file, and **Import Prefab Edit JSON...** applies one to the selected prefab and offers the same three ways to save.
+
+> [!WARNING]
+> - **Limitations:** Loading edited prefabs in game is untested.
+> - About 0.5% of prefabs are read only in part; on those, a file path can only be replaced by one of exactly the same length, and nothing else can be changed.
+> - An item package will not load after a game update changes the original prefab, when the edit was made on another mod's version of it, or when a path points at a file that neither the game nor the package provides.
+> - Prefabs saved with **Duplicate this object** or **Remove this object** in 0.11.0-alpha.31 or earlier are damaged; redo those edits from the game's copy.
+
+<a id="hkx_physics_editor"></a>
+
+### HKX Physics Editor
+
+- HKX Physics Editor shows a Havok physics file in plain terms and saves your changes as a DMM mod.
+
+1. Select an HKX file in Archive Browser, then choose Tools > Physics / HKX > **Edit HKX Physics**, or use the file's context menu.
+
+| Tab | What you can change |
+| --- | --- |
+| Overview | What the file is, how many joints and names it has, and the steps to make a mod. |
+| Joints | How far each ragdoll or physics-system joint bends, twists and swings, in degrees, and how stiff it is. The stiffness of every joint can be scaled at once. |
+| Names | Body, bone and joint names, at any length. |
+| Collision | An item or object can take the whole collision file of another one of the same kind. |
+
+#### Make a ragdoll mod
+
+1. Select a file in the character/bin__/havokphysics folder and open the editor.
+1. Pick a joint on the Joints tab and change its values. The shipped value is shown next to each one.
+1. Click **Save as DMM Mod**, choose a folder and a name, then enable the mod in DMM and click Mount.
+1. Test it in game and change one thing at a time.
+
+> [!WARNING]
+> - **Limits:** edited physics has not been tested in game.
+> - Collision shapes cannot be resized or edited one by one, and bodies, joints or cloth cannot be added; no HKX file contains cloth.
+> - Renaming a file section, skeleton or bone can stop a file from working.
+> - Saving never changes the game archives.
 
 #### References
 
@@ -420,12 +627,13 @@ Height, head scale, colours and sliders are reported but not applied to the FBX 
 
 - [Template](#new_item_studio-1)
 - [Identity](#new_item_studio-2)
-- [Model & Placement](#new_item_studio-3)
-- [Stats & Prices](#new_item_studio-4)
-- [Effects & Perks](#new_item_studio-5)
-- [Distribution](#new_item_studio-6)
-- [Output](#new_item_studio-7)
-- [Troubleshooting](#new_item_studio-8)
+- [Continue a package](#new_item_studio-3)
+- [Model & Placement](#new_item_studio-4)
+- [Stats & Prices](#new_item_studio-5)
+- [Effects & Perks](#new_item_studio-6)
+- [Distribution](#new_item_studio-7)
+- [Output](#new_item_studio-8)
+- [Troubleshooting](#new_item_studio-9)
 
 </details>
 
@@ -433,13 +641,22 @@ Height, head scale, colours and sliders are reported but not applied to the FBX 
 
 **Create New Item** creates a new equipment or usable item from a supported game template.
 
+- October 2026 DLC: scan the complete game folder to include dlc/dlc_01.
+- Browsing, extraction and Create New Item support the compact base and DLC tables.
+- Empty DLC tables are skipped; incomplete nonempty tables still stop loading.
+- Create New Item exports DMM mod folders and .cdmw item packages; other mod managers are not supported after the update.
+- Direct archive patching and overlay installation remain unavailable.
+
+> [!NOTE]
+> Export checks do not establish in-game compatibility.
+
 1. **Template**: search internal names, item keys, equipment types, or any available game-language name. The table displays English names when available.
 1. **Identity**: keep allocated IDs or choose Manual. English names are required; missing item-language entries fall back to English.
 1. **Model & Placement**: keep the template or import glTF, GLB, OBJ, DAE, FBX, or a ZIP. FBX needs the configured converter. Review placement, materials, variants, dyes, and the icon.
 1. **Stats & Prices**: compare raw game values with the template. Advanced stat edits remain experimental.
 1. **Effects & Perks**: choose gameplay perks separately from visual effects. Four perks is the default cap; five to eight requires experimental mode. **Apply** staged effect placement before planning.
 1. **Distribution**: review shops, crafting recipes, supported reward sources, and item groups. Saved routes are included in the final plan.
-1. **Output**: **Build plan** is read-only. Export a mod package or review and confirm an overlay installation. New Item does not install into shipped archives.
+1. **Output**: **Build plan** is read-only. Export a DMM mod folder or a .cdmw item package.
 
 Valid template sockets are preserved.
 
@@ -449,21 +666,7 @@ Valid template sockets are preserved.
 - Each mesh section is limited to 65,535 vertices.
 - Imported-model dyes are off by default.
 
-Installed overlays removes a selected CDMW install while preserving the others.
-
-> [!NOTE]
-> Shared-file conflicts and recipe dependencies can block removal.
-
-- Merge mods writes a separate DMM package from compatible mod folders.
-
-> [!NOTE]
-> Conflicts block export.
-
-1. Use the merged package in place of its source packages.
-
-- Check mods for game updates compares recorded originals with the current game.
-
-1. Review conflicts before writing a separate updated DMM package; source mods and game files stay unchanged.
+Archive overlays are disabled because they are incompatible with the DLC update.
 
 > [!NOTE]
 > Effects are approximate previews and do not add elemental damage.
@@ -491,6 +694,20 @@ Installed overlays removes a selected CDMW install while preserving the others.
 - Updating an existing independent package must preserve its selected package identity explicitly.
 
 <a id="new_item_studio-3"></a>
+
+### Continue a package
+
+- **Drafts & Mods** lists every .cdmw item package you write here.
+
+1. Choose **Continue Editing** there to reopen the item with the settings it was written from.
+
+- Build the plan, then choose Update the continued package on the **Output** step to write it back with the same identity.
+
+- A continued item keeps the finished model from the package, with its placement and materials as written.
+- To change its placement, transparency, surface or shader settings, import the source model again.
+- A custom icon whose image has moved keeps the package's icon until you choose another image.
+
+<a id="new_item_studio-4"></a>
 
 ### Model & Placement
 
@@ -525,7 +742,7 @@ Installed overlays removes a selected CDMW install while preserving the others.
 
 1. Inspect the plan's material warnings.
 
-<a id="new_item_studio-4"></a>
+<a id="new_item_studio-5"></a>
 
 ### Stats & Prices
 
@@ -628,7 +845,7 @@ Installed overlays removes a selected CDMW install while preserving the others.
 
 Opaque auxiliary payloads and runtime lookups remain source dependencies.
 
-<a id="new_item_studio-5"></a>
+<a id="new_item_studio-6"></a>
 
 ### Effects & Perks
 
@@ -649,7 +866,7 @@ Opaque auxiliary payloads and runtime lookups remain source dependencies.
 - Particles with infinite life, such as the flame in Torch 4, stay in the preview where their authored life ends and keep playing their animation; how the game moves them after that is not decoded.
 - Loop, on by default, replays effects that play once.
 
-<a id="new_item_studio-6"></a>
+<a id="new_item_studio-7"></a>
 
 ### Distribution
 
@@ -661,67 +878,34 @@ Opaque auxiliary payloads and runtime lookups remain source dependencies.
 
 - A valid item record without a working distribution route may never become available during normal play.
 
-<a id="new_item_studio-7"></a>
+<a id="new_item_studio-8"></a>
 
 ### Output
 
-1. Choose the output type and any existing-mod base, then select **Build plan** under the plan status in Destination.
-1. Read the planned additions, dependencies, warnings and blocking errors.
+> [!NOTE]
+> **Build plan** is read-only.
 
-- Changes to the item, the existing-mod base or the item-package choice clear the plan, and the status says why.
-- The output folder, manager, mod name and overlay folder number are applied when writing and keep the plan.
+1. Review the planned files, warnings and errors before exporting.
+
+> [!WARNING]
+> - **Mod folder · DMM** writes a mod folder for DMM (Definitive Mod Manager), with an optional ZIP.
+> - Add the folder in DMM and mount it there.
+
+**Send to DMM** writes the same mod straight into DMM's mods folder.
 
 > [!NOTE]
-> **Build plan** is read-only; exporting a folder, writing a package and installing an overlay are separate actions.
+> The first time, choose DMM's folder, the one that contains DMM.exe, if CDMW does not find it.
 
-> [!WARNING]
-> - JMM is outdated; compatibility cannot be ensured.
-> - Prefer DMM or CDUMM for current game versions.
+Then enable the mod in DMM and click Mount.
 
-> [!WARNING]
-> - **Mod folder** supports CDUMM, JMM and build-dependent DMM output, with an optional ZIP.
-> - DMM has been re-enabled for testing with an updated manager; new-item and texture preservation still needs in-game verification.
-> - Older builds disable this route.
-> - Check the installed versions and release notes before choosing it.
+1. **Add to existing mod** extends a selected package.
+1. Review the included items and files before exporting.
 
-1. **Add to existing mod** deliberately extends a selected package.
+- **Item package · .cdmw** writes a portable package that keeps the item's identity.
 
-- **Include mounted items in a new mod** copies supported installed overlay items into a separate package.
+1. Add it on Mod Management's Mods page and choose **Send to DMM**; DMM loads it into the game.
 
-1. Review every included item and archive, and follow the generated replacement and rollback instructions rather than enabling overlapping source and combined packages together.
-
-**Independent item package** writes a portable .cditem authoring package, not a game archive.
-
-> [!WARNING]
-> Add it in **Mod** Management, review **Apply changes** and use the documented experimental launch route.
-
-Physical installation is a separate advanced action.
-
-> [!NOTE]
-> Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
-
-> [!WARNING]
-> In Shared files, scan archive-installed independent items, enable DMM V3 field JSON (experimental), then Export installed items.
-
-- Merge mods offers the same opt-in for retained semantic exports.
-- The option starts off.
-
-> [!NOTE]
-> Only existing models and icons are supported; unsupported changes refuse.
-
-- Shop additions append stock.
-
-1. **Import** or re-export the included cdmw-source/cdmw-semantic.cditem through CDMW to retain original identities, assigned IDs and dependency witnesses.
-
-Enable the DMM package in place of its original contributions.
-
-> [!NOTE]
-> DMM does not enforce source hashes at mount: re-export after game updates and inspect its log.
-
-> [!WARNING]
-> DMM mounting, game behaviour and save compatibility remain unverified.
-
-<a id="new_item_studio-8"></a>
+<a id="new_item_studio-9"></a>
 
 ### Troubleshooting
 
@@ -754,8 +938,8 @@ Enable the DMM package in place of its original contributions.
 
 - **Mirror** and **Local** switch between the mirror catalogue and your own model folders. **Sources** shows the current view's catalogue settings or folders, and **Filters** adds license, creator, format and per-column filters. Either panel can be hidden.
 - Use filters and preview before selecting a source; the library does not silently overwrite a shipped asset.
-- Models that require a download or import are resolved before **Create** New Item opens its Model step.
-- Placement, material review, output planning, and any archive-changing decision remain in **Create** New Item.
+- Models that require a download or import are resolved before Create New Item opens its Model step.
+- Placement, material review, output planning, and any archive-changing decision remain in Create New Item.
 
 #### References
 
@@ -774,7 +958,7 @@ Enable the DMM package in place of its original contributions.
 **Icon Creator** turns a source image into an item-icon asset using a compatible archive target as the format and path authority.
 
 - Choose or send in an image, review its fit, and use the target icon's dimensions and DDS contract.
-- Generate a replacement package for an existing icon, or let **Create** New Item use the result for a new equipment identity.
+- Generate a replacement package for an existing icon, or let Create New Item use the result for a new equipment identity.
 - Texture Editor can send a flattened result directly to Icon Creator from its **Send To** menu.
 
 #### References
@@ -832,6 +1016,9 @@ Enable the DMM package in place of its original contributions.
 - **Fit** frames the whole mesh; **Frame Selected** frames the selection.
 - **Solid (Textured)** needs resolved materials.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds**, and **Bones** provide inspection views.
+
+- Very large models with many materials compose their materials only while they fit the 768 MiB texture limit.
+- The remaining parts show their plain game textures, and the status line says how many parts use simplified materials.
 
 <a id="mesh_editor-2"></a>
 
@@ -1129,6 +1316,9 @@ Incompatible shapes may still need manual mesh edits.
 - Choose **Duplicate...** to copy a draft and try a variation without changing the original.
 - Choose **Delete...** to remove a draft. For a built mod, **Remove from List...** keeps the mod folder; use **Open Folder** to delete its files yourself.
 - Choose **Add Mod Folder...** for a mod built by an earlier version or by someone else. **Continue Editing** opens its finished mesh as a new edit pass, with the game's own materials, skeleton and textures.
+- Create New Item lists each .cdmw item package it writes, with the settings it was written from. Select the package and choose **Continue Editing** to open it in Create New Item.
+- Choose Add Item Package... for a .cdmw written by an earlier version or by someone else. **Continue Editing** then rebuilds its settings from the package. Packages made by other tools, such as prefab or texture packages, are listed but cannot be continued.
+- For an item package, **Remove from List...** keeps the .cdmw file and removes only its saved settings.
 
 - Opening a game file that already has drafts asks first, before anything loads.
 
@@ -1155,12 +1345,8 @@ Incompatible shapes may still need manual mesh edits.
 
 ### Build Mod
 
-- DMM, CDUMM and JMM are the main supported mod managers.
-- Available layouts depend on the exporting tool; Field-JSON is an output format, and CDMW overlays are a separate installation route.
-
-> [!WARNING]
-> - JMM is outdated; compatibility cannot be ensured.
-> - Prefer DMM or CDUMM for current game versions.
+- **Build Mod** writes loose packages for DMM (Definitive Mod Manager).
+- Other mod managers are not supported after the October 2026 DLC update.
 
 **Build Mod** includes required generated companions.
 
@@ -1171,7 +1357,6 @@ Incompatible shapes may still need manual mesh edits.
 - After an uncertain outcome, inspect the final output before retrying with a new destination.
 
 - After a **Fit**, **Build Mod** leaves out the body the outfit was fitted to, also in a later edit pass, so the mod changes only the outfit and other body mods keep working.
-- Install as Overlay leaves it out too.
 - To also ship changes you made to the body, turn on **Include the body** in the **Build Mod** window.
 
 1. To verify an export, reopen the actual completed output with its dependencies and compare a known edit.
@@ -1181,11 +1366,12 @@ Incompatible shapes may still need manual mesh edits.
 
 - Preview appearance and package validation remain separate from in-game testing.
 
-- **Export Mesh File** writes a separate rebuilt asset. **Build Mod** writes a loose manager package or a DMM archive-group package.
-- Install as Overlay requires review, confirmation, a closed game, and verified recovery. **Restore** Last Overlay Install uses the saved receipt.
+- **Export Mesh File** writes a separate rebuilt asset.
+- Archive overlays are disabled because they are incompatible with the DLC update.
+- DMM Archive Group writes the mesh as an archive group in a package folder that DMM serves by path; nothing is installed into the game. Hairstyles are always built this way, with their barber choice.
 
 1. Use Textures for texture editing; Hair Appearance also has a dedicated DDS editing handoff.
-1. Use **Create** New Item for a new equipment identity and Placement & Animations for equipment placement.
+1. Use Create New Item for a new equipment identity and Placement & Animations for equipment placement.
 
 Mesh Editor follows the selected interface language.
 
@@ -1228,12 +1414,49 @@ Mesh Editor follows the selected interface language.
 
 <a id="placement_studio"></a>
 
-**Placement & Animations** is the focused workspace for changing where a weapon or piece of armour sits and how its draw/stow animation route behaves.
+- **Placement & Animations** changes where a character carries a weapon and which animations go with it, then saves the result as a mod for DMM.
+- The 3D view is on the left; the tabs on the right are **Position**, **Animations**, **Edit animation**, **Armour**, **Your mod**, **Advanced** and **Help**.
 
-- Review the target in the viewport, adjust supported placement values, and route it to another compatible socket.
-- Retarget supported draw/stow animation references without presenting unsupported full animation authoring as safe.
-- Choose Prepare preview, compare Before and After, and inspect Details and exact files. Checks distinguish Passed, Warning, Unverified, and Blocked; unsupported runtime behavior remains unverified.
-- Package reviewed changes for CDUMM, DMM, or JMM; unsupported graph swaps or variable-length binary edits remain outside the bounded workflow.
+**Move a weapon somewhere else on the body**
+
+1. Choose the **Character** and **Weapon** at the top. The matching slot is picked for you.
+1. On **Position**, pick a spot in **Carried at**. The weapon moves there when put away, and gets an attach point of its own so nothing else moves with it.
+1. Set **Show it** to **Put away**, try armour on the **Armour** tab, and press **Check for clipping**.
+1. Optional: on **Animations**, choose **Use another weapon's animations…** to give it a draw that reaches the new spot. You see every file it would change, and can watch the result, before anything changes.
+
+**Fine-tune the position or angle**
+
+- **Position > Fine-tune** already shows the attach point that holds the item the way it is on screen. Use the **Move** buttons and **Step**, type an **Angle**, or choose **Move**, **Rotate** or **Tilt** and drag in the view.
+- The note under the point's name says what else moves with it. An attach point several slots share cannot be saved after a change, because it would move all of them; move the item with **Carried at** instead.
+
+**Change an animation, or make a new one**
+
+1. Play the animation on **Animations**, open **Edit animation** and choose **Edit the animation that is playing**. **Start a new one from this pose** builds a new animation from the pose on screen instead.
+1. Pick a **Bone**, or click its joint in the view, move the playhead on the timeline at the top of the tab, and **Turn** or **Move** it. Each change keys that bone at that moment, on top of the animation; between keys the bone eases from one to the next. Drag a key on the timeline to move it to another moment, or right-click it to remove it.
+1. To place a hand or foot, use **Reach with a hand or foot**: **Move** it and the arm or leg bends to get it there. **Plant here** holds it where it is, such as a foot on the ground or a hand on a hilt, until **Let go here**. If the body moves further away than the arm or leg can reach, the limb straightens toward the spot.
+1. Change **Speed** or the part of the animation used, play it backwards, hold the end, change the **Distance travelled**, **Mirror left and right**, or borrow a body part such as the arms from the animation selected on **Animations**. The character shows each change as you make it.
+1. **Join another animation after this one** plays the animation selected on **Animations** straight afterwards. The two blend over the **Fade**, and the character carries on from where the first one stops, facing the way it faces.
+1. To animate in Blender, choose **Export for Blender…**, import the .glb in Blender, animate the joints, export glTF 2.0 with the animation, and choose **Import from Blender…**. **Bones** are matched by name.
+1. Check **Replaces**, which names the game animation it will replace, then choose **Add to Your mod**. The game keeps asking for that file and gets the new motion; distance (LOD) copies are not edited.
+
+**Save the mod**
+
+1. Open **Your mod**. Every change is listed in plain words; untick anything to leave out, or remove it.
+1. Give the mod a name and choose **Straight into DMM's mods folder** or **A folder I choose**, then press **Save as mod**.
+1. In DMM, tick the mod and press Mount. The mod's README.txt lists what to check in game.
+
+> [!WARNING]
+> **Advanced** holds the full attach point list with what each one affects, new attach points, Driven bones (experimental: the game may not read these files), Rig behaviour, action chart retargeting, and the exact file changes.
+
+> [!WARNING]
+> - **Experimental:** edited and new animations, Reach, Plant, joins and retiming, and mods saved from **Your mod** have not been tested in game yet.
+> - Check the result in game before relying on it.
+
+Each time the tab opens it checks its copies of the game files against the installed game and refreshes them after an update.
+
+> [!NOTE]
+> - Changes made before an update cannot be saved.
+> - Previews and checks in this tool do not prove in-game behaviour; test the mod in game.
 
 #### References
 
@@ -1580,40 +1803,48 @@ In practice, use workflow profiles for the user-facing batch behavior and use pl
 
 ### Mod Management
 
-1. Open **Utilities > Mod Management** without creating an item or reading the **Create** New Item archives first.
+- DMM (Definitive Mod Manager) loads CDMW's items into the game.
+- Mod Management keeps a list of .cdmw item packages and sends them to DMM as one mod.
 
-- **Overview** shows installation status, missing archive folders and shortcuts. **Installed mods** lists CDMW installs with model previews. **Independent items** installs experimental .cditem packages.
-- **Repackage** converts mod folders or ZIPs for a supported manager and shows results inline.
-- **Merge mods** combines compatible mod folders into a separate package. **Check mods for game updates** compares recorded source data with the current game.
-- **Recovery** provides rebuild, reapply and start-fresh actions, and reviews changes previously written into shipped archives before moving them into an overlay.
-- Removal and recovery require review and confirmation, then preserve the existing backup and rollback workflow. Previewing does not write to game archives.
+1. On Mods, choose **Add item packages** and select the .cdmw files.
+1. Select the packages to send, or select none to send them all, and choose **Send to DMM**. The first time, choose DMM's folder, the one that contains DMM.exe, if CDMW does not find it.
+1. In DMM, enable the mod named CDMW items, click Mount and start the game from DMM.
+
+- Packages saved before the .cdmw extension was introduced end in .cditem.
+- They still load and need no conversion.
+
+- Sending again replaces CDMW items.
+
+1. Keep all your CDMW items in that one mod: a DMM mod carries complete item and shop tables, so two such mods replace each other's items.
+
+- Each item keeps its ID from one send to the next, so saves find their items again; CDMW records the IDs in the .cdmw folder inside the game folder.
+
+After a game update, send the items again.
+
+> [!NOTE]
+> A package that refuses with an incompatible game dependency needs updating in Create New Item first.
+
+A DMM mod that replaces the item or shop tables may hide CDMW's items.
 
 <a id="mod_package_retrofit"></a>
 
 ### Retrofit/Repackage
 
-1. Open **Utilities > Mod Management > Repackage** to inspect and convert existing mod folders or ZIPs for a supported manager.
-
-- Open the existing mod, review detected files and metadata, and choose the intended target layout.
-- Write the repackaged result as a separate output rather than mutating shipped game archives.
-- Use the generated manager metadata and folder report to review the result before installation.
+- Converting mods between mod managers is no longer offered.
+- Since the October 2026 DLC update CDMW writes mods for DMM (Definitive Mod Manager) only, and new items also as .cdmw packages.
 
 <a id="mod_packaging"></a>
 
 ### Mod Packaging & Output
 
-- DMM, CDUMM and JMM are the main supported mod managers.
-- Available layouts depend on the exporting tool; Field-JSON is an output format, and CDMW overlays are a separate installation route.
-
-> [!WARNING]
-> - JMM is outdated; compatibility cannot be ensured.
-> - Prefer DMM or CDUMM for current game versions.
+- **Build Mod** writes loose packages for DMM (Definitive Mod Manager).
+- Other mod managers are not supported after the October 2026 DLC update.
 
 The app keeps normal workflow output and mod-ready packaging separate so you can review results before placing them into a mod manager.
 
 - **Output root** is the normal DDS result folder for Texture Workflow.
 - **Mod-ready export** writes a package-prefixed loose tree with `manifest.json` and optional manager metadata when that export mode is enabled.
-- **Target Mod Managers**: choose a profile supported by the producing tool. Mesh, texture and new-item packages have different layouts and compatibility limits. Keep the generated folder structure and descriptors intact; do not copy metadata rules from another workflow.
+- **Target Mod Managers**: packages are written for DMM. Mesh, texture and new-item packages have different layouts and compatibility limits. Keep the generated folder structure and descriptors intact; do not copy metadata rules from another workflow.
 - **Texture Replacer** is usually the cleanest path for one-off mod-ready texture output because it starts from the edited file and its matched original.
 - **Archive Browser** patch workflows are explicit, confirmed operations with backup/restore support where implemented. They are not part of ordinary browsing.
 
@@ -1637,21 +1868,12 @@ Recommended practice: build into a review folder, inspect in Compare or an exter
 - Changing the mod folder name changes package metadata, not the item's identity.
 - Updating an existing independent package must preserve its selected package identity explicitly.
 
-1. **Add to existing mod** deliberately extends a selected package.
+1. **Add to existing mod** extends a selected package.
+1. Review the included items and files before exporting.
 
-- **Include mounted items in a new mod** copies supported installed overlay items into a separate package.
+- **Item package · .cdmw** writes a portable package that keeps the item's identity.
 
-1. Review every included item and archive, and follow the generated replacement and rollback instructions rather than enabling overlapping source and combined packages together.
-
-**Independent item package** writes a portable .cditem authoring package, not a game archive.
-
-> [!WARNING]
-> Add it in **Mod** Management, review **Apply changes** and use the documented experimental launch route.
-
-Physical installation is a separate advanced action.
-
-> [!NOTE]
-> Unknown ownership conflicts, missing dependencies and unsupported modules remain blocked.
+1. Add it on Mod Management's Mods page and choose **Send to DMM**; DMM loads it into the game.
 
 #### References
 
@@ -1699,6 +1921,8 @@ Physical installation is a separate advanced action.
 
 - Search with preview and syntax-colored match context.
 - Work against archive data or loose folders.
+- In Path filter, plain text matches anywhere in the path. With \* or ? as wildcards, \*.xml matches file names and object/\* matches that folder at any depth.
+- With Regex turned on, ^ and $ mark the start and end of each line.
 - Export matched results while preserving folder structure.
 
 #### References
@@ -1735,12 +1959,31 @@ Physical installation is a separate advanced action.
 
 ### Research
 
-**Research** is the analysis surface for grouped texture families and metadata-heavy review.
+Asset Research studies the textures in the current Archive Browser view: how they group into sets, what type each texture is, what refers to them, and how your rebuilt textures compare with the originals.
 
-- Inspect grouped DDS families and their inferred semantic roles.
-- Use **Unknown Resolver** to review and assign uncertain classifications.
-- Open DDS analysis, reports, references, and local notes.
-- Review planner/path/profile summaries and family-level context before committing to risky workflow overrides.
+> [!NOTE]
+> It only reads the archives and does not change game files.
+
+1. Load the archives in Archive Browser and filter it to the files you want to study.
+1. Open Asset Research under Utilities and click **Refresh Research**. Texture Sets, Classification Review, Heatmap and Texture Analysis show this snapshot until you refresh again; References looks things up in the current archive, and UI Constraints has its own scan.
+1. Choose a page in the row of tabs. On most pages the Archive Files panel on the right lists the same files; select one to preview it. Classification Review and Texture Analysis show their own details there instead.
+
+| Page | What it shows | What to do |
+| --- | --- | --- |
+| Texture Sets | Related textures grouped into sets, and the type given to each texture. | Select a set and click **Extract Selected Set** to extract its textures and sidecar files together. |
+| Classification Review | Textures that could not be classified with confidence, with a preview and the reasons for each suggestion. | Choose a label. Under Save to, pick this file, the unknown files in this family, or the unknown files in the selected families. Remove from deletes saved labels again. |
+| References | Materials, sidecars and XML files that point at a texture, or the textures a material uses. | Click **Find References** in Archive Files or double-click a file. You can also type an archive path and click Resolve. |
+| UI Constraints | UI textures whose size on screen is fixed by a GetRect box in the game's UI XML. | Click **Scan UI Rect References**. Upscaling such a texture alone does not make it bigger in game. |
+| Heatmap | Where textures concentrate, ranked by system area, folder and package. | Hover a row to see sample paths. |
+| Texture Analysis | Mip chains, normal maps and memory budget of your rebuilt textures compared with the originals. | In Textures, set both DDS folders, the originals and your rebuilt textures, then refresh. Select a row for details, or export the report as CSV or JSON. |
+| Notes | Your own notes and tags on archive files, Text Search results or compared files. | Choose a target, write the note and click **Save Note**. Notes are stored beside the EXE. |
+
+- Saved labels stay on this PC.
+- Later scans and the texture policies used when you build reuse them.
+
+> [!WARNING]
+> - Texture types and references come from file names, paths and sidecar files.
+> - Treat them as evidence to review, not as proof of how the game uses a texture.
 
 #### References
 
@@ -1804,6 +2047,9 @@ In Compact, choose Discord above Help in the sidebar to open the community invit
 ### Settings, Files & Dependencies
 
 The app stores its local settings and archive cache beside the executable or local source checkout.
+
+- The Windows portable executable is named CDMW.exe.
+- Check About or Windows file properties for its version; the settings filename remains CrimsonDesertModWorkbench.cfg.
 
 - **Config file**: `CrimsonDesertModWorkbench.cfg`
 - **Archive cache**: `workspace/cache`
@@ -1925,7 +2171,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=df35221367da383dd30ec15db8b798e061637e345840265ca9a943fff2b7fbde)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=1bef8a6015eb32e5124d00ef29d2b569f4af117ffc08f8cb52abf12c395ae2ba)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -4711,6 +4957,12 @@ These codes come from the item specification and authoring rules. The named fiel
 
 **Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
+**`placement.swap_not_for_dmm`**
+
+- `DMM can only add stock lines, so a Swap placement cannot be sent to DMM or written as a DMM mod folder. Choose Add to shop for an item that goes to DMM.`
+
+**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
 **`price.duplicate`**
 
 - `Item {edit.item_key} is priced twice.`
@@ -5206,6 +5458,12 @@ These diagnostics come from imported-material inspection, preview synthesis and 
 - The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
 
 **Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+
+**`material_synthesis_budget_exceeded`**
+
+- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
+
+**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
 **`material_synthesis_fallback`**
 
@@ -6204,4 +6462,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.11.0-alpha.29` · `d3586f6afa0c`
+CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`
