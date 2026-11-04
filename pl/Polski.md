@@ -347,7 +347,7 @@ Jeśli podgląd pliku DDS wyświetla surowe bajty, otwórz Szczegóły i dołąc
 
 #### Eksport GLB / FBX / OBJ
 
-1. Wybierz Eksportuj GLB... dla pojedynczego modelu PAC, PAM lub PAMLOD.
+1. Wybierz Eksportuj ten model jako GLB... dla pojedynczego modelu PAC, PAM lub PAMLOD.
 
 - GLB jest pierwszą opcją do edycji modeli ze szkieletem; FBX i OBJ są nadal dostępne.
 - GLB zawiera metadane towarzyszące i odnalezione tekstury oraz wagi, gdy uda się ustalić szkielet i przypisanie kości.
@@ -360,7 +360,7 @@ Jeśli podgląd pliku DDS wyświetla surowe bajty, otwórz Szczegóły i dołąc
 Eksport OBJ obsługuje chińskie i inne znaki spoza alfabetu angielskiego w nazwach folderów i plików wyjściowych, niezależnie od języka interfejsu.
 
 1. Zaznacz wiersze plików PAC, PAM lub PAMLOD za pomocą Ctrl lub Shift. Foldery i inne typy plików są pomijane.
-1. Otwórz Eksport i wybierz Eksportuj zaznaczone jako GLB..., Eksportuj zaznaczone jako FBX... lub Eksportuj zaznaczone jako OBJ..., a następnie folder docelowy.
+1. Dla wielu modeli wybierz „Zbiorczo eksportuj zaznaczone modele jako GLB...” (lub FBX albo OBJ) w menu Eksport, a następnie folder docelowy.
 1. Każdy model otrzymuje nowy folder z odnalezionymi plikami referencyjnymi. Istniejące foldery zostają zachowane. OBJ zachowuje współrzędne źródłowe. Eksport PAC do GLB lub FBX nie powiedzie się bez użytecznego szkieletu, chyba że włączono Zezwól na eksport bez szkieletu.
 1. Modele są eksportowane pojedynczo. Anuluj zachowuje ukończone eksporty i zatrzymuje pozostałą pracę. Sprawdź wyniki końcowe każdego modelu i użyj Kopiuj raport, aby udostępnić błędy lub ostrzeżenia.
 
@@ -6518,4 +6518,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`

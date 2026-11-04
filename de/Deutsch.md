@@ -348,7 +348,7 @@ Wenn eine DDS-Vorschau Rohbytes anzeigt, öffnen Sie Einzelheiten und geben Sie 
 
 #### GLB-/FBX-/OBJ-Export
 
-- Wählen Sie für ein einzelnes PAC-, PAM- oder PAMLOD-Modell GLB exportieren.... GLB steht für die Bearbeitung mit Rig an erster Stelle; FBX und OBJ bleiben verfügbar.
+- Wählen Sie für ein einzelnes PAC-, PAM- oder PAMLOD-Modell Dieses Modell als GLB exportieren.... GLB steht für die Bearbeitung mit Rig an erster Stelle; FBX und OBJ bleiben verfügbar.
 - GLB enthält begleitende Metadaten und gefundene Texturen sowie Gewichte, wenn Skelett und Knochenzuordnung aufgelöst werden können.
 - Bewahren Sie die Begleitdateien für die Round-trip-Bearbeitung zusammen auf.
 - Beachten Sie Exportwarnungen: Bei fehlendem Skelett oder ungeklärter Zuordnung enthält der Export keine nutzbaren Gewichte.
@@ -357,7 +357,7 @@ Wenn eine DDS-Vorschau Rohbytes anzeigt, öffnen Sie Einzelheiten und geben Sie 
 Der OBJ-Export unterstützt chinesische und andere nicht englische Zeichen in Ausgabeordnern und Dateinamen, unabhängig von der Sprache der Benutzeroberfläche.
 
 1. Wählen Sie PAC-, PAM- oder PAMLOD-Dateizeilen mit Strg oder Umschalt aus. Ordner und andere Dateitypen werden ausgeschlossen.
-1. Öffnen Sie Export und wählen Sie Auswahl als GLB exportieren..., Auswahl als FBX exportieren... oder Auswahl als OBJ exportieren... und anschließend einen Ausgabeordner.
+1. Wählen Sie für mehrere Modelle unter Export „Ausgewählte Modelle stapelweise als GLB exportieren...“ (oder FBX oder OBJ) und anschließend einen Ausgabeordner.
 1. Jedes Modell erhält einen neuen Ordner mit seinen gefundenen Referenzdateien. Vorhandene Ordner bleiben erhalten. OBJ behält die Quellkoordinaten. Der PAC-Export als GLB oder FBX schlägt ohne nutzbares Skelett fehl, sofern Export ohne Skelett zulassen nicht aktiviert ist.
 1. Modelle werden nacheinander exportiert. Abbrechen erhält abgeschlossene Exporte und stoppt die verbleibende Arbeit. Prüfen Sie die abschließenden Ergebnisse je Modell und verwenden Sie Bericht kopieren, um Fehler oder Warnungen zu teilen.
 
@@ -6515,4 +6515,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`

@@ -347,7 +347,7 @@ Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella seg
 
 #### Esportazione GLB / FBX / OBJ
 
-1. Scegli Esporta GLB... per un modello PAC, PAM o PAMLOD.
+1. Scegli Esporta questo modello come GLB... per un modello PAC, PAM o PAMLOD.
 
 - GLB è il primo formato per la modifica con rig; FBX e OBJ restano disponibili.
 - GLB include metadati associati e texture individuate, oltre ai pesi quando scheletro e corrispondenza delle ossa sono risolti.
@@ -360,7 +360,7 @@ Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella seg
 L’esportazione OBJ supporta caratteri cinesi e altri caratteri non inglesi nei nomi delle cartelle e dei file di destinazione, indipendentemente dalla lingua dell’interfaccia.
 
 1. Seleziona le righe dei file PAC, PAM o PAMLOD con Ctrl o Maiusc. Cartelle e altri tipi di file sono esclusi.
-1. Apri Esporta e scegli Esporta selezionati come GLB..., Esporta selezionati come FBX... o Esporta selezionati come OBJ..., quindi una cartella di destinazione.
+1. Per più modelli, scegli «Esporta in serie i modelli selezionati come GLB...» (oppure FBX o OBJ) in Esporta, poi una cartella di destinazione.
 1. Ogni modello riceve una nuova cartella con i file di riferimento individuati. Le cartelle esistenti vengono conservate. OBJ mantiene le coordinate originali. L’esportazione PAC in GLB o FBX non riesce senza uno scheletro utilizzabile, a meno che Consenti esportazione senza scheletro sia attivo.
 1. I modelli vengono esportati uno alla volta. Annulla conserva le esportazioni completate e interrompe il lavoro rimanente. Controlla i risultati finali per ogni modello e usa Copia rapporto per condividere errori o avvisi.
 
@@ -6519,4 +6519,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`

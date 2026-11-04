@@ -347,7 +347,7 @@ Si la vista previa de un DDS muestra bytes sin procesar, abre Detalles e incluye
 
 #### Exportación GLB / FBX / OBJ
 
-1. Elige Exportar GLB... para un modelo PAC, PAM o PAMLOD.
+1. Elige Exportar este modelo como GLB... para un modelo PAC, PAM o PAMLOD.
 
 - GLB aparece primero para editar modelos con rig; FBX y OBJ siguen disponibles.
 - GLB incluye los metadatos auxiliares y las texturas localizadas, además de los pesos cuando se resuelven el esqueleto y la correspondencia de huesos.
@@ -360,7 +360,7 @@ Si la vista previa de un DDS muestra bytes sin procesar, abre Detalles e incluye
 La exportación OBJ admite caracteres chinos y otros caracteres no ingleses en los nombres de las carpetas y los archivos de salida, independientemente del idioma de la interfaz.
 
 1. Seleccione filas de archivos PAC, PAM o PAMLOD con Ctrl o Shift. Se excluyen carpetas y otros tipos de archivo.
-1. Abre Exportar y elige Exportar selección como GLB..., Exportar selección como FBX... o Exportar selección como OBJ..., y luego una carpeta de salida.
+1. Para varios modelos, elige «Exportar por lotes los modelos seleccionados como GLB...» (o FBX u OBJ) en Exportar y luego una carpeta de salida.
 1. Cada modelo recibe una carpeta nueva con sus archivos de referencia localizados. Las carpetas existentes se conservan. OBJ mantiene las coordenadas originales. La exportación PAC a GLB o FBX falla sin un esqueleto utilizable, salvo que Permitir exportar sin esqueleto esté activado.
 1. Los modelos se exportan de uno en uno. Cancelar conserva las exportaciones completadas y detiene el trabajo restante. Revise los resultados finales de cada modelo y use Copiar informe para compartir fallos o advertencias.
 
@@ -6521,4 +6521,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`

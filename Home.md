@@ -347,7 +347,7 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 
 #### GLB / FBX / OBJ export
 
-1. Choose Export GLB... for one PAC, PAM or PAMLOD model.
+1. Choose Export This Model as GLB... for one PAC, PAM or PAMLOD model.
 
 - GLB is listed first for rigged editing; FBX and OBJ remain available.
 - GLB includes companion metadata and resolved textures, plus weights when the skeleton and bone mapping resolve.
@@ -360,7 +360,7 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 OBJ export supports Chinese and other non-English characters in output folder and file names, regardless of the interface language.
 
 1. Select PAC, PAM or PAMLOD file rows with Ctrl or Shift. Folders and other file types are excluded.
-1. Open Export and choose Export Selected as GLB..., Export Selected as FBX... or Export Selected as OBJ..., then choose an output folder.
+1. To export several models, choose Batch Export Selected Models as GLB... (or FBX or OBJ) under Export, then choose an output folder.
 1. Each model gets a new folder with its resolved referenced files. Existing folders are preserved. OBJ keeps source coordinates. PAC export to GLB or FBX fails without a usable skeleton unless Allow export without a skeleton is enabled.
 1. Export runs one model at a time. Cancel keeps completed exports and stops remaining work. Review the final per-model results and use Copy Report to share failures or warnings.
 
@@ -6519,4 +6519,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`

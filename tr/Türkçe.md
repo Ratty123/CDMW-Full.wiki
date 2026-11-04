@@ -348,7 +348,7 @@ DDS önizlemesinde ham baytlar görünüyorsa Ayrıntılar bölümünü açın v
 
 #### GLB / FBX / OBJ dışa aktarma
 
-1. Tek bir PAC, PAM veya PAMLOD modeli için GLB'i dışa aktar... seçeneğini kullanın.
+1. Tek bir PAC, PAM veya PAMLOD modeli için Bu modeli GLB olarak dışa aktar... seçeneğini kullanın.
 
 - İskeletli düzenleme için GLB ilk sıradadır; FBX ve OBJ de kullanılabilir.
 - GLB, eşlik eden meta verileri ve bulunan dokuları, iskelet ve kemik eşlemesi çözümlendiğinde de ağırlıkları içerir.
@@ -361,7 +361,7 @@ DDS önizlemesinde ham baytlar görünüyorsa Ayrıntılar bölümünü açın v
 OBJ dışa aktarımı, arayüz dilinden bağımsız olarak çıktı klasörü ve dosya adlarında Çince ve İngilizce dışındaki diğer karakterleri destekler.
 
 1. Ctrl veya Shift ile PAC, PAM veya PAMLOD dosya satırlarını seçin. Klasörler ve diğer dosya türleri hariç tutulur.
-1. Dışa Aktar menüsünü açıp Seçilenleri GLB olarak dışa aktar..., Seçilenleri FBX olarak dışa aktar... veya Seçilenleri OBJ olarak dışa aktar... seçeneğini ve ardından çıktı klasörünü seçin.
+1. Birden fazla model için Dışa Aktar altında «Seçili modelleri topluca GLB olarak dışa aktar...» (veya FBX ya da OBJ) seçeneğini, ardından çıktı klasörünü seçin.
 1. Her model, bulunan başvuru dosyalarıyla birlikte yeni bir klasöre yazılır. Mevcut klasörler korunur. OBJ kaynak koordinatlarını korur. İskelet olmadan dışa aktarmaya izin ver etkin değilse, kullanılabilir iskeleti olmayan PAC modellerinin GLB veya FBX olarak dışa aktarılması başarısız olur.
 1. Modeller sırayla dışa aktarılır. İptal, tamamlanan dışa aktarımları korur ve kalan işi durdurur. Model başına sonuçları inceleyin; hataları veya uyarıları paylaşmak için Raporu kopyala seçeneğini kullanın.
 
@@ -6506,4 +6506,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`

@@ -347,7 +347,7 @@ Si l’aperçu d’un DDS affiche des octets bruts, ouvrez Détails et joignez �
 
 #### Export GLB / FBX / OBJ
 
-1. Choisissez Exporter GLB... pour un modèle PAC, PAM ou PAMLOD.
+1. Choisissez Exporter ce modèle en GLB... pour un modèle PAC, PAM ou PAMLOD.
 
 - GLB apparaît en premier pour l’édition avec armature ; FBX et OBJ restent disponibles.
 - GLB comprend les métadonnées associées et les textures trouvées, ainsi que les poids si le squelette et la correspondance des os sont résolus.
@@ -360,7 +360,7 @@ Si l’aperçu d’un DDS affiche des octets bruts, ouvrez Détails et joignez �
 L’export OBJ accepte les caractères chinois et les autres caractères non anglais dans les noms des dossiers et fichiers de sortie, quelle que soit la langue de l’interface.
 
 1. Sélectionnez des lignes de fichiers PAC, PAM ou PAMLOD avec Ctrl ou Maj. Les dossiers et les autres types de fichiers sont exclus.
-1. Ouvrez Exporter et choisissez Exporter la sélection en GLB..., Exporter la sélection en FBX... ou Exporter la sélection en OBJ..., puis un dossier de sortie.
+1. Pour plusieurs modèles, choisissez « Export groupé des modèles sélectionnés en GLB... » (ou FBX ou OBJ) sous Exporter, puis un dossier de sortie.
 1. Chaque modèle reçoit un nouveau dossier avec ses fichiers référencés trouvés. Les dossiers existants sont conservés. OBJ garde les coordonnées d’origine. L’export PAC en GLB ou FBX échoue sans squelette utilisable, sauf si Autoriser l’export sans squelette est activé.
 1. Les modèles sont exportés un par un. Annuler conserve les exportations terminées et arrête le travail restant. Consultez les résultats finaux par modèle et utilisez Copier le rapport pour partager les échecs ou les avertissements.
 
@@ -6520,4 +6520,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
+CDMW `0.12.0-alpha.2` · `611e4beabf02`
