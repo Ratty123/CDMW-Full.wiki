@@ -469,6 +469,7 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 
 - `Unsupported compact static discriminant.`
 - `Unsupported compact static record.`
+- `Unsupported or ambiguous compact ItemInfo layout ({detail}).`
 
 [`cdmw/core/dmm_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dmm_item_fields.py)
 
@@ -542,6 +543,7 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 
 [`cdmw/core/iteminfo_row.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/iteminfo_row.py)
 
+- `Unsupported ItemInfo row layout. Legacy reader: {original}. Complete readers: {exc}`
 - `Unsupported occupied-slot index list.`
 
 [`cdmw/core/mod_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_compatibility.py)
@@ -3102,6 +3104,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/core/compact_static.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/compact_static.py)
 
 - `Ambiguous compact static field.`
+- `ItemInfo.{name} at row offset 0x{start}: {exc}`
 - `This compact static variant has not been qualified.`
 - `Unknown compact static layout operation.`
 
@@ -3218,7 +3221,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `An owned recipe has no declared ItemInfo reference.`
 - `Item layout edit changed an unassigned field.`
 - `The template needs its owned description key.`
-- `Unknown or ambiguous complete ItemInfo layout.`
+- `Unknown or ambiguous complete ItemInfo layout. {detail}`
 - `Unqualified dynamic item width.`
 - `Unqualified icon reference width.`
 
@@ -4290,4 +4293,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `{mesh_object.name}: {len(unknown)} vertex group(s) name no bone, e.g. {unknown[:5]}`
 - `{mesh_object.name}: {unweighted} vertex/vertices belong to no vertex group`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

@@ -255,6 +255,11 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `The donor game Hair physics profile is missing.`
 - `The donor hair prefab registration is missing.`
 
+[`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
+
+- `Native DirectXTex texture backend cd-texture-dx is missing.`
+- `portable OBJ diffuse texture is missing: {relative_path}`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Mesh layer snapshot blob is missing or outside the project: {path}`
@@ -495,8 +500,6 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `DMM archive-group package is missing {relative}`
-- `Native DirectXTex texture backend cd-texture-dx is missing.`
-- `portable OBJ diffuse texture is missing: {relative_path}`
 
 [`cdmw/workers/model_library_delete.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/model_library_delete.py)
 
@@ -949,6 +952,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Free Edit output cancelled`
 
+[`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
+
+- `Mesh export cancelled.`
+
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
 - `Refit mesh loading cancelled`
@@ -1043,7 +1050,6 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
-- `Mesh export cancelled.`
 - `Mesh output cancelled`
 
 [`cdmw/workers/mesh_free_edit_output_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_free_edit_output_worker.py)
@@ -1633,6 +1639,11 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 
 - `Hair package payload failed reparsing: {item.path}`
 
+[`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
+
+- `Exported FBX has an invalid binary header.`
+- `resident texture snapshot is incomplete: {resource.resource_id}`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Native Mesh Editor returned malformed snapshot metadata`
@@ -1795,7 +1806,6 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `DMM package metadata changed archive-group payload {relative}`
-- `resident texture snapshot is incomplete: {resource.resource_id}`
 
 [`native/cdmw_mesh_core/src/owners/payload_selection_02.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/payload_selection_02.cpp)
 
@@ -2303,6 +2313,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `invalid neutral appearance bone palette`
 - `invalid neutral appearance matrices`
 
+[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
+
+- `Part '{name}' came back with {actual} vertices; the game mesh has {expected}, so its edits cannot be matched vertex for vertex. Blender drops vertices that no face uses, and adding, deleting or splitting geometry changes the count; use a replacement import for those.`
+
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
 - `Island exclusion cannot preserve an invisible part at LOD {lod_index}.`
@@ -2569,6 +2583,13 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid glow reset request.`
 - `Select at least one material part for glow.`
 
+[`cdmw/services/mesh_export_readback.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_export_readback.py)
+
+- `editable package metadata readback failed: {path.name} is not an object`
+- `editable package reference metadata readback mismatch: source_format`
+- `editable package reference metadata readback mismatch: source_path`
+- `editable package {label} readback mismatch: {key}`
+
 [`cdmw/services/mesh_hair_color.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_hair_color.py)
 
 - `Hair recoloring requires a single complete 2D DDS mip chain.`
@@ -2584,6 +2605,12 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `The donor must be a current barber choice for this character.`
 - `The loaded hair is not a current barber choice for this character.`
 - `The required hair material was not captured; reopen with its archive dependencies.`
+
+[`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
+
+- `Mesh export requires a filename without directory components.`
+- `resident texture DDS readback failed for {resource.resource_id}: {info.reason or 'invalid dimensions or mip count'}`
+- `resident texture snapshot has an invalid BGRA8 layout: {resource.resource_id}`
 
 [`cdmw/services/mesh_island_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_island_authoring.py)
 
@@ -3116,15 +3143,6 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Hairstyles require Build Mod → DMM Archive Group to add the complete barber choice.`
 - `Mesh-only outputs cannot contain texture or material authoring changes`
 - `This replacement requires companion files. Use Build Mod to export the complete result.`
-- `resident texture DDS readback failed for {resource.resource_id}: {info.reason or 'invalid dimensions or mip count'}`
-- `resident texture snapshot has an invalid BGRA8 layout: {resource.resource_id}`
-
-[`cdmw/workers/mesh_export_readback.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_export_readback.py)
-
-- `editable package metadata readback failed: {path.name} is not an object`
-- `editable package reference metadata readback mismatch: source_format`
-- `editable package reference metadata readback mismatch: source_path`
-- `editable package {label} readback mismatch: {key}`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
 
@@ -4451,9 +4469,9 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 
 - `Cannot transfer displacement from an empty source mesh.`
 
-[`cdmw/modding/mesh_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_importer.py)
+[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
 
-- `OBJ split vertex {source_index} has no matching source normal; use topology replacement.`
+- `Part '{name}': split vertex {source_index} has no matching source normal, and its corners differ by more than 30 degrees, a hard edge the game mesh cannot hold. Shade it smooth in Blender, or use topology replacement.`
 
 [`cdmw/modding/mesh_native_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_outputs.py)
 
@@ -4936,7 +4954,7 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 
 [`cdmw/modding/mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
 
-- `OBJ sidecar topology changed for submesh {submesh_index}: expected {expected_vertices} source vertices, got {actual_vertices}.`
+- `OBJ sidecar topology changed for part '{name}' (submesh {submesh_index}): expected {expected_vertices} source vertices, got {actual_vertices}. Blender drops vertices that no face uses; adding or deleting geometry needs a replacement import.`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
@@ -5634,6 +5652,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `This donor has additional PAC LODs requiring a verified hair LOD writer.`
 
+[`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
+
+- `Native DDS export failed for resident texture {resource.resource_id}.`
+
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
 - `Edit Mesh closed before authoritative publication.`
@@ -5708,7 +5730,6 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
-- `Native DDS export failed for resident texture {resource.resource_id}.`
 - `Only the body is left to write. Turn on Include the body to build it.`
 
 [`native/cdmw_mesh_core/src/owners/interchange_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_01.cpp)
@@ -6070,7 +6091,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `OBJ round-trip changed protected PAC vertex bytes for submesh {submesh_index} vertex {vertex_index} at record bytes {start}:{end}.`
 - `OBJ round-trip changed the PAC file size; protected vertex-byte preservation could not be proven.`
 - `OBJ round-trip could not prove protected PAC vertex-byte preservation for submesh {submesh_index} vertex {vertex_index}: source record is outside the file.`
-- `OBJ split vertex {source_index} changes {attr}; use topology replacement.`
+
+[`cdmw/modding/mesh_interchange_identity.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_interchange_identity.py)
+
+- `Part '{name}': split vertex {source_index} changes {attr} {key}; use topology replacement.`
+- `Part '{name}': split vertex {source_index} changes {attr}; use topology replacement.`
 
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
@@ -6298,6 +6323,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Restore shader controls before applying Glow to this part.`
 - `{wrapper.submesh_name}: RGB glow needs a source glow texture.`
 
+[`cdmw/services/mesh_export_readback.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_export_readback.py)
+
+- `editable package metadata readback failed: {path.name}: {exc}`
+
+[`cdmw/services/mesh_export_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_export_support.py)
+
+- `replace`
+
 [`cdmw/services/mesh_free_edit_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_free_edit_output.py)
 
 - `Free Edit OBJ face count changed during output validation`
@@ -6325,6 +6358,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The game registries changed while building hair.`
 - `The mounted donor changed since this hair draft was created.`
 - `The texture registry does not round-trip exactly.`
+
+[`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
+
+- `Mesh export supports GLB, FBX and OBJ.`
+- `exported texture binding did not resolve in its sidecar/MTL contract: {relative_path}`
+- `replace`
+- `resident texture updates did not become idle before export`
 
 [`cdmw/services/mesh_island_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_island_authoring.py)
 
@@ -6395,6 +6435,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `CDMW Geometry Layers named an active layer that is not present.`
 - `CDMW has no authoritative Mesh Edit session`
 - `CDMW has no controller for texture context`
+- `Choose a GLB, FBX or OBJ filename matching the export format.`
 - `Clear Refit before adding body or armor Parts`
 - `Convert hair guides to ordinary geometry before using these mesh operations.`
 - `Edit Mesh can import editable GLB, FBX, or OBJ packages.`
@@ -7067,10 +7108,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The resolved Archive Browser texture package belongs to a different archive entry.`
 - `The resolved Archive Browser texture package could not be leased.`
 
-[`cdmw/workers/mesh_editor_export_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_export_support.py)
-
-- `replace`
-
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `An archive result needs a workspace output folder.`
@@ -7082,14 +7119,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Mesh archive-group packages are supported only for the DMM manager profile`
 - `Replacement companion has no captured baseline: {file.path}`
 - `Replacement output target no longer matches the captured archive identity.`
-- `exported texture binding did not resolve in its sidecar/MTL contract: {relative_path}`
-- `replace`
-- `resident texture updates did not become idle before export`
 - `{action} is legacy display-shape cleanup and is not available in active Mesh Editor`
-
-[`cdmw/workers/mesh_export_readback.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_export_readback.py)
-
-- `editable package metadata readback failed: {path.name}: {exc}`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
 
@@ -7713,4 +7743,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

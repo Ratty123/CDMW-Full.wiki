@@ -185,4 +185,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `replace`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

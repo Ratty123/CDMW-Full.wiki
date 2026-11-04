@@ -345,13 +345,23 @@ Si l’aperçu d’un DDS affiche des octets bruts, ouvrez Détails et joignez �
 - Si les textures référencées par un modèle sont introuvables, l’aperçu affiche sa géométrie avec l’avertissement Textures indisponibles.
 - Les textures par défaut d’un autre matériau ne sont pas réutilisées.
 
-#### Exportation OBJ / FBX par lot
+#### Export GLB / FBX / OBJ
+
+1. Choisissez Exporter GLB... pour un modèle PAC, PAM ou PAMLOD.
+
+- GLB apparaît en premier pour l’édition avec armature ; FBX et OBJ restent disponibles.
+- GLB comprend les métadonnées associées et les textures trouvées, ainsi que les poids si le squelette et la correspondance des os sont résolus.
+
+1. Gardez les fichiers associés ensemble pour l’édition aller-retour.
+1. Consultez les avertissements : sans squelette ou correspondance résolue, l’export ne contient aucun poids utilisable.
+
+- OBJ ne contient que la géométrie.
 
 L’export OBJ accepte les caractères chinois et les autres caractères non anglais dans les noms des dossiers et fichiers de sortie, quelle que soit la langue de l’interface.
 
 1. Sélectionnez des lignes de fichiers PAC, PAM ou PAMLOD avec Ctrl ou Maj. Les dossiers et les autres types de fichiers sont exclus.
-1. Ouvrez Exporter et choisissez Exporter la sélection en OBJ... ou Exporter la sélection en FBX..., puis choisissez un dossier de sortie.
-1. Chaque modèle reçoit un nouveau dossier contenant ses fichiers référencés trouvés. Les dossiers existants sont conservés. OBJ conserve les coordonnées sources. L’exportation PAC vers FBX échoue sans squelette utilisable, sauf si Autoriser les FBX sans squelette est activé.
+1. Ouvrez Exporter et choisissez Exporter la sélection en GLB..., Exporter la sélection en FBX... ou Exporter la sélection en OBJ..., puis un dossier de sortie.
+1. Chaque modèle reçoit un nouveau dossier avec ses fichiers référencés trouvés. Les dossiers existants sont conservés. OBJ garde les coordonnées d’origine. L’export PAC en GLB ou FBX échoue sans squelette utilisable, sauf si Autoriser l’export sans squelette est activé.
 1. Les modèles sont exportés un par un. Annuler conserve les exportations terminées et arrête le travail restant. Consultez les résultats finaux par modèle et utilisez Copier le rapport pour partager les échecs ou les avertissements.
 
 <a id="archive_guides"></a>
@@ -529,6 +539,13 @@ La taille, l'échelle de la tête, les couleurs et les curseurs sont indiqués m
 - Lorsque les paquets d'origine et modifiés contiennent le même chemin virtuel, le navigateur garde les deux lignes visibles afin que vous puissiez inspecter exactement ce qui existe.
 - **Mod actif** et **Original actif** marquez la ligne qui gagne actuellement pour ce chemin virtuel. **Ombré** les lignes ont une priorité inférieure. **Ajouté par un mod** signifie que le fichier n'existe que dans un paquet de mod.
 - Utilisez-le avant d'extraire ou de remplacer des fichiers afin de savoir si vous recherchez des données de jeu originales ou un remplacement de DMM/gestionnaire de mods.
+
+#### Exporter les chemins de fichiers
+
+- Choisissez Actions > Exporter les chemins de fichiers... pour enregistrer une référence TXT ou CSV sans extraire le contenu des fichiers.
+- Choisissez Tous les fichiers, Résultats filtrés, Fichiers sélectionnés (jusqu'à 4 096) ou Dossier sélectionné (avec sous-dossiers). Les exports filtrés et de dossiers utilisent la dernière recherche appliquée et incluent les lignes correspondantes au-delà de la page visible.
+- TXT écrit un chemin relatif à l'archive par ligne. CSV ajoute les colonnes filename, package et source_pamt. Les chemins en double sont conservés afin de distinguer les copies présentes dans les archives.
+- Tous les fichiers inclut uniquement le catalogue chargé ; les dossiers ignorés restent exclus. Annuler laisse le fichier de destination existant intact. La liste n'ajoute aucun préfixe d'installation pour les gestionnaires de mods.
 
 #### Extraire ou transférer
 
@@ -724,6 +741,18 @@ Les superpositions d’archives sont désactivées, car elles sont incompatibles
 > [!WARNING]
 > Un aperçu fonctionnel ne suffit pas à établir la compatibilité d'exportation.
 
+- Pour un objet 3D riggé, choisissez **Poids au prochain import** avant l’import.
+- **Transférer depuis le modèle** remplace ses poids par ceux du modèle ; utilisez-le pour un objet qui n’a pas été pondéré sur le squelette de ce jeu.
+
+> [!NOTE]
+> - Si son armature ne correspond pas au squelette du modèle, l’objet est utilisé tel quel ; vérifiez alors son placement.
+> - **Conserver les poids importés** garde vos poids, mais uniquement sur le squelette propre au modèle : choisissez **Exporter l'armature en GLB…** dans la ligne Armature, pondérez votre objet sur cette armature dans Blender, et ne déplacez, ne tournez ni ne redimensionnez ses os, et n’appliquez pas une pose comme pose de repos.
+
+Une autre armature est refusée, et le message nomme l’os le plus décalé.
+
+- Les armures et les vêtements sont placés tels qu’exportés, sans rotation ni mise à l’échelle automatiques ; exportez-les donc debout, dans le repère du corps du jeu.
+- **Adapter au modèle de référence** met à l’échelle, fait pivoter et déplace l’objet sur le modèle ; le résultat apparaît dans les valeurs de placement, et **Réinitialiser la rotation** annule la rotation.
+
 1. **Déplacer**, **Rotation** et **Échelle** sélectionnent les poignées de l'aperçu.
 
 - Les champs numériques permettent des valeurs exactes ; **Échelle uniforme** garde les proportions lors d'un changement d'axe.
@@ -892,6 +921,9 @@ Les données auxiliaires opaques et les recherches à l’exécution restent des
 > - Dossier du mod · DMM écrit un dossier de mod pour DMM (Definitive Mod Manager), avec un ZIP facultatif.
 > - Ajoutez le dossier dans DMM et montez-le là.
 
+- Les exports pour DMM contiennent les fichiers de texture dans l’archive du mod.
+- Ils omettent meta/0.pathc, car DMM enregistre les textures lors du montage.
+
 **Envoyer vers DMM** écrit le même mod directement dans le dossier de mods de DMM.
 
 > [!NOTE]
@@ -912,6 +944,20 @@ Activez ensuite le mod dans DMM et cliquez sur Mount.
 
 - La première lecture des archives après une modification par le jeu ou un mod vérifie le catalogue d’archives en cache par rapport aux fichiers d’index du jeu.
 - Cela peut prendre jusqu’à une minute sur un disque lent ; les lectures suivantes réutilisent le résultat jusqu’à la prochaine modification des archives.
+
+> [!NOTE]
+> Une erreur de structure ItemInfo peut survenir après une mise à jour du jeu qui modifie les données des objets ; les petits correctifs ne nécessitent pas toujours une mise à jour de CDMW.
+
+- Recherchez des mises à jour de CDMW et des mods d’objets.
+- Copier le rapport d’erreur inclut la table source et les détails de lecture.
+- Une structure inconnue peut aussi indiquer un mod obsolète ou des données endommagées.
+
+> [!NOTE]
+> Si un import signale que les positions des articulations au repos ne correspondent pas à l’armature du jeu, l’armature de l’objet n’est pas le squelette du modèle.
+
+1. Choisissez **Transférer depuis le modèle** dans **Poids au prochain import**, ou pondérez l’objet sur l’armature obtenue avec **Exporter l'armature en GLB…** et importez-le à nouveau.
+
+- Les versions antérieures à 0.11.0-alpha.25 ignoraient l’armature ; un objet importé à l’époque peut donc être refusé maintenant.
 
 - Si **Construire le plan** signale des changements non appliqués, revenez à l'étape du modèle ou de l'effet et appliquez-les.
 - Pour des textures manquantes, inspectez les dépendances d'importation.
@@ -1334,6 +1380,17 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 <a id="mesh_editor-12"></a>
 
 ### Exporter le fichier de maillage
+
+1. Ouvrez **Sortie** et choisissez Exporter….
+1. Sélectionnez GLB (.glb), FBX (.fbx) ou OBJ (.obj), puis un nom de fichier.
+
+- GLB apparaît en premier pour les modèles avec squelette ; OBJ ne contient ni armature ni poids.
+
+1. L’export enregistre les modifications en cours et leurs fichiers associés CDMW sans terminer l’édition.
+1. Conservez ces fichiers ensemble.
+
+- Pour réimporter un fichier modifié avec son fichier associé, choisissez Ouvrir le paquet dans CDMW... et sélectionnez son dossier.
+- L’export séparé en .gltf n’est pas disponible.
 
 1. Pour modifier dans un autre logiciel, conservez le GLB, FBX ou OBJ exporté avec ses fichiers associés CDMW.
 
@@ -2172,7 +2229,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=31a2fe177894c11a542163a5a408632066fdce863fd7eaa135298d5c0846e64b)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=6474a0898aa3994ef88489bc956c53f9b60a848a2ac301827cc54438a0c8bfe2)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -6463,4 +6520,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`
+CDMW `0.12.0-alpha.2` · `00c35a61ef0c`

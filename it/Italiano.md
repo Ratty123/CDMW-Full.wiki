@@ -345,13 +345,23 @@ Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella seg
 - Se le texture a cui fa riferimento un modello non sono disponibili, l’anteprima ne mostra la geometria con l’avviso Texture non disponibili.
 - Le texture predefinite di un altro materiale non vengono riutilizzate.
 
-#### Esportazione OBJ / FBX in serie
+#### Esportazione GLB / FBX / OBJ
+
+1. Scegli Esporta GLB... per un modello PAC, PAM o PAMLOD.
+
+- GLB è il primo formato per la modifica con rig; FBX e OBJ restano disponibili.
+- GLB include metadati associati e texture individuate, oltre ai pesi quando scheletro e corrispondenza delle ossa sono risolti.
+
+1. Mantieni insieme i file associati per la modifica di andata e ritorno.
+1. Controlla gli avvisi: senza scheletro o corrispondenza risolta, l’esportazione non contiene pesi utilizzabili.
+
+- OBJ contiene solo geometria.
 
 L’esportazione OBJ supporta caratteri cinesi e altri caratteri non inglesi nei nomi delle cartelle e dei file di destinazione, indipendentemente dalla lingua dell’interfaccia.
 
 1. Seleziona le righe dei file PAC, PAM o PAMLOD con Ctrl o Maiusc. Cartelle e altri tipi di file sono esclusi.
-1. Apri Esporta e scegli Esporta selezionati come OBJ... o Esporta selezionati come FBX..., quindi scegli una cartella di destinazione.
-1. Ogni modello riceve una nuova cartella con i file referenziati individuati. Le cartelle esistenti vengono conservate. OBJ mantiene le coordinate originali. L’esportazione da PAC a FBX non riesce senza uno scheletro utilizzabile, a meno che Consenti FBX senza scheletro sia attivato.
+1. Apri Esporta e scegli Esporta selezionati come GLB..., Esporta selezionati come FBX... o Esporta selezionati come OBJ..., quindi una cartella di destinazione.
+1. Ogni modello riceve una nuova cartella con i file di riferimento individuati. Le cartelle esistenti vengono conservate. OBJ mantiene le coordinate originali. L’esportazione PAC in GLB o FBX non riesce senza uno scheletro utilizzabile, a meno che Consenti esportazione senza scheletro sia attivo.
 1. I modelli vengono esportati uno alla volta. Annulla conserva le esportazioni completate e interrompe il lavoro rimanente. Controlla i risultati finali per ogni modello e usa Copia rapporto per condividere errori o avvisi.
 
 <a id="archive_guides"></a>
@@ -528,6 +538,13 @@ Altezza, scala della testa, colori e cursori vengono indicati ma non applicati a
 - Quando i pacchetti originali e modificati contengono lo stesso percorso virtuale, il browser mantiene entrambe le righe visibili in modo da poter controllare esattamente cosa esiste.
 - **Mod attiva** e **Originale attivo** contrassegna la riga che attualmente vince per quel percorso virtuale. **Oscurato** le righe hanno priorità inferiore. **Aggiunto dalla mod** significa che il file esiste solo in un pacchetto mod.
 - Utilizza questo prima di estrarre o sostituire i file in modo da sapere se stai guardando i dati di gioco originali o una sostituzione DMM/mod-manager.
+
+#### Esporta percorsi dei file
+
+- Scegli Azioni > Esporta percorsi dei file... per salvare un riferimento TXT o CSV senza estrarre il contenuto dei file.
+- Scegli Tutti i file, Risultati filtrati, File selezionati (fino a 4.096) o Cartella selezionata (incluse sottocartelle). Le esportazioni filtrate e delle cartelle usano l'ultima ricerca applicata e includono le righe corrispondenti oltre la pagina visibile.
+- TXT scrive un percorso relativo all'archivio per riga. CSV aggiunge le colonne filename, package e source_pamt. I percorsi duplicati vengono mantenuti per distinguere le copie presenti negli archivi.
+- Tutti i file include solo il catalogo caricato; le cartelle ignorate restano escluse. Annulla lascia invariato il file di destinazione esistente. L'elenco non aggiunge prefissi di installazione per i gestori di mod.
 
 #### Estrai o trasferisci
 
@@ -723,6 +740,18 @@ Gli overlay degli archivi sono disattivati perché incompatibili con l’aggiorn
 > [!WARNING]
 > Un'anteprima funzionante da sola non dimostra la compatibilità dell'esportazione.
 
+- Per un oggetto 3D con rig, scegli **Pesi alla prossima importazione** prima di importare.
+- **Trasferisci dal modello** sostituisce i suoi pesi con quelli del modello; usalo per un oggetto non pesato sullo scheletro di questo gioco.
+
+> [!NOTE]
+> - Se la sua armatura non corrisponde allo scheletro del modello, l'oggetto viene usato così com'è; controlla quindi il posizionamento.
+> - **Mantieni pesi importati** conserva i tuoi pesi, ma solo sullo scheletro del modello stesso: scegli **Esporta rig GLB…** nella riga Rig, pesa l'oggetto su quel rig in Blender e non spostare, ruotare o ridimensionare le sue ossa né applicare una posa come posa di riposo.
+
+Un rig diverso viene rifiutato e il messaggio indica l'osso più spostato.
+
+- Armature e vestiti vengono posizionati come sono stati esportati, senza rotazione o scala automatiche, quindi esportali in piedi nel sistema di riferimento del corpo del gioco.
+- **Adatta al modello di riferimento** scala, ruota e sposta l'oggetto sul modello; il risultato compare nei valori di posizionamento e **Reimposta rotazione** annulla la rotazione.
+
 1. **Sposta**, **Ruota** e **Scala** selezionano i manipolatori dell'anteprima.
 
 - I campi numerici consentono valori esatti; **Scala uniforme** mantiene le proporzioni modificando un asse.
@@ -891,6 +920,9 @@ Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 > - Cartella della mod · DMM scrive una cartella mod per DMM (Definitive Mod Manager), con uno ZIP facoltativo.
 > - Aggiungi la cartella in DMM e montala lì.
 
+- Le esportazioni per DMM includono i file delle texture nell’archivio della mod.
+- Omettono meta/0.pathc perché DMM registra le texture durante il montaggio.
+
 **Invia a DMM** scrive la stessa mod direttamente nella cartella mod di DMM.
 
 > [!NOTE]
@@ -911,6 +943,20 @@ Poi attiva la mod in DMM e fai clic su Mount.
 
 - La prima lettura degli archivi dopo che il gioco o una mod li hanno modificati verifica il catalogo degli archivi in cache rispetto ai file indice del gioco.
 - Su un'unità lenta può richiedere fino a un minuto; le letture successive riutilizzano il risultato finché gli archivi non cambiano di nuovo.
+
+> [!NOTE]
+> Un errore nella struttura ItemInfo può comparire dopo una patch del gioco che modifica i record degli oggetti; le piccole patch non richiedono sempre un aggiornamento di CDMW.
+
+- Cerca aggiornamenti di CDMW e delle mod degli oggetti.
+- Copia rapporto di errore include la tabella di origine e i dettagli di lettura.
+- Una struttura sconosciuta può anche indicare una mod obsoleta o dati danneggiati.
+
+> [!NOTE]
+> Se un'importazione segnala che le posizioni delle articolazioni a riposo non corrispondono al rig del gioco, l'armatura dell'oggetto non è lo scheletro del modello.
+
+1. Scegli **Trasferisci dal modello** in **Pesi alla prossima importazione**, oppure pesa l'oggetto sul rig ottenuto con **Esporta rig GLB…** e importalo di nuovo.
+
+- Le versioni precedenti alla 0.11.0-alpha.25 ignoravano l'armatura, quindi un oggetto importato allora può essere rifiutato ora.
 
 - Se **Costruisci piano** segnala modifiche non applicate, torna al passaggio del modello o dell'effetto e applicale.
 - Per texture mancanti, controlla le dipendenze di importazione.
@@ -1333,6 +1379,17 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 <a id="mesh_editor-12"></a>
 
 ### Esporta file mesh
+
+1. Apri **Output** e scegli Esporta….
+1. Seleziona GLB (.glb), FBX (.fbx) oppure OBJ (.obj), quindi scegli un nome file.
+
+- GLB è elencato per primo per modificare modelli con scheletro; OBJ non contiene armatura né pesi.
+
+1. L’esportazione salva le modifiche attuali e i relativi file di accompagnamento CDMW senza terminare la modifica.
+1. Mantieni i file insieme.
+
+- Per reimportare un file modificato con il suo file di accompagnamento, scegli Apri pacchetto in CDMW... e seleziona la cartella.
+- L’esportazione separata in .gltf non è disponibile.
 
 1. Per modificare in un'altra applicazione, conserva il GLB, FBX o OBJ esportato insieme ai file associati CDMW.
 
@@ -2171,7 +2228,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=23cb8f451dca50c443786ae260a4c8a99d81ce5fd697a4280865f7ab7b265c99)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=a80f21c72fdb818c660546f409ad91ef94833ac25044e238978e9c4445930cef)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -6462,4 +6519,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`
+CDMW `0.12.0-alpha.2` · `00c35a61ef0c`

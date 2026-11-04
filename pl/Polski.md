@@ -345,13 +345,23 @@ Jeśli podgląd pliku DDS wyświetla surowe bajty, otwórz Szczegóły i dołąc
 - Jeśli tekstury wskazane przez model są niedostępne, podgląd pokazuje jego geometrię z ostrzeżeniem o niedostępnych teksturach.
 - Domyślne tekstury innego materiału nie są używane.
 
-#### Zbiorczy eksport OBJ / FBX
+#### Eksport GLB / FBX / OBJ
+
+1. Wybierz Eksportuj GLB... dla pojedynczego modelu PAC, PAM lub PAMLOD.
+
+- GLB jest pierwszą opcją do edycji modeli ze szkieletem; FBX i OBJ są nadal dostępne.
+- GLB zawiera metadane towarzyszące i odnalezione tekstury oraz wagi, gdy uda się ustalić szkielet i przypisanie kości.
+
+1. Zachowaj pliki towarzyszące razem do edycji z ponownym importem.
+1. Sprawdź ostrzeżenia: brak szkieletu lub ustalonego przypisania oznacza brak użytecznych wag w eksporcie.
+
+- OBJ zawiera tylko geometrię.
 
 Eksport OBJ obsługuje chińskie i inne znaki spoza alfabetu angielskiego w nazwach folderów i plików wyjściowych, niezależnie od języka interfejsu.
 
 1. Zaznacz wiersze plików PAC, PAM lub PAMLOD za pomocą Ctrl lub Shift. Foldery i inne typy plików są pomijane.
-1. Otwórz Eksportuj i wybierz Eksportuj zaznaczone jako OBJ... lub Eksportuj zaznaczone jako FBX..., a następnie wybierz folder wyjściowy.
-1. Każdy model otrzymuje nowy folder ze znalezionymi plikami powiązanymi. Istniejące foldery są zachowywane. OBJ zachowuje współrzędne źródłowe. Eksport PAC do FBX bez użytecznego szkieletu kończy się błędem, chyba że włączono Zezwalaj na FBX bez szkieletu.
+1. Otwórz Eksport i wybierz Eksportuj zaznaczone jako GLB..., Eksportuj zaznaczone jako FBX... lub Eksportuj zaznaczone jako OBJ..., a następnie folder docelowy.
+1. Każdy model otrzymuje nowy folder z odnalezionymi plikami referencyjnymi. Istniejące foldery zostają zachowane. OBJ zachowuje współrzędne źródłowe. Eksport PAC do GLB lub FBX nie powiedzie się bez użytecznego szkieletu, chyba że włączono Zezwól na eksport bez szkieletu.
 1. Modele są eksportowane pojedynczo. Anuluj zachowuje ukończone eksporty i zatrzymuje pozostałą pracę. Sprawdź wyniki końcowe każdego modelu i użyj Kopiuj raport, aby udostępnić błędy lub ostrzeżenia.
 
 <a id="archive_guides"></a>
@@ -528,6 +538,13 @@ Wzrost, skala głowy, kolory i suwaki są podawane, ale nie są stosowane do pli
 - Gdy oryginalne i zmodyfikowane pakiety zawierają tę samą ścieżkę wirtualną, przeglądarka udostępnia oba wiersze, dzięki czemu możesz dokładnie sprawdzić, co istnieje.
 - **Aktywny mod** i **Aktywny oryginał** zaznacz wiersz, który aktualnie wygrywa dla tej ścieżki wirtualnej. **Zacienione** wiersze mają niższy priorytet. **Dodane przez mod** oznacza, że plik istnieje tylko w pakiecie mod.
 - Użyj tego przed wyodrębnieniem lub zamianą plików, aby wiedzieć, czy szukasz oryginalnych danych gry, czy zamiennika DMM/menedżera modów.
+
+#### Eksport ścieżek plików
+
+- Wybierz Działania > Eksportuj ścieżki plików..., aby zapisać listę referencyjną TXT lub CSV bez wypakowywania zawartości plików.
+- Wybierz Wszystkie pliki, Przefiltrowane wyniki, Wybrane pliki (do 4096) lub Wybrany folder (z podfolderami). Eksport wyników i folderów używa ostatnio zastosowanego wyszukiwania i obejmuje pasujące wiersze spoza widocznej strony.
+- TXT zapisuje jedną ścieżkę względną wewnątrz archiwum w każdym wierszu. CSV dodaje kolumny filename, package i source_pamt. Powtarzające się ścieżki są zachowywane, aby rozróżnić kopie w archiwach.
+- Wszystkie pliki obejmuje tylko wczytany katalog; ignorowane foldery pozostają wykluczone. Anulowanie nie zmienia istniejącego pliku docelowego. Lista nie dodaje prefiksów instalacyjnych menedżerów modów.
 
 #### Wyodrębnij lub przekaż
 
@@ -723,6 +740,18 @@ Nakładki archiwów są wyłączone, ponieważ są niezgodne z aktualizacją DLC
 > [!WARNING]
 > Działający podgląd sam w sobie nie potwierdza zgodności eksportu.
 
+- Dla modelu z rigiem wybierz **Wagi przy następnym imporcie** przed importem.
+- **Przenieś z szablonu** zastępuje wagi modelu wagami szablonu; użyj tej opcji dla modelu, który nie był ważony do szkieletu tej gry.
+
+> [!NOTE]
+> - Jeśli jego armatura nie pasuje do szkieletu szablonu, model jest używany w postaci, w jakiej go utworzono, więc sprawdź jego położenie.
+> - **Zachowaj zaimportowane wagi** zachowuje Twoje wagi, ale tylko na własnym szkielecie szablonu: wybierz **Eksportuj szkielet GLB…** w wierszu Szkielet, zważ model do tego szkieletu w Blenderze i nie przesuwaj, nie obracaj ani nie skaluj jego kości ani nie stosuj pozy jako pozy spoczynkowej.
+
+Inny szkielet zostanie odrzucony, a komunikat wskaże najbardziej przesuniętą kość.
+
+- Zbroja i ubrania są umieszczane tak, jak zostały wyeksportowane, bez automatycznego obrotu ani skalowania, więc eksportuj je w pozycji stojącej w układzie ciała gry.
+- **Dopasuj do szablonu** zamiast tego skaluje, obraca i przesuwa model na szablon; wynik widać w wartościach umieszczenia, a **Resetuj obrót** cofa obrót.
+
 1. **Przesuń**, **Obróć** i **Skala** wybierają uchwyty podglądu.
 
 - Pola liczbowe umożliwiają dokładne wartości; **Jednolita skala** zachowuje proporcje przy zmianie osi.
@@ -891,6 +920,9 @@ Nieprzejrzyste dane pomocnicze i wyszukiwanie w czasie działania pozostają zal
 > - Folder moda · DMM zapisuje folder moda dla DMM (Definitive Mod Manager), z opcjonalnym plikiem ZIP.
 > - Dodaj folder w DMM i zamontuj go tam.
 
+- Eksporty dla DMM zawierają pliki tekstur w archiwum moda.
+- Pomijają meta/0.pathc, ponieważ DMM rejestruje tekstury podczas montowania.
+
 **Wyślij do DMM** zapisuje ten sam mod bezpośrednio w folderze modów DMM.
 
 > [!NOTE]
@@ -911,6 +943,20 @@ Następnie włącz mod w DMM i kliknij Mount.
 
 - Pierwszy odczyt archiwów po tym, jak gra lub mod je zmieni, sprawdza buforowany katalog archiwów względem plików indeksu gry.
 - Na wolnym dysku może to potrwać do minuty; kolejne odczyty używają tego wyniku, dopóki archiwa ponownie się nie zmienią.
+
+> [!NOTE]
+> Błąd układu ItemInfo może wystąpić po aktualizacji gry zmieniającej rekordy przedmiotów; drobne poprawki nie zawsze wymagają aktualizacji CDMW.
+
+- Sprawdź aktualizacje CDMW i modów przedmiotów.
+- Kopiuj raport błędu zawiera tabelę źródłową i szczegóły odczytu.
+- Nieznany układ może też oznaczać nieaktualny mod lub uszkodzone dane.
+
+> [!NOTE]
+> Jeśli import zgłasza, że pozycje kości w pozie spoczynkowej nie pasują do szkieletu gry, armatura modelu nie jest szkieletem szablonu.
+
+1. Wybierz **Przenieś z szablonu** w **Wagi przy następnym imporcie** albo zważ model do szkieletu z **Eksportuj szkielet GLB…** i zaimportuj go ponownie.
+
+- Wersje sprzed 0.11.0-alpha.25 ignorowały armaturę, więc model, który wtedy się importował, może teraz zostać odrzucony.
 
 - Jeśli **Zbuduj plan** zgłasza niezastosowane zmiany, wróć do kroku modelu lub efektu i zastosuj je.
 - Przy brakujących teksturach sprawdź zależności importu.
@@ -1333,6 +1379,17 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 <a id="mesh_editor-12"></a>
 
 ### Eksportuj plik siatki
+
+1. Otwórz **Wyjście** i wybierz Eksportuj….
+1. Wybierz GLB (.glb), FBX (.fbx) lub OBJ (.obj), a następnie nazwę pliku.
+
+- GLB jest pierwszy na liście dla edycji modeli ze szkieletem; OBJ nie zawiera szkieletu ani wag.
+
+1. Eksport zapisuje bieżące zmiany i pliki towarzyszące CDMW bez kończenia edycji.
+1. Przechowuj te pliki razem.
+
+- Aby ponownie zaimportować edytowany plik z plikiem towarzyszącym, wybierz Otwórz pakiet w CDMW... i wskaż jego folder.
+- Oddzielny eksport .gltf jest niedostępny.
 
 1. Do edycji w zewnętrznym programie zachowaj wyeksportowany GLB, FBX lub OBJ wraz z plikami towarzyszącymi CDMW.
 
@@ -2170,7 +2227,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](https:
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=3bea2133f49b6e3c8ca912dca73f673b882edfc642377a5d89df0229e86afc6d)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=9017920a02a4bcce4afb673f27ee47ca09b51a4161d2737a9575ea266c1ab62c)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -6461,4 +6518,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`
+CDMW `0.12.0-alpha.2` · `00c35a61ef0c`

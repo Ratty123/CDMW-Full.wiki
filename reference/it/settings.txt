@@ -357,4 +357,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `pre_e_interaction_failed`
 - `window_capture_failed`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

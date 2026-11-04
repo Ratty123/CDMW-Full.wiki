@@ -537,6 +537,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
+- `Imported joint hierarchy differs from the matching game skeleton.`
 - `Imported rig has invalid or ambiguous joint parents.`
 - `Imported rig has non-finite rest-joint centers.`
 - `Imported skin has an invalid or singular inverse bind matrix.`
@@ -546,6 +547,8 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Imported skin requires normalized non-zero weights with at most six influences per vertex in {part.name}.`
 - `Imported skin weights require a PAC target with a resolved bone palette.`
 - `Rest-joint centers are degenerate; a common model transform cannot be proven.`
+- `Rest-joint positions do not match one rigid or uniform-scale game-rig transform.`
+- `Rest-joint positions do not match one rigid or uniform-scale game-rig transform: {off} of {len(error)} matching bones are off; the worst, {matched_names[worst]}, by {float(error[worst])} ({float(error[worst]) / max(extent, 1e-12)} of the rig size).`
 - `Skinned replacement requires a GLB/glTF exported from the matching game armature; use editable-package import for round-trip packages.`
 
 [`cdmw/services/mesh_rust_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement.py)
@@ -1327,13 +1330,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
-- `Imported joint hierarchy differs from the matching game skeleton.`
 - `Imported joint {name or '<unnamed>'} has no unique match in the target PAC bone palette. Use the matching game armature and target item.`
 - `Imported rig has ambiguous matching joint names.`
 - `Imported rig hierarchy contains a cycle.`
 - `Imported skin has no non-zero influences in {part.name}.`
 - `Imported skin weights need the target's matching skeleton and resolved PAC bone palette. Open the target with its skeleton before importing.`
-- `Rest-joint positions do not match one rigid or uniform-scale game-rig transform.`
 - `The displayed target rig does not match its resolved PAC palette.`
 
 [`cdmw/services/mesh_rust_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement.py)
@@ -1804,4 +1805,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

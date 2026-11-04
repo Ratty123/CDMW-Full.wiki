@@ -345,13 +345,23 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 - If a model's referenced textures are unavailable, Preview shows its geometry with a Textures unavailable warning.
 - Texture defaults from another material are not reused.
 
-#### Batch OBJ / FBX export
+#### GLB / FBX / OBJ export
+
+1. Choose Export GLB... for one PAC, PAM or PAMLOD model.
+
+- GLB is listed first for rigged editing; FBX and OBJ remain available.
+- GLB includes companion metadata and resolved textures, plus weights when the skeleton and bone mapping resolve.
+
+1. Keep companion files together for Round-trip edit.
+1. Review export warnings; a missing skeleton or unresolved mapping means the export has no usable weights.
+
+- OBJ is geometry-only.
 
 OBJ export supports Chinese and other non-English characters in output folder and file names, regardless of the interface language.
 
 1. Select PAC, PAM or PAMLOD file rows with Ctrl or Shift. Folders and other file types are excluded.
-1. Open Export and choose Export Selected as OBJ... or Export Selected as FBX..., then choose an output folder.
-1. Each model gets a new folder with its resolved referenced files. Existing folders are preserved. OBJ keeps source coordinates. PAC export to FBX fails without a usable skeleton unless Allow FBX without a skeleton is enabled.
+1. Open Export and choose Export Selected as GLB..., Export Selected as FBX... or Export Selected as OBJ..., then choose an output folder.
+1. Each model gets a new folder with its resolved referenced files. Existing folders are preserved. OBJ keeps source coordinates. PAC export to GLB or FBX fails without a usable skeleton unless Allow export without a skeleton is enabled.
 1. Export runs one model at a time. Cancel keeps completed exports and stops remaining work. Review the final per-model results and use Copy Report to share failures or warnings.
 
 <a id="archive_guides"></a>
@@ -528,6 +538,13 @@ Height, head scale, colours and sliders are reported but not applied to the FBX 
 - When original and modded packages contain the same virtual path, the browser keeps both rows visible so you can inspect exactly what exists.
 - **Active mod** and **Active original** mark the row that currently wins for that virtual path. **Shadowed** rows are lower priority. **Mod-added** means the file exists only in a mod package.
 - Use this before extracting or replacing files so you know whether you are looking at original game data or a DMM/mod-manager replacement.
+
+#### Export file paths
+
+- Choose Actions > Export File Paths... to save a TXT or CSV reference without extracting any file contents.
+- Choose All files, Filtered results, Selected files (up to 4,096), or Selected folder (including subfolders). Filtered and folder exports use the last applied Search and include matching rows beyond the visible page.
+- TXT writes one archive-relative path per line. CSV adds filename, package and source_pamt columns. Duplicate paths are retained so archive copies remain distinguishable.
+- All files includes only the loaded catalogue; ignored folders stay excluded. Cancel leaves an existing destination unchanged. The list does not add mod-manager installation prefixes.
 
 #### Extract or hand off
 
@@ -723,6 +740,18 @@ Archive overlays are disabled because they are incompatible with the DLC update.
 > [!WARNING]
 > A working preview alone does not establish export compatibility.
 
+- For a rigged model, choose **Weights on next import** before importing.
+- **Transfer from template** replaces the model's weights with the template's; use it for a model that was not weighted to this game's skeleton.
+
+> [!NOTE]
+> - If its armature does not match the template's skeleton, the model is used as authored, so check its placement.
+> - **Keep imported weights** keeps your weights, but only on the template's own skeleton: choose **Export rig GLB…** in the Rig row, weight your model to that rig in Blender, and do not move, rotate or rescale its bones or apply a pose as the rest pose.
+
+A different rig is refused, and the message names the bone that is off the most.
+
+- Armour and clothing are placed as exported, with no automatic turn or scale, so export them standing upright in the game's body frame.
+- **Fit to template** scales, turns and moves the model onto the template instead; the result shows in the placement numbers, and **Reset rotation** undoes the turn.
+
 1. **Move**, **Rotate** and **Scale** select the preview handles.
 
 - Placement numbers provide exact values; **Uniform scale** keeps proportions when changing an axis.
@@ -891,6 +920,9 @@ Opaque auxiliary payloads and runtime lookups remain source dependencies.
 > - **Mod folder · DMM** writes a mod folder for DMM (Definitive Mod Manager), with an optional ZIP.
 > - Add the folder in DMM and mount it there.
 
+- DMM exports include the texture files inside the mod archive.
+- They omit meta/0.pathc because DMM registers the textures when mounting.
+
 **Send to DMM** writes the same mod straight into DMM's mods folder.
 
 > [!NOTE]
@@ -911,6 +943,20 @@ Then enable the mod in DMM and click Mount.
 
 - The first archive read after the game or a mod changes the archives checks the cached archive catalogue against the game's index files.
 - This can take up to a minute on a slow drive; later reads reuse the result until the archives change again.
+
+> [!NOTE]
+> An ItemInfo layout error can follow a game patch that changes item records; small patches do not always need a CDMW update.
+
+- Check for CDMW and item-mod updates.
+- Copy error report includes the source table and reader details.
+- An unknown layout can also mean an outdated mod or damaged data.
+
+> [!NOTE]
+> If an import reports that rest-joint positions do not match the game rig, the model's armature is not the template's skeleton.
+
+1. Choose **Transfer from template** under **Weights on next import**, or weight the model to the rig from **Export rig GLB…** and import it again.
+
+- Versions before 0.11.0-alpha.25 ignored the armature, so a model that imported then can be refused now.
 
 - If **Build plan** reports unapplied changes, return to the model or effect step and apply them.
 - For missing textures, inspect the import dependencies.
@@ -1333,6 +1379,17 @@ Incompatible shapes may still need manual mesh edits.
 <a id="mesh_editor-12"></a>
 
 ### Export Mesh File
+
+1. Open **Output** and choose Export….
+1. Select GLB (.glb), FBX (.fbx) or OBJ (.obj), then choose a filename.
+
+- GLB is listed first for rigged editing; OBJ has no armature or weights.
+
+1. Export saves the current edits and their CDMW companion files without finishing the edit.
+1. Keep the files together.
+
+- To return an edited file with its companion, choose Open Package in CDMW... and select its folder.
+- Separate .gltf export is not available.
 
 1. For external editing, keep the exported GLB, FBX or OBJ with its CDMW companions.
 
@@ -2171,7 +2228,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=1bef8a6015eb32e5124d00ef29d2b569f4af117ffc08f8cb52abf12c395ae2ba)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=27927cdcb8555b7d79af8fe541f31750f994a4cda2d6c85a3d9dae387e24db77)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -6462,4 +6519,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`
+CDMW `0.12.0-alpha.2` · `00c35a61ef0c`

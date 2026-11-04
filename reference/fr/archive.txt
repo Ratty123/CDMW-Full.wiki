@@ -481,6 +481,10 @@ L'opération a été annulée ou son propriétaire fermé. Une annulation ne pro
 - `Archive companion indexing cancelled.`
 - `Archive lookup indexing cancelled.`
 
+[`cdmw/services/archive_path_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_path_export.py)
+
+- `Path export cancelled.`
+
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
 
 - `Character dependency package export cancelled.`
@@ -505,6 +509,10 @@ L'opération a été annulée ou son propriétaire fermé. Une annulation ne pro
 - `Mesh import cancelled after validation review.`
 - `Mesh replacement build cancelled before export target selection.`
 - `Mesh replacement build cancelled before related file selection.`
+
+[`cdmw/ui/archive_browser/path_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/path_export_controller.py)
+
+- `The archive path query was cancelled. Retry the export.`
 
 [`cdmw/ui/archive_browser/remote_finder_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_dialog.py)
 
@@ -1001,6 +1009,10 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 
 - `This voice line is chosen by name while the game runs, and the game tells Wwise to decode it as Wwise Vorbis, so only the .wem is replaced and it must be a Wwise Vorbis .wem made with your own Wwise install.`
 
+[`cdmw/ui/archive_browser/path_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/path_export_controller.py)
+
+- `The archive path list changed or returned an incomplete page. Retry the export.`
+
 [`cdmw/ui/archive_browser/preview_result.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_result.py)
 
 - `The model decoder completed, but no canonical Preview package was published. The legacy renderer is not used as a fallback.`
@@ -1473,7 +1485,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/services/archive_mesh_batch_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_batch_export.py)
 
-- `Select a PAC, PAM or PAMLOD model and OBJ or FBX output.`
+- `Select a PAC, PAM or PAMLOD model and GLB, FBX or OBJ output.`
 
 [`cdmw/services/archive_mesh_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_comparison.py)
 
@@ -1644,6 +1656,10 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Byte4 must fit in an unsigned 32-bit value.`
 - `Byte4 requires four channels.`
 - `Each Byte4 channel must be between 0 and 255.`
+
+[`cdmw/ui/archive_browser/path_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/path_export_controller.py)
+
+- `The archive path query returned an unexpected result.`
 
 [`cdmw/ui/archive_browser/preview_dotnet_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_dotnet_lifecycle.py)
 
@@ -2181,7 +2197,7 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 
 [`cdmw/services/archive_mesh_batch_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_batch_export.py)
 
-- `No usable skeleton was found. Mesh-only FBX export was not enabled.`
+- `No usable skeleton was found. Mesh-only export was not enabled.`
 
 [`cdmw/services/replace_from_archive_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/replace_from_archive_service.py)
 
@@ -3228,6 +3244,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `The installed set changed during comparison. Refresh and compare again.`
 - `{path} changed during comparison. Compare again.`
 
+[`cdmw/services/archive_path_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_path_export.py)
+
+- `An archive path contains a line break. Use CSV instead.`
+- `Choose a TXT or CSV file.`
+
 [`cdmw/services/archive_reference_cleanup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_reference_cleanup.py)
 
 - `Choose a game archive folder first.`
@@ -3441,6 +3462,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/ui/archive_browser/pac_xml_editor_source_view.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/pac_xml_editor_source_view.py)
 
 - `Validation error: {error}`
+
+[`cdmw/ui/archive_browser/path_export_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/path_export_dialog.py)
+
+- `Choose a TXT or CSV file.`
 
 [`cdmw/ui/archive_browser/preview_dotnet_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_dotnet_lifecycle.py)
 
@@ -3786,4 +3811,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

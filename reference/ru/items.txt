@@ -442,7 +442,8 @@
 
 [`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
 
-- `ItemInfo row {row.row_id} did not decode: {exc}`
+- `ItemInfo row {entry.row_id} did not decode: {exc} Source: {pair.payload_entry.path} ({pair.payload_entry.pamt_path}); row offset 0x{start}, length {end - start} bytes.`
+- `ItemInfo row {row.row_id} did not decode: {exc} Source: {iteminfo.payload_entry.path} ({iteminfo.payload_entry.pamt_path}); row offset 0x{start}, length {end - start} bytes.`
 - `StoreInfo did not decode: {exc}`
 
 [`cdmw/services/new_item_template_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_materials.py)
@@ -2256,4 +2257,4 @@
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.12.0-alpha.1
+CDMW 0.12.0-alpha.2

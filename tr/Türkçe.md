@@ -346,13 +346,23 @@ DDS önizlemesinde ham baytlar görünüyorsa Ayrıntılar bölümünü açın v
 - Modelin başvurduğu dokular kullanılamıyorsa Önizleme, dokuların kullanılamadığına dair bir uyarıyla modelin geometrisini gösterir.
 - Başka bir malzemenin varsayılan dokuları kullanılmaz.
 
-#### Toplu OBJ / FBX dışa aktarımı
+#### GLB / FBX / OBJ dışa aktarma
+
+1. Tek bir PAC, PAM veya PAMLOD modeli için GLB'i dışa aktar... seçeneğini kullanın.
+
+- İskeletli düzenleme için GLB ilk sıradadır; FBX ve OBJ de kullanılabilir.
+- GLB, eşlik eden meta verileri ve bulunan dokuları, iskelet ve kemik eşlemesi çözümlendiğinde de ağırlıkları içerir.
+
+1. Gidiş-dönüş düzenleme için eşlik eden dosyaları bir arada tutun.
+1. Uyarıları inceleyin: eksik iskelet veya çözümlenmemiş eşleme, çıktıda kullanılabilir ağırlık olmadığı anlamına gelir.
+
+- OBJ yalnızca geometri içerir.
 
 OBJ dışa aktarımı, arayüz dilinden bağımsız olarak çıktı klasörü ve dosya adlarında Çince ve İngilizce dışındaki diğer karakterleri destekler.
 
 1. Ctrl veya Shift ile PAC, PAM veya PAMLOD dosya satırlarını seçin. Klasörler ve diğer dosya türleri hariç tutulur.
-1. Dışa aktar menüsünü açıp Seçilenleri OBJ olarak dışa aktar... veya Seçilenleri FBX olarak dışa aktar... seçeneğini, ardından bir çıktı klasörünü seçin.
-1. Her model, bulunan başvurulan dosyalarıyla yeni bir klasöre yerleştirilir. Mevcut klasörler korunur. OBJ kaynak koordinatlarını korur. İskeletsiz FBX dosyalarına izin ver etkin değilse kullanılabilir iskeleti olmayan PAC modelinin FBX olarak dışa aktarımı başarısız olur.
+1. Dışa Aktar menüsünü açıp Seçilenleri GLB olarak dışa aktar..., Seçilenleri FBX olarak dışa aktar... veya Seçilenleri OBJ olarak dışa aktar... seçeneğini ve ardından çıktı klasörünü seçin.
+1. Her model, bulunan başvuru dosyalarıyla birlikte yeni bir klasöre yazılır. Mevcut klasörler korunur. OBJ kaynak koordinatlarını korur. İskelet olmadan dışa aktarmaya izin ver etkin değilse, kullanılabilir iskeleti olmayan PAC modellerinin GLB veya FBX olarak dışa aktarılması başarısız olur.
 1. Modeller sırayla dışa aktarılır. İptal, tamamlanan dışa aktarımları korur ve kalan işi durdurur. Model başına sonuçları inceleyin; hataları veya uyarıları paylaşmak için Raporu kopyala seçeneğini kullanın.
 
 <a id="archive_guides"></a>
@@ -524,6 +534,13 @@ Boy, baş ölçeği, renkler ve kaydırıcılar bildirilir ancak FBX dosyaların
 - Orijinal ve modlanmış paketler aynı sanal yolu içerdiğinde, tarayıcı her iki satırı da görünür tutar, böylece tam olarak neyin mevcut olduğunu inceleyebilirsiniz.
 - **Aktif mod** ve **Etkin orijinal** o sanal yol için şu anda kazanan satırı işaretler. **Gölgelenmiş** satırlar daha düşük önceliklidir. **Modla eklenen** dosyanın yalnızca mod paketinde mevcut olduğu anlamına gelir.
 - Dosyaları çıkarmadan veya değiştirmeden önce bunu kullanın, böylece orijinal oyun verilerine mi yoksa DMM/mod yöneticisi değişimine mi baktığınızı bilirsiniz.
+
+#### Dosya yollarını dışa aktarma
+
+- Dosya içeriğini çıkarmadan TXT veya CSV başvuru listesi kaydetmek için Eylemler > Dosya Yollarını Dışa Aktar... seçeneğini kullanın.
+- Tüm dosyalar, Filtrelenmiş sonuçlar, Seçili dosyalar (en fazla 4.096) veya Seçili klasör (alt klasörler dahil) seçeneğini kullanın. Filtreli ve klasör dışa aktarımları son uygulanan aramayı kullanır ve görünür sayfanın dışındaki eşleşen satırları da içerir.
+- TXT her satıra arşiv içindeki bir göreli yolu yazar. CSV, filename, package ve source_pamt sütunlarını ekler. Arşiv kopyalarının ayırt edilebilmesi için yinelenen yollar korunur.
+- Tüm dosyalar yalnızca yüklenen kataloğu kapsar; yok sayılan klasörler dışarıda kalır. İptal, mevcut hedef dosyayı değiştirmez. Listeye mod yöneticisi kurulum önekleri eklenmez.
 
 #### Çıkartın veya devredin
 
@@ -718,6 +735,18 @@ Arşiv katmanları, DLC güncellemesiyle uyumsuz oldukları için devre dışı 
 > [!WARNING]
 > Çalışan önizleme tek başına dışa aktarma uyumluluğunu kanıtlamaz.
 
+- Rig'li bir model için içe aktarmadan önce **Sonraki içe aktarımdaki ağırlıklar** seçeneğini belirleyin.
+- **Şablondan aktar**, modelin ağırlıklarını şablonunkilerle değiştirir; bu oyunun iskeletine göre ağırlıklandırılmamış bir model için bunu kullanın.
+
+> [!NOTE]
+> - Armatürü şablonun iskeletiyle eşleşmezse model oluşturulduğu gibi kullanılır; bu durumda yerleşimini kontrol edin.
+> - **İçe aktarılan ağırlıkları koru** ağırlıklarınızı korur, ancak yalnızca şablonun kendi iskeletinde: Rig satırında **Rig'i GLB olarak dışa aktar…** seçeneğini seçin, modelinizi Blender'da bu rig'e göre ağırlıklandırın ve kemiklerini taşımayın, döndürmeyin veya yeniden ölçeklendirmeyin; bir pozu dinlenme pozu olarak da uygulamayın.
+
+Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
+
+- Zırh ve giysiler, otomatik döndürme veya ölçekleme olmadan dışa aktarıldıkları gibi yerleştirilir; bu yüzden onları oyunun gövde koordinat sisteminde dik duracak şekilde dışa aktarın.
+- **Şablona sığdır** ise modeli ölçekleyip döndürerek ve taşıyarak şablona oturtur; sonuç yerleşim değerlerinde görünür ve **Döndürmeyi sıfırla** döndürmeyi geri alır.
+
 1. **Taşı**, **Döndür** ve **Ölçek** önizleme tutamaçlarını seçer.
 
 - Yerleşim sayı alanları kesin değerler sağlar; **Orantılı ölçek** bir eksen değiştirilirken oranları korur.
@@ -886,6 +915,9 @@ Arşiv katmanları, DLC güncellemesiyle uyumsuz oldukları için devre dışı 
 > - Mod klasörü · DMM, isteğe bağlı ZIP ile DMM (Definitive Mod Manager) için bir mod klasörü yazar.
 > - Klasörü DMM'ye ekleyin ve orada bağlayın.
 
+- DMM dışa aktarımları, doku dosyalarını mod arşivine dahil eder.
+- DMM dokuları bağlama sırasında kaydettiği için meta/0.pathc dahil edilmez.
+
 **DMM'ye gönder**, aynı modu doğrudan DMM'nin mod klasörüne yazar.
 
 > [!NOTE]
@@ -906,6 +938,16 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 
 - Oyun veya bir mod arşivleri değiştirdikten sonraki ilk okuma, önbelleğe alınmış arşiv kataloğunu oyunun dizin dosyalarıyla karşılaştırır.
 - Yavaş bir sürücüde bu bir dakika kadar sürebilir; sonraki okumalar, arşivler yeniden değişene kadar sonucu yeniden kullanır.
+
+> [!NOTE]
+> Eşya kayıtlarını değiştiren bir oyun yamasından sonra ItemInfo yapısı hatası oluşabilir; küçük yamalar her zaman CDMW güncellemesi gerektirmez.
+
+- CDMW ve eşya modu güncellemelerini kontrol edin.
+- Hata raporunu kopyala, kaynak tabloyu ve okuma ayrıntılarını içerir.
+- Bilinmeyen bir yapı, güncel olmayan bir mod veya bozuk veriler anlamına da gelebilir.
+
+- Bir içe aktarma, dinlenme pozundaki eklem konumlarının oyun rig'iyle eşleşmediğini bildirirse modelin armatürü şablonun iskeleti değildir.
+- **Sonraki içe aktarımdaki ağırlıklar** altında **Şablondan aktar**'ı seçin ya da modeli **Rig'i GLB olarak dışa aktar…** ile alınan rig'e göre ağırlıklandırıp yeniden içe aktarın. 0.11.0-alpha.25 öncesi sürümler armatürü yok sayıyordu; bu yüzden o zaman içe aktarılan bir model artık reddedilebilir.
 
 - **Plan oluştur** uygulanmamış değişiklik bildirirse model veya efekt adımına dönüp bunları uygulayın.
 - Eksik dokular için içe aktarma bağımlılıklarını inceleyin.
@@ -1325,6 +1367,17 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 <a id="mesh_editor-12"></a>
 
 ### Mesh dosyasını dışa aktar
+
+1. **Çıktı** bölümünü açıp Dışa aktar… seçeneğini kullanın.
+1. GLB (.glb), FBX (.fbx) veya OBJ (.obj) biçimini ve ardından bir dosya adı seçin.
+
+- İskeletli modelleri düzenlemek için GLB ilk sıradadır; OBJ armatür veya ağırlık içermez.
+
+1. Dışa aktarma, düzenlemeyi bitirmeden mevcut değişiklikleri ve CDMW eşlik dosyalarını kaydeder.
+1. Dosyaları bir arada tutun.
+
+- Düzenlenmiş dosyayı eşlik dosyasıyla geri almak için Paketi CDMW’de aç... seçeneğini kullanıp klasörünü seçin.
+- Ayrı .gltf dışa aktarımı sunulmaz.
 
 1. Harici düzenleme için dışa aktarılan GLB, FBX veya OBJ'yi CDMW yardımcı dosyalarıyla birlikte tutun.
 
@@ -2162,7 +2215,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=b6c51d58279f3e5e15aa6c08ab22c7c4078e8da9e9e86d33e3336fc2bcaf73d3)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=0d3d032a857b069231f10ff29befd5d9c93bf125a072f44d637dc9cffc73563f)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -6453,4 +6506,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.1` · `4f31ad7fd14c`
+CDMW `0.12.0-alpha.2` · `00c35a61ef0c`
