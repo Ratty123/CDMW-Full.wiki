@@ -1,0 +1,98 @@
+拓撲與來源
+
+<a id="errors-topology"></a>
+
+### 拓撲與來源
+
+精確重建要求證明編輯後幾何體與原始網格的對應關係。若該關係、支援的配置或位元組保留檢查失敗，這些阻擋項目會拒絕輸出。請復原不支援的編輯或返回原始可編輯套件；無法精確輸出遊戲資源時，可使用Free Edit產生供外部編輯的套件。不要編造頂點識別資料或刪除來源檢查。每個PAC區段最多65,535個頂點，支援的蒙皮列最多六個正影響。
+
+**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+
+- 重建幾何體超出了原始配置支援的界限。
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
+
+- 不支援此拓撲契約版本或結構。
+- `Topology {label} {parsed} is negative.`
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
+
+- 該編輯會使子網格為空，而此重建路徑無法寫出空子網格。
+- `A topology result must keep at least one triangle.`
+- `An empty topology result cannot retain triangles.`
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_FACE_ORIGIN_INVALID`**
+
+- 輸出面沒有到原始面的有效對應。
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
+
+- 此拓撲操作不在精確寫入器支援的操作集合中。
+- `Topology provenance was submitted without an authorized topology change.`
+
+**來源**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
+
+- 區段超出了PAC的頂點或索引容量。
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
+
+- 精確寫入必須保留的位元組發生了意外變化。
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROVENANCE_REQUIRED`**
+
+- 該編輯缺少可用的原始幾何體來源資訊。
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_REVISION_DISCONTINUOUS`**
+
+- 連續的拓撲編輯沒有形成完整連續的修訂歷程。
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
+
+- 衍生頂點需要的骨骼影響數量超過支援列的儲存容量。
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
+
+- 輸出頂點的來源索引或混合權重無效。
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
+**來源**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+CDMW 0.12.0-alpha.3

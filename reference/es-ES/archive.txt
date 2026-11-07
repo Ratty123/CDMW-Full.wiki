@@ -103,6 +103,7 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/core/archive_mesh_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_export.py)
 
 - `OBJ retains source coordinates because the PAC bone palette is unresolved; neutral appearance is unavailable.`
+- `Textures not included: {len(missing)} (the model shows untextured where they apply)`
 
 [`cdmw/core/archive_mesh_import_build_stages.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_build_stages.py)
 
@@ -193,6 +194,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `Missing donor textures:`
 - `Target material sidecar path: {plan.target_sidecar_path or 'derived path unavailable'}`
+
+[`cdmw/ui/archive_browser/asset_family_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/asset_family_dialog.py)
+
+- `{action} is unavailable for {entry.basename}: {exc}`
 
 [`cdmw/ui/archive_browser/asset_family_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/asset_family_panel.py)
 
@@ -293,6 +298,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `Archive query handle is missing.`
 - `Recovered archive session is unavailable.`
+
+[`cdmw/ui/archive_browser/remote_entry_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_entry_lookup.py)
+
+- `unavailable`
 
 [`cdmw/ui/archive_browser/remote_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_preview_dependencies.py)
 
@@ -513,6 +522,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`cdmw/ui/archive_browser/path_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/path_export_controller.py)
 
 - `The archive path query was cancelled. Retry the export.`
+
+[`cdmw/ui/archive_browser/remote_entry_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_entry_lookup.py)
+
+- `The archive lookup was cancelled.`
 
 [`cdmw/ui/archive_browser/remote_finder_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_dialog.py)
 
@@ -978,6 +991,11 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 [`cdmw/ui/archive_browser/binary_sidecar_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/binary_sidecar_actions.py)
 
 - `The sidecar table could not be parsed.`
+
+[`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
+
+- `Could not read the character catalogue: {message}`
+- `{entry.path} relates to more than {len(payload.entry_ids)} archive files, more than this export plans at once. Export its appearance from Body & Face Finder instead.`
 
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
@@ -1619,6 +1637,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
 
 - `Could not build dependency plan: unexpected worker result.`
+- `The archive worker returned an invalid character catalogue result.`
 
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
@@ -1627,6 +1646,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/ui/archive_browser/mesh_builder_startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_builder_startup_smoke.py)
 
 - `Synthetic Mesh Builder construction unexpectedly started the renderer.`
+
+[`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
+
+- `The archive list changed while the selected rows were read. Select the models again.`
 
 [`cdmw/ui/archive_browser/mesh_launch_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_launch_flow.py)
 
@@ -1677,6 +1700,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Archive structure request state is invalid.`
 - `Unexpected archive result for {tracked.kind}.`
+
+[`cdmw/ui/archive_browser/remote_entry_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_entry_lookup.py)
+
+- `The archive worker returned an invalid lookup result.`
 
 [`cdmw/ui/archive_browser/remote_finder_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_dialog.py)
 
@@ -1953,6 +1980,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `Loose appearance file is too large: {path} ({size} bytes; limit {_LOOSE_APPEARANCE_PAYLOAD_LIMIT})`
 - `Loose character package exceeds the {_LOOSE_APPEARANCE_SCAN_LIMIT}-entry scan limit`
 
+[`cdmw/core/archive_mesh_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_export.py)
+
+- `... {len(missing) - limit} more missing texture(s)`
+
 [`cdmw/core/archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
 
 - `The selected material sidecar file(s) were loaded, but no supported material/texture bindings were detected. Import can continue, but compatibility checks are limited.`
@@ -2220,6 +2251,10 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 
 - `The compare row has no usable transform values to copy.`
 
+[`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
+
+- `No matching appearance descriptor was found for body/model {path}. Export Character and Related Game Files is for bodies, faces and other models that a character appearance uses. The character catalogue has no entry for this file; equipment such as armor is exported with Export This Model or Asset Family instead.`
+
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
 - `No matching archive entries were found for the related-set extraction.`
@@ -2344,6 +2379,10 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 [`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
 
 - `{pamt_path.name} has duplicate or invalid PAZ identifiers.`
+
+[`cdmw/core/archive_mesh_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_export.py)
+
+- `{changed[0].relative_to(output_dir).as_posix()} already exists in {output_dir} with different contents. Choose an empty folder, so the earlier export, or an edit saved over it, is kept.`
 
 [`cdmw/domain/archives/catalogue_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_operations.py)
 
@@ -2702,6 +2741,7 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
 
 - `Character dependency export finished with {failed} failed file(s).`
+- `The dependency graph for {entry.path} grew past {MAX_PLANNING_ENTRIES} archive files; the export was stopped instead of writing a partial set.`
 
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
@@ -3351,6 +3391,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Recovered DDS found, but thumbnail conversion failed: {exc}`
 - `Recovered icon DDS found, but thumbnail conversion failed: {exc}`
+- `The scope could not be applied: {message}`
 
 [`cdmw/ui/archive_browser/attachment_donor_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_donor_picker_dialog.py)
 
@@ -3383,9 +3424,15 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
 
+- `Character dependency lookup failed: {message}`
 - `Could not build dependency plan: {result.get('error')}`
-- `Load Archive Browser data first.`
+- `Could not resolve the character's archive files: {message}`
 - `No dependency entries were resolved for {entry.path}.`
+- `This export needs the character catalogue, which the installed archive helper does not provide. Install a current CDMW build, then reopen the archives.`
+
+[`cdmw/ui/archive_browser/character_dependency_live.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_live.py)
+
+- `Animation and motion files were matched only within the resolved character dependency set; files the appearance does not name are not searched for across the whole archive.`
 
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
@@ -3422,6 +3469,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
 
 - `Could not scan supplemental folder: {message}`
+- `The archives could not be read: {failure}`
 
 [`cdmw/ui/archive_browser/mesh_import_preflight_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_preflight_controller.py)
 
@@ -3496,6 +3544,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Recovered archive page did not match the current query.`
 - `Recovered structure did not match the current source fingerprint.`
 
+[`cdmw/ui/archive_browser/remote_entry_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_entry_lookup.py)
+
+- `The archive lookup failed.`
+- `The archive session changed during the lookup; retry the action.`
+- `The archive worker could not start the lookup: {exc}`
+
 [`cdmw/ui/archive_browser/remote_finder_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_dialog.py)
 
 - `Catalogue error: {message}`
@@ -3541,6 +3595,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/archive_browser/source_mix_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_mix_actions.py)
 
 - `replace`
+
+[`cdmw/ui/archive_browser/source_mix_overlay.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_mix_overlay.py)
+
+- `Archive targets could not be matched: {message}`
+- `Loose mod archive matching failed: {message}`
 
 [`cdmw/ui/archive_browser/source_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/source_picker_dialog.py)
 
@@ -3811,4 +3870,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

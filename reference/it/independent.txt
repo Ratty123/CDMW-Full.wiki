@@ -46,6 +46,10 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 - `The virtual mount list is missing.`
 - `Virtual recovery is missing the matching identity ledger.`
 
+[`cdmw/ui/archive_browser/virtual_path_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/virtual_path_lookup.py)
+
+- `Archive Browser is open. Could not find {display_path} in the loaded archive catalogue.`
+
 [`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
 
 - `Missing virtual mount list`
@@ -1157,6 +1161,11 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Use bounded plain paths for the copied-save experiment.`
 - `Use disposable copies outside the live save folder.`
 
+[`cdmw/ui/archive_browser/virtual_path_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/virtual_path_lookup.py)
+
+- `Archive Browser could not show {display_path}; the catalogue session changed.`
+- `Could not look up {display_path}: {message}`
+
 [`cdmw/ui/new_item/independent_items_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/independent_items_page.py)
 
 - `This permanently deletes the saved identity and frees its reserved IDs. Old saves may stop recognizing this item or refer to another item if an ID is reused. Reinstalling the package may assign different IDs. Saves are not edited.`
@@ -1187,4 +1196,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Runtime readiness failed; no verified Steam game acknowledged this session`
 - `Session pipe failed`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

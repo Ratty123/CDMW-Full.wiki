@@ -1,0 +1,141 @@
+Laufzeit des Mesh-Editors
+
+<a id="errors-mesh_runtime"></a>
+
+### Laufzeit des Mesh-Editors
+
+Diese stabilen Codes kennzeichnen Materialübertragung, Ansichtsänderungen, Bearbeitungssitzungen, Zurückschreiben und Paketveröffentlichung. Lösen Sie bei fehlenden Texturen die Importabhängigkeiten auf. Bewahren Sie bei Rendererfehlern einen abgeschlossenen Entwurf auf und öffnen Sie den Editor erneut. Warten Sie auf ausstehende Änderungen; machen Sie abgelehnte Änderungen rückgängig oder kehren Sie zum zuletzt übernommenen Netz zurück. Prüfen Sie die Ausgabe vor einem erneuten Erstellversuch. Codes für veraltete Generationen verwerfen normalerweise überholte Antworten und erfordern nur dann Maßnahmen, wenn auch der aktuelle Vorgang hängt.
+
+**`EDIT_FINISH_PENDING_COMMANDS`**
+
+- Der Abschluss wartet auf ausstehende Bearbeitungsbefehle. Lassen Sie diese vor dem Abschließen fertig werden.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_REQUEST_STALE`**
+
+- Die Bearbeitungsantwort gehört zu einer älteren Anfrage und kann das aktuelle Netz nicht verändern.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SELECTION_GENERATION_MISMATCH`**
+
+- Die Auswahl gehört zu einer anderen Netzgeneration. Wählen Sie die gewünschte Geometrie erneut aus.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SESSION_RECOVERY_REQUIRED`**
+
+- Die Bearbeitungssitzung kann nicht sicher fortgesetzt werden. Kehren Sie zum zuletzt übernommenen Netz oder gespeicherten Entwurf zurück.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_COMPILE_FAILED`**
+
+- Die Materialkompilierung ist fehlgeschlagen. Prüfen Sie die Compilerdetails und versuchen Sie es für das betroffene Material erneut.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_IMPORT_MANIFEST_MISSING`**
+
+- Die Metadaten der importierten Texturen fehlen. Lösen Sie die Texturen auf oder importieren Sie sie mit ihrem Manifest erneut.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_NO_TEXTURE_RESOURCES`**
+
+- Es wurden keine verwendbaren Texturressourcen aufgelöst. Prüfen Sie den Import und die Texturpfade.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_SEND_FAILED`**
+
+- Die Materialaktualisierung konnte den Renderer nicht erreichen. Öffnen Sie den Editor erneut und wiederholen Sie den Vorgang.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_STALE`**
+
+- Ein neueres Materialergebnis hat dieses ersetzt; das veraltete Ergebnis wird ignoriert.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_REQUIRED_TEXTURE_MISSING`**
+
+- Eine erforderliche Textur fehlt. Stellen Sie die Datei wieder her oder lösen Sie die Abhängigkeit erneut auf.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_ACK_TIMEOUT`**
+
+- Der Renderer hat die Materialaktualisierung nicht rechtzeitig bestätigt. Wiederholen Sie sie für dieses Material und melden Sie wiederholte Zeitüberschreitungen.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_UPDATE_REJECTED`**
+
+- Der Renderer hat eine Materialaktualisierung abgelehnt. Prüfen Sie vor einem erneuten Versuch die Ablehnungsdetails.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_ATOMIC_COMMIT_FAILED`**
+
+- Das vorbereitete Paket konnte nicht veröffentlicht werden. Prüfen Sie Ziel, Berechtigungen und vollständigen Fehler vor einem erneuten Versuch.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
+
+- Ein Paket verweist auf eine fehlende Ressource. Stellen Sie die Abhängigkeit vor dem erneuten Erstellen wieder her.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_GENERATION_RETIRED`**
+
+- Die Antwort stammt von einer außer Betrieb genommenen Rendererinstanz und wird ignoriert.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_PROCESS_UNAVAILABLE`**
+
+- Der Renderer läuft nicht oder ist nicht erreichbar. Bewahren Sie übernommene Arbeit auf und öffnen Sie den Editor erneut.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_SEND_FAILED`**
+
+- Die Anfrage zum Ansichtsmodus konnte den Renderer nicht erreichen. Öffnen Sie den Editor erneut.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_STALE_UPDATE`**
+
+- Eine Antwort zum Ansichtsmodus gehört zu einem älteren Zustand und wird ignoriert.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_EXACT_WRITER_REQUIRED`**
+
+- Der für diese Änderung erforderliche exakte Ausgabeschreiber ist nicht verfügbar. Verwenden Sie einen unterstützten Ausgabeweg und erzwingen Sie kein Zurückschreiben.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
+
+- Die neu erstellte Ausgabe entspricht nicht der erwarteten Formatsignatur. Brechen Sie ab und melden Sie die fehlgeschlagene Ausgabeprüfung.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_PROVENANCE_MISSING`**
+
+- Das Zurückschreiben kann die Herkunft der bearbeiteten Geometrie nicht nachweisen. Kehren Sie zum übernommenen Netz und passenden Bearbeitungspaket zurück.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
+
+- Die Topologieänderung kann über diesen Ausgabeweg nicht sicher geschrieben werden. Machen Sie sie rückgängig oder verwenden Sie Free Edit.
+
+**Quelle**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+CDMW 0.12.0-alpha.3

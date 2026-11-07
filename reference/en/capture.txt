@@ -185,4 +185,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `replace`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

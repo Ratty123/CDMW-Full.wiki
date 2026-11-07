@@ -1,0 +1,263 @@
+Diagnósticos de captura y comparación
+
+<a id="errors-capture"></a>
+
+### Diagnósticos de captura y comparación
+
+Estos identificadores proceden de herramientas de captura y comparación. Algunos indican acciones correctas; otros, una ventana, captura o comparación no disponible o diferente de la referencia. Comprueba ventana de destino, foco, permisos y condiciones de referencia equivalentes. Las diferencias de color y brillo son indicaciones para revisar, no correcciones automáticas ni pruebas de fidelidad al juego. Conserva la imagen original y los detalles.
+
+**`capture_blocked`**
+
+- `Start/load the game, then rerun capture or pass --launch-game when launch is intended.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`client_to_screen_failed`**
+
+- `Could not map game client point to screen.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`comparison_unavailable`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`focus_failed`**
+
+- `Game window did not have focus after prompt interaction.`
+- `Game window did not have focus; skipped key {key_label}.`
+- `Game window did not have focus; skipped window capture.`
+- `Game window did not have focus; skipped {button_key} mouse click.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`game_exe_missing`**
+
+- `Crimson Desert executable is missing: {exe}`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`game_launch_failed`**
+
+- `Could not launch Crimson Desert: {exc}`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`game_launch_requested`**
+
+- `Launched Crimson Desert process.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`game_window_not_found`**
+
+- `No running Crimson Desert game window was found.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`increase_masked_detail_contrast`**
+
+- `Preview has weaker masked detail contrast than the reference; increase masked detail contrast before brightness hacks.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`increase_masked_gold_strength`**
+
+- `Reference contains gold that preview under-represents; raise masked gold strength or mask contrast.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`increase_masked_green_strength`**
+
+- `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`increase_masked_silver_strength`**
+
+- `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`increase_preview_luma_or_source_brightness`**
+
+- `Preview is darker than the reference; raise source brightness slightly or lift the neutral metal base/tone response.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`increase_red_gem_or_emissive_strength`**
+
+- `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`increase_tint_or_mask_saturation`**
+
+- `Preview is less saturated than the reference; increase tint strength or masked green/gold/silver layer visibility.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`key_send_failed`**
+
+- `Could not send key {key_label} to game window.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`key_sent`**
+
+- `Sent key {key_label} to game window.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`lower_roughness_or_raise_reflection`**
+
+- `Preview lacks highlights; lower roughness or raise specular/environment reflection.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`missing_masked_details`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`mouse_click_sent`**
+
+- `Sent {button_key} mouse click to game window.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`mouse_move_failed`**
+
+- `Could not move cursor inside game window.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`raise_roughness_or_reduce_reflection`**
+
+- `Preview has too many highlights; raise roughness or reduce specular/environment reflection.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`reduce_blue_gem_or_check_channel_swizzle`**
+
+- `Preview has more blue than the reference; check gem base/emissive color and possible red/blue channel swizzle.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`reduce_preview_luma_or_source_brightness`**
+
+- `Preview is brighter than the reference; lower source brightness or compress the metal base tone response.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`reduce_tint_or_mask_saturation`**
+
+- `Preview is more saturated than the reference; reduce tint strength or masked layer saturation.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`source_missing`**
+
+- Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y vuelve a analizar.
+- `Source mod directory is missing: {source}`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`too_bright`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`too_dark`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`too_dull`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`too_glossy`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`too_matte`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`too_saturated`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`unexpected_blue`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
+
+**`unexpected_mod_name`**
+
+- `Refusing to sync anything except TestRunSword.`
+
+**Fuente**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+
+**`unsupported_mouse_button`**
+
+- `Unsupported mouse button: {button}`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`unsupported_platform`**
+
+- `In-game window capture is only available on Windows.`
+- `Key send is only available on Windows.`
+- `Mouse input is only available on Windows.`
+- `Window capture is only available on Windows.`
+- `Window interaction is only available on Windows.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`window_capture_failed`**
+
+- `Could not capture game window: {exc}`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`window_captured`**
+
+- `Captured game client area.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`window_interacted_for_keyboard_prompts`**
+
+- `Focused game window and clicked inside client area.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`window_rect_empty`**
+
+- `Game client bounds were empty.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+**`window_rect_failed`**
+
+- `Could not read game client bounds.`
+
+**Fuente**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+
+CDMW 0.12.0-alpha.3

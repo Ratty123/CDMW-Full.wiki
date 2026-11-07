@@ -942,6 +942,10 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `Replacement dependencies exceed the 512 MiB snapshot limit.`
 
+[`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
+
+- `{submesh.name or part.part_id} has {count} vertices; a PAC/PAM draw section holds at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}. Decimate it, or split it into parts imported over separate target parts.`
+
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
 - `Target PAC bone palette is ambiguous or exceeds the supported influence slots.`
@@ -1748,7 +1752,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 [`tools/placement_studio/resolver.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/resolver.py)
 
-- `{game_path}: SocketList Count={document.declared_count} but {len(sockets)} sockets defined`
+- `{game_path}: SocketList Count={declared} but {len(sockets)} sockets defined`
 
 [`tools/placement_studio/rig_behaviour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/rig_behaviour.py)
 
@@ -1805,4 +1809,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

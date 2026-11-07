@@ -1192,4 +1192,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `ignore`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

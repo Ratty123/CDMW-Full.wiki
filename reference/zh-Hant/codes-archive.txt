@@ -1,0 +1,210 @@
+封存檔操作
+
+<a id="errors-archive"></a>
+
+### 封存檔操作
+
+這些代碼來自封存檔工作處理程序、其與CDMW的連線或目錄復原。受影響的讀取、查詢或匯出會停止；錯誤本身不代表封存檔損毀。請檢查報告中的路徑和階段。關閉衝突的檔案操作，檢查存取權限和可用空間後重試。遊戲或模組更新後，請重新掃描目前來源。輔助程式缺失或不相符時，請使用完整且元件相符的CDMW發行版。反覆當機、通訊協定錯誤或逾時需要附上複製的錯誤報告。
+
+**`backend_incompatible`**
+
+- 封存檔輔助程式或程式庫無法在此組建或架構上執行。請使用相符元件。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`backend_unavailable`**
+
+- `The standalone archive backend is unavailable.`
+
+**來源**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/controller.py), [`filter_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/filter_workers.py), [`scan_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/scan_lifecycle.py)
+
+**`client_shutdown`**
+
+- `Archive backend request stopped during application shutdown.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`dispatch_failed`**
+
+- CDMW無法傳送封存檔要求。請查看例外，並在恢復連線後重試。
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`duplicate_request`**
+
+- `The request id is already active.`
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`file_sharing`**
+
+- 其他處理程序持有衝突的檔案鎖定。請結束衝突操作後重試。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`invalid_archive`**
+
+- 原生讀取器拒絕了封存檔格式。請確認索引檔案與資料檔案相配；僅憑此代碼不能認定檔案損毀。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`invalid_data`**
+
+- 工作處理程序遇到結構不符預期的資料。請保留輸入並在報告中附上詳細資料。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`invalid_result`**
+
+- `Archive backend returned an invalid result.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`invalid_stream_payload`**
+
+- `Archive backend returned an invalid {kind} payload.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`item_names_unavailable`**
+
+- 無法準備物品名稱目錄。請檢查所回報的來源或索引警告並重新掃描。
+- `Item-name indexing did not produce an available catalogue.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py), [`remote_finder_warmup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_warmup.py)
+
+**`operation_timeout`**
+
+- 後端操作逾時。請查看最後階段，解決原因後重試。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`permission_denied`**
+
+- 作業系統拒絕存取檔案。請檢查資料夾權限及檔案保護設定。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`process_start_failed`**
+
+- `Archive backend process failed to start: {detail}`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`protocol_failure`**
+
+- 與封存檔工作處理程序的通訊無效或不完整。請使用相符元件重新啟動，並回報反覆出現的故障。
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`protocol_mismatch`**
+
+- `Unsupported worker protocol version.`
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`query_recovery_failed`**
+
+- `Archive query could not be retried after worker restart.`
+- `Recovered query could not be dispatched.`
+- `Recovered query target has an unsupported payload.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`recovery_fingerprint_changed`**
+
+- `Archive sources changed while the worker was restarting; stale queries were not retried.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`recovery_open_failed`**
+
+- `Archive session reopen could not be dispatched.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`recovery_session_missing`**
+
+- `Archive session could not be reopened after worker restart.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`request_stalled`**
+
+- `Archive operation stopped making progress for five minutes.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`source_missing`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`stale_generation`**
+
+- `Archive backend request was superseded before dispatch.`
+- `Archive backend response was invalidated by a newer UI generation.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`stale_response`**
+
+- `Archive backend response correlation failed.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`startup_timeout`**
+
+- 封存檔輔助程式未在啟動時限內就緒。請檢查缺失檔案、安全軟體封鎖及診斷記錄末尾。
+- `Archive backend did not become ready within 10 seconds.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`unknown_error`**
+
+- 出錯元件未提供已知代碼。請保留完整訊息及診斷報告。
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`unsupported_ignored_folders`**
+
+- `The archive backend does not support custom ignored folders. Update or rebuild CDMW before scanning with these exclusions.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`unsupported_operation`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `Unsupported worker operation '{request.Operation}'.`
+
+**來源**: [`WorkerRuntime.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`worker_crashed`**
+
+- `Archive backend stopped unexpectedly.`
+- `The archive worker exited before this operation could start.`
+- `Unresponsive archive worker is being stopped.`
+
+**來源**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py), [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`worker_failure`**
+
+- 工作處理程序發生未分類的例外。診斷需要完整的例外詳細資料。
+- `Archive backend request failed.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`worker_missing`**
+
+- 缺少封存檔執行檔或所需程式庫。請還原元件相符的完整CDMW安裝。
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`write_failed`**
+
+- `Archive backend request could not be written.`
+
+**來源**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+CDMW 0.12.0-alpha.3

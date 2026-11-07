@@ -1,0 +1,210 @@
+Operações de arquivos de jogo
+
+<a id="errors-archive"></a>
+
+### Operações de arquivos de jogo
+
+Esses códigos vêm do processo de arquivos, da conexão com o CDMW ou da recuperação do catálogo. A leitura, consulta ou exportação afetada para; o erro isolado não indica um arquivo corrompido. Confira caminho e etapa informados. Feche operações concorrentes, verifique acesso e espaço livre e tente novamente. Após atualizar o jogo ou mods, faça nova varredura das fontes atuais. Para auxiliares ausentes ou incompatíveis, use uma distribuição completa e correspondente do CDMW. Travamentos, erros de protocolo ou tempos limite repetidos precisam do relatório copiado.
+
+**`backend_incompatible`**
+
+- O auxiliar de arquivos ou sua biblioteca não funciona com esta versão ou arquitetura. Use componentes correspondentes.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`backend_unavailable`**
+
+- `The standalone archive backend is unavailable.`
+
+**Fonte**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/controller.py), [`filter_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/filter_workers.py), [`scan_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/scan_lifecycle.py)
+
+**`client_shutdown`**
+
+- `Archive backend request stopped during application shutdown.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`dispatch_failed`**
+
+- O CDMW não conseguiu enviar a solicitação ao arquivo. Confira a exceção e tente novamente após restabelecer a conexão.
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`duplicate_request`**
+
+- `The request id is already active.`
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`file_sharing`**
+
+- Outro processo mantém um bloqueio de arquivo incompatível. Feche a operação concorrente e tente novamente.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`invalid_archive`**
+
+- O leitor nativo recusou o formato do arquivo. Confira se índice e dados correspondem; o código isolado não comprova corrupção.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`invalid_data`**
+
+- O processo encontrou dados com estrutura inesperada. Guarde a entrada e inclua os detalhes no relatório.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`invalid_result`**
+
+- `Archive backend returned an invalid result.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`invalid_stream_payload`**
+
+- `Archive backend returned an invalid {kind} payload.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`item_names_unavailable`**
+
+- Não foi possível preparar o catálogo de nomes de itens. Confira a origem ou o aviso de indexação e faça nova varredura.
+- `Item-name indexing did not produce an available catalogue.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py), [`remote_finder_warmup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_warmup.py)
+
+**`operation_timeout`**
+
+- A operação excedeu o tempo limite. Confira a última etapa e tente novamente após corrigir a causa.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`permission_denied`**
+
+- O sistema operacional negou acesso ao arquivo. Confira as permissões da pasta e a proteção do arquivo.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`process_start_failed`**
+
+- `Archive backend process failed to start: {detail}`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`protocol_failure`**
+
+- A comunicação com o processo de arquivos foi inválida ou incompleta. Reinicie com componentes correspondentes e relate falhas recorrentes.
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`protocol_mismatch`**
+
+- `Unsupported worker protocol version.`
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`query_recovery_failed`**
+
+- `Archive query could not be retried after worker restart.`
+- `Recovered query could not be dispatched.`
+- `Recovered query target has an unsupported payload.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`recovery_fingerprint_changed`**
+
+- `Archive sources changed while the worker was restarting; stale queries were not retried.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`recovery_open_failed`**
+
+- `Archive session reopen could not be dispatched.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`recovery_session_missing`**
+
+- `Archive session could not be reopened after worker restart.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`request_stalled`**
+
+- `Archive operation stopped making progress for five minutes.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`source_missing`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+
+**Fonte**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`stale_generation`**
+
+- `Archive backend request was superseded before dispatch.`
+- `Archive backend response was invalidated by a newer UI generation.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`stale_response`**
+
+- `Archive backend response correlation failed.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`startup_timeout`**
+
+- O auxiliar de arquivos não ficou pronto no prazo de inicialização. Confira arquivos ausentes, bloqueios de segurança e o final do diagnóstico.
+- `Archive backend did not become ready within 10 seconds.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`unknown_error`**
+
+- O componente com falha não forneceu um código reconhecido. Guarde a mensagem completa e o relatório.
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+
+**`unsupported_ignored_folders`**
+
+- `The archive backend does not support custom ignored folders. Update or rebuild CDMW before scanning with these exclusions.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`unsupported_operation`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `Unsupported worker operation '{request.Operation}'.`
+
+**Fonte**: [`WorkerRuntime.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`worker_crashed`**
+
+- `Archive backend stopped unexpectedly.`
+- `The archive worker exited before this operation could start.`
+- `Unresponsive archive worker is being stopped.`
+
+**Fonte**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py), [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+**`worker_failure`**
+
+- O processo auxiliar gerou uma exceção não classificada. O detalhe completo é necessário para o diagnóstico.
+- `Archive backend request failed.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`worker_missing`**
+
+- Falta o executável de arquivos ou uma biblioteca necessária. Restaure uma instalação completa do CDMW com componentes correspondentes.
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
+**`write_failed`**
+
+- `Archive backend request could not be written.`
+
+**Fonte**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+
+CDMW 0.12.0-alpha.3

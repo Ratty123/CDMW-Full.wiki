@@ -1,0 +1,69 @@
+Ağ özetleri ve kurtarma
+
+<a id="errors-panels"></a>
+
+### Ağ özetleri ve kurtarma
+
+Panel güncel özet veya doğrulama sonucu sağlayamıyor. Eski Python görüntüsü güncel yerel ağ gibi sunulmamalıdır. Etkin düzenlemenin bitmesini bekleyin, ağı yeniden seçip raporu yenileyin. Sorun sürerse son kabul edilen taslağı açıp hatayı bildirin. Eksik özet başarılı doğrulama değildir.
+
+**`mesh_editor_ui_state_invariant_failed`**
+
+- Ek ayrıntı, başarısız değeri veya bağımlılığı belirtir. Bu bölümün kurtarma yönergelerini izleyin.
+
+**Kaynak**: [`ui_state_reducer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state_reducer.py)
+
+**`native_compare_snapshot_unavailable`**
+
+- `native mesh editor compare summary unavailable; Python mesh state is stale`
+
+**Kaynak**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_skeleton_snapshot_unavailable`**
+
+- `native mesh editor skeleton summary unavailable; Python mesh state is stale`
+
+**Kaynak**: [`mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
+
+**`native_uv_snapshot_unavailable`**
+
+- `native mesh editor UV summary unavailable; Python mesh state is stale`
+
+**Kaynak**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_workspace_snapshot_unavailable`**
+
+- `native mesh editor workspace summary failed; Python mesh state is stale`
+
+**Kaynak**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`rebuild_cancelled`**
+
+- `Rebuild report cancelled.`
+
+**Kaynak**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`rebuild_worker_failed`**
+
+- `Rebuild report failed.`
+
+**Kaynak**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`unexpected_{panel_name.value}_summary_failure`**
+
+- Ek ayrıntı, başarısız değeri veya bağımlılığı belirtir. Bu bölümün kurtarma yönergelerini izleyin.
+
+**Kaynak**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+**`validation_worker_failed`**
+
+- `Validation failed: {message}`
+
+**Kaynak**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`{panel_name.value}_provider_unavailable`**
+
+- Ek ayrıntı, başarısız değeri veya bağımlılığı belirtir. Bu bölümün kurtarma yönergelerini izleyin.
+
+**Kaynak**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+CDMW 0.12.0-alpha.3

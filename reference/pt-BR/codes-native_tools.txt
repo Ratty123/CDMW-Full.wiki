@@ -1,0 +1,1100 @@
+Identificadores de auxiliares nativos e ferramentas de recursos
+
+<a id="errors-native_tools"></a>
+
+### Identificadores de auxiliares nativos e ferramentas de recursos
+
+Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validações das ferramentas. Um nome de enumeração ou status nativo numérico identifica o componente que informa o erro; não é um número de erro do Windows. Consulte a mensagem e sua seção de referência para causas e soluções. Se faltar um relatório ou a publicação falhar, confira a saída do auxiliar e o destino final antes de repetir.
+
+**`ArchiveError::Cancelled`**
+
+- A operação foi cancelada ou seu proprietário foi fechado. Cancelamento não comprova corrupção da entrada. Preserve o último trabalho aceito e confira qualquer saída ou relatório de recuperação antes de tentar novamente.
+- `operation cancelled`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::CountOverflow`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `archive table count is not representable`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::DecodedSize`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `decoded entry size mismatch: expected {expected}, actual {actual}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::EmptyPath`**
+
+- A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+- `virtual path is empty for entry {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::EntryTooLarge`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `archive entry exceeds configured limit ({actual} > {limit} bytes)`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::IndexTooLarge`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `archive index exceeds configured limit ({actual} > {limit} bytes)`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidArchiveRoot`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `invalid archive root: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidPathOffset`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `invalid virtual path record at offset {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidPayloadIndex`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `payload index {payload_index} is outside the PAZ table`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Io`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `I/O error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Lz4`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `LZ4 block failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PartialDds`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `Partial DDS reconstruction failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PathCycle`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `virtual path parent cycle at offset {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PathLimit`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `virtual path exceeds configured depth or byte limit`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PayloadRange`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `payload range is outside {path}: offset={offset}, size={size}, file={file_size}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::SourceChanged`**
+
+- A origem, seleção, revisão ou resultado não corresponde mais à operação ativa. Atualize a partir da origem atual e repita a seleção ou validação. Preserve o trabalho aceito; uma resposta antiga pode ser ignorada de propósito para proteger edições recentes.
+- `source file changed during read: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::SparseDds`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `Sparse DDS reconstruction failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::TooManyEntries`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `archive contains {actual} entries, exceeding configured limit {limit}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Truncated`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `archive index is truncated while reading {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::UnsupportedCompression`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `unsupported archive compression type {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::UnsupportedEncryption`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `unsupported archive encryption type {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
+
+**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_FORMAT_ERROR`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
+
+**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
+
+**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_IO_ERROR`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW_ARCHIVE_IO_ERROR = 2`
+
+**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_UNSUPPORTED`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `CDMW_ARCHIVE_UNSUPPORTED = 4`
+
+**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL = 5`
+
+**Fonte**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_FORMAT_ERROR`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW_FULL_ARCHIVE_FORMAT_ERROR = 3`
+
+**Fonte**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT = 1`
+
+**Fonte**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_IO_ERROR`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW_FULL_ARCHIVE_IO_ERROR = 2`
+
+**Fonte**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_UNSUPPORTED`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `CDMW_FULL_ARCHIVE_UNSUPPORTED = 4`
+
+**Fonte**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_MESH_AUTHORITY_REJECTED`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_MESH_AUTHORITY_REJECTED = 2`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL = 9`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_BUSY`**
+
+- Outro processo mantém um bloqueio de arquivo incompatível. Feche a operação concorrente e tente novamente.
+- `CDMW_MESH_INTERACTION_BUSY = 7`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INTERNAL_ERROR`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW_MESH_INTERACTION_INTERNAL_ERROR = 11`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_ARGUMENT`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_MESH_INTERACTION_INVALID_ARGUMENT = 1`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_SIZE`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_MESH_INTERACTION_INVALID_SIZE = 2`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_STATE`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_MESH_INTERACTION_INVALID_STATE = 8`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_REJECTED`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW_MESH_INTERACTION_REJECTED = 10`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_REVISION_MISMATCH`**
+
+- A origem, seleção, revisão ou resultado não corresponde mais à operação ativa. Atualize a partir da origem atual e repita a seleção ou validação. Preserve o trabalho aceito; uma resposta antiga pode ser ignorada de propósito para proteger edições recentes.
+- `CDMW_MESH_INTERACTION_REVISION_MISMATCH = 6`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_SESSION_EXISTS`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW_MESH_INTERACTION_SESSION_EXISTS = 5`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND = 4`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`**
+
+- As configurações, o esquema do documento ou o protocolo não correspondem a esta compilação. Use versões compatíveis do aplicativo e dos auxiliares, confira a configuração indicada e reabra ou exporte no formato aceito. Preserve a configuração original antes de alterá-la.
+- `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION = 3`
+
+**Fonte**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`EmbeddedWindowError::InvalidParentHandle`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `embedded parent HWND is invalid`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::UnexpectedWindowHandle`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `the created window is not a Win32 window`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::UnsupportedPlatform`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `embedded child windows are supported on Windows only`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::WindowHandleUnavailable`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `the created window has no native HWND`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EvidenceError::DestinationExists`**
+
+- O destino já existe ou conflita com outro pacote ou operação. Examine-o e escolha outro nome de saída ou o procedimento explícito de substituição da ferramenta. Não exclua arquivos desconhecidos nem combine mods sobrepostos para esconder o aviso.
+- `destination already exists; refusing non-atomic replacement: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::InvalidDestination`**
+
+- A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+- `destination has no usable file name: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::Io`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `I/O error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::Json`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `JSON error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`FormatError::EmptyGeometry`**
+
+- A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+- `no validated renderable geometry was found`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidHeader`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `mesh header is invalid`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidIndex`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `mesh contains an out-of-range triangle index`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidMagic`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `mesh container magic is unsupported`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidSkeleton`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `PAB skeleton hierarchy is invalid: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::NonFiniteGeometry`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `mesh contains non-finite decoded geometry`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::ParDecompression`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `compressed PAR section failed to decompress: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::ResourceLimit`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `mesh table exceeds configured resource limits`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::Truncated`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `{0} input is too small or truncated`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::UnsupportedExtension`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `unsupported mesh extension`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::UnsupportedLayout`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `unsupported or ambiguous mesh layout: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`HairError::Cancelled`**
+
+- A operação foi cancelada ou seu proprietário foi fechado. Cancelamento não comprova corrupção da entrada. Preserve o último trabalho aceito e confira qualquer saída ou relatório de recuperação antes de tentar novamente.
+- `Hair preparation cancelled`
+
+**Fonte**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
+**`HairError::Invalid`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `Invalid hair authoring state: {0}`
+
+**Fonte**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
+**`InteractionError::Busy`**
+
+- Outro processo mantém um bloqueio de arquivo incompatível. Feche a operação concorrente e tente novamente.
+- `another modal operator already owns pointer input`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::InvalidShape`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `selection shape contains invalid coordinates`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::InvalidTransition`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `operator transition is invalid`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::Mesh`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `mesh operation failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::ShapeLimit`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `selection shape exceeds the retained-point limit`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::StaleSnapshot`**
+
+- A origem, seleção, revisão ou resultado não corresponde mais à operação ativa. Atualize a partir da origem atual e repita a seleção ou validação. Preserve o trabalho aceito; uma resposta antiga pode ser ignorada de propósito para proteger edições recentes.
+- `interaction snapshot is stale`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`LoaderError::Busy`**
+
+- Outro processo mantém um bloqueio de arquivo incompatível. Feche a operação concorrente e tente novamente.
+- `the bounded loader queue is busy`
+
+**Fonte**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
+
+**`LoaderError::Disconnected`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `the loader worker is no longer available`
+
+**Fonte**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
+
+**`MaterialSidecarError::InvalidEncoding`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `material sidecar is not valid UTF-8`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`MaterialSidecarError::ResourceLimit`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `material sidecar exceeds the {MATERIAL_SIDECAR_MAX_BYTES}-byte resource limit`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`MeshError::EmptyOperation`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `operation has no eligible elements`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::InvalidSource`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `source document contains an invalid vertex or face`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::Invariant`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `topology invariant failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::MissingLod`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `source document has no editable LOD`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::ResourceLimit`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `resource limit exceeded`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::StaleHandle`**
+
+- A origem, seleção, revisão ou resultado não corresponde mais à operação ativa. Atualize a partir da origem atual e repita a seleção ou validação. Preserve o trabalho aceito; uma resposta antiga pode ser ignorada de propósito para proteger edições recentes.
+- `stale or missing element handle`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`OracleError::Cancelled`**
+
+- A operação foi cancelada ou seu proprietário foi fechado. Cancelamento não comprova corrupção da entrada. Preserve o último trabalho aceito e confira qualquer saída ou relatório de recuperação antes de tentar novamente.
+- `export cancelled`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::CountOverflow`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `resource count is not representable`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::DestinationExists`**
+
+- O destino já existe ou conflita com outro pacote ou operação. Examine-o e escolha outro nome de saída ou o procedimento explícito de substituição da ferramenta. Não exclua arquivos desconhecidos nem combine mods sobrepostos para esconder o aviso.
+- `output already exists: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Evidence`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `evidence error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Io`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `I/O error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Json`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `JSON error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`RenderError::Device`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `wgpu device request failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::GpuFault`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `GPU rendering stopped: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::InvalidOverlay`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `overlay line geometry is invalid: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::InvalidSnapshot`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `draw snapshot material ownership is invalid: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::NoAdapter`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `no Direct3D 12 adapter is available`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::ResourceLimit`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `draw snapshot exceeds GPU index limits`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::Surface`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `window surface creation failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::SurfaceFormat`**
+
+- A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+- `window surface has no supported format`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::SurfaceFrame`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `surface frame failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::Texture`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `DDS texture upload failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`ReplayError::Interaction`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `interaction failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`ReplayError::InvalidOrdinal`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `replay references an element ordinal that does not exist`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`ReplayError::Mesh`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `mesh operation failed: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`SessionError::InvalidManifest`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `CDMW session manifest is invalid: {0}`
+
+**Fonte**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::InvalidPayload`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `CDMW session payload is invalid: {0}`
+
+**Fonte**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Io`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW session IO failed: {0}`
+
+**Fonte**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Json`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `CDMW session JSON failed: {0}`
+
+**Fonte**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Protocol`**
+
+- As configurações, o esquema do documento ou o protocolo não correspondem a esta compilação. Use versões compatíveis do aplicativo e dos auxiliares, confira a configuração indicada e reabra ou exporte no formato aceito. Preserve a configuração original antes de alterá-la.
+- `CDMW session protocol failed: {0}`
+
+**Fonte**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`TextureError::InvalidDimensions`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `DDS dimensions or mip count are invalid`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::InvalidHeader`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `DDS magic or header size is invalid`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::InvalidPixelPayload`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `RGBA8 pixel payload length does not match the requested DDS dimensions`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::ResourceLimit`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+- `DDS payload exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::Truncated`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `DDS header is missing or truncated`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::TruncatedPayload`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `DDS mip payload is truncated`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::UnsupportedDecode`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `DDS format is not supported for CPU material composition`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::UnsupportedUpload`**
+
+- O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+- `DDS format or resource kind is not supported for direct 2D GPU upload`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`accepted`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`access_denied`**
+
+- O sistema operacional negou acesso ao arquivo. Confira as permissões da pasta e a proteção do arquivo.
+
+**Fonte**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`animation_family_mismatch`**
+
+- A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
+- `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`animation_out_of_scope`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{operation.operation_id} would replace {command.game_path}, which its own animation target allowlist does not name`
+- `{path} would be replaced but is not in the operation's animation target allowlist`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`atomic_publication_failed`**
+
+- A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`case_left_behind`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{link.part_name} ({link.role}) stays on its old socket while {unit.primary_part} moves; the two may separate or snap`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`case_not_handled`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{unit.primary_part} moves but its {link.role} {link.part_name} was not, and no exception was confirmed`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`descriptor_file_out_of_scope`**
+
+- A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
+- `{path} changed but is not a descriptor file the selected operation may write`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`descriptor_out_of_scope`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `{operation.operation_id} changed {command.target}, which its own allowlist does not name ({', '.join(scope.allowed_descriptor_parts) or 'nothing'})`
+- `{part} changed but is not part of the selected operation (allowed: {', '.join(sorted(allowed_parts)) or 'none'})`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`destination_unrecorded`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `This placement operation did not record its destination socket, so the orientation zone check could not run`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`donor_risk`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`foreign_command`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{operation.operation_id} carries commands from {', '.join(sorted(stray))}`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`invalid_decode_request`**
+
+- O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+- `unsupported output pixel type: {output_pixel_type}`
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_encode_request`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_path`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+
+**Fonte**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`invalid_png_input`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_report_json`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`io_error`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`large_replacement`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{len(changed.animation_paths)} animation files would be replaced`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`locked`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`missing`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+
+**Fonte**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`missing_input`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `PNG input does not exist: {request.input_path}`
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`missing_job_results`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `native report omitted {len(missing_jobs)} requested job(s)`
+
+**Fonte**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`missing_report`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`missing_report_items`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`model_mismatch`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `The selected operations belong to different characters: {', '.join(sorted(models))}`
+- `{operation.operation_id} is scoped to {operation.scope.model} but its equipment unit belongs to {unit.model}`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`native_decode_failed`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `native texture decode item failed`
+
+**Fonte**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`native_helper_missing`**
+
+- Um auxiliar, biblioteca ou ambiente obrigatório está ausente, bloqueado ou pertence a outra compilação. Use uma distribuição completa e compatível do CDMW e confira o caminho do executável informado. Preserve a saída de erro; não baixe DLLs avulsas de sites sem relação com o projeto.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`native_item_failed`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`nonzero_returncode`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`operation_conflict`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`orientation_unreviewed`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `The aim for {', '.join(sorted(borrowed_aims))} was borrowed or authored by hand and has not been marked reviewed`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`orientation_zone_mismatch`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `{command.target} hangs on {destination} ({want_zone}) but is aimed by {child}, which belongs to the {have_zone}`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`overwrite_rejected`**
+
+- O destino já existe ou conflita com outro pacote ou operação. Examine-o e escolha outro nome de saída ou o procedimento explícito de substituição da ferramenta. Não exclua arquivos desconhecidos nem combine mods sobrepostos para esconder o aviso.
+- `output exists and overwrite=false: {request.output_path}`
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`path_too_long`**
+
+- A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+
+**Fonte**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`placement_missing`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `{operation.operation_id} is a placement operation but records no route change, so nothing would move`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_blocked`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `The operation contains blocked preparation checks`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_invalid`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `The operation preparation record is invalid`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_mismatch`**
+
+- O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+- `The operation payload differs from its reviewed preparation`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_source_changed`**
+
+- A origem, seleção, revisão ou resultado não corresponde mais à operação ativa. Atualize a partir da origem atual e repita a seleção ou validação. Preserve o trabalho aceito; uma resposta antiga pode ser ignorada de propósito para proteger edições recentes.
+- `Preparation source changed; refresh and prepare the operation again: {path}`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preview_deferred_by_environment`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`shared_socket_modified`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{socket_name} is used by {', '.join(users)} and was changed in place; clone it and reroute only this operation's rows`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`socket_file_out_of_scope`**
+
+- A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
+- `{operation.operation_id} changed {command.game_path}, which its own allowlist does not name`
+- `{path} changed but is not a socket file the selected operation may write`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`undefined_socket`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `{command.target}.{command.field_name} points at {command.text}, which no packaged file defines`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`unknown_operation`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `Operation {oid} is not in the session history, so it cannot be packaged`
+
+**Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`unsafe_dds_input`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+CDMW 0.12.0-alpha.3

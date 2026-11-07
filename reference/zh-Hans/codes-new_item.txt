@@ -1,0 +1,633 @@
+创建新物品验证
+
+<a id="errors-new_item"></a>
+
+### 创建新物品验证
+
+这些代码来自物品定义和编辑规则。所列字段或步骤指出需要修正的位置；错误会阻止规划或输出，警告描述实验性或特殊选择。请修正范围、标识和必需名称，加载物品引用，选择兼容记录，并在重建计划前应用待处理的放置或效果。引用缺失可能是模板或游戏数据发生变化。不要用猜测的原始ID代替。
+
+**`authoring.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
+
+**`body_visibility.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`bonuses.levels`**
+
+- `Choose each enhancement level at most once.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`bonuses.range`**
+
+- `Bonuses require a valid BuffInfo key and signed parameter level.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`buy_price.duplicate`**
+
+- `Level {edit.level} prices item {edit.item_key} twice.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`buy_price.level`**
+
+- `Enchant level {edit.level} is negative.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`buy_price.not_in_template`**
+
+- `Level {edit.level} of {template.internal_name} has no buy price in item {edit.item_key}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`buy_price.range`**
+
+- `Prices are unsigned 32-bit; {edit.price} is not.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`desc_key.needed`**
+
+- `The template has a description; the clone needs a description key too (leave both keys unset to allocate them together).`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`desc_key.same_as_name`**
+
+- `The description key must differ from the name key.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.emitters.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.layer.invalid`**
+
+- `Invalid layer name or visibility.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.layers.limit`**
+
+- `An item supports at most 16 effect layers.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.look.color`**
+
+- `The effect look's colour is three components between 0 and 1.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.look.unproven`**
+
+- `A look edits the cloned effect's named colours, brightness, particle scale, spawn counts and lifetimes in place; which of them the game honours is unproven until the first in-game look.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.look.{name}`**
+
+- `The effect look's {name} is a factor between 0.05 and 20 (1 = as shipped).`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.offset`**
+
+- `The effect position is three metre-scale numbers within 5 of the item's origin.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.rotation`**
+
+- `The effect rotation is three Euler degrees about the item's axes (x, then y, then z), each within 180.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.scale`**
+
+- `The effect scale is a factor between 0.01 and 10.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.shape`**
+
+- ``An effect is named `<stem>.<kind>.effect`, with a shipped level, action, gimmick, system or sequencer reference.``
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.unknown`**
+
+- `No shipped effect is named {stem}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`effect.unproven`**
+
+- `The visual effect is grafted into every compatible prefab the item owns as an EffectComponent. Compatibility is checked structurally; verify the final placement and fit in game.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`enhancement.own_unproven`**
+
+- `Cloned enhancement rows are unproven in game; sharing the template's rows is the verified form.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`enhancement.shared`**
+
+- `The item enhances through the template's own transition rows, which name the template.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`glow.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`icon.generated_for_template_model`**
+
+- `A generated icon on the template's model will look like the template's icon; that is allowed, but check it is what you want.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`internal_name.empty`**
+
+- `Give the item an internal name.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`internal_name.same_as_template`**
+
+- `The clone needs its own internal name.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`internal_name.shape`**
+
+- `Internal names are ASCII letters, digits and underscores, starting with a letter, at most 64 characters.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`internal_name.taken`**
+
+- `An item named {name} already exists.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_behavior.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_definition.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_groups.ignored`**
+
+- `The listed item groups are ignored while the template's groups are selected.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_groups.unknown`**
+
+- `Unknown item group key(s): {', '.join((str(k) for k in unknown))}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_inventory.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_key.range`**
+
+- `Item keys are positive 32-bit integers.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_key.taken`**
+
+- `Item key {spec.item_key} is already used.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_property.range`**
+
+- `{name} must be an integer in 0..{maximum}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_settings.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_settings.use_model`**
+
+- `Inventory-use templates keep their source appearance; equipment model and effect authoring require an equipment template.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`item_stats.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`max_stack.range`**
+
+- `Max stack count is a positive 32-bit integer.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`model_placement_not_applied`**
+
+- `{self.model_import.label} is imported but its placement is not applied yet: step 3, Apply the placement.`
+
+**来源**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
+
+**`names.empty`**
+
+- `The {code} display name is empty; leave the language out to fall back to English.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`names.english_missing`**
+
+- `An English display name is required; other languages default to it.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`names.language_unknown`**
+
+- `{code} is not one of the shipped language tables.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.insert_unsupported`**
+
+- `Adding a stock entry is not available in this build; swap an existing entry instead.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.none`**
+
+- `No shop placement: the item will exist but nothing in the game hands it out.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.old_item_missing`**
+
+- `Choose which stock entry the new item replaces.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.old_item_not_in_store`**
+
+- `{store} does not stock {placement.old_item_name}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.price`**
+
+- `A placement price is a non-negative 32-bit integer.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.price_ignored`**
+
+- `StoreInfo entries carry no price of their own; the shop prices the item from its buy-price list, so this price is not written.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.price_missing`**
+
+- `No shop price is set. Add one before placing the item in a shop.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.stock_count`**
+
+- `A stock count is 1 or more (0xFFFFFFFF for unlimited).`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.store_missing`**
+
+- `Choose a store.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.store_unknown`**
+
+- `There is no store named {store}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`placement.swap_not_for_dmm`**
+
+- `DMM can only add stock lines, so a Swap placement cannot be sent to DMM or written as a DMM mod folder. Choose Add to shop for an item that goes to DMM.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`price.duplicate`**
+
+- `Item {edit.item_key} is priced twice.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`price.not_in_template`**
+
+- `{template.internal_name} has no price in item {edit.item_key}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`price.range`**
+
+- `Prices are unsigned 32-bit; {edit.price} is not.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`recipes.inputs`**
+
+- `Recipe inputs need a supported item or group and a positive quantity.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`recipes.keys`**
+
+- `Choose each valid source recipe once.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`recipes.outputs`**
+
+- `Recipe outputs require valid quantities and enhancement levels.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`rewards.route`**
+
+- `Choose a supported reward consumer, entry and quantity range.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`shader_controls.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`slots.capacity`**
+
+- `The selected perks need more slots. Increase capacity or explicitly remove perks.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py), [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`slots.experimental`**
+
+- `More than five slots is experimental.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`slots.no_stat_block`**
+
+- `The template's socket boundary has not been decoded.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`slots.range`**
+
+- `Each slot needs an item key and positive unlock amount; values must fit u32.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`slots.too_many`**
+
+- `At most eight socket slots fit the supported row.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`slots.unknown_material`**
+
+- `A socket unlock material is missing from the active item table.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`sockets.no_stat_block`**
+
+- `{template.internal_name}'s stat block did not decode, so its socket items cannot be replaced.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`sockets.not_gear`**
+
+- `Not Abyss Gear socket items (nothing shipped embeds them): {', '.join((str(k) for k in odd))}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`sockets.range`**
+
+- `Socket items are positive 32-bit item keys.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`sockets.too_many`**
+
+- `At most {MAX_SOCKET_ITEMS} socket items fit the row.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`sockets.unknown_item`**
+
+- `Not item keys: {', '.join((str(k) for k in unknown))}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`sockets.unproven`**
+
+- `No shipped item carries more than {MAX_SHIPPED_SOCKET_ITEMS} socket items; more is unproven in game.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stat.duplicate`**
+
+- `Level {edit.level} sets stat {edit.status_key} twice.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stat.level`**
+
+- `Enchant level {edit.level} is negative.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stat.not_in_template`**
+
+- `Level {edit.level} of {template.internal_name} has no {edit.status_key} entry; adding stats needs the stat-block rebuild, which this build does not have.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stat.range`**
+
+- `Stat values are signed 32-bit; {edit.value} is not.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stat.unknown_status`**
+
+- `{edit.status_key} is not a StatusInfo key.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stem.same_as_template`**
+
+- `The new model family needs its own stem.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stem.shape`**
+
+- `Model stems are lowercase letters, digits and underscores, at most 64 characters, no path separators.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stem.taken`**
+
+- `Stem {stem} cannot be used: {reason}.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`stem.unused`**
+
+- `A stem was given but the item keeps the template's model and icon, so it is not used.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`surface_settings.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`template.mismatch`**
+
+- `The snapshot describes a different template than the spec names.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`template.missing`**
+
+- `Choose a template item.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`template.no_owned_stems`**
+
+- `{template.internal_name} owns no prefab stems to clone (all of its parts are borrowed).`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`template.no_stat_block`**
+
+- `{template.internal_name}'s stat block did not decode; stats and prices cannot be edited on this template.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`template.not_equipment`**
+
+- `{template.internal_name} has no equip type; only equipment can be cloned into a new item.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`template.placement`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`template.unknown`**
+
+- `Item {template.key} is not in the table.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`translucency.invalid`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`variant.dye`**
+
+- `Dye assignments need exact names and three supported slot indices.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`variant.glow`**
+
+- `Variant glow needs three color components and a supported intensity.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`variant.material`**
+
+- `Choose a supported variant material route.`
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`variant.placement`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`variant.translucency`**
+
+- 随附详情会指出出错的值或依赖关系。请按本节的恢复指引操作。
+
+**来源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
+**`variant_placement_not_applied`**
+
+- `Apply the imported placement for {state.appearance.model_path} in step 3.`
+
+**来源**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
+
+**`{field_name}.shape`**
+
+- `Localisation keys are short ASCII identifiers.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`{field_name}.taken`**
+
+- `Localisation key {value} already exists.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+**`{field_name}.unconventional`**
+
+- `The game derives this key from the item key; a different key is carried in the row but the name stays blank in game. Leave it unset to allocate the derived one.`
+
+**来源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+
+CDMW 0.12.0-alpha.3

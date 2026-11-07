@@ -769,6 +769,7 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 - `Authoring is unavailable under the current output policy`
 - `Material Colour is deliberately unavailable in the Mesh Editor product contract`
 - `Replacement is unavailable`
+- `This model's own materials or textures are missing, so only Keep Original Materials is available. The game's textures will be drawn on this model's UVs and will look mixed up unless its UVs match the original layout. Put the model's MTL and textures next to it, then import again.`
 - `Translucency is unavailable for this mesh.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/delete_guidance.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/delete_guidance.rs)
@@ -2291,6 +2292,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/modding/mesh_glb_interchange.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_glb_interchange.py)
 
+- `Cannot prove edited vertex identity: the companion is from the {exported.upper()} export, and Blender does not carry its vertex IDs into {returned.upper()}. Return the edited mesh as {exported.upper()}, or move no vertices when switching formats.`
 - `Cannot prove edited vertex identity; retain the CDMW vertex attribute in GLB, or use the OBJ package.`
 - `Edited mesh contains invalid CDMW vertex identifiers.`
 - `GLB editable export requires triangle geometry.`
@@ -2405,6 +2407,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `OBJ sidecar texture changed for submesh {submesh_index}: expected {expected_texture}, got {actual_texture}.`
 - `OBJ sidecar topology changed for submesh {submesh_index}: expected {expected_indices} indices, got {actual_indices}.`
 - `OBJ sidecar topology changed: expected {len(expected_entries)} submeshes, got {len(submeshes)}.`
+- `{path.name} has no companion of its own, and CDMW cannot choose between the companions of {path.stem} exports in {len(found)} formats ({', '.join((item.name for item in found))}). Rename the companion of the export you edited to {path.name}.meta.json.`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
@@ -2621,6 +2624,11 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Invalid draft channel-operation metadata.`
+
+[`cdmw/services/mesh_layer_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_visibility.py)
+
+- `A valid game mount catalogue is required.`
+- `{entry.path} mentions this mesh but cannot be read exactly: {exc}`
 
 [`cdmw/services/mesh_morph_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_draft.py)
 
@@ -3143,6 +3151,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Hairstyles require Build Mod → DMM Archive Group to add the complete barber choice.`
 - `Mesh-only outputs cannot contain texture or material authoring changes`
 - `This replacement requires companion files. Use Build Mod to export the complete result.`
+- `{entry.path} is already part of this mod; Layers underneath cannot change it as well.`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
 
@@ -4019,7 +4028,7 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 
 - `Atlas/bake target {runtime_target_name} would contain {vertex_count} vertices; PAC draw sections support at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}.`
 - `Cannot preserve tiled material groups in {len(assigned_groups)} runtime material slot(s) within the PAC vertex limit. Choose a template with more material slots or reduce the source materials.`
-- `Replacement source {source_index} has {vertex_count} vertices; 16-bit PAC/PAM draw sections support at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}.`
+- `Replacement source {source_index} has {vertex_count} vertices and must be split across more than one draw section, but this template has no free material slot for the extra piece. Decimate it below {_STATIC_REPLACEMENT_VERTEX_LIMIT} vertices, or choose a template with more material slots.`
 - `{target_name} receives {oversized_groups[0]} vertices; legacy merge mode exceeds the {_STATIC_REPLACEMENT_VERTEX_LIMIT}-vertex draw-section limit.`
 
 [`cdmw/modding/static_mesh_runtime_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_runtime_builder.py)
@@ -4501,6 +4510,10 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 [`cdmw/services/effect_preview_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_model.py)
 
 - `{name}: spawn type {spawn_volume} requires a target mesh surface. An empty surface produces no particles; the preview requires an item or character surface selected in the Surface control. That preview selection does not verify the game target binding.`
+
+[`cdmw/services/mesh_layer_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_visibility.py)
+
+- `The shrink rules this mesh uses do not cut {', '.join(unlisted)}; there is nothing to change.`
 
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
@@ -6148,6 +6161,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `OBJ relative index {value} is outside the {item_count} values defined before this face.`
 - `OBJ sidecar bone metadata declares a skinned mesh but has no weighted submeshes.`
 - `OBJ sidecar raw vertex records changed for submesh {submesh_index}.`
+- `ignore`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
@@ -6385,6 +6399,15 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Replacement draft snapshot lost its part identity`
 - `Replacement draft target or workflow does not match.`
 - `native snapshot restore failed`
+
+[`cdmw/services/mesh_layer_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_visibility.py)
+
+- `Choose at least one layer to keep underneath.`
+- `No prefab binds {pac_path}; there is no shrink rule to change.`
+- `No unused {size}-byte visibility tag is available for {old}.`
+- `The game mount catalogue contains an unsafe directory.`
+- `The mounted game has no {SHRINK_PATH}.`
+- `The prefabs that use this mesh have no shrink tag CDMW can change.`
 
 [`cdmw/services/mesh_morph_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_draft.py)
 
@@ -7115,6 +7138,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Archive mesh path escapes the loose package`
 - `Choose an edited GLB, FBX, or OBJ mesh.`
 - `DMM Mesh Editor output needs a package folder`
+- `Layers underneath apply only to Build Mod outputs.`
 - `Loose Mesh Editor output needs a package folder`
 - `Mesh archive-group packages are supported only for the DMM manager profile`
 - `Replacement companion has no captured baseline: {file.path}`
@@ -7743,4 +7767,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

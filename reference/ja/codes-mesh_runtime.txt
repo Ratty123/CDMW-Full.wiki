@@ -1,0 +1,141 @@
+メッシュエディターの実行時診断
+
+<a id="errors-mesh_runtime"></a>
+
+### メッシュエディターの実行時診断
+
+マテリアル配信、表示変更、編集セッション、書き戻し、パッケージ公開を示す固定コードです。テクスチャ不足はインポート依存関係を解決してください。レンダラー障害では完了済み下書きを保管してエディターを開き直します。保留中の編集を待ち、拒否された編集を元に戻すか、最後に受け入れたメッシュに戻ってください。ビルド失敗の再試行前には出力を確認します。古い世代のコードは通常、古い応答を破棄するだけで、現在の操作も停止している場合を除き対処は不要です。
+
+**`EDIT_FINISH_PENDING_COMMANDS`**
+
+- 完了操作は保留中の編集コマンドを待っています。コマンドが終わってから完了してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_REQUEST_STALE`**
+
+- 編集応答は古い要求に属しており、現在のメッシュを変更できません。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SELECTION_GENERATION_MISMATCH`**
+
+- 選択は別のメッシュ世代に属しています。対象ジオメトリを選択し直してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SESSION_RECOVERY_REQUIRED`**
+
+- 編集セッションを安全に続行できません。最後に受け入れたメッシュまたは保存済み下書きに戻ってください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_COMPILE_FAILED`**
+
+- マテリアルのコンパイルに失敗しました。コンパイラーの詳細を確認して、対象マテリアルを再試行してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_IMPORT_MANIFEST_MISSING`**
+
+- インポートしたテクスチャのメタデータがありません。テクスチャを解決するか、マニフェストとともに再インポートしてください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_NO_TEXTURE_RESOURCES`**
+
+- 利用できるテクスチャリソースを解決できませんでした。インポートとテクスチャのパスを確認してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_SEND_FAILED`**
+
+- マテリアル更新がレンダラーに届きませんでした。エディターを開き直して再試行してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_STALE`**
+
+- より新しいマテリアル結果で置き換えられたため、古い結果は無視されます。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_REQUIRED_TEXTURE_MISSING`**
+
+- 必要なテクスチャが利用できません。ファイルを復元するか、依存関係を再解決してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_ACK_TIMEOUT`**
+
+- レンダラーが時間内にマテリアル更新を確認しませんでした。対象マテリアルで再試行し、繰り返すタイムアウトを報告してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_UPDATE_REJECTED`**
+
+- レンダラーがマテリアル更新を拒否しました。再試行する前に拒否理由を確認してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_ATOMIC_COMMIT_FAILED`**
+
+- 準備したパッケージを公開できませんでした。再試行前に出力先、権限、エラー全文を確認してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
+
+- パッケージが存在しないリソースを参照しています。依存ファイルを復元してから再ビルドしてください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_GENERATION_RETIRED`**
+
+- 終了済みのレンダラーインスタンスからの応答なので無視されます。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_PROCESS_UNAVAILABLE`**
+
+- レンダラーが停止しているか、到達できません。受け入れ済みの作業を保管し、エディターを開き直してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_SEND_FAILED`**
+
+- 表示モード要求がレンダラーに届きませんでした。エディターを開き直してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_STALE_UPDATE`**
+
+- 表示モードの応答は古い状態に属するため、無視されます。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_EXACT_WRITER_REQUIRED`**
+
+- 必要な正確出力用ライターが利用できません。対応する出力方法を使い、書き戻しを強制しないでください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
+
+- 再構築した出力が想定する形式の署名と一致しません。操作を止め、出力検査の失敗を報告してください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_PROVENANCE_MISSING`**
+
+- 書き戻しで編集ジオメトリの由来を証明できません。受け入れ済みメッシュと対応する編集可能パッケージに戻ってください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
+
+- この出力方法ではトポロジー変更を安全に書き込めません。元に戻すか、Free Editを使ってください。
+
+**ソース**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+CDMW 0.12.0-alpha.3

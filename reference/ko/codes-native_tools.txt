@@ -1,0 +1,1100 @@
+네이티브 도우미 및 기능 도구 식별자
+
+<a id="errors-native_tools"></a>
+
+### 네이티브 도우미 및 기능 도구 식별자
+
+이 식별자는 네이티브 도우미, 텍스처 작업과 기능 도구 검증에서 나옵니다. 열거형 이름이나 숫자 네이티브 상태는 보고하는 구성 요소를 식별하며 Windows 오류 번호가 아닙니다. 원인과 해결 방법은 연결된 메시지와 해당 참조 절을 확인하세요. 보고서가 없거나 게시에 실패하면 재시도 전에 도우미 출력과 최종 대상을 확인하세요.
+
+**`ArchiveError::Cancelled`**
+
+- 작업이 취소되었거나 작업 소유자가 닫혔습니다. 취소가 입력 손상을 뜻하지는 않습니다. 마지막으로 승인된 작업을 보관하고 새 시도 전에 출력이나 복구 보고서를 확인하세요.
+- `operation cancelled`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::CountOverflow`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `archive table count is not representable`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::DecodedSize`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `decoded entry size mismatch: expected {expected}, actual {actual}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::EmptyPath`**
+
+- 사용 가능한 입력, 선택, 일치 결과 또는 대기 중인 변경이 없습니다. 필터와 경로를 확인하고 필요한 데이터를 불러온 뒤 원하는 내용을 선택하세요. 빈 출력은 내보내기나 설치 성공의 증거가 아닙니다.
+- `virtual path is empty for entry {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::EntryTooLarge`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `archive entry exceeds configured limit ({actual} > {limit} bytes)`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::IndexTooLarge`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `archive index exceeds configured limit ({actual} > {limit} bytes)`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidArchiveRoot`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `invalid archive root: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidPathOffset`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `invalid virtual path record at offset {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidPayloadIndex`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `payload index {payload_index} is outside the PAZ table`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Io`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `I/O error: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Lz4`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `LZ4 block failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PartialDds`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `Partial DDS reconstruction failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PathCycle`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `virtual path parent cycle at offset {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PathLimit`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `virtual path exceeds configured depth or byte limit`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PayloadRange`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `payload range is outside {path}: offset={offset}, size={size}, file={file_size}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::SourceChanged`**
+
+- 원본, 선택, 리비전 또는 결과가 현재 작업과 더 이상 일치하지 않습니다. 현재 원본에서 새로 고친 뒤 선택이나 검증을 반복하세요. 승인된 작업은 보관하세요. 오래된 응답은 새 편집에 적용하지 않고 의도적으로 무시할 수 있습니다.
+- `source file changed during read: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::SparseDds`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `Sparse DDS reconstruction failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::TooManyEntries`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `archive contains {actual} entries, exceeding configured limit {limit}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Truncated`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `archive index is truncated while reading {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::UnsupportedCompression`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `unsupported archive compression type {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::UnsupportedEncryption`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `unsupported archive encryption type {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
+
+**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_FORMAT_ERROR`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
+
+**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
+
+**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_IO_ERROR`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW_ARCHIVE_IO_ERROR = 2`
+
+**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_UNSUPPORTED`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `CDMW_ARCHIVE_UNSUPPORTED = 4`
+
+**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL = 5`
+
+**소스**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_FORMAT_ERROR`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW_FULL_ARCHIVE_FORMAT_ERROR = 3`
+
+**소스**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT = 1`
+
+**소스**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_IO_ERROR`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW_FULL_ARCHIVE_IO_ERROR = 2`
+
+**소스**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_UNSUPPORTED`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `CDMW_FULL_ARCHIVE_UNSUPPORTED = 4`
+
+**소스**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_MESH_AUTHORITY_REJECTED`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_MESH_AUTHORITY_REJECTED = 2`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL = 9`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_BUSY`**
+
+- 다른 프로세스의 파일 잠금이 충돌합니다. 해당 작업을 종료한 뒤 다시 시도하세요.
+- `CDMW_MESH_INTERACTION_BUSY = 7`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INTERNAL_ERROR`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW_MESH_INTERACTION_INTERNAL_ERROR = 11`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_ARGUMENT`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_MESH_INTERACTION_INVALID_ARGUMENT = 1`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_SIZE`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_MESH_INTERACTION_INVALID_SIZE = 2`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_STATE`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_MESH_INTERACTION_INVALID_STATE = 8`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_REJECTED`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW_MESH_INTERACTION_REJECTED = 10`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_REVISION_MISMATCH`**
+
+- 원본, 선택, 리비전 또는 결과가 현재 작업과 더 이상 일치하지 않습니다. 현재 원본에서 새로 고친 뒤 선택이나 검증을 반복하세요. 승인된 작업은 보관하세요. 오래된 응답은 새 편집에 적용하지 않고 의도적으로 무시할 수 있습니다.
+- `CDMW_MESH_INTERACTION_REVISION_MISMATCH = 6`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_SESSION_EXISTS`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW_MESH_INTERACTION_SESSION_EXISTS = 5`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND = 4`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`**
+
+- 설정, 문서 스키마 또는 프로토콜이 이 빌드의 예상과 다릅니다. 앱과 도우미의 버전을 맞추고 표시된 설정을 확인한 뒤 지원 형식으로 다시 열거나 내보내세요. 변경 전에 원래 설정을 보관하세요.
+- `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION = 3`
+
+**소스**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`EmbeddedWindowError::InvalidParentHandle`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `embedded parent HWND is invalid`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::UnexpectedWindowHandle`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `the created window is not a Win32 window`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::UnsupportedPlatform`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `embedded child windows are supported on Windows only`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::WindowHandleUnavailable`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `the created window has no native HWND`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EvidenceError::DestinationExists`**
+
+- 대상이 이미 있거나 다른 패키지 또는 작업과 충돌합니다. 대상을 확인하고 별도의 출력 이름이나 도구의 명시적인 교체 절차를 사용하세요. 경고를 숨기려고 알 수 없는 파일을 삭제하거나 겹치는 모드를 합치지 마세요.
+- `destination already exists; refusing non-atomic replacement: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::InvalidDestination`**
+
+- 사용 가능한 입력, 선택, 일치 결과 또는 대기 중인 변경이 없습니다. 필터와 경로를 확인하고 필요한 데이터를 불러온 뒤 원하는 내용을 선택하세요. 빈 출력은 내보내기나 설치 성공의 증거가 아닙니다.
+- `destination has no usable file name: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::Io`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `I/O error: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::Json`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `JSON error: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`FormatError::EmptyGeometry`**
+
+- 사용 가능한 입력, 선택, 일치 결과 또는 대기 중인 변경이 없습니다. 필터와 경로를 확인하고 필요한 데이터를 불러온 뒤 원하는 내용을 선택하세요. 빈 출력은 내보내기나 설치 성공의 증거가 아닙니다.
+- `no validated renderable geometry was found`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidHeader`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `mesh header is invalid`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidIndex`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `mesh contains an out-of-range triangle index`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidMagic`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `mesh container magic is unsupported`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidSkeleton`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `PAB skeleton hierarchy is invalid: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::NonFiniteGeometry`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `mesh contains non-finite decoded geometry`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::ParDecompression`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `compressed PAR section failed to decompress: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::ResourceLimit`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `mesh table exceeds configured resource limits`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::Truncated`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `{0} input is too small or truncated`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::UnsupportedExtension`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `unsupported mesh extension`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::UnsupportedLayout`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `unsupported or ambiguous mesh layout: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`HairError::Cancelled`**
+
+- 작업이 취소되었거나 작업 소유자가 닫혔습니다. 취소가 입력 손상을 뜻하지는 않습니다. 마지막으로 승인된 작업을 보관하고 새 시도 전에 출력이나 복구 보고서를 확인하세요.
+- `Hair preparation cancelled`
+
+**소스**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
+**`HairError::Invalid`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `Invalid hair authoring state: {0}`
+
+**소스**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
+**`InteractionError::Busy`**
+
+- 다른 프로세스의 파일 잠금이 충돌합니다. 해당 작업을 종료한 뒤 다시 시도하세요.
+- `another modal operator already owns pointer input`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::InvalidShape`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `selection shape contains invalid coordinates`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::InvalidTransition`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `operator transition is invalid`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::Mesh`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `mesh operation failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::ShapeLimit`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `selection shape exceeds the retained-point limit`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::StaleSnapshot`**
+
+- 원본, 선택, 리비전 또는 결과가 현재 작업과 더 이상 일치하지 않습니다. 현재 원본에서 새로 고친 뒤 선택이나 검증을 반복하세요. 승인된 작업은 보관하세요. 오래된 응답은 새 편집에 적용하지 않고 의도적으로 무시할 수 있습니다.
+- `interaction snapshot is stale`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`LoaderError::Busy`**
+
+- 다른 프로세스의 파일 잠금이 충돌합니다. 해당 작업을 종료한 뒤 다시 시도하세요.
+- `the bounded loader queue is busy`
+
+**소스**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
+
+**`LoaderError::Disconnected`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `the loader worker is no longer available`
+
+**소스**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
+
+**`MaterialSidecarError::InvalidEncoding`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `material sidecar is not valid UTF-8`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`MaterialSidecarError::ResourceLimit`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `material sidecar exceeds the {MATERIAL_SIDECAR_MAX_BYTES}-byte resource limit`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`MeshError::EmptyOperation`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `operation has no eligible elements`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::InvalidSource`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `source document contains an invalid vertex or face`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::Invariant`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `topology invariant failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::MissingLod`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `source document has no editable LOD`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::ResourceLimit`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `resource limit exceeded`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::StaleHandle`**
+
+- 원본, 선택, 리비전 또는 결과가 현재 작업과 더 이상 일치하지 않습니다. 현재 원본에서 새로 고친 뒤 선택이나 검증을 반복하세요. 승인된 작업은 보관하세요. 오래된 응답은 새 편집에 적용하지 않고 의도적으로 무시할 수 있습니다.
+- `stale or missing element handle`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`OracleError::Cancelled`**
+
+- 작업이 취소되었거나 작업 소유자가 닫혔습니다. 취소가 입력 손상을 뜻하지는 않습니다. 마지막으로 승인된 작업을 보관하고 새 시도 전에 출력이나 복구 보고서를 확인하세요.
+- `export cancelled`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::CountOverflow`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `resource count is not representable`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::DestinationExists`**
+
+- 대상이 이미 있거나 다른 패키지 또는 작업과 충돌합니다. 대상을 확인하고 별도의 출력 이름이나 도구의 명시적인 교체 절차를 사용하세요. 경고를 숨기려고 알 수 없는 파일을 삭제하거나 겹치는 모드를 합치지 마세요.
+- `output already exists: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Evidence`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `evidence error: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Io`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `I/O error: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Json`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `JSON error: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`RenderError::Device`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `wgpu device request failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::GpuFault`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `GPU rendering stopped: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::InvalidOverlay`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `overlay line geometry is invalid: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::InvalidSnapshot`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `draw snapshot material ownership is invalid: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::NoAdapter`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `no Direct3D 12 adapter is available`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::ResourceLimit`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `draw snapshot exceeds GPU index limits`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::Surface`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `window surface creation failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::SurfaceFormat`**
+
+- 사용 가능한 입력, 선택, 일치 결과 또는 대기 중인 변경이 없습니다. 필터와 경로를 확인하고 필요한 데이터를 불러온 뒤 원하는 내용을 선택하세요. 빈 출력은 내보내기나 설치 성공의 증거가 아닙니다.
+- `window surface has no supported format`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::SurfaceFrame`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `surface frame failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::Texture`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `DDS texture upload failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`ReplayError::Interaction`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `interaction failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`ReplayError::InvalidOrdinal`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `replay references an element ordinal that does not exist`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`ReplayError::Mesh`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `mesh operation failed: {0}`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`SessionError::InvalidManifest`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `CDMW session manifest is invalid: {0}`
+
+**소스**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::InvalidPayload`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `CDMW session payload is invalid: {0}`
+
+**소스**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Io`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW session IO failed: {0}`
+
+**소스**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Json`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `CDMW session JSON failed: {0}`
+
+**소스**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Protocol`**
+
+- 설정, 문서 스키마 또는 프로토콜이 이 빌드의 예상과 다릅니다. 앱과 도우미의 버전을 맞추고 표시된 설정을 확인한 뒤 지원 형식으로 다시 열거나 내보내세요. 변경 전에 원래 설정을 보관하세요.
+- `CDMW session protocol failed: {0}`
+
+**소스**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`TextureError::InvalidDimensions`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `DDS dimensions or mip count are invalid`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::InvalidHeader`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `DDS magic or header size is invalid`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::InvalidPixelPayload`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `RGBA8 pixel payload length does not match the requested DDS dimensions`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::ResourceLimit`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+- `DDS payload exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::Truncated`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `DDS header is missing or truncated`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::TruncatedPayload`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `DDS mip payload is truncated`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::UnsupportedDecode`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `DDS format is not supported for CPU material composition`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::UnsupportedUpload`**
+
+- 렌더러가 장치, 표면, 셰이더 또는 텍스처 리소스를 만들거나 사용할 수 없었습니다. 승인된 작업을 보관하고 보고된 그래픽 백엔드와 지원 드라이버를 확인한 뒤 미리보기를 다시 여세요. 반복되는 장치 손실이나 충돌은 네이티브 로그와 함께 신고하세요. 빈 미리보기는 에셋이 비었다는 증거가 아닙니다.
+- `DDS format or resource kind is not supported for direct 2D GPU upload`
+
+**소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`accepted`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`access_denied`**
+
+- 운영 체제가 파일 접근을 거부했습니다. 폴더 권한과 파일 보호를 확인하세요.
+
+**소스**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`animation_family_mismatch`**
+
+- 출력 쓰기, 검증 또는 게시에 실패했습니다. 대상, 여유 공간, 권한과 전체 보고서를 확인하세요. 준비된 파일이 완성된 출력이라는 보장은 없습니다. 다시 시도하거나 교체 또는 설치하기 전에 최종 경로를 확인하세요.
+- `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`animation_out_of_scope`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{operation.operation_id} would replace {command.game_path}, which its own animation target allowlist does not name`
+- `{path} would be replaced but is not in the operation's animation target allowlist`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`atomic_publication_failed`**
+
+- 출력 쓰기, 검증 또는 게시에 실패했습니다. 대상, 여유 공간, 권한과 전체 보고서를 확인하세요. 준비된 파일이 완성된 출력이라는 보장은 없습니다. 다시 시도하거나 교체 또는 설치하기 전에 최종 경로를 확인하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`case_left_behind`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{link.part_name} ({link.role}) stays on its old socket while {unit.primary_part} moves; the two may separate or snap`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`case_not_handled`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{unit.primary_part} moves but its {link.role} {link.part_name} was not, and no exception was confirmed`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`descriptor_file_out_of_scope`**
+
+- 출력 쓰기, 검증 또는 게시에 실패했습니다. 대상, 여유 공간, 권한과 전체 보고서를 확인하세요. 준비된 파일이 완성된 출력이라는 보장은 없습니다. 다시 시도하거나 교체 또는 설치하기 전에 최종 경로를 확인하세요.
+- `{path} changed but is not a descriptor file the selected operation may write`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`descriptor_out_of_scope`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `{operation.operation_id} changed {command.target}, which its own allowlist does not name ({', '.join(scope.allowed_descriptor_parts) or 'nothing'})`
+- `{part} changed but is not part of the selected operation (allowed: {', '.join(sorted(allowed_parts)) or 'none'})`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`destination_unrecorded`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `This placement operation did not record its destination socket, so the orientation zone check could not run`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`donor_risk`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`foreign_command`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{operation.operation_id} carries commands from {', '.join(sorted(stray))}`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`invalid_decode_request`**
+
+- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
+- `unsupported output pixel type: {output_pixel_type}`
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_encode_request`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_path`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+
+**소스**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`invalid_png_input`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_report_json`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`io_error`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`large_replacement`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{len(changed.animation_paths)} animation files would be replaced`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`locked`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`missing`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+
+**소스**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`missing_input`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `PNG input does not exist: {request.input_path}`
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`missing_job_results`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `native report omitted {len(missing_jobs)} requested job(s)`
+
+**소스**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`missing_report`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`missing_report_items`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`model_mismatch`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `The selected operations belong to different characters: {', '.join(sorted(models))}`
+- `{operation.operation_id} is scoped to {operation.scope.model} but its equipment unit belongs to {unit.model}`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`native_decode_failed`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `native texture decode item failed`
+
+**소스**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`native_helper_missing`**
+
+- 도우미, 라이브러리 또는 필수 런타임이 없거나 차단되었거나 다른 빌드의 파일입니다. 버전이 맞는 완전한 CDMW 배포본을 사용하고 표시된 실행 파일 경로를 확인하세요. 오류 출력을 보관하고 무관한 사이트에서 개별 DLL을 받지 마세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`native_item_failed`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`nonzero_returncode`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`operation_conflict`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`orientation_unreviewed`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `The aim for {', '.join(sorted(borrowed_aims))} was borrowed or authored by hand and has not been marked reviewed`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`orientation_zone_mismatch`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `{command.target} hangs on {destination} ({want_zone}) but is aimed by {child}, which belongs to the {have_zone}`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`overwrite_rejected`**
+
+- 대상이 이미 있거나 다른 패키지 또는 작업과 충돌합니다. 대상을 확인하고 별도의 출력 이름이나 도구의 명시적인 교체 절차를 사용하세요. 경고를 숨기려고 알 수 없는 파일을 삭제하거나 겹치는 모드를 합치지 마세요.
+- `output exists and overwrite=false: {request.output_path}`
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`path_too_long`**
+
+- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
+
+**소스**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`placement_missing`**
+
+- 원본 파일이나 폴더가 더 이상 없습니다. 설정된 경로를 확인하고 다시 스캔하세요.
+- `{operation.operation_id} is a placement operation but records no route change, so nothing would move`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_blocked`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `The operation contains blocked preparation checks`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_invalid`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `The operation preparation record is invalid`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_mismatch`**
+
+- 읽기 도구가 예상하지 못한 헤더, 인코딩, 구조 또는 불완전한 데이터를 발견했습니다. 파일 종류와 일치하는 동반 파일을 확인한 뒤 수정하지 않은 원본으로 시도하거나 지원 설정으로 다시 내보내세요. 파싱 오류만으로 게임 설치 손상을 판단할 수는 없습니다.
+- `The operation payload differs from its reviewed preparation`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_source_changed`**
+
+- 원본, 선택, 리비전 또는 결과가 현재 작업과 더 이상 일치하지 않습니다. 현재 원본에서 새로 고친 뒤 선택이나 검증을 반복하세요. 승인된 작업은 보관하세요. 오래된 응답은 새 편집에 적용하지 않고 의도적으로 무시할 수 있습니다.
+- `Preparation source changed; refresh and prepare the operation again: {path}`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preview_deferred_by_environment`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`shared_socket_modified`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{socket_name} is used by {', '.join(users)} and was changed in place; clone it and reroute only this operation's rows`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`socket_file_out_of_scope`**
+
+- 출력 쓰기, 검증 또는 게시에 실패했습니다. 대상, 여유 공간, 권한과 전체 보고서를 확인하세요. 준비된 파일이 완성된 출력이라는 보장은 없습니다. 다시 시도하거나 교체 또는 설치하기 전에 최종 경로를 확인하세요.
+- `{operation.operation_id} changed {command.game_path}, which its own allowlist does not name`
+- `{path} changed but is not a socket file the selected operation may write`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`undefined_socket`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+- `{command.target}.{command.field_name} points at {command.text}, which no packaged file defines`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`unknown_operation`**
+
+- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
+- `Operation {oid} is not in the session history, so it cannot be packaged`
+
+**소스**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`unsafe_dds_input`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+CDMW 0.12.0-alpha.3

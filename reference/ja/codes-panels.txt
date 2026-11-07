@@ -1,0 +1,69 @@
+メッシュ概要と復旧
+
+<a id="errors-panels"></a>
+
+### メッシュ概要と復旧
+
+パネルが現在の概要や検証結果を提供できない状態です。古いPythonスナップショットを現在のネイティブメッシュとして表示してはいけません。編集中の処理を待ち、メッシュを選択し直してレポートを更新してください。続く場合は最後に受け入れた下書きを開いて報告してください。概要の欠落は検証成功ではありません。
+
+**`mesh_editor_ui_state_invariant_failed`**
+
+- 付属の詳細に、失敗した値や依存関係が示されます。このセクションの復旧手順に従ってください。
+
+**ソース**: [`ui_state_reducer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state_reducer.py)
+
+**`native_compare_snapshot_unavailable`**
+
+- `native mesh editor compare summary unavailable; Python mesh state is stale`
+
+**ソース**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_skeleton_snapshot_unavailable`**
+
+- `native mesh editor skeleton summary unavailable; Python mesh state is stale`
+
+**ソース**: [`mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
+
+**`native_uv_snapshot_unavailable`**
+
+- `native mesh editor UV summary unavailable; Python mesh state is stale`
+
+**ソース**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_workspace_snapshot_unavailable`**
+
+- `native mesh editor workspace summary failed; Python mesh state is stale`
+
+**ソース**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`rebuild_cancelled`**
+
+- `Rebuild report cancelled.`
+
+**ソース**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`rebuild_worker_failed`**
+
+- `Rebuild report failed.`
+
+**ソース**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`unexpected_{panel_name.value}_summary_failure`**
+
+- 付属の詳細に、失敗した値や依存関係が示されます。このセクションの復旧手順に従ってください。
+
+**ソース**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+**`validation_worker_failed`**
+
+- `Validation failed: {message}`
+
+**ソース**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`{panel_name.value}_provider_unavailable`**
+
+- 付属の詳細に、失敗した値や依存関係が示されます。このセクションの復旧手順に従ってください。
+
+**ソース**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+CDMW 0.12.0-alpha.3

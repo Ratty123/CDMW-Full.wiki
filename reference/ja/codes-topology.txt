@@ -1,0 +1,98 @@
+トポロジーと由来
+
+<a id="errors-topology"></a>
+
+### トポロジーと由来
+
+正確な再構築には、編集後のジオメトリと元のメッシュの対応が証明されている必要があります。この対応、対応構成、バイト保持の検査が失敗すると、出力が拒否されます。非対応の編集を元に戻すか、元の編集可能パッケージに戻ってください。正確なゲーム出力が利用できない場合は、Free Editで外部編集用パッケージを作成できます。頂点IDを捏造したり、由来の検査を削除しないでください。PACの各セクションは65,535頂点まで、対応するスキニング行は正の影響6個までです。
+
+**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+
+- 再構築したジオメトリが、元の構成で対応できる範囲を超えています。
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
+
+- トポロジー契約のバージョンまたは構造は未対応です。
+- `Topology {label} {parsed} is negative.`
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
+
+- 編集によってサブメッシュが空になります。この再構築経路では書き込めません。
+- `A topology result must keep at least one triangle.`
+- `An empty topology result cannot retain triangles.`
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_FACE_ORIGIN_INVALID`**
+
+- 出力面に、元の面との有効な対応付けがありません。
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
+
+- このトポロジー操作は、正確なライターの対応範囲外です。
+- `Topology provenance was submitted without an authorized topology change.`
+
+**ソース**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
+
+- セクションがPACの頂点数またはインデックス容量を超えています。
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
+
+- 正確な書き込みで保持すべきバイトが予期せず変更されました。
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROVENANCE_REQUIRED`**
+
+- 編集に、元のジオメトリへの有効な由来情報がありません。
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_REVISION_DISCONTINUOUS`**
+
+- 連続したトポロジー編集のリビジョン履歴が途切れています。
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
+
+- 派生頂点に必要なボーンの影響数が、対応する行に格納できる数を超えています。
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
+
+- 出力頂点のソースインデックスまたはブレンドウェイトが無効です。
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
+**ソース**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+CDMW 0.12.0-alpha.3

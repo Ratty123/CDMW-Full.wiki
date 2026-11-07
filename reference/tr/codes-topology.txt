@@ -1,0 +1,98 @@
+Topoloji ve köken
+
+<a id="errors-topology"></a>
+
+### Topoloji ve köken
+
+Tam yeniden oluşturma, düzenlenen geometriyle özgün ağ arasında kanıtlanmış ilişki gerektirir. Bu ilişki, desteklenen düzen veya bayt koruma kontrolü başarısız olursa çıktı engellenir. Desteklenmeyen değişikliği geri alın veya özgün düzenlenebilir pakete dönün; tam oyun çıktısı yoksa harici düzenleme paketi için Free Edit kullanın. Köşe kimlikleri uydurmayın ve köken kontrollerini kaldırmayın. Bir PAC bölümü 65.535 köşeyle, desteklenen skinning satırı altı pozitif etkiyle sınırlıdır.
+
+**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+
+- Yeniden oluşturulan geometri kaynak düzenin desteklenen sınırlarını aşıyor.
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
+
+- Topoloji sözleşmesinin sürümü veya yapısı desteklenmiyor.
+- `Topology {label} {parsed} is negative.`
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
+
+- Düzenleme bir alt ağı boş bırakacak; bu yeniden oluşturma yolu bunu yazamıyor.
+- `A topology result must keep at least one triangle.`
+- `An empty topology result cannot retain triangles.`
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_FACE_ORIGIN_INVALID`**
+
+- Çıktı yüzünün özgün yüzle geçerli bir eşlemesi yok.
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
+
+- Bu topoloji işlemi tam yazıcının desteklediği işlem kümesinin dışındadır.
+- `Topology provenance was submitted without an authorized topology change.`
+
+**Kaynak**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
+
+- Bölüm PAC köşe veya indis kapasitesini aşıyor.
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
+
+- Tam yazmanın koruması gereken baytlar beklenmedik biçimde değişti.
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROVENANCE_REQUIRED`**
+
+- Düzenlemenin özgün geometriye ilişkin kullanılabilir köken bilgisi yok.
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_REVISION_DISCONTINUOUS`**
+
+- Zincirlenmiş topoloji düzenlemeleri kesintisiz bir revizyon geçmişi oluşturmuyor.
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
+
+- Türetilen köşe, desteklenen satırın saklayabileceğinden fazla kemik etkisi gerektiriyor.
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
+
+- Çıktı köşesinin kaynak indisleri veya karışım ağırlıkları geçersiz.
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
+**Kaynak**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+CDMW 0.12.0-alpha.3

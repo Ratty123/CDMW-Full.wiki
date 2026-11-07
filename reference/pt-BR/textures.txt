@@ -1192,4 +1192,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 - `ignore`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3

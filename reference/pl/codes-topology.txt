@@ -1,0 +1,98 @@
+Topologia i pochodzenie
+
+<a id="errors-topology"></a>
+
+### Topologia i pochodzenie
+
+Dokładna przebudowa wymaga potwierdzonego powiązania zmienionej geometrii z oryginalną siatką. Blokady odmawiają zapisu przy błędzie tego powiązania, obsługiwanego układu lub zachowania bajtów. Cofnij nieobsługiwaną zmianę albo wróć do oryginalnego pakietu edytowalnego; gdy dokładny wynik dla gry jest niedostępny, użyj Free Edit do przygotowania pakietu do edycji zewnętrznej. Nie wymyślaj tożsamości wierzchołków ani nie usuwaj kontroli pochodzenia. Sekcja PAC mieści do 65 535 wierzchołków, a obsługiwany wiersz wag — sześć dodatnich wpływów.
+
+**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+
+- Przebudowana geometria przekracza obsługiwane granice układu źródłowego.
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
+
+- Wersja lub struktura kontraktu topologii nie jest obsługiwana.
+- `Topology {label} {parsed} is negative.`
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
+
+- Zmiana pozostawiłaby pustą podsiatkę, której ta metoda przebudowy nie zapisuje.
+- `A topology result must keep at least one triangle.`
+- `An empty topology result cannot retain triangles.`
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_FACE_ORIGIN_INVALID`**
+
+- Ściana wynikowa nie ma poprawnego odwzorowania na ścianę źródłową.
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
+
+- Ta operacja topologii nie należy do zbioru obsługiwanego przez dokładny zapis.
+- `Topology provenance was submitted without an authorized topology change.`
+
+**Źródło**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
+
+- Sekcja przekracza pojemność wierzchołków lub indeksów PAC.
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
+
+- Bajty wymagające zachowania przy dokładnym zapisie nieoczekiwanie się zmieniły.
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROVENANCE_REQUIRED`**
+
+- Zmiana nie ma użytecznych danych pochodzenia z oryginalnej geometrii.
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_REVISION_DISCONTINUOUS`**
+
+- Łańcuch zmian topologii nie tworzy ciągłej historii rewizji.
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
+
+- Wierzchołek pochodny wymaga więcej wpływów kości, niż mieści obsługiwany wiersz.
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
+
+- Wierzchołek wynikowy ma nieprawidłowe indeksy źródłowe lub wagi mieszania.
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
+**Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+CDMW 0.12.0-alpha.3

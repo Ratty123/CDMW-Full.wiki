@@ -1,0 +1,98 @@
+토폴로지 및 출처
+
+<a id="errors-topology"></a>
+
+### 토폴로지 및 출처
+
+정확한 재구성에는 편집한 지오메트리와 원본 메시의 관계가 입증되어야 합니다. 이 관계, 지원 구조 또는 바이트 보존 검사가 실패하면 출력이 차단됩니다. 지원하지 않는 편집을 취소하거나 원본 편집 가능 패키지로 돌아가세요. 정확한 게임 출력이 불가능하면 Free Edit로 외부 편집용 패키지를 만드세요. 정점 식별자를 임의로 만들거나 출처 검사를 없애지 마세요. PAC 섹션은 정점 65,535개, 지원되는 스키닝 행은 양의 영향 6개로 제한됩니다.
+
+**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+
+- 재구성한 지오메트리가 원본 구조의 지원 범위를 벗어납니다.
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
+
+- 토폴로지 계약 버전이나 구조를 지원하지 않습니다.
+- `Topology {label} {parsed} is negative.`
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
+
+- 편집하면 하위 메시가 비게 되며, 이 재구성 경로는 이를 기록하지 못합니다.
+- `A topology result must keep at least one triangle.`
+- `An empty topology result cannot retain triangles.`
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_FACE_ORIGIN_INVALID`**
+
+- 출력 면에 원본 면과의 유효한 대응 관계가 없습니다.
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
+
+- 이 토폴로지 작업은 정확한 기록기가 지원하는 작업 범위 밖입니다.
+- `Topology provenance was submitted without an authorized topology change.`
+
+**소스**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
+
+- 섹션이 PAC의 정점 또는 인덱스 용량을 초과합니다.
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
+
+- 정확한 쓰기가 보존해야 하는 바이트가 예기치 않게 변경되었습니다.
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROVENANCE_REQUIRED`**
+
+- 편집에 원본 지오메트리의 유효한 출처 정보가 없습니다.
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_REVISION_DISCONTINUOUS`**
+
+- 연속된 토폴로지 편집의 리비전 기록이 이어지지 않습니다.
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
+
+- 파생 정점에 필요한 본 영향 수가 지원되는 행의 저장 한도를 넘습니다.
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
+
+- 출력 정점의 원본 인덱스나 혼합 가중치가 잘못되었습니다.
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
+**소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+CDMW 0.12.0-alpha.3

@@ -1,0 +1,141 @@
+Prüfung von DDS-Texturen
+
+<a id="errors-dds"></a>
+
+### Prüfung von DDS-Texturen
+
+Diese Befunde prüfen DDS-Header, Format, Abmessungen, Mipmaps und Nutzdaten vor Verwendung oder Export. Fatale Befunde verweigern unsichere Daten. Exportieren Sie erneut aus der Originaltextur mit unterstütztem Format und vollständiger Mipmap-Kette; prüfen Sie abgeschnittene Dateien und freien Speicher. Erhalten Sie technische Maps. Informationen wie gültige Nutzdaten oder eine erforderliche PATHC-Registrierung beschreiben das Format und melden keine Beschädigung.
+
+**`bad_dimensions`**
+
+- `DDS dimensions are invalid: {width}x{height}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`bad_header_size`**
+
+- `DDS header size is {header_size}, expected 124.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`bad_magic`**
+
+- `DDS magic is missing.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`bad_pixel_format_size`**
+
+- `DDS pixel format size is {pf_size}, expected 32.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`depth_zero`**
+
+- `DDS depth field is 0; preserve the target template/PATHC context for Crimson replacements.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`dx10_header_too_short`**
+
+- `DDS declares a DX10 header, but the 20-byte DX10 payload is missing.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`effective_last4`**
+
+- `Effective Crimson last4 class is 0x{effective_last4}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`header_too_short`**
+
+- `DDS header is too short: {len(blob)} bytes.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`last4_mismatch`**
+
+- `DDS header last4 is 0x{crimson_last4_header}; expected 0x{effective_last4} for this path/format.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`mip_count_zero`**
+
+- `DDS mip count field is 0; treating it as 1.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`missing_mips`**
+
+- `DDS mip chain has {mip_count} level(s); {expected_mips} would be a full chain for {width}x{height}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`non_power_of_two_dims`**
+
+- `DDS dimensions are not powers of two: {width}x{height}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`overlay_patched`**
+
+- `DDS header last4 already matches 0x{effective_last4}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`payload_size_valid`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`payload_truncated`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`requires_pathc`**
+
+- `DDS format {dds_format or dxgi_format} uses DX10 metadata and should be registered through PATHC/manifest metadata.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`unknown_alpha_layout`**
+
+- `DDS uses an unsupported alpha-only layout: bits={rgb_bit_count}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`unknown_dxgi_format`**
+
+- `DDS uses an unknown DXGI format id: {dxgi_format}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`unknown_fourcc`**
+
+- `DDS uses an unknown legacy FOURCC: {pretty_fourcc}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`unknown_luminance_layout`**
+
+- `DDS uses an unsupported luminance layout: bits={rgb_bit_count}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`unknown_pixel_format_flags`**
+
+- `DDS uses unsupported pixel format flags: 0x{pf_flags}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+**`unknown_rgb_layout`**
+
+- `DDS uses an unsupported RGB layout: bits={rgb_bit_count}.`
+
+**Quelle**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+
+CDMW 0.12.0-alpha.3

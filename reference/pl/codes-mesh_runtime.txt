@@ -1,0 +1,141 @@
+Działanie Edytora siatki
+
+<a id="errors-mesh_runtime"></a>
+
+### Działanie Edytora siatki
+
+Stałe kody dotyczą przekazywania materiałów, zmian widoku, sesji edycji, zapisu i publikacji pakietów. Przy brakujących teksturach rozwiąż importowane zależności. Przy awarii renderera zachowaj zakończony szkic i otwórz edytor ponownie. Poczekaj na zaległe edycje; cofnij odrzuconą zmianę lub wróć do ostatniej zaakceptowanej siatki. Sprawdź wynik przed ponowieniem nieudanego budowania. Kody starej generacji zwykle odrzucają nieaktualną odpowiedź i nie wymagają działań, o ile bieżąca operacja również się nie zawiesiła.
+
+**`EDIT_FINISH_PENDING_COMMANDS`**
+
+- Zakończenie czeka na niezakończone polecenia edycji. Poczekaj na ich wykonanie.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_REQUEST_STALE`**
+
+- Odpowiedź edycji dotyczy starszego żądania i nie może zmienić bieżącej siatki.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SELECTION_GENERATION_MISMATCH`**
+
+- Zaznaczenie pochodzi z innej generacji siatki. Zaznacz ponownie właściwą geometrię.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SESSION_RECOVERY_REQUIRED`**
+
+- Sesja edycji nie może być bezpiecznie kontynuowana. Wróć do ostatniej zaakceptowanej siatki lub zapisanego szkicu.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_COMPILE_FAILED`**
+
+- Kompilacja materiału nie powiodła się. Sprawdź szczegóły kompilatora i ponów dla tego materiału.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_IMPORT_MANIFEST_MISSING`**
+
+- Brakuje metadanych importowanych tekstur. Rozwiąż tekstury lub importuj je ponownie z manifestem.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_NO_TEXTURE_RESOURCES`**
+
+- Nie rozwiązano użytecznych zasobów tekstur. Sprawdź import i ścieżki tekstur.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_SEND_FAILED`**
+
+- Aktualizacja materiału nie dotarła do renderera. Otwórz edytor ponownie i ponów.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_STALE`**
+
+- Nowszy wynik materiału zastąpił ten wynik; nieaktualny wynik jest ignorowany.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_REQUIRED_TEXTURE_MISSING`**
+
+- Wymagana tekstura jest niedostępna. Przywróć plik lub ponownie rozwiąż zależność.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_ACK_TIMEOUT`**
+
+- Renderer nie potwierdził aktualizacji materiału na czas. Ponów dla tego materiału i zgłoś powtarzające się przekroczenia czasu.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_UPDATE_REJECTED`**
+
+- Renderer odrzucił aktualizację materiału. Przed ponowieniem sprawdź przyczynę.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_ATOMIC_COMMIT_FAILED`**
+
+- Nie opublikowano przygotowanego pakietu. Sprawdź miejsce docelowe, uprawnienia i pełny błąd przed ponowieniem.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
+
+- Pakiet odwołuje się do brakującego zasobu. Przywróć zależność przed ponownym zbudowaniem.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_GENERATION_RETIRED`**
+
+- Odpowiedź pochodzi z wycofanej instancji renderera i jest ignorowana.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_PROCESS_UNAVAILABLE`**
+
+- Renderer nie działa lub jest nieosiągalny. Zachowaj zaakceptowaną pracę i otwórz edytor ponownie.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_SEND_FAILED`**
+
+- Żądanie trybu widoku nie dotarło do renderera. Otwórz edytor ponownie.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_STALE_UPDATE`**
+
+- Odpowiedź trybu widoku dotyczy wcześniejszego stanu i jest ignorowana.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_EXACT_WRITER_REQUIRED`**
+
+- Wymagany moduł dokładnego zapisu jest niedostępny. Użyj obsługiwanej ścieżki wyjściowej; nie wymuszaj zapisu.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
+
+- Przebudowany wynik nie odpowiada oczekiwanej sygnaturze formatu. Przerwij i zgłoś błąd kontroli wyniku.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_PROVENANCE_MISSING`**
+
+- Zapis nie może potwierdzić pochodzenia zmienionej geometrii. Wróć do zaakceptowanej siatki i pasującego pakietu edytowalnego.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
+
+- Ta metoda wyjściowa nie zapisze bezpiecznie zmiany topologii. Cofnij ją lub użyj Free Edit.
+
+**Źródło**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+CDMW 0.12.0-alpha.3

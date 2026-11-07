@@ -1,0 +1,141 @@
+网格编辑器运行诊断
+
+<a id="errors-mesh_runtime"></a>
+
+### 网格编辑器运行诊断
+
+这些稳定代码标识材质传递、视图变化、编辑会话、回写和包发布。纹理缺失时请解析导入依赖关系。渲染器失败时请保留已完成草稿并重新打开编辑器。等待尚未完成的编辑；编辑被拒绝后请撤销或返回上次接受的网格。构建失败后重试前先检查输出。旧代代码通常只丢弃过时响应，除非当前操作也卡住，否则无需处理。
+
+**`EDIT_FINISH_PENDING_COMMANDS`**
+
+- 完成操作正在等待尚未结束的编辑命令。请等待命令执行完毕后再完成。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_REQUEST_STALE`**
+
+- 编辑响应属于旧请求，不能修改当前网格。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SELECTION_GENERATION_MISMATCH`**
+
+- 选择属于另一代网格。请重新选择目标几何体。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SESSION_RECOVERY_REQUIRED`**
+
+- 编辑会话无法安全继续。请返回上次接受的网格或已保存草稿。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_COMPILE_FAILED`**
+
+- 材质编译失败。请检查编译器详情，并重试受影响的材质。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_IMPORT_MANIFEST_MISSING`**
+
+- 缺少导入纹理的元数据。请重新解析纹理，或连同清单重新导入。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_NO_TEXTURE_RESOURCES`**
+
+- 未解析出可用的纹理资源。请检查导入内容和纹理路径。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_SEND_FAILED`**
+
+- 材质更新未能送达渲染器。请重新打开编辑器后重试。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_STALE`**
+
+- 更新的材质结果已替代此结果；旧结果会被忽略。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_REQUIRED_TEXTURE_MISSING`**
+
+- 所需纹理不可用。请恢复文件或重新解析依赖关系。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_ACK_TIMEOUT`**
+
+- 渲染器未及时确认材质更新。请重试该材质；如果反复超时，请报告。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_UPDATE_REJECTED`**
+
+- 渲染器拒绝了材质更新。请先检查拒绝详情，再重试。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_ATOMIC_COMMIT_FAILED`**
+
+- 无法发布已暂存的包。请检查目标、权限和完整错误后再重试。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
+
+- 包引用了不存在的资源。请恢复依赖文件后重新构建。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_GENERATION_RETIRED`**
+
+- 响应来自已停用的渲染器实例，因此会被忽略。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_PROCESS_UNAVAILABLE`**
+
+- 渲染器未运行或无法连接。请保留已接受的工作并重新打开编辑器。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_SEND_FAILED`**
+
+- 视图模式请求未能送达渲染器。请重新打开编辑器。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_STALE_UPDATE`**
+
+- 视图模式响应属于旧状态，因此会被忽略。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_EXACT_WRITER_REQUIRED`**
+
+- 此编辑所需的精确输出写入器不可用。请使用受支持的输出方式，不要强制回写。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
+
+- 重建输出与预期的格式签名不符。请停止操作并报告输出检查失败。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_PROVENANCE_MISSING`**
+
+- 回写无法证明编辑后几何体的来源。请返回已接受网格和配套的可编辑包。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
+
+- 此输出路径无法安全写入该拓扑变化。请撤销或使用Free Edit。
+
+**来源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+CDMW 0.12.0-alpha.3

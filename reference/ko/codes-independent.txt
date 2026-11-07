@@ -1,0 +1,171 @@
+독립 아이템과 저장 파일 증거
+
+<a id="errors-independent"></a>
+
+### 독립 아이템과 저장 파일 증거
+
+실험적 독립 아이템의 격리 및 증거 진단입니다. 공유 파일, 종속성 또는 변경되거나 불완전한 세션 증거를 설명하며 저장 파일의 안전성을 보장하지 않습니다. 일관된 패키지 선택과 해당 영수증을 복원하고 검증된 백업을 보관하며 문서의 복구 절차를 따르세요. 불일치를 숨기려고 영수증을 수정하거나 정보 코드만 보고 저장 파일에서 아이템을 제거하지 마세요.
+
+**`:bindings`**
+
+- `Retained provider bindings have not changed.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:environment`**
+
+- `Executable, recorded runtime files, compiler and physical underlay remain the same.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:other-packages`**
+
+- `Other selected package content and bindings remain the same.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:provider`**
+
+- `Provider presence follows the intended experiment stage.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:restored-context`**
+
+- `Restored package content, bindings, source contracts and prepared output match the baseline.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:same-absent-context`**
+
+- `The prepared absent-provider context stayed the same.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:selected-files`**
+
+- `Every explicitly selected save file exists in this copy.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`absent-load-input`**
+
+- `The absent-provider load starts with the original selected save bytes.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`absent-load-no-save`**
+
+- `The selected save bytes did not change during the reported load-only case.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`added-proposed-provider`**
+
+- 첨부 상세 내용이 실패한 값이나 종속성을 알려줍니다. 이 절의 복구 안내를 따르세요.
+
+**소스**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`baseline-provider`**
+
+- `The baseline selects the provider virtually.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`borrowed-contribution-resources`**
+
+- `Decoded contribution references still reach borrowed source resources.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`changed-proposed-context`**
+
+- 첨부 상세 내용이 실패한 값이나 종속성을 알려줍니다. 이 절의 복구 안내를 따르세요.
+
+**소스**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`changed-proposed-provider`**
+
+- 첨부 상세 내용이 실패한 값이나 종속성을 알려줍니다. 이 절의 복구 안내를 따르세요.
+
+**소스**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`existing-content-edits`**
+
+- `The package intentionally owns assignments to existing game content.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`missing-proposed-provider`**
+
+- 첨부 상세 내용이 실패한 값이나 종속성을 알려줍니다. 이 절의 복구 안내를 따르세요.
+
+**소스**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`new-absent-save`**
+
+- `The reported absent-provider save has different selected bytes; this alone does not prove a game write.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`no-new-item`**
+
+- `The package does not define a new inventory item.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`package-dependency`**
+
+- `The contribution depends on other packages with exact installation pins.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`restore-new-save-input`**
+
+- `The restored-provider load starts with the newly written copy, not the original recovery save.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`restore-save-attempt-input`**
+
+- `The restored-provider case retains the attempted-save bytes. A failed or unknown attempt does not establish a committed save.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`restored-load-no-save`**
+
+- `The selected save bytes stayed unchanged during the restored-provider load-only case. Different bytes, including possible autosaves, leave this sequence inconsistent and unverified.`
+
+**소스**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`shared-file-composition`**
+
+- `This backend composes shared game files. Native independent registration and resource discovery are not proven.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`shared-integration`**
+
+- `Acquisition changes add membership to existing shop or item-group records.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`unknown-proposed-context`**
+
+- 첨부 상세 내용이 실패한 값이나 종속성을 알려줍니다. 이 절의 복구 안내를 따르세요.
+
+**소스**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`unverified-resource-assessment`**
+
+- `No final resource ownership assessment was captured.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`unverified-resource-boundaries`**
+
+- `The resource graph lists unverified boundaries or a partial edge inventory.`
+
+**소스**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+CDMW 0.12.0-alpha.3

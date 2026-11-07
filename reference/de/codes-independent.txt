@@ -1,0 +1,171 @@
+Unabhängige Gegenstände und Spielstandnachweise
+
+<a id="errors-independent"></a>
+
+### Unabhängige Gegenstände und Spielstandnachweise
+
+Dies sind Isolations- und Nachweisdiagnosen für experimentelle unabhängige Gegenstände. Sie beschreiben gemeinsame Dateien, Abhängigkeiten oder veränderte und unvollständige Sitzungsnachweise; sie belegen keine Spielstandsicherheit. Stellen Sie eine konsistente Paketauswahl und den passenden Beleg wieder her, behalten Sie geprüfte Sicherungen und verwenden Sie den dokumentierten Wiederherstellungsweg. Ändern Sie keinen Beleg, um eine Abweichung zu verbergen, und entfernen Sie keinen Gegenstand allein aufgrund eines Informationscodes aus einem Spielstand.
+
+**`:bindings`**
+
+- `Retained provider bindings have not changed.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:environment`**
+
+- `Executable, recorded runtime files, compiler and physical underlay remain the same.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:other-packages`**
+
+- `Other selected package content and bindings remain the same.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:provider`**
+
+- `Provider presence follows the intended experiment stage.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:restored-context`**
+
+- `Restored package content, bindings, source contracts and prepared output match the baseline.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:same-absent-context`**
+
+- `The prepared absent-provider context stayed the same.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`:selected-files`**
+
+- `Every explicitly selected save file exists in this copy.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`absent-load-input`**
+
+- `The absent-provider load starts with the original selected save bytes.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`absent-load-no-save`**
+
+- `The selected save bytes did not change during the reported load-only case.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`added-proposed-provider`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`baseline-provider`**
+
+- `The baseline selects the provider virtually.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`borrowed-contribution-resources`**
+
+- `Decoded contribution references still reach borrowed source resources.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`changed-proposed-context`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`changed-proposed-provider`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`existing-content-edits`**
+
+- `The package intentionally owns assignments to existing game content.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`missing-proposed-provider`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`new-absent-save`**
+
+- `The reported absent-provider save has different selected bytes; this alone does not prove a game write.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`no-new-item`**
+
+- `The package does not define a new inventory item.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`package-dependency`**
+
+- `The contribution depends on other packages with exact installation pins.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`restore-new-save-input`**
+
+- `The restored-provider load starts with the newly written copy, not the original recovery save.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`restore-save-attempt-input`**
+
+- `The restored-provider case retains the attempted-save bytes. A failed or unknown attempt does not establish a committed save.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`restored-load-no-save`**
+
+- `The selected save bytes stayed unchanged during the restored-provider load-only case. Different bytes, including possible autosaves, leave this sequence inconsistent and unverified.`
+
+**Quelle**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
+
+**`shared-file-composition`**
+
+- `This backend composes shared game files. Native independent registration and resource discovery are not proven.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`shared-integration`**
+
+- `Acquisition changes add membership to existing shop or item-group records.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`unknown-proposed-context`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
+
+**`unverified-resource-assessment`**
+
+- `No final resource ownership assessment was captured.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+**`unverified-resource-boundaries`**
+
+- `The resource graph lists unverified boundaries or a partial edge inventory.`
+
+**Quelle**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+
+CDMW 0.12.0-alpha.3

@@ -1,0 +1,69 @@
+網格摘要與復原
+
+<a id="errors-panels"></a>
+
+### 網格摘要與復原
+
+這些代碼表示面板無法提供目前摘要或驗證結果。不能將舊的Python快照當作目前原生網格顯示。請等待正在進行的編輯結束，重新選取網格並重新整理報告。若仍有問題，請重新開啟上次接受的草稿並回報故障。缺少摘要並不代表驗證成功。
+
+**`mesh_editor_ui_state_invariant_failed`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`ui_state_reducer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state_reducer.py)
+
+**`native_compare_snapshot_unavailable`**
+
+- `native mesh editor compare summary unavailable; Python mesh state is stale`
+
+**來源**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_skeleton_snapshot_unavailable`**
+
+- `native mesh editor skeleton summary unavailable; Python mesh state is stale`
+
+**來源**: [`mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
+
+**`native_uv_snapshot_unavailable`**
+
+- `native mesh editor UV summary unavailable; Python mesh state is stale`
+
+**來源**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_workspace_snapshot_unavailable`**
+
+- `native mesh editor workspace summary failed; Python mesh state is stale`
+
+**來源**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`rebuild_cancelled`**
+
+- `Rebuild report cancelled.`
+
+**來源**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`rebuild_worker_failed`**
+
+- `Rebuild report failed.`
+
+**來源**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`unexpected_{panel_name.value}_summary_failure`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+**`validation_worker_failed`**
+
+- `Validation failed: {message}`
+
+**來源**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`{panel_name.value}_provider_unavailable`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+CDMW 0.12.0-alpha.3

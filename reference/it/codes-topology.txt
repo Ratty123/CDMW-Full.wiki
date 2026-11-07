@@ -1,0 +1,98 @@
+Topologia e provenienza
+
+<a id="errors-topology"></a>
+
+### Topologia e provenienza
+
+La ricostruzione esatta richiede una relazione dimostrata tra geometria modificata e mesh originale. Questi blocchi rifiutano l'uscita se falliscono tale relazione, la struttura supportata o la conservazione dei byte. Annulla la modifica non supportata o torna al pacchetto modificabile originale; usa Free Edit per un pacchetto di modifica esterno quando l'uscita esatta per il gioco non è disponibile. Non inventare identità dei vertici né rimuovere i controlli di provenienza. Ogni sezione PAC ammette fino a 65.535 vertici e ogni riga di skinning supportata fino a sei influenze positive.
+
+**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+
+- La geometria ricostruita supera i limiti supportati dalla struttura originale.
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
+
+- La versione o struttura del contratto di topologia non è supportata.
+- `Topology {label} {parsed} is negative.`
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
+
+- La modifica lascerebbe una sottomesh vuota, non scrivibile con questo percorso di ricostruzione.
+- `A topology result must keep at least one triangle.`
+- `An empty topology result cannot retain triangles.`
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_FACE_ORIGIN_INVALID`**
+
+- Una faccia di uscita non ha una corrispondenza valida con la faccia originale.
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
+
+- Questa operazione di topologia non rientra fra quelle supportate dalla scrittura esatta.
+- `Topology provenance was submitted without an authorized topology change.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
+
+- La sezione supera la capacità PAC di vertici o indici.
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
+
+- Sono cambiati inaspettatamente byte che la scrittura esatta deve preservare.
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_PROVENANCE_REQUIRED`**
+
+- La modifica non ha una provenienza utilizzabile rispetto alla geometria originale.
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_REVISION_DISCONTINUOUS`**
+
+- Le modifiche di topologia concatenate non formano una cronologia continua di revisioni.
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
+
+- Un vertice derivato richiede più influenze ossee di quante la riga supportata possa contenere.
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
+
+- Un vertice di uscita ha indici di origine o pesi di miscelazione non validi.
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
+**Fonte**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+CDMW 0.12.0-alpha.3

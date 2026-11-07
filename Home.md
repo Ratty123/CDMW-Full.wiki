@@ -55,7 +55,7 @@
 
 ### Start Here
 
-[First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-getting-started) · [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item) · [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor)
+[First Run Checklist](#guide-getting-started) · [Create New Item](#guide-create-new-item) · [Mesh Editor](#guide-mesh-editor)
 
 <a id="overview"></a>
 
@@ -63,11 +63,11 @@
 
 | Area | Tools |
 | --- | --- |
-| Assets | [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#new_item_studio), [Archive Browser](https://github.com/Ratty123/CDMW-Full/wiki/Home#archive_browser), [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#model_library), and [Icon Creator](https://github.com/Ratty123/CDMW-Full/wiki/Home#icon_creator) |
-| Authoring | [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#mesh_editor), [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#placement_studio), and [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#workflow_overview) |
-| Utilities | [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#mod_management), [Format Explorer](https://github.com/Ratty123/CDMW-Full/wiki/Home#format_explorer), [Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#translation_studio), [Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#research), and [Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#text_search) |
+| Assets | [Create New Item](#new_item_studio), [Archive Browser](#archive_browser), [Model Library](#model_library), and [Icon Creator](#icon_creator) |
+| Authoring | [Mesh Editor](#mesh_editor), [Placement & Animations](#placement_studio), and [Textures](#workflow_overview) |
+| Utilities | [Mod Management](#mod_management), [Format Explorer](#format_explorer), [Translations](#translation_studio), [Research](#research), and [Text Search](#text_search) |
 
-- On a first run, follow the [First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#first_run_checklist).
+- On a first run, follow the [First Run Checklist](#first_run_checklist).
 - Compact Workspace is the first-run layout; a saved Compact or Classic choice remains authoritative.
 
 > [!NOTE]
@@ -91,24 +91,24 @@ If you are not sure what a file is, classify or inspect it in Research before as
 
 ### Documentation Index
 
-- [First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-getting-started)
-- [Documentation Index](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-tools-and-navigation)
-- [Archive Browser](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-archive-browser)
-- [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item)
-- [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor)
-- [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures)
-- [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations)
-- [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-model-library)
-- [Icon Creator](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-item-icons)
-- [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management)
-- [Independent items](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-independent-item-packages)
-- [Translations / Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search)
-- [Format Explorer / Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research)
-- [Profile & Settings](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-settings-and-profiles)
-- [Troubleshooting & Limits](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-troubleshooting-and-reporting)
-- [Error Code Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-error-code-library)
-- [FAQ](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-faq)
-- [Contributing](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-contributing)
+- [First Run Checklist](#guide-getting-started)
+- [Documentation Index](#guide-tools-and-navigation)
+- [Archive Browser](#guide-archive-browser)
+- [Create New Item](#guide-create-new-item)
+- [Mesh Editor](#guide-mesh-editor)
+- [Textures](#guide-textures)
+- [Placement & Animations](#guide-placement-and-animations)
+- [Model Library](#guide-model-library)
+- [Icon Creator](#guide-item-icons)
+- [Mod Management](#guide-mod-management)
+- [Independent items](#guide-independent-item-packages)
+- [Translations / Text Search](#guide-translations-and-text-search)
+- [Format Explorer / Research](#guide-formats-and-research)
+- [Profile & Settings](#guide-settings-and-profiles)
+- [Troubleshooting & Limits](#guide-troubleshooting-and-reporting)
+- [Error Code Library](#guide-error-code-library)
+- [FAQ](#guide-faq)
+- [Contributing](#guide-contributing)
 
 [↑ Contents](#contents)
 
@@ -124,13 +124,13 @@ If you are not sure what a file is, classify or inspect it in Research before as
 1. In **Settings > Setup**, run **Init Workspace** if you want the app to create its usual working folders, then review the status of bundled and optional helpers.
 1. In **Settings > Paths > Archive Locations**, set **Game / Package** to the Crimson Desert folder or package root before the first Archive Browser scan.
 1. Start in **Archive Browser** for read-only discovery: scan, filter, preview, inspect Asset Family links, and extract a small sample before opening an authoring tool.
-1. Use the [Documentation Index](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-tools-and-navigation) or search to choose a tool.
+1. Use the [Documentation Index](#guide-tools-and-navigation) or search to choose a tool.
 1. For **Textures > Upscale**, set **Original DDS root**, **PNG root**, and **Output root**. Test with **Disabled** first, then a configured **Real-ESRGAN NCNN** or **chaiNNer** backend.
 1. Keep preserve-first texture policy and automatic rules enabled, preview the plan, and test a small filtered batch before expanding it.
 1. Treat archive patch and install actions as deliberate writes: review the target, confirmation, backup, and output mode. Ordinary preview, extraction, and loose-package creation do not patch archives.
 1. When setup is stable, export an app profile from **Settings > General** so paths, preferences, language, and layout can be restored together.
 
-If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/CDMW-Full/wiki/Home#troubleshooting) and check the Live Log before changing many settings at once.
+If anything fails, open [Troubleshooting & Limits](#troubleshooting) and check the Live Log before changing many settings at once.
 
 #### References
 
@@ -146,40 +146,40 @@ If anything fails, open [Troubleshooting & Limits](https://github.com/Ratty123/C
 
 | Name | Path |
 |---|---|
-| [Browse Archives](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-archive-browser) | Assets > Browse Archives |
-| [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item) | Assets > Create New Item |
-| [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-model-library) | Assets > Model Library |
-| [Item Icons](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-item-icons) | Assets > Item Icons |
-| [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > Mesh Editor |
-| [Drafts & Mods](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor) | Authoring > **Drafts & Mods** |
-| [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations) | Authoring > Placement & Animations |
-| [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures) | Authoring > Textures |
-| [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management) | Utilities > Mod Management |
-| [Inspect File Formats](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research) | Utilities > Inspect File Formats |
-| [Edit Translations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search) | Utilities > **Edit** Translations |
-| [Asset Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research) | Utilities > Asset Research |
-| [Search File Text](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search) | Utilities > Search File Text |
+| [Browse Archives](#guide-archive-browser) | Assets > Browse Archives |
+| [Create New Item](#guide-create-new-item) | Assets > Create New Item |
+| [Model Library](#guide-model-library) | Assets > Model Library |
+| [Item Icons](#guide-item-icons) | Assets > Item Icons |
+| [Mesh Editor](#guide-mesh-editor) | Authoring > Mesh Editor |
+| [Drafts & Mods](#guide-mesh-editor) | Authoring > **Drafts & Mods** |
+| [Placement & Animations](#guide-placement-and-animations) | Authoring > Placement & Animations |
+| [Textures](#guide-textures) | Authoring > Textures |
+| [Mod Management](#guide-mod-management) | Utilities > Mod Management |
+| [Inspect File Formats](#guide-formats-and-research) | Utilities > Inspect File Formats |
+| [Edit Translations](#guide-translations-and-text-search) | Utilities > **Edit** Translations |
+| [Asset Research](#guide-formats-and-research) | Utilities > Asset Research |
+| [Search File Text](#guide-translations-and-text-search) | Utilities > Search File Text |
 
 ### Documentation Index
 
-- [Crimson Desert Mod Workbench · Documentation](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-home)
-- [First Run Checklist](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-getting-started)
-- [Archive Browser](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-archive-browser)
-- [Create New Item](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-create-new-item)
-- [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor)
-- [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures)
-- [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations)
-- [Model Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-model-library)
-- [Icon Creator](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-item-icons)
-- [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management)
-- [Independent items](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-independent-item-packages)
-- [Translations / Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search)
-- [Format Explorer / Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research)
-- [Profile & Settings](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-settings-and-profiles)
-- [Troubleshooting & Limits](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-troubleshooting-and-reporting)
-- [Error Code Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-error-code-library)
-- [FAQ](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-faq)
-- [Contributing](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-contributing)
+- [Crimson Desert Mod Workbench · Documentation](#guide-home)
+- [First Run Checklist](#guide-getting-started)
+- [Archive Browser](#guide-archive-browser)
+- [Create New Item](#guide-create-new-item)
+- [Mesh Editor](#guide-mesh-editor)
+- [Textures](#guide-textures)
+- [Placement & Animations](#guide-placement-and-animations)
+- [Model Library](#guide-model-library)
+- [Icon Creator](#guide-item-icons)
+- [Mod Management](#guide-mod-management)
+- [Independent items](#guide-independent-item-packages)
+- [Translations / Text Search](#guide-translations-and-text-search)
+- [Format Explorer / Research](#guide-formats-and-research)
+- [Profile & Settings](#guide-settings-and-profiles)
+- [Troubleshooting & Limits](#guide-troubleshooting-and-reporting)
+- [Error Code Library](#guide-error-code-library)
+- [FAQ](#guide-faq)
+- [Contributing](#guide-contributing)
 
 [↑ Contents](#contents)
 
@@ -231,7 +231,7 @@ Only for supported workflows.
 ##### Where are settings stored?
 
 - The config file and cache are stored beside the executable or local source checkout.
-- See [Settings, Files & Dependencies](https://github.com/Ratty123/CDMW-Full/wiki/Home#settings_files).
+- See [Settings, Files & Dependencies](#settings_files).
 
 ##### Why does search not find my topic?
 
@@ -299,10 +299,10 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 - Find socketable Abyss Gear under Progression / Reward, in Skill or Stat. Equipment-slot hints do not place these items in armor categories.
 - Use **Body & Face Finder** to browse character models and appearance variants, including creatures and mounts, with thumbnails and an independent interactive preview.
 - Inspect referenced model textures, export supported meshes as OBJ/FBX with dependencies, or open one directly in Mesh Editor. Replacement/import-preview, swap, material editing, and texture-tool handoffs are not Archive Browser mesh actions.
-- Use [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#placement_studio) to review supported equipment placement, sockets, and animation replacements.
-- Use [Prefab Inspector](https://github.com/Ratty123/CDMW-Full/wiki/Home#prefab_inspector) to change what a prefab is built from and save it as a mod.
+- Use [Placement & Animations](#placement_studio) to review supported equipment placement, sockets, and animation replacements.
+- Use [Prefab Inspector](#prefab_inspector) to change what a prefab is built from and save it as a mod.
 - Inspect and extract DDS entries without editing them here, and restore backups created by supported non-texture patch operations.
-- Replace sounds and edit sound banks as DMM loose mods: **Import WAV as Loose Mod** on a `.wem`, and **Replace Embedded Sound as Loose Mod** or **Edit Sound Bank as Loose Mod** on a `.bnk`. The installed game archives are not changed. See [Archive Browser Guides](https://github.com/Ratty123/CDMW-Full/wiki/Home#archive_guides).
+- Replace sounds and edit sound banks as DMM loose mods: **Import WAV as Loose Mod** on a `.wem`, and **Replace Embedded Sound as Loose Mod** or **Edit Sound Bank as Loose Mod** on a `.bnk`. The installed game archives are not changed. See [Archive Browser Guides](#archive_guides).
 - Use Textures for editing, recolor, upscaling, and replacement review.
 
 - October 2026 DLC: scan the complete game folder to include dlc/dlc_01.
@@ -770,6 +770,12 @@ A different rig is refused, and the message names the bone that is off the most.
 > - The game does not draw glow on translucent parts.
 
 1. Inspect the plan's material warnings.
+
+> [!WARNING]
+> **Underlying parts (experimental)** keeps what the equipment would hide beneath it: skin, hair, or clothing layers such as Lowerbody for pants, which **Find layers** lists for the variant.
+
+> [!NOTE]
+> It changes shared shrink rules, so build DMM output rather than an item package, and test in game; the preview does not show it.
 
 <a id="new_item_studio-5"></a>
 
@@ -1416,6 +1422,15 @@ Incompatible shapes may still need manual mesh edits.
 - After a **Fit**, **Build Mod** leaves out the body the outfit was fitted to, also in a later edit pass, so the mod changes only the outfit and other body mods keep working.
 - To also ship changes you made to the body, turn on **Include the body** in the **Build Mod** window.
 
+> [!WARNING]
+> **Keep layers underneath (experimental)** in the **Build Mod** window stops an edited garment cutting the clothing layers you tick, such as Lowerbody for pants under a shortened coat.
+
+- Whole-part hiding is unchanged.
+- The mod ships partshrinkdesc.xml, so it conflicts with other mods that ship that file.
+
+> [!NOTE]
+> Test in game; the preview does not show it.
+
 1. To verify an export, reopen the actual completed output with its dependencies and compare a known edit.
 
 > [!NOTE]
@@ -1478,12 +1493,13 @@ Mesh Editor follows the selected interface language.
 
 1. Choose the **Character** and **Weapon** at the top. The matching slot is picked for you.
 1. On **Position**, pick a spot in **Carried at**. The weapon moves there when put away, and gets an attach point of its own so nothing else moves with it.
-1. Set **Show it** to **Put away**, try armour on the **Armour** tab, and press **Check for clipping**.
+1. The view switches to **Put away**. Try armour on the **Armour** tab and press **Check for clipping**.
 1. Optional: on **Animations**, choose **Use another weapon's animations…** to give it a draw that reaches the new spot. You see every file it would change, and can watch the result, before anything changes.
 
 **Fine-tune the position or angle**
 
-- **Position > Fine-tune** already shows the attach point that holds the item the way it is on screen. Use the **Move** buttons and **Step**, type an **Angle**, or choose **Move**, **Rotate** or **Tilt** and drag in the view.
+- **Position > Fine-tune** already shows the attach point that holds the item the way it is on screen. Use the **Move** buttons and **Step**, type an **Angle** or **Position**, use the **Turn** arrows, or choose **Move**, **Rotate** or **Tilt** and drag in the view.
+- To turn the view without moving the item, hold Alt while you drag, or drag with the right mouse button. Let go of Alt to carry on with the item.
 - The note under the point's name says what else moves with it. An attach point several slots share cannot be saved after a change, because it would move all of them; move the item with **Carried at** instead.
 
 **Change an animation, or make a new one**
@@ -1705,15 +1721,15 @@ Resolve missing or ambiguous originals, choose a package profile, then build a l
 - **Pattern**: the glob or exact relative path to match.
 - **Workflow Profile**: assigns one of the reusable workflow profiles above.
 - **Semantic**: optional manual semantic override such as `normal:normal` or `height:displacement`.
-- **Planner Profile**: optional processing-profile override that changes planner assumptions such as preferred compression, colorspace, and preserve behavior. See [Planner Profiles](https://github.com/Ratty123/CDMW-Full/wiki/Home#workflow_planner_profiles).
+- **Planner Profile**: optional processing-profile override that changes planner assumptions such as preferred compression, colorspace, and preserve behavior. See [Planner Profiles](#workflow_planner_profiles).
 - **Colorspace**: optional rule-level colorspace override.
 - **Alpha Policy**: optional rule-level alpha handling override.
-- **Planner Path**: optional path override that tells the planner which intermediate route to prefer. See [Planner Paths](https://github.com/Ratty123/CDMW-Full/wiki/Home#workflow_planner_paths).
+- **Planner Path**: optional path override that tells the planner which intermediate route to prefer. See [Planner Paths](#workflow_planner_paths).
 
 #### Authoring notes
 
 - Put broad family rules near the top and one-off exact-path fixes near the bottom.
-- Use the [Matched Files](https://github.com/Ratty123/CDMW-Full/wiki/Home#workflow_matched_files) table when you want to turn selected rows into exact-path assignment rules quickly.
+- Use the [Matched Files](#workflow_matched_files) table when you want to turn selected rows into exact-path assignment rules quickly.
 - If you are unsure, inspect the result in **Preview Policy** before running **Start**.
 
 </details>
@@ -2179,7 +2195,7 @@ The scan stops after the first 128 KB to keep the preview responsive.
 > [!NOTE]
 > This does not mean that the DDS file itself is truncated.
 
-Look up named errors and warnings in the [Error Code Library](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_code_library).
+Look up named errors and warnings in the [Error Code Library](#error_code_library).
 
 ### Report a Problem
 
@@ -2228,7 +2244,7 @@ Look up named errors and warnings in the [Error Code Library](https://github.com
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=27927cdcb8555b7d79af8fe541f31750f994a4cda2d6c85a3d9dae387e24db77)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=7521fe06adc03474066f53cb435fd95950674662c80788af7764cb94d94f2b13)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -2248,20 +2264,20 @@ The source audit includes application Python, feature tools and first-party Rust
 
 Some failures contain only an exception, operating-system message, provider response or subprocess output supplied at runtime. Their possible text is not a finite CDMW list. The external-error guidance explains how to identify the source and retain the details needed for diagnosis.
 
-- [Archive error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_archive)
-- [File-format error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_formats)
-- [Mesh and editing error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_mesh)
-- [Material error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_materials)
-- [Texture error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_textures)
-- [Item authoring error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_items)
-- [Placement and animation error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_placement)
-- [Package and recovery error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_packages)
-- [Independent item and loader error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_independent)
-- [Translation and provider error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_translations)
-- [Settings and startup error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_settings)
-- [Capture and research error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_capture)
-- [Other application error messages](https://github.com/Ratty123/CDMW-Full/wiki/Home#error_messages_other)
-- [Windows and external-tool errors](https://github.com/Ratty123/CDMW-Full/wiki/Home#external_errors)
+- [Archive error messages](#error_messages_archive)
+- [File-format error messages](#error_messages_formats)
+- [Mesh and editing error messages](#error_messages_mesh)
+- [Material error messages](#error_messages_materials)
+- [Texture error messages](#error_messages_textures)
+- [Item authoring error messages](#error_messages_items)
+- [Placement and animation error messages](#error_messages_placement)
+- [Package and recovery error messages](#error_messages_packages)
+- [Independent item and loader error messages](#error_messages_independent)
+- [Translation and provider error messages](#error_messages_translations)
+- [Settings and startup error messages](#error_messages_settings)
+- [Capture and research error messages](#error_messages_capture)
+- [Other application error messages](#error_messages_other)
+- [Windows and external-tool errors](#external_errors)
 
 <a id="errors-native_tools"></a>
 
@@ -2270,1096 +2286,39 @@ Some failures contain only an exception, operating-system message, provider resp
 
 These identifiers come from native helpers, texture jobs and feature-tool validation. An enum name or numeric native status identifies the reporting component; it is not a Windows error number. Read the associated message and the matching message-reference section for causes and recovery. Missing reports and failed publication require checking the helper output and final destination before retrying.
 
-**`ArchiveError::Cancelled`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-native_tools.txt)
 
-- [Cancelled operations](#errors-recovery-cancelled)
-- `operation cancelled`
+[Missing files or resources](#errors-recovery-missing): `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`, `EmbeddedWindowError::WindowHandleUnavailable`, `ReplayError::InvalidOrdinal`, `TextureError::Truncated`, `missing`, `missing_input`, `missing_job_results`, `missing_report`, `missing_report_items`, `placement_missing`
 
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+[Missing or incompatible helpers](#errors-recovery-helper): `native_helper_missing`
 
-**`ArchiveError::CountOverflow`**
+[Access denied](#errors-recovery-permission): `access_denied`
 
-- [Resource and format limits](#errors-recovery-limits)
-- `archive table count is not representable`
+[Files in use](#errors-recovery-locked): `CDMW_MESH_INTERACTION_BUSY`, `InteractionError::Busy`, `LoaderError::Busy`
 
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+[Cancelled operations](#errors-recovery-cancelled): `ArchiveError::Cancelled`, `HairError::Cancelled`, `OracleError::Cancelled`
 
-**`ArchiveError::DecodedSize`**
+[Unsupported operations](#errors-recovery-unsupported): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_ARCHIVE_UNSUPPORTED`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
 
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `decoded entry size mismatch: expected {expected}, actual {actual}`
+[Invalid or incomplete file data](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+[Invalid values or selections](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
-**`ArchiveError::EmptyPath`**
+[Resource and format limits](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
-- [Nothing available to process](#errors-recovery-empty)
-- `virtual path is empty for entry {0}`
+[Nothing available to process](#errors-recovery-empty): `ArchiveError::EmptyPath`, `EvidenceError::InvalidDestination`, `FormatError::EmptyGeometry`, `RenderError::SurfaceFormat`
 
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+[Existing or conflicting output](#errors-recovery-conflict): `EvidenceError::DestinationExists`, `OracleError::DestinationExists`, `overwrite_rejected`
 
-**`ArchiveError::EntryTooLarge`**
+[Changed or stale state](#errors-recovery-stale): `ArchiveError::SourceChanged`, `CDMW_MESH_INTERACTION_REVISION_MISMATCH`, `InteractionError::StaleSnapshot`, `MeshError::StaleHandle`, `preparation_source_changed`
 
-- [Resource and format limits](#errors-recovery-limits)
-- `archive entry exceeds configured limit ({actual} > {limit} bytes)`
+[Graphics and rendering failures](#errors-recovery-gpu): `RenderError::Device`, `RenderError::GpuFault`, `RenderError::NoAdapter`, `RenderError::ResourceLimit`, `RenderError::Surface`, `RenderError::SurfaceFrame`, `TextureError::UnsupportedUpload`
 
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+[Settings, schemas and versions](#errors-recovery-configuration): `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`, `SessionError::Protocol`
 
-**`ArchiveError::IndexTooLarge`**
+[Output and publication failures](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-- [Resource and format limits](#errors-recovery-limits)
-- `archive index exceeds configured limit ({actual} > {limit} bytes)`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::InvalidArchiveRoot`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `invalid archive root: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::InvalidPathOffset`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `invalid virtual path record at offset {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::InvalidPayloadIndex`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `payload index {payload_index} is outside the PAZ table`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::Io`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `I/O error: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::Lz4`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `LZ4 block failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::PartialDds`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `Partial DDS reconstruction failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::PathCycle`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `virtual path parent cycle at offset {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::PathLimit`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `virtual path exceeds configured depth or byte limit`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::PayloadRange`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `payload range is outside {path}: offset={offset}, size={size}, file={file_size}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::SourceChanged`**
-
-- [Changed or stale state](#errors-recovery-stale)
-- `source file changed during read: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::SparseDds`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `Sparse DDS reconstruction failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::TooManyEntries`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `archive contains {actual} entries, exceeding configured limit {limit}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::Truncated`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `archive index is truncated while reading {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::UnsupportedCompression`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `unsupported archive compression type {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`ArchiveError::UnsupportedEncryption`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `unsupported archive encryption type {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
-
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Source**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
-
-**`CDMW_FULL_ARCHIVE_FORMAT_ERROR`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW_FULL_ARCHIVE_FORMAT_ERROR = 3`
-
-**Source**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
-
-**`CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Source**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
-
-**`CDMW_FULL_ARCHIVE_IO_ERROR`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW_FULL_ARCHIVE_IO_ERROR = 2`
-
-**Source**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
-
-**`CDMW_FULL_ARCHIVE_UNSUPPORTED`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `CDMW_FULL_ARCHIVE_UNSUPPORTED = 4`
-
-**Source**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
-
-**`CDMW_MESH_AUTHORITY_REJECTED`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_MESH_AUTHORITY_REJECTED = 2`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL = 9`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_BUSY`**
-
-- [Files in use](#errors-recovery-locked)
-- `CDMW_MESH_INTERACTION_BUSY = 7`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_INTERNAL_ERROR`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW_MESH_INTERACTION_INTERNAL_ERROR = 11`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_INVALID_ARGUMENT`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_MESH_INTERACTION_INVALID_ARGUMENT = 1`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_INVALID_SIZE`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_MESH_INTERACTION_INVALID_SIZE = 2`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_INVALID_STATE`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_MESH_INTERACTION_INVALID_STATE = 8`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_REJECTED`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW_MESH_INTERACTION_REJECTED = 10`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_REVISION_MISMATCH`**
-
-- [Changed or stale state](#errors-recovery-stale)
-- `CDMW_MESH_INTERACTION_REVISION_MISMATCH = 6`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_SESSION_EXISTS`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW_MESH_INTERACTION_SESSION_EXISTS = 5`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND = 4`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`**
-
-- [Settings, schemas and versions](#errors-recovery-configuration)
-- `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION = 3`
-
-**Source**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
-
-**`EmbeddedWindowError::InvalidParentHandle`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `embedded parent HWND is invalid`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
-
-**`EmbeddedWindowError::UnexpectedWindowHandle`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `the created window is not a Win32 window`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
-
-**`EmbeddedWindowError::UnsupportedPlatform`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `embedded child windows are supported on Windows only`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
-
-**`EmbeddedWindowError::WindowHandleUnavailable`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `the created window has no native HWND`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
-
-**`EvidenceError::DestinationExists`**
-
-- [Existing or conflicting output](#errors-recovery-conflict)
-- `destination already exists; refusing non-atomic replacement: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
-
-**`EvidenceError::InvalidDestination`**
-
-- [Nothing available to process](#errors-recovery-empty)
-- `destination has no usable file name: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
-
-**`EvidenceError::Io`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `I/O error: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
-
-**`EvidenceError::Json`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `JSON error: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
-
-**`FormatError::EmptyGeometry`**
-
-- [Nothing available to process](#errors-recovery-empty)
-- `no validated renderable geometry was found`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::InvalidHeader`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `mesh header is invalid`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::InvalidIndex`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `mesh contains an out-of-range triangle index`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::InvalidMagic`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `mesh container magic is unsupported`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::InvalidSkeleton`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `PAB skeleton hierarchy is invalid: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::NonFiniteGeometry`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `mesh contains non-finite decoded geometry`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::ParDecompression`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `compressed PAR section failed to decompress: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::ResourceLimit`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `mesh table exceeds configured resource limits`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::Truncated`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `{0} input is too small or truncated`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::UnsupportedExtension`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `unsupported mesh extension`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`FormatError::UnsupportedLayout`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `unsupported or ambiguous mesh layout: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
-
-**`HairError::Cancelled`**
-
-- [Cancelled operations](#errors-recovery-cancelled)
-- `Hair preparation cancelled`
-
-**Source**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
-
-**`HairError::Invalid`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `Invalid hair authoring state: {0}`
-
-**Source**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
-
-**`InteractionError::Busy`**
-
-- [Files in use](#errors-recovery-locked)
-- `another modal operator already owns pointer input`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
-
-**`InteractionError::InvalidShape`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `selection shape contains invalid coordinates`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
-
-**`InteractionError::InvalidTransition`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `operator transition is invalid`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
-
-**`InteractionError::Mesh`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `mesh operation failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
-
-**`InteractionError::ShapeLimit`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `selection shape exceeds the retained-point limit`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
-
-**`InteractionError::StaleSnapshot`**
-
-- [Changed or stale state](#errors-recovery-stale)
-- `interaction snapshot is stale`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
-
-**`LoaderError::Busy`**
-
-- [Files in use](#errors-recovery-locked)
-- `the bounded loader queue is busy`
-
-**Source**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
-
-**`LoaderError::Disconnected`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `the loader worker is no longer available`
-
-**Source**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
-
-**`MaterialSidecarError::InvalidEncoding`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `material sidecar is not valid UTF-8`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`MaterialSidecarError::ResourceLimit`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `material sidecar exceeds the {MATERIAL_SIDECAR_MAX_BYTES}-byte resource limit`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`MeshError::EmptyOperation`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `operation has no eligible elements`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
-
-**`MeshError::InvalidSource`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `source document contains an invalid vertex or face`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
-
-**`MeshError::Invariant`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `topology invariant failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
-
-**`MeshError::MissingLod`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `source document has no editable LOD`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
-
-**`MeshError::ResourceLimit`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `resource limit exceeded`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
-
-**`MeshError::StaleHandle`**
-
-- [Changed or stale state](#errors-recovery-stale)
-- `stale or missing element handle`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
-
-**`OracleError::Cancelled`**
-
-- [Cancelled operations](#errors-recovery-cancelled)
-- `export cancelled`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
-
-**`OracleError::CountOverflow`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `resource count is not representable`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
-
-**`OracleError::DestinationExists`**
-
-- [Existing or conflicting output](#errors-recovery-conflict)
-- `output already exists: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
-
-**`OracleError::Evidence`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `evidence error: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
-
-**`OracleError::Io`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `I/O error: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
-
-**`OracleError::Json`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `JSON error: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
-
-**`RenderError::Device`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `wgpu device request failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::GpuFault`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `GPU rendering stopped: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::InvalidOverlay`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `overlay line geometry is invalid: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::InvalidSnapshot`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `draw snapshot material ownership is invalid: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::NoAdapter`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `no Direct3D 12 adapter is available`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::ResourceLimit`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `draw snapshot exceeds GPU index limits`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::Surface`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `window surface creation failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::SurfaceFormat`**
-
-- [Nothing available to process](#errors-recovery-empty)
-- `window surface has no supported format`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::SurfaceFrame`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `surface frame failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`RenderError::Texture`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `DDS texture upload failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
-
-**`ReplayError::Interaction`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `interaction failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
-
-**`ReplayError::InvalidOrdinal`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `replay references an element ordinal that does not exist`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
-
-**`ReplayError::Mesh`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `mesh operation failed: {0}`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
-
-**`SessionError::InvalidManifest`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `CDMW session manifest is invalid: {0}`
-
-**Source**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
-
-**`SessionError::InvalidPayload`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `CDMW session payload is invalid: {0}`
-
-**Source**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
-
-**`SessionError::Io`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW session IO failed: {0}`
-
-**Source**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
-
-**`SessionError::Json`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `CDMW session JSON failed: {0}`
-
-**Source**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
-
-**`SessionError::Protocol`**
-
-- [Settings, schemas and versions](#errors-recovery-configuration)
-- `CDMW session protocol failed: {0}`
-
-**Source**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
-
-**`TextureError::InvalidDimensions`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `DDS dimensions or mip count are invalid`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::InvalidHeader`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `DDS magic or header size is invalid`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::InvalidPixelPayload`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `RGBA8 pixel payload length does not match the requested DDS dimensions`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::ResourceLimit`**
-
-- [Resource and format limits](#errors-recovery-limits)
-- `DDS payload exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::Truncated`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `DDS header is missing or truncated`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::TruncatedPayload`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `DDS mip payload is truncated`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::UnsupportedDecode`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `DDS format is not supported for CPU material composition`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`TextureError::UnsupportedUpload`**
-
-- [Graphics and rendering failures](#errors-recovery-gpu)
-- `DDS format or resource kind is not supported for direct 2D GPU upload`
-
-**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
-
-**`accepted`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`access_denied`**
-
-- [Access denied](#errors-recovery-permission)
-
-**Source**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
-
-**`animation_family_mismatch`**
-
-- [Output and publication failures](#errors-recovery-write)
-- `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`animation_out_of_scope`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{operation.operation_id} would replace {command.game_path}, which its own animation target allowlist does not name`
-- `{path} would be replaced but is not in the operation's animation target allowlist`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`atomic_publication_failed`**
-
-- [Output and publication failures](#errors-recovery-write)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`case_left_behind`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{link.part_name} ({link.role}) stays on its old socket while {unit.primary_part} moves; the two may separate or snap`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`case_not_handled`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{unit.primary_part} moves but its {link.role} {link.part_name} was not, and no exception was confirmed`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`descriptor_file_out_of_scope`**
-
-- [Output and publication failures](#errors-recovery-write)
-- `{path} changed but is not a descriptor file the selected operation may write`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`descriptor_out_of_scope`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `{operation.operation_id} changed {command.target}, which its own allowlist does not name ({', '.join(scope.allowed_descriptor_parts) or 'nothing'})`
-- `{part} changed but is not part of the selected operation (allowed: {', '.join(sorted(allowed_parts)) or 'none'})`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`destination_unrecorded`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `This placement operation did not record its destination socket, so the orientation zone check could not run`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`donor_risk`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`foreign_command`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{operation.operation_id} carries commands from {', '.join(sorted(stray))}`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`invalid_decode_request`**
-
-- [Unsupported operations](#errors-recovery-unsupported)
-- `unsupported output pixel type: {output_pixel_type}`
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`invalid_encode_request`**
-
-- [Invalid values or selections](#errors-recovery-input)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`invalid_path`**
-
-- [Invalid values or selections](#errors-recovery-input)
-
-**Source**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
-
-**`invalid_png_input`**
-
-- [Invalid values or selections](#errors-recovery-input)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`invalid_report_json`**
-
-- [Invalid values or selections](#errors-recovery-input)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`io_error`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
-
-**`large_replacement`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{len(changed.animation_paths)} animation files would be replaced`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`locked`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
-
-**`missing`**
-
-- [Missing files or resources](#errors-recovery-missing)
-
-**Source**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
-
-**`missing_input`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `PNG input does not exist: {request.input_path}`
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`missing_job_results`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `native report omitted {len(missing_jobs)} requested job(s)`
-
-**Source**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`missing_report`**
-
-- [Missing files or resources](#errors-recovery-missing)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`missing_report_items`**
-
-- [Missing files or resources](#errors-recovery-missing)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`model_mismatch`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `The selected operations belong to different characters: {', '.join(sorted(models))}`
-- `{operation.operation_id} is scoped to {operation.scope.model} but its equipment unit belongs to {unit.model}`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`native_decode_failed`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `native texture decode item failed`
-
-**Source**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`native_helper_missing`**
-
-- [Missing or incompatible helpers](#errors-recovery-helper)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`native_item_failed`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`nonzero_returncode`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
-
-**`operation_conflict`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`orientation_unreviewed`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `The aim for {', '.join(sorted(borrowed_aims))} was borrowed or authored by hand and has not been marked reviewed`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`orientation_zone_mismatch`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `{command.target} hangs on {destination} ({want_zone}) but is aimed by {child}, which belongs to the {have_zone}`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`overwrite_rejected`**
-
-- [Existing or conflicting output](#errors-recovery-conflict)
-- `output exists and overwrite=false: {request.output_path}`
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`path_too_long`**
-
-- [Resource and format limits](#errors-recovery-limits)
-
-**Source**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
-
-**`placement_missing`**
-
-- [Missing files or resources](#errors-recovery-missing)
-- `{operation.operation_id} is a placement operation but records no route change, so nothing would move`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`preparation_blocked`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `The operation contains blocked preparation checks`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`preparation_invalid`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `The operation preparation record is invalid`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`preparation_mismatch`**
-
-- [Invalid or incomplete file data](#errors-recovery-format)
-- `The operation payload differs from its reviewed preparation`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`preparation_source_changed`**
-
-- [Changed or stale state](#errors-recovery-stale)
-- `Preparation source changed; refresh and prepare the operation again: {path}`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`preview_deferred_by_environment`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
-
-**`shared_socket_modified`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{socket_name} is used by {', '.join(users)} and was changed in place; clone it and reroute only this operation's rows`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`socket_file_out_of_scope`**
-
-- [Output and publication failures](#errors-recovery-write)
-- `{operation.operation_id} changed {command.game_path}, which its own allowlist does not name`
-- `{path} changed but is not a socket file the selected operation may write`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`undefined_socket`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-- `{command.target}.{command.field_name} points at {command.text}, which no packaged file defines`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`unknown_operation`**
-
-- [Invalid values or selections](#errors-recovery-input)
-- `Operation {oid} is not in the session history, so it cannot be packaged`
-
-**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
-
-**`unsafe_dds_input`**
-
-- [Unexpected or forwarded failures](#errors-recovery-internal)
-
-**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+[Unexpected or forwarded failures](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_ARCHIVE_FORMAT_ERROR`, `CDMW_ARCHIVE_IO_ERROR`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3370,206 +2329,69 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 
 These codes come from the archive worker, its connection to CDMW, or catalogue recovery. The affected read, query or export stops; an error alone does not mean the archive is corrupt. Check the reported path and stage. Close competing file operations, check access and free space, then retry. After a game or mod update, rescan current sources. For missing or incompatible helpers, use a complete matching CDMW distribution. Repeated crashes, protocol errors or timeouts need the copied error report.
 
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-archive.txt)
+
 **`backend_incompatible`**
 
-- The archive helper or library cannot run with this build or architecture. Use matching components.
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`backend_unavailable`**
-
-- `The standalone archive backend is unavailable.`
-
-**Source**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/controller.py), [`filter_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/filter_workers.py), [`scan_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/scan_lifecycle.py)
-
-**`client_shutdown`**
-
-- `Archive backend request stopped during application shutdown.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+The archive helper or library cannot run with this build or architecture. Use matching components.
 
 **`dispatch_failed`**
 
-- CDMW could not dispatch the archive request. Inspect the accompanying exception and retry after restoring the connection.
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`duplicate_request`**
-
-- `The request id is already active.`
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+CDMW could not dispatch the archive request. Inspect the accompanying exception and retry after restoring the connection.
 
 **`file_sharing`**
 
-- [Files in use](#errors-recovery-locked)
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+Another process holds a conflicting file lock. Close the competing operation and retry.
 
 **`invalid_archive`**
 
-- The native reader rejected the archive format. Check that index and data files belong together; this code alone does not prove corruption.
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+The native reader rejected the archive format. Check that index and data files belong together; this code alone does not prove corruption.
 
 **`invalid_data`**
 
-- The worker encountered data that violates the expected structure. Keep the input and include the detail in a report.
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`invalid_result`**
-
-- `Archive backend returned an invalid result.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`invalid_stream_payload`**
-
-- `Archive backend returned an invalid {kind} payload.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+The worker encountered data that violates the expected structure. Keep the input and include the detail in a report.
 
 **`item_names_unavailable`**
 
-- The item-name catalogue could not be prepared. Check the reported source or indexing warning and rescan.
-- `Item-name indexing did not produce an available catalogue.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py), [`remote_finder_warmup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_finder_warmup.py)
+The item-name catalogue could not be prepared. Check the reported source or indexing warning and rescan.
 
 **`operation_timeout`**
 
-- [Timeouts](#errors-recovery-timeout)
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+The backend operation exceeded its time limit. Inspect the last stage and retry once the cause is addressed.
 
 **`permission_denied`**
 
-- [Access denied](#errors-recovery-permission)
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`process_start_failed`**
-
-- `Archive backend process failed to start: {detail}`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+The operating system denied file access. Check folder permissions and file protection.
 
 **`protocol_failure`**
 
-- Communication with the archive worker was invalid or incomplete. Restart with matching components and report repeated failures.
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`protocol_mismatch`**
-
-- `Unsupported worker protocol version.`
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`query_recovery_failed`**
-
-- `Archive query could not be retried after worker restart.`
-- `Recovered query could not be dispatched.`
-- `Recovered query target has an unsupported payload.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`recovery_fingerprint_changed`**
-
-- `Archive sources changed while the worker was restarting; stale queries were not retried.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`recovery_open_failed`**
-
-- `Archive session reopen could not be dispatched.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`recovery_session_missing`**
-
-- `Archive session could not be reopened after worker restart.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`request_stalled`**
-
-- `Archive operation stopped making progress for five minutes.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
+Communication with the archive worker was invalid or incomplete. Restart with matching components and report repeated failures.
 
 **`source_missing`**
 
-- [Missing files or resources](#errors-recovery-missing)
-
-**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`stale_generation`**
-
-- `Archive backend request was superseded before dispatch.`
-- `Archive backend response was invalidated by a newer UI generation.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
-
-**`stale_response`**
-
-- `Archive backend response correlation failed.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+A source file or directory no longer exists. Check the configured path and rescan.
 
 **`startup_timeout`**
 
-- The archive helper did not become ready within the startup limit. Check missing files, security blocking and the diagnostic tail.
-- `Archive backend did not become ready within 10 seconds.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+The archive helper did not become ready within the startup limit. Check missing files, security blocking and the diagnostic tail.
 
 **`unknown_error`**
 
-- The failing component supplied no recognized code. Preserve the complete message and diagnostic report.
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
-
-**`unsupported_ignored_folders`**
-
-- `The archive backend does not support custom ignored folders. Update or rebuild CDMW before scanning with these exclusions.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+The failing component supplied no recognized code. Preserve the complete message and diagnostic report.
 
 **`unsupported_operation`**
 
-- [Unsupported operations](#errors-recovery-unsupported)
-- `Unsupported worker operation '{request.Operation}'.`
-
-**Source**: [`WorkerRuntime.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`worker_crashed`**
-
-- `Archive backend stopped unexpectedly.`
-- `The archive worker exited before this operation could start.`
-- `Unresponsive archive worker is being stopped.`
-
-**Source**: [`archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py), [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+The backend does not support the requested operation or input. Use a supported route.
 
 **`worker_failure`**
 
-- An unclassified worker exception occurred. The full exception detail is needed to diagnose it.
-- `Archive backend request failed.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+An unclassified worker exception occurred. The full exception detail is needed to diagnose it.
 
 **`worker_missing`**
 
-- The archive executable or a required library is missing. Restore a complete matching CDMW installation.
+The archive executable or a required library is missing. Restore a complete matching CDMW installation.
 
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py), [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
-
-**`write_failed`**
-
-- `Archive backend request could not be written.`
-
-**Source**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
+Codes covered by the guidance above: `backend_unavailable`, `client_shutdown`, `duplicate_request`, `invalid_result`, `invalid_stream_payload`, `process_start_failed`, `protocol_mismatch`, `query_recovery_failed`, `recovery_fingerprint_changed`, `recovery_open_failed`, `recovery_session_missing`, `request_stalled`, `stale_generation`, `stale_response`, `unsupported_ignored_folders`, `worker_crashed`, `write_failed`
 
 </details>
 
@@ -3580,137 +2402,95 @@ These codes come from the archive worker, its connection to CDMW, or catalogue r
 
 These stable codes identify material delivery, view changes, edit sessions, writeback and package publication. For missing textures, resolve the imported dependencies. For a renderer failure, preserve a finished draft and reopen the editor. Wait for pending edits; undo or return to the last accepted mesh after a refused edit. Inspect output before retrying a failed build. Stale-generation codes normally discard an obsolete response and need no action unless the current operation is also stuck.
 
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-mesh_runtime.txt)
+
 **`EDIT_FINISH_PENDING_COMMANDS`**
 
-- Finish is waiting for outstanding edit commands. Let them complete before finishing.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+Finish is waiting for outstanding edit commands. Let them complete before finishing.
 
 **`EDIT_REQUEST_STALE`**
 
-- The edit response belongs to an older request and cannot change the current mesh.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The edit response belongs to an older request and cannot change the current mesh.
 
 **`EDIT_SELECTION_GENERATION_MISMATCH`**
 
-- The selection belongs to another mesh generation. Select the intended geometry again.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The selection belongs to another mesh generation. Select the intended geometry again.
 
 **`EDIT_SESSION_RECOVERY_REQUIRED`**
 
-- The edit session cannot safely continue. Return to the last accepted mesh or saved draft.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The edit session cannot safely continue. Return to the last accepted mesh or saved draft.
 
 **`MAT_COMPILE_FAILED`**
 
-- Material compilation failed. Inspect the compiler detail and retry the affected material.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+Material compilation failed. Inspect the compiler detail and retry the affected material.
 
 **`MAT_IMPORT_MANIFEST_MISSING`**
 
-- Imported texture metadata is missing. Resolve or reimport the textures with their manifest.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+Imported texture metadata is missing. Resolve or reimport the textures with their manifest.
 
 **`MAT_NO_TEXTURE_RESOURCES`**
 
-- No usable texture resources were resolved. Check the import and texture paths.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+No usable texture resources were resolved. Check the import and texture paths.
 
 **`MAT_PUBLICATION_SEND_FAILED`**
 
-- The material update could not reach the renderer. Reopen the editor and retry.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The material update could not reach the renderer. Reopen the editor and retry.
 
 **`MAT_PUBLICATION_STALE`**
 
-- A newer material result replaced this one; the obsolete result is ignored.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+A newer material result replaced this one; the obsolete result is ignored.
 
 **`MAT_REQUIRED_TEXTURE_MISSING`**
 
-- A required texture is unavailable. Restore its file or resolve the dependency again.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+A required texture is unavailable. Restore its file or resolve the dependency again.
 
 **`MAT_ROLE_ACK_TIMEOUT`**
 
-- The renderer did not confirm the material update in time. Retry that material; report repeated timeouts.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The renderer did not confirm the material update in time. Retry that material; report repeated timeouts.
 
 **`MAT_ROLE_UPDATE_REJECTED`**
 
-- The renderer refused a material update. Check its rejection detail before retrying.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The renderer refused a material update. Check its rejection detail before retrying.
 
 **`PACKAGE_ATOMIC_COMMIT_FAILED`**
 
-- The staged package could not be published. Inspect the destination, permissions and full error before retrying.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The staged package could not be published. Inspect the destination, permissions and full error before retrying.
 
 **`PACKAGE_RESOURCE_REFERENCE_MISSING`**
 
-- A package references a resource that is not present. Restore the dependency before rebuilding.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+A package references a resource that is not present. Restore the dependency before rebuilding.
 
 **`RENDERER_GENERATION_RETIRED`**
 
-- The response came from a retired renderer instance and is ignored.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The response came from a retired renderer instance and is ignored.
 
 **`RENDERER_PROCESS_UNAVAILABLE`**
 
-- The renderer is not running or cannot be reached. Preserve accepted work and reopen the editor.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The renderer is not running or cannot be reached. Preserve accepted work and reopen the editor.
 
 **`VIEW_MODE_SEND_FAILED`**
 
-- The view-mode request could not reach the renderer. Reopen the editor.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The view-mode request could not reach the renderer. Reopen the editor.
 
 **`VIEW_MODE_STALE_UPDATE`**
 
-- A view-mode response belongs to an older state and is ignored.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+A view-mode response belongs to an older state and is ignored.
 
 **`WRITEBACK_EXACT_WRITER_REQUIRED`**
 
-- The exact output writer required by this edit is unavailable. Use a supported output route; do not force writeback.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The exact output writer required by this edit is unavailable. Use a supported output route; do not force writeback.
 
 **`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
 
-- Rebuilt output does not match the expected format signature. Stop and report the failed output check.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+Rebuilt output does not match the expected format signature. Stop and report the failed output check.
 
 **`WRITEBACK_PROVENANCE_MISSING`**
 
-- Writeback cannot prove the edited geometry's origin. Return to the accepted mesh and matching editable package.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+Writeback cannot prove the edited geometry's origin. Return to the accepted mesh and matching editable package.
 
 **`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
 
-- The topology change cannot be written safely through this output route. Undo it or use Free Edit.
-
-**Source**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+The topology change cannot be written safely through this output route. Undo it or use Free Edit.
 
 </details>
 
@@ -3721,94 +2501,51 @@ These stable codes identify material delivery, view changes, edit sessions, writ
 
 Exact rebuild needs a proven relationship between edited geometry and the original mesh. These blockers refuse output when that relationship, supported layout or byte-preservation check fails. Undo the unsupported edit or return to the original editable package; use Free Edit for an external authoring package when exact game output is unavailable. Do not invent vertex identities or remove provenance checks. A PAC section is limited to 65,535 vertices and supported skin rows to six positive influences.
 
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-topology.txt)
+
 **`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
 
-- The rebuilt geometry exceeds the source layout's supported bounds.
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+The rebuilt geometry exceeds the source layout's supported bounds.
 
 **`TOPOLOGY_CONTRACT_UNSUPPORTED`**
 
-- The topology contract version or structure is unsupported.
-- `Topology {label} {parsed} is negative.`
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+The topology contract version or structure is unsupported.
 
 **`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
 
-- The edit would leave a submesh empty, which this rebuild path cannot write.
-- `A topology result must keep at least one triangle.`
-- `An empty topology result cannot retain triangles.`
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+The edit would leave a submesh empty, which this rebuild path cannot write.
 
 **`TOPOLOGY_FACE_ORIGIN_INVALID`**
 
-- An output face has no valid original-face mapping.
-- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+An output face has no valid original-face mapping.
 
 **`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
 
-- This topology operation is outside the exact writer's supported set.
-- `Topology provenance was submitted without an authorized topology change.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py), [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+This topology operation is outside the exact writer's supported set.
 
 **`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
 
-- The section exceeds the PAC vertex/index capacity.
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+The section exceeds the PAC vertex/index capacity.
 
 **`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
 
-- Bytes that the exact writer must preserve changed unexpectedly.
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+Bytes that the exact writer must preserve changed unexpectedly.
 
 **`TOPOLOGY_PROVENANCE_REQUIRED`**
 
-- The edit has no usable original-geometry provenance.
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+The edit has no usable original-geometry provenance.
 
 **`TOPOLOGY_REVISION_DISCONTINUOUS`**
 
-- Chained topology edits do not form one continuous revision history.
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+Chained topology edits do not form one continuous revision history.
 
 **`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
 
-- A derived vertex needs more skin influences than the supported row can store.
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+A derived vertex needs more skin influences than the supported row can store.
 
 **`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
 
-- An output vertex has invalid source indices or blend weights.
-- `Output vertex {index} has more than one blend derivation.`
-- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
-- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
-- `Output vertex {output_index} is both a copy and a blend derivation.`
-- `Topology weight {value} is not a real number.`
-- `Topology weight {value} must be finite and strictly positive.`
-- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
-- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
-- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
-- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
-- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
-- `Vertex origin has no parents.`
-- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
-- `Vertex origin merged to a non-positive parent weight.`
-- `Vertex origin normalization produced a non-positive weight.`
-- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
-- `Vertex origin weights do not sum to a positive total.`
-- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
-
-**Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+An output vertex has invalid source indices or blend weights.
 
 </details>
 
@@ -3819,786 +2556,9 @@ Exact rebuild needs a proven relationship between edited geometry and the origin
 
 These findings come from mesh parsing, import review, operation validation and export checks. A blocker prevents the affected rebuild; warnings and differences need review. Correct the named part, face, vertex, material or sidecar, then run validation again. Keep matching originals and identity data. Restore removed sidecars or use a supported edit instead of forcing an incompatible replacement. If valid unchanged input also fails, include that fact in the report.
 
-**`BONE_DATA_CHANGED`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-mesh_validation.txt)
 
-- `A direct topology vertex did not preserve its original bone indices or weights.`
-- `Bone indices or weights changed.`
-- `Topology output does not carry one skin row per output vertex.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`EMPTY_MESH_ASSET`**
-
-- `MeshAsset has no LODs.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`FALLBACK_SCAN_REBUILD_BLOCKED`**
-
-- `Fallback-scan mesh layouts are preview-only until explicitly overridden.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`INVALID_INDEX_RANGE`**
-
-- `Index buffer references a missing vertex.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`INVALID_VERTEX_POSITION`**
-
-- `Vertex position is NaN, infinite, or malformed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`LOD_COUNT_CHANGED`**
-
-- `LOD count changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`MATERIAL_SLOT_COUNT_CHANGED`**
-
-- `Material slot count changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`NORMAL_DATA_MISSING`**
-
-- `Original normals are not preserved.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`RAW_VERTEX_RECORDS_CHANGED`**
-
-- `A derived topology vertex must not carry a synthesized raw record.`
-- `A direct topology vertex did not preserve its original raw record.`
-- `Original raw vertex records were not preserved.`
-- `Topology output does not carry one raw vertex record entry per output vertex.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SOURCE_INDEX_COUNT_CHANGED`**
-
-- `A topology-changed submesh must retain the original source index count.`
-- `Submesh source index count changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SOURCE_INDEX_MAP_MISSING`**
-
-- `A topology-changed submesh must leave the same-count source index map empty.`
-- `Each edited index must map back to an original source index.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SOURCE_VERTEX_MAP_MISSING`**
-
-- `Each edited vertex must map back to an original source vertex.`
-- `Topology source vertex map does not match the validated vertex origins.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SOURCE_VERTEX_OFFSET_CHANGED`**
-
-- `A derived topology vertex must report no original record offset.`
-- `A direct topology vertex did not preserve its original record offset.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SUBMESH_COUNT_CHANGED`**
-
-- `Submesh count changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SUBMESH_INDEX_COUNT_CHANGED`**
-
-- `Submesh index count changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`SUBMESH_VERTEX_COUNT_CHANGED`**
-
-- `Submesh vertex count changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`TANGENT_DATA_MISSING`**
-
-- `Original tangent data is not preserved.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`UNKNOWN_FIELDS_CHANGED`**
-
-- `Unknown submesh fields were not preserved.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`UNKNOWN_SECTIONS_CHANGED`**
-
-- `Unknown binary sections were not preserved.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`UV_DATA_MISSING`**
-
-- `Original UV channel is not preserved.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`VERTEX_STRIDE_CHANGED`**
-
-- `Original vertex stride changed.`
-
-**Source**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
-
-**`blocked_edit_operation`**
-
-- `Edit operation is blocked by default: {name}.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`bone_weight_row_mismatch`**
-
-- `Bone index and weight row lengths differ.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`bounds_mismatch`**
-
-- `Geometry extends outside stored mesh bounds; update bounds before export.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`capture_file_collected`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`capture_file_timeout`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`degenerate_face`**
-
-- `Face uses the same vertex more than once.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`disallowed_edit_operation`**
-
-- `Edit operation is not allowed by sidecar rules: {name}.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`duplicate_face`**
-
-- `Duplicate triangle found.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`empty_mesh`**
-
-- `Mesh has no parts to export.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`empty_part`**
-
-- `Mesh part has no vertices.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`existing_game_window_running`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
-
-**`hair_output`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_service_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rebuild.py)
-
-**`import_failed`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_pipeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/mesh_pipeline.py)
-
-**`inferred_parse_confidence`**
-
-- `Parser confidence is inferred; verify the no-op round-trip before final rebuild.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`invalid_bone_index`**
-
-- `Vertex references an invalid or missing bone.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`invalid_bone_weight`**
-
-- `Vertex has an invalid bone weight.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`invalid_face`**
-
-- `Face is not a valid triangle.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`invalid_face_index`**
-
-- `Face references a missing vertex.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`invalid_operation_submesh`**
-
-- `Edit operation targets a missing submesh.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`invalid_safe_skin_weight_row`**
-
-- `Safe PAC skin-weight rows must contain one to six unique slots from the original palette and finite, nonnegative normalized weights.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`invalid_vertex_position`**
-
-- `Vertex position is missing or non-finite.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`large_scale_bounds`**
-
-- `Mesh bounds are very large; verify scale before export.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`lod_count_changed`**
-
-- `LOD count changed; LOD replacement is blocked by default.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`lod_identity_changed`**
-
-- `LOD identity metadata was not preserved.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`lod_submesh_count_changed`**
-
-- `LOD submesh count changed; topology replacement is blocked by default.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`material_slot_changed`**
-
-- `Material slot changes are blocked by default; preserve the original material unless an explicit safe material operation exists.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`material_slot_count_changed`**
-
-- `Material slot count changed; material replacement is blocked by default.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`material_slot_count_mismatch`**
-
-- `Edited part count differs from original material slot count.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`mesh_edit_dotnet_save_failed`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`tab_dotnet_launch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_launch.py)
-
-**`missing-sidecars`**
-
-- `Material sidecars were not resolved. Import can continue, but texture bindings may be incomplete.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`missing-uvs`**
-
-- `Missing UVs can make textures invisible or incorrect in-game.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`missing_edit_operation`**
-
-- `Edit operation is missing.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`missing_edit_operations`**
-
-- `Imported OBJ sidecar rebuild requires explicit Mesh Editor v2 edit operations.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`missing_material_slot`**
-
-- `Mesh part has no material slot.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`missing_normals`**
-
-- `Normal count does not match vertex count.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`missing_referenced_texture`**
-
-- `Referenced texture is not available: {texture}.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`missing_skeleton_metadata`**
-
-- `Skinned mesh export needs linked skeleton metadata before export.{detail}`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`missing_tangents`**
-
-- `Tangents/bitangents are missing; generate them before final export if the target shader needs them.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`missing_texture_reference`**
-
-- `Mesh part has no referenced texture.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`no_op_roundtrip_not_passed`**
-
-- `No-op round-trip status is {status}; rebuild is blocked.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`no_op_roundtrip_tolerant_differences`**
-
-- `No-op round-trip passed with documented non-identical bytes.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`no_op_roundtrip_unexpected_differences`**
-
-- `No-op round-trip has unexpected byte differences.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`operation_source_map_invalid`**
-
-- `Same-count edit operation source vertex map contains invalid entries.`
-- `Topology edit operation source vertex map contains invalid entries.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`operation_source_map_missing`**
-
-- `Safe edit operation requires a source vertex map for every edited vertex.`
-- `Topology edit operation requires one source vertex map entry per output vertex.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`operation_vertex_count_mismatch`**
-
-- `Edit operation expected {operation.vertex_count} vertices but {target_description}.`
-- `Topology edit operation expected {operation.vertex_count} vertices but submesh has {actual}.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`original-sidecar-baseline-missing`**
-
-- `The tool could not recover the original archive sidecar bindings for one or more selected targets, so binding-level compatibility checks are incomplete.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`paired-pamlod-restored`**
-
-- `Paired PAMLOD rebuild is prepared for {paired_lod_path}.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`part_has_no_faces`**
-
-- `Mesh part has no faces and will not render.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`pasted_copy_not_exact`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_pac_paste_fold.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_paste_fold.py)
-
-**`pose_completed`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`pose_failed`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`pose_skipped`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`pose_unknown`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`preserved_unnormalized_bone_weights`**
-
-- `Bone weights are not normalized, but they match the original asset and will be preserved.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`renderdoc_capture_launch_requested`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`replacement_mapping`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
-
-**`replacement_writer`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_service_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rebuild.py)
-
-**`selected-sidecar-no-bindings`**
-
-- `The selected material sidecar file(s) were loaded, but no supported material/texture bindings were detected. Import can continue, but compatibility checks are limited.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`shutdown_failed`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
-
-**`shutdown_requested`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
-
-**`shutdown_skipped`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
-
-**`sidecar-binding-targets-changed`**
-
-- `{len(changed)} sidecar binding locator(s) now point to different texture target(s). This can change how the model shades or make parts render incorrectly.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`sidecar-bindings-added`**
-
-- `{len(added)} extra sidecar binding locator(s) were added compared with the original archive sidecar. This is allowed, but it should be reviewed if the model is expected to remain game-compatible.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`sidecar-bindings-missing`**
-
-- `{len(missing)} original sidecar binding locator(s) are missing from the selected local sidecar set. Missing bindings can leave textures, masks, or support maps unassigned.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`sidecar_material_name_changed`**
-
-- `OBJ sidecar material changed for submesh {submesh_index}: expected {expected_material}, got {actual_material}.`
-
-**Source**: [`mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
-
-**`sidecar_texture_path_changed`**
-
-- `OBJ sidecar texture changed for submesh {submesh_index}: expected {expected_texture}, got {actual_texture}.`
-
-**Source**: [`mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
-
-**`sidecar_warning`**
-
-- `Sidecar import warning.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_layout_unproven`**
-
-- `Safe skin-weight replacement requires the proven 40-byte pac_slot_u10x6 layout.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_operation_requires_exact_pac`**
-
-- `Bone indices and weights must match the original asset unless an explicit safe skinning operation exists.`
-- `Safe skin-weight replacement is available only for exact PAC LOD 0 output.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_palette_changed`**
-
-- `Safe PAC skin-weight replacement requires the original submesh palette metadata.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_protected_influences_present`**
-
-- `This PAC uses protected extra influence lanes, so its skin weights cannot be edited safely.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_source_map_changed`**
-
-- `Safe PAC skin-weight replacement requires the original one-to-one LOD 0 source map.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_source_offsets_changed`**
-
-- `Safe PAC skin-weight replacement requires every original vertex-record offset.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skin_weight_topology_changed`**
-
-- `Safe PAC skin-weight replacement requires unchanged vertex and face topology.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skinning_count_mismatch`**
-
-- `An explicit skin-weight edit must retain complete bone index/weight rows.`
-- `Bone index/weight rows must match vertex count.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`skinning_data_changed`**
-
-- `Bone indices and weights must match the original asset unless an explicit safe skinning operation exists.`
-- `Safe skin-weight replacement is available only for exact PAC LOD 0 output.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`source_index_count_changed`**
-
-- `Source index count was not preserved.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`source_vertex_map_invalid`**
-
-- `Changed geometry source vertex map contains invalid entries.`
-- `Changed geometry source vertex map disagrees with the validated topology origins.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`source_vertex_map_missing`**
-
-- `Changed geometry requires a source vertex map for every edited vertex.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`source_vertex_offsets_changed`**
-
-- `Source vertex offsets were not preserved.`
-- `Topology source vertex offsets disagree with the validated vertex origins.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`submesh-count-drift`**
-
-- `Static replacement changed the parsed output submesh count after mapped or empty draw sections were rebuilt. This is expected when replacing a mesh with a different part layout; review the static mapping summary if parts are missing.`
-- `Submesh count changed compared with the original mesh. This can break bindings or make parts invisible.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`submesh_index_count_changed`**
-
-- `Submesh index count changed; topology replacement is blocked by default.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`submesh_vertex_count_changed`**
-
-- `Submesh vertex count changed; topology replacement is blocked by default.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`supplemental-targets-restored`**
-
-- `Recovered {len(mapped)} selected supplemental target path(s).`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`tangent_count_mismatch`**
-
-- `Tangent count does not match vertex count.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`texture_reference_changed`**
-
-- `Texture reference changes are blocked by default; preserve the original texture unless an explicit safe material operation exists.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`too_many_bone_influences`**
-
-- `Vertex has more than {influence_limit} bone influences.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`topology_operation_contract_unsupported`**
-
-- `Topology edit operation names an unsupported provenance contract.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`topology_operation_metadata_missing`**
-
-- `Topology edit operation is missing metadata: {', '.join(missing)}.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`topology_operation_provenance_missing`**
-
-- `Topology edit operation requires validated topology provenance on its submesh.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`unknown_fields_changed`**
-
-- `Unknown submesh fields were not preserved.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`unknown_parse_confidence`**
-
-- `Parser confidence is unknown: {confidence}.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`unknown_sections_changed`**
-
-- `Unknown binary sections were not preserved.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`unmapped-sidecar-targets`**
-
-- `{len(unmapped)} selected sidecar file(s) could not be mapped back to archive targets. Examples: {_summarize_import_values(names)}.`
-
-**Source**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
-
-**`unnormalized_bone_weights`**
-
-- `Vertex bone weights are not normalized.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`unsafe_parse_confidence`**
-
-- `Parser confidence is {confidence}; rebuild is blocked until the layout is exact or inferred.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`unsupported_edit_operation`**
-
-- `Edit operation is not supported for safe rebuild: {name}.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`unsupported_mesh_format`**
-
-- `Unsupported game mesh format for export: {mesh_format or 'unknown'}.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`unsupported_operation_lod`**
-
-- `Only LOD 0 edit operations are supported by the current rebuild path.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`unsupported_pose_action`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`unsupported_{mesh_format}_topology_change`**
-
-- `{mesh_format.upper()} export cannot use this topology change safely yet.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`untracked_edit_channel`**
-
-- `Mesh channel changed without a matching safe edit operation: {channel}.`
-- `Mesh submesh count changed without a matching safe edit operation.`
-
-**Source**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
-
-**`uv_count_mismatch`**
-
-- `UV count does not match vertex count.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`vertex_stride_changed`**
-
-- `Original vertex stride was not preserved.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`zero_scale_bounds`**
-
-- `Mesh bounds are effectively zero-sized.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
-
-**`{code}_blocks_rebuild`**
-
-- `{message} Rebuild is blocked until the sidecar metadata is restored or an explicit safe material operation exists.`
-
-**Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+Codes covered by the guidance above: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `capture_file_collected`, `capture_file_timeout`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `existing_game_window_running`, `hair_output`, `import_failed`, `inferred_parse_confidence`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `pasted_copy_not_exact`, `pose_completed`, `pose_failed`, `pose_skipped`, `pose_unknown`, `preserved_unnormalized_bone_weights`, `renderdoc_capture_launch_requested`, `replacement_mapping`, `replacement_vertex_limit`, `replacement_writer`, `selected-sidecar-no-bindings`, `shutdown_failed`, `shutdown_requested`, `shutdown_skipped`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_pose_action`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -4609,65 +2569,9 @@ These findings come from mesh parsing, import review, operation validation and e
 
 These codes mean a panel cannot provide a current summary or validation result. The panel must not present an old Python snapshot as the current native mesh. Wait for an active edit to finish, select the mesh again and refresh the report. If it persists, reopen the last accepted draft and report the failure. A missing summary is not a successful validation.
 
-**`mesh_editor_ui_state_invariant_failed`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-panels.txt)
 
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`ui_state_reducer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state_reducer.py)
-
-**`native_compare_snapshot_unavailable`**
-
-- `native mesh editor compare summary unavailable; Python mesh state is stale`
-
-**Source**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
-
-**`native_skeleton_snapshot_unavailable`**
-
-- `native mesh editor skeleton summary unavailable; Python mesh state is stale`
-
-**Source**: [`mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
-
-**`native_uv_snapshot_unavailable`**
-
-- `native mesh editor UV summary unavailable; Python mesh state is stale`
-
-**Source**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
-
-**`native_workspace_snapshot_unavailable`**
-
-- `native mesh editor workspace summary failed; Python mesh state is stale`
-
-**Source**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
-
-**`rebuild_cancelled`**
-
-- `Rebuild report cancelled.`
-
-**Source**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
-
-**`rebuild_worker_failed`**
-
-- `Rebuild report failed.`
-
-**Source**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
-
-**`unexpected_{panel_name.value}_summary_failure`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
-
-**`validation_worker_failed`**
-
-- `Validation failed: {message}`
-
-**Source**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
-
-**`{panel_name.value}_provider_unavailable`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+Codes covered by the guidance above: `mesh_editor_ui_state_invariant_failed`, `native_compare_snapshot_unavailable`, `native_skeleton_snapshot_unavailable`, `native_uv_snapshot_unavailable`, `native_workspace_snapshot_unavailable`, `rebuild_cancelled`, `rebuild_worker_failed`, `unexpected_{panel_name.value}_summary_failure`, `validation_worker_failed`, `{panel_name.value}_provider_unavailable`
 
 </details>
 
@@ -4678,629 +2582,9 @@ These codes mean a panel cannot provide a current summary or validation result. 
 
 These codes come from the item specification and authoring rules. The named field or step identifies what to fix; errors block planning or output, while warnings describe experimental or unusual choices. Correct ranges, identifiers and required names, load the relevant item references, choose compatible records and apply staged placement or effects before rebuilding the plan. A missing reference can mean the selected template or game data changed. Do not substitute guessed raw IDs.
 
-**`authoring.invalid`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-new_item.txt)
 
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
-
-**`body_visibility.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`bonuses.levels`**
-
-- `Choose each enhancement level at most once.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`bonuses.range`**
-
-- `Bonuses require a valid BuffInfo key and signed parameter level.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`buy_price.duplicate`**
-
-- `Level {edit.level} prices item {edit.item_key} twice.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`buy_price.level`**
-
-- `Enchant level {edit.level} is negative.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`buy_price.not_in_template`**
-
-- `Level {edit.level} of {template.internal_name} has no buy price in item {edit.item_key}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`buy_price.range`**
-
-- `Prices are unsigned 32-bit; {edit.price} is not.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`desc_key.needed`**
-
-- `The template has a description; the clone needs a description key too (leave both keys unset to allocate them together).`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`desc_key.same_as_name`**
-
-- `The description key must differ from the name key.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.emitters.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.layer.invalid`**
-
-- `Invalid layer name or visibility.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.layers.limit`**
-
-- `An item supports at most 16 effect layers.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.look.color`**
-
-- `The effect look's colour is three components between 0 and 1.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.look.unproven`**
-
-- `A look edits the cloned effect's named colours, brightness, particle scale, spawn counts and lifetimes in place; which of them the game honours is unproven until the first in-game look.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.look.{name}`**
-
-- `The effect look's {name} is a factor between 0.05 and 20 (1 = as shipped).`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.offset`**
-
-- `The effect position is three metre-scale numbers within 5 of the item's origin.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.rotation`**
-
-- `The effect rotation is three Euler degrees about the item's axes (x, then y, then z), each within 180.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.scale`**
-
-- `The effect scale is a factor between 0.01 and 10.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.shape`**
-
-- ``An effect is named `<stem>.<kind>.effect`, with a shipped level, action, gimmick, system or sequencer reference.``
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.unknown`**
-
-- `No shipped effect is named {stem}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`effect.unproven`**
-
-- `The visual effect is grafted into every compatible prefab the item owns as an EffectComponent. Compatibility is checked structurally; verify the final placement and fit in game.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`enhancement.own_unproven`**
-
-- `Cloned enhancement rows are unproven in game; sharing the template's rows is the verified form.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`enhancement.shared`**
-
-- `The item enhances through the template's own transition rows, which name the template.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`glow.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`icon.generated_for_template_model`**
-
-- `A generated icon on the template's model will look like the template's icon; that is allowed, but check it is what you want.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`internal_name.empty`**
-
-- `Give the item an internal name.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`internal_name.same_as_template`**
-
-- `The clone needs its own internal name.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`internal_name.shape`**
-
-- `Internal names are ASCII letters, digits and underscores, starting with a letter, at most 64 characters.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`internal_name.taken`**
-
-- `An item named {name} already exists.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_behavior.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_definition.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_groups.ignored`**
-
-- `The listed item groups are ignored while the template's groups are selected.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_groups.unknown`**
-
-- `Unknown item group key(s): {', '.join((str(k) for k in unknown))}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_inventory.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_key.range`**
-
-- `Item keys are positive 32-bit integers.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_key.taken`**
-
-- `Item key {spec.item_key} is already used.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_property.range`**
-
-- `{name} must be an integer in 0..{maximum}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_settings.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_settings.use_model`**
-
-- `Inventory-use templates keep their source appearance; equipment model and effect authoring require an equipment template.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`item_stats.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`max_stack.range`**
-
-- `Max stack count is a positive 32-bit integer.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`model_placement_not_applied`**
-
-- `{self.model_import.label} is imported but its placement is not applied yet: step 3, Apply the placement.`
-
-**Source**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
-
-**`names.empty`**
-
-- `The {code} display name is empty; leave the language out to fall back to English.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`names.english_missing`**
-
-- `An English display name is required; other languages default to it.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`names.language_unknown`**
-
-- `{code} is not one of the shipped language tables.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.insert_unsupported`**
-
-- `Adding a stock entry is not available in this build; swap an existing entry instead.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.none`**
-
-- `No shop placement: the item will exist but nothing in the game hands it out.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.old_item_missing`**
-
-- `Choose which stock entry the new item replaces.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.old_item_not_in_store`**
-
-- `{store} does not stock {placement.old_item_name}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.price`**
-
-- `A placement price is a non-negative 32-bit integer.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.price_ignored`**
-
-- `StoreInfo entries carry no price of their own; the shop prices the item from its buy-price list, so this price is not written.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.price_missing`**
-
-- `No shop price is set. Add one before placing the item in a shop.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.stock_count`**
-
-- `A stock count is 1 or more (0xFFFFFFFF for unlimited).`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.store_missing`**
-
-- `Choose a store.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.store_unknown`**
-
-- `There is no store named {store}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`placement.swap_not_for_dmm`**
-
-- `DMM can only add stock lines, so a Swap placement cannot be sent to DMM or written as a DMM mod folder. Choose Add to shop for an item that goes to DMM.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`price.duplicate`**
-
-- `Item {edit.item_key} is priced twice.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`price.not_in_template`**
-
-- `{template.internal_name} has no price in item {edit.item_key}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`price.range`**
-
-- `Prices are unsigned 32-bit; {edit.price} is not.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`recipes.inputs`**
-
-- `Recipe inputs need a supported item or group and a positive quantity.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`recipes.keys`**
-
-- `Choose each valid source recipe once.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`recipes.outputs`**
-
-- `Recipe outputs require valid quantities and enhancement levels.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`rewards.route`**
-
-- `Choose a supported reward consumer, entry and quantity range.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`shader_controls.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`slots.capacity`**
-
-- `The selected perks need more slots. Increase capacity or explicitly remove perks.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py), [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`slots.experimental`**
-
-- `More than five slots is experimental.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`slots.no_stat_block`**
-
-- `The template's socket boundary has not been decoded.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`slots.range`**
-
-- `Each slot needs an item key and positive unlock amount; values must fit u32.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`slots.too_many`**
-
-- `At most eight socket slots fit the supported row.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`slots.unknown_material`**
-
-- `A socket unlock material is missing from the active item table.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`sockets.no_stat_block`**
-
-- `{template.internal_name}'s stat block did not decode, so its socket items cannot be replaced.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`sockets.not_gear`**
-
-- `Not Abyss Gear socket items (nothing shipped embeds them): {', '.join((str(k) for k in odd))}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`sockets.range`**
-
-- `Socket items are positive 32-bit item keys.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`sockets.too_many`**
-
-- `At most {MAX_SOCKET_ITEMS} socket items fit the row.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`sockets.unknown_item`**
-
-- `Not item keys: {', '.join((str(k) for k in unknown))}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`sockets.unproven`**
-
-- `No shipped item carries more than {MAX_SHIPPED_SOCKET_ITEMS} socket items; more is unproven in game.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stat.duplicate`**
-
-- `Level {edit.level} sets stat {edit.status_key} twice.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stat.level`**
-
-- `Enchant level {edit.level} is negative.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stat.not_in_template`**
-
-- `Level {edit.level} of {template.internal_name} has no {edit.status_key} entry; adding stats needs the stat-block rebuild, which this build does not have.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stat.range`**
-
-- `Stat values are signed 32-bit; {edit.value} is not.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stat.unknown_status`**
-
-- `{edit.status_key} is not a StatusInfo key.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stem.same_as_template`**
-
-- `The new model family needs its own stem.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stem.shape`**
-
-- `Model stems are lowercase letters, digits and underscores, at most 64 characters, no path separators.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stem.taken`**
-
-- `Stem {stem} cannot be used: {reason}.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`stem.unused`**
-
-- `A stem was given but the item keeps the template's model and icon, so it is not used.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`surface_settings.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`template.mismatch`**
-
-- `The snapshot describes a different template than the spec names.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`template.missing`**
-
-- `Choose a template item.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`template.no_owned_stems`**
-
-- `{template.internal_name} owns no prefab stems to clone (all of its parts are borrowed).`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`template.no_stat_block`**
-
-- `{template.internal_name}'s stat block did not decode; stats and prices cannot be edited on this template.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`template.not_equipment`**
-
-- `{template.internal_name} has no equip type; only equipment can be cloned into a new item.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`template.placement`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`template.unknown`**
-
-- `Item {template.key} is not in the table.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`translucency.invalid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`variant.dye`**
-
-- `Dye assignments need exact names and three supported slot indices.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`variant.glow`**
-
-- `Variant glow needs three color components and a supported intensity.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`variant.material`**
-
-- `Choose a supported variant material route.`
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`variant.placement`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`variant.translucency`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
-
-**`variant_placement_not_applied`**
-
-- `Apply the imported placement for {state.appearance.model_path} in step 3.`
-
-**Source**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
-
-**`{field_name}.shape`**
-
-- `Localisation keys are short ASCII identifiers.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`{field_name}.taken`**
-
-- `Localisation key {value} already exists.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
-
-**`{field_name}.unconventional`**
-
-- `The game derives this key from the item key; a different key is carried in the row but the name stays blank in game. Leave it unset to allocate the derived one.`
-
-**Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
+Codes covered by the guidance above: `authoring.invalid`, `body_visibility.invalid`, `bonuses.levels`, `bonuses.range`, `buy_price.duplicate`, `buy_price.level`, `buy_price.not_in_template`, `buy_price.range`, `desc_key.needed`, `desc_key.same_as_name`, `effect.emitters.invalid`, `effect.layer.invalid`, `effect.layers.limit`, `effect.look.color`, `effect.look.unproven`, `effect.look.{name}`, `effect.offset`, `effect.rotation`, `effect.scale`, `effect.shape`, `effect.unknown`, `effect.unproven`, `enhancement.own_unproven`, `enhancement.shared`, `glow.invalid`, `icon.generated_for_template_model`, `internal_name.empty`, `internal_name.same_as_template`, `internal_name.shape`, `internal_name.taken`, `item_behavior.invalid`, `item_definition.invalid`, `item_groups.ignored`, `item_groups.unknown`, `item_inventory.invalid`, `item_key.range`, `item_key.taken`, `item_property.range`, `item_settings.invalid`, `item_settings.use_model`, `item_stats.invalid`, `max_stack.range`, `model_placement_not_applied`, `names.empty`, `names.english_missing`, `names.language_unknown`, `placement.insert_unsupported`, `placement.none`, `placement.old_item_missing`, `placement.old_item_not_in_store`, `placement.price`, `placement.price_ignored`, `placement.price_missing`, `placement.stock_count`, `placement.store_missing`, `placement.store_unknown`, `placement.swap_not_for_dmm`, `price.duplicate`, `price.not_in_template`, `price.range`, `recipes.inputs`, `recipes.keys`, `recipes.outputs`, `rewards.route`, `shader_controls.invalid`, `slots.capacity`, `slots.experimental`, `slots.no_stat_block`, `slots.range`, `slots.too_many`, `slots.unknown_material`, `sockets.no_stat_block`, `sockets.not_gear`, `sockets.range`, `sockets.too_many`, `sockets.unknown_item`, `sockets.unproven`, `stat.duplicate`, `stat.level`, `stat.not_in_template`, `stat.range`, `stat.unknown_status`, `stem.same_as_template`, `stem.shape`, `stem.taken`, `stem.unused`, `surface_settings.invalid`, `template.mismatch`, `template.missing`, `template.no_owned_stems`, `template.no_stat_block`, `template.not_equipment`, `template.placement`, `template.unknown`, `translucency.invalid`, `variant.dye`, `variant.glow`, `variant.material`, `variant.placement`, `variant.translucency`, `variant_placement_not_applied`, `{field_name}.shape`, `{field_name}.taken`, `{field_name}.unconventional`
 
 </details>
 
@@ -5311,137 +2595,9 @@ These codes come from the item specification and authoring rules. The named fiel
 
 These findings check the DDS header, format, dimensions, mipmaps and payload before texture use or export. Fatal findings refuse unsafe data. Re-export from the original texture with a supported format and complete mip chain; check truncated files and free disk space. Preserve technical maps. Informational findings such as a valid payload or a required PATHC registration describe the format and are not corruption reports.
 
-**`bad_dimensions`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-dds.txt)
 
-- `DDS dimensions are invalid: {width}x{height}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`bad_header_size`**
-
-- `DDS header size is {header_size}, expected 124.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`bad_magic`**
-
-- `DDS magic is missing.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`bad_pixel_format_size`**
-
-- `DDS pixel format size is {pf_size}, expected 32.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`depth_zero`**
-
-- `DDS depth field is 0; preserve the target template/PATHC context for Crimson replacements.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`dx10_header_too_short`**
-
-- `DDS declares a DX10 header, but the 20-byte DX10 payload is missing.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`effective_last4`**
-
-- `Effective Crimson last4 class is 0x{effective_last4}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`header_too_short`**
-
-- `DDS header is too short: {len(blob)} bytes.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`last4_mismatch`**
-
-- `DDS header last4 is 0x{crimson_last4_header}; expected 0x{effective_last4} for this path/format.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`mip_count_zero`**
-
-- `DDS mip count field is 0; treating it as 1.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`missing_mips`**
-
-- `DDS mip chain has {mip_count} level(s); {expected_mips} would be a full chain for {width}x{height}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`non_power_of_two_dims`**
-
-- `DDS dimensions are not powers of two: {width}x{height}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`overlay_patched`**
-
-- `DDS header last4 already matches 0x{effective_last4}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`payload_size_valid`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`payload_truncated`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`requires_pathc`**
-
-- `DDS format {dds_format or dxgi_format} uses DX10 metadata and should be registered through PATHC/manifest metadata.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`unknown_alpha_layout`**
-
-- `DDS uses an unsupported alpha-only layout: bits={rgb_bit_count}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`unknown_dxgi_format`**
-
-- `DDS uses an unknown DXGI format id: {dxgi_format}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`unknown_fourcc`**
-
-- `DDS uses an unknown legacy FOURCC: {pretty_fourcc}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`unknown_luminance_layout`**
-
-- `DDS uses an unsupported luminance layout: bits={rgb_bit_count}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`unknown_pixel_format_flags`**
-
-- `DDS uses unsupported pixel format flags: 0x{pf_flags}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
-
-**`unknown_rgb_layout`**
-
-- `DDS uses an unsupported RGB layout: bits={rgb_bit_count}.`
-
-**Source**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
+Codes covered by the guidance above: `bad_dimensions`, `bad_header_size`, `bad_magic`, `bad_pixel_format_size`, `depth_zero`, `dx10_header_too_short`, `effective_last4`, `header_too_short`, `last4_mismatch`, `mip_count_zero`, `missing_mips`, `non_power_of_two_dims`, `overlay_patched`, `payload_size_valid`, `payload_truncated`, `requires_pathc`, `unknown_alpha_layout`, `unknown_dxgi_format`, `unknown_fourcc`, `unknown_luminance_layout`, `unknown_pixel_format_flags`, `unknown_rgb_layout`
 
 </details>
 
@@ -5452,287 +2608,9 @@ These findings check the DDS header, format, dimensions, mipmaps and payload bef
 
 These diagnostics come from imported-material inspection, preview synthesis and package material checks. Missing files, wrong texture roles, unsupported shader features or changed sidecars can cause them. Reconnect the correct source textures and inspect alpha, colour space, normal maps and packed channels. Informational synthesis or fallback messages describe preview decisions, not proof of a broken game mod. Review the affected material and exported dependencies; do not treat a successful preview as game compatibility.
 
-**`base_texture_used_as_emissive`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-materials.txt)
 
-- `Same DDS is bound to both base/color and emissive parameters; source emissive authority is ambiguous.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`compiler_failed`**
-
-- `{type(exc).__name__}: {exc}`
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`compiler_fallback`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`compiler_manifest_invalid`**
-
-- `canonical material compiler exceeded the generated-channel limit`
-- `canonical material compiler returned an invalid generated-channel list`
-- `canonical material compiler returned an invalid submesh list`
-- `canonical material compiler returned an invalid submesh row`
-- `canonical material compiler returned invalid channel metadata`
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`compiler_owner_conservation_failed`**
-
-- `generated PAC channels were rejected because their exact material owner was not conserved`
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`generated_base_luminance_capped`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`generated_channel_encode_failed`**
-
-- `{encode_channel}: {type(exc).__name__}: {exc}`
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`generated_channel_missing`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`generated_channel_outside_owned_root`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`inspection_failed`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`material_synthesis_budget_exceeded`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`material_synthesis_fallback`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
-
-**`missing_payload`**
-
-- `DDS payload bytes and source file are unavailable.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`multi_role_texture_binding`**
-
-- `DDS has multiple material binding roles; verify routing is intentional.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`neutral_metal_base_synthesized`**
-
-- `weapon/armor metal had no reliable full base albedo; neutral base seeded from vertex/material/category hints`
-
-**Source**: [`native_preview_material_contract.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_material_contract.py)
-
-**`no_reliable_full_base_albedo`**
-
-- `Crimson texturelayer diffuse inputs were retained as masked layer contribution, not whole-surface albedo`
-
-**Source**: [`native_preview_material_contract.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_material_contract.py)
-
-**`normal_format_not_bc5`**
-
-- `Normal texture is not BC5; verify tangent-space XY packing and normal Y policy.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`normal_srgb_format`**
-
-- `Normal texture uses an sRGB format; normals should be linear.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`normal_y_policy`**
-
-- `Normal Y policy is recorded for preview/export review.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`normal_y_policy_unconfirmed`**
-
-- `Normal source filename did not declare green_up/directx; verify Y was not flipped incorrectly.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_alpha_from_texture_channel`**
-
-- `Source packed material texture alpha channel carries technical data, not visible opacity.`
-- `Source texture alpha channel carries visible opacity evidence.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_alpha_intent_without_opacity_evidence`**
-
-- `Material name/class implies glass or translucent response, but no alpha/opacity source channel was found.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_alpha_without_opacity_texture`**
-
-- `Source material declares alpha but no opacity/alpha texture slot is present.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_base_texture_bound_as_emissive`**
-
-- `Texture name/path looks like a base color texture but is routed through an emissive slot.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_base_texture_bound_as_normal`**
-
-- `Texture name/path looks like a base color texture but is routed through a normal slot.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_emissive_scalar_no_texture`**
-
-- `Source material has emissive scalar/color data but no emissive texture.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_legacy_fixed_function_workflow`**
-
-- `Source material uses legacy fixed-function/scalar channels rather than glTF PBR workflow.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_material_response_texture_bound_as_base`**
-
-- `Texture name/path looks like packed material response data but is routed through a base color slot.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_missing_base_color`**
-
-- `Source material has no base-color texture in the package preview model.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_missing_emissive`**
-
-- `Source material has no emissive texture or scalar hint.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_missing_metalness`**
-
-- `Source material has no metalness texture or scalar hint; preview/export must use defaults or target response.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_missing_roughness`**
-
-- `Source material has no roughness texture or scalar hint; preview/export must use defaults or target response.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_missing_roughness_metalness`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_missing_{channel}`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_packed_a_channel_technical`**
-
-- `Source packed material texture alpha channel carries technical data, not visible opacity.`
-- `Source texture alpha channel carries visible opacity evidence.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_spec_gloss_derived_material_channels`**
-
-- `Specular/glossiness source channels will derive roughness/metalness for Crimson material masks.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_spec_gloss_texture_as_base_color`**
-
-- `Specular/gloss texture appears to be used as base color; verify source workflow routing.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_spec_gloss_texture_bound_as_base`**
-
-- `Texture name/path looks like specular-glossiness data but is routed through a base color slot.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
-
-**`source_vertex_alpha_opacity`**
-
-- `Source material has vertex alpha opacity data.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`source_vertex_color_present`**
-
-- `Source material has vertex color data that can tint or replace base color.`
-
-**Source**: [`external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py), [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`technical_slot_srgb_format`**
-
-- `Technical/material slot uses sRGB format; packed scalar channels should be linear.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`texture_bound_to_visible_and_technical_roles`**
-
-- `Same DDS is bound to visible color/emissive and technical material roles.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`texturelayer_kept_masked`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`native_preview_material_contract.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_material_contract.py)
-
-**`uncompressed_channel_order`**
-
-- `Uncompressed DDS channel order detected: {channel_order.upper()}. Verify RGBA/BGRA expectations.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`visible_color_linear_format_review`**
-
-- `Visible color DDS is not marked sRGB; verify intended color space.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
-
-**`visible_color_technical_format`**
-
-- `Visible color slot uses a scalar/vector technical DDS format.`
-
-**Source**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
+Codes covered by the guidance above: `base_texture_used_as_emissive`, `compiler_failed`, `compiler_fallback`, `compiler_manifest_invalid`, `compiler_owner_conservation_failed`, `generated_base_luminance_capped`, `generated_channel_encode_failed`, `generated_channel_missing`, `generated_channel_outside_owned_root`, `inspection_failed`, `material_synthesis_budget_exceeded`, `material_synthesis_fallback`, `missing_payload`, `multi_role_texture_binding`, `neutral_metal_base_synthesized`, `no_reliable_full_base_albedo`, `normal_format_not_bc5`, `normal_srgb_format`, `normal_y_policy`, `normal_y_policy_unconfirmed`, `source_alpha_from_texture_channel`, `source_alpha_intent_without_opacity_evidence`, `source_alpha_without_opacity_texture`, `source_base_texture_bound_as_emissive`, `source_base_texture_bound_as_normal`, `source_emissive_scalar_no_texture`, `source_legacy_fixed_function_workflow`, `source_material_response_texture_bound_as_base`, `source_missing_base_color`, `source_missing_emissive`, `source_missing_metalness`, `source_missing_roughness`, `source_missing_roughness_metalness`, `source_missing_{channel}`, `source_packed_a_channel_technical`, `source_spec_gloss_derived_material_channels`, `source_spec_gloss_texture_as_base_color`, `source_spec_gloss_texture_bound_as_base`, `source_vertex_alpha_opacity`, `source_vertex_color_present`, `technical_slot_srgb_format`, `texture_bound_to_visible_and_technical_roles`, `texturelayer_kept_masked`, `uncompressed_channel_order`, `visible_color_linear_format_review`, `visible_color_technical_format`
 
 </details>
 
@@ -5743,167 +2621,9 @@ These diagnostics come from imported-material inspection, preview synthesis and 
 
 These are isolation and evidence diagnostics for experimental independent items. They describe shared files, dependencies or changed and incomplete session evidence; they do not establish save safety. Restore a consistent package selection and matching receipt, keep verified backups and use the documented recovery flow. Do not edit a receipt to conceal a mismatch or remove an item from a save based only on an informational code.
 
-**`:bindings`**
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-independent.txt)
 
-- `Retained provider bindings have not changed.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`:environment`**
-
-- `Executable, recorded runtime files, compiler and physical underlay remain the same.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`:other-packages`**
-
-- `Other selected package content and bindings remain the same.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`:provider`**
-
-- `Provider presence follows the intended experiment stage.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`:restored-context`**
-
-- `Restored package content, bindings, source contracts and prepared output match the baseline.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`:same-absent-context`**
-
-- `The prepared absent-provider context stayed the same.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`:selected-files`**
-
-- `Every explicitly selected save file exists in this copy.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`absent-load-input`**
-
-- `The absent-provider load starts with the original selected save bytes.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`absent-load-no-save`**
-
-- `The selected save bytes did not change during the reported load-only case.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`added-proposed-provider`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
-
-**`baseline-provider`**
-
-- `The baseline selects the provider virtually.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`borrowed-contribution-resources`**
-
-- `Decoded contribution references still reach borrowed source resources.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`changed-proposed-context`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
-
-**`changed-proposed-provider`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
-
-**`existing-content-edits`**
-
-- `The package intentionally owns assignments to existing game content.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`missing-proposed-provider`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
-
-**`new-absent-save`**
-
-- `The reported absent-provider save has different selected bytes; this alone does not prove a game write.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`no-new-item`**
-
-- `The package does not define a new inventory item.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`package-dependency`**
-
-- `The contribution depends on other packages with exact installation pins.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`restore-new-save-input`**
-
-- `The restored-provider load starts with the newly written copy, not the original recovery save.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`restore-save-attempt-input`**
-
-- `The restored-provider case retains the attempted-save bytes. A failed or unknown attempt does not establish a committed save.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`restored-load-no-save`**
-
-- `The selected save bytes stayed unchanged during the restored-provider load-only case. Different bytes, including possible autosaves, leave this sequence inconsistent and unverified.`
-
-**Source**: [`virtual_save_evidence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_save_evidence.py)
-
-**`shared-file-composition`**
-
-- `This backend composes shared game files. Native independent registration and resource discovery are not proven.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`shared-integration`**
-
-- `Acquisition changes add membership to existing shop or item-group records.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`unknown-proposed-context`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`virtual_session_receipt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/virtual_session_receipt.py)
-
-**`unverified-resource-assessment`**
-
-- `No final resource ownership assessment was captured.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
-
-**`unverified-resource-boundaries`**
-
-- `The resource graph lists unverified boundaries or a partial edge inventory.`
-
-**Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
+Codes covered by the guidance above: `:bindings`, `:environment`, `:other-packages`, `:provider`, `:restored-context`, `:same-absent-context`, `:selected-files`, `absent-load-input`, `absent-load-no-save`, `added-proposed-provider`, `baseline-provider`, `borrowed-contribution-resources`, `changed-proposed-context`, `changed-proposed-provider`, `existing-content-edits`, `missing-proposed-provider`, `new-absent-save`, `no-new-item`, `package-dependency`, `restore-new-save-input`, `restore-save-attempt-input`, `restored-load-no-save`, `shared-file-composition`, `shared-integration`, `unknown-proposed-context`, `unverified-resource-assessment`, `unverified-resource-boundaries`
 
 </details>
 
@@ -5914,259 +2634,13 @@ These are isolation and evidence diagnostics for experimental independent items.
 
 These identifiers come from capture and comparison tools. Some report successful actions; others mean a window, screenshot or visual comparison is unavailable or differs from its reference. Check the target window, focus, capture permissions and matching reference conditions. Colour and brightness differences are review hints, not automatic fixes or proof of game accuracy. Preserve the original image and diagnostic detail.
 
-**`capture_blocked`**
-
-- `Start/load the game, then rerun capture or pass --launch-game when launch is intended.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`client_to_screen_failed`**
-
-- `Could not map game client point to screen.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`comparison_unavailable`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`focus_failed`**
-
-- `Game window did not have focus after prompt interaction.`
-- `Game window did not have focus; skipped key {key_label}.`
-- `Game window did not have focus; skipped window capture.`
-- `Game window did not have focus; skipped {button_key} mouse click.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`game_exe_missing`**
-
-- `Crimson Desert executable is missing: {exe}`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`game_launch_failed`**
-
-- `Could not launch Crimson Desert: {exc}`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`game_launch_requested`**
-
-- `Launched Crimson Desert process.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`game_window_not_found`**
-
-- `No running Crimson Desert game window was found.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`increase_masked_detail_contrast`**
-
-- `Preview has weaker masked detail contrast than the reference; increase masked detail contrast before brightness hacks.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`increase_masked_gold_strength`**
-
-- `Reference contains gold that preview under-represents; raise masked gold strength or mask contrast.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`increase_masked_green_strength`**
-
-- `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`increase_masked_silver_strength`**
-
-- `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`increase_preview_luma_or_source_brightness`**
-
-- `Preview is darker than the reference; raise source brightness slightly or lift the neutral metal base/tone response.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`increase_red_gem_or_emissive_strength`**
-
-- `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`increase_tint_or_mask_saturation`**
-
-- `Preview is less saturated than the reference; increase tint strength or masked green/gold/silver layer visibility.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`key_send_failed`**
-
-- `Could not send key {key_label} to game window.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`key_sent`**
-
-- `Sent key {key_label} to game window.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`lower_roughness_or_raise_reflection`**
-
-- `Preview lacks highlights; lower roughness or raise specular/environment reflection.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`missing_masked_details`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`mouse_click_sent`**
-
-- `Sent {button_key} mouse click to game window.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`mouse_move_failed`**
-
-- `Could not move cursor inside game window.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`raise_roughness_or_reduce_reflection`**
-
-- `Preview has too many highlights; raise roughness or reduce specular/environment reflection.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`reduce_blue_gem_or_check_channel_swizzle`**
-
-- `Preview has more blue than the reference; check gem base/emissive color and possible red/blue channel swizzle.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`reduce_preview_luma_or_source_brightness`**
-
-- `Preview is brighter than the reference; lower source brightness or compress the metal base tone response.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`reduce_tint_or_mask_saturation`**
-
-- `Preview is more saturated than the reference; reduce tint strength or masked layer saturation.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
+[Messages and source files for these codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/codes-capture.txt)
 
 **`source_missing`**
 
-- [Missing files or resources](#errors-recovery-missing)
-- `Source mod directory is missing: {source}`
+A source file or directory no longer exists. Check the configured path and rescan.
 
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`too_bright`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`too_dark`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`too_dull`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`too_glossy`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`too_matte`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`too_saturated`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`unexpected_blue`**
-
-- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
-
-**Source**: [`preview_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/preview_comparison.py)
-
-**`unexpected_mod_name`**
-
-- `Refusing to sync anything except TestRunSword.`
-
-**Source**: [`test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-**`unsupported_mouse_button`**
-
-- `Unsupported mouse button: {button}`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`unsupported_platform`**
-
-- `In-game window capture is only available on Windows.`
-- `Key send is only available on Windows.`
-- `Mouse input is only available on Windows.`
-- `Window capture is only available on Windows.`
-- `Window interaction is only available on Windows.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`window_capture_failed`**
-
-- `Could not capture game window: {exc}`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`window_captured`**
-
-- `Captured game client area.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`window_interacted_for_keyboard_prompts`**
-
-- `Focused game window and clicked inside client area.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`window_rect_empty`**
-
-- `Game client bounds were empty.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-**`window_rect_failed`**
-
-- `Could not read game client bounds.`
-
-**Source**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+Codes covered by the guidance above: `capture_blocked`, `client_to_screen_failed`, `comparison_unavailable`, `focus_failed`, `game_exe_missing`, `game_launch_failed`, `game_launch_requested`, `game_window_not_found`, `increase_masked_detail_contrast`, `increase_masked_gold_strength`, `increase_masked_green_strength`, `increase_masked_silver_strength`, `increase_preview_luma_or_source_brightness`, `increase_red_gem_or_emissive_strength`, `increase_tint_or_mask_saturation`, `key_send_failed`, `key_sent`, `lower_roughness_or_raise_reflection`, `missing_masked_details`, `mouse_click_sent`, `mouse_move_failed`, `raise_roughness_or_reduce_reflection`, `reduce_blue_gem_or_check_channel_swizzle`, `reduce_preview_luma_or_source_brightness`, `reduce_tint_or_mask_saturation`, `too_bright`, `too_dark`, `too_dull`, `too_glossy`, `too_matte`, `too_saturated`, `unexpected_blue`, `unexpected_mod_name`, `unsupported_mouse_button`, `unsupported_platform`, `window_capture_failed`, `window_captured`, `window_interacted_for_keyboard_prompts`, `window_rect_empty`, `window_rect_failed`
 
 </details>
 
@@ -6519,4 +2993,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.2` · `611e4beabf02`
+CDMW `0.12.0-alpha.3` · `97d7949f34a0`

@@ -1,0 +1,1100 @@
+原生輔助程式與功能工具識別碼
+
+<a id="errors-native_tools"></a>
+
+### 原生輔助程式與功能工具識別碼
+
+這些識別碼來自原生輔助程式、紋理工作和功能工具驗證。列舉名稱或數值原生狀態用於識別回報元件，並非Windows錯誤編號。請閱讀相關訊息及對應的訊息索引，了解原因與處理方式。報告缺失或發佈失敗時，應先檢查輔助程式輸出和最終目標，再重試。
+
+**`ArchiveError::Cancelled`**
+
+- 作業已取消，或其所屬視窗／物件已關閉。取消不代表輸入損毀。請保留最後接受的工作成果，並在再次嘗試前檢查輸出或復原報告。
+- `operation cancelled`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::CountOverflow`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `archive table count is not representable`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::DecodedSize`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `decoded entry size mismatch: expected {expected}, actual {actual}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::EmptyPath`**
+
+- 作業沒有可用的輸入、選取項目、相符結果或待處理變更。請檢查篩選條件與路徑，載入所需資料並選取目標內容。輸出為空並不能證明匯出或安裝成功。
+- `virtual path is empty for entry {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::EntryTooLarge`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `archive entry exceeds configured limit ({actual} > {limit} bytes)`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::IndexTooLarge`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `archive index exceeds configured limit ({actual} > {limit} bytes)`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidArchiveRoot`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `invalid archive root: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidPathOffset`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `invalid virtual path record at offset {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::InvalidPayloadIndex`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `payload index {payload_index} is outside the PAZ table`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Io`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `I/O error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Lz4`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `LZ4 block failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PartialDds`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `Partial DDS reconstruction failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PathCycle`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `virtual path parent cycle at offset {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PathLimit`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `virtual path exceeds configured depth or byte limit`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::PayloadRange`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `payload range is outside {path}: offset={offset}, size={size}, file={file_size}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::SourceChanged`**
+
+- 來源、選取項目、修訂或結果不再與目前作業相符。請從目前來源重新整理，並重新選取或驗證。保留已接受的工作；舊回應可能被刻意忽略，以免覆蓋較新的編輯。
+- `source file changed during read: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::SparseDds`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `Sparse DDS reconstruction failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::TooManyEntries`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `archive contains {actual} entries, exceeding configured limit {limit}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::Truncated`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `archive index is truncated while reading {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::UnsupportedCompression`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `unsupported archive compression type {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`ArchiveError::UnsupportedEncryption`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `unsupported archive encryption type {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
+
+**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
+
+**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_FORMAT_ERROR`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
+
+**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
+
+**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_IO_ERROR`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW_ARCHIVE_IO_ERROR = 2`
+
+**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_ARCHIVE_UNSUPPORTED`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `CDMW_ARCHIVE_UNSUPPORTED = 4`
+
+**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL = 5`
+
+**來源**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_FORMAT_ERROR`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW_FULL_ARCHIVE_FORMAT_ERROR = 3`
+
+**來源**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT = 1`
+
+**來源**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_IO_ERROR`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW_FULL_ARCHIVE_IO_ERROR = 2`
+
+**來源**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_FULL_ARCHIVE_UNSUPPORTED`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `CDMW_FULL_ARCHIVE_UNSUPPORTED = 4`
+
+**來源**: [`cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
+
+**`CDMW_MESH_AUTHORITY_REJECTED`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_MESH_AUTHORITY_REJECTED = 2`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL = 9`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_BUSY`**
+
+- 其他處理程序持有衝突的檔案鎖定。請結束衝突操作後重試。
+- `CDMW_MESH_INTERACTION_BUSY = 7`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INTERNAL_ERROR`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW_MESH_INTERACTION_INTERNAL_ERROR = 11`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_ARGUMENT`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_MESH_INTERACTION_INVALID_ARGUMENT = 1`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_SIZE`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_MESH_INTERACTION_INVALID_SIZE = 2`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_INVALID_STATE`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_MESH_INTERACTION_INVALID_STATE = 8`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_REJECTED`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW_MESH_INTERACTION_REJECTED = 10`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_REVISION_MISMATCH`**
+
+- 來源、選取項目、修訂或結果不再與目前作業相符。請從目前來源重新整理，並重新選取或驗證。保留已接受的工作；舊回應可能被刻意忽略，以免覆蓋較新的編輯。
+- `CDMW_MESH_INTERACTION_REVISION_MISMATCH = 6`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_SESSION_EXISTS`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW_MESH_INTERACTION_SESSION_EXISTS = 5`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND = 4`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`**
+
+- 設定、文件結構描述或通訊協定與此建置的需求不符。請使用相符的應用程式和輔助程式版本，檢查指出的設定，並以支援的格式重新開啟或匯出。修改前先保留原始設定。
+- `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION = 3`
+
+**來源**: [`mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
+
+**`EmbeddedWindowError::InvalidParentHandle`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `embedded parent HWND is invalid`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::UnexpectedWindowHandle`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `the created window is not a Win32 window`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::UnsupportedPlatform`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `embedded child windows are supported on Windows only`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EmbeddedWindowError::WindowHandleUnavailable`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `the created window has no native HWND`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
+
+**`EvidenceError::DestinationExists`**
+
+- 目標已存在，或與其他套件或作業衝突。請先檢查，再選擇獨立的輸出名稱，或使用工具明確提供的取代流程。不要為了消除警告而刪除未知檔案或合併互相覆蓋的模組。
+- `destination already exists; refusing non-atomic replacement: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::InvalidDestination`**
+
+- 作業沒有可用的輸入、選取項目、相符結果或待處理變更。請檢查篩選條件與路徑，載入所需資料並選取目標內容。輸出為空並不能證明匯出或安裝成功。
+- `destination has no usable file name: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::Io`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `I/O error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`EvidenceError::Json`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `JSON error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
+
+**`FormatError::EmptyGeometry`**
+
+- 作業沒有可用的輸入、選取項目、相符結果或待處理變更。請檢查篩選條件與路徑，載入所需資料並選取目標內容。輸出為空並不能證明匯出或安裝成功。
+- `no validated renderable geometry was found`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidHeader`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `mesh header is invalid`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidIndex`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `mesh contains an out-of-range triangle index`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidMagic`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `mesh container magic is unsupported`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::InvalidSkeleton`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `PAB skeleton hierarchy is invalid: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::NonFiniteGeometry`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `mesh contains non-finite decoded geometry`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::ParDecompression`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `compressed PAR section failed to decompress: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::ResourceLimit`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `mesh table exceeds configured resource limits`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::Truncated`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `{0} input is too small or truncated`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::UnsupportedExtension`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `unsupported mesh extension`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`FormatError::UnsupportedLayout`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `unsupported or ambiguous mesh layout: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
+
+**`HairError::Cancelled`**
+
+- 作業已取消，或其所屬視窗／物件已關閉。取消不代表輸入損毀。請保留最後接受的工作成果，並在再次嘗試前檢查輸出或復原報告。
+- `Hair preparation cancelled`
+
+**來源**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
+**`HairError::Invalid`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `Invalid hair authoring state: {0}`
+
+**來源**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
+**`InteractionError::Busy`**
+
+- 其他處理程序持有衝突的檔案鎖定。請結束衝突操作後重試。
+- `another modal operator already owns pointer input`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::InvalidShape`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `selection shape contains invalid coordinates`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::InvalidTransition`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `operator transition is invalid`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::Mesh`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `mesh operation failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::ShapeLimit`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `selection shape exceeds the retained-point limit`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`InteractionError::StaleSnapshot`**
+
+- 來源、選取項目、修訂或結果不再與目前作業相符。請從目前來源重新整理，並重新選取或驗證。保留已接受的工作；舊回應可能被刻意忽略，以免覆蓋較新的編輯。
+- `interaction snapshot is stale`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_interaction/src/lib.rs)
+
+**`LoaderError::Busy`**
+
+- 其他處理程序持有衝突的檔案鎖定。請結束衝突操作後重試。
+- `the bounded loader queue is busy`
+
+**來源**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
+
+**`LoaderError::Disconnected`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `the loader worker is no longer available`
+
+**來源**: [`loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
+
+**`MaterialSidecarError::InvalidEncoding`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `material sidecar is not valid UTF-8`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`MaterialSidecarError::ResourceLimit`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `material sidecar exceeds the {MATERIAL_SIDECAR_MAX_BYTES}-byte resource limit`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`MeshError::EmptyOperation`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `operation has no eligible elements`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::InvalidSource`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `source document contains an invalid vertex or face`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::Invariant`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `topology invariant failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::MissingLod`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `source document has no editable LOD`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::ResourceLimit`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `resource limit exceeded`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`MeshError::StaleHandle`**
+
+- 來源、選取項目、修訂或結果不再與目前作業相符。請從目前來源重新整理，並重新選取或驗證。保留已接受的工作；舊回應可能被刻意忽略，以免覆蓋較新的編輯。
+- `stale or missing element handle`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/lib.rs)
+
+**`OracleError::Cancelled`**
+
+- 作業已取消，或其所屬視窗／物件已關閉。取消不代表輸入損毀。請保留最後接受的工作成果，並在再次嘗試前檢查輸出或復原報告。
+- `export cancelled`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::CountOverflow`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `resource count is not representable`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::DestinationExists`**
+
+- 目標已存在，或與其他套件或作業衝突。請先檢查，再選擇獨立的輸出名稱，或使用工具明確提供的取代流程。不要為了消除警告而刪除未知檔案或合併互相覆蓋的模組。
+- `output already exists: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Evidence`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `evidence error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Io`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `I/O error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`OracleError::Json`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `JSON error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
+
+**`RenderError::Device`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `wgpu device request failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::GpuFault`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `GPU rendering stopped: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::InvalidOverlay`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `overlay line geometry is invalid: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::InvalidSnapshot`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `draw snapshot material ownership is invalid: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::NoAdapter`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `no Direct3D 12 adapter is available`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::ResourceLimit`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `draw snapshot exceeds GPU index limits`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::Surface`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `window surface creation failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::SurfaceFormat`**
+
+- 作業沒有可用的輸入、選取項目、相符結果或待處理變更。請檢查篩選條件與路徑，載入所需資料並選取目標內容。輸出為空並不能證明匯出或安裝成功。
+- `window surface has no supported format`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::SurfaceFrame`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `surface frame failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`RenderError::Texture`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `DDS texture upload failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
+
+**`ReplayError::Interaction`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `interaction failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`ReplayError::InvalidOrdinal`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `replay references an element ordinal that does not exist`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`ReplayError::Mesh`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `mesh operation failed: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_replay/src/lib.rs)
+
+**`SessionError::InvalidManifest`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `CDMW session manifest is invalid: {0}`
+
+**來源**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::InvalidPayload`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `CDMW session payload is invalid: {0}`
+
+**來源**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Io`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW session IO failed: {0}`
+
+**來源**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Json`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `CDMW session JSON failed: {0}`
+
+**來源**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`SessionError::Protocol`**
+
+- 設定、文件結構描述或通訊協定與此建置的需求不符。請使用相符的應用程式和輔助程式版本，檢查指出的設定，並以支援的格式重新開啟或匯出。修改前先保留原始設定。
+- `CDMW session protocol failed: {0}`
+
+**來源**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
+
+**`TextureError::InvalidDimensions`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `DDS dimensions or mip count are invalid`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::InvalidHeader`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `DDS magic or header size is invalid`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::InvalidPixelPayload`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `RGBA8 pixel payload length does not match the requested DDS dimensions`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::ResourceLimit`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+- `DDS payload exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::Truncated`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `DDS header is missing or truncated`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::TruncatedPayload`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `DDS mip payload is truncated`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::UnsupportedDecode`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `DDS format is not supported for CPU material composition`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`TextureError::UnsupportedUpload`**
+
+- 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
+- `DDS format or resource kind is not supported for direct 2D GPU upload`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
+
+**`accepted`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`access_denied`**
+
+- 作業系統拒絕存取檔案。請檢查資料夾權限及檔案保護設定。
+
+**來源**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`animation_family_mismatch`**
+
+- 寫入、驗證或發佈輸出失敗。請檢查目標、可用空間、權限及完整報告。暫存檔案不一定是已完成的輸出；重試、取代或安裝前請核實最終路徑。
+- `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`animation_out_of_scope`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{operation.operation_id} would replace {command.game_path}, which its own animation target allowlist does not name`
+- `{path} would be replaced but is not in the operation's animation target allowlist`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`atomic_publication_failed`**
+
+- 寫入、驗證或發佈輸出失敗。請檢查目標、可用空間、權限及完整報告。暫存檔案不一定是已完成的輸出；重試、取代或安裝前請核實最終路徑。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`case_left_behind`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{link.part_name} ({link.role}) stays on its old socket while {unit.primary_part} moves; the two may separate or snap`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`case_not_handled`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{unit.primary_part} moves but its {link.role} {link.part_name} was not, and no exception was confirmed`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`descriptor_file_out_of_scope`**
+
+- 寫入、驗證或發佈輸出失敗。請檢查目標、可用空間、權限及完整報告。暫存檔案不一定是已完成的輸出；重試、取代或安裝前請核實最終路徑。
+- `{path} changed but is not a descriptor file the selected operation may write`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`descriptor_out_of_scope`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `{operation.operation_id} changed {command.target}, which its own allowlist does not name ({', '.join(scope.allowed_descriptor_parts) or 'nothing'})`
+- `{part} changed but is not part of the selected operation (allowed: {', '.join(sorted(allowed_parts)) or 'none'})`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`destination_unrecorded`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `This placement operation did not record its destination socket, so the orientation zone check could not run`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`donor_risk`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`foreign_command`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{operation.operation_id} carries commands from {', '.join(sorted(stray))}`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`invalid_decode_request`**
+
+- 後端不支援所要求的操作或輸入。請使用支援的方式。
+- `unsupported output pixel type: {output_pixel_type}`
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_encode_request`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_path`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+
+**來源**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`invalid_png_input`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`invalid_report_json`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`io_error`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`large_replacement`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{len(changed.animation_paths)} animation files would be replaced`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`locked`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`missing`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+
+**來源**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`missing_input`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `PNG input does not exist: {request.input_path}`
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`missing_job_results`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `native report omitted {len(missing_jobs)} requested job(s)`
+
+**來源**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`missing_report`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`missing_report_items`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`model_mismatch`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `The selected operations belong to different characters: {', '.join(sorted(models))}`
+- `{operation.operation_id} is scoped to {operation.scope.model} but its equipment unit belongs to {unit.model}`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`native_decode_failed`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `native texture decode item failed`
+
+**來源**: [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`native_helper_missing`**
+
+- 輔助程式、程式庫或必要的執行環境缺失、遭到封鎖或來自其他建置版本。請使用完整且相符的CDMW發行套件，並檢查回報的執行檔路徑。保留輔助程式的錯誤輸出，不要從無關網站下載個別DLL。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`native_item_failed`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`nonzero_returncode`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py), [`texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
+
+**`operation_conflict`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`orientation_unreviewed`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `The aim for {', '.join(sorted(borrowed_aims))} was borrowed or authored by hand and has not been marked reviewed`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`orientation_zone_mismatch`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `{command.target} hangs on {destination} ({want_zone}) but is aimed by {child}, which belongs to the {have_zone}`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`overwrite_rejected`**
+
+- 目標已存在，或與其他套件或作業衝突。請先檢查，再選擇獨立的輸出名稱，或使用工具明確提供的取代流程。不要為了消除警告而刪除未知檔案或合併互相覆蓋的模組。
+- `output exists and overwrite=false: {request.output_path}`
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`path_too_long`**
+
+- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
+
+**來源**: [`path_io.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/path_io.cpp)
+
+**`placement_missing`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `{operation.operation_id} is a placement operation but records no route change, so nothing would move`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_blocked`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `The operation contains blocked preparation checks`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_invalid`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `The operation preparation record is invalid`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_mismatch`**
+
+- 讀取器發現非預期的檔頭、編碼、配置或不完整資料。請確認檔案類型和相符的搭配檔案，再嘗試未修改的原件，或使用支援的設定重新匯出。只有剖析錯誤並不能證明遊戲安裝已損毀。
+- `The operation payload differs from its reviewed preparation`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preparation_source_changed`**
+
+- 來源、選取項目、修訂或結果不再與目前作業相符。請從目前來源重新整理，並重新選取或驗證。保留已接受的工作；舊回應可能被刻意忽略，以免覆蓋較新的編輯。
+- `Preparation source changed; refresh and prepare the operation again: {path}`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`preview_deferred_by_environment`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+**`shared_socket_modified`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{socket_name} is used by {', '.join(users)} and was changed in place; clone it and reroute only this operation's rows`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`socket_file_out_of_scope`**
+
+- 寫入、驗證或發佈輸出失敗。請檢查目標、可用空間、權限及完整報告。暫存檔案不一定是已完成的輸出；重試、取代或安裝前請核實最終路徑。
+- `{operation.operation_id} changed {command.game_path}, which its own allowlist does not name`
+- `{path} changed but is not a socket file the selected operation may write`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`undefined_socket`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `{command.target}.{command.field_name} points at {command.text}, which no packaged file defines`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`unknown_operation`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `Operation {oid} is not in the session history, so it cannot be packaged`
+
+**來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
+**`unsafe_dds_input`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
+CDMW 0.12.0-alpha.3

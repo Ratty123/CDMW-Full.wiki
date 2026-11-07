@@ -1,0 +1,796 @@
+Validação e importação de malhas
+
+<a id="errors-mesh_validation"></a>
+
+### Validação e importação de malhas
+
+Esses resultados vêm da leitura de malhas, revisão de importação, validação de operações e verificações de exportação. Um bloqueio impede a reconstrução afetada; avisos e diferenças pedem revisão. Corrija parte, face, vértice, material ou arquivo auxiliar indicado e valide novamente. Guarde originais e identidades correspondentes. Restaure os auxiliares removidos ou use uma edição suportada em vez de forçar uma substituição incompatível. Informe também se uma entrada válida e inalterada falhar.
+
+**`BONE_DATA_CHANGED`**
+
+- `A direct topology vertex did not preserve its original bone indices or weights.`
+- `Bone indices or weights changed.`
+- `Topology output does not carry one skin row per output vertex.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`EMPTY_MESH_ASSET`**
+
+- `MeshAsset has no LODs.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`FALLBACK_SCAN_REBUILD_BLOCKED`**
+
+- `Fallback-scan mesh layouts are preview-only until explicitly overridden.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`INVALID_INDEX_RANGE`**
+
+- `Index buffer references a missing vertex.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`INVALID_VERTEX_POSITION`**
+
+- `Vertex position is NaN, infinite, or malformed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`LOD_COUNT_CHANGED`**
+
+- `LOD count changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`MATERIAL_SLOT_COUNT_CHANGED`**
+
+- `Material slot count changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`NORMAL_DATA_MISSING`**
+
+- `Original normals are not preserved.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`RAW_VERTEX_RECORDS_CHANGED`**
+
+- `A derived topology vertex must not carry a synthesized raw record.`
+- `A direct topology vertex did not preserve its original raw record.`
+- `Original raw vertex records were not preserved.`
+- `Topology output does not carry one raw vertex record entry per output vertex.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SOURCE_INDEX_COUNT_CHANGED`**
+
+- `A topology-changed submesh must retain the original source index count.`
+- `Submesh source index count changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SOURCE_INDEX_MAP_MISSING`**
+
+- `A topology-changed submesh must leave the same-count source index map empty.`
+- `Each edited index must map back to an original source index.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SOURCE_VERTEX_MAP_MISSING`**
+
+- `Each edited vertex must map back to an original source vertex.`
+- `Topology source vertex map does not match the validated vertex origins.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SOURCE_VERTEX_OFFSET_CHANGED`**
+
+- `A derived topology vertex must report no original record offset.`
+- `A direct topology vertex did not preserve its original record offset.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SUBMESH_COUNT_CHANGED`**
+
+- `Submesh count changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SUBMESH_INDEX_COUNT_CHANGED`**
+
+- `Submesh index count changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`SUBMESH_VERTEX_COUNT_CHANGED`**
+
+- `Submesh vertex count changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`TANGENT_DATA_MISSING`**
+
+- `Original tangent data is not preserved.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`UNKNOWN_FIELDS_CHANGED`**
+
+- `Unknown submesh fields were not preserved.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`UNKNOWN_SECTIONS_CHANGED`**
+
+- `Unknown binary sections were not preserved.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`UV_DATA_MISSING`**
+
+- `Original UV channel is not preserved.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`VERTEX_STRIDE_CHANGED`**
+
+- `Original vertex stride changed.`
+
+**Fonte**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`blocked_edit_operation`**
+
+- `Edit operation is blocked by default: {name}.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`bone_weight_row_mismatch`**
+
+- `Bone index and weight row lengths differ.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`bounds_mismatch`**
+
+- `Geometry extends outside stored mesh bounds; update bounds before export.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`capture_file_collected`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`capture_file_timeout`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`degenerate_face`**
+
+- `Face uses the same vertex more than once.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`disallowed_edit_operation`**
+
+- `Edit operation is not allowed by sidecar rules: {name}.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`duplicate_face`**
+
+- `Duplicate triangle found.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`empty_mesh`**
+
+- `Mesh has no parts to export.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`empty_part`**
+
+- `Mesh part has no vertices.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`existing_game_window_running`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+**`hair_output`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`mesh_service_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rebuild.py)
+
+**`import_failed`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`mesh_pipeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/mesh_pipeline.py)
+
+**`inferred_parse_confidence`**
+
+- `Parser confidence is inferred; verify the no-op round-trip before final rebuild.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_bone_index`**
+
+- `Vertex references an invalid or missing bone.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_bone_weight`**
+
+- `Vertex has an invalid bone weight.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_face`**
+
+- `Face is not a valid triangle.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_face_index`**
+
+- `Face references a missing vertex.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_operation_submesh`**
+
+- `Edit operation targets a missing submesh.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`invalid_safe_skin_weight_row`**
+
+- `Safe PAC skin-weight rows must contain one to six unique slots from the original palette and finite, nonnegative normalized weights.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_vertex_position`**
+
+- `Vertex position is missing or non-finite.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`large_scale_bounds`**
+
+- `Mesh bounds are very large; verify scale before export.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`lod_count_changed`**
+
+- `LOD count changed; LOD replacement is blocked by default.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`lod_identity_changed`**
+
+- `LOD identity metadata was not preserved.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`lod_submesh_count_changed`**
+
+- `LOD submesh count changed; topology replacement is blocked by default.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`material_slot_changed`**
+
+- `Material slot changes are blocked by default; preserve the original material unless an explicit safe material operation exists.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`material_slot_count_changed`**
+
+- `Material slot count changed; material replacement is blocked by default.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`material_slot_count_mismatch`**
+
+- `Edited part count differs from original material slot count.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`mesh_edit_dotnet_save_failed`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`tab_dotnet_launch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_launch.py)
+
+**`missing-sidecars`**
+
+- `Material sidecars were not resolved. Import can continue, but texture bindings may be incomplete.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`missing-uvs`**
+
+- `Missing UVs can make textures invisible or incorrect in-game.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`missing_edit_operation`**
+
+- `Edit operation is missing.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`missing_edit_operations`**
+
+- `Imported OBJ sidecar rebuild requires explicit Mesh Editor v2 edit operations.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`missing_material_slot`**
+
+- `Mesh part has no material slot.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`missing_normals`**
+
+- `Normal count does not match vertex count.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`missing_referenced_texture`**
+
+- `Referenced texture is not available: {texture}.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`missing_skeleton_metadata`**
+
+- `Skinned mesh export needs linked skeleton metadata before export.{detail}`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`missing_tangents`**
+
+- `Tangents/bitangents are missing; generate them before final export if the target shader needs them.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`missing_texture_reference`**
+
+- `Mesh part has no referenced texture.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`no_op_roundtrip_not_passed`**
+
+- `No-op round-trip status is {status}; rebuild is blocked.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`no_op_roundtrip_tolerant_differences`**
+
+- `No-op round-trip passed with documented non-identical bytes.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`no_op_roundtrip_unexpected_differences`**
+
+- `No-op round-trip has unexpected byte differences.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`operation_source_map_invalid`**
+
+- `Same-count edit operation source vertex map contains invalid entries.`
+- `Topology edit operation source vertex map contains invalid entries.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`operation_source_map_missing`**
+
+- `Safe edit operation requires a source vertex map for every edited vertex.`
+- `Topology edit operation requires one source vertex map entry per output vertex.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`operation_vertex_count_mismatch`**
+
+- `Edit operation expected {operation.vertex_count} vertices but {target_description}.`
+- `Topology edit operation expected {operation.vertex_count} vertices but submesh has {actual}.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`original-sidecar-baseline-missing`**
+
+- `The tool could not recover the original archive sidecar bindings for one or more selected targets, so binding-level compatibility checks are incomplete.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`paired-pamlod-restored`**
+
+- `Paired PAMLOD rebuild is prepared for {paired_lod_path}.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`part_has_no_faces`**
+
+- `Mesh part has no faces and will not render.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`pasted_copy_not_exact`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`mesh_pac_paste_fold.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_paste_fold.py)
+
+**`pose_completed`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`pose_failed`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`pose_skipped`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`pose_unknown`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`preserved_unnormalized_bone_weights`**
+
+- `Bone weights are not normalized, but they match the original asset and will be preserved.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`renderdoc_capture_launch_requested`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`replacement_mapping`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
+
+**`replacement_vertex_limit`**
+
+- `{submesh.name or part.part_id} has {count} vertices; a PAC/PAM draw section holds at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}. Decimate it, or split it into parts imported over separate target parts.`
+
+**Fonte**: [`mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
+
+**`replacement_writer`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`mesh_service_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rebuild.py)
+
+**`selected-sidecar-no-bindings`**
+
+- `The selected material sidecar file(s) were loaded, but no supported material/texture bindings were detected. Import can continue, but compatibility checks are limited.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`shutdown_failed`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+**`shutdown_requested`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+**`shutdown_skipped`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
+
+**`sidecar-binding-targets-changed`**
+
+- `{len(changed)} sidecar binding locator(s) now point to different texture target(s). This can change how the model shades or make parts render incorrectly.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`sidecar-bindings-added`**
+
+- `{len(added)} extra sidecar binding locator(s) were added compared with the original archive sidecar. This is allowed, but it should be reviewed if the model is expected to remain game-compatible.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`sidecar-bindings-missing`**
+
+- `{len(missing)} original sidecar binding locator(s) are missing from the selected local sidecar set. Missing bindings can leave textures, masks, or support maps unassigned.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`sidecar_material_name_changed`**
+
+- `OBJ sidecar material changed for submesh {submesh_index}: expected {expected_material}, got {actual_material}.`
+
+**Fonte**: [`mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
+
+**`sidecar_texture_path_changed`**
+
+- `OBJ sidecar texture changed for submesh {submesh_index}: expected {expected_texture}, got {actual_texture}.`
+
+**Fonte**: [`mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
+
+**`sidecar_warning`**
+
+- `Sidecar import warning.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_layout_unproven`**
+
+- `Safe skin-weight replacement requires the proven 40-byte pac_slot_u10x6 layout.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_operation_requires_exact_pac`**
+
+- `Bone indices and weights must match the original asset unless an explicit safe skinning operation exists.`
+- `Safe skin-weight replacement is available only for exact PAC LOD 0 output.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_palette_changed`**
+
+- `Safe PAC skin-weight replacement requires the original submesh palette metadata.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_protected_influences_present`**
+
+- `This PAC uses protected extra influence lanes, so its skin weights cannot be edited safely.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_source_map_changed`**
+
+- `Safe PAC skin-weight replacement requires the original one-to-one LOD 0 source map.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_source_offsets_changed`**
+
+- `Safe PAC skin-weight replacement requires every original vertex-record offset.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skin_weight_topology_changed`**
+
+- `Safe PAC skin-weight replacement requires unchanged vertex and face topology.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skinning_count_mismatch`**
+
+- `An explicit skin-weight edit must retain complete bone index/weight rows.`
+- `Bone index/weight rows must match vertex count.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`skinning_data_changed`**
+
+- `Bone indices and weights must match the original asset unless an explicit safe skinning operation exists.`
+- `Safe skin-weight replacement is available only for exact PAC LOD 0 output.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`source_index_count_changed`**
+
+- `Source index count was not preserved.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`source_vertex_map_invalid`**
+
+- `Changed geometry source vertex map contains invalid entries.`
+- `Changed geometry source vertex map disagrees with the validated topology origins.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`source_vertex_map_missing`**
+
+- `Changed geometry requires a source vertex map for every edited vertex.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`source_vertex_offsets_changed`**
+
+- `Source vertex offsets were not preserved.`
+- `Topology source vertex offsets disagree with the validated vertex origins.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`submesh-count-drift`**
+
+- `Static replacement changed the parsed output submesh count after mapped or empty draw sections were rebuilt. This is expected when replacing a mesh with a different part layout; review the static mapping summary if parts are missing.`
+- `Submesh count changed compared with the original mesh. This can break bindings or make parts invisible.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`submesh_index_count_changed`**
+
+- `Submesh index count changed; topology replacement is blocked by default.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`submesh_vertex_count_changed`**
+
+- `Submesh vertex count changed; topology replacement is blocked by default.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`supplemental-targets-restored`**
+
+- `Recovered {len(mapped)} selected supplemental target path(s).`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`tangent_count_mismatch`**
+
+- `Tangent count does not match vertex count.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`texture_reference_changed`**
+
+- `Texture reference changes are blocked by default; preserve the original texture unless an explicit safe material operation exists.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`too_many_bone_influences`**
+
+- `Vertex has more than {influence_limit} bone influences.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`topology_operation_contract_unsupported`**
+
+- `Topology edit operation names an unsupported provenance contract.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`topology_operation_metadata_missing`**
+
+- `Topology edit operation is missing metadata: {', '.join(missing)}.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`topology_operation_provenance_missing`**
+
+- `Topology edit operation requires validated topology provenance on its submesh.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`unknown_fields_changed`**
+
+- `Unknown submesh fields were not preserved.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unknown_parse_confidence`**
+
+- `Parser confidence is unknown: {confidence}.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unknown_sections_changed`**
+
+- `Unknown binary sections were not preserved.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unmapped-sidecar-targets`**
+
+- `{len(unmapped)} selected sidecar file(s) could not be mapped back to archive targets. Examples: {_summarize_import_values(names)}.`
+
+**Fonte**: [`archive_mesh_import_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_validation.py)
+
+**`unnormalized_bone_weights`**
+
+- `Vertex bone weights are not normalized.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unsafe_parse_confidence`**
+
+- `Parser confidence is {confidence}; rebuild is blocked until the layout is exact or inferred.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unsupported_edit_operation`**
+
+- `Edit operation is not supported for safe rebuild: {name}.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`unsupported_mesh_format`**
+
+- `Unsupported game mesh format for export: {mesh_format or 'unknown'}.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unsupported_operation_lod`**
+
+- `Only LOD 0 edit operations are supported by the current rebuild path.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`unsupported_pose_action`**
+
+- O detalhe anexo identifica o valor ou dependência com falha. Siga as orientações de recuperação desta seção.
+
+**Fonte**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`unsupported_{mesh_format}_topology_change`**
+
+- `{mesh_format.upper()} export cannot use this topology change safely yet.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`untracked_edit_channel`**
+
+- `Mesh channel changed without a matching safe edit operation: {channel}.`
+- `Mesh submesh count changed without a matching safe edit operation.`
+
+**Fonte**: [`operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/operations.py)
+
+**`uv_count_mismatch`**
+
+- `UV count does not match vertex count.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`vertex_stride_changed`**
+
+- `Original vertex stride was not preserved.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`zero_scale_bounds`**
+
+- `Mesh bounds are effectively zero-sized.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`{code}_blocks_rebuild`**
+
+- `{message} Rebuild is blocked until the sidecar metadata is restored or an explicit safe material operation exists.`
+
+**Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+CDMW 0.12.0-alpha.3

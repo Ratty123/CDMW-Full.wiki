@@ -1,0 +1,141 @@
+Ağ Düzenleyicinin çalışması
+
+<a id="errors-mesh_runtime"></a>
+
+### Ağ Düzenleyicinin çalışması
+
+Sabit kodlar malzeme iletimini, görünüm değişikliklerini, düzenleme oturumlarını, geri yazmayı ve paket yayımlamayı tanımlar. Eksik dokularda içe aktarılan bağımlılıkları çözün. İşleyici hatasında bitirilmiş taslağı koruyup düzenleyiciyi yeniden açın. Bekleyen düzenlemeleri bekleyin; reddedilen düzenlemeyi geri alın veya son kabul edilen ağa dönün. Başarısız oluşturmayı yinelemeden önce çıktıyı inceleyin. Eski nesil kodları genellikle geçmiş yanıtı atar; mevcut işlem de takılmadıkça müdahale gerekmez.
+
+**`EDIT_FINISH_PENDING_COMMANDS`**
+
+- Bitirme işlemi bekleyen düzenleme komutlarını bekliyor. Bitirmeden önce tamamlanmalarını bekleyin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_REQUEST_STALE`**
+
+- Düzenleme yanıtı eski bir isteğe ait ve mevcut ağı değiştiremez.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SELECTION_GENERATION_MISMATCH`**
+
+- Seçim farklı bir ağ nesline ait. İstenen geometriyi yeniden seçin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SESSION_RECOVERY_REQUIRED`**
+
+- Düzenleme oturumu güvenli biçimde sürdürülemiyor. Son kabul edilen ağa veya kaydedilmiş taslağa dönün.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_COMPILE_FAILED`**
+
+- Malzeme derlemesi başarısız. Derleyici ayrıntılarını inceleyip ilgili malzemeyi yeniden deneyin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_IMPORT_MANIFEST_MISSING`**
+
+- İçe aktarılan dokuların meta verileri eksik. Dokuları çözün veya bildirimleriyle yeniden içe aktarın.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_NO_TEXTURE_RESOURCES`**
+
+- Kullanılabilir doku kaynakları çözülemedi. İçe aktarmayı ve doku yollarını kontrol edin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_SEND_FAILED`**
+
+- Malzeme güncellemesi işleyiciye ulaşamadı. Düzenleyiciyi yeniden açıp tekrar deneyin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_STALE`**
+
+- Bu malzeme sonucunun yerine daha yenisi geldi; eski sonuç yok sayılır.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_REQUIRED_TEXTURE_MISSING`**
+
+- Gerekli bir doku kullanılamıyor. Dosyayı geri yükleyin veya bağımlılığı yeniden çözün.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_ACK_TIMEOUT`**
+
+- İşleyici malzeme güncellemesini zamanında onaylamadı. İlgili malzemeyi yeniden deneyin ve yinelenen zaman aşımlarını bildirin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_UPDATE_REJECTED`**
+
+- İşleyici malzeme güncellemesini reddetti. Tekrar denemeden önce reddetme ayrıntısını inceleyin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_ATOMIC_COMMIT_FAILED`**
+
+- Hazırlanan paket yayımlanamadı. Yeniden denemeden önce hedefi, izinleri ve tam hatayı inceleyin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
+
+- Paket, bulunmayan bir kaynağa başvuruyor. Yeniden oluşturmadan önce bağımlılığı geri yükleyin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_GENERATION_RETIRED`**
+
+- Yanıt kullanımdan kaldırılmış bir işleyici örneğinden geldiği için yok sayılır.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_PROCESS_UNAVAILABLE`**
+
+- İşleyici çalışmıyor veya erişilemiyor. Kabul edilen çalışmayı koruyup düzenleyiciyi yeniden açın.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_SEND_FAILED`**
+
+- Görünüm modu isteği işleyiciye ulaşamadı. Düzenleyiciyi yeniden açın.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_STALE_UPDATE`**
+
+- Görünüm modu yanıtı önceki bir duruma ait olduğu için yok sayılır.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_EXACT_WRITER_REQUIRED`**
+
+- Gerekli tam çıktı yazıcısı kullanılamıyor. Desteklenen bir çıktı yolu kullanın; geri yazmayı zorlamayın.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
+
+- Yeniden oluşturulan çıktı beklenen biçim imzasıyla eşleşmiyor. Durun ve başarısız çıktı kontrolünü bildirin.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_PROVENANCE_MISSING`**
+
+- Geri yazma düzenlenmiş geometrinin kökenini doğrulayamıyor. Kabul edilen ağa ve eşleşen düzenlenebilir pakete dönün.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
+
+- Topoloji değişikliği bu çıktı yoluyla güvenli biçimde yazılamaz. Geri alın veya Free Edit kullanın.
+
+**Kaynak**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+CDMW 0.12.0-alpha.3

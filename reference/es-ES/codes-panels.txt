@@ -1,0 +1,69 @@
+Resúmenes de malla y recuperación
+
+<a id="errors-panels"></a>
+
+### Resúmenes de malla y recuperación
+
+Estos códigos indican que un panel no puede mostrar un resumen o validación actual. No debe presentar una instantánea antigua de Python como malla nativa actual. Espera a que termine la edición, vuelve a seleccionar la malla y actualiza el informe. Si persiste, abre el último borrador aceptado y comunica el fallo. La ausencia de resumen no equivale a una validación correcta.
+
+**`mesh_editor_ui_state_invariant_failed`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Origen**: [`ui_state_reducer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state_reducer.py)
+
+**`native_compare_snapshot_unavailable`**
+
+- `native mesh editor compare summary unavailable; Python mesh state is stale`
+
+**Origen**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_skeleton_snapshot_unavailable`**
+
+- `native mesh editor skeleton summary unavailable; Python mesh state is stale`
+
+**Origen**: [`mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
+
+**`native_uv_snapshot_unavailable`**
+
+- `native mesh editor UV summary unavailable; Python mesh state is stale`
+
+**Origen**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`native_workspace_snapshot_unavailable`**
+
+- `native mesh editor workspace summary failed; Python mesh state is stale`
+
+**Origen**: [`mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+**`rebuild_cancelled`**
+
+- `Rebuild report cancelled.`
+
+**Origen**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`rebuild_worker_failed`**
+
+- `Rebuild report failed.`
+
+**Origen**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`unexpected_{panel_name.value}_summary_failure`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Origen**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+**`validation_worker_failed`**
+
+- `Validation failed: {message}`
+
+**Origen**: [`tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+**`{panel_name.value}_provider_unavailable`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Origen**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
+
+CDMW 0.12.0-alpha.3

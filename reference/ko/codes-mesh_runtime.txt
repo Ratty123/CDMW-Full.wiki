@@ -1,0 +1,141 @@
+메시 편집기 실행 진단
+
+<a id="errors-mesh_runtime"></a>
+
+### 메시 편집기 실행 진단
+
+재질 전달, 보기 변경, 편집 세션, 다시 쓰기와 패키지 게시를 구분하는 고정 코드입니다. 텍스처가 없으면 가져온 종속성을 해결하세요. 렌더러가 실패하면 완료한 초안을 보존하고 편집기를 다시 여세요. 대기 중인 편집을 기다리고, 거부된 편집을 취소하거나 마지막 승인 메시로 돌아가세요. 실패한 빌드를 재시도하기 전에 출력을 확인하세요. 이전 세대 코드는 보통 오래된 응답을 폐기하므로 현재 작업도 멈춘 경우가 아니면 조치가 필요 없습니다.
+
+**`EDIT_FINISH_PENDING_COMMANDS`**
+
+- 완료가 대기 중인 편집 명령을 기다립니다. 명령이 끝난 뒤 완료하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_REQUEST_STALE`**
+
+- 편집 응답이 이전 요청에 속하므로 현재 메시를 변경할 수 없습니다.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SELECTION_GENERATION_MISMATCH`**
+
+- 선택이 다른 메시 세대에 속합니다. 원하는 지오메트리를 다시 선택하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`EDIT_SESSION_RECOVERY_REQUIRED`**
+
+- 편집 세션을 안전하게 계속할 수 없습니다. 마지막으로 승인된 메시나 저장한 초안으로 돌아가세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_COMPILE_FAILED`**
+
+- 재질 컴파일에 실패했습니다. 컴파일러 상세 내용을 확인하고 해당 재질을 다시 시도하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_IMPORT_MANIFEST_MISSING`**
+
+- 가져온 텍스처의 메타데이터가 없습니다. 텍스처를 해결하거나 매니페스트와 함께 다시 가져오세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_NO_TEXTURE_RESOURCES`**
+
+- 사용 가능한 텍스처 리소스를 해결하지 못했습니다. 가져오기와 텍스처 경로를 확인하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_SEND_FAILED`**
+
+- 재질 업데이트가 렌더러에 도달하지 못했습니다. 편집기를 다시 열고 재시도하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_PUBLICATION_STALE`**
+
+- 더 최신 재질 결과로 대체되었으므로 오래된 결과는 무시됩니다.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_REQUIRED_TEXTURE_MISSING`**
+
+- 필수 텍스처를 사용할 수 없습니다. 파일을 복원하거나 종속성을 다시 해결하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_ACK_TIMEOUT`**
+
+- 렌더러가 재질 업데이트를 제시간에 확인하지 않았습니다. 해당 재질을 다시 시도하고 반복 시간 초과를 신고하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`MAT_ROLE_UPDATE_REJECTED`**
+
+- 렌더러가 재질 업데이트를 거부했습니다. 재시도하기 전에 거부 사유를 확인하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_ATOMIC_COMMIT_FAILED`**
+
+- 준비된 패키지를 게시하지 못했습니다. 재시도 전에 대상, 권한과 전체 오류를 확인하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
+
+- 패키지가 없는 리소스를 참조합니다. 종속 파일을 복원한 뒤 다시 빌드하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_GENERATION_RETIRED`**
+
+- 종료된 렌더러 인스턴스의 응답이므로 무시됩니다.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`RENDERER_PROCESS_UNAVAILABLE`**
+
+- 렌더러가 실행되지 않거나 연결할 수 없습니다. 승인된 작업을 보존하고 편집기를 다시 여세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_SEND_FAILED`**
+
+- 보기 모드 요청이 렌더러에 도달하지 못했습니다. 편집기를 다시 여세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`VIEW_MODE_STALE_UPDATE`**
+
+- 보기 모드 응답이 이전 상태에 속하므로 무시됩니다.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_EXACT_WRITER_REQUIRED`**
+
+- 필요한 정확 출력 기록기를 사용할 수 없습니다. 지원되는 출력 방식을 사용하고 쓰기를 강제하지 마세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
+
+- 재구성한 출력이 예상 형식 서명과 일치하지 않습니다. 중단하고 출력 검사 실패를 신고하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_PROVENANCE_MISSING`**
+
+- 다시 쓰기가 편집된 지오메트리의 출처를 입증하지 못합니다. 승인된 메시와 해당 편집 가능 패키지로 돌아가세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
+
+- 이 출력 방식으로는 토폴로지 변경을 안전하게 기록할 수 없습니다. 취소하거나 Free Edit를 사용하세요.
+
+**소스**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
+
+CDMW 0.12.0-alpha.3

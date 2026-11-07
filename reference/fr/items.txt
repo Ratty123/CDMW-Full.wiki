@@ -40,7 +40,7 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 [`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
 
 - `Underlying parts is experimental and needs in-game A/B testing. The preview does not simulate these rules; other equipment, cut volumes or missing body geometry can still hide skin or hair.`
-- `{part.prefab_path}: no exact SkinnedMeshComponent for visibility selection: {', '.join(sorted(missing))}.`
+- `{prefab_path}: no exact SkinnedMeshComponent for visibility selection: {', '.join(sorted(missing))}.`
 
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
@@ -404,7 +404,8 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 [`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
 
 - `The edited visibility components did not decode identically.`
-- `{part.prefab_path}: visibility requires a complete, unambiguous component decode.`
+- `visibility requires a complete, unambiguous component decode.`
+- `{prefab_path}: visibility requires a complete, unambiguous component decode.`
 
 [`cdmw/services/new_item_effect_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_effect_planning.py)
 
@@ -453,6 +454,10 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 [`cdmw/ui/new_item/dye_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/dye_preview.py)
 
 - `This variant has no decoded dye preset.`
+
+[`cdmw/ui/new_item/panels_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_model.py)
+
+- `Could not read the layers: {message}`
 
 [`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
 
@@ -556,6 +561,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/domain/new_item/body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/body_visibility.py)
 
+- `Kept underlying layers must be shrink receiver names.`
 - `Underlying skin and hair choices must be booleans.`
 
 [`cdmw/domain/new_item/compilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/compilation.py)
@@ -1502,7 +1508,7 @@ Les réglages, le schéma du document ou le protocole ne correspondent pas à ce
 
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
-- `{label} uses the finished model from the item package, which already has its translucency, surface and shader settings written in. Import the source model again in step 3 to change them.`
+- `{label} uses the finished model from the item package, which already has its material route, glow, translucency, surface and shader settings written in. Import the source model again in step 3 to change them.`
 
 [`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
 
@@ -1689,13 +1695,13 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
 
-- `Experimental visibility: {part.prefab_path}, {obj.name} has {'an unknown shrink tag ' + repr(old) if old else 'no explicit shrink tag'}; its geometry-cut rule is unchanged. Only applicable whole-part hide rules can be adjusted.`
+- `Experimental visibility: {prefab_path}, {obj.name} has {'an unknown shrink tag ' + repr(old) if old else 'no explicit shrink tag'}; its geometry-cut rule is unchanged. Only applicable whole-part hide rules can be adjusted.`
 - `Generated variant {stem} matches an existing hide suffix; choose another item name.`
 - `No isolated equipment visibility identity is available for {part.prefab_path}.`
 - `No unused {len(source_tag)}-byte visibility tag is available for {source_tag}.`
 - `Whole-part skin/hair hiding is shared by all mesh bindings in a prefab. Those choices are combined for that prefab.`
-- `{part.prefab_path}: component {obj.name} has ambiguous mesh bindings.`
-- `{part.prefab_path}: component {obj.name} has ambiguous shrink tags.`
+- `{prefab_path}: component {obj.name} has ambiguous mesh bindings.`
+- `{prefab_path}: component {obj.name} has ambiguous shrink tags.`
 
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
@@ -2109,6 +2115,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `The archive mutation service is not available in this window.`
 - `The archives could not be read for a new item. {message}`
 - `{launch.title} could not be continued: {exc}`
+- `{launch.title} could not be continued: {message}`
 
 [`cdmw/ui/new_item/template_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/template_preview_cache.py)
 
@@ -2257,4 +2264,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.12.0-alpha.2
+CDMW 0.12.0-alpha.3
