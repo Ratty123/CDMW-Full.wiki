@@ -89,27 +89,6 @@
 
 Si no estás seguro de qué es un archivo, clasifíquelo o inspecciónelo en Investigación antes de asignarle un perfil de flujo de trabajo agresivo.
 
-### Índice de documentación
-
-- [Lista de primera ejecución](#guide-getting-started)
-- [Índice de documentación](#guide-tools-and-navigation)
-- [Explorador de archivos](#guide-archive-browser)
-- [Crear objeto nuevo](#guide-create-new-item)
-- [Editor de mallas](#guide-mesh-editor)
-- [Texturas](#guide-textures)
-- [Colocación y animaciones](#guide-placement-and-animations)
-- [Biblioteca de modelos](#guide-model-library)
-- [Creador de iconos](#guide-item-icons)
-- [Gestión de mods](#guide-mod-management)
-- [Objetos independientes](#guide-independent-item-packages)
-- [Traducciones / Búsqueda de texto](#guide-translations-and-text-search)
-- [Explorador de formatos / Investigación](#guide-formats-and-research)
-- [Perfil y configuración](#guide-settings-and-profiles)
-- [Solución de problemas y límites](#guide-troubleshooting-and-reporting)
-- [Biblioteca de códigos de error](#guide-error-code-library)
-- [Preguntas frecuentes](#guide-faq)
-- [Contribuir](#guide-contributing)
-
 [↑ Contenido](#contents)
 
 ---
@@ -159,27 +138,6 @@ Si algo falla, abre [Solución de problemas y límites](#troubleshooting) y veri
 | [Editar traducciones](#guide-translations-and-text-search) | Utilidades > **Editar** traducciones |
 | [Investigación de recursos](#guide-formats-and-research) | Utilidades > Investigación de recursos |
 | [Buscar texto en archivos](#guide-translations-and-text-search) | Utilidades > Buscar texto en archivos |
-
-### Índice de documentación
-
-- [Crimson Desert Mod Workbench · Documentación](#guide-home)
-- [Lista de primera ejecución](#guide-getting-started)
-- [Explorador de archivos](#guide-archive-browser)
-- [Crear objeto nuevo](#guide-create-new-item)
-- [Editor de mallas](#guide-mesh-editor)
-- [Texturas](#guide-textures)
-- [Colocación y animaciones](#guide-placement-and-animations)
-- [Biblioteca de modelos](#guide-model-library)
-- [Creador de iconos](#guide-item-icons)
-- [Gestión de mods](#guide-mod-management)
-- [Objetos independientes](#guide-independent-item-packages)
-- [Traducciones / Búsqueda de texto](#guide-translations-and-text-search)
-- [Explorador de formatos / Investigación](#guide-formats-and-research)
-- [Perfil y configuración](#guide-settings-and-profiles)
-- [Solución de problemas y límites](#guide-troubleshooting-and-reporting)
-- [Biblioteca de códigos de error](#guide-error-code-library)
-- [Preguntas frecuentes](#guide-faq)
-- [Contribuir](#guide-contributing)
 
 [↑ Contenido](#contents)
 

@@ -89,27 +89,6 @@
 
 Wenn Sie nicht sicher sind, was eine Datei ist, klassifizieren oder überprüfen Sie sie in „Recherche“, bevor Sie ein aggressives Workflow-Profil zuweisen.
 
-### Dokumentationsübersicht
-
-- [Checkliste zum Erststart](#guide-getting-started)
-- [Dokumentationsübersicht](#guide-tools-and-navigation)
-- [Archiv-Browser](#guide-archive-browser)
-- [Neuen Gegenstand erstellen](#guide-create-new-item)
-- [Mesh-Editor](#guide-mesh-editor)
-- [Texturen](#guide-textures)
-- [Platzierung & Animationen](#guide-placement-and-animations)
-- [Modellbibliothek](#guide-model-library)
-- [Icon-Ersteller](#guide-item-icons)
-- [Mod-Verwaltung](#guide-mod-management)
-- [Unabhängige Gegenstände](#guide-independent-item-packages)
-- [Übersetzungen / Textsuche](#guide-translations-and-text-search)
-- [Format-Explorer / Recherche](#guide-formats-and-research)
-- [Profil und Einstellungen](#guide-settings-and-profiles)
-- [Fehlerbehebung und Grenzen](#guide-troubleshooting-and-reporting)
-- [Fehlercode-Bibliothek](#guide-error-code-library)
-- [Häufige Fragen](#guide-faq)
-- [Mitwirken](#guide-contributing)
-
 [↑ Inhalt](#contents)
 
 ---
@@ -159,27 +138,6 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](#troubleshooti
 | [Übersetzungen bearbeiten](#guide-translations-and-text-search) | Werkzeuge > Übersetzungen bearbeiten |
 | [Asset-Recherche](#guide-formats-and-research) | Werkzeuge > Asset-Recherche |
 | [Dateitext durchsuchen](#guide-translations-and-text-search) | Werkzeuge > Dateitext durchsuchen |
-
-### Dokumentationsübersicht
-
-- [Crimson Desert Mod Workbench · Dokumentation](#guide-home)
-- [Checkliste zum Erststart](#guide-getting-started)
-- [Archiv-Browser](#guide-archive-browser)
-- [Neuen Gegenstand erstellen](#guide-create-new-item)
-- [Mesh-Editor](#guide-mesh-editor)
-- [Texturen](#guide-textures)
-- [Platzierung & Animationen](#guide-placement-and-animations)
-- [Modellbibliothek](#guide-model-library)
-- [Icon-Ersteller](#guide-item-icons)
-- [Mod-Verwaltung](#guide-mod-management)
-- [Unabhängige Gegenstände](#guide-independent-item-packages)
-- [Übersetzungen / Textsuche](#guide-translations-and-text-search)
-- [Format-Explorer / Recherche](#guide-formats-and-research)
-- [Profil und Einstellungen](#guide-settings-and-profiles)
-- [Fehlerbehebung und Grenzen](#guide-troubleshooting-and-reporting)
-- [Fehlercode-Bibliothek](#guide-error-code-library)
-- [Häufige Fragen](#guide-faq)
-- [Mitwirken](#guide-contributing)
 
 [↑ Inhalt](#contents)
 

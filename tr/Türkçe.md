@@ -89,27 +89,6 @@
 
 Bir dosyanın ne olduğundan emin değilseniz, agresif bir iş akışı profili atamadan önce onu Araştırma'da sınıflandırın veya inceleyin.
 
-### Dokümantasyon Dizini
-
-- [İlk Çalıştırma Kontrol Listesi](#guide-getting-started)
-- [Dokümantasyon Dizini](#guide-tools-and-navigation)
-- [Arşiv Tarayıcısı](#guide-archive-browser)
-- [Yeni Öğe Oluştur](#guide-create-new-item)
-- [Mesh Düzenleyici](#guide-mesh-editor)
-- [Dokular](#guide-textures)
-- [Yerleştirme ve Animasyonlar](#guide-placement-and-animations)
-- [Model Kitaplığı](#guide-model-library)
-- [Simge Oluşturucu](#guide-item-icons)
-- [Mod yönetimi](#guide-mod-management)
-- [Bağımsız öğeler](#guide-independent-item-packages)
-- [Çeviriler / Metin Arama](#guide-translations-and-text-search)
-- [Format Gezgini / Araştırma](#guide-formats-and-research)
-- [Profil ve Ayarlar](#guide-settings-and-profiles)
-- [Sorun Giderme ve Sınırlamalar](#guide-troubleshooting-and-reporting)
-- [Hata Kodu Kitaplığı](#guide-error-code-library)
-- [SSS](#guide-faq)
-- [Katkıda bulunma](#guide-contributing)
-
 [↑ İçerik](#contents)
 
 ---
@@ -159,27 +138,6 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](#
 | [Çevirileri Düzenle](#guide-translations-and-text-search) | Yardımcı Araçlar > Çevirileri **Düzenle** |
 | [Varlık Araştırması](#guide-formats-and-research) | Yardımcı Araçlar > Varlık Araştırması |
 | [Dosya Metninde Ara](#guide-translations-and-text-search) | Yardımcı Araçlar > Dosya Metninde Ara |
-
-### Dokümantasyon Dizini
-
-- [Crimson Desert Mod Workbench · Dokümantasyon](#guide-home)
-- [İlk Çalıştırma Kontrol Listesi](#guide-getting-started)
-- [Arşiv Tarayıcısı](#guide-archive-browser)
-- [Yeni Öğe Oluştur](#guide-create-new-item)
-- [Mesh Düzenleyici](#guide-mesh-editor)
-- [Dokular](#guide-textures)
-- [Yerleştirme ve Animasyonlar](#guide-placement-and-animations)
-- [Model Kitaplığı](#guide-model-library)
-- [Simge Oluşturucu](#guide-item-icons)
-- [Mod yönetimi](#guide-mod-management)
-- [Bağımsız öğeler](#guide-independent-item-packages)
-- [Çeviriler / Metin Arama](#guide-translations-and-text-search)
-- [Format Gezgini / Araştırma](#guide-formats-and-research)
-- [Profil ve Ayarlar](#guide-settings-and-profiles)
-- [Sorun Giderme ve Sınırlamalar](#guide-troubleshooting-and-reporting)
-- [Hata Kodu Kitaplığı](#guide-error-code-library)
-- [SSS](#guide-faq)
-- [Katkıda bulunma](#guide-contributing)
 
 [↑ İçerik](#contents)
 

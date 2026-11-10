@@ -89,27 +89,6 @@
 
 Se non sei sicuro di cosa sia un file, classificalo o esaminalo in Ricerca prima di assegnare un profilo di flusso di lavoro aggressivo.
 
-### Indice della documentazione
-
-- [Lista di controllo per la prima esecuzione](#guide-getting-started)
-- [Indice della documentazione](#guide-tools-and-navigation)
-- [Esplora archivi](#guide-archive-browser)
-- [Crea nuovo oggetto](#guide-create-new-item)
-- [Editor di mesh](#guide-mesh-editor)
-- [Texture](#guide-textures)
-- [Posizionamento e animazioni](#guide-placement-and-animations)
-- [Libreria di modelli](#guide-model-library)
-- [Creatore di icone](#guide-item-icons)
-- [Gestione delle mod](#guide-mod-management)
-- [Oggetti indipendenti](#guide-independent-item-packages)
-- [Traduzioni / Ricerca di testo](#guide-translations-and-text-search)
-- [Esplora formato / Ricerca](#guide-formats-and-research)
-- [Profilo e impostazioni](#guide-settings-and-profiles)
-- [Risoluzione dei problemi e limiti](#guide-troubleshooting-and-reporting)
-- [Biblioteca dei codici di errore](#guide-error-code-library)
-- [Domande frequenti](#guide-faq)
-- [Contribuire](#guide-contributing)
-
 [↑ Contenuto](#contents)
 
 ---
@@ -159,27 +138,6 @@ Se qualcosa fallisce, apri [Risoluzione dei problemi e limiti](#troubleshooting)
 | [Modifica traduzioni](#guide-translations-and-text-search) | Utilità > **Modifica** traduzioni |
 | [Ricerca risorse](#guide-formats-and-research) | Utilità > Ricerca risorse |
 | [Cerca nel testo dei file](#guide-translations-and-text-search) | Utilità > Cerca nel testo dei file |
-
-### Indice della documentazione
-
-- [Crimson Desert Mod Workbench · Documentazione](#guide-home)
-- [Lista di controllo per la prima esecuzione](#guide-getting-started)
-- [Esplora archivi](#guide-archive-browser)
-- [Crea nuovo oggetto](#guide-create-new-item)
-- [Editor di mesh](#guide-mesh-editor)
-- [Texture](#guide-textures)
-- [Posizionamento e animazioni](#guide-placement-and-animations)
-- [Libreria di modelli](#guide-model-library)
-- [Creatore di icone](#guide-item-icons)
-- [Gestione delle mod](#guide-mod-management)
-- [Oggetti indipendenti](#guide-independent-item-packages)
-- [Traduzioni / Ricerca di testo](#guide-translations-and-text-search)
-- [Esplora formato / Ricerca](#guide-formats-and-research)
-- [Profilo e impostazioni](#guide-settings-and-profiles)
-- [Risoluzione dei problemi e limiti](#guide-troubleshooting-and-reporting)
-- [Biblioteca dei codici di errore](#guide-error-code-library)
-- [Domande frequenti](#guide-faq)
-- [Contribuire](#guide-contributing)
 
 [↑ Contenuto](#contents)
 

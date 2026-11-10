@@ -89,27 +89,6 @@
 
 If you are not sure what a file is, classify or inspect it in Research before assigning an aggressive workflow profile.
 
-### Documentation Index
-
-- [First Run Checklist](#guide-getting-started)
-- [Documentation Index](#guide-tools-and-navigation)
-- [Archive Browser](#guide-archive-browser)
-- [Create New Item](#guide-create-new-item)
-- [Mesh Editor](#guide-mesh-editor)
-- [Textures](#guide-textures)
-- [Placement & Animations](#guide-placement-and-animations)
-- [Model Library](#guide-model-library)
-- [Icon Creator](#guide-item-icons)
-- [Mod Management](#guide-mod-management)
-- [Independent items](#guide-independent-item-packages)
-- [Translations / Text Search](#guide-translations-and-text-search)
-- [Format Explorer / Research](#guide-formats-and-research)
-- [Profile & Settings](#guide-settings-and-profiles)
-- [Troubleshooting & Limits](#guide-troubleshooting-and-reporting)
-- [Error Code Library](#guide-error-code-library)
-- [FAQ](#guide-faq)
-- [Contributing](#guide-contributing)
-
 [↑ Contents](#contents)
 
 ---
@@ -159,27 +138,6 @@ If anything fails, open [Troubleshooting & Limits](#troubleshooting) and check t
 | [Edit Translations](#guide-translations-and-text-search) | Utilities > **Edit** Translations |
 | [Asset Research](#guide-formats-and-research) | Utilities > Asset Research |
 | [Search File Text](#guide-translations-and-text-search) | Utilities > Search File Text |
-
-### Documentation Index
-
-- [Crimson Desert Mod Workbench · Documentation](#guide-home)
-- [First Run Checklist](#guide-getting-started)
-- [Archive Browser](#guide-archive-browser)
-- [Create New Item](#guide-create-new-item)
-- [Mesh Editor](#guide-mesh-editor)
-- [Textures](#guide-textures)
-- [Placement & Animations](#guide-placement-and-animations)
-- [Model Library](#guide-model-library)
-- [Icon Creator](#guide-item-icons)
-- [Mod Management](#guide-mod-management)
-- [Independent items](#guide-independent-item-packages)
-- [Translations / Text Search](#guide-translations-and-text-search)
-- [Format Explorer / Research](#guide-formats-and-research)
-- [Profile & Settings](#guide-settings-and-profiles)
-- [Troubleshooting & Limits](#guide-troubleshooting-and-reporting)
-- [Error Code Library](#guide-error-code-library)
-- [FAQ](#guide-faq)
-- [Contributing](#guide-contributing)
 
 [↑ Contents](#contents)
 

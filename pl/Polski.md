@@ -89,27 +89,6 @@
 
 Jeśli nie masz pewności, czym jest plik, zaklasyfikuj go lub sprawdź w sekcji Badania przed przypisaniem agresywnego profilu przepływu pracy.
 
-### Indeks dokumentacji
-
-- [Lista kontrolna pierwszego uruchomienia](#guide-getting-started)
-- [Indeks dokumentacji](#guide-tools-and-navigation)
-- [Przeglądarka archiwów](#guide-archive-browser)
-- [Utwórz nowy przedmiot](#guide-create-new-item)
-- [Edytor siatki](#guide-mesh-editor)
-- [Tekstury](#guide-textures)
-- [Rozmieszczanie i animacje](#guide-placement-and-animations)
-- [Biblioteka modeli](#guide-model-library)
-- [Kreator ikon](#guide-item-icons)
-- [Zarządzanie modami](#guide-mod-management)
-- [Niezależne przedmioty](#guide-independent-item-packages)
-- [Tłumaczenia / Wyszukiwanie tekstowe](#guide-translations-and-text-search)
-- [Eksplorator formatów / Badania](#guide-formats-and-research)
-- [Profil i ustawienia](#guide-settings-and-profiles)
-- [Rozwiązywanie problemów i ograniczenia](#guide-troubleshooting-and-reporting)
-- [Biblioteka kodów błędów](#guide-error-code-library)
-- [Często zadawane pytania](#guide-faq)
-- [Współtworzenie](#guide-contributing)
-
 [↑ Zawartość](#contents)
 
 ---
@@ -159,27 +138,6 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 | [Edytuj tłumaczenia](#guide-translations-and-text-search) | Narzędzia > **Edytuj** tłumaczenia |
 | [Badanie zasobów](#guide-formats-and-research) | Narzędzia > Badanie zasobów |
 | [Szukaj tekstu w plikach](#guide-translations-and-text-search) | Narzędzia > Szukaj tekstu w plikach |
-
-### Indeks dokumentacji
-
-- [Crimson Desert Mod Workbench · Dokumentacja](#guide-home)
-- [Lista kontrolna pierwszego uruchomienia](#guide-getting-started)
-- [Przeglądarka archiwów](#guide-archive-browser)
-- [Utwórz nowy przedmiot](#guide-create-new-item)
-- [Edytor siatki](#guide-mesh-editor)
-- [Tekstury](#guide-textures)
-- [Rozmieszczanie i animacje](#guide-placement-and-animations)
-- [Biblioteka modeli](#guide-model-library)
-- [Kreator ikon](#guide-item-icons)
-- [Zarządzanie modami](#guide-mod-management)
-- [Niezależne przedmioty](#guide-independent-item-packages)
-- [Tłumaczenia / Wyszukiwanie tekstowe](#guide-translations-and-text-search)
-- [Eksplorator formatów / Badania](#guide-formats-and-research)
-- [Profil i ustawienia](#guide-settings-and-profiles)
-- [Rozwiązywanie problemów i ograniczenia](#guide-troubleshooting-and-reporting)
-- [Biblioteka kodów błędów](#guide-error-code-library)
-- [Często zadawane pytania](#guide-faq)
-- [Współtworzenie](#guide-contributing)
 
 [↑ Zawartość](#contents)
 
