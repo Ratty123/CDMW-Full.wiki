@@ -149,47 +149,97 @@ Se qualcosa fallisce, apri [Risoluzione dei problemi e limiti](#troubleshooting)
 
 <a id="faq"></a>
 
+##### Devo usare Editor di mesh o Crea nuovo oggetto?
+
+Usa Editor di mesh per modificare un modello esistente del gioco. Usa Crea nuovo oggetto per creare un oggetto separato con identità, aspetto e modalità di ottenimento propri; puoi aprire il suo modello importato in Editor di mesh.
+
+### [Editor di mesh](#mesh_editor)
+
+##### Termina la modifica della mesh installa le mie modifiche?
+
+Per un modello aperto da Esplora archivi, **Termina la modifica della mesh** accetta la modifica e salva una bozza. Usa **Costruisci mod** per scrivere la mod, poi attivala e montala in DMM. **Modifica libera** usa la propria esportazione del pacchetto.
+
+##### Perché una parte nascosta compare comunque nell'esportazione?
+
+**Visualizza** nasconde una parte solo nell'anteprima. Per un modello di gioco compatibile, escludila dall'esportazione con **Mod** o **Includi**, poi controlla **Anteprima di uscita**. In Crea nuovo oggetto, deseleziona l'intero componente o elimina le facce indesiderate.
+
+##### Come riprendo una modifica della mesh salvata?
+
+Apri **Bozze e mod** e scegli **Continua a modificare** sulla bozza o sulla mod creata. Completa le modifiche prima di chiudere; le modifiche ancora aperte nell'editor e la cronologia Annulla/Ripeti non vengono salvate.
+
+##### Posso modificare un modello in Blender e riportarlo in CDMW?
+
+Usa Esporta… per salvare GLB, FBX o OBJ con i file di accompagnamento, poi Apri pacchetto in CDMW... per riportarlo in CDMW. Tieni insieme i file di accompagnamento. Il rientro esatto richiede identità stabili di vertici e articolazioni; modificare la topologia può impedirlo.
+
+##### Quale opzione dei pesi devo scegliere importando in Editor di mesh?
+
+**Mantieni i pesi importati** richiede il rig di gioco corrispondente al modello. **Riduci a sei influenze** riduce i pesi compatibili al limite del gioco. **Trasferimento da originale** copia i pesi dalla superficie originale; controlla il risultato in **Rig & pesi**.
+
+### [Crea nuovo oggetto](#new_item_studio)
+
+##### Come scelgo un modello di base per un nuovo oggetto?
+
+Parti dalla stessa famiglia di equipaggiamento e prova prima il modello originale con un solo negozio. Il modello di base fornisce comportamento di gioco e dipendenze, senza adattare automaticamente qualsiasi forma importata.
+
+##### Perché i pesi di skinning importati vengono rifiutati?
+
+**Mantieni pesi importati** richiede lo scheletro del modello di base, con le ossa a riposo inalterate. Ottieni quel rig con **Esporta rig GLB…**, oppure importa con **Trasferisci dal modello** per copiarne i pesi. Controlla poi l'adattamento.
+
+##### Come riporto le modifiche di Editor di mesh nel mio nuovo oggetto?
+
+Scegli **Termina e torna a Crea nuovo oggetto**. CDMW accetta la modifica e riapplica il posizionamento se era già stato applicato. Se la modifica resta aperta, completala, poi scegli **Usa modifiche dell’Editor di mesh** in Crea nuovo oggetto.
+
+##### Perché Costruisci piano segnala modifiche non applicate?
+
+Scegli **Applica posizionamento** dopo aver cambiato il modello importato o il suo posizionamento, poi ricrea il piano. **Applica** anche le modifiche agli effetti in attesa. Seleziona ogni componente modificato per verificarne lo stato; **Costruisci piano** non applica queste modifiche al posto tuo.
+
+##### Come esporto un nuovo oggetto e lo trovo nel gioco?
+
+Scegli un negozio, una ricetta o una ricompensa in **Distribuzione**. Esporta una cartella mod DMM, oppure invia un pacchetto .cdmw tramite **Invia a DMM** in Gestione delle mod. Attiva la mod e l'eventuale voce di registrazione degli oggetti, poi montala in DMM; l'oggetto non viene aggiunto direttamente all'inventario.
+
+##### Indossabile da e i riferimenti di adattamento adattano automaticamente il modello?
+
+No. Indossabile da cambia chi può equipaggiare l'oggetto. Un riferimento di adattamento è soltanto una guida visiva e non viene incluso nell'esportazione. **Adatta** il tuo modello e provalo nel gioco; adattamento automatico e compatibilità non sono verificati.
+
+##### Perché manca della pelle dopo aver accorciato un indumento?
+
+In **Corpo sotto**, mantieni il corpo o gli strati di abbigliamento che il componente selezionato non deve più tagliare. Usa una cartella mod DMM; i pacchetti .cdmw non possono contenere queste modifiche. Altri oggetti equipaggiati possono ancora nascondere questi strati, quindi controlla nel gioco.
+
+##### Perché il tessuto dipinto non si muove nell'anteprima?
+
+Crea nuovo oggetto non simula il movimento del tessuto. Mantieni **Tessuto / fisica di riferimento** attivo per un modello importato con pittura del tessuto, applica il posizionamento e controlla gli avvisi. Il tessuto dipinto e le guide generate sono sperimentali e non sono stati verificati nel gioco.
+
+### [Texture](#workflow_overview)
+
 ##### Devo installare un convertitore DDS?
 
-- No.
-- Pacchetti CDMW **cd-texture-dx.exe** e utilizzarlo per tutte le anteprime DDS e ricostruire i flussi di lavoro.
+No. Pacchetti CDMW **cd-texture-dx.exe** e utilizzarlo per tutte le anteprime DDS e ricostruire i flussi di lavoro.
 
 ##### Devo eseguire l'upscaling di ogni texture?
 
-- No.
-
-1. Inizia con colori visibili, interfaccia utente o texture emissive.
-
-- **Normali**, maschere compresse, vettori, mappe di altezza e mappe di spostamento dovrebbero in genere rimanere per prime a meno che tu non conosca la famiglia.
+No. Inizia con colori visibili, interfaccia utente o texture emissive. **Normali**, maschere compresse, vettori, mappe di altezza e mappe di spostamento dovrebbero in genere rimanere per prime a meno che tu non conosca la famiglia.
 
 ##### Quando dovrei usare Texture replacer?
 
-1. Utilizzalo per sostituzioni PNG/DDS modificate una tantum.
-1. Utilizza Texture Workflow per la ricostruzione in batch o l'upscaling in batch di un albero di file DDS separati.
+Utilizzalo per sostituzioni PNG/DDS modificate una tantum. Utilizza Texture Workflow per la ricostruzione in batch o l'upscaling in batch di un albero di file DDS separati.
 
 ##### Qual è il primo backend più sicuro?
 
-1. Usa **Disabilitato** prima per dimostrare i percorsi e il comportamento di ricostruzione DDS.
-
-- Quindi prova prima direttamente **Real-ESRGAN NCNN** o un'estrazione nota **chaiNNer** catena su un piccolo sottoinsieme.
+Usa **Disabilitato** prima per dimostrare i percorsi e il comportamento di ricostruzione DDS. Quindi prova prima direttamente **Real-ESRGAN NCNN** o un'estrazione nota **chaiNNer** catena su un piccolo sottoinsieme.
 
 ##### Perché la luminosità o i dettagli dell'output sono cambiati?
 
-- I modelli di alto livello e le modalità di correzione possono modificare luma, contrasto, alfa o dettaglio.
+I modelli di alto livello e le modalità di correzione possono modificare luma, contrasto, alfa o dettaglio. Confronta con l'originale, prova un modello diverso, riduci le impostazioni aggressive o prova la correzione della corrispondenza della fonte per le texture visibili.
 
-1. Confronta con l'originale, prova un modello diverso, riduci le impostazioni aggressive o prova la correzione della corrispondenza della fonte per le texture visibili.
+### Generale
 
 ##### La patch dell'app può essere archiviata direttamente?
 
-Solo per flussi di lavoro supportati.
-
-> [!NOTE]
-> La navigazione ordinaria, l'anteprima e l'estrazione sono di sola lettura; le azioni della patch richiedono una conferma esplicita e utilizzano il supporto di backup/ripristino dove implementato.
+La modifica diretta degli archivi e l'installazione di overlay non sono attualmente disponibili. Consultazione, anteprima ed estrazione sono in sola lettura; per le modifiche usa le uscite mod DMM supportate.
 
 ##### Dove sono archiviate le impostazioni?
 
-- Il file di configurazione e la cache sono archiviati accanto all'eseguibile o al checkout della sorgente locale.
-- Vedi [Impostazioni, file e dipendenze](#settings_files).
+Il file di configurazione e la cache sono archiviati accanto all'eseguibile o al checkout della sorgente locale. Vedi [Impostazioni, file e dipendenze](#settings_files).
 
 ##### Perché la ricerca non trova il mio argomento?
 
@@ -3139,4 +3189,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

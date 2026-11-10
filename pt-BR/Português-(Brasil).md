@@ -149,47 +149,97 @@ Se algo falhar, abra [Solução de problemas e limites](#troubleshooting) e veri
 
 <a id="faq"></a>
 
+##### Devo usar Editor de malha ou Criar novo item?
+
+Use Editor de malha para alterar um modelo existente do jogo. Use Criar novo item para criar um item separado com identidade, aparência e forma de obtenção próprias; você pode abrir o modelo importado dele em Editor de malha.
+
+### [Editor de malha](#mesh_editor)
+
+##### Concluir edição de malha instala minhas alterações?
+
+Para um modelo aberto pelo Navegador de arquivos, **Concluir edição de malha** aceita a edição e salva um rascunho. Use **Criar mod** para gravar o mod, depois ative e monte-o no DMM. **Edição livre** usa sua própria exportação de pacote.
+
+##### Por que uma parte oculta ainda aparece na exportação?
+
+**Ver** oculta uma parte apenas na prévia. Use **Mod** ou **Incluir** para deixá-la fora da exportação de um modelo de jogo compatível, depois confira **Visualização de saída**. Em Criar novo item, desmarque o componente inteiro ou exclua as faces indesejadas.
+
+##### Como continuo uma edição de malha salva?
+
+Abra **Rascunhos e mods** e escolha **Continuar editando** no rascunho ou no mod criado. Conclua as alterações antes de fechar; edições ainda abertas no editor e o histórico de Desfazer/Refazer não são salvos.
+
+##### Posso editar um modelo no Blender e trazê-lo de volta?
+
+Use Exportar… para salvar GLB, FBX ou OBJ com seus arquivos complementares, depois Abrir pacote em CDMW... para trazê-lo de volta. Mantenha os arquivos complementares juntos. O retorno exato exige identidades estáveis de vértices e articulações; alterações de topologia podem impedi-lo.
+
+##### Qual opção de pesos devo escolher ao importar em Editor de malha?
+
+**Manter pesos importados** exige o rig do jogo correspondente ao modelo. **Reduzir para seis influências** reduz os pesos compatíveis ao limite do jogo. **Transferência do Original** copia os pesos da superfície original; confira o resultado em **Rig e pesos**.
+
+### [Criar novo item](#new_item_studio)
+
+##### Como escolho um modelo base para um novo item?
+
+Comece pela mesma família de equipamento e teste primeiro o modelo original com uma única loja. O modelo base fornece comportamento no jogo e dependências, sem ajustar automaticamente qualquer forma importada.
+
+##### Por que meus pesos de skinning importados são recusados?
+
+**Manter pesos importados** exige o próprio esqueleto do modelo base, com os ossos em repouso inalterados. Use **Exportar rig em GLB…** para obter esse rig, ou importe com **Transferir do modelo** para copiar seus pesos. Confira o ajuste depois.
+
+##### Como trago as alterações de Editor de malha de volta ao meu novo item?
+
+Escolha **Concluir e voltar para Criar novo item**. O CDMW aceita a edição e reaplica o posicionamento se ele já havia sido aplicado. Se a edição continuar aberta, conclua-a e escolha **Usar alterações do Editor de malha** em Criar novo item.
+
+##### Por que Criar plano informa alterações não aplicadas?
+
+Escolha **Aplicar posicionamento** após mudar o modelo importado ou seu posicionamento, depois refaça o plano. Aplique também as alterações de efeitos pendentes. Selecione cada componente editado para conferir seu estado; **Criar plano** não aplica essas edições por você.
+
+##### Como exporto um novo item e o encontro no jogo?
+
+Escolha uma loja, receita ou recompensa em **Distribuição**. Exporte uma pasta de mod DMM, ou envie um pacote .cdmw por **Enviar para o DMM** em Gerenciamento de mods. Ative o mod e a entrada de registro de itens, se houver, depois monte no DMM; o item não é adicionado diretamente ao inventário.
+
+##### Pode ser equipado por e as referências de ajuste adaptam meu modelo automaticamente?
+
+Não. Pode ser equipado por muda quem pode equipar o item. Uma referência de ajuste é apenas um guia visual e não é incluída na exportação. **Ajuste** seu próprio modelo e teste no jogo; ajuste automático e compatibilidade não foram verificados.
+
+##### Por que falta pele depois que encurto uma roupa?
+
+Em **Corpo por baixo**, mantenha o corpo ou as camadas de roupa que o componente selecionado não precisa mais recortar. Use uma pasta de mod DMM; pacotes .cdmw não podem incluir essas alterações. Outros itens equipados ainda podem ocultar essas camadas, então confira no jogo.
+
+##### Por que o tecido pintado não se move na prévia?
+
+Criar novo item não simula movimento de tecido. Mantenha **Tecido / física de referência** ativado para um modelo importado com pintura de tecido, aplique o posicionamento e confira os avisos. **Tecido pintado** e guias geradas são experimentais e ainda não foram verificados no jogo.
+
+### [Texturas](#workflow_overview)
+
 ##### Preciso instalar um conversor DDS?
 
-- Não.
-- Pacotes CDMW **cd-texture-dx.exe** e use-o para todos os fluxos de trabalho de visualização e reconstrução do DDS.
+Não. Pacotes CDMW **cd-texture-dx.exe** e use-o para todos os fluxos de trabalho de visualização e reconstrução do DDS.
 
 ##### Devo aumentar a escala de cada textura?
 
-- Não.
-
-1. Comece com cores visíveis, UI ou texturas emissivas.
-
-- **Normais**, máscaras compactadas, vetores, mapas de altura e mapas de deslocamento geralmente devem permanecer preservados em primeiro lugar, a menos que você conheça a família.
+Não. Comece com cores visíveis, UI ou texturas emissivas. **Normais**, máscaras compactadas, vetores, mapas de altura e mapas de deslocamento geralmente devem permanecer preservados em primeiro lugar, a menos que você conheça a família.
 
 ##### Quando devo usar o Substituto de Textura?
 
-1. Use-o para substituições PNG/DDS editadas únicas.
-1. Use o Fluxo de trabalho de textura para reconstrução em lote ou upscale em lote de uma árvore DDS solta.
+Use-o para substituições PNG/DDS editadas únicas. Use o Fluxo de trabalho de textura para reconstrução em lote ou upscale em lote de uma árvore DDS solta.
 
 ##### Qual é o primeiro backend mais seguro?
 
-1. Uso **Desativado** primeiro para provar os caminhos e o comportamento de reconstrução do DDS.
-
-- Em seguida, teste primeiro o Direct **Real-ESRGAN NCNN** ou em uma extração **chaiNNer** cadeia em um pequeno subconjunto.
+Uso **Desativado** primeiro para provar os caminhos e o comportamento de reconstrução do DDS. Em seguida, teste primeiro o Direct **Real-ESRGAN NCNN** ou em uma extração **chaiNNer** cadeia em um pequeno subconjunto.
 
 ##### Por que o brilho ou os detalhes da saída mudaram?
 
-- Modelos sofisticados e modos de correção podem alterar luma, contraste, alfa ou detalhes.
+Modelos sofisticados e modos de correção podem alterar luma, contraste, alfa ou detalhes. Compare com o original, teste um modelo diferente, reduza configurações agressivas ou tente a correção Source Match para texturas visíveis.
 
-1. Compare com o original, teste um modelo diferente, reduza configurações agressivas ou tente a correção Source Match para texturas visíveis.
+### Geral
 
 ##### O aplicativo pode aplicar patches aos arquivos diretamente?
 
-Somente para fluxos de trabalho suportados.
-
-> [!NOTE]
-> A navegação, visualização e extração comuns são somente leitura; as ações de patch exigem confirmação explícita e usam suporte de backup/restauração quando implementadas.
+A aplicação direta de patches nos arquivos do jogo e a instalação de overlays estão indisponíveis no momento. Navegação, prévia e extração são somente leitura; use as saídas de mod DMM compatíveis para suas edições.
 
 ##### Onde as configurações são armazenadas?
 
-- O arquivo de configuração e o cache são armazenados ao lado do executável ou do checkout de origem local.
-- Consulte [Configurações, arquivos e dependências](#settings_files).
+O arquivo de configuração e o cache são armazenados ao lado do executável ou do checkout de origem local. Consulte [Configurações, arquivos e dependências](#settings_files).
 
 ##### Por que a pesquisa não encontra meu tópico?
 
@@ -3140,4 +3190,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

@@ -149,47 +149,97 @@ If anything fails, open [Troubleshooting & Limits](#troubleshooting) and check t
 
 <a id="faq"></a>
 
+##### Should I use Mesh Editor or Create New Item?
+
+Use Mesh Editor to change an existing game model. Use Create New Item to make a separate item with its own identity, appearance and way to obtain it; you can open its imported model in Mesh Editor.
+
+### [Mesh Editor](#mesh_editor)
+
+##### Does Finish Edit Mesh install my changes?
+
+For a model opened from Archive Browser, **Finish Edit Mesh** accepts the edit and saves a draft. Use **Build Mod** to write the mod, then enable and mount it in DMM. **Free Edit** uses its separate package export.
+
+##### Why does a hidden part still appear in the export?
+
+**View** only hides a part in the preview. Use **Mod** or **Include** to leave it out of an eligible game-model export, then check **Output Preview**. In Create New Item, untick the whole component or delete the unwanted faces.
+
+##### How do I continue a saved mesh edit?
+
+Open **Drafts & Mods** and choose **Continue Editing** on the draft or built mod. **Finish** your changes before closing; edits still open in the editor and **Undo/Redo** history are not saved.
+
+##### Can I edit a model in Blender and bring it back?
+
+Use Export… to save GLB, FBX or OBJ with its companion files, then Open Package in CDMW... to return it. Keep the companions together. Exact return needs stable vertex and joint identities; topology edits can prevent it.
+
+##### Which Mesh Editor import weight option should I choose?
+
+**Keep Imported Weights** needs the model's matching game rig. **Reduce to Six Influences** trims compatible weights to the game's limit. **Transfer from Original** copies weights from the original surface; check the result in **Rig & Weights**.
+
+### [Create New Item](#new_item_studio)
+
+##### How should I choose a new-item template?
+
+Start with the same equipment family and test its original model with one shop route first. The template supplies game behaviour and dependencies, not an automatic fit for any imported shape.
+
+##### Why are my imported skin weights refused?
+
+**Keep imported weights** needs the template's own skeleton, with unchanged rest bones. Use **Export rig GLB…** to get that rig, or import with **Transfer from template** to copy its weights. Check the fit afterward.
+
+##### How do I bring Mesh Editor changes back to my new item?
+
+Choose **Finish and return to Create New Item**. CDMW accepts the edit and reapplies placement if it was already applied. If the edit stays open, finish it, then choose **Use Mesh Editor changes** in Create New Item.
+
+##### Why does Build plan report unapplied changes?
+
+Choose **Apply placement** after changing the imported model or its placement, then rebuild the plan. **Apply** staged effect changes too. Select each edited component to check its state; **Build plan** does not apply those edits for you.
+
+##### How do I export a new item and find it in game?
+
+Choose a shop, recipe or reward under **Distribution**. Export a DMM mod folder, or send a .cdmw package through Mod Management's **Send to DMM**. Enable the mod and any item registrations entry, then mount in DMM; the item is not added straight to your inventory.
+
+##### Do Wearable by and fitting references fit my model automatically?
+
+No. Wearable by changes who may equip the item. A fitting reference is only a visual guide and is not included in your export. **Fit** your own model and test it in game; automatic fitting and compatibility are not verified.
+
+##### Why is skin missing after I shorten a garment?
+
+In **Body underneath**, keep the body or clothing layers that the selected component no longer needs to cut. Use a DMM mod folder; .cdmw packages cannot carry these changes. Other equipped items can still hide those layers, so check in game.
+
+##### Why doesn't painted cloth move in the preview?
+
+Create New Item does not simulate cloth movement. Keep **Template cloth / physics** on for a cloth-painted import, apply placement and review the cloth warnings. **Painted cloth** and generated guides are experimental and have not been checked in game.
+
+### [Textures](#workflow_overview)
+
 ##### Do I need to install a DDS converter?
 
-- No.
-- CDMW bundles **cd-texture-dx.exe** and uses it for all DDS preview and rebuild workflows.
+No. CDMW bundles **cd-texture-dx.exe** and uses it for all DDS preview and rebuild workflows.
 
 ##### Should I upscale every texture?
 
-- No.
-
-1. Start with visible color, UI, or emissive textures.
-
-- **Normals**, packed masks, vectors, height maps, and displacement maps should usually stay preserve-first unless you know the family.
+No. Start with visible color, UI, or emissive textures. **Normals**, packed masks, vectors, height maps, and displacement maps should usually stay preserve-first unless you know the family.
 
 ##### When should I use Texture Replacer?
 
-1. Use it for one-off edited PNG/DDS replacements.
-1. Use Texture Workflow for batch rebuild or batch upscale of a loose DDS tree.
+Use it for one-off edited PNG/DDS replacements. Use Texture Workflow for batch rebuild or batch upscale of a loose DDS tree.
 
 ##### What is the safest first backend?
 
-1. Use **Disabled** first to prove paths and DDS rebuild behavior.
-
-- Then test direct **Real-ESRGAN NCNN** or a known-good **chaiNNer** chain on a small subset.
+Use **Disabled** first to prove paths and DDS rebuild behavior. Then test direct **Real-ESRGAN NCNN** or a known-good **chaiNNer** chain on a small subset.
 
 ##### Why did output brightness or detail change?
 
-- Upscale models and correction modes can shift luma, contrast, alpha, or detail.
+Upscale models and correction modes can shift luma, contrast, alpha, or detail. Compare against the original, test a different model, reduce aggressive settings, or try Source Match correction for visible textures.
 
-1. Compare against the original, test a different model, reduce aggressive settings, or try Source Match correction for visible textures.
+### General
 
 ##### Can the app patch archives directly?
 
-Only for supported workflows.
-
-> [!NOTE]
-> Ordinary browsing, preview, and extraction are read-only; patch actions require explicit confirmation and use backup/restore support where implemented.
+Direct archive patching and overlay installation are currently unavailable. Browsing, preview and extraction are read-only; use supported DMM mod outputs for edits.
 
 ##### Where are settings stored?
 
-- The config file and cache are stored beside the executable or local source checkout.
-- See [Settings, Files & Dependencies](#settings_files).
+The config file and cache are stored beside the executable or local source checkout. See [Settings, Files & Dependencies](#settings_files).
 
 ##### Why does search not find my topic?
 
@@ -3144,4 +3194,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

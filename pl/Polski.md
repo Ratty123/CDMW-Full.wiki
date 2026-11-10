@@ -149,47 +149,97 @@ Jeśli coś się nie powiedzie, otwórz [Rozwiązywanie problemów i ograniczeni
 
 <a id="faq"></a>
 
+##### Czy użyć Edytor siatki, czy Utwórz nowy przedmiot?
+
+Użyj Edytor siatki, aby zmienić istniejący model gry. Użyj Utwórz nowy przedmiot, aby utworzyć osobny przedmiot z własną tożsamością, wyglądem i sposobem zdobycia; jego zaimportowany model można otworzyć w Edytor siatki.
+
+### [Edytor siatki](#mesh_editor)
+
+##### Czy Zakończ edycję siatki instaluje moje zmiany?
+
+W przypadku modelu otwartego z Przeglądarka archiwów opcja **Zakończ edycję siatki** zatwierdza edycję i zapisuje wersję roboczą. Użyj **Zbuduj mod**, aby zapisać mod, a następnie włącz go i zamontuj w DMM. **Edycja swobodna** ma osobny eksport pakietu.
+
+##### Dlaczego ukryta część nadal pojawia się w eksporcie?
+
+**Widok** ukrywa część tylko w podglądzie. Użyj **Mod** lub **Uwzględnij**, aby wykluczyć ją z eksportu obsługiwanego modelu gry, a następnie sprawdź **Podgląd wyjściowy**. W Utwórz nowy przedmiot odznacz cały komponent lub usuń niechciane ściany.
+
+##### Jak kontynuować zapisaną edycję siatki?
+
+Otwórz **Szkice i mody** i wybierz **Kontynuuj edycję** dla wersji roboczej lub utworzonego moda. Zakończ edycję przed zamknięciem; niezakończone zmiany w edytorze i historia Cofnij/Ponów nie są zapisywane.
+
+##### Czy mogę edytować model w Blenderze i wczytać go z powrotem?
+
+Użyj Eksportuj…, aby zapisać GLB, FBX lub OBJ z plikami towarzyszącymi, a potem Otwórz pakiet w CDMW..., aby wczytać go z powrotem. Przechowuj pliki towarzyszące razem. Dokładny powrót wymaga zachowania tożsamości wierzchołków i stawów; zmiany topologii mogą go uniemożliwić.
+
+##### Którą opcję wag wybrać przy imporcie w Edytor siatki?
+
+**Zachowaj importowane wagi** wymaga pasującego rigu gry dla tego modelu. **Ogranicz do sześciu wpływów** ogranicza zgodne wagi do limitu gry. **Transfer z oryginału** kopiuje wagi z oryginalnej powierzchni; sprawdź wynik w **Szkielet i wagi**.
+
+### [Utwórz nowy przedmiot](#new_item_studio)
+
+##### Jak wybrać szablon nowego przedmiotu?
+
+Zacznij od tej samej rodziny wyposażenia i najpierw przetestuj oryginalny model z jednym sklepem. Szablon zapewnia zachowanie w grze i zależności, ale nie dopasowuje automatycznie każdego importowanego kształtu.
+
+##### Dlaczego importowane wagi skinningu są odrzucane?
+
+**Zachowaj zaimportowane wagi** wymaga własnego szkieletu szablonu, z niezmienionymi kośćmi w pozycji spoczynkowej. Uzyskaj ten rig przez **Eksportuj szkielet GLB…** lub importuj z **Przenieś z szablonu**, aby skopiować jego wagi. Następnie sprawdź dopasowanie.
+
+##### Jak przenieść zmiany z Edytor siatki do nowego przedmiotu?
+
+Wybierz **Zakończ i wróć do „Utwórz nowy przedmiot”**. CDMW przyjmuje edycję i ponownie stosuje położenie, jeśli zostało już zastosowane. Jeśli edycja pozostaje otwarta, zakończ ją, a potem wybierz **Użyj zmian z Edytora siatki** w Utwórz nowy przedmiot.
+
+##### Dlaczego Zbuduj plan zgłasza niezastosowane zmiany?
+
+Po zmianie importowanego modelu lub jego położenia wybierz **Zastosuj rozmieszczenie**, a następnie utwórz plan ponownie. **Zastosuj** też oczekujące zmiany efektów. Wybierz każdy edytowany komponent, aby sprawdzić jego stan; **Zbuduj plan** nie stosuje tych zmian za ciebie.
+
+##### Jak wyeksportować nowy przedmiot i znaleźć go w grze?
+
+Wybierz sklep, przepis lub nagrodę w **Dystrybucja**. Wyeksportuj folder moda DMM albo wyślij pakiet .cdmw przez **Wyślij do DMM** w Zarządzanie modami. Włącz mod oraz jego wpis rejestracji przedmiotów, jeśli występuje, i zamontuj go w DMM; przedmiot nie trafia od razu do ekwipunku.
+
+##### Czy Może nosić i wzorce dopasowania automatycznie dopasowują model?
+
+Nie. Może nosić zmienia, kto może założyć przedmiot. Wzorzec dopasowania to tylko pomoc wizualna i nie jest dołączany do eksportu. Dopasuj własny model i przetestuj go w grze; automatyczne dopasowanie i zgodność nie są zweryfikowane.
+
+##### Dlaczego brakuje skóry po skróceniu ubrania?
+
+W **Ciało pod spodem** zachowaj ciało lub warstwy ubrania, których wybrany komponent nie musi już wycinać. Użyj folderu moda DMM; pakiety .cdmw nie mogą zawierać tych zmian. Inne założone przedmioty mogą nadal ukrywać te warstwy, więc sprawdź wynik w grze.
+
+##### Dlaczego pomalowana tkanina nie porusza się w podglądzie?
+
+Utwórz nowy przedmiot nie symuluje ruchu tkaniny. Dla importu z malowaniem tkaniny pozostaw włączone **Tkanina / fizyka szablonu**, zastosuj położenie i sprawdź ostrzeżenia o tkaninie. **Pomalowana tkanina** i wygenerowane prowadnice są eksperymentalne i nie zostały sprawdzone w grze.
+
+### [Tekstury](#workflow_overview)
+
 ##### Czy muszę instalować konwerter DDS?
 
-- Nie.
-- Pakiety CDMW **cd-texture-dx.exe** i użyj go we wszystkich procesach podglądu i przebudowy DDS.
+Nie. Pakiety CDMW **cd-texture-dx.exe** i użyj go we wszystkich procesach podglądu i przebudowy DDS.
 
 ##### Czy powinienem skalować każdą teksturę?
 
-- Nie.
-
-1. Zacznij od widocznego koloru, interfejsu użytkownika lub tekstur emisyjnych.
-
-- **Normalne**, maski upakowane, wektory, mapy wysokości i mapy przemieszczeń powinny zazwyczaj zachować priorytet, chyba że znasz rodzinę.
+Nie. Zacznij od widocznego koloru, interfejsu użytkownika lub tekstur emisyjnych. **Normalne**, maski upakowane, wektory, mapy wysokości i mapy przemieszczeń powinny zazwyczaj zachować priorytet, chyba że znasz rodzinę.
 
 ##### Kiedy powinienem używać narzędzia Zastępowanie tekstur?
 
-1. Użyj go do jednorazowego edytowania zamienników PNG/DDS.
-1. Użyj przepływu pracy z teksturami do wsadowego przebudowy lub wsadowego skalowania luźnego drzewa DDS.
+Użyj go do jednorazowego edytowania zamienników PNG/DDS. Użyj przepływu pracy z teksturami do wsadowego przebudowy lub wsadowego skalowania luźnego drzewa DDS.
 
 ##### Jaki jest najbezpieczniejszy pierwszy backend?
 
-1. Użyj **Wyłączone** pierwszy, który sprawdza ścieżki i zachowanie odbudowy DDS.
-
-- Następnie przetestuj bezpośrednio **Real-ESRGAN NCNN** lub znanym dobrze **chaiNNer** łańcuch w małym podzbiorze.
+Użyj **Wyłączone** pierwszy, który sprawdza ścieżki i zachowanie odbudowy DDS. Następnie przetestuj bezpośrednio **Real-ESRGAN NCNN** lub znanym dobrze **chaiNNer** łańcuch w małym podzbiorze.
 
 ##### Dlaczego zmieniła się jasność lub szczegóły wyjściowe?
 
-- Ekskluzywne modele i tryby korekcji mogą zmieniać jasność, kontrast, alfa lub szczegółowość.
+Ekskluzywne modele i tryby korekcji mogą zmieniać jasność, kontrast, alfa lub szczegółowość. Porównaj z oryginałem, przetestuj inny model, zmniejsz agresywne ustawienia lub wypróbuj korekcję Source Match dla widocznych tekstur.
 
-1. Porównaj z oryginałem, przetestuj inny model, zmniejsz agresywne ustawienia lub wypróbuj korekcję Source Match dla widocznych tekstur.
+### Ogólne
 
 ##### Czy aplikacja może bezpośrednio łatać archiwa?
 
-Tylko w przypadku obsługiwanych przepływów pracy.
-
-> [!NOTE]
-> Zwykłe przeglądanie, podgląd i wyodrębnianie są dostępne tylko do odczytu; działania łatania wymagają wyraźnego potwierdzenia i korzystania z obsługi tworzenia kopii zapasowych/przywracania, jeśli są zaimplementowane.
+Bezpośrednie modyfikowanie archiwów i instalowanie nakładek są obecnie niedostępne. Przeglądanie, podgląd i wypakowywanie są tylko do odczytu; do zmian używaj obsługiwanych wyjść modów DMM.
 
 ##### Gdzie są przechowywane ustawienia?
 
-- Plik konfiguracyjny i pamięć podręczna są przechowywane obok pliku wykonywalnego lub źródła lokalnego.
-- Zobacz [Ustawienia, pliki i zależności](#settings_files).
+Plik konfiguracyjny i pamięć podręczna są przechowywane obok pliku wykonywalnego lub źródła lokalnego. Zobacz [Ustawienia, pliki i zależności](#settings_files).
 
 ##### Dlaczego wyszukiwanie nie znajduje mojego tematu?
 
@@ -3102,4 +3152,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

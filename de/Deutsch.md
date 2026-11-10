@@ -149,47 +149,97 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](#troubleshooti
 
 <a id="faq"></a>
 
+##### Soll ich Mesh-Editor oder Neuen Gegenstand erstellen verwenden?
+
+Mit Mesh-Editor änderst du ein vorhandenes Spielmodell. Mit Neuen Gegenstand erstellen erstellst du einen eigenen Gegenstand mit eigener Identität, eigenem Aussehen und einem Weg, ihn zu erhalten; sein importiertes Modell kannst du in Mesh-Editor öffnen.
+
+### [Mesh-Editor](#mesh_editor)
+
+##### Installiert Mesh-Bearbeitung abschließen meine Änderungen?
+
+Bei einem über Archiv-Browser geöffneten Modell übernimmt **Mesh-Bearbeitung abschließen** die Bearbeitung und speichert einen Entwurf. Mit **Mod erstellen** schreibst du die Mod; aktiviere und mounte sie anschließend in DMM. **Freie Bearbeitung** verwendet einen eigenen Paketexport.
+
+##### Warum erscheint ein ausgeblendetes Teil trotzdem im Export?
+
+**Ansicht** blendet ein Teil nur in der Vorschau aus. Schließe es bei einem unterstützten Spielmodell mit **Mod** oder **Einschließen** vom Export aus und prüfe **Ausgabevorschau**. In Neuen Gegenstand erstellen entfernst du das Häkchen der gesamten Komponente oder löschst die unerwünschten Flächen.
+
+##### Wie setze ich eine gespeicherte Mesh-Bearbeitung fort?
+
+Öffne **Entwürfe & Mods** und wähle beim Entwurf oder bei der erstellten Mod **Weiter bearbeiten**. Schließe die Bearbeitung vor dem Beenden ab; noch offene Änderungen im Editor und der Rückgängig-/Wiederholen-Verlauf werden nicht gespeichert.
+
+##### Kann ich ein Modell in Blender bearbeiten und zurückbringen?
+
+Speichere mit Exportieren… eine GLB-, FBX- oder OBJ-Datei samt Begleitdateien und kehre über Paket in CDMW öffnen... zurück. Bewahre die Begleitdateien zusammen auf. Die exakte Rückübernahme braucht unveränderte Vertex- und Gelenkidentitäten; Topologieänderungen können sie verhindern.
+
+##### Welche Gewichtsoption soll ich beim Import in Mesh-Editor wählen?
+
+**Importierte Gewichte beibehalten** benötigt das passende Spiel-Rig des Modells. **Auf sechs Einflüsse reduzieren** begrenzt kompatible Gewichte auf das Spiellimit. **Übertragung vom Original** kopiert Gewichte von der Originaloberfläche; prüfe das Ergebnis unter **Rig und Gewichte**.
+
+### [Neuen Gegenstand erstellen](#new_item_studio)
+
+##### Wie wähle ich eine Vorlage für einen neuen Gegenstand?
+
+Beginne mit derselben Ausrüstungsfamilie und teste zuerst das Originalmodell mit einem einzigen Shop. Die Vorlage liefert Spielverhalten und Abhängigkeiten, aber keine automatische Anpassung an jede importierte Form.
+
+##### Warum werden meine importierten Skinning-Gewichte abgelehnt?
+
+**Importierte Gewichte beibehalten** benötigt das eigene Skelett der Vorlage mit unveränderten Knochen in der Ruhepose. Hole dieses Rig über **Rig als GLB exportieren…** oder importiere mit **Von Vorlage übertragen**, um dessen Gewichte zu übernehmen. Prüfe danach die Passform.
+
+##### Wie übernehme ich Änderungen aus Mesh-Editor in meinen neuen Gegenstand?
+
+Wähle **Abschließen und zu „Neuen Gegenstand erstellen“ zurückkehren**. CDMW übernimmt die Bearbeitung und wendet die Platzierung erneut an, falls sie zuvor angewendet wurde. Bleibt die Bearbeitung offen, schließe sie ab und wähle in Neuen Gegenstand erstellen die Option **Mesh-Editor-Änderungen verwenden**.
+
+##### Warum meldet Plan erstellen nicht angewendete Änderungen?
+
+Wähle nach Änderungen am importierten Modell oder seiner Platzierung **Platzierung anwenden** und erstelle den Plan neu. Wende auch vorgemerkte Effektänderungen an. Prüfe den Zustand jeder bearbeiteten Komponente; **Plan erstellen** übernimmt diese Änderungen nicht für dich.
+
+##### Wie exportiere ich einen neuen Gegenstand und finde ihn im Spiel?
+
+Wähle unter **Verteilung** einen Shop, ein Rezept oder eine Belohnung. Exportiere einen DMM-Mod-Ordner oder sende ein .cdmw-Paket über **An DMM senden** in Mod-Verwaltung. Aktiviere die Mod und gegebenenfalls ihren Gegenstandsregistrierungseintrag und mounte sie in DMM; der Gegenstand landet nicht direkt im Inventar.
+
+##### Passen Tragbar von und Anprobereferenzen mein Modell automatisch an?
+
+Nein. Tragbar von ändert, wer den Gegenstand ausrüsten darf. Eine Anprobereferenz dient nur als visuelle Hilfe und wird nicht mitexportiert. Passe dein eigenes Modell an und teste es im Spiel; automatische **Anpassung** und Kompatibilität sind nicht bestätigt.
+
+##### Warum fehlt Haut, nachdem ich ein Kleidungsstück gekürzt habe?
+
+Behalte unter **Körper darunter** die Körper- oder Kleidungsschichten bei, die die gewählte Komponente nicht mehr ausschneiden soll. Verwende einen DMM-Mod-Ordner; .cdmw-Pakete können diese Änderungen nicht enthalten. Andere ausgerüstete Gegenstände können diese Schichten weiterhin ausblenden, also prüfe es im Spiel.
+
+##### Warum bewegt sich bemalter Stoff nicht in der Vorschau?
+
+Neuen Gegenstand erstellen simuliert keine Stoffbewegung. Lasse **Vorlagenstoff / Physik** für einen Import mit Stoffbemalung aktiviert, wende die Platzierung an und prüfe die Stoffwarnungen. **Bemalter Stoff** und erzeugte Stoffführungen sind experimentell und wurden noch nicht im Spiel geprüft.
+
+### [Texturen](#workflow_overview)
+
 ##### Muss ich einen DDS-Konverter installieren?
 
-- Nein.
-- CDMW-Pakete **cd-texture-dx.exe** und es für alle DDS-Vorschau- und Neuaufbau-Workflows verwenden.
+Nein. CDMW-Pakete **cd-texture-dx.exe** und es für alle DDS-Vorschau- und Neuaufbau-Workflows verwenden.
 
 ##### Soll ich jede Textur hochskalieren?
 
-- Nein.
-
-1. Beginnen Sie mit sichtbaren Farben, Benutzeroberflächen oder emittierenden Texturen.
-
-- **Normalen**, gepackte Masken, Vektoren, Höhenkarten und Verschiebungskarten sollten normalerweise zuerst erhalten bleiben, es sei denn, Sie kennen die Familie.
+Nein. Beginnen Sie mit sichtbaren Farben, Benutzeroberflächen oder emittierenden Texturen. **Normalen**, gepackte Masken, Vektoren, Höhenkarten und Verschiebungskarten sollten normalerweise zuerst erhalten bleiben, es sei denn, Sie kennen die Familie.
 
 ##### Wann sollte ich Textur-Ersetzer verwenden?
 
-1. Verwenden Sie es für einmalig bearbeitete PNG/DDS Ersatz.
-1. Verwenden Sie Textur-Workflow für die Batch-Neuerstellung oder Batch-Hochskalierung eines losen DDS-Baums.
+Verwenden Sie es für einmalig bearbeitete PNG/DDS Ersatz. Verwenden Sie Textur-Workflow für die Batch-Neuerstellung oder Batch-Hochskalierung eines losen DDS-Baums.
 
 ##### Was ist das sicherste erste Backend?
 
-1. Verwenden Sie **Deaktiviert** Zuerst, um Pfade und DDS-Neuaufbauverhalten zu beweisen.
-
-- Dann testen Sie direkt **Real-ESRGAN NCNN** oder einem bekanntermaßen guten **chaiNNer** Kette auf einer kleinen Teilmenge.
+Verwenden Sie **Deaktiviert** Zuerst, um Pfade und DDS-Neuaufbauverhalten zu beweisen. Dann testen Sie direkt **Real-ESRGAN NCNN** oder einem bekanntermaßen guten **chaiNNer** Kette auf einer kleinen Teilmenge.
 
 ##### Warum haben sich die Ausgabehelligkeit oder -details geändert?
 
-- Upscale-Modelle und Korrekturmodi können Luminanz, Kontrast, Alpha oder Details verschieben.
+Upscale-Modelle und Korrekturmodi können Luminanz, Kontrast, Alpha oder Details verschieben. Vergleichen Sie mit dem Original, testen Sie ein anderes Modell, reduzieren Sie aggressive Einstellungen oder versuchen Sie es mit der Source Match-Korrektur für sichtbare Texturen.
 
-1. Vergleichen Sie mit dem Original, testen Sie ein anderes Modell, reduzieren Sie aggressive Einstellungen oder versuchen Sie es mit der Source Match-Korrektur für sichtbare Texturen.
+### Allgemein
 
 ##### Kann die App Archive direkt patchen?
 
-Nur für unterstützte Workflows.
-
-> [!NOTE]
-> Normales Durchsuchen, Vorschau und Extrahieren sind schreibgeschützt; Patch-Aktionen erfordern eine explizite Bestätigung und nutzen die Sicherungs-/Wiederherstellungsunterstützung, sofern implementiert.
+Direktes Patchen von Archiven und Overlay-Installation sind derzeit nicht verfügbar. Durchsuchen, Vorschau und Extraktion sind schreibgeschützt; nutze für Änderungen die unterstützten DMM-Mod-Ausgaben.
 
 ##### Wo werden die Einstellungen gespeichert?
 
-- Die Konfigurationsdatei und der Cache werden neben der ausführbaren Datei oder dem Auschecken der lokalen Quelle gespeichert.
-- Siehe [Einstellungen, Dateien & Abhängigkeiten](#settings_files).
+Die Konfigurationsdatei und der Cache werden neben der ausführbaren Datei oder dem Auschecken der lokalen Quelle gespeichert. Siehe [Einstellungen, Dateien & Abhängigkeiten](#settings_files).
 
 ##### Warum findet die Suche mein Thema nicht?
 
@@ -3108,4 +3158,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

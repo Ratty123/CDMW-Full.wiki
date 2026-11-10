@@ -149,47 +149,97 @@ Si quelque chose échoue, ouvrez [Dépannage et limites](#troubleshooting) et v�
 
 <a id="faq"></a>
 
+##### Dois-je utiliser Éditeur de maillage ou Créer un nouvel objet ?
+
+Utilisez Éditeur de maillage pour modifier un modèle existant du jeu. Utilisez Créer un nouvel objet pour créer un objet distinct avec sa propre identité, son apparence et un moyen de l'obtenir ; son modèle importé peut être ouvert dans Éditeur de maillage.
+
+### [Éditeur de maillage](#mesh_editor)
+
+##### Terminer l'édition du maillage installe-t-il mes modifications ?
+
+Pour un modèle ouvert depuis Navigateur d'archives, **Terminer l'édition du maillage** valide la modification et enregistre un brouillon. Utilisez **Créer un mod** pour écrire le mod, puis activez-le et montez-le dans DMM. **Édition libre** possède son propre export de paquet.
+
+##### Pourquoi une pièce masquée figure-t-elle encore dans l'export ?
+
+**Vue** masque uniquement la pièce dans l'aperçu. Pour un modèle de jeu compatible, excluez-la de l'export avec **Mod** ou **Inclure**, puis vérifiez **Aperçu de la sortie**. Dans Créer un nouvel objet, décochez le composant entier ou supprimez les faces indésirables.
+
+##### Comment reprendre une modification de maillage enregistrée ?
+
+Ouvrez **Brouillons et mods** et choisissez **Continuer l'édition** sur le brouillon ou le mod créé. Terminez vos modifications avant de fermer ; les modifications encore ouvertes dans l'éditeur et l'historique Annuler/Rétablir ne sont pas enregistrés.
+
+##### Puis-je modifier un modèle dans Blender et le réimporter ?
+
+Utilisez Exporter… pour enregistrer un GLB, FBX ou OBJ avec ses fichiers compagnons, puis Ouvrir le paquet dans CDMW... pour le réimporter. Gardez les fichiers compagnons ensemble. Le retour exact exige des identités de sommets et d'articulations stables ; modifier la topologie peut l'empêcher.
+
+##### Quelle option de poids choisir à l'importation dans Éditeur de maillage ?
+
+**Conserver les poids importés** exige le rig du jeu correspondant au modèle. **Réduire à six influences** réduit les poids compatibles à la limite du jeu. **Transfert depuis l'original** copie les poids de la surface d'origine ; vérifiez le résultat dans **Armature et poids**.
+
+### [Créer un nouvel objet](#new_item_studio)
+
+##### Comment choisir un modèle de base pour un nouvel objet ?
+
+Commencez par la même famille d'équipement et testez d'abord son modèle d'origine avec une seule boutique. Le modèle de base fournit le comportement en jeu et les dépendances, sans ajuster automatiquement toute forme importée.
+
+##### Pourquoi mes poids de skinning importés sont-ils refusés ?
+
+**Conserver les poids importés** exige le squelette propre au modèle de base, avec ses os au repos inchangés. Obtenez ce rig avec **Exporter l'armature en GLB…**, ou importez avec **Transférer depuis le modèle** pour copier ses poids. Vérifiez ensuite l'ajustement.
+
+##### Comment récupérer les modifications de Éditeur de maillage dans mon nouvel objet ?
+
+Choisissez **Terminer et revenir à Créer un nouvel objet**. CDMW accepte la modification et réapplique le placement s'il avait déjà été appliqué. Si la modification reste ouverte, terminez-la, puis choisissez **Utiliser les modifications de l’Éditeur de maillage** dans Créer un nouvel objet.
+
+##### Pourquoi Construire le plan signale-t-il des modifications non appliquées ?
+
+Choisissez **Appliquer le placement** après avoir modifié le modèle importé ou son placement, puis recréez le plan. Appliquez aussi les modifications d'effets en attente. Sélectionnez chaque composant modifié pour vérifier son état ; **Construire le plan** n'applique pas ces modifications à votre place.
+
+##### Comment exporter un nouvel objet et le trouver en jeu ?
+
+Choisissez une boutique, une recette ou une récompense dans **Répartition**. Exportez un dossier de mod DMM, ou envoyez un paquet .cdmw via **Envoyer vers DMM** dans Gestion des mods. Activez le mod et son éventuelle entrée d'enregistrement des objets, puis montez-le dans DMM ; l'objet n'est pas ajouté directement à votre inventaire.
+
+##### Peut être porté par et les références d'ajustement adaptent-ils automatiquement mon modèle ?
+
+Non. Peut être porté par change qui peut équiper l'objet. Une référence d'ajustement est un guide visuel uniquement et n'est pas incluse dans l'export. Ajustez votre propre modèle et testez-le en jeu ; l'ajustement automatique et la compatibilité ne sont pas vérifiés.
+
+##### Pourquoi manque-t-il de la peau après avoir raccourci un vêtement ?
+
+Dans **Corps en dessous**, conservez le corps ou les couches de vêtements que le composant sélectionné ne doit plus découper. Utilisez un dossier de mod DMM ; les paquets .cdmw ne peuvent pas contenir ces changements. D'autres objets équipés peuvent encore masquer ces couches : vérifiez en jeu.
+
+##### Pourquoi le tissu peint ne bouge-t-il pas dans l'aperçu ?
+
+Créer un nouvel objet ne simule pas le mouvement du tissu. Gardez **Tissu / physique de référence** activé pour un modèle importé avec de la peinture de tissu, appliquez le placement et examinez les avertissements. Le tissu peint et les guides générés sont expérimentaux et n'ont pas été vérifiés en jeu.
+
+### [Textures](#workflow_overview)
+
 ##### Dois-je installer un convertisseur DDS ?
 
-- Non.
-- Offres groupées CDMW **cd-texture-dx.exe** et l'utilise pour tous les flux de travail d’aperçu et de reconstruction DDS.
+Non. Offres groupées CDMW **cd-texture-dx.exe** et l'utilise pour tous les flux de travail d’aperçu et de reconstruction DDS.
 
 ##### Dois-je mettre à l'échelle chaque texture ?
 
-- Non.
-
-1. Commencez par des couleurs visibles, une interface utilisateur ou des textures émissives.
-
-- Les normales, les masques compressés, les vecteurs, les cartes de hauteur et les cartes de déplacement doivent généralement rester préservés en premier, sauf si vous connaissez la famille.
+Non. Commencez par des couleurs visibles, une interface utilisateur ou des textures émissives. Les normales, les masques compressés, les vecteurs, les cartes de hauteur et les cartes de déplacement doivent généralement rester préservés en premier, sauf si vous connaissez la famille.
 
 ##### Quand dois-je utiliser Remplaceur de texture ?
 
-1. Utilisez-le pour des remplacements PNG/DDS modifiés ponctuels.
-1. Utilisez Texture Workflow pour la reconstruction par lots ou la mise à niveau par lots d'une arborescence DDS libre.
+Utilisez-le pour des remplacements PNG/DDS modifiés ponctuels. Utilisez Texture Workflow pour la reconstruction par lots ou la mise à niveau par lots d'une arborescence DDS libre.
 
 ##### Quel est le premier backend le plus sûr ?
 
-1. Utilisez **Désactivé** d'abord pour prouver les chemins et le comportement de reconstruction DDS.
-
-- Ensuite, testez directement **Real-ESRGAN NCNN** ou une extraction connue **chaiNNer** chaîne sur un petit sous-ensemble.
+Utilisez **Désactivé** d'abord pour prouver les chemins et le comportement de reconstruction DDS. Ensuite, testez directement **Real-ESRGAN NCNN** ou une extraction connue **chaiNNer** chaîne sur un petit sous-ensemble.
 
 ##### Pourquoi la luminosité ou les détails de sortie ont-ils changé ?
 
-- Amélioration des modèles et des modes de correction peuvent modifier la luminance, le contraste, l'alpha ou les détails.
+Amélioration des modèles et des modes de correction peuvent modifier la luminance, le contraste, l'alpha ou les détails. Comparez avec l'original, testez un modèle différent, réduisez les paramètres agressifs ou essayez la correction Source Match pour les textures visibles.
 
-1. Comparez avec l'original, testez un modèle différent, réduisez les paramètres agressifs ou essayez la correction Source Match pour les textures visibles.
+### Général
 
 ##### Le correctif de l'application peut-il être archivé directement ?
 
-Uniquement pour les workflows pris en charge.
-
-> [!NOTE]
-> La navigation, l'aperçu et l'extraction ordinaires sont en lecture seule ; Les actions de correctif nécessitent une confirmation explicite et utilisent la prise en charge de la sauvegarde/restauration lorsqu'elles sont mises en œuvre.
+La modification directe des archives et l'installation d'overlays sont actuellement indisponibles. La navigation, l'aperçu et l'extraction sont en lecture seule ; utilisez les sorties de mod DMM prises en charge pour vos modifications.
 
 ##### Où sont stockés les paramètres ?
 
-- Le fichier de configuration et le cache sont stockés à côté de l'exécutable ou de l'extraction de la source locale.
-- Voir [Paramètres, fichiers et dépendances](#settings_files).
+Le fichier de configuration et le cache sont stockés à côté de l'exécutable ou de l'extraction de la source locale. Voir [Paramètres, fichiers et dépendances](#settings_files).
 
 ##### Pourquoi la recherche ne trouve-t-elle pas mon sujet ?
 
@@ -3140,4 +3190,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

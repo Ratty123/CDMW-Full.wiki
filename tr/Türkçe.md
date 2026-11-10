@@ -149,48 +149,97 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](#
 
 <a id="faq"></a>
 
+##### Mesh Düzenleyici mi yoksa Yeni Öğe Oluştur mi kullanmalıyım?
+
+Mevcut bir oyun modelini değiştirmek için Mesh Düzenleyici kullanın. Kendine ait kimliği, görünümü ve elde edilme yolu olan ayrı bir eşya oluşturmak için Yeni Öğe Oluştur kullanın; içe aktardığınız modeli Mesh Düzenleyici içinde açabilirsiniz.
+
+### [Mesh Düzenleyici](#mesh_editor)
+
+##### Mesh Düzenlemeyi Bitir değişikliklerimi oyuna kurar mı?
+
+Arşiv Tarayıcısı üzerinden açılan bir modelde **Mesh Düzenlemeyi Bitir**, düzenlemeyi kabul eder ve bir taslak kaydeder. Modu yazmak için **Mod Oluştur** kullanın, ardından DMM'de etkinleştirip bağlayın. **Serbest Düzenleme** kendi ayrı paket dışa aktarımını kullanır.
+
+##### Gizlenen bir parça neden dışa aktarımda hâlâ görünüyor?
+
+**Görünüm** parçayı yalnızca önizlemede gizler. Desteklenen bir oyun modelinin dışa aktarımından çıkarmak için **Mod** veya **Dahil et** kullanın, ardından **Çıktı Önizlemesi** ile kontrol edin. Yeni Öğe Oluştur içinde tüm bileşenin işaretini kaldırın veya istemediğiniz yüzleri silin.
+
+##### Kaydedilmiş bir ağ düzenlemesine nasıl devam ederim?
+
+**Taslaklar ve Modlar** bölümünü açıp taslak veya oluşturulmuş mod üzerinde **Düzenlemeye Devam Et** seçin. Kapatmadan önce düzenlemeleri tamamlayın; editörde hâlâ açık olan düzenlemeler ve Geri Al/Yinele geçmişi kaydedilmez.
+
+##### Bir modeli Blender'da düzenleyip geri getirebilir miyim?
+
+Dışa aktar… ile GLB, FBX veya OBJ dosyasını eşlik eden dosyalarıyla kaydedin, ardından geri getirmek için Paketi CDMW'te açın... kullanın. Eşlik eden dosyaları birlikte tutun. Birebir geri dönüş, köşe ve eklem kimliklerinin korunmasını gerektirir; topoloji değişiklikleri bunu engelleyebilir.
+
+##### Mesh Düzenleyici içe aktarımında hangi ağırlık seçeneğini seçmeliyim?
+
+**İçe Aktarılan Ağırlıkları Koru**, modelin eşleşen oyun rigini gerektirir. **Altı Etkiye İndir**, uyumlu ağırlıkları oyunun sınırına indirir. **Orijinalden aktar**, ağırlıkları özgün yüzeyden kopyalar; sonucu **Rig ve Ağırlıklar** bölümünde kontrol edin.
+
+### [Yeni Öğe Oluştur](#new_item_studio)
+
+##### Yeni bir eşya için şablonu nasıl seçmeliyim?
+
+Aynı ekipman ailesinden başlayın ve önce özgün modeli tek bir dükkân üzerinden deneyin. Şablon, oyun davranışını ve bağımlılıkları sağlar; içe aktarılan her şekli otomatik olarak uydurmaz.
+
+##### İçe aktardığım iskelet ağırlıkları neden reddediliyor?
+
+**İçe aktarılan ağırlıkları koru**, dinlenme konumundaki kemikleri değiştirilmemiş şablon iskeletini gerektirir. Bu rigi **Rig'i GLB olarak dışa aktar…** ile alın veya ağırlıklarını kopyalamak için **Şablondan aktar** ile içe aktarın. Ardından oturuşunu kontrol edin.
+
+##### Mesh Düzenleyici değişikliklerini yeni eşyama nasıl geri aktarırım?
+
+**Bitir ve Yeni Öğe Oluştur ekranına dön** seçin. CDMW düzenlemeyi kabul eder ve yerleştirme daha önce uygulandıysa yeniden uygular. Düzenleme açık kalırsa tamamlayın, ardından Yeni Öğe Oluştur içinde **Mesh Düzenleyici değişikliklerini kullan** seçin.
+
+##### Plan oluştur neden uygulanmamış değişiklik bildiriyor?
+
+İçe aktarılan modeli veya yerleştirmesini değiştirdikten sonra **Yerleştirmeyi uygula** seçin, ardından planı yeniden oluşturun. Bekleyen efekt değişikliklerini de uygulayın. Durumunu kontrol etmek için düzenlenen her bileşeni seçin; **Plan oluştur** bu değişiklikleri sizin yerinize uygulamaz.
+
+##### Yeni bir eşyayı nasıl dışa aktarır ve oyunda bulurum?
+
+**Dağıtım** altında bir dükkân, tarif veya ödül seçin. DMM mod klasörü dışa aktarın ya da .cdmw paketini Mod yönetimi içindeki **DMM'ye gönder** ile gönderin. Modu ve varsa eşya kayıt girdisini etkinleştirip DMM'de bağlayın; eşya doğrudan envanterinize eklenmez.
+
+##### Giyebilenler ve oturtma referansları modelimi otomatik olarak uydurur mu?
+
+Hayır. Giyebilenler, eşyayı kimin kuşanabileceğini değiştirir. Oturtma referansı yalnızca görsel bir rehberdir ve dışa aktarıma dahil edilmez. Kendi modelinizi uydurup oyunda deneyin; otomatik oturtma ve uyumluluk doğrulanmamıştır.
+
+##### Bir giysiyi kısalttıktan sonra neden deri eksik görünüyor?
+
+**Alttaki vücut** bölümünde seçili bileşenin artık kesmesi gerekmeyen gövdeyi veya giysi katmanlarını koruyun. DMM mod klasörü kullanın; .cdmw paketleri bu değişiklikleri taşıyamaz. Kuşanılan başka eşyalar bu katmanları yine gizleyebilir, bu yüzden oyunda kontrol edin.
+
+##### Boyanmış kumaş neden önizlemede hareket etmiyor?
+
+Yeni Öğe Oluştur, kumaş hareketini simüle etmez. Kumaş boyaması olan bir içe aktarım için **Şablon kumaşı / fizik** açık kalsın; yerleştirmeyi uygulayıp kumaş uyarılarını inceleyin. Boyanmış kumaş ve oluşturulan kılavuzlar deneyseldir ve oyunda kontrol edilmemiştir.
+
+### [Dokular](#workflow_overview)
+
 ##### DDS dönüştürücü yüklemem gerekiyor mu?
 
-- Hayır.
-- CDMW paketleri **cd-texture-dx.exe** geri gönderin ve bunu tüm DDS önizleme ve yeniden oluşturma iş akışları için kullanın.
+Hayır. CDMW paketleri **cd-texture-dx.exe** geri gönderin ve bunu tüm DDS önizleme ve yeniden oluşturma iş akışları için kullanın.
 
 ##### Her dokuyu yükseltmeli miyim?
 
-- Hayır.
-
-1. Görünür renk, kullanıcı arayüzü veya yayıcı dokularla başlayın.
-
-- Aileyi tanımadığınız sürece normaller, paketlenmiş maskeler, vektörler, yükseklik haritaları ve yer değiştirme haritaları genellikle öncelikli olarak korunmalıdır.
+Hayır. Görünür renk, kullanıcı arayüzü veya yayıcı dokularla başlayın. Aileyi tanımadığınız sürece normaller, paketlenmiş maskeler, vektörler, yükseklik haritaları ve yer değiştirme haritaları genellikle öncelikli olarak korunmalıdır.
 
 ##### Doku Değiştirici'yi ne zaman kullanmalıyım?
 
-1. Bir defaya mahsus düzenlenen PNG/DDS değişimleri için bunu kullanın.
-1. Ayrı dosyalı bir DDS ağacını toplu olarak yeniden oluşturmak veya toplu olarak ölçeklendirmek için Doku İş Akışı'nı kullanın.
+Bir defaya mahsus düzenlenen PNG/DDS değişimleri için bunu kullanın. Ayrı dosyalı bir DDS ağacını toplu olarak yeniden oluşturmak veya toplu olarak ölçeklendirmek için Doku İş Akışı'nı kullanın.
 
 ##### En güvenli ilk arka uç nedir?
 
-1. Kullanın **Devre dışı** ilk olarak yolları ve DDS yeniden oluşturma davranışını kanıtlamak için.
-
-- Daha sonra ilk olarak doğrudan **Real-ESRGAN NCNN** veya iyi olduğu bilinen **chaiNNer** küçük bir alt kümedeki zincir.
+Kullanın **Devre dışı** ilk olarak yolları ve DDS yeniden oluşturma davranışını kanıtlamak için. Daha sonra ilk olarak doğrudan **Real-ESRGAN NCNN** veya iyi olduğu bilinen **chaiNNer** küçük bir alt kümedeki zincir.
 
 ##### Çıktı parlaklığı veya ayrıntı neden değişti?
 
-- Yükseltilmiş modeller ve düzeltme modları luma, kontrast, alfa veya ayrıntıyı değiştirebilir.
+Yükseltilmiş modeller ve düzeltme modları luma, kontrast, alfa veya ayrıntıyı değiştirebilir. Orijinalle karşılaştırın, farklı bir modeli test edin, agresif ayarları azaltın veya görünür dokular için Kaynak Eşleştirme düzeltmesini deneyin.
 
-1. Orijinalle karşılaştırın, farklı bir modeli test edin, agresif ayarları azaltın veya görünür dokular için Kaynak Eşleştirme düzeltmesini deneyin.
+### Genel
 
 ##### Uygulama yaması doğrudan arşivlenebilir mi?
 
-Yalnızca desteklenen iş akışları için.
-
-> [!NOTE]
-> Sıradan tarama, önizleme ve çıkartma salt okunurdur; yama eylemleri açık onay gerektirir ve uygulandığı yerde yedekleme/geri yükleme desteğini kullanır.
+Arşivleri doğrudan yamalama ve overlay kurulumu şu anda kullanılamıyor. Göz atma, önizleme ve çıkarma salt okunurdur; düzenlemeler için desteklenen DMM mod çıktılarını kullanın.
 
 ##### Ayarlar nerede saklanır?
 
-- Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ödemesinin yanında saklanır.
-- Bkz.
-- [Ayarlar, Dosyalar ve Bağımlılıklar](#settings_files).
+Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ödemesinin yanında saklanır. Bkz. [Ayarlar, Dosyalar ve Bağımlılıklar](#settings_files).
 
 ##### Arama neden konumu bulamıyor?
 
@@ -3133,4 +3182,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`

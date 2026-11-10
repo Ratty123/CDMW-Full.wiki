@@ -149,47 +149,97 @@ Si algo falla, abre [Solución de problemas y límites](#troubleshooting) y veri
 
 <a id="faq"></a>
 
+##### ¿Debo usar Editor de mallas o Crear objeto nuevo?
+
+Usa Editor de mallas para modificar un modelo existente del juego. Usa Crear objeto nuevo para crear un objeto independiente con su propia identidad, apariencia y forma de obtenerlo; puedes abrir su modelo importado en Editor de mallas.
+
+### [Editor de mallas](#mesh_editor)
+
+##### ¿Finalizar edición de malla instala mis cambios?
+
+Para un modelo abierto desde Explorador de archivos, **Finalizar edición de malla** acepta la edición y guarda un borrador. Usa **Construir mod** para escribir el mod, luego actívalo y móntalo en DMM. **Edición libre** tiene su propia exportación de paquetes.
+
+##### ¿Por qué una pieza oculta sigue apareciendo en la exportación?
+
+**Vista** solo oculta una pieza en la vista previa. Usa **Mod** o **Incluir** para excluirla de la exportación de un modelo de juego compatible y comprueba **Vista previa de salida**. En Crear objeto nuevo, desmarca el componente completo o elimina las caras que no quieras.
+
+##### ¿Cómo continúo una edición de malla guardada?
+
+Abre **Borradores y mods** y elige **Seguir editando** en el borrador o mod creado. Finaliza los cambios antes de cerrar; las ediciones aún abiertas en el editor y el historial de Deshacer/Rehacer no se guardan.
+
+##### ¿Puedo editar un modelo en Blender y traerlo de vuelta?
+
+Usa Exportar… para guardar GLB, FBX u OBJ con sus archivos complementarios, y luego Abrir paquete en CDMW... para traerlo de vuelta. Mantén juntos los archivos complementarios. El retorno exacto necesita identidades estables de vértices y articulaciones; los cambios de topología pueden impedirlo.
+
+##### ¿Qué opción de pesos debo elegir al importar en Editor de mallas?
+
+**Conservar pesos importados** requiere el rig del juego correspondiente al modelo. **Reducir a seis influencias** reduce los pesos compatibles al límite del juego. **Transferencia desde el original** copia los pesos de la superficie original; revisa el resultado en **Esqueleto y pesos**.
+
+### [Crear objeto nuevo](#new_item_studio)
+
+##### ¿Cómo elijo una plantilla para un objeto nuevo?
+
+Empieza con la misma familia de equipamiento y prueba primero su modelo original con una sola tienda. La plantilla aporta el comportamiento en el juego y las dependencias, pero no adapta automáticamente cualquier forma importada.
+
+##### ¿Por qué se rechazan los pesos de skinning importados?
+
+**Conservar pesos importados** necesita el esqueleto propio de la plantilla, con los huesos en reposo sin modificar. Usa **Exportar esqueleto GLB…** para obtener ese rig, o importa con **Transferir desde plantilla** para copiar sus pesos. Comprueba después el ajuste.
+
+##### ¿Cómo devuelvo los cambios de Editor de mallas a mi objeto nuevo?
+
+Elige **Finalizar y volver a Crear objeto nuevo**. CDMW acepta la edición y vuelve a aplicar la colocación si ya se había aplicado. Si la edición sigue abierta, finalízala y elige **Usar cambios del Editor de mallas** en Crear objeto nuevo.
+
+##### ¿Por qué Construir plan indica que hay cambios sin aplicar?
+
+Elige **Aplicar colocación** después de cambiar el modelo importado o su colocación, y vuelve a crear el plan. Aplica también los cambios de efectos pendientes. Selecciona cada componente editado para comprobar su estado; **Construir plan** no aplica esas ediciones por ti.
+
+##### ¿Cómo exporto un objeto nuevo y lo encuentro en el juego?
+
+Elige una tienda, receta o recompensa en **Distribución**. Exporta una carpeta de mod DMM, o envía un paquete .cdmw mediante **Enviar a DMM** en Gestión de mods. Activa el mod y su entrada de registro de objetos, si la hay, y móntalo en DMM; el objeto no se añade directamente al inventario.
+
+##### ¿Lo puede equipar y las referencias de ajuste adaptan mi modelo automáticamente?
+
+No. Lo puede equipar cambia quién puede equipar el objeto. Una referencia de ajuste es solo una guía visual y no se incluye en la exportación. Ajusta tu propio modelo y pruébalo en el juego; el ajuste automático y la compatibilidad no están verificados.
+
+##### ¿Por qué falta piel después de acortar una prenda?
+
+En **Cuerpo debajo**, conserva el cuerpo o las capas de ropa que el componente seleccionado ya no necesita recortar. Usa una carpeta de mod DMM; los paquetes .cdmw no pueden contener esos cambios. Otros objetos equipados aún pueden ocultar esas capas, así que compruébalo en el juego.
+
+##### ¿Por qué la tela pintada no se mueve en la vista previa?
+
+Crear objeto nuevo no simula el movimiento de la tela. Mantén **Tela / física de la plantilla** activado para un modelo importado con pintura de tela, aplica la colocación y revisa las advertencias. La tela pintada y las guías generadas son experimentales y no se han comprobado en el juego.
+
+### [Texturas](#workflow_overview)
+
 ##### ¿Necesito instalar un convertidor DDS?
 
-- No.
-- Paquetes CDMW **cd-texture-dx.exe** y lo usa para todos los flujos de trabajo de vista previa y reconstrucción de DDS.
+No. Paquetes CDMW **cd-texture-dx.exe** y lo usa para todos los flujos de trabajo de vista previa y reconstrucción de DDS.
 
 ##### ¿Debería mejorar cada textura?
 
-- No.
-
-1. Comience con colores visibles, UI o texturas emisivas.
-
-- Normalmente, las normales, las máscaras empaquetadas, los vectores, los mapas de altura y los mapas de desplazamiento deben permanecer preservados primero a menos que conozcas la familia.
+No. Comience con colores visibles, UI o texturas emisivas. Normalmente, las normales, las máscaras empaquetadas, los vectores, los mapas de altura y los mapas de desplazamiento deben permanecer preservados primero a menos que conozcas la familia.
 
 ##### ¿Cuándo debo usar Reemplazo de texturas?
 
-1. Úselo para reemplazos de PNG/DDS editados de una sola vez.
-1. Utilice el flujo de trabajo de texturas para la reconstrucción o ampliación por lotes de un árbol DDS suelto.
+Úselo para reemplazos de PNG/DDS editados de una sola vez. Utilice el flujo de trabajo de texturas para la reconstrucción o ampliación por lotes de un árbol DDS suelto.
 
 ##### ¿Cuál es el ¿El primer backend más seguro?
 
-1. Uso **Desactivado** primero para probar las rutas y el comportamiento de reconstrucción de DDS.
-
-- Luego prueba directamente **Real-ESRGAN NCNN** o en un producto conocido **chaiNNer** cadena en un pequeño subconjunto.
+Uso **Desactivado** primero para probar las rutas y el comportamiento de reconstrucción de DDS. Luego prueba directamente **Real-ESRGAN NCNN** o en un producto conocido **chaiNNer** cadena en un pequeño subconjunto.
 
 ##### ¿Por qué cambió el brillo o los detalles de la salida?
 
-- Los modelos exclusivos y los modos de corrección pueden cambiar luma, contraste, alfa o detalle.
+Los modelos exclusivos y los modos de corrección pueden cambiar luma, contraste, alfa o detalle. Compárelo con el original, pruebe un modelo diferente, reduzca las configuraciones agresivas o pruebe la corrección de coincidencia de origen para texturas visibles.
 
-1. Compárelo con el original, pruebe un modelo diferente, reduzca las configuraciones agresivas o pruebe la corrección de coincidencia de origen para texturas visibles.
+### General
 
 ##### ¿Puede la aplicación parchear los archivos directamente?
 
-Solo para flujos de trabajo compatibles.
-
-> [!NOTE]
-> La navegación, vista previa y extracción ordinarias son de sólo lectura; las acciones de parche requieren confirmación explícita y utilizan soporte de copia de seguridad/restauración cuando esté implementado.
+El parcheo directo de archivos del juego y la instalación de overlays no están disponibles actualmente. La exploración, la vista previa y la extracción son de solo lectura; usa las salidas de mod DMM compatibles para tus cambios.
 
 ##### ¿Dónde se almacenan las configuraciones?
 
-- El archivo de configuración y el caché se almacenan junto al ejecutable o al código fuente local.
-- Ver [Configuración, archivos y dependencias](#settings_files).
+El archivo de configuración y el caché se almacenan junto al ejecutable o al código fuente local. Ver [Configuración, archivos y dependencias](#settings_files).
 
 ##### ¿Por qué la búsqueda no encuentra mi tema?
 
@@ -3141,4 +3191,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`
+CDMW `0.12.0-alpha.4` · `fd792ae68319`
