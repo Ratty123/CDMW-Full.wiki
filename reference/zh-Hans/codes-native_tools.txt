@@ -838,6 +838,13 @@
 
 **来源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
+**`chart_event_out_of_scope`**
+
+- 必需的值、选择或关系不符合工具规则。请修正指出的字段、范围、物品或依赖项，再重新生成计划或验证报告。使用对应源数据中的标识符，不要猜测替代值。
+- `Event {address} in {path} moved but is not one the selected operations declared they would retime`
+
+**来源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
 **`descriptor_file_out_of_scope`**
 
 - 写入、验证或发布输出失败。请检查目标、可用空间、权限及完整报告。暂存文件不一定是已完成的输出；重试、替换或安装前请核实最终路径。
@@ -1097,4 +1104,4 @@
 
 **来源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

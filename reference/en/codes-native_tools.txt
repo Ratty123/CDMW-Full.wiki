@@ -838,6 +838,13 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 
 **Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
+**`chart_event_out_of_scope`**
+
+- A required value, selection or relationship does not satisfy the tool's rules. Correct the named field, range, item or dependency and rebuild the plan or validation report. Keep identifiers from the matching source data instead of guessing replacements.
+- `Event {address} in {path} moved but is not one the selected operations declared they would retime`
+
+**Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
 **`descriptor_file_out_of_scope`**
 
 - Writing, validating or publishing the output failed. Inspect the destination, free space, permissions and complete report. A staged file is not necessarily a completed output; verify the final path before retrying, replacing or installing anything.
@@ -1097,4 +1104,4 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 
 **Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

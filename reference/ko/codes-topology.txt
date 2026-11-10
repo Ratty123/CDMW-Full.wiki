@@ -95,4 +95,4 @@
 
 **소스**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

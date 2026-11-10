@@ -222,6 +222,10 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 - `Native Preview Core: unavailable; Rust Preview package preparation is disabled for this entry.`
 - `native preview-core service stdin is unavailable`
 
+[`cdmw/services/dmm_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_models.py)
+
+- `Missing required texture: {texture}`
+
 [`cdmw/services/effect_preview_geometry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_geometry.py)
 
 - `{emitter.name}: particle geometry unavailable ({exc})`
@@ -229,6 +233,10 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 [`cdmw/services/effect_preview_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_model.py)
 
 - `{name}: simulation preset {simulation_name} is missing`
+
+[`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
+
+- `The collision volume source {edit.source} is missing from this edit.`
 
 [`cdmw/services/mesh_dotnet_experiment_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_experiment_output.py)
 
@@ -2026,7 +2034,23 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 - `Guide creation requires an unambiguous existing bone palette.`
 - `Guide pin height must be finite.`
+- `Guide pins must be finite positions.`
 - `Guide skinning reduction must be explicitly enabled or disabled.`
+
+[`cdmw/domain/mesh/collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/collision_volumes.py)
+
+- `A collision volume copy must name an existing volume.`
+- `A collision volume edit must change at least one volume.`
+- `A collision volume edit must resize, move or remove the volume.`
+- `A removed collision volume cannot also be resized or moved.`
+- `Collision volume edits must name an existing volume.`
+- `Collision volume edits must name each volume once, in order.`
+- `Collision volume removal must be true or false.`
+- `Collision volume sizes must be greater than zero.`
+- `Invalid collision volume copy.`
+- `Invalid collision volume edit.`
+- `Invalid collision volume edits.`
+- `Invalid collision volume values.`
 
 [`cdmw/domain/mesh/editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/editing.py)
 
@@ -2563,10 +2587,19 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `native preview-core service sent invalid ready line: {ready_line}`
 - `native preview-core service sent invalid response: {response_line}`
 
+[`cdmw/services/dmm_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_models.py)
+
+- `Installed character models are fitting references only and cannot be exported.`
+
 [`cdmw/services/effect_preview_geometry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_geometry.py)
 
 - `particle mesh has invalid coordinates`
 - `particle mesh has invalid triangle indices`
+
+[`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
+
+- `Invalid collision volume restore request.`
+- `Invalid collision volume {name}.`
 
 [`cdmw/services/mesh_dotnet_experiment_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_experiment_output.py)
 
@@ -2747,7 +2780,17 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 [`cdmw/services/mesh_rust_cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_cloth_guides.py)
 
+- `Invalid guide creation request.`
 - `Invalid guide reset request.`
+
+[`cdmw/services/mesh_rust_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_cloth_paint.py)
+
+- `Pin a selection, not the whole model: pinned cloth cannot move.`
+- `Select one or more vertices before painting cloth.`
+- `Select one or more vertices before pinning cloth.`
+- `cloth_paint_set whole_model must be true or false.`
+- `cloth_pin_set value must be true or false.`
+- `cloth_pin_set whole_model must be true or false.`
 
 [`cdmw/services/mesh_rust_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_document.py)
 
@@ -2953,6 +2996,8 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 [`cdmw/services/mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
 
+- `Cloth paint must be a number between 0 and 1.`
+- `Cloth pins must be set to true or false.`
 - `Target skin-weight vertex {vertex_index} is not finite.`
 - `animation clip must be a MeshAnimationClip`
 
@@ -2966,10 +3011,15 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Select all parts sharing this material and use the same shader controls.`
 - `Select at least one material part for shader controls.`
 
+[`cdmw/services/mesh_skin_import_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skin_import_policy.py)
+
+- `No game skeleton is attached, so the imported rig cannot be compared with it; the model is used as authored, so check its placement.`
+
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
 - `Skinning choices must identify each imported part uniquely.`
 - `Template part restrictions cannot select a body region.`
+- `The attached skeleton does not resolve this model's bone palette, so its rig cannot be exported.`
 - `The selected template donor parts are invalid.`
 - `The selected template has no unique matching skeleton.`
 - `The selected template's skeleton is not a complete fixed-layout PAB.`
@@ -3666,6 +3716,7 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Preserve each vertex's local offset from the body. This mode can bend a connected piece. Inward tightening requires Surface or Rigid component.`
 - `This topology action requires Free Edit output`
 - `Tightness requires Surface or Rigid component mode on every selected garment.`
+- `Use the model's own weights. Its rig must be this model's game skeleton: export it with Export Rig GLB…, weight to it in Blender and keep the bones where they are.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_authoring.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_authoring.rs)
 
@@ -3919,6 +3970,11 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 [`cdmw/core/model_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/model_preview.py)
 
 - `Recovered geometry leaves too many vertices unreferenced and was suppressed.`
+
+[`cdmw/domain/mesh/collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/collision_volumes.py)
+
+- `Collision volume sets hold at most {VOLUME_LIMIT} volumes.`
+- `Collision volume {name} must be finite and within ±{limit}.`
 
 [`cdmw/domain/mesh/export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
@@ -4714,6 +4770,10 @@ La destinazione esiste già o è in conflitto con un altro pacchetto o un'altra 
 
 - `Bone {name} already exists.`
 
+[`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
+
+- `Duplicate replacement companion: {edit.source}`
+
 [`cdmw/services/mesh_free_edit_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_free_edit_output.py)
 
 - `Free Edit output already exists: {target}`
@@ -5080,6 +5140,8 @@ Sorgente, selezione, revisione o risultato non corrispondono più all'operazione
 
 [`cdmw/services/mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
 
+- `Cloth paint is unavailable while the native mesh state is stale.`
+- `Cloth pins are unavailable while the native mesh state is stale.`
 - `native mesh editor skeleton controls unavailable; Python mesh state is stale`
 - `native mesh editor skin weight edit unavailable; Python mesh state is stale`
 
@@ -5165,6 +5227,10 @@ Byte, hash, firma o identità della sorgente non corrispondono all'ingresso o al
 [`cdmw/domain/mesh/asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
 
 - `Topology provenance was submitted without an authorized topology change.`
+
+[`cdmw/domain/mesh/collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/collision_volumes.py)
+
+- `Collision volume edits need the source set's SHA-256.`
 
 [`cdmw/domain/mesh/hair.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/hair.py)
 
@@ -5925,6 +5991,13 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/domain/mesh/cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cloth_guides.py)
 
 - `Choose a stored guide source LOD between 0 and 3.`
+- `Pin the guides by height or paint pins before creating them.`
+
+[`cdmw/domain/mesh/collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/collision_volumes.py)
+
+- `Collision volume edits need their source set.`
+- `Collision volume edits outside the model need a game-archive .pabv path.`
+- `Collision volume {name} has the wrong number of values.`
 
 [`cdmw/domain/mesh/emission.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/emission.py)
 
@@ -6311,6 +6384,11 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `native preview-core service returned an error`
 - `replace`
 
+[`cdmw/services/dmm_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_models.py)
+
+- `Choose a PAC from the installed character-model list.`
+- `The installed model's bone identity could not be resolved.`
+
 [`cdmw/services/effect_preview_geometry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_geometry.py)
 
 - `mesh is not present in the archives`
@@ -6319,6 +6397,12 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/services/effect_preview_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_model.py)
 
 - `the archives have no {effect_path}`
+
+[`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
+
+- `Another file with this PABV's path is already part of this edit.`
+- `Choose a collision volume set to edit.`
+- `Load that collision volume set before editing it.`
 
 [`cdmw/services/mesh_dotnet_experiment_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_experiment_output.py)
 
@@ -6453,6 +6537,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
+- `A game vertex holds six bones. Remove an existing influence before adding another.`
 - `Apply or Cancel Restore fitting shape before editing or finishing.`
 - `Archive Refit preserves each source Part and topology; finish this refit before changing topology`
 - `CDMW Geometry Layers named an active layer that is not present.`
@@ -6525,6 +6610,12 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `Choose included parts for guide creation.`
 - `Choose unique included parts for guide creation.`
+- `Choose whether painted pins hold the guides.`
+- `{rows[key].get('name') or key} has no painted pins. Paint pins on it, or pin the guides by height.`
+
+[`cdmw/services/mesh_rust_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_cloth_paint.py)
+
+- `Cloth paint is for models imported in Create New Item.`
 
 [`cdmw/services/mesh_rust_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_document.py)
 
@@ -6804,9 +6895,15 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `{name}: multiple source material variants need separate shader previews.`
 
+[`cdmw/services/mesh_skin_import_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skin_import_policy.py)
+
+- `Choose Keep Imported Weights, Reduce to Six Influences or Transfer from Original.`
+- `{part.name} has weights without their imported rig identity.`
+
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
 - `Choose a verified character body resolved through this target's snapshot.`
+- `No game skeleton is attached to this model, so there is no rig to export.`
 - `The skeleton edit is for {skeleton_edit.path}, but this template binds to {resolved}.`
 - `{error} {absent}: added to {elsewhere}, but this model binds to {rig}. Add the same bones to this variant's skeleton with Add bones… in the Rig row.`
 - `{error} {absent}: not in {rig}. To weight to new bones, add them with Add bones… in the Rig row, then import again.`
@@ -7450,6 +7547,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
 
+- `Cloth paint display failed: {error}`
 - `Weight display failed: {error}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
@@ -7767,4 +7865,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

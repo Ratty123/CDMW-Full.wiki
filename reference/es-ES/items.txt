@@ -42,6 +42,14 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Underlying parts is experimental and needs in-game A/B testing. The preview does not simulate these rules; other equipment, cut volumes or missing body geometry can still hide skin or hair.`
 - `{prefab_path}: no exact SkinnedMeshComponent for visibility selection: {', '.join(sorted(missing))}.`
 
+[`cdmw/services/new_item_cloth_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_check.py)
+
+- `The material file has no entry for cloth part(s): {', '.join(sorted(missing))}.`
+
+[`cdmw/services/new_item_cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_guides.py)
+
+- `The material file has no entry for cloth part(s): {', '.join(missing)}.`
+
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
 - `A secondary description language is unavailable in this source.`
@@ -129,6 +137,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/ui/new_item/effect_library_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_library_model.py)
 
 - `Missing: {path}`
+
+[`cdmw/ui/new_item/installed_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/installed_character_models.py)
+
+- `{detail} {count} replacements could not be resolved against the loaded game. They are unavailable.`
 
 [`cdmw/ui/new_item/read_failure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/read_failure.py)
 
@@ -328,6 +340,10 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `Unsupported dependency key width.`
 - `Unsupported use-action reference width.`
 
+[`cdmw/services/new_item_wearers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_wearers.py)
+
+- `unsupported`
+
 [`cdmw/ui/new_item/panels_template.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_template.py)
 
 - `Unsupported`
@@ -345,6 +361,10 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 [`cdmw/ui/new_item/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/tab.py)
 
 - `unsupported part-prefab table layout`
+
+[`cdmw/ui/new_item/wearer_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/wearer_editor.py)
+
+- `This template or its prefab overrides cannot be changed safely with this control.`
 
 [`cdmw/workers/new_item_authoring_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_authoring_index.py)
 
@@ -878,6 +898,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
 
+- `Installed character models are fitting references only and cannot be exported.`
 - `Run imported skin preflight against the selected template before Apply placement.`
 
 [`cdmw/ui/new_item/panels_model_preview_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_model_preview_mixin.py)
@@ -1216,6 +1237,14 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 
 - `The selected equipment has no supported shrink or postfix rules to override.`
 
+[`cdmw/services/new_item_cloth_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_check.py)
+
+- `The template gives {', '.join(sorted(empty))} no cloth profile, so the new cloth would not move. Choose a cloth profile.`
+
+[`cdmw/services/new_item_cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_guides.py)
+
+- `The template gives {', '.join(empty)} no cloth profile, so the new cloth would not move. Choose a cloth profile.`
+
 [`cdmw/services/new_item_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_materials.py)
 
 - `the import owns no material wrapper with a base colour texture; nothing to route`
@@ -1227,6 +1256,10 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 [`cdmw/ui/new_item/controller_task_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_task_mixin.py)
 
 - `The archive list is empty; scan the archives first.`
+
+[`cdmw/ui/new_item/installed_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/installed_character_models.py)
+
+- `No supported character mods are installed in this DMM library.`
 
 [`cdmw/ui/new_item/item_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview.py)
 
@@ -1546,6 +1579,11 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `ItemInfo record {record}: a write changed unassigned data.`
 
+[`cdmw/services/new_item_body_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_body_visibility.py)
+
+- `Body underneath ({', '.join(names)}) changes shared equipment descriptors, which an item package (.cdmw) cannot carry. Clear it for those components, or write the item as a DMM mod.`
+- `Item package (.cdmw): {sum((len(paths) for paths in hidden.values()))} left-out component(s) keep the template's body-cut rule, because a package cannot carry shared equipment descriptors. Write the item as a DMM mod to drop those cuts.`
+
 [`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
 
 - `Direct archive installation is no longer available. Use Install as an overlay or write a mod folder.`
@@ -1576,6 +1614,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `item keys are positive`
 - `item keys fit a u32`
 - `no free stem of the shape {head}{replacement_digit}...{tail}`
+- `no {count} free record keys for item {item_key}`
 - `template stem {stem} has no digit run to vary`
 - `the new stem equals the template stem`
 - `{stem} is not part of the {template} family`
@@ -1703,6 +1742,21 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{prefab_path}: component {obj.name} has ambiguous mesh bindings.`
 - `{prefab_path}: component {obj.name} has ambiguous shrink tags.`
 
+[`cdmw/services/new_item_cloth_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_check.py)
+
+- `The cloth profile {profile} is not in the game's profile catalogue.`
+- `the imported build carries no material file to give its new cloth a profile`
+- `{name} has cloth vertices at LOD {lod} that follow cloth guides the model does not have (it has {count}).`
+
+[`cdmw/services/new_item_cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_guides.py)
+
+- `Choose a valid cloth profile.`
+- `The cloth profile {profile} is not in the game's profile catalogue.`
+
+[`cdmw/services/new_item_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_cloth_paint.py)
+
+- `The template has no cloth guides for the painted cloth to follow. Set Painted cloth to "Gets cloth guides of its own", or choose a template with cloth.`
+
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
 - `A numeric localization reference disagrees with its text key.`
@@ -1810,6 +1864,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `texture registry: {exc}`
 - `texture {request.path}: {exc}`
 - `the built icon is named {self.icon.icon_string}, the plan needs {self.icon_string}`
+- `the imported build carries no material file to give its new cloth a profile`
 - `the imported build carries no rebuilt mesh data`
 - `the spec asks for a generated icon but no icon was built`
 - `the spec imports a model but no build was given`
@@ -1955,6 +2010,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The imported skin weights reference bones outside the target palette.`
 - `Turn off Template cloth / physics to transfer this armour's weights from the character body.`
 
+[`cdmw/services/new_item_wearers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_wearers.py)
+
+- `ambiguous`
+- `inherited`
+- `not_equipment`
+
 [`cdmw/ui/new_item/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
 
 - `Apply the imported placement for {state.appearance.model_path} in step 3.`
@@ -1973,11 +2034,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The model or material changed. Close this painter and reopen it for the current part.`
 - `The placement could not be built: {message}`
 - `The shader changed while painting.`
+- `The template changed. Choose the fitting reference again.`
 - `Unknown transparency mode.`
 - `Unknown transparency painting target.`
 
 [`cdmw/ui/new_item/controller_variant_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_variant_mixin.py)
 
+- `Choose an exact component binding of this template.`
 - `This template has no model variant to dye.`
 
 [`cdmw/ui/new_item/draft_file.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/draft_file.py)
@@ -2264,4 +2327,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

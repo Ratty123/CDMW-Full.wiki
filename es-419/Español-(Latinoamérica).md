@@ -529,9 +529,9 @@ La altura, la escala de la cabeza, los colores y los controles deslizantes se in
 | Buscar un modelo de personaje u objeto | Busca por raíz de archivo, carpeta o nombre del juego; utilice la **Nombre del objeto** columna cuando esté disponible. | La información sobre herramientas identifica nombres directos y evidencia de navegación inferida sin gastar una segunda columna de la tabla en confianza. |
 | Indique qué duplicado está activo | Lea la **Estado** columna. | **Mod activo** es la carga útil de reemplazo que actualmente gana a una original; **Original sombreado** o **Mod oculto por otro** significa que otra fila con la misma ruta virtual tiene prioridad. |
 | Buscar texturas utilizadas por un modelo | Seleccione el modelo y haga clic **Familia de recursos**. | Resuelto significa que la aplicación encontró una entrada de archivo; parcial significa que existen metadatos pero algunos datos de archivo o decodificación de texturas están incompletos. |
-| Revisar la ubicación del equipo | Abierto **Colocación y animaciones**. | Prepare el objetivo y el reemplazo, compare su ubicación y animación y luego revise los archivos exactos antes de exportarlos. |
+| Revisar la ubicación del equipo | Abrir **Colocación y animaciones**. | Prepare el objetivo y el reemplazo, compare su ubicación y animación y luego revise los archivos exactos antes de exportarlos. |
 | Buscar valores de materiales | Buscar `.pac_xml`, `.pam_xml`, `.pamlod_xml`, o `.pami` archivos complementarios. | Inspecciona el archivo complementario y su familia de recursos como contexto de solo lectura. El editor de malla ofrece **Brillo**, Translucidez y **Experimentos de sombreado** experimentales para partes compatibles con dependencias de materiales capturadas. |
-| Comprender un archivo seleccionado | Abierto **Detalles**. | Los detalles incluyen paquete, tamaño sin procesar/almacenado, compresión, vista previa diagnósticos, cadenas legibles y resúmenes de importación. |
+| Comprender un archivo seleccionado | Abrir **Detalles**. | Los detalles incluyen paquete, tamaño sin procesar/almacenado, compresión, vista previa diagnósticos, cadenas legibles y resúmenes de importación. |
 
 #### Duplicados modificados y filas activas
 
@@ -700,6 +700,44 @@ Las superposiciones de archivos están desactivadas porque no son compatibles co
 
 - Así compruebas identidad y distribución antes de añadir geometría importada, materiales o efectos.
 
+- Lo puede equipar, bajo la vista previa de **Plantilla**, agrega a Kliff, Damiane u Oongka sin cambiar los personajes heredados ni el ajuste del modelo.
+- Para un Kliff femenino, elige Kliff.
+- Las exportaciones DMM y los paquetes .cdmw conservan la selección; cambiar de plantilla la restablece.
+
+> [!NOTE]
+> La posibilidad de equiparlo aún debe comprobarse en el juego.
+
+- Para armaduras y ropa, «Modelo y ubicación» puede mostrar como referencia de ajuste un modelo instalado mediante DMM: debajo de la vista previa, elige «Explorar modelos instalados…» en «Referencia de ajuste — solo vista previa».
+
+1. Elige una modificación instalada, una pieza de equipo y un modelo, y luego «**Mostrar referencia de ajuste**».
+1. Compáralo junto a tu objeto o usa la vista superpuesta.
+1. Importa tu propio modelo y elige «**Aplicar colocación**» para modificar el objeto.
+
+- La referencia instalada y sus texturas nunca se incluyen en las exportaciones de DMM ni en los paquetes .cdmw.
+
+1. «Quitar referencia» la quita de la vista previa.
+
+- Vuelve a abrir el selector o usa Actualizar DMM para leer las actualizaciones instaladas; debes volver a seleccionar una referencia actualizada.
+- Los mods siguen instalados por separado.
+
+> [!NOTE]
+> CDMW no lee los perfiles privados de CC ni aplica sus reglas de ajuste automático.
+
+- Los objetos nuevos que conservan las piezas originales del juego pueden usar esas reglas en el juego; las piezas personalizadas necesitan su propio ajuste.
+- Lo puede equipar escribe los permisos en el nuevo objeto, independientemente de Equip All Armor.
+- Una plantilla sin restricciones ya permite todos los personajes.
+
+- Las piezas nuevas se exportan como registros adicionales para DMM 4.4.0 o posterior, conservando la tabla compartida.
+- Activa la entrada de registros de objetos junto con el archivo en DMM.
+
+> [!NOTE]
+> CDMW no agrega reglas de piezas CC/FAF/FAM duplicadas.
+
+Los tintes de modelos nuevos necesitan sus propias filas por ruta de modelo y asignaciones de materiales compatibles.
+
+> [!NOTE]
+> Las comprobaciones de vista previa y exportación no demuestran el ajuste ni que se puedan equipar en el juego.
+
 <a id="new_item_studio-2"></a>
 
 ### Identidad
@@ -740,14 +778,54 @@ Las superposiciones de archivos están desactivadas porque no son compatibles co
 > [!WARNING]
 > Que la vista previa funcione no demuestra por sí solo que la exportación sea compatible.
 
-- Para un modelo con esqueleto, elige **Pesos en la próxima importación** antes de importar.
-- **Transferir desde plantilla** reemplaza los pesos del modelo por los de la plantilla; úsalo para un modelo que no se pesó con el esqueleto de este juego.
+- «**Componentes**», a la izquierda de la vista previa, elige la parte que estás editando.
+- A la derecha están los ajustes de esa parte en secciones: «Modelo» (archivo, origen, pesos, rig y notas de importación), «**Editor de malla y tela**», luego «Colocación», «Apariencia», «Tintes» e «Icono», y «**Cuerpo debajo**» para armaduras y ropa.
+- «**Aplicar colocación**» queda abajo; las opciones de vista y la referencia de ajuste están bajo la vista previa.
+
+1. Elige «**Abrir en el Editor de malla**» para dividir el modelo importado en partes o pintar tela.
+1. Selecciona caras y elige «**Crear parte**», o pinta tela en la página «Tela».
+1. Cuando termines, elige «**Finalizar y volver a Crear nuevo objeto**».
+
+- CDMW vuelve, usa la edición y aplica de nuevo la colocación si ya estaba aplicada.
+- Si la edición se queda en el Editor de malla, elige «**Usar cambios del Editor de malla**».
+- Ocultar una parte en el Editor de malla solo la oculta ahí; elimina sus caras para excluirla del objeto.
+
+- La pintura de tela (experimental) permite elegir qué partes de una prenda importada se balancean.
+- Activa «**Tela / física de la plantilla**» y luego, en la página «Tela» del Editor de malla, elige «**Pincel**» y arrastra sobre las partes que deben ondear, o elige «**Pintar todo el modelo**» para un vestido o una capa.
+- «**Borrador**» devuelve las zonas pintadas a los huesos.
+- Con 0 siguen los huesos y con 1 se balancean por completo.
+- «**Aplicar colocación**» vincula las áreas pintadas a la tela de la plantilla, así que elige una plantilla cuya tela se parezca a tu prenda.
+- La vista previa no muestra el movimiento de la tela y la pintura de tela todavía no se ha probado en el juego.
+
+- «**Tela pintada**» define qué siguen las áreas pintadas.
+- «**Sigue la tela de la plantilla**» es la opción predeterminada.
+
+> [!WARNING]
+> «**Recibe guías de tela propias (experimental)**» quita las guías de tela de la plantilla y construye otras nuevas a partir del área pintada, así que la prenda no necesita una plantilla cuya tela coincida con ella.
+
+- La tela nueva cuelga de donde la pintura toca áreas sin pintar y de los anclajes: en la página «Tela» del Editor de malla, elige «**Pincel de anclaje**» y arrastra sobre los lugares que permanecen sujetos.
+- Un modelo pintado por completo no tiene borde sin pintar, así que necesita anclajes.
+- Una pieza pintada separada que nada sujeta, como un botón, sigue a la tela sujeta más cercana.
+
+- Un área pintada grande se reduce hasta el límite de 1,024 guías de tela; si «**Aplicar colocación**» indica que el área no se pudo reducir, pinta un área más pequeña.
+- «**Perfil de tela**» define cómo se mueve la tela nueva (rigidez, peso, amortiguación): se conserva el perfil de la plantilla a menos que elijas otro del catálogo del juego.
+- Las guías de tela propias no se muestran en la vista previa y no se han comprobado en el juego.
+
+Para un modelo con rig, elige «Pesos» en la sección «Modelo» antes de importar.
+
+> [!NOTE]
+> Si «**Conservar pesos importados**» rechaza el modelo, la sección «Modelo» indica el motivo y ofrece «**Volver a importar con «Transferir desde plantilla»**».
+
+**Transferir desde plantilla** reemplaza los pesos del modelo por los de la plantilla; úsalo para un modelo que no se pesó con el esqueleto de este juego.
 
 > [!NOTE]
 > - Si su armadura no coincide con el esqueleto de la plantilla, el modelo se usa tal como se creó, así que revisa su colocación.
 > - **Conservar pesos importados** mantiene tus pesos, pero solo sobre el propio esqueleto de la plantilla: elige **Exportar esqueleto GLB…** en la fila Esqueleto, pesa tu modelo con ese esqueleto en Blender y no muevas, gires ni reescales sus huesos ni apliques una pose como pose de reposo.
 
 Un esqueleto distinto se rechaza, y el mensaje indica el hueso más desviado.
+
+- Para reasignar los pesos de una criatura, una montura o cualquier otro modelo que no sea un objeto, abre su PAC desde «Explorador de archivos» en «Editor de malla».
+- Su función «**Importar reemplazo**» ofrece las mismas opciones de pesos y su propio «Exportar esqueleto como GLB».
 
 - La armadura y la ropa se colocan tal como se exportaron, sin giro ni escala automáticos, así que expórtalas de pie en el sistema de coordenadas del cuerpo del juego.
 - **Ajustar a la plantilla** escala, gira y mueve el modelo sobre la plantilla; el resultado aparece en los valores de colocación, y **Restablecer rotación** deshace el giro.
@@ -759,7 +837,7 @@ Un esqueleto distinto se rechaza, y el mensaje indica el hueso más desviado.
 1. Revisa el personaje de referencia, el tamaño y el anclaje desde varios ángulos.
 1. Elige **Aplicar colocación** antes de **Construir plan** y aplícalo de nuevo tras modificar el modelo importado o su colocación.
 
-- La apariencia pertenece a la variante de modelo seleccionada.
+- La apariencia y **Cuerpo debajo** pertenecen al componente elegido en **Componentes**; un componente desmarcado también pierde su regla de corte del cuerpo.
 
 1. Revisa por separado sus materiales, texturas, brillo, transparencia e icono.
 
@@ -772,7 +850,7 @@ Un esqueleto distinto se rechaza, y el mensaje indica el hueso más desviado.
 1. Consulta las advertencias de materiales del plan.
 
 > [!WARNING]
-> **Partes subyacentes (experimentales)** conserva lo que el equipo ocultaría debajo: piel, pelo o capas de ropa como Lowerbody para los pantalones, que **Buscar capas** lista para la variante.
+> Partes subyacentes (experimentales) conserva lo que el equipo ocultaría debajo: piel, pelo o capas de ropa como Lowerbody para los pantalones, que **Buscar capas** lista para la variante.
 
 > [!NOTE]
 > Cambia reglas de encogimiento compartidas, así que genera una salida para DMM en lugar de un paquete de objeto y pruébalo en el juego; la vista previa no lo muestra.
@@ -960,7 +1038,7 @@ Luego activa el mod en DMM y haz clic en Mount.
 > [!NOTE]
 > Si una importación indica que las posiciones de articulaciones en reposo no coinciden con el esqueleto del juego, la armadura del modelo no es el esqueleto de la plantilla.
 
-1. Elige **Transferir desde plantilla** en **Pesos en la próxima importación**, o pesa el modelo con el esqueleto de **Exportar esqueleto GLB…** e impórtalo de nuevo.
+1. Elige **Transferir desde plantilla** en Pesos en la próxima importación, o pesa el modelo con el esqueleto de **Exportar esqueleto GLB…** e impórtalo de nuevo.
 
 - Las versiones anteriores a 0.11.0-alpha.25 ignoraban la armadura, así que un modelo que se importaba entonces puede rechazarse ahora.
 
@@ -1035,14 +1113,15 @@ Luego activa el mod en DMM y haz clic en Mount.
 - [Experimentos de materiales](#mesh_editor-4)
 - [Parámetros de vértices](#mesh_editor-5)
 - [Perfiles de tela creados](#mesh_editor-6)
-- [Herramientas de cabello (experimentales)](#mesh_editor-7)
-- [Esqueleto y pesos](#mesh_editor-8)
-- [Deformación y ajuste](#mesh_editor-9)
-- [Finalizar edición de malla](#mesh_editor-10)
-- [Borradores guardados y mods construidos](#mesh_editor-11)
-- [Exportar archivo de malla](#mesh_editor-12)
-- [Construir mod](#mesh_editor-13)
-- [Atajos de teclado](#mesh_editor-14)
+- [Guías de tela, anclajes y formas de colisión (experimental)](#mesh_editor-7)
+- [Herramientas de cabello (experimentales)](#mesh_editor-8)
+- [Esqueleto y pesos](#mesh_editor-9)
+- [Deformación y ajuste](#mesh_editor-10)
+- [Finalizar edición de malla](#mesh_editor-11)
+- [Borradores guardados y mods construidos](#mesh_editor-12)
+- [Exportar archivo de malla](#mesh_editor-13)
+- [Construir mod](#mesh_editor-14)
+- [Atajos de teclado](#mesh_editor-15)
 
 </details>
 
@@ -1116,6 +1195,27 @@ Luego activa el mod en DMM y haz clic en Mount.
 
 - Asigna cada parte importada y elige los materiales originales o los materiales y texturas importados.
 
+- Con «**Materiales y texturas importados**», «Rugosidad» y «Metálico» definen una sola superficie para toda la importación.
+- Empiezan con los mapas o valores de rugosidad y metálico del propio modelo cuando su MTL o glTF los incluye; si no, empiezan en 0 %.
+- El juego no toma la rugosidad de la textura de color, así que con 0 % la superficie brilla como un espejo; sube «Rugosidad» para un acabado más mate.
+- Funcionan con los materiales de equipo Ver2 que usan las armaduras; pasa el cursor sobre ellos para ver por qué no están disponibles en otros objetos.
+
+- «**Importar reemplazo**» lee OBJ, DAE, glTF, GLB y FBX.
+- FBX se convierte con el Blender elegido para «Crear nuevo objeto»; el primer FBX solicita blender.exe.
+
+Un modelo con esqueleto muestra una opción de «Pesos» antes de «**Aplicar Reemplazo**»:
+
+- **Conservar pesos importados** usa los pesos propios del modelo. Su esqueleto debe ser el esqueleto del juego de este modelo: elige «Exportar esqueleto como GLB...» en «**Partes**», asigna los pesos de tu modelo a ese esqueleto en Blender y no muevas, gires ni cambies la escala de los huesos.
+- **Reducir a seis influencias** conserva los seis huesos con mayor peso de cada vértice y reequilibra sus pesos. Un vértice del juego admite seis.
+- **Transferencia desde el original** reemplaza los pesos del modelo por los del modelo original en la superficie más cercana. Funciona con cualquier esqueleto o sin él.
+
+- Pasa el cursor sobre una opción no disponible para ver el motivo, por ejemplo, el hueso más alejado del esqueleto del juego.
+- Las partes sin pesos siempre toman los pesos de la parte original.
+- Después de «**Aplicar**», «**Pesos de la última importación**» enumera lo que se hizo.
+
+- Los pesos transferidos siguen la superficie más cercana, por lo que las piezas rígidas, como los cuernos, pueden doblarse con lo que tocan.
+- Revísalas en «**Esqueleto y pesos**» y fíjalas al hueso correcto allí.
+
 - Los modelos conservan su tamaño y posición decodificados.
 - **Fit** to Original es opcional; **Reset** Placement restaura la colocación importada.
 - **Mod** controla qué se exporta, independientemente de la visibilidad.
@@ -1176,10 +1276,10 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 > **ℹ️ Información**
 >
-> - La edición depende del formato, el LOD, la asignación de origen y la compatibilidad de salida.
-> - Los canales no compatibles son de solo lectura; un lote rechazado no cambia ningún vértice.
+> - La edición depende del formato, el LOD, la correspondencia con el origen y la compatibilidad de salida.
+> - Los canales no compatibles permanecen en modo de solo lectura; un lote rechazado no cambia ningún vértice.
 > - UV1 y los colores de vértice no se pueden editar.
-> - Editar pesos requiere una estructura PAC LOD0 Exacta compatible y una paleta ósea resuelta; la herramienta independiente Esqueleto y pesos sigue oculta.
+> - La edición de pesos de skinning requiere una estructura PAC LOD0 compatible en modo «Exacto» y una paleta de huesos resuelta; edita en «**Esqueleto y pesos**» los pesos de las partes incorporadas mediante «**Importar reemplazo**».
 
 </details>
 
@@ -1219,6 +1319,60 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <a id="mesh_editor-7"></a>
 
 <details>
+<summary><strong>Guías de tela, anclajes y formas de colisión (experimental)</strong></summary>
+
+- Estas herramientas funcionan con un PAC original del juego.
+
+1. Abre **Datos de malla** > Tela y elige «**Funciones experimentales**».
+
+> **⚠️ Advertencia**
+>
+> Ninguna se ha comprobado en el juego, y el movimiento de vista previa no demuestra el comportamiento en el juego.
+
+- Para construir una nueva malla de guías para las partes de tela incluidas, a partir del LOD de origen que elijas y con un máximo de 1,024 guías, usa **Crear guías de tela**.
+- Las guías necesitan algo que las sujete.
+
+1. Marca «**Anclar guías en Y o por encima**» o pinta anclajes: en «**Anclajes de tela (experimental)**», elige «**Pincel de anclaje**» y arrastra sobre los lugares donde la tela va sujeta.
+
+- «**Pincel de desanclaje**» quita anclajes y «**Anclar selección**» ancla los vértices seleccionados.
+- Luego marca «Usar anclajes pintados» y elige «**Crear/actualizar guías**».
+- Las guías ancladas siguen los huesos y el resto se balancea colgado de ellas.
+
+> **ℹ️ Información**
+>
+> Cada pieza separada necesita un anclaje o un vértice por encima de la altura.
+
+- Después de cambiar los anclajes, vuelve a elegir «**Crear/actualizar guías**» para usarlos; el panel te lo recuerda.
+
+- «Formas de colisión» muestra las formas con las que colisiona la tela.
+
+1. Elige una forma y escribe un tamaño o una posición nuevos, elige «**Copiar forma**» para agregar otra en el mismo hueso, o elige «**Quitar forma**».
+
+- «**Escalar todos los tamaños**» cambia el tamaño de todas las formas a la vez.
+
+1. «**Aplicar ediciones de formas**» prepara el cambio y la vista previa de tela lo usa; «Deshacer/Rehacer» y «**Restaurar formas originales**» recuperan el original.
+
+- Finaliza, valida y luego elige «**Construir mod**» para incluir el archivo editado.
+
+- Las formas propias de un modelo se guardan en su PAC y solo cambian ese modelo.
+- Las formas de cuerpo y de cabeza, que se cargan en «**Fuentes de colisión**», están en un archivo que usan todos los modelos de ese cuerpo: «**Construir mod**» incluye el archivo editado, lo que los cambia a todos y entra en conflicto con otros mods que también lo incluyan.
+
+> **ℹ️ Información**
+>
+> Límites: una forma nueva solo puede ser una copia de una existente, y su tipo no se puede cambiar.
+
+- Las formas de malla se pueden mover, copiar o quitar, pero no cambiar de tamaño.
+- Cada conjunto conserva al menos una forma, y un conjunto de cuerpo o de cabeza con formas de cabeza conserva al menos una de ellas.
+
+> **ℹ️ Información**
+>
+> Un conjunto de cuerpo o de cabeza que contenga una forma de caja o de malla no se puede cargar, y se rechazan los archivos de cuerpo con una estructura que CDMW no lee.
+
+</details>
+
+<a id="mesh_editor-8"></a>
+
+<details>
 <summary><strong>Herramientas de cabello (experimentales)</strong></summary>
 
 > **⚠️ Advertencia**
@@ -1239,20 +1393,29 @@ Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un 
 
 </details>
 
-<a id="mesh_editor-8"></a>
+<a id="mesh_editor-9"></a>
 
 <details>
 <summary><strong>Esqueleto y pesos</strong></summary>
 
+1. Abre «Esqueleto > **Esqueleto y pesos**» para inspeccionar y corregir pesos de skinning en un PAC en modo «Exacto» o en partes incorporadas mediante «**Importar reemplazo**».
+
+- Se necesita el esqueleto del modelo, que «Explorador de archivos» asocia automáticamente.
+
+1. Elige el hueso en «**Hueso activo**»; «**Buscar huesos**» lo encuentra por nombre. «**Colores de peso**» muestra su influencia de azul (0%) a dorado (100%).
+1. Selecciona vértices y luego usa «**Peso +**» o «**Peso -**» con «**Paso de peso**», «**Normalizar pesos**» o «**Transferencia desde el original**».
+1. Para que una pieza rígida, como un cuerno, siga a un solo hueso, selecciona la pieza, elige ese hueso y aumenta su peso con «**Peso +**» hasta llegar al 100%.
+
+- Un vértice del juego admite seis huesos, o cuatro en tela.
+- «**Encuadrar hueso**» y «**Encuadrar influencia**» solo mueven la cámara.
+
 > **ℹ️ Información**
 >
-> Esqueleto y pesos está oculto temporalmente en la barra de herramientas.
-
-Su implementación se conserva.
+> «**Esqueleto y pesos**» no permite cambiar la pose del esqueleto ni pintar con un pincel.
 
 </details>
 
-<a id="mesh_editor-9"></a>
+<a id="mesh_editor-10"></a>
 
 ### Deformación y ajuste
 
@@ -1335,7 +1498,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 - Las salidas del cuerpo y las prendas conservan sus rutas originales de archivo por separado.
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Finalizar edición de malla
 
@@ -1353,7 +1516,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 > [!NOTE]
 > «**Agregar a Explorador de archivos**» prepara **Resultados editados** para la sesión actual de la aplicación; esas entradas no sobreviven al reinicio de CDMW.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Borradores guardados y mods construidos
 
@@ -1383,7 +1546,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 - El historial de Deshacer/Rehacer no se guarda.
 - Un guardado anterior recuperado puede no incluir la edición más reciente.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Exportar archivo de malla
 
@@ -1405,7 +1568,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 1. Sigue la guía de intercambio editable para los ajustes específicos del formato.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Construir mod
 
@@ -1451,7 +1614,7 @@ Editor de malla sigue el idioma seleccionado para la interfaz.
 > [!NOTE]
 > Las herramientas disponibles siguen dependiendo del formato de origen, el LOD seleccionado y la ruta de salida.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### Atajos de teclado
 
@@ -1459,7 +1622,7 @@ Editor de malla sigue el idioma seleccionado para la interfaz.
 - Los atajos esperan mientras escribes en un campo de texto, y una tecla no hace nada donde su botón no está disponible.
 
 - Herramientas: Q Seleccionar, G **Mover**, R Rotar, S **Escala**, Shift+G Agarrar, Shift+S Suavizar, I Inflar, P Pellizcar, Shift+W **Doblar**.
-- Selección: 1, 2 y 3 eligen Vértice, Borde y Cara. B elige Rectángulo y C elige Pincel. A selecciona todo, Alt+A borra la selección, Ctrl+I la invierte y L selecciona elementos vinculados. Ctrl con más o menos del teclado numérico amplía o reduce la selección. Shift+Z alterna entre Visibles y **Rayos X**.
+- Selección: 1, 2 y 3 eligen Vértice, Borde y Cara. B elige Rectángulo y C elige **Pincel**. A selecciona todo, Alt+A borra la selección, Ctrl+I la invierte y L selecciona elementos vinculados. Ctrl con más o menos del teclado numérico amplía o reduce la selección. Shift+Z alterna entre Visibles y **Rayos X**.
 - Mantén Shift al seleccionar para agregar; un Shift+clic alterna un elemento. Mantén Ctrl para restar. El ajuste Operación no cambia.
 - **Vista**: F o el punto del teclado numérico encuadra la selección y Home ajusta la malla. Las teclas 1, 3 y 7 del teclado numérico muestran el frente, la derecha y arriba; agrega Ctrl para atrás, izquierda y abajo.
 - Historial: Ctrl+Z deshace; Ctrl+Shift+Z o Ctrl+Y rehace. Delete elimina la selección, o el cabello seleccionado en Herramientas de cabello.
@@ -1487,46 +1650,71 @@ Editor de malla sigue el idioma seleccionado para la interfaz.
 
 <a id="placement_studio"></a>
 
-- **Colocación y animaciones** cambia dónde lleva un arma el personaje y sus animaciones, y guarda el resultado como mod para DMM.
-- La vista 3D está a la izquierda; las pestañas de la derecha son **Posición**, **Animaciones**, **Editar animación**, **armadura**, **Tu mod**, **Avanzado** y **Ayuda**.
+- **Colocación y animaciones** cambia dónde lleva un personaje un arma y qué animaciones la acompañan, y luego guarda el resultado como mod para DMM.
+
+1. Elige **Personaje**, **Arma** y **Ranura** en la parte superior.
+
+- La vista 3D está en el centro y las pestañas, a la derecha: **Ubicación**, **Animaciones**, **Editar**, **armadura**, **Tu mod** y **Avanzado**.
+- El botón **?** junto a las pestañas abre esta página.
 
 **Mover un arma a otro lugar del cuerpo**
 
-1. Elige **Carácter** y **Arma** de arriba. Se selecciona la ranura correspondiente automáticamente.
-1. encendido **Posición**, elige un lugar en **Se lleva en**. El arma se mueve allí al guardarla y recibe su propio punto de conexión para que nada más se mueva con ella.
-1. La vista cambia a **Guardar**. Prueba armaduras en la pestaña **armadura** y pulsa **Comprobar intersecciones**.
-1. Opcional: en **Animaciones**, selecciona **Usar las animaciones de otra arma…** para darle un desenvainado que llegue al lugar nuevo. Puedes ver cada archivo que se modificaría y observar el resultado antes de cambiar nada.
+1. Abrir **Ubicación**. **Dónde cuelga** muestra dónde va colgada ahora el arma y qué mano la sostiene.
+1. Elige un lugar en **Mover a**. La nota inferior indica lo que hace el movimiento; pasa el cursor sobre ella para ver cada fila y archivo que cambia.
+1. Mantén **Reflejar al otro lado** marcado para un cuerpo que sostiene el arma en la mano izquierda, como Damiane o una Kliff femenina. Así, un nuevo punto de conexión cuelga el arma en el lugar reflejado.
+1. Presiona **Moverlo**. El arma y su funda se mueven juntas, y nada más de lo que cuelga de ese lugar se mueve con ellas.
+1. Opcional: abre **Comprobar el ajuste** y presiona **Comprobar intersecciones**, o prueba armaduras en la pestaña **armadura** del panel.
+
+**Filas de arma y funda…** enumera las filas del descriptor de este cuerpo que deciden dónde cuelgan el arma y su funda.
 
 **Afinar la posición o el ángulo**
 
-- **Posición > Ajuste fino** ya muestra el punto de conexión que sostiene el objeto tal como aparece en pantalla. Usa los botones **Mover** y **Paso**, escribe un **Ángulo** o **Posición**, usa las flechas de **Girar** , o elige **Mover**, **rotar** o **Inclinación** y arrastra en la vista.
-- Para girar la vista sin mover el objeto, mantén presionado Alt mientras arrastras o arrastra con el botón derecho del mouse. Suelta Alt para seguir con el objeto.
-- La nota bajo el nombre del punto indica qué más se mueve con él. No se puede guardar un punto de conexión compartido por varias ranuras tras un cambio, porque las movería a todas; mueve el objeto con **Se lleva en** en su lugar.
+- En **Ubicación > Ajuste fino**, elige en **Ajustar** si quieres mover el punto de conexión propio del objeto o el lugar del cuerpo. Una nota avisa cuando otros objetos comparten ese punto.
+- Escribe un valor en **Posición** o **Ángulo**, usa las flechas de **Desplazar** y **Girar** con su paso, o elige **Mover**, **rotar** o **Inclinación** encima de la vista y arrastra el objeto.
+- Para girar la vista sin mover el objeto, mantén presionada Alt mientras arrastras, o arrastra con el botón derecho del mouse.
+- Cambia la vista entre **En la mano** y **Guardar** encima de la vista. El menú **Mostrar** bajo la vista activa o desactiva el esqueleto, las etiquetas, los puntos sin usar, las mallas y el cuerpo sólido.
+
+> [!NOTE]
+> Un punto de conexión que comparten varias ranuras no se puede guardar tras un cambio, porque las movería todas; usa **Moverlo** en su lugar.
+
+**Darle desenvainados que lleguen al nuevo lugar**
+
+1. Abrir **Animaciones** y elige **Reemplazar desenvainados**.
+1. Presiona **Encontrar qué desenvainados se ajustan** para ver qué desenvainados llegan a cada lugar, o **Usar las animaciones de otra arma…** para tomar los desenvainados y guardados de otra arma. Verás cada archivo que cambiaría, y podrás ver el resultado, antes de que cambie nada.
+
+**Corregir cuándo la mano toma el arma**
+
+1. Abrir **Animaciones > Temporización** y presiona **Medir**. Se reproduce cada desenvainado y guardado para encontrar el momento en que la mano alcanza el arma.
+1. La lista muestra **Necesita moverse** de forma predeterminada; elige **Todos** para ver todas las filas. Selecciona una fila para ver su separación bajo la vista.
+1. Presiona **Mover todos al contacto** para mover todos los traspasos seguros, o selecciona filas y presiona **Mover seleccionados**. Los casos en que la mano casi llega solo se mueven cuando los seleccionas.
+
+- **Navegar** busca y reproduce cualquier animación del juego.
+- Escribe en la línea de búsqueda, acota por esqueleto y tipo, y presiona **Reproducir**.
 
 **Cambiar una animación o crear una nueva**
 
-1. Reproduce la animación en **Animaciones**, abre **Editar animación** y elige **Editar la animación en reproducción**. **Crear una nueva a partir de esta pose** crea en su lugar una nueva animación a partir de la pose en pantalla.
-1. Elige un **Hueso**, o haz clic en su articulación en la vista, mueve el cabezal de reproducción en la línea de tiempo de la parte superior de la pestaña y **Girar** o **Mover** el hueso. Cada cambio crea un fotograma clave para ese hueso en ese instante, sumado a la animación; entre fotogramas clave, el hueso pasa suavemente de uno al siguiente. Arrastra un fotograma clave en la línea de tiempo para cambiarlo de instante o haz clic derecho en él para eliminarlo.
-1. Para colocar una mano o un pie, usa **Alcanzar con una mano o un pie**: **Mover** la mano o el pie y el brazo o la pierna se doblará para llevarlo hasta ahí. **Fijar aquí** mantiene la mano o el pie en su lugar, como un pie en el suelo o una mano en una empuñadura, hasta que uses **Soltar aquí**. Si el cuerpo se aleja más de lo que alcanza el brazo o la pierna, la extremidad se estira hacia ese punto.
-1. Cambio **Velocidad** o el tramo de la animación utilizado, reprodúcela al revés, mantén la pose final, cambia la **Distancia recorrida**, **Reflejar izquierda y derecha**, o toma una parte del cuerpo, como los brazos, de la animación seleccionada en **Animaciones**. El personaje muestra cada cambio en cuanto lo haces.
-1. **Unir otra animación después de esta** reproduce la animación seleccionada en **Animaciones** justo después. Las dos se mezclan durante el **Fundido**, y el personaje continúa desde donde termina la primera, orientado en la misma dirección.
-1. Para animar en Blender, elige **Exportar para Blender…**, importa el .glb en Blender, anima las articulaciones, exporta glTF 2.0 con la animación y elige **Importar de Blender…**. Los **huesos** se asocian por nombre.
-1. comprobar **Reemplaza**, que indica la animación del juego que se reemplazará, y luego elige **Agregar a Tu mod**. El juego sigue solicitando ese archivo y recibe el nuevo movimiento; las copias para distancias lejanas (LOD) no se editan.
+1. Reproduce una animación, abre **Editar** y elige **Animación en curso**. **Esta pose** empieza en su lugar una animación nueva a partir de la pose en pantalla.
+1. En **Posar un hueso**, elige un hueso o haz clic en su articulación en la vista, mueve el cabezal de reproducción en la línea de tiempo bajo la vista y gira o mueve el hueso. Cada cambio crea ahí un fotograma clave; entre fotogramas clave, el hueso pasa suavemente de uno al siguiente. Arrastra un fotograma clave para moverlo, o haz clic derecho en él para quitarlo.
+1. En **Alcanzar con una mano o un pie**, mueve una mano o un pie y el brazo o la pierna se dobla para llevarlo allí. **Fijar aquí** lo mantiene en su sitio, como un pie en el suelo, hasta **Soltar aquí**.
+1. En **Temporización y reflejo**, cambia la velocidad, la parte usada, la pausa al final y la distancia recorrida, reprodúcela al revés o refleja izquierda y derecha.
+1. En **Tomar prestadas partes del cuerpo**, toma una parte, como los brazos, de la animación seleccionada en **Animaciones**. **Unir otra animación** reproduce esa animación justo después de esta, mezclada durante el fundido.
+1. Para animar en Blender, elige **Exportar…**, anima las articulaciones en Blender, exporta en glTF 2.0 con la animación y elige **Importar…**. Los **huesos** se asocian por nombre.
+1. comprobar **Reemplaza**, que indica qué animación del juego reemplaza, y luego elige **Agregar a Tu mod**. Las copias de distancia (LOD) no se editan.
 
 **Guardar el mod**
 
-1. Abierto **Tu mod**. Cada cambio se explica con palabras sencillas; desmarca lo que quieras excluir o elimínalo.
-1. Dale un nombre al mod y elige **Directamente en la carpeta de mods de DMM** o **Una carpeta que yo elija**, y luego pulsa **Guardar como mod**.
+1. Abrir **Tu mod**. Cada cambio aparece descrito con palabras sencillas; desmarca lo que quieras dejar fuera, o selecciónalo y presiona **Quitar**.
+1. Ponle un nombre al mod, elige **Carpeta de mods de DMM** o **Una carpeta que yo elija**, y presiona **Guardar como mod de DMM**.
 1. En DMM, marca el mod y pulsa Mount. El README.txt del mod indica qué comprobar en el juego.
 
 > [!WARNING]
-> **Avanzado** contiene la lista completa de puntos de conexión y lo que afecta cada uno, la creación de nuevos puntos, huesos impulsados (experimental: puede que el juego no lea estos archivos), Comportamiento del esqueleto, la redirección de gráficos de acción y los cambios exactos en archivos.
+> **Avanzado** tiene un desplegable de páginas: la lista completa de puntos de conexión con lo que afecta cada uno, los puntos de conexión nuevos, los huesos impulsados (experimental: puede que el juego no lea estos archivos), el comportamiento del esqueleto, la redirección de gráficos de acción y los cambios exactos en los archivos.
 
 > [!WARNING]
 > - **Experimental:** las animaciones editadas y nuevas, Alcanzar, Fijar, las uniones y los ajustes de tiempo, y los mods guardados desde **Tu mod** todavía no se han probado en el juego.
 > - Comprueba el resultado en el juego antes de confiar en él.
 
-Cada vez que se abre la pestaña, compara sus copias de los archivos del juego con el juego instalado y las renueva tras una actualización.
+Cada vez que se abre, la herramienta compara sus copias de los archivos del juego con el juego instalado y las renueva después de cada actualización.
 
 > [!NOTE]
 > - Los cambios hechos antes de una actualización no se pueden guardar.
@@ -1602,7 +1790,7 @@ Cada vez que se abre la pestaña, compara sus copias de los archivos del juego c
 1. Cree o duplique perfiles de flujo de trabajo para colores visibles, mapas técnicos de solo conservación y cualquier necesidad especial de salida DDS.
 1. Agregue reglas globales amplias para familias de sufijos comunes cerca de la parte superior.
 1. Uso **Archivos coincidentes** para crear reglas de ruta exacta para excepciones cerca de la parte inferior.
-1. Abierto **Vista previa de la política** y confirme la columna de acción final antes de ejecutar.
+1. Abrir **Vista previa de la política** y confirme la columna de acción final antes de ejecutar.
 
 <a id="texture_editor"></a>
 
@@ -1621,7 +1809,7 @@ Cada vez que se abre la pestaña, compara sus copias de los archivos del juego c
 
 ### Texturas: Reemplazar
 
-1. Abierto **Texturas > Reemplazar**.
+1. Abrir **Texturas > Reemplazar**.
 
 - **Abrir carpeta** reemplaza el trabajo compartido de texturas con archivos PNG/DDS de una carpeta y sus subcarpetas.
 - **Recargar carpeta** vuelve a leer esa carpeta después de cambios externos; **Agregar archivos** agrega archivos.
@@ -2246,7 +2434,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=5117c3602918bc0b3124a646a4744a4a50153bf978f7bf262c35751c2024b013)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=f8bae2d4b5578f492119aedde5f624dfaa8425e4688d2c0f4ddaf7b06da6f279)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -2304,7 +2492,7 @@ Estos identificadores proceden de programas nativos, tareas de texturas y valida
 
 [Datos de archivo no válidos o incompletos](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Valores o selecciones no válidos](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Valores o selecciones no válidos](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
 [Límites de recursos y formatos](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
@@ -2995,4 +3183,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.3` · `97d7949f34a0`
+CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`

@@ -185,4 +185,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `replace`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

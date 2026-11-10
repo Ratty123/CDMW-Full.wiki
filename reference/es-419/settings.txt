@@ -357,4 +357,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `pre_e_interaction_failed`
 - `window_capture_failed`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

@@ -838,6 +838,13 @@
 
 **ソース**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
+**`chart_event_out_of_scope`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `Event {address} in {path} moved but is not one the selected operations declared they would retime`
+
+**ソース**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
 **`descriptor_file_out_of_scope`**
 
 - 出力の書き込み、検証、公開に失敗しました。出力先、空き容量、権限、レポート全文を確認してください。準備されたファイルは完成した出力とは限りません。再試行、置き換え、インストールの前に最終パスを確認してください。
@@ -1097,4 +1104,4 @@
 
 **ソース**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

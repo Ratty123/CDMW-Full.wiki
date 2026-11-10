@@ -126,6 +126,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Could not locate RGB attributes for {field.parameter_name}.`
 - `Could not locate a safe editable value for {field.parameter_name}.`
 
+[`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
+
+- `Collision volume {ordinal + 1} does not exist in this set of {count}.`
+
 [`cdmw/modding/pac_jiggle_rig.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_jiggle_rig.py)
 
 - `Jiggle rig refers to a missing original bone index.`
@@ -194,6 +198,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
 - `Chain file not found: {chain_path}`
+
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `DMM was not found. Choose the folder containing DMM.exe.`
 
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
@@ -671,6 +679,13 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `Unsupported device action.`
 - `Unsupported owned game close confirmation.`
 
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `Linked files in character mods are not supported.`
+- `The installed armor mod has unsupported replacement conditions.`
+- `Unsupported character-mod XML declaration.`
+- `Unsupported or oversized character-mod file: {path.name}`
+
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
 - `DMM V3 requires existing models and icons; new resources are unsupported.`
@@ -932,6 +947,15 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `Edited PAC XML cannot be encoded as {source_format.encoding}: {exc}`
 - `PAC XML is not valid {encoding} text: {exc}`
 
+[`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
+
+- `Collision volume edits cannot move undecoded data after the PAC sections.`
+- `Collision volume edits need decompressed PAC metadata.`
+- `Collision volume edits need the decoded 2, 3 or 4 LOD section layout.`
+- `Collision volume records do not match their decoded layout.`
+- `Copying or removing collision volumes needs decoded PAC sections.`
+- `Edited collision volumes did not decode back to the requested records.`
+
 [`cdmw/modding/pabv_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pabv_parser.py)
 
 - `Combined embedded model bones and auxiliary metadata are not decoded.`
@@ -973,6 +997,14 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `PAC guide layout {layout} is not decoded.`
 - `PAC guide metadata is truncated.`
 - `PAC guide {name} is truncated.`
+
+[`cdmw/modding/pac_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_paint.py)
+
+- `A painted cloth binding did not decode back to the template's guides.`
+
+[`cdmw/modding/pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+- `Guide removal needs decompressed PAC metadata.`
 
 [`cdmw/modding/pac_cloth_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_runtime.py)
 
@@ -1481,6 +1513,13 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Not a valid PAA/PAR file: {data[:4]}`
 - `blocked`
 
+[`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
+
+- `Collision volume {index + 1} ({SHAPE_NAMES[volume.serialized_shape]}) takes {expected} size value(s).`
+- `Collision volume {index + 1} needs a finite position.`
+- `Copying or removing collision volumes cannot prove this PAC's vertex and index section offsets. Resize or move volumes instead.`
+- `The collision volume edit changed PAC metadata it must keep.`
+
 [`cdmw/modding/pabv_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pabv_parser.py)
 
 - `Embedded model volumes require complete PAC metadata.`
@@ -1576,7 +1615,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/modding/pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
 
 - `A guide-free PAC contains unexpected existing render guide bindings.`
-- `Every disconnected guide piece needs a fixed guide. Lower the pin height or select fewer parts.`
+- `Every disconnected guide piece needs a fixed guide. Lower the pin height, paint a pin on each piece or select fewer parts.`
 - `Guide bounds cannot be represented in the PAC format.`
 - `Guide bounds must be finite.`
 - `Guide creation cannot locate every PAC descriptor.`
@@ -1615,6 +1654,16 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Final movement requires finite three-component vectors.`
 - `Input position blending requires an explicit boolean global switch.`
 - `Movement velocity requires a positive effective delta time.`
+
+[`cdmw/modding/pac_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_paint.py)
+
+- `Cloth paint refers to an invalid PAC part.`
+- `Cloth paint requires valid existing bone influences at every LOD.`
+- `Cloth paint values must be between 0 and 1.`
+
+[`cdmw/modding/pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+- `The painted area cannot become a cloth guide mesh ({detail}). Paint whole faces of a single-layer surface.`
 
 [`cdmw/modding/pac_cloth_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_preparation.py)
 
@@ -1934,6 +1983,13 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Archive catalogue rows cannot be prepared.`
 
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `DMM's selected-mod list could not be read.`
+- `Invalid character-mod prefab name.`
+- `Invalid relative character-mod path.`
+- `The installed armor mod uses an unrecognized body-selection format.`
+
 [`cdmw/services/dmm_dlc_tables.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_dlc_tables.py)
 
 - `{row.name} gains items that are not this mod's own; DMM cannot take that.`
@@ -1946,6 +2002,12 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `DMM V3 requires current split item localization tables.`
 - `DMM V3 requires existing models and icons without prepared resources.`
 - `DMM V3: invalid owned reward index.`
+
+[`cdmw/services/dmm_part_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_part_table.py)
+
+- `DMM item exports can add parts, but cannot replace existing parts or private heads.`
+- `Part {name} has no prefab in this item export; refusing to copy another mod's registration.`
+- `The game's part table is required to export new parts to DMM.`
 
 [`cdmw/services/dmm_send.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_send.py)
 
@@ -1980,7 +2042,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Invalid archive-relative path: {path}`
 - `The donor does not belong to the selected character's hair family.`
-- `The template must resolve to one CD_Hair prefab record.`
+- `The template must resolve to one Hair prefab record.`
 - `This registered hairstyle uses multiple PAC meshes. Hair authoring currently requires a single-mesh hairstyle; choose another base.`
 
 [`cdmw/services/item_package_saved_work.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/item_package_saved_work.py)
@@ -2252,6 +2314,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 - `PBD calculation exceeds finite float32 range.`
 
+[`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
+
+- `Collision volume sets hold at most {max(VOLUME_LIMIT, count)} volumes.`
+
 [`cdmw/modding/pabv_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pabv_parser.py)
 
 - `PABV volume {ordinal} bone index {key} is out of range.`
@@ -2269,6 +2335,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 [`cdmw/modding/pac_cloth_movement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_movement.py)
 
 - `Movement requires nonnegative time scale and a positive speed limit.`
+
+[`cdmw/modding/pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+- `The painted area is too small for cloth. Paint at least one whole face.`
 
 [`cdmw/modding/pac_cloth_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_runtime.py)
 
@@ -2379,6 +2449,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
 - `Path-mismatch validation is limited until Original DDS root and PNG root are configured. DDS staging validation is also limited until DDS staging root is configured when staging is enabled.`
+
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `Character-mod library exceeds the file limit.`
 
 [`cdmw/services/effect_library_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_library_store.py)
 
@@ -2513,6 +2587,11 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 
 - `Fresh, empty process/writer inventories are required for save exchange.`
 
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `No supported female armor replacements were found.`
+- `The installed armor mod has no supported replacement descriptor.`
+
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
 - `DMM V3: no supported item additions.`
@@ -2639,6 +2718,10 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 - `DMM V3: existing localization changed or has duplicate keys.`
 - `DMM V3: invalid or overlapping clone identity.`
 
+[`cdmw/services/dmm_part_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_part_table.py)
+
+- `Duplicate part names cannot be exported to DMM.`
+
 [`cdmw/services/effect_recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_recipe.py)
 
 - `Conflicting emitter type declaration: {t.type_name}`
@@ -2705,6 +2788,10 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 - `Semantic export original source changed: {row['path']}.`
 - `Semantic export source index changed: {row['path']}.`
 - `Source changed during the game build check: {path}`
+
+[`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
+
+- `The collision volume source changed since it was edited. Restore the edits and make them again.`
 
 [`cdmw/modding/pac_palette_extension.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_palette_extension.py)
 
@@ -2900,6 +2987,10 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 - `The ordinary shutdown did not witness the current disabled Cloud configuration.`
 - `The toggle intent does not bind the original per-game Cloud setting.`
 - `Unsupported Steam configuration syntax.`
+
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `This DMM configuration format is not supported.`
 
 <a id="errors-other-write"></a>
 
@@ -3363,6 +3454,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Unknown model resource boundary.`
 - `Unverified model property XML: {exc}`
 
+[`cdmw/core/pac_xml_surface_layer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_surface_layer.py)
+
+- `Roughness and Metallic need a Ver2 equipment material, which this item does not use.`
+
 [`cdmw/core/papgt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papgt_format.py)
 
 - `PAPGT directory count {count} leaves no string table size`
@@ -3585,6 +3680,17 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `strict`
 - `windows-mojibake`
 
+[`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
+
+- `Collision volume edits need complete PAC sections.`
+- `Collision volume {index + 1} is a mesh; it can be moved but not resized.`
+- `Collision volume {index + 1} needs sizes greater than zero.`
+- `Keep a Bip01 Head volume: the game merges body and head volumes through it.`
+- `Keep at least one collision volume in this set.`
+- `The collision volume edit changed bytes outside the volume set.`
+- `The collision volume edit changed the PAC geometry sections.`
+- `These collision volume edits belong to another source.`
+
 [`cdmw/modding/pabv_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pabv_parser.py)
 
 - `PABV {label} merge source needs its matching skeleton for legacy indices.`
@@ -3601,7 +3707,9 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/modding/pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
 
-- `Choose a pin height that leaves both fixed and moving guides.`
+- `Choose a pin height or pins that leave both fixed and moving guides.`
+- `Cloth pins for {name} need the part's LOD0 geometry.`
+- `Cloth pins on {name} no longer line up with its vertices. Create the cloth guides again; paint the pins first if they are gone.`
 - `Generated guide topology did not pass independent decoding.`
 - `Guide creation changed the retained bone palette.`
 - `The captured guide bone palette does not match this PAC.`
@@ -3620,6 +3728,29 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Movement blend, inverse mass and delta times are outside the supported domain.`
 - `Reset/hold branches are outside the normal movement reference.`
+
+[`cdmw/modding/pac_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_paint.py)
+
+- `Cloth paint does not line up with any part of the built model. Apply placement again, then rebuild.`
+- `Cloth paint for {part.name or index} does not line up with the built model ({max(distances)} from the nearest painted point). Apply placement again, then rebuild.`
+- `Cloth paint lines up with only some levels of detail of a part. Rebuild the model.`
+- `Cloth paint needs one value per painted point.`
+- `Cloth pins need one true/false flag per painted point.`
+- `Paint at least one area as cloth.`
+- `This model has no cloth guides to bind painted cloth to. Choose a template with cloth.`
+
+[`cdmw/modding/pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+- `Cloth guide creation changed the retained bone palette.`
+- `Cloth paint needs a positive sample tolerance.`
+- `Every cloth guide is pinned, so nothing would move. Paint a larger area or fewer pins.`
+- `Guide removal changed the retained bone palette.`
+- `Guide removal left a guide block behind.`
+- `Nothing holds the painted cloth. Leave the area it hangs from unpainted, or paint pins where it attaches.`
+- `Paint at least one area as cloth.`
+- `The new cloth guides did not pass independent decoding.`
+- `The painted area could not be reduced to {target} cloth guides without breaking its surface (it stops at {len(alive)}). Paint a smaller area.`
+- `The template's cloth guide block could not be located exactly.`
 
 [`cdmw/modding/pac_cloth_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_skinning.py)
 
@@ -3928,6 +4059,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/services/diagnostics_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostics_service.py)
 
 - `replace`
+
+[`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
+
+- `A DMM mod points outside its library.`
+- `Ambiguous character-mod source: {key}`
+- `Several Character Creator installations were found. Keep one in the DMM library.`
+- `The DMM library changed while it was being read. Refresh it.`
 
 [`cdmw/services/dmm_dlc_tables.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_dlc_tables.py)
 
@@ -4293,4 +4431,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{mesh_object.name}: {len(unknown)} vertex group(s) name no bone, e.g. {unknown[:5]}`
 - `{mesh_object.name}: {unweighted} vertex/vertices belong to no vertex group`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

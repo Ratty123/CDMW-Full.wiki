@@ -700,6 +700,40 @@ Nakładki archiwów są wyłączone, ponieważ są niezgodne z aktualizacją DLC
 
 - W ten sposób sprawdzisz tożsamość i dystrybucję przed dodaniem importowanej geometrii, materiałów lub efektów.
 
+- Może nosić pod podglądem kroku **Szablon** dodaje Kliffa, Damiane lub Oongkę bez zmiany odziedziczonych postaci ani dopasowania modelu.
+- Dla żeńskiego Kliffa wybierz Kliffa.
+- Eksporty DMM i pakiety .cdmw zachowują wybór; zmiana szablonu go resetuje.
+
+> [!NOTE]
+> Możliwość założenia nadal wymaga sprawdzenia w grze.
+
+- W przypadku zbroi i ubrań „Model i rozmieszczenie” może wyświetlić model zainstalowany przez DMM jako model odniesienia do dopasowania: pod podglądem wybierz „Przeglądaj zainstalowane modele…” w sekcji „Model odniesienia do dopasowania — tylko podgląd”.
+- Wybierz zainstalowaną modyfikację, część wyposażenia i model, a następnie „**Pokaż model odniesienia**”.
+- Porównaj go obok swojego przedmiotu lub użyj widoku nakładki.
+- Zaimportuj własny model i wybierz „**Zastosuj rozmieszczenie**”, aby zmienić przedmiot.
+- Zainstalowany model odniesienia i jego tekstury nigdy nie trafiają do eksportów DMM ani pakietów .cdmw. „Usuń odniesienie” usuwa go z podglądu.
+
+- Otwórz ponownie wybór lub użyj Odśwież DMM, aby odczytać zainstalowane aktualizacje; zaktualizowany model odniesienia trzeba wybrać ponownie.
+- Mody pozostają zainstalowane oddzielnie.
+
+> [!NOTE]
+> CDMW nie odczytuje prywatnych profili CC ani nie stosuje jego reguł automatycznego dopasowania.
+
+- Nowe przedmioty zachowujące oryginalne części gry mogą korzystać z tych reguł w grze; własne części wymagają osobnego dopasowania.
+- Może nosić zapisuje uprawnienia w nowym przedmiocie niezależnie od Equip All Armor.
+- Szablon bez ograniczeń już dopuszcza wszystkie postacie.
+
+- Nowe części są eksportowane jako dodatkowe wpisy dla DMM 4.4.0 lub nowszego, z zachowaniem wspólnej tabeli części.
+- W DMM włącz wpis rejestracji przedmiotów wraz z archiwum.
+
+> [!NOTE]
+> CDMW nie dodaje powielonych reguł części CC/FAF/FAM.
+
+Barwienie nowych modeli wymaga własnych wierszy ścieżek modeli i obsługiwanych mapowań materiałów.
+
+> [!NOTE]
+> Kontrole podglądu i eksportu nie dowodzą dopasowania ani możliwości założenia przedmiotu w grze.
+
 <a id="new_item_studio-2"></a>
 
 ### Tożsamość
@@ -740,14 +774,45 @@ Nakładki archiwów są wyłączone, ponieważ są niezgodne z aktualizacją DLC
 > [!WARNING]
 > Działający podgląd sam w sobie nie potwierdza zgodności eksportu.
 
-- Dla modelu z rigiem wybierz **Wagi przy następnym imporcie** przed importem.
-- **Przenieś z szablonu** zastępuje wagi modelu wagami szablonu; użyj tej opcji dla modelu, który nie był ważony do szkieletu tej gry.
+- „**Komponenty**” po lewej stronie podglądu wybierają edytowaną część.
+- Po prawej są ustawienia tej części w sekcjach: „Model” (plik, źródło, wagi, rig i uwagi z importu), „**Edytor siatki i tkanina**”, potem „Umieszczenie”, „Wygląd”, „Barwniki” i „Ikona” oraz „**Ciało pod spodem**” dla zbroi i ubrań. „**Zastosuj rozmieszczenie**” zostaje na dole; opcje widoku i odniesienie dopasowania są pod podglądem.
+
+1. Wybierz „**Otwórz w Edytorze siatki**”, aby podzielić zaimportowany model na części lub malować tkaninę.
+1. Zaznacz ściany i wybierz „**Utwórz część**” albo maluj tkaninę na stronie „Tkanina”.
+1. Po zakończeniu wybierz «**Zakończ i wróć do „Utwórz nowy przedmiot”**».
+
+- CDMW wróci, użyje zmian i ponownie zastosuje rozmieszczenie, jeśli było już zastosowane.
+- Jeśli zmiany zostaną w Edytorze siatki, wybierz „**Użyj zmian z Edytora siatki**”.
+- Ukrycie części w oknie „Edytor siatki” ukrywa ją tylko tam; usuń jej ściany, aby pominąć ją w przedmiocie.
+
+- **Malowanie tkaniny (eksperymentalne)** określa, co ma się kołysać w zaimportowanym ubraniu.
+- Włącz „**Tkanina / fizyka szablonu**”, a następnie na stronie „Tkanina” Edytora siatki wybierz „**Pędzel**” i przeciągnij po częściach, które mają falować, albo wybierz „**Maluj cały model**” dla sukni lub peleryny. „**Gumka**” przywraca pomalowane obszary do kości.
+- Przy 0 obszary podążają za kośćmi, a przy 1 kołyszą się w pełni. „**Zastosuj rozmieszczenie**” wiąże pomalowane obszary z tkaniną szablonu, dlatego wybierz szablon, którego tkanina w przybliżeniu pasuje do ubrania.
+- Podgląd nie pokazuje ruchu tkaniny, a malowanie tkaniny nie zostało jeszcze sprawdzone w grze.
+
+- „**Pomalowana tkanina**” określa, za czym podążają pomalowane obszary. „**Podąża za tkaniną szablonu**” to ustawienie domyślne. „**Otrzymuje własne prowadnice tkaniny (eksperymentalne)**” usuwa prowadnice tkaniny szablonu i buduje nowe z pomalowanego obszaru, więc ubranie nie wymaga szablonu o pasującej tkaninie.
+- Nowa tkanina zwisa z miejsc, w których malowanie styka się z niepomalowanymi obszarami, oraz z przypięć: na stronie „Tkanina” w oknie „Edytor siatki” wybierz „**Pędzel przypinania**” i przeciągnij po miejscach, które mają pozostać przymocowane.
+- Model pomalowany w całości nie ma niepomalowanej krawędzi, więc potrzebuje przypięć.
+- Osobny pomalowany fragment, którego nic nie trzyma, na przykład guzik, podąża za najbliższą przytrzymaną tkaniną.
+
+- Duży pomalowany obszar jest przerzedzany do limitu 1024 prowadnic tkaniny; jeśli „**Zastosuj rozmieszczenie**” zgłosi, że obszaru nie udało się zredukować, pomaluj mniejszy obszar. „**Profil tkaniny**” określa, jak porusza się nowa tkanina (sztywność, ciężar, tłumienie): profil szablonu zostaje zachowany, chyba że wybierzesz inny z katalogu gry.
+- Własne prowadnice tkaniny nie są pokazywane w podglądzie i nie zostały sprawdzone w grze.
+
+W przypadku modelu z rigiem przed importem wybierz „Wagi” w sekcji „Model”.
+
+> [!NOTE]
+> Jeśli „**Zachowaj zaimportowane wagi**” odrzuci model, sekcja „Model” poda przyczynę i zaproponuje „**Importuj ponownie z opcją „Przenieś z szablonu”**”.
+
+**Przenieś z szablonu** zastępuje wagi modelu wagami szablonu; użyj tej opcji dla modelu, który nie był ważony do szkieletu tej gry.
 
 > [!NOTE]
 > - Jeśli jego armatura nie pasuje do szkieletu szablonu, model jest używany w postaci, w jakiej go utworzono, więc sprawdź jego położenie.
 > - **Zachowaj zaimportowane wagi** zachowuje Twoje wagi, ale tylko na własnym szkielecie szablonu: wybierz **Eksportuj szkielet GLB…** w wierszu Szkielet, zważ model do tego szkieletu w Blenderze i nie przesuwaj, nie obracaj ani nie skaluj jego kości ani nie stosuj pozy jako pozy spoczynkowej.
 
 Inny szkielet zostanie odrzucony, a komunikat wskaże najbardziej przesuniętą kość.
+
+- Aby ponownie przypisać wagi stworzeniu, wierzchowcowi lub innemu modelowi, który nie jest przedmiotem, otwórz jego PAC przez „Przeglądarka archiwów” w „Edytor siatki”.
+- Tamtejsze „**Importuj zamiennik**” oferuje te same opcje wag oraz własne „Eksportuj szkielet GLB”.
 
 - Zbroja i ubrania są umieszczane tak, jak zostały wyeksportowane, bez automatycznego obrotu ani skalowania, więc eksportuj je w pozycji stojącej w układzie ciała gry.
 - **Dopasuj do szablonu** zamiast tego skaluje, obraca i przesuwa model na szablon; wynik widać w wartościach umieszczenia, a **Resetuj obrót** cofa obrót.
@@ -759,7 +824,7 @@ Inny szkielet zostanie odrzucony, a komunikat wskaże najbardziej przesuniętą 
 1. Obejrzyj postać referencyjną, rozmiar i mocowanie z kilku stron.
 1. Wybierz **Zastosuj rozmieszczenie** przed **Zbuduj plan** i zastosuj ponownie po zmianie importowanego modelu lub jego położenia.
 
-- Wygląd należy do wybranego wariantu modelu.
+- Wygląd i **Ciało pod spodem** należą do komponentu wybranego w Komponentach; odznaczony komponent traci też regułę cięcia ciała.
 
 1. Osobno sprawdź materiały, tekstury, poświatę, przezroczystość i ikonę.
 
@@ -771,7 +836,7 @@ Inny szkielet zostanie odrzucony, a komunikat wskaże najbardziej przesuniętą 
 
 1. Sprawdź ostrzeżenia materiałów w planie.
 
-- **Części podstawowe (eksperymentalne)** zachowują to, co wyposażenie ukryłoby pod spodem: skórę, włosy lub warstwy ubioru, np.
+- Części podstawowe (eksperymentalne) zachowują to, co wyposażenie ukryłoby pod spodem: skórę, włosy lub warstwy ubioru, np.
 - Lowerbody dla spodni, które **Znajdź warstwy** wyświetla dla wariantu.
 - Zmienia to wspólne reguły kurczenia, więc zbuduj wynik dla DMM zamiast pakietu przedmiotu i sprawdź w grze; podgląd tego nie pokazuje.
 
@@ -958,7 +1023,7 @@ Następnie włącz mod w DMM i kliknij Mount.
 > [!NOTE]
 > Jeśli import zgłasza, że pozycje kości w pozie spoczynkowej nie pasują do szkieletu gry, armatura modelu nie jest szkieletem szablonu.
 
-1. Wybierz **Przenieś z szablonu** w **Wagi przy następnym imporcie** albo zważ model do szkieletu z **Eksportuj szkielet GLB…** i zaimportuj go ponownie.
+1. Wybierz **Przenieś z szablonu** w Wagi przy następnym imporcie albo zważ model do szkieletu z **Eksportuj szkielet GLB…** i zaimportuj go ponownie.
 
 - Wersje sprzed 0.11.0-alpha.25 ignorowały armaturę, więc model, który wtedy się importował, może teraz zostać odrzucony.
 
@@ -1032,14 +1097,15 @@ Następnie włącz mod w DMM i kliknij Mount.
 - [Eksperymenty z materiałami](#mesh_editor-4)
 - [Parametry wierzchołków](#mesh_editor-5)
 - [Utworzone profile tkaniny](#mesh_editor-6)
-- [Narzędzia do włosów (eksperymentalne)](#mesh_editor-7)
-- [Szkielet i wagi](#mesh_editor-8)
-- [Morfowanie i dopasowanie](#mesh_editor-9)
-- [Zakończ edycję siatki](#mesh_editor-10)
-- [Zapisane szkice i zbudowane mody](#mesh_editor-11)
-- [Eksportuj plik siatki](#mesh_editor-12)
-- [Zbuduj mod](#mesh_editor-13)
-- [Skróty klawiszowe](#mesh_editor-14)
+- [Prowadnice tkaniny, przypięcia i kształty kolizji (eksperymentalne)](#mesh_editor-7)
+- [Narzędzia do włosów (eksperymentalne)](#mesh_editor-8)
+- [Szkielet i wagi](#mesh_editor-9)
+- [Morfowanie i dopasowanie](#mesh_editor-10)
+- [Zakończ edycję siatki](#mesh_editor-11)
+- [Zapisane szkice i zbudowane mody](#mesh_editor-12)
+- [Eksportuj plik siatki](#mesh_editor-13)
+- [Zbuduj mod](#mesh_editor-14)
+- [Skróty klawiszowe](#mesh_editor-15)
 
 </details>
 
@@ -1113,6 +1179,27 @@ Następnie włącz mod w DMM i kliknij Mount.
 
 - Przypisz każdą importowaną część, a następnie wybierz materiały oryginalne albo importowane materiały i tekstury.
 
+- Przy „**Importowane materiały i tekstury**” suwaki „Chropowatość” i „Metaliczność” ustawiają jedną powierzchnię dla całego importu.
+- Zaczynają od map lub wartości chropowatości i metaliczności modelu, jeśli jego plik MTL lub glTF je zawiera, a w przeciwnym razie od 0%.
+- Gra nie odczytuje chropowatości z tekstury koloru, więc przy 0% powierzchnia lśni jak lustro; zwiększ „Chropowatość”, aby uzyskać bardziej matowe wykończenie.
+- Działają z materiałami wyposażenia Ver2 używanymi przez zbroje; najedź na nie kursorem, aby zobaczyć, dlaczego są niedostępne dla innych przedmiotów.
+
+- „**Importuj zamiennik**” odczytuje OBJ, DAE, glTF, GLB i FBX.
+- FBX jest konwertowany za pomocą instalacji programu Blender wybranej dla „Utwórz nowy przedmiot”; przy pierwszym pliku FBX pojawi się prośba o wskazanie blender.exe.
+
+Model ze szkieletem wyświetla wybór „Wagi” przed „**Zastosuj wymianę**”:
+
+- **Zachowaj importowane wagi** używa własnych wag modelu. Jego szkielet musi być szkieletem tego modelu z gry: wybierz „Eksportuj szkielet GLB...” w „**Części**”, przypisz wagi swojego modelu do tego szkieletu w programie Blender i nie przesuwaj, nie obracaj ani nie skaluj kości.
+- **Ogranicz do sześciu wpływów** zachowuje sześć kości o największych wagach dla każdego wierzchołka i równoważy ich wagi. Wierzchołek w grze może mieć sześć kości.
+- **Transfer z oryginału** zastępuje wagi modelu wagami oryginalnego modelu w najbliższym miejscu na powierzchni. Działa z dowolnym szkieletem lub bez niego.
+
+- Najedź na niedostępną opcję, aby poznać przyczynę, na przykład kość najbardziej oddaloną od szkieletu z gry.
+- **Części** bez wag zawsze przejmują wagi oryginalnej części.
+- Po „**Zastosuj**” sekcja „**Wagi z ostatniego importu**” pokazuje wykonane działania.
+
+- Przeniesione wagi podążają za najbliższą powierzchnią, więc sztywne części, takie jak rogi, mogą zginać się wraz z tym, czego dotykają.
+- Sprawdź je w „**Szkielet i wagi**” i przypnij tam do właściwej kości.
+
 - Import zachowuje odkodowany rozmiar i położenie.
 - **Fit** to Original jest opcjonalne; **Reset** Placement przywraca położenie z importu.
 - **Mod** określa zawartość eksportu niezależnie od widoczności w podglądzie.
@@ -1173,10 +1260,10 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 
 > **ℹ️ Informacje**
 >
-> - Edycja zależy od formatu, LOD, mapowania źródłowego i obsługi wyjścia.
-> - Nieobsługiwane kanały pozostają tylko do odczytu; odrzucony zestaw zmian nie zmienia żadnych wierzchołków.
+> - Możliwość edycji zależy od formatu, LOD, mapowania źródła i obsługi wyjścia.
+> - Nieobsługiwane kanały pozostają tylko do odczytu; odrzucona operacja zbiorcza nie zmienia żadnych wierzchołków.
 > - UV1 i kolory wierzchołków nie są edytowalne.
-> - Edycja wag szkieletowych wymaga obsługiwanego dokładnego układu PAC LOD0 i rozwiązanej palety kości; osobne narzędzie Szkielet i wagi pozostaje ukryte.
+> - Edycja wag szkieletowych wymaga obsługiwanego układu PAC LOD0 w trybie „Dokładny” i rozpoznanej palety kości; wagi części dodanych przez „**Importuj zamiennik**” edytuj w „**Szkielet i wagi**”.
 
 </details>
 
@@ -1216,6 +1303,47 @@ Można zastępować jeden obsługiwany plik PAC, PAM lub PAMLOD naraz.
 <a id="mesh_editor-7"></a>
 
 <details>
+<summary><strong>Prowadnice tkaniny, przypięcia i kształty kolizji (eksperymentalne)</strong></summary>
+
+- Te narzędzia działają na oryginalnym pliku PAC z gry.
+
+1. Otwórz **Dane siatki** > Tkanina i wybierz „**Funkcje eksperymentalne**”.
+
+> **⚠️ Ostrzeżenie**
+>
+> Żadne z nich nie zostało sprawdzone w grze, a ruch w podglądzie nie potwierdza zachowania w grze.
+
+- „**Utwórz prowadnice tkaniny**” buduje nową siatkę prowadnic dla uwzględnionych części tkaniny z wybranego przez ciebie źródłowego LOD, maksymalnie 1024 prowadnice.
+- Prowadnice muszą być czymś przytrzymane.
+- Zaznacz „**Przypnij prowadnice na poziomie Y lub wyżej**” albo namaluj przypięcia: w sekcji „**Przypięcia tkaniny (eksperymentalne)**” wybierz „**Pędzel przypinania**” i przeciągnij po miejscach, w których tkanina jest przymocowana. „**Pędzel odpinania**” usuwa przypięcia, a „**Przypnij zaznaczenie**” przypina zaznaczone wierzchołki.
+- Następnie zaznacz „Użyj namalowanych przypięć” i wybierz „**Utwórz/zaktualizuj prowadnice**”.
+- Przypięte prowadnice podążają za kośćmi, a pozostałe kołyszą się na nich.
+- Każdy osobny fragment potrzebuje przypięcia albo wierzchołka powyżej tej wysokości.
+- Po zmianie przypięć ponownie wybierz „**Utwórz/zaktualizuj prowadnice**”, aby ich użyć; panel o tym przypomina.
+
+- „Kształty kolizji” zawiera listę kształtów, z którymi koliduje tkanina.
+- Wybierz kształt i wpisz nowy rozmiar lub pozycję, wybierz „**Kopiuj kształt**”, aby dodać kolejny na tej samej kości, albo wybierz „**Usuń kształt**”. „**Skaluj wszystkie rozmiary**” zmienia rozmiar wszystkich kształtów naraz. „**Zastosuj zmiany kształtów**” przygotowuje zmianę, a podgląd tkaniny z niej korzysta; „Cofnij”/„Powtórz” oraz „**Przywróć kształty źródłowe**” przywracają oryginał.
+- Zakończ, zweryfikuj, a następnie użyj „**Zbuduj mod**”, aby dołączyć edytowany plik.
+
+- Własne kształty modelu są zapisane w jego PAC i zmieniają tylko ten model.
+- Kształty ciała i głowy, wczytywane w sekcji „**Źródła kolizji**”, znajdują się w pliku, którego używa każdy model na tym ciele: „**Zbuduj mod**” dołącza edytowany plik, co zmienia wszystkie te modele i powoduje konflikt z innymi modami, które ten plik dołączają.
+
+> **ℹ️ Informacje**
+>
+> Ograniczenia: nowy kształt może być tylko kopią istniejącego, a jego rodzaju nie można zmienić.
+
+- Kształty siatkowe można przesuwać, kopiować i usuwać, ale nie można zmieniać ich rozmiaru.
+- Każdy zestaw zachowuje co najmniej jeden kształt, a zestaw ciała lub głowy z kształtami głowy zachowuje co najmniej jeden z nich.
+
+> **ℹ️ Informacje**
+>
+> Zestawu ciała lub głowy, który zawiera kształt pudełka lub kształt siatkowy, nie można wczytać, a pliki ciała w układzie, którego CDMW nie odczytuje, są odrzucane.
+
+</details>
+
+<a id="mesh_editor-8"></a>
+
+<details>
 <summary><strong>Narzędzia do włosów (eksperymentalne)</strong></summary>
 
 > **⚠️ Ostrzeżenie**
@@ -1236,20 +1364,24 @@ Tworzenie zaczyna się od pustej skóry głowy do dopasowania; edycja wczytuje i
 
 </details>
 
-<a id="mesh_editor-8"></a>
+<a id="mesh_editor-9"></a>
 
 <details>
 <summary><strong>Szkielet i wagi</strong></summary>
 
-> **ℹ️ Informacje**
->
-> Narzędzie Szkielet i wagi jest tymczasowo ukryte na pasku narzędzi.
+1. Otwórz „Szkielet > **Szkielet i wagi**”, aby sprawdzić i poprawić wagi szkieletowe w PAC w trybie „Dokładny” lub w częściach dodanych przez „**Importuj zamiennik**”.
 
-Jego implementacja została zachowana.
+- Wymagany jest szkielet modelu, który „Przeglądarka archiwów” dołącza automatycznie.
+
+1. Wybierz kość w „**Aktywna kość**”; „**Przeszukaj kości**” wyszukuje ją po nazwie. „**Kolory wagowe**” pokazuje jej wpływ od niebieskiego (0%) do złotego (100%).
+1. Zaznacz wierzchołki, a następnie użyj „**Waga +**” lub „**Waga -**” z wartością „**Krok wagowy**”, „**Normalizuj wagi**” lub „**Transfer z oryginału**”.
+1. Aby sztywna część, taka jak róg, podążała za jedną kością, zaznacz tę część, wybierz tę kość i zwiększ jej wagę za pomocą „**Waga +**” do 100%.
+
+Wierzchołek w grze może mieć sześć kości, a w przypadku tkaniny cztery. „**Kadruj kość**” i „**Kadruj obszar wpływu**” przesuwają tylko kamerę. „**Szkielet i wagi**” nie pozwala zmieniać pozy szkieletu ani malować pędzlem.
 
 </details>
 
-<a id="mesh_editor-9"></a>
+<a id="mesh_editor-10"></a>
 
 ### Morfowanie i dopasowanie
 
@@ -1332,7 +1464,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 
 - Ciało i ubrania zachowują oddzielnie swoje oryginalne ścieżki archiwum.
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Zakończ edycję siatki
 
@@ -1350,7 +1482,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 > [!NOTE]
 > **Dodaj do: Przeglądarka archiwów** przygotowuje **Wyniki edycji** dla bieżącej sesji aplikacji; te wpisy nie pozostają po ponownym uruchomieniu CDMW.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Zapisane szkice i zbudowane mody
 
@@ -1380,7 +1512,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 - Historia Cofnij/Powtórz nie jest zapisywana.
 - Odzyskany starszy zapis może nie zawierać najnowszej edycji.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Eksportuj plik siatki
 
@@ -1402,7 +1534,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 
 1. Ustawienia dla poszczególnych formatów opisuje przewodnik wymiany edytowalnej.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Zbuduj mod
 
@@ -1445,7 +1577,7 @@ Edytor siatki używa wybranego języka interfejsu.
 > [!NOTE]
 > Dostępność narzędzi nadal zależy od formatu źródłowego, wybranego LOD i ścieżki wyjściowej.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### Skróty klawiszowe
 
@@ -1453,7 +1585,7 @@ Edytor siatki używa wybranego języka interfejsu.
 - Skróty czekają, gdy piszesz w polu tekstowym, a klawisz nic nie robi tam, gdzie jego przycisk jest niedostępny.
 
 - Narzędzia: Q Wybierz, G **Przesuń**, R **Obróć**, S **Skala**, Shift+G Chwyć, Shift+S Wygładź, I Nadmuchaj, P Ściśnij, Shift+W Zagiąć.
-- Zaznaczanie: 1, 2 i 3 wybierają Wierzchołek, Krawędź i Ścianę. B wybiera Prostokąt, a C Pędzel. A zaznacza wszystko, Alt+A czyści zaznaczenie, Ctrl+I je odwraca, a L zaznacza połączone elementy. Ctrl z plusem lub minusem na klawiaturze numerycznej powiększa lub zmniejsza zaznaczenie. Shift+Z przełącza między Widoczne a **Prześwietlenie**.
+- Zaznaczanie: 1, 2 i 3 wybierają Wierzchołek, Krawędź i Ścianę. B wybiera Prostokąt, a C **Pędzel**. A zaznacza wszystko, Alt+A czyści zaznaczenie, Ctrl+I je odwraca, a L zaznacza połączone elementy. Ctrl z plusem lub minusem na klawiaturze numerycznej powiększa lub zmniejsza zaznaczenie. Shift+Z przełącza między Widoczne a **Prześwietlenie**.
 - Przytrzymaj Shift podczas zaznaczania, aby dodawać; Shift+kliknięcie przełącza jeden element. Przytrzymaj Ctrl, aby odejmować. Ustawienie Operacja pozostaje bez zmian.
 - **Widok**: F lub kropka na klawiaturze numerycznej kadruje zaznaczenie, a Home dopasowuje siatkę. Klawisze 1, 3 i 7 na klawiaturze numerycznej pokazują przód, prawo i górę; dodaj Ctrl, aby zobaczyć tył, lewo i dół.
 - Historia: Ctrl+Z cofa; Ctrl+Shift+Z lub Ctrl+Y ponawia. Delete usuwa zaznaczenie lub zaznaczone włosy w Narzędziach do włosów.
@@ -1481,50 +1613,75 @@ Edytor siatki używa wybranego języka interfejsu.
 
 <a id="placement_studio"></a>
 
-- **Rozmieszczanie i animacje** zmienia miejsce noszenia broni przez postać i jej animacje, a potem zapisuje wynik jako mod dla DMM.
-- Widok 3D jest po lewej; karty po prawej to **Pozycja**, **Animacje**, **Edytuj animację**, **Zbroja**, **Twój mod**, **Zaawansowane** i **Pomoc**.
+- **Rozmieszczanie i animacje** zmienia miejsce, w którym postać nosi broń, i animacje, które jej towarzyszą, a potem zapisuje wynik jako mod dla DMM.
+
+1. Wybierz pola **Postać**, **Broń** i **Gniazdo** u góry.
+
+- Widok 3D znajduje się pośrodku, a karty po prawej: **Noszenie**, **Animacje**, **Edytuj**, **Zbroja**, **Twój mod** i **Zaawansowane**.
+- Przycisk **?** obok kart otwiera tę stronę.
 
 **Przenieś broń w inne miejsce na ciele**
 
-1. Wybierz **Znak** i **Broń** u góry. Pasujące gniazdo zostanie wybrane automatycznie.
-1. Włączone **Pozycja**, wybierz miejsce w **Noszona przy**. Broń przenosi się tam po schowaniu i otrzymuje własny punkt mocowania, aby nic innego nie poruszało się razem z nią.
-1. Widok przełącza się na **Odłóż na miejsce**. Przymierz zbroję na karcie **Zbroja** i naciśnij **Sprawdź przenikanie**.
-1. Opcjonalnie: na karcie **Animacje**, wybierz **Użyj animacji innej broni…** aby nadać jej wyciąganie sięgające do nowego miejsca. Zobaczysz każdy plik, który uległby zmianie, i obejrzysz wynik, zanim cokolwiek się zmieni.
+1. Otwórz **Noszenie**. **Gdzie wisi** pokazuje, gdzie broń wisi teraz i która dłoń ją trzyma.
+1. Wybierz miejsce w polu **Przenieś na**. Stopka mówi, co zrobi przeniesienie; najedź na nią kursorem, aby zobaczyć każdy wiersz i plik, który zmieni.
+1. Pozostaw zaznaczone pole **Odbij na drugą stronę** dla ciała, które trzyma broń w lewej dłoni, np. Damiane lub Kliff w wersji kobiecej. Nowy punkt mocowania zawiesi wtedy broń w odbitym miejscu.
+1. Naciśnij **Przenieś**. Broń i jej pochwa przesuwają się razem, a nic innego, co wisi w tym miejscu, nie przesuwa się z nimi.
+1. Opcjonalnie: otwórz sekcję **Sprawdź dopasowanie** i naciśnij **Sprawdź przenikanie**, albo przymierz zbroję na karcie **Zbroja** .
+
+**Wiersze broni i pochwy…** wyświetla wiersze deskryptora tego ciała, które decydują, gdzie wiszą broń i jej pochwa.
 
 **Dostosuj pozycję lub kąt**
 
-- **Pozycja > Dostosowanie** już pokazuje punkt mocowania utrzymujący przedmiot tak jak na ekranie. Użyj przycisków **Przesuń** oraz **Krok**, wpisz **Kąt** lub **Pozycja**, użyj strzałek **Obróć** , albo wybierz **Przesuń**, **Obróć** lub **Nachylenie** i przeciągnij w widoku.
-- Aby obrócić widok bez przesuwania przedmiotu, przytrzymaj Alt podczas przeciągania albo przeciągaj prawym przyciskiem myszy. Puść Alt, aby wrócić do przedmiotu.
-- Notatka pod nazwą punktu wskazuje, co jeszcze się z nim porusza. Punktu mocowania współdzielonego przez kilka gniazd nie można zapisać po zmianie, bo poruszyłby je wszystkie; przesuń przedmiot za pomocą **Noszona przy** zamiast tego.
+- W sekcji **Noszenie > Dostrajanie**, wybierz w polu **Dostosuj** cel: własny punkt mocowania przedmiotu albo miejsce na ciele. Uwaga informuje, gdy z tego punktu korzystają inne przedmioty.
+- Wpisz wartość w polu **Pozycja** lub **Kąt**, użyj strzałek **Przesunięcie** i **Obróć** z ustawionym krokiem albo wybierz **Przesuń**, **Obróć** lub **Nachylenie** nad widokiem i przeciągnij przedmiot.
+- Aby obrócić widok bez przesuwania przedmiotu, przytrzymaj Alt podczas przeciągania albo przeciągnij prawym przyciskiem myszy.
+- Przełączaj widok między trybami **W ręku** i **Odłóż na miejsce** nad widokiem. Menu **Pokaż** pod widokiem włącza lub wyłącza szkielet, etykiety, nieużywane punkty, siatki i bryłę ciała.
+
+> [!NOTE]
+> Punktu mocowania współdzielonego przez kilka gniazd nie można zapisać po zmianie, ponieważ przesunęłoby to je wszystkie; użyj **Przenieś** zamiast tego.
+
+**Daj broni dobycia, które sięgają nowego miejsca**
+
+1. Otwórz **Animacje** i wybierz **Zamień dobycia**.
+1. Naciśnij **Znajdź pasujące dobycia** i zobacz, które dobycia docierają do każdego miejsca, albo **Użyj animacji innej broni…** i przejmij dobycia i odłożenia innej broni. Zanim cokolwiek się zmieni, zobaczysz każdy plik, który zostałby zmieniony, i możesz obejrzeć wynik.
+
+**Popraw moment, w którym dłoń chwyta broń**
+
+1. Otwórz **Animacje > Czas** i naciśnij **Zmierz**. Każde dobycie i odłożenie zostaje odtworzone, aby znaleźć moment, w którym dłoń sięga broni.
+1. Lista pokazuje **Do przestawienia** domyślnie; wybierz **Wszystko** i zobaczysz każdy wiersz. Zaznacz wiersz, aby zobaczyć jego odstęp pod widokiem.
+1. Naciśnij **Przestaw wszystkie na kontakt** i przestaw każde pewne przekazanie albo zaznacz wiersze i naciśnij **Przestaw zaznaczone**. Przekazania, w których dłoń tylko prawie sięga broni, są przestawiane dopiero po ich zaznaczeniu.
+
+- **Przeglądaj** wyszukuje i odtwarza dowolną animację z gry.
+- Wpisz tekst w polu wyszukiwania, zawęź wyniki według szkieletu i rodzaju, a następnie naciśnij **Odtwórz**.
 
 **Zmień animację lub utwórz nową**
 
-1. Odtwórz animację na karcie **Animacje**, otwórz **Edytuj animację** i wybierz **Edytuj odtwarzaną animację**. **Utwórz nową animację z tej pozy** zamiast tego tworzy nową animację z pozy widocznej na ekranie.
-1. Wybierz **Kość**, albo kliknij jej staw w widoku, przesuń głowicę odtwarzania na osi czasu u góry karty i **Obróć** lub **Przesuń** kość. Każda zmiana ustawia dla tej kości klatkę kluczową w danej chwili, dodaną do animacji; między klatkami kluczowymi kość płynnie przechodzi z jednej do następnej. Przeciągnij klatkę kluczową na osi czasu, aby przenieść ją do innej chwili, lub kliknij ją prawym przyciskiem myszy, aby ją usunąć.
-1. Aby ustawić rękę lub stopę, użyj **Sięganie ręką lub stopą**: **Przesuń** rękę lub stopę, a kończyna zegnie się, aby dosięgnąć tego miejsca. **Unieruchom tutaj** utrzymuje rękę lub stopę w miejscu, jak stopę na ziemi lub dłoń na rękojeści, dopóki nie użyjesz **Zwolnij tutaj**. Jeśli ciało oddali się poza zasięg ręki lub nogi, kończyna wyprostuje się w kierunku tego punktu.
-1. Zmiana **Prędkość** lub używany fragment animacji, odtwarzaj ją od tyłu, utrzymuj końcową pozę, zmień parametr **Przebyta odległość**, **Odbij lewą i prawą stronę**, lub przejmij część ciała, na przykład ramiona, z animacji wybranej na karcie **Animacje**. Postać pokazuje każdą zmianę w miarę jej wprowadzania.
-1. **Dołącz kolejną animację po tej** odtwarza animację wybraną na karcie **Animacje** bezpośrednio po tej. Obie płynnie przechodzą jedna w drugą przez czas ustawiony w polu **Przenikanie**, a postać kontynuuje ruch od miejsca zakończenia pierwszej animacji, zwrócona w tym samym kierunku.
-1. Aby animować w programie Blender, wybierz **Eksportuj do programu Blender…**, zaimportuj .glb do programu Blender, animuj stawy, wyeksportuj glTF 2.0 z animacją i wybierz **Importuj z programu Blender…**. **Kości** są dopasowywane według nazw.
-1. Sprawdź **Zastępuje**, gdzie podana jest animacja gry do zastąpienia, a następnie wybierz **Dodaj do „Twój mod”**. Gra nadal odczytuje ten plik i otrzymuje nowy ruch; kopie dla dalszych odległości (LOD) nie są edytowane.
+1. Odtwórz animację, otwórz kartę **Edytuj** i wybierz **Odtwarzana animacja**. **Ta poza** zamiast tego rozpoczyna nową animację od pozy widocznej na ekranie.
+1. W sekcji **Ustaw pozę kości**, wybierz kość lub kliknij jej staw w widoku, przesuń głowicę odtwarzania na osi czasu pod widokiem, a potem obróć lub przesuń kość. Każda zmiana ustawia tam klatkę kluczową; między klatkami kluczowymi kość płynnie przechodzi od jednej do następnej. Przeciągnij klatkę kluczową, aby ją przesunąć, albo kliknij ją prawym przyciskiem myszy, aby ją usunąć.
+1. W sekcji **Sięganie ręką lub stopą**, przesuń dłoń lub stopę, a ręka lub noga zegnie się tak, aby ją tam doprowadzić. **Unieruchom tutaj** utrzymuje ją w miejscu, np. stopę na ziemi, aż do momentu **Zwolnij tutaj**.
+1. W sekcji **Czas i odbicie**, zmień prędkość, używany fragment, zatrzymanie na końcu i przebytą odległość, odtwarzaj od tyłu albo odbij lewą i prawą stronę.
+1. W sekcji **Pożycz części ciała**, weź część, np. ręce, z animacji wybranej na karcie **Animacje**. **Dołącz inną animację** odtwarza tamtą animację zaraz po tej, płynnie łącząc je w czasie przenikania.
+1. Aby animować w programie Blender, wybierz **Eksportuj…**, animuj stawy w programie Blender, wyeksportuj glTF 2.0 z animacją i wybierz **Importuj…**. **Kości** są dopasowywane według nazw.
+1. Sprawdź **Zastępuje**, gdzie podana jest zastępowana animacja gry, a następnie wybierz **Dodaj do „Twój mod”**. Kopie na dużą odległość (LOD) nie są edytowane.
 
 **Zapisz mod**
 
-1. Otwórz **Twój mod**. Każda zmiana jest opisana prostymi słowami; odznacz te, które chcesz pominąć, albo je usuń.
-1. Nadaj modowi nazwę i wybierz **Prosto do folderu modów DMM** lub **Wybrany przeze mnie folder**, a następnie naciśnij **Zapisz jako mod**.
+1. Otwórz **Twój mod**. Każda zmiana jest opisana prostymi słowami; odznacz to, co chcesz pominąć, albo zaznacz to i naciśnij **Usuń**.
+1. Nadaj modowi nazwę, wybierz **Folder modów DMM** lub **Wybrany przeze mnie folder**, a następnie naciśnij **Zapisz jako mod DMM**.
 1. W DMM zaznacz mod i naciśnij Mount. Plik README.txt moda wskazuje, co sprawdzić w grze.
 
 > [!WARNING]
-> **Zaawansowane** zawiera pełną listę punktów mocowania i ich wpływu, tworzenie nowych punktów, Napędzane kości (eksperymentalne: gra może nie odczytywać tych plików), Zachowanie szkieletu, przekierowanie wykresów akcji i dokładne zmiany w plikach.
+> **Zaawansowane** ma listę rozwijaną stron: pełną listę punktów mocowania z informacją, na co każdy z nich wpływa, nowe punkty mocowania, Napędzane kości (eksperymentalne: gra może nie odczytywać tych plików), Zachowanie szkieletu, przekierowanie wykresów akcji i dokładne zmiany w plikach.
 
 > [!WARNING]
 > - **Eksperymentalne:** edytowane i nowe animacje, Sięganie, Unieruchom, łączenia i zmiany czasu oraz mody zapisane z **Twój mod** nie zostały jeszcze przetestowane w grze.
 > - Sprawdź wynik w grze, zanim zaczniesz na nim polegać.
 
-Przy każdym otwarciu karta porównuje kopie plików z zainstalowaną grą i odświeża je po aktualizacji.
+Przy każdym uruchomieniu narzędzie porównuje swoje kopie plików gry z zainstalowaną grą i odświeża je po aktualizacji.
 
 > [!NOTE]
-> - Zmian sprzed aktualizacji nie można zapisać.
-> - Podglądy i testy w tym narzędziu nie potwierdzają działania w grze; przetestuj mod w grze.
+> - Zmian wprowadzonych przed aktualizacją nie można zapisać.
+> - Podglądy i testy w tym narzędziu nie dowodzą, jak będzie w grze; przetestuj mod w grze.
 
 #### Referencje
 
@@ -2238,7 +2395,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=3a996a4c7f61543cfd0998bd81abd55486bf5e3b4a686eedd2fc4c38757a91e6)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=f4f05b8beb8bec0f8121dc6c384c4d9793f91e51aaf07424a530ea8d33612acc)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -2296,7 +2453,7 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 
 [Nieprawidłowe lub niekompletne dane pliku](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Nieprawidłowe wartości lub zaznaczenia](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Nieprawidłowe wartości lub zaznaczenia](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
 [Limity zasobów i formatów](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
@@ -2987,4 +3144,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.3` · `97d7949f34a0`
+CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`

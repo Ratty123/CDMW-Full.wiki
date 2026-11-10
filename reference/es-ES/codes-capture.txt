@@ -260,4 +260,4 @@ Estos identificadores proceden de herramientas de captura y comparación. Alguno
 
 **Origen**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

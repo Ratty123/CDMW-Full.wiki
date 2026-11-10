@@ -1192,4 +1192,4 @@
 
 - `ignore`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

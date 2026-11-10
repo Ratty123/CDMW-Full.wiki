@@ -838,6 +838,13 @@ Estos identificadores proceden de programas nativos, tareas de texturas y valida
 
 **Fuente**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
+**`chart_event_out_of_scope`**
+
+- Un valor, una selección o una relación necesaria no cumple las reglas de la herramienta. Corrige el campo, intervalo, objeto o dependencia indicado y vuelve a generar el plan o informe de validación. Usa identificadores de los datos de origen correspondientes, sin inventarlos.
+- `Event {address} in {path} moved but is not one the selected operations declared they would retime`
+
+**Fuente**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
 **`descriptor_file_out_of_scope`**
 
 - Falló la escritura, validación o publicación de la salida. Comprueba el destino, el espacio libre, los permisos y el informe completo. Un archivo preparado no es necesariamente una salida terminada; verifica la ruta final antes de reintentar, reemplazar o instalar.
@@ -1097,4 +1104,4 @@ Estos identificadores proceden de programas nativos, tareas de texturas y valida
 
 **Fuente**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

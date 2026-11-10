@@ -1196,4 +1196,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `Runtime readiness failed; no verified Steam game acknowledged this session`
 - `Session pipe failed`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

@@ -699,6 +699,40 @@ Archiv-Overlays sind deaktiviert, da sie mit dem DLC-Update nicht kompatibel sin
 
 - So prüfen Sie Identität und Verteilung, bevor Sie importierte Geometrie, Materialien oder Effekte hinzufügen.
 
+- Tragbar von unter der Vorschau von **Vorlage** fügt Kliff, Damiane oder Oongka hinzu, ohne übernommene Träger oder die Modellpassform zu ändern.
+- Wähle für einen weiblichen Kliff weiterhin Kliff.
+- DMM-Exporte und .cdmw-Pakete speichern die Auswahl; ein Vorlagenwechsel setzt sie zurück.
+
+> [!NOTE]
+> Das Ausrüsten muss noch im Spiel geprüft werden.
+
+- Bei Rüstungen und Kleidung kann „Modell und Platzierung“ ein über DMM installiertes Modell als Anpassungsreferenz anzeigen: Wählen Sie unter der Vorschau im Bereich „Anpassungsreferenz — nur Vorschau“ die Option „Installierte Modelle durchsuchen…“.
+- Wählen Sie einen installierten Mod, einen Ausrüstungsteil und ein Modell, dann „**Anpassungsreferenz anzeigen**“.
+- Vergleichen Sie es neben Ihrem Gegenstand oder verwenden Sie die Überlagerungsansicht.
+- **Importieren** Sie Ihr eigenes Modell und wählen Sie „**Platzierung anwenden**“, um den Gegenstand zu ändern.
+- Die installierte Referenz und ihre Texturen werden niemals in DMM-Exporte oder .cdmw-Pakete übernommen. „Referenz entfernen“ entfernt sie aus der Vorschau.
+
+- Öffne die Auswahl erneut oder nutze DMM aktualisieren, um installierte Updates einzulesen; eine aktualisierte Referenz muss erneut gewählt werden.
+- Mods bleiben separat installiert.
+
+> [!NOTE]
+> CDMW liest weder private CC-Profile noch wendet es deren automatische Anpassungsregeln an.
+
+- Neue Gegenstände mit Originalteilen des Spiels können diese Regeln im Spiel nutzen; eigene Teile benötigen eine eigene Anpassung.
+- Tragbar von schreibt die Zulässigkeit direkt in den neuen Gegenstand, unabhängig von Equip All Armor.
+- Eine uneingeschränkte Vorlage erlaubt bereits alle Charaktere.
+
+- Neue Teile werden als zusätzliche Registrierungen für DMM ab Version 4.4.0 exportiert; die gemeinsame Teiletabelle bleibt erhalten.
+- Aktiviere in DMM neben dem Archiv auch den Eintrag für Gegenstandsregistrierungen.
+
+> [!NOTE]
+> CDMW fügt keine doppelten CC/FAF/FAM-Teilregeln hinzu.
+
+Färbungen neuer Modelle benötigen eigene Zeilen für den Modellpfad und unterstützte Materialzuordnungen.
+
+> [!NOTE]
+> Vorschau- und Exportprüfungen belegen weder Passform noch Anlegbarkeit im Spiel.
+
 <a id="new_item_studio-2"></a>
 
 ### Identität
@@ -739,14 +773,51 @@ Archiv-Overlays sind deaktiviert, da sie mit dem DLC-Update nicht kompatibel sin
 > [!WARNING]
 > Eine funktionierende Vorschau allein belegt keine Exportkompatibilität.
 
-- Wählen Sie bei einem geriggten Modell vor dem Import **Gewichte beim nächsten Import**.
-- **Von Vorlage übertragen** ersetzt die Gewichte des Modells durch die der Vorlage; verwenden Sie es für ein Modell, das nicht auf das Skelett dieses Spiels gewichtet wurde.
+- „**Komponenten**“ links neben der Vorschau wählt den Teil, den Sie bearbeiten.
+- Rechts stehen die Einstellungen dieses Teils in Abschnitten: „Modell“ (Datei, Quelle, Gewichte, Rig und Importhinweise), „**Mesh-Editor und Stoff**“, dann „Platzierung“, „Darstellung“, „Farbstoffe“ und „Symbol“ sowie „**Körper darunter**“ für Rüstung und Kleidung. „**Platzierung anwenden**“ bleibt unten; die Ansichtsoptionen und die Passreferenz stehen unter der Vorschau.
+
+1. Wählen Sie „**Im Mesh-Editor öffnen**“, um das importierte Modell in Teile aufzuteilen oder Stoff zu bemalen.
+1. Wählen Sie Flächen aus und dann „**Teil erstellen**“, oder bemalen Sie Stoff auf der Seite „Stoff“.
+1. Wählen Sie am Ende »**Abschließen und zu „Neuen Gegenstand erstellen“ zurückkehren**«.
+
+- CDMW kehrt zurück, übernimmt die Bearbeitung und wendet die Platzierung erneut an, falls sie bereits angewendet war.
+- Bleibt die Bearbeitung im Mesh-Editor, wählen Sie „**Mesh-Editor-Änderungen verwenden**“.
+- Das Ausblenden eines Teils im Mesh-Editor blendet ihn nur dort aus; löschen Sie seine Flächen, um ihn aus dem Gegenstand auszuschließen.
+
+> [!WARNING]
+> Mit der **Stoffbemalung (experimentell)** legen Sie fest, welche Bereiche eines importierten Kleidungsstücks schwingen.
+
+1. Aktivieren Sie „**Vorlagenstoff / Physik**“, wählen Sie dann auf der Seite „Stoff“ des Mesh-Editors „**Pinsel**“ und ziehen Sie über die Teile, die schwingen sollen, oder wählen Sie „**Ganzes Modell bemalen**“ für ein Kleid oder einen Umhang. „**Radierer**“ gibt bemalte Bereiche an die Knochen zurück.
+
+- Bei 0 folgen die Bereiche den Knochen, bei 1 schwingen sie vollständig mit. „**Platzierung anwenden**“ bindet die bemalten Bereiche an den Stoff der Vorlage.
+
+1. Wählen Sie daher eine Vorlage, deren Stoff ungefähr zu Ihrem Kleidungsstück passt.
+
+> [!NOTE]
+> Die Vorschau zeigt keine Stoffbewegung, und die Stoffbemalung wurde noch nicht im Spiel geprüft.
+
+- „**Bemalter Stoff**“ legt fest, welchem Stoff die bemalten Bereiche folgen. „**Folgt dem Stoff der Vorlage**“ ist die Standardeinstellung. „**Erhält eigene Stoffführungen (experimentell)**“ entfernt die Stoffführungen der Vorlage und erstellt neue aus dem bemalten Bereich, sodass das Kleidungsstück keine Vorlage mit passendem Stoff benötigt.
+- Der neue Stoff hängt dort, wo die Bemalung an unbemalte Bereiche grenzt, und an Fixierungen: Wählen Sie auf der Seite „Stoff“ des Mesh-Editors die Option „**Fixierpinsel**“ und ziehen Sie über die Stellen, die befestigt bleiben.
+- Ein vollständig bemaltes Modell hat keinen unbemalten Rand und braucht daher Fixierungen.
+- Ein separates bemaltes Stück, das von nichts gehalten wird, etwa ein Knopf, folgt dem nächstgelegenen gehaltenen Stoff.
+
+- Ein großer bemalter Bereich wird auf die Obergrenze von 1.024 Stoffführungen ausgedünnt; meldet „**Platzierung anwenden**“, dass der Bereich nicht reduziert werden konnte, bemalen Sie einen kleineren Bereich. „**Stoffprofil**“ legt fest, wie sich der neue Stoff bewegt (Steifigkeit, Gewicht, Dämpfung): Das Profil der Vorlage bleibt erhalten, sofern Sie kein anderes aus dem Katalog des Spiels wählen.
+- Eigene Stoffführungen werden in der Vorschau nicht angezeigt und sind nicht im Spiel geprüft.
+
+Wählen Sie bei einem geriggten Modell vor dem Import „Gewichte“ im Abschnitt „Modell“.
+
+> [!NOTE]
+> Lehnt „**Importierte Gewichte beibehalten**“ das Modell ab, nennt der Abschnitt „Modell“ den Grund und bietet „**Mit „Von Vorlage übertragen“ erneut importieren**“ an.
+
+**Von Vorlage übertragen** ersetzt die Gewichte des Modells durch die der Vorlage; verwenden Sie es für ein Modell, das nicht auf das Skelett dieses Spiels gewichtet wurde.
 
 > [!NOTE]
 > - Passt seine Armatur nicht zum Skelett der Vorlage, wird das Modell so verwendet, wie es erstellt wurde; prüfen Sie dann seine Platzierung.
 > - **Importierte Gewichte beibehalten** behält Ihre Gewichte, aber nur auf dem eigenen Skelett der Vorlage: Wählen Sie **Rig als GLB exportieren…** in der Zeile Rig, gewichten Sie Ihr Modell in Blender auf dieses Rig, und verschieben, drehen oder skalieren Sie seine Knochen nicht und wenden Sie keine Pose als Ruhepose an.
 
 Ein anderes Rig wird abgelehnt, und die Meldung nennt den Knochen mit der größten Abweichung.
+
+Um eine Kreatur, ein Reittier oder ein anderes Modell, das kein Gegenstand ist, neu zu gewichten, öffnen Sie stattdessen seine PAC über „Archiv-Browser“ in „Mesh-Editor“. „**Ersatz importieren**“ bietet dort dieselben Gewichtsoptionen und „Rig als GLB exportieren“ für das jeweilige Modell.
 
 - Rüstungen und Kleidung werden so platziert, wie sie exportiert wurden, ohne automatische Drehung oder Skalierung; exportieren Sie sie daher aufrecht stehend im Körperkoordinatensystem des Spiels.
 - **An Vorlage anpassen** skaliert, dreht und verschiebt das Modell stattdessen auf die Vorlage; das Ergebnis steht in den Platzierungswerten, und **Drehung zurücksetzen** macht die Drehung rückgängig.
@@ -758,7 +829,7 @@ Ein anderes Rig wird abgelehnt, und die Meldung nennt den Knochen mit der größ
 1. Prüfen Sie Charakterreferenz, Größe und Anbringung aus mehreren Blickwinkeln.
 1. Wählen Sie **Platzierung anwenden** vor **Plan erstellen** und erneut nach Änderungen am importierten Modell oder seiner Platzierung.
 
-- Das Aussehen gehört zur ausgewählten Modellvariante.
+- Aussehen und „**Körper darunter**“ gehören zur unter „**Komponenten**“ gewählten Komponente; eine abgewählte Komponente verliert auch ihre Körperschnittregel.
 
 1. Prüfen Sie Materialien, Texturen, Leuchten, Transparenz und Symbol getrennt.
 
@@ -770,7 +841,7 @@ Ein anderes Rig wird abgelehnt, und die Meldung nennt den Knochen mit der größ
 
 1. Beachten Sie die Materialwarnungen im Plan.
 
-- „**Zugrunde liegende Teile (experimentell)**“ erhält, was die Ausrüstung darunter verbergen würde: Haut, Haare oder Kleidungsschichten wie Lowerbody für die Hose, die „**Schichten suchen**“ für die Variante auflistet.
+- „Zugrunde liegende Teile (experimentell)“ erhält, was die Ausrüstung darunter verbergen würde: Haut, Haare oder Kleidungsschichten wie Lowerbody für die Hose, die „**Schichten suchen**“ für die Variante auflistet.
 - Dabei werden gemeinsame Shrink-Regeln geändert.
 - Erstellen Sie daher eine DMM-Ausgabe statt eines Item-Pakets und testen Sie im Spiel; die Vorschau zeigt es nicht.
 
@@ -953,7 +1024,7 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 > [!NOTE]
 > Meldet ein Import, dass die Gelenkpositionen der Ruhepose nicht zum Spiel-Rig passen, ist die Armatur des Modells nicht das Skelett der Vorlage.
 
-1. Wählen Sie unter **Gewichte beim nächsten Import** die Option **Von Vorlage übertragen**, oder gewichten Sie das Modell auf das Rig aus **Rig als GLB exportieren…** und importieren Sie es erneut.
+1. Wählen Sie unter Gewichte beim nächsten Import die Option **Von Vorlage übertragen**, oder gewichten Sie das Modell auf das Rig aus **Rig als GLB exportieren…** und importieren Sie es erneut.
 
 - Versionen vor 0.11.0-alpha.25 haben die Armatur ignoriert, daher kann ein Modell, das damals importiert wurde, jetzt abgelehnt werden.
 
@@ -1028,14 +1099,15 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 - [Materialexperimente](#mesh_editor-4)
 - [Vertex-Parameter](#mesh_editor-5)
 - [Erstellte Stoffprofile](#mesh_editor-6)
-- [Haarwerkzeuge (Experimentell)](#mesh_editor-7)
-- [Rig und Gewichte](#mesh_editor-8)
-- [Formänderung und Anpassung](#mesh_editor-9)
-- [Mesh-Bearbeitung abschließen](#mesh_editor-10)
-- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-11)
-- [Mesh-Datei exportieren](#mesh_editor-12)
-- [Mod erstellen](#mesh_editor-13)
-- [Tastenkürzel](#mesh_editor-14)
+- [Stoffführungen, Fixierungen und Kollisionsformen (experimentell)](#mesh_editor-7)
+- [Haarwerkzeuge (Experimentell)](#mesh_editor-8)
+- [Rig und Gewichte](#mesh_editor-9)
+- [Formänderung und Anpassung](#mesh_editor-10)
+- [Mesh-Bearbeitung abschließen](#mesh_editor-11)
+- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-12)
+- [Mesh-Datei exportieren](#mesh_editor-13)
+- [Mod erstellen](#mesh_editor-14)
+- [Tastenkürzel](#mesh_editor-15)
 
 </details>
 
@@ -1109,6 +1181,27 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 
 - Ordnen Sie jeden importierten Teil zu und wählen Sie Originalmaterialien oder importierte Materialien und Texturen.
 
+- Bei „**Importierte Materialien und Texturen**“ legen „Rauheit“ und „Metallisch“ eine Oberfläche für den gesamten Import fest.
+- Sie starten mit den Rauheits- und Metallic-Maps oder -Werten des Modells, wenn seine MTL- oder glTF-Datei welche enthält, sonst bei 0 %.
+- Das Spiel liest keine Rauheit aus der Farbtextur, daher glänzt die Oberfläche bei 0 % wie ein Spiegel; erhöhen Sie „Rauheit“ für ein matteres Finish.
+- Sie funktionieren mit den Ver2-Ausrüstungsmaterialien von Rüstungen; fahren Sie mit der Maus darüber, um zu sehen, warum sie bei anderen Gegenständen nicht verfügbar sind.
+
+- „**Ersatz importieren**“ liest OBJ, DAE, glTF, GLB und FBX.
+- FBX wird mit der für „Neuen Gegenstand erstellen“ ausgewählten Blender-Installation konvertiert; beim ersten FBX-Import werden Sie nach blender.exe gefragt.
+
+Bei einem Modell mit Rig erscheint vor „**Ersatz anwenden**“ eine Auswahl unter „Gewichte“:
+
+- **Importierte Gewichte beibehalten** verwendet die eigenen Gewichte des Modells. Sein Rig muss das Spielskelett dieses Modells sein: Wählen Sie unter „**Teile**“ die Option „Rig als GLB exportieren...“, gewichten Sie Ihr Modell in Blender für dieses Rig und verschieben, drehen oder skalieren Sie die Knochen nicht.
+- **Auf sechs Einflüsse reduzieren** behält die sechs stärksten Knochen pro Vertex bei und gleicht ihre Gewichte neu aus. Ein Spielvertex speichert sechs.
+- **Übertragung vom Original** ersetzt die Gewichte des Modells durch die Gewichte des Originalmodells an der nächstgelegenen Oberfläche. Dies funktioniert mit jedem Rig und auch ohne Rig.
+
+- Bewegen Sie den Mauszeiger über eine nicht verfügbare Option, um den Grund zu erfahren, etwa welcher Knochen am weitesten vom Spielskelett entfernt ist.
+- **Teile** ohne Gewichte übernehmen immer die Gewichte des Originalteils.
+- Nach „**Anwenden**“ wird unter „**Gewichte aus dem letzten Import**“ aufgeführt, was ausgeführt wurde.
+
+- Übertragene Gewichte folgen der nächstgelegenen Oberfläche, daher können sich starre Teile wie Hörner mit den Teilen verbiegen, die sie berühren.
+- Prüfen Sie sie in „**Rig und Gewichte**“ und binden Sie sie dort fest an den richtigen Knochen.
+
 - Importe behalten ihre dekodierte Größe und Position.
 - **Fit** to Original ist optional; **Reset** Placement stellt die Importplatzierung wieder her.
 - **Mod** bestimmt den Exportumfang; die Sichtbarkeit im Ansichtsfenster ist davon unabhängig.
@@ -1169,10 +1262,10 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 > **ℹ️ Info**
 >
-> - Bearbeitung hängt von Format, LOD, Quellzuordnung und Ausgabeunterstützung ab.
+> - Die Bearbeitung hängt vom Format, LOD, der Quellzuordnung und der Ausgabeunterstützung ab.
 > - Nicht unterstützte Kanäle bleiben schreibgeschützt; ein abgelehnter Stapel ändert keine Vertices.
-> - UV1 und Vertex-Farben sind nicht bearbeitbar.
-> - Skin-Gewichte benötigen ein unterstütztes exaktes PAC-LOD0-Layout und eine aufgelöste Knochenpalette; das separate Werkzeug Rig und Gewichte bleibt ausgeblendet.
+> - UV1 und Vertexfarben sind nicht bearbeitbar.
+> - Die Bearbeitung von Skin-Gewichten erfordert ein unterstütztes PAC-LOD0-Layout im Modus „Exakt“ und eine aufgelöste Knochenpalette; bearbeiten Sie die Gewichte von Teilen, die über „**Ersatz importieren**“ hinzugefügt wurden, in „**Rig und Gewichte**“.
 
 </details>
 
@@ -1212,6 +1305,47 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 <a id="mesh_editor-7"></a>
 
 <details>
+<summary><strong>Stoffführungen, Fixierungen und Kollisionsformen (experimentell)</strong></summary>
+
+- Diese Werkzeuge arbeiten mit einer originalen Spiel-PAC.
+
+1. Öffnen Sie **Mesh-Daten** > Stoff und wählen Sie „**Experimentelle Funktionen**“.
+
+> **⚠️ Warnung**
+>
+> Keines davon ist im Spiel geprüft, und Vorschaubewegung belegt kein Verhalten im Spiel.
+
+- „**Stoffführungen erstellen**“ erzeugt für die enthaltenen Stoffteile ein neues Führungsmesh aus dem von Ihnen gewählten Quell-LOD, mit bis zu 1.024 Führungen.
+- Führungen brauchen etwas, das sie hält.
+- Aktivieren Sie „**Führungen auf oder über Y fixieren**“ oder malen Sie Fixierungen: Wählen Sie unter „**Stoff-Fixierungen (experimentell)**“ die Option „**Fixierpinsel**“ und ziehen Sie über die Stellen, an denen der Stoff befestigt ist. „**Lösepinsel**“ entfernt Fixierungen, und „**Auswahl fixieren**“ fixiert die ausgewählten Eckpunkte.
+- Aktivieren Sie dann „Gemalte Fixierungen verwenden“ und wählen Sie „**Führungen erstellen/aktualisieren**“.
+- Fixierte Führungen folgen den Knochen, und der Rest schwingt an ihnen.
+- Jedes getrennte Stück braucht eine Fixierung oder einen Eckpunkt oberhalb der Höhe.
+- Wählen Sie nach einer Änderung der Fixierungen erneut „**Führungen erstellen/aktualisieren**“, um sie zu verwenden; das Bedienfeld erinnert Sie daran.
+
+- „Kollisionsformen“ listet die Formen auf, mit denen Stoff kollidiert.
+- Wählen Sie eine Form und geben Sie eine neue Größe oder Lage ein, wählen Sie „**Form kopieren**“, um eine weitere am selben Knochen hinzuzufügen, oder wählen Sie „**Form entfernen**“. „**Alle Größen skalieren**“ ändert die Größe aller Formen auf einmal. „**Formänderungen anwenden**“ merkt die Änderung vor, und die Stoffvorschau verwendet sie; „Rückgängig“/„Wiederholen“ und „**Quellformen wiederherstellen**“ bringen das Original zurück.
+- Schließen Sie die Bearbeitung ab, prüfen Sie sie und verwenden Sie dann „**Mod erstellen**“, um die bearbeitete Datei einzuschließen.
+
+- Die eigenen Formen eines Modells sind in seiner PAC gespeichert und ändern nur dieses Modell.
+- Körper- und Kopfformen, die unter „**Kollisionsquellen**“ geladen werden, liegen in einer Datei, die jedes Modell auf diesem Körper verwendet: „**Mod erstellen**“ liefert die bearbeitete Datei mit, was alle diese Modelle ändert und mit anderen Mods in Konflikt steht, die diese Datei mitliefern.
+
+> **ℹ️ Info**
+>
+> Grenzen: Eine neue Form kann nur eine Kopie einer vorhandenen sein, und ihre Art lässt sich nicht ändern.
+
+- Mesh-Formen können verschoben, kopiert oder entfernt, aber nicht in der Größe geändert werden.
+- Jeder Satz behält mindestens eine Form, und ein Körper- oder Kopfsatz mit Kopfformen behält mindestens eine davon.
+
+> **ℹ️ Info**
+>
+> Ein Körper- oder Kopfsatz, der eine Kasten- oder Mesh-Form enthält, kann nicht geladen werden, und Körperdateien in einem Aufbau, den CDMW nicht liest, werden abgelehnt.
+
+</details>
+
+<a id="mesh_editor-8"></a>
+
+<details>
 <summary><strong>Haarwerkzeuge (Experimentell)</strong></summary>
 
 > **⚠️ Warnung**
@@ -1232,20 +1366,24 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 </details>
 
-<a id="mesh_editor-8"></a>
+<a id="mesh_editor-9"></a>
 
 <details>
 <summary><strong>Rig und Gewichte</strong></summary>
 
-> **ℹ️ Info**
->
-> Rig und Gewichte ist vorübergehend in der Werkzeugleiste ausgeblendet.
+1. Öffnen Sie „Rig > **Rig und Gewichte**“, um Skin-Gewichte einer PAC im Modus „Exakt“ oder von über „**Ersatz importieren**“ hinzugefügten Teilen zu prüfen und zu reparieren.
 
-Die Implementierung bleibt erhalten.
+- Dafür wird das Skelett des Modells benötigt, das „Archiv-Browser“ automatisch zuordnet.
+
+1. Wählen Sie unter „**Aktiver Knochen**“ den Knochen aus; mit „**Knochen durchsuchen**“ finden Sie ihn anhand seines Namens. „**Gewichtsfarben**“ zeigt seinen Einfluss von Blau (0%) bis Gold (100%).
+1. Wählen Sie Vertices aus und verwenden Sie dann „**Gewicht +**“ oder „**Gewicht –**“ mit „**Gewichtsschritt**“, „**Gewichte normalisieren**“ oder „**Übertragung vom Original**“.
+1. Damit ein starres Teil wie ein Horn einem einzelnen Knochen folgt, wählen Sie das Teil und diesen Knochen aus und erhöhen Sie sein Gewicht mit „**Gewicht +**“, bis es 100% erreicht.
+
+Ein Spielvertex speichert sechs Knochen, bei Stoff vier. „**Knochen einpassen**“ und „**Einflussbereich einpassen**“ bewegen nur die Kamera. „**Rig und Gewichte**“ verändert weder die Pose des Rigs noch erlaubt es das Malen mit einem Pinsel.
 
 </details>
 
-<a id="mesh_editor-9"></a>
+<a id="mesh_editor-10"></a>
 
 ### Formänderung und Anpassung
 
@@ -1327,7 +1465,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 - Körper und Kleidung behalten ihre getrennten ursprünglichen Archivpfade.
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Mesh-Bearbeitung abschließen
 
@@ -1345,7 +1483,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 > [!NOTE]
 > **Zum Archiv-Browser hinzufügen** erstellt **Bearbeitete Ergebnisse** für die aktuelle App-Sitzung; diese Einträge bleiben nach einem Neustart von CDMW nicht erhalten.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Gespeicherte Entwürfe und erstellte Mods
 
@@ -1375,7 +1513,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 - Der Verlauf für Rückgängig/Wiederholen wird nicht gespeichert.
 - Ein wiederhergestellter älterer Speicherstand enthält eventuell nicht die neueste Bearbeitung.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Mesh-Datei exportieren
 
@@ -1397,7 +1535,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 1. Folgen Sie den formatspezifischen Einstellungen im Leitfaden zum editierbaren Austausch.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Mod erstellen
 
@@ -1444,7 +1582,7 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 > [!NOTE]
 > Die verfügbaren Werkzeuge hängen weiterhin vom Quellformat, der gewählten LOD und dem Ausgabeweg ab.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### Tastenkürzel
 
@@ -1452,7 +1590,7 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 - Tastenkürzel warten, während Sie in ein Textfeld tippen, und eine Taste bewirkt nichts, wo ihre Schaltfläche nicht verfügbar ist.
 
 - Werkzeuge: Q Auswählen, G **Verschieben**, R **Drehen**, S **Skalierung**, Shift+G Greifen, Shift+S Glätten, I Aufblasen, P Zusammenziehen, Shift+W **Biegung**.
-- Auswahl: 1, 2 und 3 wählen Scheitelpunkt, Kante und Fläche. B wählt Rechteck und C wählt Pinsel. A wählt alles aus, Alt+A hebt die Auswahl auf, Ctrl+I kehrt sie um und L wählt verbundene Elemente. Ctrl mit Plus oder Minus auf dem Ziffernblock vergrößert oder verkleinert die Auswahl. Shift+Z wechselt zwischen Sichtbar und **Röntgenansicht**.
+- Auswahl: 1, 2 und 3 wählen Scheitelpunkt, Kante und Fläche. B wählt Rechteck und C wählt **Pinsel**. A wählt alles aus, Alt+A hebt die Auswahl auf, Ctrl+I kehrt sie um und L wählt verbundene Elemente. Ctrl mit Plus oder Minus auf dem Ziffernblock vergrößert oder verkleinert die Auswahl. Shift+Z wechselt zwischen Sichtbar und **Röntgenansicht**.
 - Halten Sie beim Auswählen Shift gedrückt, um hinzuzufügen; ein Shift-Klick schaltet ein Element um. Halten Sie Ctrl gedrückt, um abzuziehen. Die Einstellung Vorgang bleibt unverändert.
 - **Ansicht**: F oder der Punkt auf dem Ziffernblock rahmt die Auswahl ein, Home passt das Mesh ein. Ziffernblock 1, 3 und 7 zeigen vorne, rechts und oben; mit Ctrl hinten, links und unten.
 - Verlauf: Ctrl+Z macht rückgängig; Ctrl+Shift+Z oder Ctrl+Y stellt wieder her. Delete entfernt die Auswahl oder in den Haarwerkzeugen das ausgewählte Haar.
@@ -1481,49 +1619,74 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 <a id="placement_studio"></a>
 
 - **Platzierung & Animationen** ändert, wo ein Charakter eine Waffe trägt und welche Animationen dazugehören, und speichert das Ergebnis als Mod für DMM.
-- Links ist die 3D-Ansicht; rechts befinden sich die Registerkarten **Lage**, **Animationen**, **Animation bearbeiten**, **Rüstung**, **Ihr Mod**, **Erweitert** und **Hilfe**.
+
+1. Wählen Sie oben **Charakter**, **Waffe** und **Steckplatz** aus.
+
+- Die 3D-Ansicht liegt in der Mitte, die Registerkarten rechts: **Tragen**, **Animationen**, **Bearbeiten**, **Rüstung**, **Ihr Mod** und **Erweitert**.
+- Die Schaltfläche **?** neben den Registerkarten öffnet diese Seite.
 
 **Eine Waffe an eine andere Körperstelle verschieben**
 
-1. Wählen Sie **Charakter** und **Waffe** oben. Der passende Steckplatz wird automatisch gewählt.
-1. Auf **Lage**, wählen Sie eine Stelle unter **Getragen an**. Die Waffe wird beim Wegstecken dorthin bewegt und erhält einen eigenen Befestigungspunkt, damit nichts anderes mitbewegt wird.
-1. Die Ansicht wechselt zu **Weglegen**. Testen Sie Rüstung auf der Registerkarte **Rüstung** und drücken Sie **Clipping prüfen**.
-1. Optional: auf der Registerkarte **Animationen**, wählen Sie **Animationen einer anderen Waffe verwenden…** , um eine Ziehanimation zuzuweisen, die die neue Stelle erreicht. Sie sehen vor jeder Änderung alle betroffenen Dateien und können das Ergebnis ansehen.
+1. Öffnen **Tragen**. **Wo es hängt** zeigt, wo die Waffe jetzt hängt und welche Hand sie hält.
+1. Wählen Sie eine Stelle unter **Verschieben nach**. Die Fußzeile sagt, was die Verschiebung bewirkt; fahren Sie mit der Maus darüber, um jede Zeile und Datei zu sehen, die sie ändert.
+1. Lassen Sie **Auf die andere Seite spiegeln** für einen Körper aktiviert, der die Waffe in der linken Hand hält, etwa Damiane oder einen weiblichen Kliff. Ein neuer Befestigungspunkt hängt die Waffe dann an die gespiegelte Stelle.
+1. Drücken Sie **Umhängen**. Waffe und Hülle bewegen sich gemeinsam, und nichts anderes, das an dieser Stelle hängt, bewegt sich mit.
+1. Optional: Öffnen Sie **Passform prüfen** und drücken Sie **Clipping prüfen**, oder probieren Sie Rüstung auf der Registerkarte **Rüstung** aus.
+
+**Zeilen für Waffe und Hülle…** listet die Zeilen im Deskriptor dieses Körpers auf, die bestimmen, wo Waffe und Hülle hängen.
 
 **Position oder Winkel fein abstimmen**
 
-- **Lage > Feinabstimmung** zeigt bereits den Befestigungspunkt, der den Gegenstand so hält wie in der Ansicht. Verwenden Sie die **Verschieben** Schaltflächen und **Schritt**, geben Sie einen **Winkel** oder **Lage**, verwenden Sie die **Drehen** -Pfeile, oder wählen Sie **Verschieben**, **Drehen** oder **Neigung** und ziehen Sie in der Ansicht.
-- Um die Ansicht zu drehen, ohne den Gegenstand zu bewegen, halten Sie beim Ziehen Alt gedrückt oder ziehen Sie mit der rechten Maustaste. Lassen Sie Alt los, um mit dem Gegenstand weiterzumachen.
-- Der Hinweis unter dem Punktnamen erklärt, was sich mitbewegt. Ein von mehreren Steckplätzen genutzter Befestigungspunkt kann nach einer Änderung nicht gespeichert werden, weil sich alle mitbewegen würden; verschieben Sie den Gegenstand mit **Getragen an** stattdessen.
+- Unter **Tragen > Feinabstimmung**, wählen Sie unter **Anpassen** ob der eigene Befestigungspunkt des Gegenstands oder die Stelle am Körper verschoben wird. Ein Hinweis zeigt an, wenn andere Gegenstände diesen Punkt teilen.
+- Tragen Sie Werte ein für **Lage** oder **Winkel**, verwenden Sie die **Versetzen** und **Drehen** Pfeile mit ihrer Schrittweite, oder wählen Sie **Verschieben**, **Drehen** oder **Neigung** über der Ansicht und ziehen Sie den Gegenstand.
+- Um die Ansicht zu drehen, ohne den Gegenstand zu bewegen, halten Sie beim Ziehen Alt gedrückt oder ziehen Sie mit der rechten Maustaste.
+- Schalten Sie über der Ansicht zwischen **In der Hand** und **Weglegen** um. Das Menü **Zeigen** unter der Ansicht blendet Skelett, Beschriftungen, ungenutzte Punkte, Meshes und den massiven Körper ein oder aus.
+
+> [!NOTE]
+> Ein Befestigungspunkt, den mehrere Steckplätze teilen, kann nach einer Änderung nicht gespeichert werden, weil sich sonst alle mitbewegen würden; verwenden Sie **Umhängen** stattdessen.
+
+**Zieh-Animationen zuweisen, die die neue Stelle erreichen**
+
+1. Öffnen **Animationen** und wählen Sie **Zieh-Animationen ersetzen**.
+1. Drücken Sie **Passende Zieh-Animationen finden** für eine Übersicht, welche Zieh-Animationen welche Stelle erreichen, oder **Animationen einer anderen Waffe verwenden…** zum Übernehmen der Zieh- und Wegsteck-Animationen einer anderen Waffe. Sie sehen jede Datei, die geändert würde, und können sich das Ergebnis ansehen, bevor sich etwas ändert.
+
+**Festlegen, wann die Hand die Waffe greift**
+
+1. Öffnen **Animationen > Zeitsteuerung** und drücken Sie **Messen**. Jede Zieh- und Wegsteck-Animation wird abgespielt, um den Moment zu finden, in dem die Hand die Waffe erreicht.
+1. Die Liste zeigt **Zu verschieben** standardmäßig an; wählen Sie **Alle** für alle Zeilen. Wählen Sie eine Zeile aus, um ihren Abstand unter der Ansicht zu sehen.
+1. Drücken Sie **Alle auf Kontakt verschieben** zum Verschieben aller sicheren Übergaben, oder wählen Sie Zeilen aus und drücken Sie **Auswahl verschieben**. Beinahe-Treffer werden nur verschoben, wenn Sie sie auswählen.
+
+- **Durchsuchen** findet jede Animation im Spiel und spielt sie ab.
+- Tippen Sie in die Suchzeile, grenzen Sie nach Rig und Art ein und drücken Sie **Abspielen**.
 
 **Eine Animation ändern oder neu erstellen**
 
-1. Spielen Sie die Animation auf der Registerkarte **Animationen**, öffnen Sie **Animation bearbeiten** und wählen Sie **Laufende Animation bearbeiten**. **Neue Animation aus dieser Pose erstellen** erstellt stattdessen eine neue Animation aus der angezeigten Pose.
-1. Wählen Sie einen **Knochen**, oder klicken Sie auf sein Gelenk in der Ansicht, bewegen Sie den Abspielkopf auf der Zeitleiste oben im Reiter und **Drehen** oder **Verschieben** Sie ihn. Jede Änderung setzt zu diesem Zeitpunkt einen Keyframe für diesen Knochen, zusätzlich zur Animation; zwischen Keyframes geht der Knochen sanft von einem zum nächsten über. Ziehen Sie einen Keyframe auf der Zeitleiste zu einem anderen Zeitpunkt oder entfernen Sie ihn per Rechtsklick.
-1. Um eine Hand oder einen Fuß zu platzieren, verwenden Sie **Mit Hand oder Fuß ein Ziel erreichen**: **Verschieben** Sie die Hand oder den Fuß, und der Arm oder das Bein beugt sich, um sie dorthin zu bringen. **Hier fixieren** hält die Hand oder den Fuß an Ort und Stelle, etwa einen Fuß auf dem Boden oder eine Hand am Griff, bis zur Freigabe mit **Hier lösen**. Ist der Körper weiter entfernt, als der Arm oder das Bein reicht, streckt sich die Gliedmaße in Richtung des Zielpunkts.
-1. Änderung **Geschwindigkeit** oder den verwendeten Animationsausschnitt, spielen Sie die Animation rückwärts ab, halten Sie die Endpose, ändern Sie die **Zurückgelegte Strecke**, **Links und rechts spiegeln**, oder übernehmen Sie einen Körperteil, etwa die Arme, aus der ausgewählten Animation auf der Registerkarte **Animationen**. Der Charakter zeigt jede Änderung sofort an.
-1. **Eine weitere Animation anschließen** spielt die ausgewählte Animation aus dem Reiter **Animationen** direkt danach ab. Die beiden werden ineinander überblendet über die Dauer der **Überblendung**, und die Figur bewegt sich von der Endposition der ersten Animation aus in deren Blickrichtung weiter.
-1. Zum Animieren in Blender wählen Sie **Für Blender exportieren…**, importieren Sie die .glb in Blender, animieren Sie die Gelenke, exportieren Sie glTF 2.0 mit der Animation und wählen Sie **Aus Blender importieren…**. **Knochen** werden anhand ihres Namens zugeordnet.
-1. Prüfen **Ersetzt**, wo die zu ersetzende Spielanimation genannt wird, und wählen Sie dann **Zu „Ihr Mod“ hinzufügen**. Das Spiel fordert weiterhin diese Datei an und erhält die neue Bewegung; Kopien für die Ferne (LOD) werden nicht bearbeitet.
+1. Spielen Sie eine Animation ab, öffnen Sie **Bearbeiten** und wählen Sie **Laufende Animation**. **Diese Pose** beginnt stattdessen eine neue Animation aus der Pose auf dem Bildschirm.
+1. Unter **Knochen posieren**, wählen Sie einen Knochen oder klicken Sie auf sein Gelenk in der Ansicht, bewegen Sie den Abspielkopf auf der Zeitleiste unter der Ansicht und drehen oder verschieben Sie den Knochen. Jede Änderung setzt dort einen Keyframe; zwischen Keyframes geht der Knochen sanft vom einen zum nächsten über. Ziehen Sie einen Keyframe, um ihn zu verschieben, oder klicken Sie mit der rechten Maustaste darauf, um ihn zu entfernen.
+1. Unter **Mit Hand oder Fuß ein Ziel erreichen**, bewegen Sie eine Hand oder einen Fuß, und Arm oder Bein beugen sich, um sie dorthin zu bringen. **Hier fixieren** hält sie an Ort und Stelle, etwa einen Fuß auf dem Boden, bis **Hier lösen**.
+1. Unter **Zeitsteuerung und Spiegelung**, ändern Sie die Geschwindigkeit, den verwendeten Teil, das Halten am Ende und die zurückgelegte Strecke, spielen Sie sie rückwärts ab oder spiegeln Sie links und rechts.
+1. Unter **Körperteile übernehmen**, übernehmen Sie einen Körperteil wie die Arme aus der ausgewählten Animation der Registerkarte **Animationen**. **Weitere Animation anhängen** spielt die gewählte Animation direkt nach dieser ab und blendet beide während der Überblendung ineinander über.
+1. Zum Animieren in Blender wählen Sie **Exportieren…**, animieren Sie die Gelenke in Blender, exportieren Sie glTF 2.0 mit der Animation und wählen Sie **Importieren…**. **Knochen** werden anhand ihres Namens zugeordnet.
+1. Prüfen **Ersetzt**, wo die ersetzte Spielanimation steht, und wählen Sie dann **Zu „Ihr Mod“ hinzufügen**. Entfernungskopien (LOD) werden nicht bearbeitet.
 
 **Mod speichern**
 
-1. Öffnen **Ihr Mod**. Jede Änderung wird verständlich beschrieben; entfernen Sie das Häkchen, um sie auszulassen, oder entfernen Sie die Änderung.
-1. Geben Sie dem Mod einen Namen und wählen Sie **Direkt in den Mod-Ordner von DMM** oder **Ein Ordner meiner Wahl**, und drücken Sie dann **Als Mod speichern**.
+1. Öffnen **Ihr Mod**. Jede Änderung wird in einfachen Worten aufgeführt; entfernen Sie das Häkchen bei allem, was wegbleiben soll, oder wählen Sie es aus und drücken Sie **Entfernen**.
+1. Geben Sie dem Mod einen Namen, wählen Sie **Mod-Ordner von DMM** oder **Ein Ordner meiner Wahl**, und drücken Sie **Als DMM-Mod speichern**.
 1. Setzen Sie in DMM das Häkchen beim Mod und drücken Sie Mount. Die README.txt des Mods nennt die Prüfungen im Spiel.
 
 > [!WARNING]
-> **Erweitert** enthält alle Befestigungspunkte mit ihren Auswirkungen, neue Befestigungspunkte, Angetriebene Knochen (experimentell: Das Spiel liest diese Dateien möglicherweise nicht), Rig-Verhalten, die Umstellung von Aktionsdiagrammen und die genauen Dateiänderungen.
+> **Erweitert** bietet eine Auswahlliste mit Seiten: die vollständige Liste der Befestigungspunkte mit ihren Auswirkungen, neue Befestigungspunkte, Angetriebene Knochen (experimentell: das Spiel liest diese Dateien möglicherweise nicht), Rig-Verhalten, Neuausrichtung von Aktionsdiagrammen und die genauen Dateiänderungen.
 
 > [!WARNING]
 > - **Experimentell:** Bearbeitete und neue Animationen, Ziel erreichen, Fixieren, Verbindungen und Timing-Anpassungen sowie Mods, die aus **Ihr Mod** gespeichert werden, wurden noch nicht im Spiel getestet.
 > - Prüfen Sie das Ergebnis im Spiel, bevor Sie sich darauf verlassen.
 
-Bei jedem Öffnen prüft die Registerkarte ihre Spieldateikopien gegen das installierte Spiel und erneuert sie nach einem Update.
+Bei jedem Öffnen prüft das Werkzeug seine Kopien der Spieldateien gegen das installierte Spiel und aktualisiert sie nach einem Update.
 
 > [!NOTE]
-> - Änderungen von vor einem Update können nicht gespeichert werden.
-> - Vorschauen und Prüfungen in diesem Werkzeug beweisen kein Verhalten im Spiel; testen Sie den Mod im Spiel.
+> - Änderungen, die vor einem Update vorgenommen wurden, können nicht gespeichert werden.
+> - Vorschauen und Prüfungen in diesem Werkzeug beweisen nicht das Verhalten im Spiel; testen Sie den Mod im Spiel.
 
 #### Referenzen
 
@@ -2238,7 +2401,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=953cb0d46dae1c4c1791f8ac2264510cb50dd38ae70ff0bb08c12b87ff574220)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=37f1790d448e23c9f10e507af65e8cae0847d2cba7a709c3b9f180809deb483b)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -2296,7 +2459,7 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 
 [Ungültige oder unvollständige Dateidaten](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Ungültige Werte oder Auswahl](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Ungültige Werte oder Auswahl](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
 [Ressourcen- und Formatgrenzen](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
@@ -2987,4 +3150,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.3` · `97d7949f34a0`
+CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`

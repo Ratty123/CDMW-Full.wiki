@@ -838,6 +838,13 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 
 **Źródło**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
+**`chart_event_out_of_scope`**
+
+- Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popraw wskazane pole, zakres, przedmiot lub zależność i ponownie utwórz plan albo raport walidacji. Używaj identyfikatorów z odpowiednich danych źródłowych zamiast zgadywać zamienniki.
+- `Event {address} in {path} moved but is not one the selected operations declared they would retime`
+
+**Źródło**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
+
 **`descriptor_file_out_of_scope`**
 
 - Zapis, sprawdzanie lub publikacja wyniku nie powiodły się. Sprawdź miejsce docelowe, wolne miejsce, uprawnienia i pełny raport. Plik przygotowany nie musi być ukończonym wynikiem; sprawdź końcową ścieżkę przed ponowieniem, zastąpieniem lub instalacją.
@@ -1097,4 +1104,4 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 
 **Źródło**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

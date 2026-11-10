@@ -700,6 +700,44 @@ Archive overlays are disabled because they are incompatible with the DLC update.
 
 - This checks identity and distribution before you add imported geometry, materials or effects.
 
+- Wearable by below **Template**’s preview adds Kliff, Damiane or Oongka without changing inherited wearers or model fit.
+- For a female Kliff, choose Kliff.
+- DMM exports and .cdmw packages retain the choice; changing templates resets it.
+
+> [!NOTE]
+> Equipping still needs a game check.
+
+- For armour and clothing, Model & Placement can show a model installed through DMM as a fitting reference: under the preview, choose **Browse installed models** in Fitting reference — preview only.
+
+1. Choose an installed mod, equipment part and model, then **Show fitting reference**.
+1. Compare it beside your item or use the overlay view.
+1. **Import** your own model and **Apply placement** to change the item.
+
+- The installed reference and its textures never enter DMM exports or .cdmw packages.
+
+1. Clear reference removes it from the preview.
+
+- Reopen the picker or use Refresh DMM to read installed updates; an updated reference must be selected again.
+- Mods remain separately installed.
+
+> [!NOTE]
+> CDMW does not read CC’s private profiles or apply its automatic fitting rules.
+
+- New items that keep the game’s original parts can use those rules in game; custom parts need their own fitting.
+- Wearable by writes eligibility into the new item, independently of Equip All Armor.
+- An unrestricted template already allows all characters.
+
+- New parts export as additive registrations for DMM 4.4.0 or newer, preserving the shared part table.
+- Enable the item registrations entry alongside the archive in DMM.
+
+> [!NOTE]
+> CDMW does not add duplicate CC/FAF/FAM part rules.
+
+Dyes on new models need their own model-path rows and supported material mappings.
+
+> [!NOTE]
+> Preview and export checks do not prove in-game fit or equipping.
+
 <a id="new_item_studio-2"></a>
 
 ### Identity
@@ -740,14 +778,59 @@ Archive overlays are disabled because they are incompatible with the DLC update.
 > [!WARNING]
 > A working preview alone does not establish export compatibility.
 
-- For a rigged model, choose **Weights on next import** before importing.
-- **Transfer from template** replaces the model's weights with the template's; use it for a model that was not weighted to this game's skeleton.
+- **Components**, left of the preview, chooses the part you are editing.
+- The right side holds that part's settings in sections: Model (file, source, weights, rig and import notes), **Mesh Editor and cloth**, then Placement, Appearance, Dyes and Icon, and **Body underneath** for armour and clothing.
+- **Apply placement** stays at the bottom; the view options and the fitting reference sit under the preview.
+
+1. Choose **Open in Mesh Editor** to split the imported model into parts or to paint cloth.
+1. Select faces and choose **Create Part**, or paint cloth on the Cloth page.
+1. Choose **Finish and return to Create New Item** when you are done.
+
+- CDMW goes back, uses the edit and applies the placement again if it was applied.
+- If the edit stays in Mesh Editor, choose **Use Mesh Editor changes**.
+- Hiding a part in Mesh Editor only hides it there; delete its faces to leave it out of the item.
+
+> [!WARNING]
+> **Cloth paint (experimental)** chooses what swings on an imported garment.
+
+1. Turn on **Template cloth / physics**, then on Mesh Editor's Cloth page choose **Brush** and drag over the parts that should swing, or choose **Paint whole model** for a dress or cape.
+
+- **Eraser** returns painted areas to the bones. 0 follows the bones and 1 swings fully.
+
+1. **Apply placement** ties painted areas to the template's own cloth, so choose a template whose cloth roughly matches your garment.
+
+> [!NOTE]
+> The preview does not show cloth movement, and cloth paint is not yet checked in game.
+
+- **Painted cloth** chooses what the painted areas follow.
+- **Follows the template's cloth** is the default.
+
+> [!WARNING]
+> **Gets cloth guides of its own (experimental)** removes the template's cloth guides and builds new ones from the painted area, so the garment does not need a template whose cloth matches it.
+
+- The new cloth hangs from where the paint meets unpainted areas and from pins: on Mesh Editor's Cloth page choose **Pin brush** and drag over the places that stay attached.
+- A whole-model paint has no unpainted edge, so it needs pins.
+- A separate painted piece that nothing holds, such as a button, follows the nearest held cloth.
+
+- A large painted area is thinned to the limit of 1,024 cloth guides; if **Apply placement** says the area could not be reduced, paint a smaller area.
+- **Cloth profile** sets how the new cloth moves (stiffness, weight, damping): the template's profile is kept unless you choose another one from the game's catalogue.
+- Cloth guides of its own are not shown in the preview and are not checked in game.
+
+For a rigged model, choose Weights in the Model section before importing.
+
+> [!NOTE]
+> If **Keep imported weights** refuses the model, the Model section says why and offers **Import again with Transfer from template**.
+
+**Transfer from template** replaces the model's weights with the template's; use it for a model that was not weighted to this game's skeleton.
 
 > [!NOTE]
 > - If its armature does not match the template's skeleton, the model is used as authored, so check its placement.
 > - **Keep imported weights** keeps your weights, but only on the template's own skeleton: choose **Export rig GLB…** in the Rig row, weight your model to that rig in Blender, and do not move, rotate or rescale its bones or apply a pose as the rest pose.
 
 A different rig is refused, and the message names the bone that is off the most.
+
+- To reweight a creature, mount or any other model that is not an item, open its PAC from Archive Browser in Mesh Editor instead.
+- Its **Import Replacement** offers the same weight choices and its own Export Rig GLB.
 
 - Armour and clothing are placed as exported, with no automatic turn or scale, so export them standing upright in the game's body frame.
 - **Fit to template** scales, turns and moves the model onto the template instead; the result shows in the placement numbers, and **Reset rotation** undoes the turn.
@@ -759,7 +842,7 @@ A different rig is refused, and the message names the bone that is off the most.
 1. Review the character reference, size and attachment from several angles.
 1. Choose **Apply placement** before **Build plan**, and apply again after changing the imported model or placement.
 
-- Appearance belongs to the selected model variant.
+- Appearance and **Body underneath** belong to the component selected in **Components**; an unticked component also drops its body-cut rule.
 
 1. Review its materials, textures, glow, transparency and icon separately.
 
@@ -1034,14 +1117,15 @@ Then enable the mod in DMM and click Mount.
 - [Material experiments](#mesh_editor-4)
 - [Vertex Parameters](#mesh_editor-5)
 - [Authored cloth profiles](#mesh_editor-6)
-- [Hair Tools (Experimental)](#mesh_editor-7)
-- [Rig & Weights](#mesh_editor-8)
-- [Morph & Refit](#mesh_editor-9)
-- [Finish Edit Mesh](#mesh_editor-10)
-- [Saved drafts and built mods](#mesh_editor-11)
-- [Export Mesh File](#mesh_editor-12)
-- [Build Mod](#mesh_editor-13)
-- [Keyboard shortcuts](#mesh_editor-14)
+- [Cloth guides, pins and collision shapes (experimental)](#mesh_editor-7)
+- [Hair Tools (Experimental)](#mesh_editor-8)
+- [Rig & Weights](#mesh_editor-9)
+- [Morph & Refit](#mesh_editor-10)
+- [Finish Edit Mesh](#mesh_editor-11)
+- [Saved drafts and built mods](#mesh_editor-12)
+- [Export Mesh File](#mesh_editor-13)
+- [Build Mod](#mesh_editor-14)
+- [Keyboard shortcuts](#mesh_editor-15)
 
 </details>
 
@@ -1115,6 +1199,27 @@ Then enable the mod in DMM and click Mount.
 
 - Map every imported part, then choose original materials or imported materials and textures.
 
+- With **Imported Materials & Textures**, Roughness and Metallic set one surface for the whole import.
+- They start from the model's own roughness and metallic maps or values when its MTL or glTF has them, and otherwise at 0%.
+- The game takes no roughness from the colour texture, so at 0% the surface shines like a mirror; raise Roughness for a duller finish.
+- They work on the Ver2 equipment materials that armour uses; hover them to see why they are unavailable on other items.
+
+- **Import Replacement** reads OBJ, DAE, glTF, GLB and FBX.
+- FBX is converted with the Blender chosen for Create New Item; the first FBX asks for blender.exe.
+
+A rigged model shows a Weights choice before **Apply Replacement**:
+
+- **Keep Imported Weights** uses the model's own weights. Its rig must be this model's game skeleton: choose **Export Rig GLB...** in **Parts**, weight your model to that rig in Blender, and do not move, rotate or rescale the bones.
+- **Reduce to Six Influences** keeps each vertex's six strongest bones and rebalances them. A game vertex holds six.
+- **Transfer from Original** replaces the model's weights with the original model's weights at the nearest surface. It works with any rig, or none.
+
+- Hover an unavailable choice to see why, for example the bone that is furthest from the game skeleton.
+- **Parts** without weights always take the original part's weights.
+- After **Apply**, **Weights from the last import** lists what was done.
+
+- Transferred weights follow the nearest surface, so rigid pieces such as horns can bend with what they touch.
+- Check them in **Rig & Weights** and pin them to the right bone there.
+
 - Imports keep their decoded size and position.
 - **Fit** to Original is optional; **Reset** Placement restores the import.
 - **Mod** controls output inclusion; viewport hiding stays independent.
@@ -1178,7 +1283,7 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 > - Editing depends on the format, LOD, source mapping, and output support.
 > - Unsupported channels remain read-only; a rejected batch changes no vertices.
 > - UV1 and vertex colours are not editable.
-> - Skin weight editing requires a supported Exact PAC LOD0 layout and resolved bone palette; the separate Rig & Weights tool remains hidden.
+> - Skin weight editing requires a supported Exact PAC LOD0 layout and resolved bone palette; edit the weights of parts brought in by **Import Replacement** in **Rig & Weights**.
 
 </details>
 
@@ -1218,6 +1323,60 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 <a id="mesh_editor-7"></a>
 
 <details>
+<summary><strong>Cloth guides, pins and collision shapes (experimental)</strong></summary>
+
+- These tools work on an original game PAC.
+
+1. Open **Mesh Data** > Cloth and choose **Experimental features**.
+
+> **⚠️ Warning**
+>
+> None of them is checked in game, and preview motion does not establish in-game behavior.
+
+- **Create cloth guides** builds a new guide mesh for the included cloth parts from the Source LOD you choose, up to 1,024 guides.
+- Guides need something to hold them.
+
+1. Tick **Pin guides at or above Y**, or paint pins: under **Cloth pins (experimental)** choose **Pin brush** and drag over the places where the cloth attaches.
+
+- **Unpin brush** removes pins, and **Pin selection** pins the selected vertices.
+- Then tick **Use painted pins** and choose **Create / update guides**.
+- Pinned guides follow the bones and the rest swing from them.
+
+> **ℹ️ Info**
+>
+> Every separate piece needs a pin or a vertex above the height.
+
+- After you change the pins, choose **Create / update guides** again to use them; the panel reminds you.
+
+- Collision shapes lists the shapes that cloth collides with.
+
+1. Choose a shape and enter a new size or position, choose **Copy shape** to add another one on the same bone, or choose **Remove shape**.
+
+- **Scale all sizes** resizes every shape at once.
+
+1. **Apply shape edits** stages the change and the cloth preview uses it; **Undo/Redo** and **Restore source shapes** bring the original back.
+
+- **Finish**, validate, then **Build Mod** to include the edited file.
+
+- A model's own shapes are stored in its PAC and change that model only.
+- Body and head shapes, loaded under **Collision sources**, live in a file that every model on that body uses: **Build Mod** ships the edited file, which changes them all and conflicts with other mods that ship it.
+
+> **ℹ️ Info**
+>
+> Limits: a new shape can only be a copy of an existing one, and its kind cannot change.
+
+- Mesh shapes can be moved, copied or removed, not resized.
+- Each set keeps at least one shape, and a body or head set with head shapes keeps at least one of them.
+
+> **ℹ️ Info**
+>
+> A body or head set that contains a box or mesh shape cannot be loaded, and body files in a layout CDMW does not read are refused.
+
+</details>
+
+<a id="mesh_editor-8"></a>
+
+<details>
 <summary><strong>Hair Tools (Experimental)</strong></summary>
 
 > **⚠️ Warning**
@@ -1238,20 +1397,29 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 </details>
 
-<a id="mesh_editor-8"></a>
+<a id="mesh_editor-9"></a>
 
 <details>
 <summary><strong>Rig &amp; Weights</strong></summary>
 
+1. Open Rig > **Rig & Weights** to inspect and repair skin weights on an Exact PAC, or on parts brought in by **Import Replacement**.
+
+- It needs the model's skeleton, which Archive Browser attaches automatically.
+
+1. Choose the **Active bone**; **Search bones** finds it by name. **Weight colours** shows its influence from blue (0%) to gold (100%).
+1. Select vertices, then use **Weight +** or **Weight -** with the **Weight step**, **Normalize Weights**, or **Transfer from Original**.
+1. To make a rigid piece such as a horn follow one bone, select the piece, choose that bone and raise its weight with **Weight +** until it reaches 100%.
+
+- A game vertex holds six bones, or four on cloth.
+- **Frame bone** and **Frame influence** move the camera only.
+
 > **ℹ️ Info**
 >
-> Rig & Weights is temporarily hidden from the tool rail.
-
-Its implementation is retained.
+> **Rig & Weights** does not pose the rig or paint with a brush.
 
 </details>
 
-<a id="mesh_editor-9"></a>
+<a id="mesh_editor-10"></a>
 
 ### Morph & Refit
 
@@ -1334,7 +1502,7 @@ Incompatible shapes may still need manual mesh edits.
 
 - Body and garment outputs retain their separate original archive paths.
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Finish Edit Mesh
 
@@ -1352,7 +1520,7 @@ Incompatible shapes may still need manual mesh edits.
 > [!NOTE]
 > **Add to Archive Browser** prepares **Edited results** for the current app session; those entries do not survive restarting CDMW.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Saved drafts and built mods
 
@@ -1382,7 +1550,7 @@ Incompatible shapes may still need manual mesh edits.
 - **Undo/Redo** history is not saved.
 - A recovered older save may not include the newest edit.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Export Mesh File
 
@@ -1404,7 +1572,7 @@ Incompatible shapes may still need manual mesh edits.
 
 1. Follow the editable exchange guide for format-specific settings.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Build Mod
 
@@ -1450,7 +1618,7 @@ Mesh Editor follows the selected interface language.
 > [!NOTE]
 > Tool availability still depends on the source format, selected LOD and output route.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### Keyboard shortcuts
 
@@ -1458,7 +1626,7 @@ Mesh Editor follows the selected interface language.
 - Shortcuts wait while you type in a text field, and a key does nothing where its button is unavailable.
 
 - Tools: Q Select, G **Move**, R **Rotate**, S **Scale**, Shift+G Grab, Shift+S Smooth, I Inflate, P Pinch, Shift+W **Bend**.
-- Selection: 1, 2 and 3 choose Vertex, Edge and Face. B chooses Rectangle and C chooses Brush. A selects all, Alt+A clears, Ctrl+I inverts and L selects linked elements. Ctrl with numpad plus or minus grows or shrinks the selection. Shift+Z switches between Visible and **X-Ray**.
+- Selection: 1, 2 and 3 choose Vertex, Edge and Face. B chooses Rectangle and C chooses **Brush**. A selects all, Alt+A clears, Ctrl+I inverts and L selects linked elements. Ctrl with numpad plus or minus grows or shrinks the selection. Shift+Z switches between Visible and **X-Ray**.
 - Hold Shift while selecting to add; a Shift-click toggles one element. Hold Ctrl to subtract. The Operation setting stays as it is.
 - **View**: F or numpad period frames the selection and Home fits the mesh. Numpad 1, 3 and 7 show the front, right and top; add Ctrl for the back, left and bottom.
 - History: Ctrl+Z undoes; Ctrl+Shift+Z or Ctrl+Y redoes. Delete removes the selection, or the selected hair in Hair Tools.
@@ -1487,45 +1655,70 @@ Mesh Editor follows the selected interface language.
 <a id="placement_studio"></a>
 
 - **Placement & Animations** changes where a character carries a weapon and which animations go with it, then saves the result as a mod for DMM.
-- The 3D view is on the left; the tabs on the right are **Position**, **Animations**, **Edit animation**, **Armour**, **Your mod**, **Advanced** and **Help**.
+
+1. Choose the **Character**, **Weapon** and **Slot** at the top.
+
+- The 3D view is in the middle and the tabs are on the right: **Carry**, **Animations**, **Edit**, **Armour**, **Your mod** and **Advanced**.
+- The **?** button beside the tabs opens this page.
 
 **Move a weapon somewhere else on the body**
 
-1. Choose the **Character** and **Weapon** at the top. The matching slot is picked for you.
-1. On **Position**, pick a spot in **Carried at**. The weapon moves there when put away, and gets an attach point of its own so nothing else moves with it.
-1. The view switches to **Put away**. Try armour on the **Armour** tab and press **Check for clipping**.
-1. Optional: on **Animations**, choose **Use another weapon's animations…** to give it a draw that reaches the new spot. You see every file it would change, and can watch the result, before anything changes.
+1. Open **Carry**. **Where it hangs** shows where the weapon hangs now and which hand holds it.
+1. Pick a spot in **Move to**. The footer says what the move does; hover over it for every row and file it changes.
+1. Keep **Mirror to the other side** ticked for a body that holds the weapon in the left hand, such as Damiane or a female Kliff. A new attach point then hangs the weapon on the reflected spot.
+1. Press **Move it**. The weapon and its case move together, and nothing else that hangs from that spot moves with them.
+1. Optional: open **Check the fit** and press **Check for clipping**, or try armour on the **Armour** tab.
+
+**Weapon and case rows…** lists the rows in this body's descriptor that decide where the weapon and its case hang.
 
 **Fine-tune the position or angle**
 
-- **Position > Fine-tune** already shows the attach point that holds the item the way it is on screen. Use the **Move** buttons and **Step**, type an **Angle** or **Position**, use the **Turn** arrows, or choose **Move**, **Rotate** or **Tilt** and drag in the view.
-- To turn the view without moving the item, hold Alt while you drag, or drag with the right mouse button. Let go of Alt to carry on with the item.
-- The note under the point's name says what else moves with it. An attach point several slots share cannot be saved after a change, because it would move all of them; move the item with **Carried at** instead.
+- Under **Carry > Fine-tune**, choose in **Adjust** whether to move the item's own attach point or the spot on the body. A note says when other items share that point.
+- Type a **Position** or **Angle**, use the **Nudge** and **Turn** arrows with their step, or choose **Move**, **Rotate** or **Tilt** above the view and drag the item.
+- To turn the view without moving the item, hold Alt while you drag, or drag with the right mouse button.
+- Switch the view between **In hand** and **Put away** above the view. The **Show** menu under the view turns the skeleton, labels, unused points, meshes and solid body on or off.
+
+> [!NOTE]
+> An attach point several slots share cannot be saved after a change, because it would move all of them; use **Move it** instead.
+
+**Give it draws that reach the new spot**
+
+1. Open **Animations** and choose **Replace draws**.
+1. Press **Find which draws fit** to see which draws reach each spot, or **Use another weapon's animations…** to take another weapon's draws and put-aways. You see every file it would change, and can watch the result, before anything changes.
+
+**Fix when the hand takes the weapon**
+
+1. Open **Animations > Timing** and press **Measure**. Each draw and put-away is played to find the moment the hand reaches the weapon.
+1. The list shows **Needs a move** by default; choose **All** to see every row. Select a row to see its gap under the view.
+1. Press **Move all to contact** to move every sure hand-off, or select rows and press **Move selected**. Near misses move only when you select them.
+
+- **Browse** finds and plays any animation in the game.
+- Type in the search line, narrow it by rig and kind, and press **Play**.
 
 **Change an animation, or make a new one**
 
-1. Play the animation on **Animations**, open **Edit animation** and choose **Edit the animation that is playing**. **Start a new one from this pose** builds a new animation from the pose on screen instead.
-1. Pick a **Bone**, or click its joint in the view, move the playhead on the timeline at the top of the tab, and **Turn** or **Move** it. Each change keys that bone at that moment, on top of the animation; between keys the bone eases from one to the next. Drag a key on the timeline to move it to another moment, or right-click it to remove it.
-1. To place a hand or foot, use **Reach with a hand or foot**: **Move** it and the arm or leg bends to get it there. **Plant here** holds it where it is, such as a foot on the ground or a hand on a hilt, until **Let go here**. If the body moves further away than the arm or leg can reach, the limb straightens toward the spot.
-1. Change **Speed** or the part of the animation used, play it backwards, hold the end, change the **Distance travelled**, **Mirror left and right**, or borrow a body part such as the arms from the animation selected on **Animations**. The character shows each change as you make it.
-1. **Join another animation after this one** plays the animation selected on **Animations** straight afterwards. The two blend over the **Fade**, and the character carries on from where the first one stops, facing the way it faces.
-1. To animate in Blender, choose **Export for Blender…**, import the .glb in Blender, animate the joints, export glTF 2.0 with the animation, and choose **Import from Blender…**. **Bones** are matched by name.
-1. Check **Replaces**, which names the game animation it will replace, then choose **Add to Your mod**. The game keeps asking for that file and gets the new motion; distance (LOD) copies are not edited.
+1. Play an animation, open **Edit** and choose **Playing animation**. **This pose** starts a new animation from the pose on screen instead.
+1. Under **Pose a bone**, pick a bone or click its joint in the view, move the playhead on the timeline under the view, and turn or move the bone. Each change sets a key there; between keys the bone eases from one to the next. Drag a key to move it, or right-click it to remove it.
+1. Under **Reach with a hand or foot**, move a hand or foot and the arm or leg bends to get it there. **Plant here** holds it in place, such as a foot on the ground, until **Let go here**.
+1. Under **Timing and mirror**, change the speed, the part used, the hold at the end and the distance travelled, play it backwards, or mirror left and right.
+1. Under **Borrow body parts**, take a part such as the arms from the animation selected on **Animations**. **Join another animation** plays that animation straight after this one, blended over the fade.
+1. To animate in Blender, choose **Export…**, animate the joints in Blender, export glTF 2.0 with the animation, and choose **Import…**. **Bones** are matched by name.
+1. Check **Replaces**, which names the game animation it replaces, then choose **Add to Your mod**. Distance (LOD) copies are not edited.
 
 **Save the mod**
 
-1. Open **Your mod**. Every change is listed in plain words; untick anything to leave out, or remove it.
-1. Give the mod a name and choose **Straight into DMM's mods folder** or **A folder I choose**, then press **Save as mod**.
+1. Open **Your mod**. Every change is listed in plain words; untick anything to leave out, or select it and press **Remove**.
+1. Give the mod a name, choose **DMM's mods folder** or **A folder I choose**, and press **Save as DMM mod**.
 1. In DMM, tick the mod and press Mount. The mod's README.txt lists what to check in game.
 
 > [!WARNING]
-> **Advanced** holds the full attach point list with what each one affects, new attach points, Driven bones (experimental: the game may not read these files), Rig behaviour, action chart retargeting, and the exact file changes.
+> **Advanced** has a dropdown of pages: the full attach point list with what each one affects, new attach points, Driven bones (experimental: the game may not read these files), Rig behaviour, action chart retargeting, and the exact file changes.
 
 > [!WARNING]
 > - **Experimental:** edited and new animations, Reach, Plant, joins and retiming, and mods saved from **Your mod** have not been tested in game yet.
 > - Check the result in game before relying on it.
 
-Each time the tab opens it checks its copies of the game files against the installed game and refreshes them after an update.
+Each time the tool opens it checks its copies of the game files against the installed game and refreshes them after an update.
 
 > [!NOTE]
 > - Changes made before an update cannot be saved.
@@ -2244,7 +2437,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=7521fe06adc03474066f53cb435fd95950674662c80788af7764cb94d94f2b13)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=a6914e770aebccea53cc0a5aa3448d1b09d85f94c8e11c561c20425dd0237f22)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -2302,7 +2495,7 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 
 [Invalid or incomplete file data](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Invalid values or selections](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Invalid values or selections](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
 [Resource and format limits](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
@@ -2993,4 +3186,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.3` · `97d7949f34a0`
+CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`

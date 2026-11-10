@@ -246,6 +246,7 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 - `Applied {len(payloads)} manual texture slot override(s).`
 - `Texture contract warning: generated payload overrides stock/shared shader texture {target_path}; this can tint the model, add grime/speckles, or affect shared material layers. This is manual-only and should not be produced by conservative auto-routing.`
 - `{source_slot.source_path.name}: baking source {adjustment} by re-encoding DDS source.`
+- `{source_slot.source_path.name}: re-encoding DDS source to add mip levels (it has {int(source_info.mip_count or 1)}).`
 
 [`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
 
@@ -936,4 +937,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

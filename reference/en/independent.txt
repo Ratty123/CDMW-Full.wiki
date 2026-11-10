@@ -1196,4 +1196,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Runtime readiness failed; no verified Steam game acknowledged this session`
 - `Session pipe failed`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

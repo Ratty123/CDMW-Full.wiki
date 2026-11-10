@@ -525,9 +525,9 @@ Boy, baş ölçeği, renkler ve kaydırıcılar bildirilir ancak FBX dosyaların
 | Bir karakter veya öğe modeli bulun | Dosya köküne, klasöre veya oyun içi adına göre arama yapın; **Öğe Adı** mevcut olduğunda sütun. | Araç ipucu, ikinci bir tablo sütununu güvenle harcamadan doğrudan adları ve çıkarımlı gezinme kanıtlarını tanımlar. |
 | Hangi kopyanın etkin olduğunu söyleyin | Salt okunur **Eyalet** sütun. | **Aktif mod** şu anda orijinal üzerinden kazanan yedek veridir; **Gölgeli orijinal** veya **Önceliği bastırılan mod** aynı sanal yola sahip başka bir satırın önceliğe sahip olduğu anlamına gelir. |
 | Bir model tarafından kullanılan dokuları bulun | Modeli seçip tıklayın **Varlık Ailesi**. | Çözüldü, uygulamanın bir arşiv girişi bulduğu anlamına gelir; kısmi, meta verilerin mevcut olduğu ancak bazı doku kod çözme veya arşiv verilerinin eksik olduğu anlamına gelir. |
-| Ekipman yerleşimini gözden geçirin | Açık **Yerleştirme ve Animasyonlar**. | Hedefi ve değiştirmeyi hazırlayın, yerleşimlerini ve animasyonlarını karşılaştırın, ardından dışa aktarmadan önce dosyaların tamamını inceleyin. |
+| Ekipman yerleşimini gözden geçirin | Açın **Yerleştirme ve Animasyonlar**. | Hedefi ve değiştirmeyi hazırlayın, yerleşimlerini ve animasyonlarını karşılaştırın, ardından dışa aktarmadan önce dosyaların tamamını inceleyin. |
 | Malzeme değerlerini bul | Gevşek `.pac_xml`, `.pam_xml`, `.pamlod_xml`veya `.pami` yardımcı dosyalar. | Ek dosyayı ve Varlık Ailesini salt okunur bağlam olarak inceleyin. Mesh Düzenleyici, malzeme bağımlılıkları kayıtlı olan desteklenen parçalar için deneysel **Parıltı**, Yarı Saydamlık ve **Gölgelendirici deneyleri** sunar. |
-| Seçilen bir dosyayı anlayın | Açık **Ayrıntılar**. | Ayrıntılar arasında paket, ham/depolanmış boyut, sıkıştırma, önizleme tanılamaları, okunabilirlik bulunur dizeler ve içe aktarma özetleri. |
+| Seçilen bir dosyayı anlayın | Açın **Ayrıntılar**. | Ayrıntılar arasında paket, ham/depolanmış boyut, sıkıştırma, önizleme tanılamaları, okunabilirlik bulunur dizeler ve içe aktarma özetleri. |
 
 #### Modlanmış kopyalar ve etkin satırlar
 
@@ -695,6 +695,44 @@ Arşiv katmanları, DLC güncellemesiyle uyumsuz oldukları için devre dışı 
 
 - Böylece içe aktarılan geometri, malzeme veya efekt eklemeden önce kimliği ve dağıtımı kontrol edersiniz.
 
+- **Şablon** önizlemesinin altındaki Giyebilenler, devralınan karakterleri veya model uyumunu değiştirmeden Kliff, Damiane veya Oongka ekler.
+- Kadın Kliff için Kliff’i seçin.
+- DMM dışa aktarımları ve .cdmw paketleri seçimi korur; şablonu değiştirmek sıfırlar.
+
+> [!NOTE]
+> Giyilebilirlik hâlâ oyunda kontrol edilmelidir.
+
+- Zırhlar ve giysiler için «Model ve Yerleştirme», DMM üzerinden yüklenmiş bir modeli uyarlama referansı olarak gösterebilir: önizlemenin altında, «Uyarlama referansı — yalnızca önizleme» bölümünde «Yüklü modellere göz at…» seçeneğini seçin.
+
+1. Yüklü bir mod, ekipman parçası ve model seçip ardından «**Uyarlama referansını göster**» seçeneğini seçin.
+1. Öğenizin yanında karşılaştırın veya üst üste görünümü kullanın.
+1. Öğeyi değiştirmek için kendi modelinizi içe aktarın ve «**Yerleştirmeyi uygula**» seçeneğini seçin.
+
+- Yüklü referans ve dokuları DMM dışa aktarımlarına veya .cdmw paketlerine hiçbir zaman dahil edilmez.
+
+1. «Referansı kaldır», referansı önizlemeden kaldırır.
+
+- Kurulu güncellemeleri okumak için seçiciyi yeniden açın veya DMM’yi yenile seçeneğini kullanın; güncellenen referans yeniden seçilmelidir.
+- Modlar ayrı kurulu kalır.
+
+> [!NOTE]
+> CDMW, CC’nin özel profillerini okumaz veya otomatik uyarlama kurallarını uygulamaz.
+
+- Oyunun özgün parçalarını koruyan yeni eşyalar bu kuralları oyunda kullanabilir; özel parçalar ayrıca uyarlanmalıdır.
+- Giyebilenler, Equip All Armor’dan bağımsız olarak giyme iznini yeni eşyaya yazar.
+- Kısıtlamasız bir şablon zaten tüm karakterlere izin verir.
+
+- Yeni parçalar, ortak parça tablosu korunarak DMM 4.4.0 veya sonrası için ek kayıtlar olarak dışa aktarılır.
+- DMM’de arşivle birlikte eşya kayıtları girişini de etkinleştirin.
+
+> [!NOTE]
+> CDMW yinelenen CC/FAF/FAM parça kuralları eklemez.
+
+Yeni modellerin boyaları kendi model yolu satırlarını ve desteklenen malzeme eşlemelerini gerektirir.
+
+> [!NOTE]
+> Önizleme ve dışa aktarma kontrolleri oyun içindeki uyumu veya giyilebilirliği kanıtlamaz.
+
 <a id="new_item_studio-2"></a>
 
 ### Kimlik
@@ -735,14 +773,59 @@ Arşiv katmanları, DLC güncellemesiyle uyumsuz oldukları için devre dışı 
 > [!WARNING]
 > Çalışan önizleme tek başına dışa aktarma uyumluluğunu kanıtlamaz.
 
-- Rig'li bir model için içe aktarmadan önce **Sonraki içe aktarımdaki ağırlıklar** seçeneğini belirleyin.
-- **Şablondan aktar**, modelin ağırlıklarını şablonunkilerle değiştirir; bu oyunun iskeletine göre ağırlıklandırılmamış bir model için bunu kullanın.
+- Önizlemenin solundaki «**Bileşenler**», düzenlediğiniz parçayı seçer.
+- Sağda o parçanın ayarları bölümler halinde yer alır: «Model» (dosya, kaynak, ağırlıklar, rig ve içe aktarma notları), «**Mesh Düzenleyici ve kumaş**», ardından «Yerleştirme», «Görünüm», «Boyalar» ve «Simge», zırh ve giysiler için de «**Alttaki vücut**».
+- «**Yerleştirmeyi uygula**» altta kalır; görünüm seçenekleri ve uyum referansı önizlemenin altındadır.
+
+1. İçe aktarılan modeli parçalara ayırmak veya kumaş boyamak için «**Mesh Düzenleyici'de aç**» seçeneğini seçin.
+1. Yüzleri seçip «**Parça Oluştur**» seçeneğini seçin veya «Kumaş» sayfasında kumaş boyayın.
+1. İşiniz bittiğinde «**Bitir ve Yeni Öğe Oluştur ekranına dön**» seçeneğini seçin.
+
+- CDMW geri döner, düzenlemeyi kullanır ve yerleştirme daha önce uygulanmışsa yeniden uygular.
+- Düzenleme Mesh Düzenleyici'de kalırsa «**Mesh Düzenleyici değişikliklerini kullan**» seçeneğini seçin.
+- «Mesh Düzenleyici» içinde bir parçayı gizlemek onu yalnızca orada gizler; öğeye dahil etmemek için yüzlerini silin.
+
+> [!WARNING]
+> **Kumaş boyası (deneysel)**, içe aktarılan bir giysinin hangi kısımlarının sallanacağını belirler.
+
+1. «**Şablon kumaşı / fizik**» seçeneğini açın, ardından Mesh Düzenleyici'nin «Kumaş» sayfasında «**Fırça**»yı seçip sallanması gereken parçaların üzerinde sürükleyin ya da bir elbise veya pelerin için «**Tüm modeli boya**»yı seçin.
+
+- «**Silgi**» boyanan alanları kemiklere geri verir. 0 değerinde kemikleri izler, 1 değerinde tamamen sallanırlar.
+
+1. «**Yerleştirmeyi uygula**», boyalı alanları şablonun kendi kumaşına bağlar; bu nedenle kumaşı giysinize kabaca uyan bir şablon seçin.
+
+> [!NOTE]
+> Önizleme kumaş hareketini göstermez ve kumaş boyası henüz oyunda doğrulanmamıştır.
+
+- **Boyalı kumaş**, boyalı alanların neyi izleyeceğini belirler.
+- **Şablonun kumaşını izler** varsayılandır.
+
+> [!WARNING]
+> **Kendi kumaş kılavuzlarını alır (deneysel)**, şablonun kumaş kılavuzlarını kaldırır ve boyalı alandan yenilerini oluşturur; böylece giysinin, kumaşı kendisine uyan bir şablona ihtiyacı olmaz.
+
+- Yeni kumaş, boyanın boyanmamış alanlarla birleştiği yerlerden ve sabitlemelerden sarkar: Mesh Düzenleyici'nin Kumaş sayfasında **Sabitleme fırçası**'nı seçin ve bağlı kalacak yerlerin üzerinde sürükleyin.
+- Tüm modeli kaplayan bir boyanın boyanmamış kenarı olmadığından sabitleme gerekir.
+- Düğme gibi, hiçbir şeyin tutmadığı ayrı bir boyalı parça, tutulan en yakın kumaşı izler.
+
+- Büyük bir boyalı alan, 1.024 kumaş kılavuzu sınırına kadar seyreltilir; **Yerleştirmeyi uygula** alanın küçültülemediğini bildirirse daha küçük bir alan boyayın.
+- **Kumaş profili**, yeni kumaşın nasıl hareket edeceğini belirler (sertlik, ağırlık, sönümleme): oyunun kataloğundan başka bir profil seçmediğiniz sürece şablonun profili korunur.
+- Kendi kumaş kılavuzları önizlemede gösterilmez ve oyunda doğrulanmamıştır.
+
+Rig'li bir model için içe aktarmadan önce «Model» bölümünde «Ağırlıklar»ı seçin.
+
+> [!NOTE]
+> «**İçe aktarılan ağırlıkları koru**» modeli reddederse «Model» bölümü nedenini söyler ve **“Şablondan aktar” ile yeniden içe aktar** seçeneğini sunar.
+
+**Şablondan aktar**, modelin ağırlıklarını şablonunkilerle değiştirir; bu oyunun iskeletine göre ağırlıklandırılmamış bir model için bunu kullanın.
 
 > [!NOTE]
 > - Armatürü şablonun iskeletiyle eşleşmezse model oluşturulduğu gibi kullanılır; bu durumda yerleşimini kontrol edin.
 > - **İçe aktarılan ağırlıkları koru** ağırlıklarınızı korur, ancak yalnızca şablonun kendi iskeletinde: Rig satırında **Rig'i GLB olarak dışa aktar…** seçeneğini seçin, modelinizi Blender'da bu rig'e göre ağırlıklandırın ve kemiklerini taşımayın, döndürmeyin veya yeniden ölçeklendirmeyin; bir pozu dinlenme pozu olarak da uygulamayın.
 
 Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
+
+- Bir yaratığın, bineğin veya öğe olmayan başka bir modelin ağırlıklarını yeniden atamak için PAC dosyasını “Arşiv Tarayıcısı” üzerinden “Mesh Düzenleyici” içinde açın.
+- Buradaki “**Değiştirme Modelini İçe Aktar**” aynı ağırlık seçeneklerini ve kendine ait “Rig'i GLB Olarak Dışa Aktar” seçeneğini sunar.
 
 - Zırh ve giysiler, otomatik döndürme veya ölçekleme olmadan dışa aktarıldıkları gibi yerleştirilir; bu yüzden onları oyunun gövde koordinat sisteminde dik duracak şekilde dışa aktarın.
 - **Şablona sığdır** ise modeli ölçekleyip döndürerek ve taşıyarak şablona oturtur; sonuç yerleşim değerlerinde görünür ve **Döndürmeyi sıfırla** döndürmeyi geri alır.
@@ -754,7 +837,7 @@ Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
 1. Referans karakteri, boyutu ve bağlantıyı birkaç açıdan inceleyin.
 1. **Plan oluştur** öncesinde **Yerleştirmeyi uygula** seçin ve içe aktarılan modeli veya yerleşimi değiştirdikten sonra yeniden uygulayın.
 
-- Görünüm, seçili model varyantına aittir.
+- Görünüm ve **Alttaki vücut**, **Bileşenler**'de seçilen bileşene aittir; işareti kaldırılan bileşen vücut kesme kuralını da kaybeder.
 
 1. Malzemelerini, dokularını, parıltısını, saydamlığını ve simgesini ayrı ayrı inceleyin.
 
@@ -767,7 +850,7 @@ Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
 1. Planın malzeme uyarılarını inceleyin.
 
 > [!WARNING]
-> **Alt parçalar (deneysel)**, ekipmanın altında gizleyeceği şeyleri korur: cilt, saç veya pantolon için Lowerbody gibi giysi katmanları; **Katmanları bul** bunları varyant için listeler.
+> Alt parçalar (deneysel), ekipmanın altında gizleyeceği şeyleri korur: cilt, saç veya pantolon için Lowerbody gibi giysi katmanları; **Katmanları bul** bunları varyant için listeler.
 
 > [!NOTE]
 > Paylaşılan küçültme kurallarını değiştirdiği için eşya paketi yerine DMM çıktısı oluşturun ve oyunda test edin; önizleme bunu göstermez.
@@ -953,7 +1036,7 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 - Bilinmeyen bir yapı, güncel olmayan bir mod veya bozuk veriler anlamına da gelebilir.
 
 - Bir içe aktarma, dinlenme pozundaki eklem konumlarının oyun rig'iyle eşleşmediğini bildirirse modelin armatürü şablonun iskeleti değildir.
-- **Sonraki içe aktarımdaki ağırlıklar** altında **Şablondan aktar**'ı seçin ya da modeli **Rig'i GLB olarak dışa aktar…** ile alınan rig'e göre ağırlıklandırıp yeniden içe aktarın. 0.11.0-alpha.25 öncesi sürümler armatürü yok sayıyordu; bu yüzden o zaman içe aktarılan bir model artık reddedilebilir.
+- Sonraki içe aktarımdaki ağırlıklar altında **Şablondan aktar**'ı seçin ya da modeli **Rig'i GLB olarak dışa aktar…** ile alınan rig'e göre ağırlıklandırıp yeniden içe aktarın. 0.11.0-alpha.25 öncesi sürümler armatürü yok sayıyordu; bu yüzden o zaman içe aktarılan bir model artık reddedilebilir.
 
 - **Plan oluştur** uygulanmamış değişiklik bildirirse model veya efekt adımına dönüp bunları uygulayın.
 - Eksik dokular için içe aktarma bağımlılıklarını inceleyin.
@@ -1025,14 +1108,15 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 - [Malzeme deneyleri](#mesh_editor-4)
 - [Köşe Parametreleri](#mesh_editor-5)
 - [Oluşturulmuş kumaş profilleri](#mesh_editor-6)
-- [Saç Araçları (Deneysel)](#mesh_editor-7)
-- [Rig ve Ağırlıklar](#mesh_editor-8)
-- [Biçimlendirme ve uyarlama](#mesh_editor-9)
-- [Mesh Düzenlemeyi Bitir](#mesh_editor-10)
-- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-11)
-- [Mesh dosyasını dışa aktar](#mesh_editor-12)
-- [Mod Oluştur](#mesh_editor-13)
-- [Klavye kısayolları](#mesh_editor-14)
+- [Kumaş kılavuzları, sabitlemeler ve çarpışma şekilleri (deneysel)](#mesh_editor-7)
+- [Saç Araçları (Deneysel)](#mesh_editor-8)
+- [Rig ve Ağırlıklar](#mesh_editor-9)
+- [Biçimlendirme ve uyarlama](#mesh_editor-10)
+- [Mesh Düzenlemeyi Bitir](#mesh_editor-11)
+- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-12)
+- [Mesh dosyasını dışa aktar](#mesh_editor-13)
+- [Mod Oluştur](#mesh_editor-14)
+- [Klavye kısayolları](#mesh_editor-15)
 
 </details>
 
@@ -1106,6 +1190,28 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 
 - İçe aktarılan her parçayı eşleştirin, ardından özgün malzemeleri ya da içe aktarılan malzeme ve dokuları seçin.
 
+- "**İthal Malzemeler ve Dokular**" seçiliyken "Pürüzlülük" ve "Metalik", içe aktarılan modelin tamamı için tek bir yüzey belirler.
+- Modelin MTL veya glTF dosyasında pürüzlülük ve metalik haritaları ya da değerleri varsa bunlardan, yoksa %0'dan başlar.
+- Oyun pürüzlülüğü renk dokusundan okumaz; bu yüzden %0'da yüzey ayna gibi parlar.
+- Daha mat bir görünüm için "Pürüzlülük" değerini artırın.
+- Zırhların kullandığı Ver2 ekipman malzemeleriyle çalışır; diğer eşyalarda neden kullanılamadığını görmek için üzerlerine gelin.
+
+- “**Değiştirme Modelini İçe Aktar**”; OBJ, DAE, glTF, GLB ve FBX okur.
+- FBX, “Yeni Öğe Oluştur” için seçilen Blender ile dönüştürülür; ilk FBX içe aktarımında blender.exe istenir.
+
+İskeletli bir modelde “**Değiştirmeyi Uygula**” öncesinde bir “Ağırlıklar” seçeneği gösterilir:
+
+- **İçe Aktarılan Ağırlıkları Koru** modelin kendi ağırlıklarını kullanır. İskeleti, bu modelin oyun iskeleti olmalıdır: “**Parçalar**” içinde “Rig'i GLB Olarak Dışa Aktar...” seçeneğini seçin, Blender içinde modelinizin ağırlıklarını bu iskelete atayın ve kemikleri taşımayın, döndürmeyin veya yeniden ölçeklendirmeyin.
+- **Altı Etkiye İndir** her köşenin ağırlığı en yüksek altı kemiğini korur ve ağırlıklarını yeniden dengeler. Oyundaki bir köşe altı kemiği destekler.
+- **Orijinalden aktar** modelin ağırlıklarını, en yakın yüzeydeki orijinal model ağırlıklarıyla değiştirir. Her türlü iskeletle veya iskelet olmadan çalışır.
+
+- Kullanılamayan bir seçeneğin üzerine gelerek nedenini, örneğin oyun iskeletinden en uzaktaki kemiği görebilirsiniz.
+- Ağırlığı olmayan parçalar her zaman orijinal parçanın ağırlıklarını alır.
+- “**Uygula**” sonrasında, “**Son İçe Aktarmanın Ağırlıkları**” yapılan işlemleri listeler.
+
+- Aktarılan ağırlıklar en yakın yüzeyi takip eder; bu nedenle boynuz gibi sert parçalar temas ettikleri kısımlarla birlikte bükülebilir.
+- Bunları “**Rig ve Ağırlıklar**” içinde kontrol edin ve orada doğru kemiğe sabitleyin.
+
 - İçe aktarılan modeller çözümlenmiş boyut ve konumlarını korur.
 - **Fit** to Original isteğe bağlıdır; **Reset** Placement içe aktarma konumunu geri yükler.
 - **Mod**, görünümdeki gizlemeden bağımsız olarak dışa aktarılacak parçaları belirler.
@@ -1166,10 +1272,10 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 > **ℹ️ Bilgi**
 >
-> - Düzenleme; biçime, LOD'a, kaynak eşlemesine ve çıktı desteğine bağlıdır.
-> - Desteklenmeyen kanallar salt okunur kalır; reddedilen toplu işlem hiçbir köşeyi değiştirmez.
+> - Düzenleme; biçime, LOD düzeyine, kaynak eşlemesine ve çıktı desteğine bağlıdır.
+> - Desteklenmeyen kanallar salt okunur kalır; reddedilen bir toplu işlem hiçbir köşeyi değiştirmez.
 > - UV1 ve köşe renkleri düzenlenemez.
-> - Skin ağırlıklarını düzenlemek için desteklenen bir Tam PAC LOD0 düzeni ve çözümlenmiş kemik paleti gerekir; ayrı Rig & Weights aracı gizli kalır.
+> - Skin ağırlıklarını düzenlemek için “Tam” modunda desteklenen bir PAC LOD0 düzeni ve çözümlenmiş kemik paleti gerekir; “**Değiştirme Modelini İçe Aktar**” ile eklenen parçaların ağırlıklarını “**Rig ve Ağırlıklar**” içinde düzenleyin.
 
 </details>
 
@@ -1206,6 +1312,60 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <a id="mesh_editor-7"></a>
 
 <details>
+<summary><strong>Kumaş kılavuzları, sabitlemeler ve çarpışma şekilleri (deneysel)</strong></summary>
+
+- Bu araçlar oyunun özgün bir PAC'i üzerinde çalışır.
+
+1. **Mesh Verileri** > Kumaş bölümünü açıp **Deneysel özellikler**'i seçin.
+
+> **⚠️ Uyarı**
+>
+> Bunların hiçbiri oyunda doğrulanmamıştır ve önizleme hareketi oyundaki davranışı kanıtlamaz.
+
+- **Kumaş kılavuzları oluşturun**, dahil edilen kumaş parçaları için seçtiğiniz Kaynak LOD'dan en fazla 1.024 kılavuzlu yeni bir kılavuz mesh oluşturur.
+- Kılavuzları tutacak bir şey gerekir.
+
+1. **Y'de veya üzerindeki kılavuzları sabitle** seçeneğini işaretleyin ya da sabitleme boyayın: **Kumaş sabitlemeleri (deneysel)** altında **Sabitleme fırçası**'nı seçin ve kumaşın bağlandığı yerlerin üzerinde sürükleyin.
+
+- **Sabitlemeyi kaldırma fırçası** sabitlemeleri kaldırır, **Seçimi sabitle** ise seçili köşeleri sabitler.
+- Ardından Boyanmış sabitlemeleri kullan seçeneğini işaretleyin ve **Kılavuzları oluştur / güncelle**'yi seçin.
+- Sabitlenmiş kılavuzlar kemikleri izler, geri kalanı onlardan sarkarak salınır.
+
+> **ℹ️ Bilgi**
+>
+> Her ayrı parçanın bir sabitlemeye veya yüksekliğin üzerinde bir köşeye ihtiyacı vardır.
+
+- Sabitlemeleri değiştirdikten sonra bunları kullanmak için yeniden **Kılavuzları oluştur / güncelle**'yi seçin; panel bunu size hatırlatır.
+
+- Çarpışma şekilleri, kumaşın çarpıştığı şekilleri listeler.
+
+1. Bir şekil seçip yeni bir boyut veya konum girin, aynı kemiğe bir tane daha eklemek için **Şekli kopyala**'yı seçin ya da **Şekli kaldır**'ı seçin.
+
+- **Tüm boyutları ölçekle**, bütün şekilleri aynı anda yeniden boyutlandırır.
+
+1. **Şekil düzenlemelerini uygula** değişikliği hazırlar ve kumaş önizlemesi bunu kullanır; Geri al/Yinele ve **Kaynak şekilleri geri yükle** özgün hâli geri getirir.
+
+- Bitirin, doğrulayın, ardından düzenlenen dosyayı eklemek için **Mod Oluştur** seçeneğini kullanın.
+
+- Bir modelin kendi şekilleri o modelin PAC'inde saklanır ve yalnızca o modeli değiştirir.
+- **Çarpışma kaynakları** altında yüklenen vücut ve baş şekilleri ise o vücuttaki her modelin kullandığı bir dosyada bulunur: **Mod Oluştur** düzenlenen dosyayı moda ekler; bu, modellerin hepsini değiştirir ve aynı dosyayı içeren diğer modlarla çakışır.
+
+> **ℹ️ Bilgi**
+>
+> Sınırlar: yeni bir şekil yalnızca mevcut bir şeklin kopyası olabilir ve türü değiştirilemez.
+
+- Mesh şekilleri taşınabilir, kopyalanabilir veya kaldırılabilir, ancak yeniden boyutlandırılamaz.
+- Her kümede en az bir şekil kalır; baş şekilleri içeren bir vücut veya baş kümesinde de bunlardan en az biri kalır.
+
+> **ℹ️ Bilgi**
+>
+> Kutu veya mesh şekli içeren bir vücut veya baş kümesi yüklenemez ve CDMW'nin okumadığı bir düzendeki vücut dosyaları reddedilir.
+
+</details>
+
+<a id="mesh_editor-8"></a>
+
+<details>
 <summary><strong>Saç Araçları (Deneysel)</strong></summary>
 
 > **⚠️ Uyarı**
@@ -1226,20 +1386,29 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 </details>
 
-<a id="mesh_editor-8"></a>
+<a id="mesh_editor-9"></a>
 
 <details>
 <summary><strong>Rig ve Ağırlıklar</strong></summary>
 
+1. “Tam” modundaki bir PAC dosyasının veya “**Değiştirme Modelini İçe Aktar**” ile eklenen parçaların skin ağırlıklarını incelemek ve düzeltmek için “Rig > **Rig ve Ağırlıklar**” yolunu açın.
+
+- Modelin iskeleti gerekir; “Arşiv Tarayıcısı” bunu otomatik olarak bağlar.
+
+1. “**Aktif kemik**” alanından kemiği seçin; “**Kemikleri ara**” kemiği adına göre bulur. “**Ağırlık renkleri**”, kemiğin etkisini maviden (%0) altın rengine (%100) kadar gösterir.
+1. Köşeleri seçin, ardından “**Ağırlık adımı**” değeriyle “**Ağırlık +**” veya “**Ağırlık -**” kullanın ya da “**Ağırlıkları Normalleştir**” veya “**Orijinalden aktar**” seçeneğini kullanın.
+1. Boynuz gibi sert bir parçanın tek bir kemiği takip etmesini sağlamak için parçayı seçin, o kemiği seçin ve ağırlığını “**Ağırlık +**” ile %100 olana kadar artırın.
+
+- Oyundaki bir köşe altı kemiği, kumaşta ise dört kemiği destekler.
+- “**Kemiği çerçevele**” ve “**Etki alanını çerçevele**” yalnızca kamerayı hareket ettirir.
+
 > **ℹ️ Bilgi**
 >
-> Rig & Weights araç çubuğunda geçici olarak gizlenmiştir.
-
-Uygulaması korunmaktadır.
+> “**Rig ve Ağırlıklar**” ile iskelete poz verilemez veya fırçayla boyama yapılamaz.
 
 </details>
 
-<a id="mesh_editor-9"></a>
+<a id="mesh_editor-10"></a>
 
 ### Biçimlendirme ve uyarlama
 
@@ -1322,7 +1491,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 - Vücut ve giysi çıktıları ayrı orijinal arşiv yollarını korur.
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Mesh Düzenlemeyi Bitir
 
@@ -1340,7 +1509,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 > [!NOTE]
 > **Arşiv Tarayıcısı bölümüne ekle**, geçerli uygulama oturumu için **Düzenlenen sonuçlar** bölümünü hazırlar; bu kayıtlar CDMW yeniden başlatıldığında korunmaz.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Kayıtlı taslaklar ve oluşturulan modlar
 
@@ -1370,7 +1539,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Geri al/Yinele geçmişi kaydedilmez.
 - Kurtarılan eski bir kayıt en son düzenlemeyi içermeyebilir.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Mesh dosyasını dışa aktar
 
@@ -1392,7 +1561,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 1. Biçime özgü ayarlar için düzenlenebilir alışveriş kılavuzunu izleyin.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Mod Oluştur
 
@@ -1438,7 +1607,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 > [!NOTE]
 > Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### Klavye kısayolları
 
@@ -1446,7 +1615,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 - Bir metin alanına yazarken kısayollar bekler ve düğmesi kullanılamayan yerde tuş hiçbir şey yapmaz.
 
 - Araçlar: Q Seç, G **Taşı**, R **Döndür**, S **Ölçek**, Shift+G Tut, Shift+S Yumuşat, I Şişir, P Sıkıştır, Shift+W **Bükme**.
-- Seçim: 1, 2 ve 3 Tepe noktası, Kenar ve Yüz seçer. B Dikdörtgen, C Fırça seçer. A tümünü seçer, Alt+A seçimi temizler, Ctrl+I seçimi tersine çevirir ve L bağlantılı öğeleri seçer. Ctrl ile sayısal tuş takımındaki artı veya eksi seçimi büyütür ya da küçültür. Shift+Z Görünür ile **Röntgen** arasında geçiş yapar.
+- Seçim: 1, 2 ve 3 Tepe noktası, Kenar ve Yüz seçer. B Dikdörtgen, C **Fırça** seçer. A tümünü seçer, Alt+A seçimi temizler, Ctrl+I seçimi tersine çevirir ve L bağlantılı öğeleri seçer. Ctrl ile sayısal tuş takımındaki artı veya eksi seçimi büyütür ya da küçültür. Shift+Z Görünür ile **Röntgen** arasında geçiş yapar.
 - Eklemek için seçerken Shift'i basılı tutun; Shift+tıklama tek bir öğeyi değiştirir. Çıkarmak için Ctrl'yi basılı tutun. İşlem ayarı değişmez.
 - **Görünüm**: F veya sayısal tuş takımındaki nokta seçimi çerçeveler, Home ağı sığdırır. Sayısal tuş takımındaki 1, 3 ve 7 önü, sağı ve üstü gösterir; arkayı, solu ve altı görmek için Ctrl ekleyin.
 - Geçmiş: Ctrl+Z geri alır; Ctrl+Shift+Z veya Ctrl+Y yineler. Delete seçimi ya da Saç Araçları'nda seçili saçı kaldırır.
@@ -1474,49 +1643,75 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 
 <a id="placement_studio"></a>
 
-**Yerleştirme ve Animasyonlar** karakterin silahı nerede taşıdığını ve ona eşlik eden animasyonları değiştirip sonucu DMM için mod olarak kaydeder. 3B görünüm soldadır; sağdaki sekmeler şunlardır: **Konum**, **Animasyonlar**, **Animasyonu düzenle**, **Zırh**, **Modunuz**, **Gelişmiş** ve **Yardım**.
+- **Yerleştirme ve Animasyonlar** bir karakterin silahı nerede taşıdığını ve ona hangi animasyonların eşlik ettiğini değiştirir, ardından sonucu DMM için bir mod olarak kaydeder.
+
+1. Şunları seçin: **Karakter**, **Silah** ve **Yuva** (üst kısımda).
+
+- Ortada 3B görünüm, sağda sekmeler bulunur: **Taşıma**, **Animasyonlar**, **Düzenle**, **Zırh**, **Modunuz** ve **Gelişmiş**.
+- Sekmelerin yanındaki **?** düğmesi bu sayfayı açar.
 
 **Silahı gövdede başka bir yere taşıyın**
 
-1. Şunu seçin: **Karakter** ve **Silah** üsttedir. Uygun yuva sizin için seçilir.
-1. Açık **Konum**, şurada bir yer seçin: **Taşıma yeri**. Silah kaldırıldığında oraya taşınır ve kendine ait bir bağlantı noktası alır; böylece başka hiçbir şey onunla birlikte hareket etmez.
-1. Görünüm şuna geçer: **Kaldır**. Zırh denemek için **Zırh** sekmesini kullanın ve şuna basın: **İç içe geçmeyi denetle**.
-1. İsteğe bağlı: **Animasyonlar**, seçin **Başka silahın animasyonlarını kullan…** düğmesine basarak yeni yere uzanan bir çekme animasyonu verin. Bir şey değişmeden önce etkilenecek her dosyayı görüp sonucu izleyebilirsiniz.
+1. Açın **Taşıma**. **Nerede asılı** silahın şu anda nerede asılı olduğunu ve hangi elin onu tuttuğunu gösterir.
+1. Şu listeden bir nokta seçin: **Taşınacak yer**. Alt bilgi, taşımanın ne yapacağını söyler; değiştireceği her satırı ve dosyayı görmek için üzerine gelin.
+1. Şu seçeneği işaretli bırakın: **Diğer tarafa aynala** (silahı sol elinde tutan bir gövde için, ör. Damiane veya kadın Kliff). Ardından yeni bir bağlantı noktası silahı yansıtılmış noktaya asar.
+1. Şu düğmeye basın: **Yerleştir**. Silah ve kılıfı birlikte taşınır; o noktada asılı başka hiçbir şey onlarla birlikte taşınmaz.
+1. İsteğe bağlı: şu bölümü açın: **Uyumu denetle** ve şu düğmeye basın: **İç içe geçmeyi denetle**, ya da zırhı **Zırh** sekmesinde deneyin.
+
+**Silah ve kılıf satırları…** bu gövdenin tanımlayıcısında silahın ve kılıfının nerede asılı duracağını belirleyen satırları listeler.
 
 **Konum veya açıya ince ayar yapın**
 
-- **Konum > İnce ayar** öğeyi ekrandaki gibi tutan bağlantı noktasını zaten gösterir. Şu düğmeleri kullanın: **Taşı** ve **Adım**, şunu girin: **Açı** veya **Konum**; ayrıca **Dön** oklarını kullanın veya şunu seçin: **Taşı**, **Döndür** veya **Eğme** ve görünümde sürükleyin.
-- Öğeyi hareket ettirmeden görünümü döndürmek için sürüklerken Alt tuşunu basılı tutun veya farenin sağ tuşuyla sürükleyin. Öğeyle devam etmek için Alt tuşunu bırakın.
-- Nokta adının altındaki not, onunla başka nelerin hareket ettiğini söyler. Birkaç yuvanın paylaştığı bağlantı noktası değiştirildikten sonra kaydedilemez, çünkü hepsini hareket ettirir; öğeyi taşımak için şunu kullanın: **Taşıma yeri** bunun yerine.
+- Şu ayarda: **Taşıma > İnce ayar**, ardından **Ayarla** alanında öğenin kendi bağlantı noktasının mı yoksa gövdedeki noktanın mı taşınacağını seçin. Başka öğeler o noktayı paylaştığında bir not bunu belirtir.
+- Şu alanlara değer yazın: **Konum** veya **Açı**; ayrıca **Kaydır** ve **Dön** oklarını adımlarıyla kullanın ya da görünümün üstünde şunlardan birini seçin: **Taşı**, **Döndür** veya **Eğme** ve öğeyi sürükleyin.
+- Öğeyi taşımadan görünümü döndürmek için sürüklerken Alt tuşunu basılı tutun veya sağ fare düğmesiyle sürükleyin.
+- Görünümü şu iki durum arasında değiştirin: **Elde** ve **Kaldır** (görünümün üstünde). Görünümün altındaki **Göster** menüsü iskeleti, etiketleri, kullanılmayan noktaları, meshleri ve katı gövdeyi açar veya kapatır.
+
+> [!NOTE]
+> Birkaç yuvanın paylaştığı bir bağlantı noktası değiştirildikten sonra kaydedilemez, çünkü bu hepsini taşır; şunu kullanın: **Yerleştir** bunun yerine.
+
+**Silaha yeni noktaya ulaşan çekme hareketleri verin**
+
+1. Açın **Animasyonlar** ve şu seçeneği kullanın: **Çekme hareketlerini değiştir**.
+1. Şu düğmeye basın: **Uygun çekme hareketlerini bul** (hangi çekme hareketlerinin hangi noktaya ulaştığını gösterir) ya da **Başka silahın animasyonlarını kullan…** (başka bir silahın çekme ve kaldırma hareketlerini alır). Herhangi bir şey değişmeden önce değişecek her dosyayı görür ve sonucu izleyebilirsiniz.
+
+**Elin silahı aldığı anı düzeltin**
+
+1. Açın **Animasyonlar > Zamanlama** ve şu düğmeye basın: **Ölç**. Elin silaha ulaştığı anı bulmak için her çekme ve kaldırma hareketi oynatılır.
+1. Liste varsayılan olarak **Hizalanmalı** filtresiyle açılır; şunu seçin: **Hepsi** (tüm satırlar görünür). Görünümün altında aralığını görmek için bir satır seçin.
+1. Şu düğmeye basın: **Tümünü temasa hizala** (kesin olan her el değişimini hizalar) ya da satırları seçip şu düğmeye basın: **Seçilenleri hizala**. Elin silaha ancak neredeyse ulaştığı el değişimleri yalnızca onları seçtiğinizde hizalanır.
+
+- **Göz at** oyundaki herhangi bir animasyonu bulur ve oynatır.
+- Arama satırına yazın, rig ve türe göre daraltın ve şu düğmeye basın: **Oynat**.
 
 **Bir animasyonu değiştirin veya yenisini oluşturun**
 
-1. Animasyonu şu sekmede oynatın: **Animasyonlar**, ardından şu sekmeyi açın: **Animasyonu düzenle** ve şu seçeneği kullanın: **Oynayan animasyonu düzenle**. **Bu pozdan yeni animasyon başlat** ise ekrandaki pozdan yeni bir animasyon oluşturur.
-1. Şunu seçin: **Kemik**, ya da görünümde eklemine tıklayın, sekmenin üstündeki zaman çizelgesinde oynatma kafasını taşıyın ve **Dön** veya **Taşı** işlemini uygulayın. Her değişiklik, animasyona ek olarak o anda bu kemiğe bir anahtar kare ekler; anahtar kareler arasında kemik birinden diğerine yumuşak geçiş yapar. Bir anahtar kareyi başka bir ana taşımak için zaman çizelgesinde sürükleyin veya kaldırmak için sağ tıklayın.
-1. Bir eli veya ayağı konumlandırmak için şu aracı kullanın: **El veya ayakla uzanma**: **Taşı** ile eli veya ayağı taşıyın; kol veya bacak o noktaya ulaşmak için bükülür. **Burada sabitle** eli veya ayağı yerinde tutar; örneğin ayağı yerde veya eli kabzada tutar. Bunu sonlandırmak için şu seçeneği kullanın: **Burada bırak**. Gövde kolun veya bacağın erişebileceğinden daha uzağa giderse uzuv hedef noktaya doğru düzleşir.
-1. Değişiklik **Hız** veya animasyonun kullanılan aralığını değiştirin, tersten oynatın, son pozu tutun ya da şu değeri değiştirin: **Katedilen mesafe**, **Sol ve sağı aynala**, ya da örneğin kollar gibi bir vücut bölümünün hareketini şu sekmede seçili animasyondan alın: **Animasyonlar**. Her değişiklik, siz yaptıkça karakterde görünür.
-1. **Bunun ardından başka bir animasyon ekleme** şu sekmede seçili animasyonu oynatır: **Animasyonlar** . Seçili animasyon hemen ardından oynatılır. İkisi şu süre boyunca karışır: **Geçiş**, karakter ilk animasyonun bittiği yerden, o anki yönünü koruyarak devam eder.
-1. Blender'da canlandırmak için şu seçeneği kullanın: **Blender için dışa aktar…**, .glb dosyasını Blender'a aktarın, eklemleri canlandırın, animasyonla birlikte glTF 2.0 olarak dışa aktarın ve şu seçeneği kullanın: **Blender'dan içe aktar…**. **Kemikler** adlarına göre eşleştirilir.
-1. Kontrol et **Yerini aldığı**, burada değiştirilecek oyun animasyonu belirtilir; ardından şu seçeneği kullanın: **Modunuz bölümüne ekle**. Oyun aynı dosyayı istemeye devam eder ve yeni hareketi alır; uzak mesafe (LOD) kopyaları düzenlenmez.
+1. Bir animasyon oynatın, şu sekmeyi açın: **Düzenle** ve şu seçeneği kullanın: **Oynatılan animasyon**. **Bu poz** ise bunun yerine ekrandaki pozdan yeni bir animasyon başlatır.
+1. Şu ayarda: **Kemiğe poz ver**, bir kemik seçin veya görünümde eklemine tıklayın, oynatma kafasını görünümün altındaki zaman çizelgesinde taşıyın ve kemiği döndürün veya taşıyın. Her değişiklik orada bir anahtar kare oluşturur; anahtar kareler arasında kemik birinden diğerine yumuşakça geçer. Bir anahtar kareyi taşımak için sürükleyin, kaldırmak için sağ tıklayın.
+1. Şu ayarda: **El veya ayakla uzanma**, bir eli veya ayağı taşıyın; kol veya bacak onu oraya ulaştırmak için bükülür. **Burada sabitle** onu yerinde tutar (ör. yerdeki bir ayak); şu noktaya kadar: **Burada bırak**.
+1. Şu ayarda: **Zamanlama ve aynalama**, hızı, kullanılan bölümü, sondaki bekleme süresini ve kat edilen mesafeyi değiştirin, tersten oynatın veya sol ve sağı aynalayın.
+1. Şu ayarda: **Vücut parçalarını ödünç al**, kollar gibi bir parçayı şu sekmede seçili animasyondan alın: **Animasyonlar**. **Başka bir animasyon ekle** o animasyonu bundan hemen sonra oynatır ve geçiş süresince ikisini harmanlar.
+1. Blender'da canlandırmak için şu seçeneği kullanın: **Dışa aktar…**, eklemleri Blender'da canlandırın, animasyonla birlikte glTF 2.0 olarak dışa aktarın ve şu seçeneği kullanın: **İçe aktar…**. **Kemikler** adlarına göre eşleştirilir.
+1. Kontrol edin **Yerini aldığı**, bu alan değiştirilen oyun animasyonunu gösterir; ardından şu seçeneği kullanın: **Modunuz bölümüne ekle**. Uzak mesafe (LOD) kopyaları düzenlenmez.
 
 **Modu kaydet**
 
-1. Açık **Modunuz**. Her değişiklik sade bir dille listelenir; dahil etmek istemediklerinizin işaretini kaldırın veya bunları silin.
-1. Moda bir ad verip şunu seçin: **Doğrudan DMM'nin mod klasörüne** veya **Seçeceğim bir klasör**, ardından şuna basın: **Mod olarak kaydet**.
+1. Açın **Modunuz**. Her değişiklik sade bir dille listelenir; dışarıda bırakmak istediklerinizin işaretini kaldırın veya birini seçip şu düğmeye basın: **Kaldır**.
+1. Moda bir ad verin, şunlardan birini seçin: **DMM'nin mod klasörü** veya **Seçeceğim bir klasör**, ardından şu düğmeye basın: **DMM modu olarak kaydet**.
 1. DMM'de modu işaretleyip Mount düğmesine basın. Modun README.txt dosyası oyunda nelerin denetleneceğini listeler.
 
 > [!WARNING]
-> **Gelişmiş** tüm bağlantı noktalarını ve etkiledikleri öğeleri, yeni noktaları, Sürülen kemikler (deneysel: oyun bu dosyaları okumayabilir), Rig davranışı, aksiyon grafiği yeniden hedefleme ve tam dosya değişikliklerini içerir.
+> **Gelişmiş** sekmesinde bir sayfa açılır listesi bulunur: her birinin neyi etkilediğini gösteren tam bağlantı noktası listesi, yeni bağlantı noktaları, Sürülen kemikler (deneysel: oyun bu dosyaları okumayabilir), Rig davranışı, aksiyon grafiği yeniden hedefleme ve tam dosya değişiklikleri.
 
 > [!WARNING]
 > - **Deneysel:** düzenlenmiş ve yeni animasyonlar, Uzanma, Sabitle, birleştirmeler ve yeniden zamanlama ile **Modunuz** üzerinden kaydedilen modlar henüz oyunda test edilmedi.
 > - Güvenmeden önce sonucu oyunda kontrol edin.
 
-Sekme her açıldığında oyun dosyası kopyalarını yüklü oyunla karşılaştırır ve güncellemeden sonra yeniler.
+Araç her açıldığında oyun dosyalarının kopyalarını kurulu oyunla karşılaştırır ve bir güncellemeden sonra onları yeniler.
 
 > [!NOTE]
-> - Güncellemeden önceki değişiklikler kaydedilemez.
-> - Bu araçtaki önizlemeler ve denetimler oyun içi davranışı kanıtlamaz; modu oyunda deneyin.
+> - Güncellemeden önce yapılan değişiklikler kaydedilemez.
+> - Bu araçtaki önizlemeler ve denetimler oyun içi davranışı kanıtlamaz; modu oyunda test edin.
 
 #### Referanslar
 
@@ -1588,7 +1783,7 @@ Sekme her açıldığında oyun dosyası kopyalarını yüklü oyunla karşıla�
 1. Görünür renk, yalnızca korunan teknik haritalar ve tüm özel DDS çıktı ihtiyaçları için iş akışı profilleri oluşturun veya çoğaltın.
 1. Ortak sonek aileleri için üst kısma yakın geniş glob kuralları ekleyin.
 1. Kullanın **Eşleşen Dosyalar** alta yakın istisnalar için tam yol kuralları oluşturmak için.
-1. Açık **Önizleme Politikası** ve çalıştırmadan önce son eylem sütununu onaylayın.
+1. Açın **Önizleme Politikası** ve çalıştırmadan önce son eylem sütununu onaylayın.
 
 <a id="texture_editor"></a>
 
@@ -1607,7 +1802,7 @@ Sekme her açıldığında oyun dosyası kopyalarını yüklü oyunla karşıla�
 
 ### Dokular: Değiştir
 
-1. Açık **Dokular > Değiştir**.
+1. Açın **Dokular > Değiştir**.
 
 - **Klasörü Aç** ortak doku işini bir klasör ve alt klasörlerindeki PNG/DDS dosyalarıyla değiştirir.
 - **Klasörü Yeniden Yükle** harici düzenlemelerden sonra bu klasörü yeniden okur; **Dosya Ekle** dosya ekler.
@@ -1618,7 +1813,7 @@ Sekme her açıldığında oyun dosyası kopyalarını yüklü oyunla karşıla�
 - Onay kutuları dışa aktarılacak öğeleri belirler.
 - Açık düzenleyici belgelerini kapatırken yalnızca bir kez onay istenir; kaynak dosyalar ve önceki paketler korunur.
 
-1. Ayar: **Orijinalleri Otomatik Eşleştir**, seçin **Oyun arşivleri** ile yüklü arşivde eşleştirme yapın veya **Yerel DDS klasörü** ve **Klasör seç...** ile klasörde ve alt klasörlerde eşleştirme yapın.
+1. Şu ayarda: **Orijinalleri Otomatik Eşleştir**, seçin **Oyun arşivleri** ile yüklü arşivde eşleştirme yapın veya **Yerel DDS klasörü** ve **Klasör seç...** ile klasörde ve alt klasörlerde eşleştirme yapın.
 
 - Tıklayın: **Otomatik Eşleştirme** işlemini asılları ekledikten sonra yeniden çalıştırın.
 - **Seçili dosya** satırındaki seçenekler: **Yerel DDS seç...** ve **Arşiv DDS seç...** seçenekleriyle bir değiştirmeye bir asıl dosya atayın.
@@ -2231,7 +2426,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=f61d1c9c386877a2295306f89895092bc6f1aab7941980a2f6048cb40a21f655)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=0798ef8218ef91cddaf4e16022ee4697175c922cb0e87141006eca73973667c2)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -2289,7 +2484,7 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 [Geçersiz veya eksik dosya verileri](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Geçersiz değerler veya seçimler](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Geçersiz değerler veya seçimler](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
 [Kaynak ve biçim sınırları](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
@@ -2980,4 +3175,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.3` · `97d7949f34a0`
+CDMW `0.12.0-alpha.4` · `7d660dbaf2a0`

@@ -168,4 +168,4 @@
 
 **ソース**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

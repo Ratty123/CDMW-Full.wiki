@@ -152,6 +152,10 @@
 
 - `Missing source bytes for {site.game_path}`
 
+[`tools/placement_studio/carry_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_timing.py)
+
+- `This character has no {missing}`
+
 [`tools/placement_studio/cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/cli.py)
 
 - `Extracted {len(baseline)}; missing {len(missing)}`
@@ -257,6 +261,10 @@
 [`tools/placement_studio/candidate_analysis.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/candidate_analysis.py)
 
 - `Donor analysis cancelled`
+
+[`tools/placement_studio/carry_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_timing.py)
+
+- `Timing measurement cancelled`
 
 [`tools/placement_studio/chart_lanes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/chart_lanes.py)
 
@@ -434,6 +442,10 @@
 
 - `Incomplete vertex influence arrays`
 
+[`tools/placement_studio/dmm_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/dmm_patch.py)
+
+- `The file is neither UTF-8 nor cp1252 text`
+
 [`tools/placement_studio/editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/editing.py)
 
 - `replace_file without a payload`
@@ -475,6 +487,7 @@
 
 [`cdmw/domain/mesh/replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/replacement.py)
 
+- `Collision volume edits must name each source once.`
 - `Weapon collision authoring must be explicitly enabled or disabled.`
 
 [`cdmw/modding/asset_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/asset_replacement.py)
@@ -501,6 +514,7 @@
 - `Invalid replacement output intent.`
 - `Non-finite replacement import normals.`
 - `Non-finite replacement import placement.`
+- `Painted cloth guide pins require replacement draft version 17.`
 - `Palette extension requires its explicit draft version.`
 - `Replacement coordinates require a saved appearance transform.`
 - `Shader controls require replacement draft version 12.`
@@ -553,6 +567,7 @@
 
 [`cdmw/services/mesh_rust_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement.py)
 
+- `Roughness and Metallic must be between 0% and 100%.`
 - `Select at least one target part before importing a replacement.`
 
 [`cdmw/services/mesh_rust_replacement_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement_materials.py)
@@ -712,6 +727,7 @@
 
 - `The archive target changed during replacement selection.`
 - `The mesh session closed during replacement selection.`
+- `{path} is not a Blender CDMW can run. Choose blender.exe, or export the model as GLB.`
 
 [`cdmw/ui/new_item/effect_placement_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/effect_placement_package.py)
 
@@ -767,6 +783,14 @@
 - `Invalid blend elapsed time`
 - `Invalid blend parameters`
 
+[`tools/placement_studio/carry_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_plan.py)
+
+- `The weapon has no child socket for that spot, so its mirror cannot be solved`
+
+[`tools/placement_studio/carry_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_timing.py)
+
+- `Not an event address: {key}`
+
 [`tools/placement_studio/cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/cli.py)
 
 - `mismatch: {path}`
@@ -779,6 +803,13 @@
 
 - `Cannot extend a different baseline directory`
 
+[`tools/placement_studio/dmm_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/dmm_patch.py)
+
+- `A patch cannot remove sockets ({', '.join(removed)})`
+- `No attribute tells the {len(same)} rows named {name} apart, so a patch cannot edit just one of them`
+- `Not an <xml-patch> document`
+- `Socket {name} is defined more than once in this file, so a patch cannot edit just one of them`
+
 [`tools/placement_studio/documents.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/documents.py)
 
 - `Not a routable field: {field_name}`
@@ -786,6 +817,7 @@
 [`tools/placement_studio/editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/editing.py)
 
 - `Cannot apply {command.kind} to {command.game_path}`
+- `Event {animation}:{event} in {game_path} is not a weapon hand-off`
 - `Not a loaded action chart: {command.game_path}`
 - `Not a loaded action chart: {game_path}`
 - `Not a loaded file: {command.game_path}`
@@ -868,6 +900,7 @@
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
+- `Event {address} in {path} moved but is not one the selected operations declared they would retime`
 - `Operation {oid} is not in the session history, so it cannot be packaged`
 - `The operation contains blocked preparation checks`
 - `The operation preparation record is invalid`
@@ -913,7 +946,7 @@
 
 [`tools/placement_studio/window_tasks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_tasks.py)
 
-- `Shared by {len(shared)} slots ({names}{more}). Changing it moves all of them, so a mod cannot be saved from that change. To move just this item, use Carried at, which gives it a point of its own.`
+- `Shared by {len(shared)} slots ({names}{more}). Changing it moves all of them, so a mod cannot be saved from that change. To move just this item, use Move it, which gives it a point of its own.`
 
 <a id="errors-placement-limits"></a>
 
@@ -1186,6 +1219,7 @@
 - `Glow draft has no emission settings.`
 - `Glow settings require replacement draft version 11.`
 - `Guide draft has no guide creation settings.`
+- `Invalid collision volume draft settings.`
 - `Invalid physics profile settings.`
 - `Invalid weapon collision draft settings.`
 - `Jiggle settings require replacement draft version 5.`
@@ -1226,6 +1260,11 @@
 [`cdmw/ui/archive_browser/static_replacement_custom_icon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_custom_icon.py)
 
 - `Could not write generated icon: {output_path}`
+
+[`tools/placement_studio/dmm_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/dmm_patch.py)
+
+- `{game_path} has no change to write`
+- `{game_path} is not a file Placement & Animations writes as a patch`
 
 [`tools/placement_studio/documents.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/documents.py)
 
@@ -1282,6 +1321,7 @@
 
 [`cdmw/services/mesh_replacement_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_draft.py)
 
+- `Collision and pin draft has no collision edits or painted pins.`
 - `Island draft has no excluded faces.`
 - `Physics profile assignment is ambiguous or does not match the PAC.`
 - `Saved import normals do not match the replacement geometry.`
@@ -1290,9 +1330,11 @@
 [`cdmw/services/mesh_replacement_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_import.py)
 
 - `Choose a target part for every imported part before applying replacement.`
-- `Choose an OBJ, DAE, glTF or GLB replacement.`
+- `Choose an OBJ, DAE, glTF, GLB or FBX replacement.`
+- `Choose how to handle the imported weights. {skin.summary}`
 - `Choose original or imported materials.`
 - `Choose valid parts to include in the mod.`
+- `FBX import needs a working folder for its converted copy.`
 - `Finish Morph & Refit, then choose Start next edit pass before changing part inclusion or importing replacements.`
 - `Import a replacement before adjusting its placement.`
 - `Imported dependency changed during preparation: {path}. Import again.`
@@ -1313,10 +1355,12 @@
 - `Material mapping changed the target model-property variants.`
 - `Material mapping has an ambiguous model-property index.`
 - `Replacement material sidecar is not readable text.`
+- `Roughness and Metallic found no replaced equipment material to apply to.`
 
 [`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
 
 - `Cloth influence editing is supported only for PAC meshes.`
+- `Collision volume edits are supported only for PAC meshes.`
 - `Guide creation is supported only for PAC meshes.`
 - `Jiggle editing is supported only for PAC meshes.`
 - `Lower LOD material has no target mapping: {part.material}`
@@ -1340,11 +1384,15 @@
 - `Imported skin has no non-zero influences in {part.name}.`
 - `Imported skin weights need the target's matching skeleton and resolved PAC bone palette. Open the target with its skeleton before importing.`
 - `The displayed target rig does not match its resolved PAC palette.`
+- `{len(drifted)} bone(s) the model is not weighted to sit up to {float(error[worst]) / max(extent, 1e-12)} of the rig size off the game skeleton (worst {matched_names[worst]}); they move no vertex, so the import continues.`
 
 [`cdmw/services/mesh_rust_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement.py)
 
 - `Choose a replacement model first.`
+- `Choose an existing folder for the rig GLB.`
 - `Import a replacement or change output inclusion before previewing output.`
+- `Roughness and Metallic need a Ver2 equipment material, which this item does not use.`
+- `Roughness and Metallic need the item's equipment material file.`
 - `The mesh changed after import preparation. Import again before applying.`
 - `This replacement mapping belongs to an older import. Review the current import before applying.`
 - `Unknown replacement comparison mode.`
@@ -1605,6 +1653,20 @@
 - `Mesh bind-pose reconstruction failed`
 - `Unresolved embedded palette`
 
+[`tools/placement_studio/carry_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_plan.py)
+
+- `No body socket file of this character defines {source}`
+- `No free name for a mirror of {source}`
+- `The mirrored {source.name} could not be solved (off by {error})`
+- `The skeleton has no bone {name or '(none)'}`
+- `The skeleton has no left and right bones to mirror across`
+- `This character has no skeleton to mirror across`
+- `{source or 'That spot'} has no other side to mirror to`
+
+[`tools/placement_studio/carry_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_timing.py)
+
+- `{part.part_name} has no put-away or held attach point to measure`
+
 [`tools/placement_studio/cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/cli.py)
 
 - `ERROR {mod.key}: {exc}`
@@ -1626,6 +1688,22 @@
 - `Not in pinned vanilla baseline: {game_path}`
 - `The game was updated while its files were being checked; reopen to retry`
 
+[`tools/placement_studio/dmm_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/dmm_patch.py)
+
+- `A body socket file needs exactly one SocketList`
+- `Applying the patch to the game's file does not give the edited file`
+- `Socket {name or '(unnamed)'} is defined more than once`
+- `Something other than equipment rows was changed`
+- `The descriptor has {len(edited_rows)} equipment rows where the game's has {len(base_rows)}; a patch can change rows but not add or remove them`
+- `The descriptor's rows are in a different order from the game's (at {before.attributes()[_DESCRIPTOR_KEY]})`
+- `The mod already ships {collisions[0]}`
+- `insert into {op.into}: the container is never closed`
+- `insert into {op.into}: {len(containers)} containers found`
+- `{op.kind} needs find and attr`
+- `{op.notation()}: matched {len(hits)} elements, not one`
+- `{op.notation()}: set without a value`
+- `{op.notation()}: the element has no such attribute`
+
 [`tools/placement_studio/documents.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/documents.py)
 
 - `No descriptor row {part_name}`
@@ -1643,6 +1721,8 @@
 - `Socket {socket.name} already defined`
 - `Socket {socket_name} is not defined by any loaded file; create the definition before routing to it`
 - `add_socket without a socket`
+- `{game_path} has no frame event {animation}:{event} ({exc})`
+- `{seconds} s is outside the stretch animation {animation} plays ({entry.start_time} to {entry.end_time} s)`
 
 [`tools/placement_studio/equipment_assets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/equipment_assets.py)
 
@@ -1720,6 +1800,7 @@
 
 - `Unknown manager profile`
 - `Unknown manager profile: {manager}`
+- `{exc}. DMM merges a full copy of this file with other mods' copies by position, which breaks next to Character Creator, so the mod is not saved this way.`
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1785,6 +1866,10 @@
 
 - `{len(weights)} weights for a table with {table.columnCount()} columns`
 
+[`tools/placement_studio/window.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window.py)
+
+- `{type(self).__name__} object has no attribute {name}`
+
 [`tools/placement_studio/window_clips.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_clips.py)
 
 - `Clip preparation failed: {error}`
@@ -1802,6 +1887,10 @@
 - `Could not apply: {error}`
 - `Could not scale: {error}`
 
+[`tools/placement_studio/window_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_timing.py)
+
+- `{part_name} has no descriptor row on this character`
+
 [`tools/placement_studio/xmldoc.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/xmldoc.py)
 
 - `No element {key_attribute}={identity}`
@@ -1809,4 +1898,4 @@
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4

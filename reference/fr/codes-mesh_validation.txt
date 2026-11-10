@@ -793,4 +793,4 @@ Ces résultats viennent de l'analyse de maillages, de la revue d'import, de la v
 
 **Source**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
-CDMW 0.12.0-alpha.3
+CDMW 0.12.0-alpha.4
