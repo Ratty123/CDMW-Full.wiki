@@ -525,11 +525,13 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 
 - `Imported materials require a complete prepared material and texture bundle.`
 - `Imported materials require one source material part per target part. Split the mapping before applying.`
+- `Not in this model's game skeleton, so they cannot be added: {', '.join(foreign)}. Choose Move to Parent Bones, or weight to game bones only.`
 - `Replacement requires an eligible original PAC, PAM or PAMLOD archive mesh.`
 - `Replacement requires the original target part layout. Undo added or deleted parts first.`
 - `The original mesh bounds cannot provide a usable uniform fit.`
 - `The selected replacement parts are no longer available.`
 - `The selected target cannot encode imported skin weights in a proven PAC layout.`
+- `This model's bone list cannot be extended: {exc}`
 
 [`cdmw/services/mesh_replacement_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_materials.py)
 
@@ -1379,6 +1381,7 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
 - `Imported joint {name or '<unnamed>'} has no unique match in the target PAC bone palette. Use the matching game armature and target item.`
+- `Imported joint {name} has no parent bone in the target PAC bone palette, so its weight has nowhere to move. Use the matching game armature and target item.`
 - `Imported rig has ambiguous matching joint names.`
 - `Imported rig hierarchy contains a cycle.`
 - `Imported skin has no non-zero influences in {part.name}.`

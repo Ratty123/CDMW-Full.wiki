@@ -173,7 +173,7 @@ Użyj Eksportuj…, aby zapisać GLB, FBX lub OBJ z plikami towarzyszącymi, a p
 
 ##### Którą opcję wag wybrać przy imporcie w Edytor siatki?
 
-**Zachowaj importowane wagi** wymaga pasującego rigu gry dla tego modelu. **Ogranicz do sześciu wpływów** ogranicza zgodne wagi do limitu gry. **Transfer z oryginału** kopiuje wagi z oryginalnej powierzchni; sprawdź wynik w **Szkielet i wagi**.
+**Zachowaj importowane wagi** wymaga pasującego rigu gry dla tego modelu. **Ogranicz do sześciu wpływów** ogranicza zgodne wagi do limitu gry. **Przenieś na kości nadrzędne** zachowuje wagi kości, których oryginalny model nie używa, przenosząc je na kość nadrzędną. **Transfer z oryginału** kopiuje wagi z oryginalnej powierzchni; sprawdź wynik w **Szkielet i wagi**.
 
 ### [Utwórz nowy przedmiot](#new_item_studio)
 
@@ -352,6 +352,19 @@ Jeśli podgląd pliku DDS wyświetla surowe bajty, otwórz Szczegóły i dołąc
 
 - Jeśli tekstury wskazane przez model są niedostępne, podgląd pokazuje jego geometrię z ostrzeżeniem o niedostępnych teksturach.
 - Domyślne tekstury innego materiału nie są używane.
+
+#### Sekwencje kalkomanii powiązanych ze szkieletem
+
+- Kliknij PASEQ prawym przyciskiem myszy w przeglądarce archiwów i wybierz **Edytuj** kalkomanię powiązaną ze szkieletem..., aby zmienić istniejące ścieżki tekstur i ustawienia, a następnie zapisać osobną kopię.
+- Wyświetlane są tylko zapisane ustawienia; nieobecne zachowują wartości domyślne gry.
+- Długość ścieżek tekstur może się zmieniać.
+- Zapis bez zmian zachowuje oryginalne bajty; zmodyfikowane kopie są ponownie otwierane i sprawdzane pod kątem niezamierzonych zmian.
+
+> [!WARNING]
+> Ten eksperymentalny edytor obsługuje sekwencje kalkomanii powiązanych ze szkieletem z metadanymi 3 i serializacją 13/14.
+
+> [!NOTE]
+> Nie dodaje zdarzeń ani ustawień, nie instaluje efektu i nie weryfikuje mieszania, przypinania ani usuwania w grze.
 
 #### Eksport GLB / FBX / OBJ
 
@@ -1112,8 +1125,9 @@ Następnie włącz mod w DMM i kliknij Mount.
 - [Zakończ edycję siatki](#mesh_editor-11)
 - [Zapisane szkice i zbudowane mody](#mesh_editor-12)
 - [Eksportuj plik siatki](#mesh_editor-13)
-- [Zbuduj mod](#mesh_editor-14)
-- [Skróty klawiszowe](#mesh_editor-15)
+- [Eksportuj PAC jako…](#mesh_editor-14)
+- [Zbuduj mod](#mesh_editor-15)
+- [Skróty klawiszowe](#mesh_editor-16)
 
 </details>
 
@@ -1139,6 +1153,7 @@ Następnie włącz mod w DMM i kliknij Mount.
 
 - **Dopasowanie** kadruje całą siatkę, a **Kadruj zaznaczenie** zaznaczenie.
 - **Bryła (z teksturą)** wymaga odnalezionych materiałów.
+- **Kolor bazowy** też ich wymaga i pokazuje teksturę koloru bazowego każdego materiału bez oświetlenia i odbić, dzięki czemu ciemne lub mocno odbijające modele są czytelniejsze.
 - Bryła + siatka, **Prześwietlenie**, **Normalne**, **Granice** i **Kości** udostępniają widoki do kontroli.
 
 - Bardzo duże modele z wieloma materiałami składają materiały tylko, dopóki mieszczą się w limicie tekstur 768 MiB.
@@ -1199,6 +1214,8 @@ Model ze szkieletem wyświetla wybór „Wagi” przed „**Zastosuj wymianę**�
 
 - **Zachowaj importowane wagi** używa własnych wag modelu. Jego szkielet musi być szkieletem tego modelu z gry: wybierz „Eksportuj szkielet GLB...” w „**Części**”, przypisz wagi swojego modelu do tego szkieletu w programie Blender i nie przesuwaj, nie obracaj ani nie skaluj kości.
 - **Ogranicz do sześciu wpływów** zachowuje sześć kości o największych wagach dla każdego wierzchołka i równoważy ich wagi. Wierzchołek w grze może mieć sześć kości.
+- **Przenieś na kości nadrzędne** zachowuje wagi modelu, ale przenosi wagę kości, której oryginalny model nie używa, na jej najbliższą kość nadrzędną, której używa. Te wierzchołki sztywno podążają wtedy za tą kością nadrzędną. Użyj tego dla modelu połączonego z dwóch części gry, na przykład dwóch fryzur.
+- **Dodaj kości do modelu (eksperymentalne)** zachowuje dokładnie wagi i dodaje kości gry używane przez model do listy kości tego modelu. Model z dodanymi kośćmi nie został jeszcze przetestowany w grze, więc przetestuj go przed udostępnieniem moda.
 - **Transfer z oryginału** zastępuje wagi modelu wagami oryginalnego modelu w najbliższym miejscu na powierzchni. Działa z dowolnym szkieletem lub bez niego.
 
 - Najedź na niedostępną opcję, aby poznać przyczynę, na przykład kość najbardziej oddaloną od szkieletu z gry.
@@ -1544,6 +1561,20 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 
 <a id="mesh_editor-14"></a>
 
+### Eksportuj PAC jako…
+
+- Po wybraniu **Zakończ edycję siatki** wybierz Eksportuj PAC jako…, aby zapisać tylko plik PAC pod nową nazwą lub ścieżką.
+- Pełna ścieżka docelowa jest zapamiętywana; istniejące eksporty są nadpisywane.
+- Nie powstaje folder moda ani raport.
+
+Jeśli edycja wymaga plików towarzyszących lub wielu siatek, użyj **Zbuduj mod**.
+
+> [!NOTE]
+> - Nie można nadpisać oryginalnego pliku źródłowego.
+> - Zmiana nazwy PAC nie zmienia odwołań w innych plikach gry.
+
+<a id="mesh_editor-15"></a>
+
 ### Zbuduj mod
 
 - **Zbuduj mod** zapisuje pakiety luźnych plików dla DMM (Definitive Mod Manager).
@@ -1573,7 +1604,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 
 - Wygląd podglądu i weryfikacja pakietu pozostają oddzielne od testów w grze.
 
-- **Eksportuj plik siatki** zapisuje osobny przebudowany zasób.
+- Eksportuj PAC jako… zapisuje tylko gotowy plik PAC pod wybraną ścieżką.
 - Nakładki archiwów są wyłączone, ponieważ są niezgodne z aktualizacją DLC.
 - Grupa archiwum DMM zapisuje siatkę jako grupę archiwów w folderze pakietu, który DMM udostępnia według ścieżki; w grze nic nie jest instalowane. Fryzury są zawsze tworzone w ten sposób, razem z wyborem u fryzjera.
 
@@ -1585,7 +1616,7 @@ Edytor siatki używa wybranego języka interfejsu.
 > [!NOTE]
 > Dostępność narzędzi nadal zależy od formatu źródłowego, wybranego LOD i ścieżki wyjściowej.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Skróty klawiszowe
 
@@ -2403,7 +2434,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=f4f05b8beb8bec0f8121dc6c384c4d9793f91e51aaf07424a530ea8d33612acc)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=586ec7940d0b2333c85aabccc0a35f95291eeef641122fba74964ddc71234e00)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3152,4 +3183,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

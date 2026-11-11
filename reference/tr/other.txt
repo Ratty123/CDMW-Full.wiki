@@ -586,6 +586,12 @@ Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullan�
 
 - `Unsupported recolor preview source package: {source_package}`
 
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `Named-object tables are not supported for decal editing.`
+- `The sequence has an unsupported trailing container.`
+- `Unsupported sequence object directory.`
+
 [`cdmw/core/storeinfo_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/storeinfo_table.py)
 
 - `unsupported StoreInfo layout {layout}`
@@ -898,6 +904,12 @@ Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya tür�
 [`cdmw/core/replace_assistant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/replace_assistant.py)
 
 - `[{index}/{total_items}] FAIL {source_path} -> could not read original DDS: {exc}`
+
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `Sequence data was not completely decoded.`
+- `Texture references must be nonempty single-line UTF-8 paths of at most 4096 bytes.`
+- `Truncated sequence object directory.`
 
 [`cdmw/core/source_mix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/source_mix.py)
 
@@ -1425,6 +1437,18 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `Could not infer a package-prefixed loose DDS path from the selected original. Choose a file inside Original DDS root or with a path like 0009/character/texture/...`
 - `Edited file preview from: {resolved_source} This file type cannot be previewed as an image.`
 - `NCNN upscaling was requested, but no model name is selected.`
+
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `Cannot edit this sequence: {exc}`
+- `Color must contain eight hexadecimal digits: #RRGGBBAA.`
+- `Expected an integer.`
+- `Expected true or false.`
+- `Invalid sequence string count.`
+- `Invalid sequence type count.`
+- `Invalid value for {field.name}: {exc}`
+- `The selected file is not a supported sequence.`
+- `Values must be finite numbers.`
 
 [`cdmw/core/source_mix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/source_mix.py)
 
@@ -2283,6 +2307,13 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 - `package module range is out of bounds`
 - `package name index {name_index} is out of range`
 
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `Sequence collection exceeds its limit.`
+- `Sequence collection lookup exceeds its limit.`
+- `Sequence size is outside the supported range.`
+- `Value is outside the float32 range.`
+
 [`cdmw/core/source_mix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/source_mix.py)
 
 - `Loose source scan exceeded the {candidate_limit}-candidate safety limit.`
@@ -2674,6 +2705,11 @@ Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip a
 
 - `Output already exists and is not empty: {final_root}`
 
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `Invalid or duplicate shared-string identifier.`
+- `Sequence edits overlap.`
+
 [`cdmw/domain/pac_xml_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/pac_xml_editor.py)
 
 - `PAC XML edits overlap and cannot be applied safely.`
@@ -2957,6 +2993,12 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 
 - `{setting.label} is not numeric: {setting.value}`
 
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `An edited setting is absent or not editable in the original sequence.`
+- `No editable skinned decal settings were found in this sequence.`
+- `The saved sequence did not retain the requested settings.`
+
 [`cdmw/core/static_table_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/static_table_records.py)
 
 - `{kind} has no closed record schema.`
@@ -2991,6 +3033,10 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
 - `This DMM configuration format is not supported.`
+
+[`cdmw/services/skinned_decal_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/skinned_decal_service.py)
+
+- `A decal setting cannot be edited twice in one save.`
 
 <a id="errors-other-write"></a>
 
@@ -3554,6 +3600,13 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Replace package not written because {unresolved_items} item(s) were unresolved and {failed_items} item(s) failed.`
 - `[{index}/{total_items}] FAIL {source_path} -> original DDS could not be resolved`
 - `[{index}/{total_items}] FAIL {source_path} -> {exc}`
+
+[`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
+
+- `An unrelated sequence property changed during saving.`
+- `Only metadata 3, serialization 13/14 PASEQ decals are supported.`
+- `Unknown shared string {key} at {at}.`
+- `Use a relative game texture path ending in .dds, with forward slashes.`
 
 [`cdmw/core/source_mix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/source_mix.py)
 
@@ -4217,6 +4270,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Item Icon service is not configured.`
 - `Model Library service is not configured.`
 - `Package service is not configured.`
+
+[`cdmw/services/skinned_decal_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/skinned_decal_service.py)
+
+- `Choose a PASEQ sequence containing skinned decals.`
+- `Save the decal sequence as a .paseq file.`
 
 [`cdmw/services/temp_data_cleanup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/temp_data_cleanup.py)
 

@@ -173,7 +173,7 @@ Usa Exportar… para guardar GLB, FBX u OBJ con sus archivos complementarios, y 
 
 ##### ¿Qué opción de pesos debo elegir al importar en Editor de mallas?
 
-**Conservar pesos importados** requiere el rig del juego correspondiente al modelo. **Reducir a seis influencias** reduce los pesos compatibles al límite del juego. **Transferencia desde el original** copia los pesos de la superficie original; revisa el resultado en **Esqueleto y pesos**.
+**Conservar pesos importados** requiere el rig del juego correspondiente al modelo. **Reducir a seis influencias** reduce los pesos compatibles al límite del juego. **Mover a huesos padre** conserva los pesos de huesos que el modelo original no usa moviéndolos a un hueso padre. **Transferencia desde el original** copia los pesos de la superficie original; revisa el resultado en **Esqueleto y pesos**.
 
 ### [Crear objeto nuevo](#new_item_studio)
 
@@ -352,6 +352,19 @@ Si la vista previa de un DDS muestra bytes sin procesar, abre Detalles e incluye
 
 - Si las texturas referenciadas por un modelo no están disponibles, la vista previa muestra su geometría con el aviso Texturas no disponibles.
 - No se reutilizan las texturas predeterminadas de otro material.
+
+#### Secuencias de decals vinculados al esqueleto
+
+- Haz clic derecho en un PASEQ del explorador de archivos y elige **Editar** decal vinculado al esqueleto... para cambiar las rutas de texturas y los ajustes existentes, y guardar una copia suelta.
+- Solo se muestran los ajustes almacenados; los ausentes conservan los valores predeterminados del juego.
+- Las rutas de texturas pueden cambiar de longitud.
+- Guardar sin cambios conserva los bytes originales; las copias editadas se vuelven a abrir y se comprueba que no haya cambios ajenos a la edición.
+
+> [!WARNING]
+> Este editor experimental admite secuencias de decals vinculados al esqueleto con metadatos 3 y serialización 13/14.
+
+> [!NOTE]
+> No añade eventos ni ajustes, no instala el efecto ni verifica su mezcla, vinculación o eliminación en el juego.
 
 #### Exportación GLB / FBX / OBJ
 
@@ -1128,8 +1141,9 @@ Después activa el mod en DMM y haz clic en Mount.
 - [Finalizar edición de malla](#mesh_editor-11)
 - [Borradores guardados y mods construidos](#mesh_editor-12)
 - [Exportar archivo de malla](#mesh_editor-13)
-- [Construir mod](#mesh_editor-14)
-- [Atajos de teclado](#mesh_editor-15)
+- [Exportar PAC como…](#mesh_editor-14)
+- [Construir mod](#mesh_editor-15)
+- [Atajos de teclado](#mesh_editor-16)
 
 </details>
 
@@ -1155,6 +1169,7 @@ Después activa el mod en DMM y haz clic en Mount.
 
 - **Ajuste** encuadra toda la malla; **Encuadrar selección** encuadra la selección.
 - **Sólido (texturizado)** requiere materiales resueltos.
+- **Color base** también los requiere y muestra la textura de color base de cada material sin iluminación ni reflejos, de modo que los modelos oscuros o muy reflectantes se distinguen mejor.
 - Sólido + alambre, **Rayos X**, **Normales**, **Límites** y Huesos ofrecen vistas de inspección.
 
 - Los modelos muy grandes con muchos materiales componen sus materiales solo mientras quepan en el límite de texturas de 768 MiB.
@@ -1215,6 +1230,8 @@ Un modelo con esqueleto muestra una opción de «Pesos» antes de «**Aplicar Re
 
 - **Conservar pesos importados** usa los pesos propios del modelo. Su esqueleto debe ser el esqueleto del juego de este modelo: elige «Exportar esqueleto como GLB...» en «**Partes**», asigna los pesos de tu modelo a ese esqueleto en Blender y no muevas, gires ni cambies la escala de los huesos.
 - **Reducir a seis influencias** conserva los seis huesos con mayor peso de cada vértice y reequilibra sus pesos. Un vértice del juego admite seis.
+- **Mover a huesos padre** conserva los pesos del modelo, pero mueve el peso de un hueso que el modelo original no usa a su hueso padre más cercano que sí usa. Esos vértices siguen entonces rígidamente a ese hueso padre. Úsalo para un modelo combinado a partir de dos partes del juego, como dos peinados.
+- **Añadir huesos al modelo (experimental)** conserva exactamente los pesos y añade los huesos del juego que usa el modelo a la lista de huesos de este modelo. Un modelo con huesos añadidos aún no se ha probado en el juego, así que pruébalo antes de compartir el mod.
 - **Transferencia desde el original** reemplaza los pesos del modelo por los del modelo original en la superficie más cercana. Funciona con cualquier esqueleto o sin él.
 
 - Pasa el cursor sobre una opción no disponible para ver el motivo, por ejemplo, el hueso más alejado del esqueleto del juego.
@@ -1578,6 +1595,20 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 <a id="mesh_editor-14"></a>
 
+### Exportar PAC como…
+
+- Tras **Finalizar edición de malla**, elige Exportar PAC como… para guardar solo el PAC con un nombre o una ruta nuevos.
+- Se recuerda el destino completo; las exportaciones existentes se sobrescriben.
+- No se crea ninguna carpeta de mod ni informe.
+
+Si la edición necesita archivos complementarios o varias mallas, usa **Construir mod**.
+
+> [!NOTE]
+> - No se puede sobrescribir el archivo de origen.
+> - Cambiar el nombre del PAC no modifica las referencias de otros archivos del juego.
+
+<a id="mesh_editor-15"></a>
+
 ### Construir mod
 
 - **Construir mod** escribe paquetes de archivos sueltos para DMM (Definitive Mod Manager).
@@ -1610,7 +1641,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 - La apariencia de la vista previa y la validación del paquete son independientes de las pruebas en el juego.
 
-- **Exportar archivo de malla** escribe un recurso reconstruido por separado.
+- Exportar PAC como… escribe solo el PAC terminado en la ruta elegida.
 - Las superposiciones de archivos están desactivadas porque no son compatibles con la actualización del DLC.
 - Grupo de archivo DMM escribe la malla como un grupo de archivos en una carpeta de paquete que DMM sirve por ruta; no se instala nada en el juego. Los peinados siempre se generan así, junto con su opción de barbería.
 
@@ -1622,7 +1653,7 @@ El Editor de mallas sigue el idioma seleccionado para la interfaz.
 > [!NOTE]
 > Las herramientas disponibles siguen dependiendo del formato de origen, el LOD seleccionado y la ruta de salida.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Atajos de teclado
 
@@ -2442,7 +2473,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=c7fbf381674a78ea7bf6877b06884fa22d3135299c168a40ff8935267d277d36)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=531abc626b5c2de823d41e8ca2e89675df6637a505b2da657c5d8a47340223bf)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3191,4 +3222,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

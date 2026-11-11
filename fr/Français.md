@@ -173,7 +173,7 @@ Utilisez Exporter… pour enregistrer un GLB, FBX ou OBJ avec ses fichiers compa
 
 ##### Quelle option de poids choisir à l'importation dans Éditeur de maillage ?
 
-**Conserver les poids importés** exige le rig du jeu correspondant au modèle. **Réduire à six influences** réduit les poids compatibles à la limite du jeu. **Transfert depuis l'original** copie les poids de la surface d'origine ; vérifiez le résultat dans **Armature et poids**.
+**Conserver les poids importés** exige le rig du jeu correspondant au modèle. **Réduire à six influences** réduit les poids compatibles à la limite du jeu. **Déplacer vers les os parents** conserve les poids des os que le modèle d’origine n’utilise pas en les déplaçant vers un os parent. **Transfert depuis l'original** copie les poids de la surface d'origine ; vérifiez le résultat dans **Armature et poids**.
 
 ### [Créer un nouvel objet](#new_item_studio)
 
@@ -352,6 +352,19 @@ Si l’aperçu d’un DDS affiche des octets bruts, ouvrez Détails et joignez �
 
 - Si les textures référencées par un modèle sont introuvables, l’aperçu affiche sa géométrie avec l’avertissement Textures indisponibles.
 - Les textures par défaut d’un autre matériau ne sont pas réutilisées.
+
+#### Séquences de décalques liés au squelette
+
+- Dans le navigateur d’archives, faites un clic droit sur un PASEQ et choisissez **Modifier** le décalque lié au squelette... pour modifier les chemins des textures et les paramètres existants, puis enregistrer une copie indépendante.
+- Seuls les paramètres enregistrés sont affichés ; les paramètres absents conservent les valeurs par défaut du jeu.
+- La longueur des chemins peut changer.
+- Un enregistrement sans modification conserve les octets d’origine ; les fichiers modifiés sont rouverts et contrôlés pour détecter toute modification non demandée.
+
+> [!WARNING]
+> Cet éditeur expérimental prend en charge les séquences de décalques liés au squelette avec les métadonnées 3 et la sérialisation 13/14.
+
+> [!NOTE]
+> Il n’ajoute ni événements ni paramètres, n’installe pas l’effet et ne vérifie pas son mélange, son attachement ou son retrait en jeu.
 
 #### Export GLB / FBX / OBJ
 
@@ -1128,8 +1141,9 @@ Activez ensuite le mod dans DMM et cliquez sur Mount.
 - [Terminer l'édition du maillage](#mesh_editor-11)
 - [Brouillons enregistrés et mods créés](#mesh_editor-12)
 - [Exporter le fichier de maillage](#mesh_editor-13)
-- [Créer un mod](#mesh_editor-14)
-- [Raccourcis clavier](#mesh_editor-15)
+- [Exporter le PAC sous…](#mesh_editor-14)
+- [Créer un mod](#mesh_editor-15)
+- [Raccourcis clavier](#mesh_editor-16)
 
 </details>
 
@@ -1155,6 +1169,7 @@ Activez ensuite le mod dans DMM et cliquez sur Mount.
 
 - **Fit** cadre tout le maillage ; **Frame Selected** cadre la sélection.
 - **Solid (Textured)** nécessite des matériaux résolus.
+- **Base Color** en a besoin aussi et affiche la texture de couleur de base de chaque matériau sans éclairage ni reflets, ce qui rend les modèles sombres ou très réfléchissants plus lisibles.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** et **Os** proposent des vues d’inspection.
 
 - Les modèles très volumineux comportant de nombreux matériaux ne composent leurs matériaux que tant qu’ils tiennent dans la limite de textures de 768 MiB.
@@ -1215,6 +1230,8 @@ Un modèle avec armature affiche un choix de « Poids » avant « **Appliquer le
 
 - **Conserver les poids importés** utilise les poids propres au modèle. Son armature doit être le squelette du jeu de ce modèle : choisissez « Exporter l’armature en GLB... » dans « **Pièces** », pondérez votre modèle sur cette armature dans Blender, sans déplacer, faire pivoter ni redimensionner les os.
 - **Réduire à six influences** conserve les six os ayant les poids les plus élevés pour chaque sommet et rééquilibre ces poids. Un sommet du jeu peut en avoir six.
+- **Déplacer vers les os parents** conserve les poids du modèle, mais déplace le poids d’un os que le modèle d’origine n’utilise pas vers son os parent le plus proche qu’il utilise. Ces sommets suivent alors rigidement cet os parent. Utilisez-le pour un modèle fusionné à partir de deux pièces du jeu, comme deux coiffures.
+- **Ajouter des os au modèle (expérimental)** conserve exactement les poids et ajoute les os du jeu utilisés par le modèle à la liste d’os de ce modèle. Un modèle avec des os ajoutés n’a pas encore été testé en jeu ; testez-le donc avant de partager le mod.
 - **Transfert depuis l'original** remplace les poids du modèle par ceux du modèle d’origine à la surface la plus proche. Cela fonctionne avec n’importe quelle armature, ou sans armature.
 
 - Survolez un choix indisponible pour en connaître la raison, par exemple l’os le plus éloigné du squelette du jeu.
@@ -1578,6 +1595,20 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 
 <a id="mesh_editor-14"></a>
 
+### Exporter le PAC sous…
+
+- Après **Terminer l'édition du maillage**, choisissez Exporter le PAC sous… pour enregistrer uniquement le PAC sous un nouveau nom ou chemin.
+- La destination complète est mémorisée ; les exports existants sont écrasés.
+- Aucun dossier de mod ni rapport n'est créé.
+
+Si la modification nécessite des fichiers associés ou plusieurs maillages, utilisez **Créer un mod**.
+
+> [!NOTE]
+> - La source d'origine ne peut pas être écrasée.
+> - Renommer le PAC ne modifie pas les références dans les autres fichiers du jeu.
+
+<a id="mesh_editor-15"></a>
+
 ### Créer un mod
 
 - Construire un module écrit des paquets de fichiers libres pour DMM (Definitive Mod Manager).
@@ -1610,7 +1641,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 
 - L'apparence de l'aperçu et la validation du paquet restent distinctes des essais en jeu.
 
-- **Exporter le fichier de maillage** écrit une ressource reconstruite séparément.
+- Exporter le PAC sous… écrit uniquement le PAC terminé à l'emplacement choisi.
 - Les superpositions d’archives sont désactivées, car elles sont incompatibles avec la mise à jour du DLC.
 - Groupe d'archives DMM écrit le maillage sous forme de groupe d'archives dans un dossier de paquet que DMM sert par chemin ; rien n'est installé dans le jeu. Les coiffures sont toujours construites ainsi, avec leur choix chez le barbier.
 
@@ -1622,7 +1653,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 > [!NOTE]
 > La disponibilité des outils dépend toujours du format source, du LOD sélectionné et de la méthode de sortie.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Raccourcis clavier
 
@@ -2441,7 +2472,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=103cc833393b3a50b56cb8863871cf09bbc7701872c4b8aa17eaac6c69ef35ff)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=5a9479754b195e27f1e511569d64df7871fd8bedae5923bf8818a6e7adbec8c4)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3190,4 +3221,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

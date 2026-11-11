@@ -173,7 +173,7 @@ Speichere mit Exportieren… eine GLB-, FBX- oder OBJ-Datei samt Begleitdateien 
 
 ##### Welche Gewichtsoption soll ich beim Import in Mesh-Editor wählen?
 
-**Importierte Gewichte beibehalten** benötigt das passende Spiel-Rig des Modells. **Auf sechs Einflüsse reduzieren** begrenzt kompatible Gewichte auf das Spiellimit. **Übertragung vom Original** kopiert Gewichte von der Originaloberfläche; prüfe das Ergebnis unter **Rig und Gewichte**.
+**Importierte Gewichte beibehalten** benötigt das passende Spiel-Rig des Modells. **Auf sechs Einflüsse reduzieren** begrenzt kompatible Gewichte auf das Spiellimit. **Auf Elternknochen verschieben** behält Gewichte auf Knochen, die das Originalmodell nicht verwendet, indem es sie auf einen Elternknochen verschiebt. **Übertragung vom Original** kopiert Gewichte von der Originaloberfläche; prüfen Sie das Ergebnis unter **Rig und Gewichte**.
 
 ### [Neuen Gegenstand erstellen](#new_item_studio)
 
@@ -353,6 +353,19 @@ Wenn eine DDS-Vorschau Rohbytes anzeigt, öffnen Sie Einzelheiten und geben Sie 
 
 - Wenn die referenzierten Texturen eines Modells nicht verfügbar sind, zeigt die Vorschau dessen Geometrie mit der Warnung Texturen nicht verfügbar.
 - Standardtexturen eines anderen Materials werden nicht übernommen.
+
+#### Skinned-Decal-Sequenzen
+
+- Klicke im Archivbrowser mit der rechten Maustaste auf eine PASEQ und wähle Skinned-Decal bearbeiten..., um vorhandene Texturpfade und Decal-Einstellungen zu ändern und eine lose Kopie zu speichern.
+- Nur gespeicherte Einstellungen werden angezeigt; fehlende behalten ihre Spielvorgaben.
+- Texturpfade dürfen ihre Länge ändern.
+- Unverändertes Speichern erhält die Originalbytes; bearbeitete Dateien werden erneut geöffnet und auf unbeabsichtigte Änderungen geprüft.
+
+> [!WARNING]
+> Dieser experimentelle Editor unterstützt Skinned-Decal-Sequenzen mit Metadatenversion 3 und Serialisierung 13/14.
+
+> [!NOTE]
+> Er fügt keine Ereignisse oder Einstellungen hinzu, installiert den Effekt nicht und prüft weder Überblendung noch Anbindung oder Entfernung im Spiel.
 
 #### GLB-/FBX-/OBJ-Export
 
@@ -1114,8 +1127,9 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 - [Mesh-Bearbeitung abschließen](#mesh_editor-11)
 - [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-12)
 - [Mesh-Datei exportieren](#mesh_editor-13)
-- [Mod erstellen](#mesh_editor-14)
-- [Tastenkürzel](#mesh_editor-15)
+- [PAC exportieren als…](#mesh_editor-14)
+- [Mod erstellen](#mesh_editor-15)
+- [Tastenkürzel](#mesh_editor-16)
 
 </details>
 
@@ -1141,6 +1155,7 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 
 - **Fit** zeigt das ganze Mesh, **Frame Selected** die Auswahl.
 - **Solid (Textured)** benötigt aufgelöste Materialien.
+- **Base Color** benötigt sie ebenfalls und zeigt die Basisfarbtextur jedes Materials ohne Beleuchtung und Spiegelungen, sodass dunkle oder stark spiegelnde Modelle leichter zu erkennen sind.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** und **Knochen** bieten Ansichten zur Prüfung.
 
 - Sehr große Modelle mit vielen Materialien setzen ihre Materialien nur zusammen, solange sie in das Texturlimit von 768 MiB passen.
@@ -1201,6 +1216,8 @@ Bei einem Modell mit Rig erscheint vor „**Ersatz anwenden**“ eine Auswahl un
 
 - **Importierte Gewichte beibehalten** verwendet die eigenen Gewichte des Modells. Sein Rig muss das Spielskelett dieses Modells sein: Wählen Sie unter „**Teile**“ die Option „Rig als GLB exportieren...“, gewichten Sie Ihr Modell in Blender für dieses Rig und verschieben, drehen oder skalieren Sie die Knochen nicht.
 - **Auf sechs Einflüsse reduzieren** behält die sechs stärksten Knochen pro Vertex bei und gleicht ihre Gewichte neu aus. Ein Spielvertex speichert sechs.
+- **Auf Elternknochen verschieben** behält die Gewichte des Modells bei, verschiebt aber Gewicht auf einem Knochen, den das Originalmodell nicht verwendet, auf dessen nächsten Elternknochen, den es verwendet. Diese Vertices folgen dann starr diesem Elternknochen. Verwenden Sie dies für ein Modell, das aus zwei Spielteilen zusammengefügt wurde, etwa aus zwei Frisuren.
+- **Knochen zum Modell hinzufügen (experimentell)** behält die Gewichte exakt bei und fügt die vom Modell verwendeten Spielknochen der Knochenliste dieses Modells hinzu. Ein Modell mit hinzugefügten Knochen wurde noch nicht im Spiel getestet; testen Sie es daher, bevor Sie den Mod teilen.
 - **Übertragung vom Original** ersetzt die Gewichte des Modells durch die Gewichte des Originalmodells an der nächstgelegenen Oberfläche. Dies funktioniert mit jedem Rig und auch ohne Rig.
 
 - Bewegen Sie den Mauszeiger über eine nicht verfügbare Option, um den Grund zu erfahren, etwa welcher Knochen am weitesten vom Spielskelett entfernt ist.
@@ -1545,6 +1562,20 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 <a id="mesh_editor-14"></a>
 
+### PAC exportieren als…
+
+- Wählen Sie nach **Mesh-Bearbeitung abschließen** die Option PAC exportieren als…, um nur die PAC unter einem neuen Namen oder Pfad zu speichern.
+- Das vollständige Ziel wird gespeichert; vorhandene Exporte werden überschrieben.
+- Es wird kein Mod-Ordner oder Bericht erstellt.
+
+Wenn die Bearbeitung Begleitdateien oder mehrere Meshes benötigt, verwenden Sie **Mod erstellen**.
+
+> [!NOTE]
+> - Die Originalquelle kann nicht überschrieben werden.
+> - Das Umbenennen der PAC ändert keine Verweise in anderen Spieldateien.
+
+<a id="mesh_editor-15"></a>
+
 ### Mod erstellen
 
 - Build-Mod schreibt Pakete mit losen Dateien für DMM (Definitive Mod Manager).
@@ -1578,7 +1609,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 - Vorschau und Paketprüfung bleiben von Tests im Spiel getrennt.
 
-- **Mesh-Datei exportieren** schreibt eine separate neu erstellte Ressource.
+- PAC exportieren als… schreibt nur die fertige PAC in den gewählten Pfad.
 - Archiv-Overlays sind deaktiviert, da sie mit dem DLC-Update nicht kompatibel sind.
 - DMM-Archivgruppe schreibt das Mesh als Archivgruppe in einen Paketordner, den DMM über den Pfad bereitstellt; im Spiel wird nichts installiert. Frisuren werden immer so erstellt, zusammen mit ihrer Friseurauswahl.
 
@@ -1590,7 +1621,7 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 > [!NOTE]
 > Die verfügbaren Werkzeuge hängen weiterhin vom Quellformat, der gewählten LOD und dem Ausgabeweg ab.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Tastenkürzel
 
@@ -2409,7 +2440,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=37f1790d448e23c9f10e507af65e8cae0847d2cba7a709c3b9f180809deb483b)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=f4102632b6a8122ce59b88561001a6aac6f16e66a7c53585c66e88a3400cfd3d)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3158,4 +3189,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

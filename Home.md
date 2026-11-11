@@ -173,7 +173,7 @@ Use Export… to save GLB, FBX or OBJ with its companion files, then Open Packag
 
 ##### Which Mesh Editor import weight option should I choose?
 
-**Keep Imported Weights** needs the model's matching game rig. **Reduce to Six Influences** trims compatible weights to the game's limit. **Transfer from Original** copies weights from the original surface; check the result in **Rig & Weights**.
+**Keep Imported Weights** needs the model's matching game rig. **Reduce to Six Influences** trims compatible weights to the game's limit. **Move to Parent Bones** keeps weights on bones the original model does not use by moving them to a parent bone. **Transfer from Original** copies weights from the original surface; check the result in **Rig & Weights**.
 
 ### [Create New Item](#new_item_studio)
 
@@ -352,6 +352,19 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 
 - If a model's referenced textures are unavailable, Preview shows its geometry with a Textures unavailable warning.
 - Texture defaults from another material are not reused.
+
+#### Skinned decal sequences
+
+- Right-click a PASEQ in Archive Browser and choose **Edit** Skinned Decal... to change existing texture paths and decal settings, then save a loose copy.
+- Only stored settings are shown; missing settings keep their game defaults.
+- Texture paths may change length.
+- Unchanged saves preserve the original bytes; edited saves are reopened and checked for unrelated changes.
+
+> [!WARNING]
+> This experimental editor supports metadata 3 and serialization 13/14 sequences with skinned decals.
+
+> [!NOTE]
+> It does not add events or settings, install the effect, or verify in-game blending, attachment or removal.
 
 #### GLB / FBX / OBJ export
 
@@ -1132,8 +1145,9 @@ Then enable the mod in DMM and click Mount.
 - [Finish Edit Mesh](#mesh_editor-11)
 - [Saved drafts and built mods](#mesh_editor-12)
 - [Export Mesh File](#mesh_editor-13)
-- [Build Mod](#mesh_editor-14)
-- [Keyboard shortcuts](#mesh_editor-15)
+- [Export PAC As…](#mesh_editor-14)
+- [Build Mod](#mesh_editor-15)
+- [Keyboard shortcuts](#mesh_editor-16)
 
 </details>
 
@@ -1159,6 +1173,7 @@ Then enable the mod in DMM and click Mount.
 
 - **Fit** frames the whole mesh; **Frame Selected** frames the selection.
 - **Solid (Textured)** needs resolved materials.
+- **Base Color** needs them too and shows each material's base color texture without lighting or reflections, so dark or very reflective models are easier to read.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds**, and **Bones** provide inspection views.
 
 - Very large models with many materials compose their materials only while they fit the 768 MiB texture limit.
@@ -1219,6 +1234,8 @@ A rigged model shows a Weights choice before **Apply Replacement**:
 
 - **Keep Imported Weights** uses the model's own weights. Its rig must be this model's game skeleton: choose **Export Rig GLB...** in **Parts**, weight your model to that rig in Blender, and do not move, rotate or rescale the bones.
 - **Reduce to Six Influences** keeps each vertex's six strongest bones and rebalances them. A game vertex holds six.
+- **Move to Parent Bones** keeps the model's weights, but moves weight on a bone the original model does not use to its nearest parent bone that it does. Those vertices then follow that parent rigidly. Use it for a model merged from two game parts, such as two hairstyles.
+- **Add Bones to Model (Experimental)** keeps the weights exactly and adds the game bones the model uses to this model's bone list. A model with added bones has not been tested in game yet, so test it before sharing the mod.
 - **Transfer from Original** replaces the model's weights with the original model's weights at the nearest surface. It works with any rig, or none.
 
 - Hover an unavailable choice to see why, for example the bone that is furthest from the game skeleton.
@@ -1582,6 +1599,20 @@ Incompatible shapes may still need manual mesh edits.
 
 <a id="mesh_editor-14"></a>
 
+### Export PAC As…
+
+- After **Finish Edit Mesh**, choose Export PAC As… to save just the PAC under a new name or path.
+- The full destination is remembered; existing exports are overwritten.
+- No mod folder or report is created.
+
+If the edit needs companion files or multiple meshes, use **Build Mod**.
+
+> [!NOTE]
+> - The original source cannot be overwritten.
+> - Renaming the PAC does not change references in other game files.
+
+<a id="mesh_editor-15"></a>
+
 ### Build Mod
 
 - **Build Mod** writes loose packages for DMM (Definitive Mod Manager).
@@ -1614,7 +1645,7 @@ Incompatible shapes may still need manual mesh edits.
 
 - Preview appearance and package validation remain separate from in-game testing.
 
-- **Export Mesh File** writes a separate rebuilt asset.
+- Export PAC As… writes only the finished PAC to the chosen path.
 - Archive overlays are disabled because they are incompatible with the DLC update.
 - DMM Archive Group writes the mesh as an archive group in a package folder that DMM serves by path; nothing is installed into the game. Hairstyles are always built this way, with their barber choice.
 
@@ -1626,7 +1657,7 @@ Mesh Editor follows the selected interface language.
 > [!NOTE]
 > Tool availability still depends on the source format, selected LOD and output route.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Keyboard shortcuts
 
@@ -2445,7 +2476,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=a6914e770aebccea53cc0a5aa3448d1b09d85f94c8e11c561c20425dd0237f22)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=968f8c28e6efe7f921530da0b45b93aec5f2c2de504d0a818ae20b078a35c4c9)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3194,4 +3225,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

@@ -173,7 +173,7 @@ Use Exportar… para salvar GLB, FBX ou OBJ com seus arquivos complementares, de
 
 ##### Qual opção de pesos devo escolher ao importar em Editor de malha?
 
-**Manter pesos importados** exige o rig do jogo correspondente ao modelo. **Reduzir para seis influências** reduz os pesos compatíveis ao limite do jogo. **Transferência do Original** copia os pesos da superfície original; confira o resultado em **Rig e pesos**.
+**Manter pesos importados** exige o rig do jogo correspondente ao modelo. **Reduzir para seis influências** reduz os pesos compatíveis ao limite do jogo. **Mover para ossos pai** mantém os pesos de ossos que o modelo original não usa, movendo-os para um osso pai. **Transferência do Original** copia os pesos da superfície original; confira o resultado em **Rig e pesos**.
 
 ### [Criar novo item](#new_item_studio)
 
@@ -352,6 +352,19 @@ Se a prévia de um DDS mostrar bytes brutos, abra Detalhes e inclua no relato o 
 
 - Se as texturas referenciadas por um modelo estiverem indisponíveis, a prévia mostra sua geometria com o aviso Texturas indisponíveis.
 - As texturas padrão de outro material não são reutilizadas.
+
+#### Sequências de decals vinculados ao esqueleto
+
+- Clique com o botão direito em um PASEQ no navegador de arquivos e escolha **Editar** decal vinculado ao esqueleto... para alterar os caminhos das texturas e as configurações existentes e salvar uma cópia avulsa.
+- Só são exibidas as configurações armazenadas; as ausentes mantêm os padrões do jogo.
+- Os caminhos das texturas podem mudar de tamanho.
+- Salvar sem alterações preserva os bytes originais; as cópias editadas são reabertas e verificadas quanto a alterações não solicitadas.
+
+> [!WARNING]
+> Este editor experimental aceita sequências de decals vinculados ao esqueleto com metadados 3 e serialização 13/14.
+
+> [!NOTE]
+> Ele não adiciona eventos ou configurações, não instala o efeito nem verifica mistura, vinculação ou remoção no jogo.
 
 #### Exportação GLB / FBX / OBJ
 
@@ -1127,8 +1140,9 @@ Depois ative o mod no DMM e clique em Mount.
 - [Concluir edição de malha](#mesh_editor-11)
 - [Rascunhos salvos e mods criados](#mesh_editor-12)
 - [Exportar arquivo de malha](#mesh_editor-13)
-- [Criar mod](#mesh_editor-14)
-- [Atalhos de teclado](#mesh_editor-15)
+- [Exportar PAC como…](#mesh_editor-14)
+- [Criar mod](#mesh_editor-15)
+- [Atalhos de teclado](#mesh_editor-16)
 
 </details>
 
@@ -1154,6 +1168,7 @@ Depois ative o mod no DMM e clique em Mount.
 
 - **Ajuste** enquadra toda a malha; **Enquadrar seleção** enquadra a seleção.
 - **Sólido (texturizado)** exige materiais resolvidos.
+- **Cor Base** também os exige e mostra a textura de cor base de cada material sem iluminação nem reflexos, o que facilita ver modelos escuros ou muito reflexivos.
 - Sólido + Aramado, **Raio X**, **Normais**, **Limites** e **Ossos** oferecem vistas de inspeção.
 
 - Modelos muito grandes com muitos materiais compõem seus materiais apenas enquanto couberem no limite de texturas de 768 MiB.
@@ -1214,6 +1229,8 @@ Um modelo com rig mostra uma opção de “Pesos” antes de “**Aplicar Substi
 
 - **Manter pesos importados** usa os pesos do próprio modelo. O rig deve ser o esqueleto do jogo deste modelo: escolha “Exportar rig como GLB...” em “**Partes**”, atribua os pesos do seu modelo a esse rig no Blender e não mova, gire nem redimensione os ossos.
 - **Reduzir para seis influências** mantém os seis ossos com maior peso de cada vértice e reequilibra os pesos. Um vértice do jogo aceita seis.
+- **Mover para ossos pai** mantém os pesos do modelo, mas move o peso de um osso que o modelo original não usa para o osso pai mais próximo que ele usa. Esses vértices passam a seguir esse osso pai rigidamente. Use para um modelo combinado a partir de duas partes do jogo, como dois penteados.
+- **Adicionar ossos ao modelo (experimental)** mantém exatamente os pesos e adiciona os ossos do jogo usados pelo modelo à lista de ossos deste modelo. Um modelo com ossos adicionados ainda não foi testado no jogo, então teste-o antes de compartilhar o mod.
 - **Transferência do Original** substitui os pesos do modelo pelos pesos do modelo original na superfície mais próxima. Funciona com qualquer rig ou sem rig.
 
 - Passe o cursor sobre uma opção indisponível para ver o motivo, por exemplo, o osso mais distante do esqueleto do jogo.
@@ -1577,6 +1594,20 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 <a id="mesh_editor-14"></a>
 
+### Exportar PAC como…
+
+- Após **Concluir edição de malha**, escolha Exportar PAC como… para salvar apenas o PAC com um novo nome ou caminho.
+- O destino completo é lembrado; as exportações existentes são sobrescritas.
+- Nenhuma pasta de mod ou relatório é criado.
+
+Se a edição precisar de arquivos complementares ou várias malhas, use **Criar mod**.
+
+> [!NOTE]
+> - O arquivo de origem não pode ser sobrescrito.
+> - Renomear o PAC não altera referências em outros arquivos do jogo.
+
+<a id="mesh_editor-15"></a>
+
 ### Criar mod
 
 - **Criar mod** grava pacotes de arquivos soltos para o DMM (Definitive Mod Manager).
@@ -1609,7 +1640,7 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 - A aparência da visualização e a validação do pacote continuam separadas dos testes no jogo.
 
-- **Exportar arquivo de malha** grava um recurso reconstruído separado.
+- Exportar PAC como… grava apenas o PAC finalizado no caminho escolhido.
 - As sobreposições de arquivos estão desativadas porque são incompatíveis com a atualização do DLC.
 - Grupo de arquivo DMM grava a malha como um grupo de arquivos em uma pasta de pacote que o DMM fornece pelo caminho; nada é instalado no jogo. Penteados são sempre criados assim, junto com a opção da barbearia.
 
@@ -1621,7 +1652,7 @@ Editor de malha segue o idioma selecionado para a interface.
 > [!NOTE]
 > A disponibilidade das ferramentas ainda depende do formato de origem, do LOD selecionado e da forma de saída.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Atalhos de teclado
 
@@ -2441,7 +2472,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=7ab1d4344eac8fd6f12bbb833a3b7ba02da2f67a820aac3a115789fd7505df19)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=93d33079af8d426ce59fe4bca4aedafe395be8ef6ec601cd91396fecba39a974)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -3190,4 +3221,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

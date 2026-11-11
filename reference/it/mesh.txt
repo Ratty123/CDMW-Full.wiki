@@ -3141,6 +3141,12 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 - `Edited mesh package imported and validated ({float(elapsed_ms)} ms): {'safe to rebuild' if ok else 'rebuild blocked'} ({blocker_count} blockers, {warning_count} warnings).`
 
+[`cdmw/ui/mesh_editor/tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
+
+- `A PAC alone cannot contain these texture or material changes. Use Build Mod to include their companion files.`
+- `Export PAC As requires a PAC mesh and a .pac destination.`
+- `This edit requires companion files. Use Build Mod to export the complete result.`
+
 [`cdmw/ui/mesh_editor/tab_rust_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_editor.py)
 
 - `Mesh Editor cannot reopen because the accepted session is closed.`
@@ -3196,11 +3202,14 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
+- `A PAC alone cannot contain these texture or material changes. Use Build Mod to include their companion files.`
 - `Export Mesh File cannot contain texture or material authoring changes`
+- `Export PAC As requires a PAC mesh and a .pac destination.`
 - `FBX sidecar is required for editable mesh package import.`
 - `Hairstyles require Build Mod → DMM Archive Group to add the complete barber choice.`
 - `Mesh-only outputs cannot contain texture or material authoring changes`
-- `This replacement requires companion files. Use Build Mod to export the complete result.`
+- `PAC export requires a validated mesh snapshot.`
+- `This edit requires companion files. Use Build Mod to export the complete result.`
 - `{entry.path} is already part of this mod; Layers underneath cannot change it as well.`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
@@ -3550,6 +3559,10 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 [`tools/audit_external_model_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_external_model_catalogue.py)
 
 - `Resume report must contain a JSON object: {path}`
+
+[`tools/refit_bulk_pilot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/refit_bulk_pilot.py)
+
+- `item {item_key} has no tribe/gender selectors to copy`
 
 [`tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs)
 
@@ -6101,7 +6114,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`cdmw/domain/mesh/skin_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/skin_policy.py)
 
-- `Choose imported weights, template transfer, or explicit reduction.`
+- `Choose imported weights, template transfer, explicit reduction, or moving weights to parent bones.`
 - `The supported skeletal influence capacities are four and six.`
 
 [`cdmw/domain/mesh/stroke_samples.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/stroke_samples.py)
@@ -6897,7 +6910,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`cdmw/services/mesh_skin_import_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skin_import_policy.py)
 
-- `Choose Keep Imported Weights, Reduce to Six Influences or Transfer from Original.`
+- `Choose Keep Imported Weights, Reduce to Six Influences, Move to Parent Bones, Add Bones to Model (Experimental) or Transfer from Original.`
 - `{part.name} has weights without their imported rig identity.`
 
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
@@ -7093,8 +7106,12 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`cdmw/ui/mesh_editor/tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
+- `Finish Edit Mesh or run Check mesh successfully before exporting the PAC.`
 - `Rebuild report failed.`
+- `The mesh changed while choosing the destination. Finish or check it again before exporting.`
+- `This edit needs multiple files. Use Build Mod to save the complete result.`
 - `Validation failed: {message}`
+- `Wait for the current Mesh Editor task to finish.`
 - `no rebuild report is available`
 
 [`cdmw/ui/mesh_editor/tab_rust_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_editor.py)
@@ -7240,6 +7257,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Mesh archive-group packages are supported only for the DMM manager profile`
 - `Replacement companion has no captured baseline: {file.path}`
 - `Replacement output target no longer matches the captured archive identity.`
+- `This edit needs multiple files. Use Build Mod to save the complete result.`
 - `{action} is legacy display-shape cleanup and is not available in active Mesh Editor`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
@@ -7478,6 +7496,13 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`tools/mesh_pipeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/mesh_pipeline.py)
 
 - `error`
+
+[`tools/refit_bulk_pilot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/refit_bulk_pilot.py)
+
+- `Build the native mesh core first, or set CDMW_MESH_CORE_BIN.`
+- `No archive entries under {game_root}: {errors[:1]}`
+- `{args.stage} needs --inventory`
+- `{variation} is not in the game archive.`
 
 [`tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs)
 

@@ -173,7 +173,7 @@ Dışa aktar… ile GLB, FBX veya OBJ dosyasını eşlik eden dosyalarıyla kayd
 
 ##### Mesh Düzenleyici içe aktarımında hangi ağırlık seçeneğini seçmeliyim?
 
-**İçe Aktarılan Ağırlıkları Koru**, modelin eşleşen oyun rigini gerektirir. **Altı Etkiye İndir**, uyumlu ağırlıkları oyunun sınırına indirir. **Orijinalden aktar**, ağırlıkları özgün yüzeyden kopyalar; sonucu **Rig ve Ağırlıklar** bölümünde kontrol edin.
+**İçe Aktarılan Ağırlıkları Koru**, modelin eşleşen oyun rigini gerektirir. **Altı Etkiye İndir**, uyumlu ağırlıkları oyunun sınırına indirir. **Üst Kemiklere Taşı**, orijinal modelin kullanmadığı kemiklerdeki ağırlıkları bir üst kemiğe taşıyarak korur. **Orijinalden aktar**, ağırlıkları özgün yüzeyden kopyalar; sonucu **Rig ve Ağırlıklar** bölümünde kontrol edin.
 
 ### [Yeni Öğe Oluştur](#new_item_studio)
 
@@ -352,6 +352,19 @@ DDS önizlemesinde ham baytlar görünüyorsa Ayrıntılar bölümünü açın v
 
 - Modelin başvurduğu dokular kullanılamıyorsa Önizleme, dokuların kullanılamadığına dair bir uyarıyla modelin geometrisini gösterir.
 - Başka bir malzemenin varsayılan dokuları kullanılmaz.
+
+#### İskelete bağlı çıkartma dizileri
+
+- Arşiv Tarayıcısı’nda bir PASEQ dosyasına sağ tıklayıp İskelete bağlı çıkartmayı düzenle... seçeneğini kullanarak mevcut doku yollarını ve ayarları değiştirin, ardından bağımsız bir kopya kaydedin.
+- Yalnızca kayıtlı ayarlar gösterilir; bulunmayan ayarlar oyunun varsayılanlarını korur.
+- Doku yollarının uzunluğu değişebilir.
+- Değişiklik yapılmadan kaydetmek özgün baytları korur; düzenlenen kopyalar yeniden açılarak istenmeyen değişiklikler denetlenir.
+
+> [!WARNING]
+> Bu deneysel düzenleyici, meta veri 3 ve serileştirme 13/14 kullanan iskelete bağlı çıkartma dizilerini destekler.
+
+> [!NOTE]
+> Olay veya ayar eklemez, efekti kurmaz; oyun içi karıştırma, bağlama veya kaldırmayı doğrulamaz.
 
 #### GLB / FBX / OBJ dışa aktarma
 
@@ -1122,8 +1135,9 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 - [Mesh Düzenlemeyi Bitir](#mesh_editor-11)
 - [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-12)
 - [Mesh dosyasını dışa aktar](#mesh_editor-13)
-- [Mod Oluştur](#mesh_editor-14)
-- [Klavye kısayolları](#mesh_editor-15)
+- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-14)
+- [Mod Oluştur](#mesh_editor-15)
+- [Klavye kısayolları](#mesh_editor-16)
 
 </details>
 
@@ -1149,6 +1163,7 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 
 - **Fit** tüm mesh’i, **Frame Selected** seçimi kadraja alır.
 - **Solid (Textured)** çözümlenmiş malzemeler gerektirir.
+- **Base Color** da bunları gerektirir ve her malzemenin temel renk dokusunu ışıklandırma ve yansıma olmadan gösterir; böylece koyu veya çok yansıtıcı modeller daha kolay okunur.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** ve **Bones** inceleme görünümleri sunar.
 
 - Çok sayıda malzemeye sahip çok büyük modeller, malzemelerini yalnızca 768 MiB doku sınırına sığdıkları sürece birleştirir.
@@ -1210,6 +1225,8 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 
 - **İçe Aktarılan Ağırlıkları Koru** modelin kendi ağırlıklarını kullanır. İskeleti, bu modelin oyun iskeleti olmalıdır: “**Parçalar**” içinde “Rig'i GLB Olarak Dışa Aktar...” seçeneğini seçin, Blender içinde modelinizin ağırlıklarını bu iskelete atayın ve kemikleri taşımayın, döndürmeyin veya yeniden ölçeklendirmeyin.
 - **Altı Etkiye İndir** her köşenin ağırlığı en yüksek altı kemiğini korur ve ağırlıklarını yeniden dengeler. Oyundaki bir köşe altı kemiği destekler.
+- **Üst Kemiklere Taşı** modelin ağırlıklarını korur, ancak orijinal modelin kullanmadığı bir kemikteki ağırlığı, orijinal modelin kullandığı en yakın üst kemiğe taşır. Bu köşeler daha sonra o üst kemiği sert biçimde izler. İki saç modeli gibi iki oyun parçasından birleştirilmiş bir model için kullanın.
+- **Modele Kemik Ekle (Deneysel)** ağırlıkları aynen korur ve modelin kullandığı oyun kemiklerini bu modelin kemik listesine ekler. Kemik eklenmiş bir model henüz oyunda test edilmedi; bu yüzden modu paylaşmadan önce test edin.
 - **Orijinalden aktar** modelin ağırlıklarını, en yakın yüzeydeki orijinal model ağırlıklarıyla değiştirir. Her türlü iskeletle veya iskelet olmadan çalışır.
 
 - Kullanılamayan bir seçeneğin üzerine gelerek nedenini, örneğin oyun iskeletinden en uzaktaki kemiği görebilirsiniz.
@@ -1570,6 +1587,20 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 <a id="mesh_editor-14"></a>
 
+### PAC'ı Farklı Dışa Aktar…
+
+- **Mesh Düzenlemeyi Bitir**'den sonra yalnızca PAC dosyasını yeni bir ad veya yolla kaydetmek için PAC'ı Farklı Dışa Aktar… seçeneğini kullanın.
+- Tam hedef yol hatırlanır; mevcut dışa aktarımlar üzerine yazılır.
+- Mod klasörü veya rapor oluşturulmaz.
+
+Düzenleme eşlik eden dosyalar veya birden çok mesh gerektiriyorsa **Mod Oluştur**'u kullanın.
+
+> [!NOTE]
+> - Özgün kaynak dosyanın üzerine yazılamaz.
+> - PAC'ı yeniden adlandırmak diğer oyun dosyalarındaki başvuruları değiştirmez.
+
+<a id="mesh_editor-15"></a>
+
 ### Mod Oluştur
 
 - **Mod Oluştur**, DMM (Definitive Mod Manager) için ayrı dosya paketleri yazar.
@@ -1602,7 +1633,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 - Önizleme görünümü ve paket doğrulaması oyun içi testlerden ayrı kalır.
 
-- Mesh Dosyasını Dışa Aktar, yeniden oluşturulan varlığı ayrı olarak yazar.
+- PAC'ı Farklı Dışa Aktar… yalnızca tamamlanan PAC dosyasını seçilen yola yazar.
 - Arşiv katmanları, DLC güncellemesiyle uyumsuz oldukları için devre dışı bırakılmıştır.
 - DMM arşiv grubu, ağı DMM'nin yola göre sunduğu bir paket klasörüne arşiv grubu olarak yazar; oyuna hiçbir şey yüklenmez. Saç modelleri her zaman bu şekilde, berber seçenekleriyle birlikte oluşturulur.
 
@@ -1614,7 +1645,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 > [!NOTE]
 > Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Klavye kısayolları
 
@@ -2433,7 +2464,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=0798ef8218ef91cddaf4e16022ee4697175c922cb0e87141006eca73973667c2)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=7955fe8aeb980654efcad97be153b42e9c82851c4411f08cb0e5458fd5c8c976)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3182,4 +3213,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`

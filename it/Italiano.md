@@ -173,7 +173,7 @@ Usa Esporta… per salvare GLB, FBX o OBJ con i file di accompagnamento, poi Apr
 
 ##### Quale opzione dei pesi devo scegliere importando in Editor di mesh?
 
-**Mantieni i pesi importati** richiede il rig di gioco corrispondente al modello. **Riduci a sei influenze** riduce i pesi compatibili al limite del gioco. **Trasferimento da originale** copia i pesi dalla superficie originale; controlla il risultato in **Rig & pesi**.
+**Mantieni i pesi importati** richiede il rig di gioco corrispondente al modello. **Riduci a sei influenze** riduce i pesi compatibili al limite del gioco. **Sposta sulle ossa genitore** mantiene i pesi delle ossa che il modello originale non usa spostandoli su un osso genitore. **Trasferimento da originale** copia i pesi dalla superficie originale; controlla il risultato in **Rig & pesi**.
 
 ### [Crea nuovo oggetto](#new_item_studio)
 
@@ -352,6 +352,19 @@ Se l’anteprima di un DDS mostra byte grezzi, apri Dettagli e includi nella seg
 
 - Se le texture a cui fa riferimento un modello non sono disponibili, l’anteprima ne mostra la geometria con l’avviso Texture non disponibili.
 - Le texture predefinite di un altro materiale non vengono riutilizzate.
+
+#### Sequenze di decal legate allo scheletro
+
+- Fai clic destro su un PASEQ nel browser degli archivi e scegli **Modifica** decal legata allo scheletro... per cambiare i percorsi delle texture e le impostazioni esistenti, quindi salvare una copia separata.
+- Sono mostrate solo le impostazioni memorizzate; quelle assenti mantengono i valori predefiniti del gioco.
+- La lunghezza dei percorsi delle texture può cambiare.
+- Un salvataggio senza modifiche conserva i byte originali; le copie modificate vengono riaperte e controllate per individuare cambiamenti non richiesti.
+
+> [!WARNING]
+> Questo editor sperimentale supporta sequenze di decal legate allo scheletro con metadati 3 e serializzazione 13/14.
+
+> [!NOTE]
+> Non aggiunge eventi o impostazioni, non installa l’effetto e non verifica fusione, collegamento o rimozione nel gioco.
 
 #### Esportazione GLB / FBX / OBJ
 
@@ -1127,8 +1140,9 @@ Poi attiva la mod in DMM e fai clic su Mount.
 - [Termina la modifica della mesh](#mesh_editor-11)
 - [Bozze salvate e mod costruite](#mesh_editor-12)
 - [Esporta file mesh](#mesh_editor-13)
-- [Costruisci mod](#mesh_editor-14)
-- [Scorciatoie da tastiera](#mesh_editor-15)
+- [Esporta PAC come…](#mesh_editor-14)
+- [Costruisci mod](#mesh_editor-15)
+- [Scorciatoie da tastiera](#mesh_editor-16)
 
 </details>
 
@@ -1154,6 +1168,7 @@ Poi attiva la mod in DMM e fai clic su Mount.
 
 - **Fit** inquadra tutta la mesh; **Frame Selected** inquadra la selezione.
 - **Solid (Textured)** richiede materiali risolti.
+- Anche **Base Color** li richiede e mostra la texture del colore base di ogni materiale senza illuminazione né riflessi, così i modelli scuri o molto riflettenti si leggono meglio.
 - **Solid + Wire**, **X-Ray**, **Normals**, **Bounds** e **Ossa** offrono viste di ispezione.
 
 - I modelli molto grandi con molti materiali compongono i materiali solo finché rientrano nel limite di texture di 768 MiB.
@@ -1214,6 +1229,8 @@ Un modello con rig mostra una scelta per «Pesi» prima di «**Applica sostituzi
 
 - **Mantieni i pesi importati** usa i pesi del modello stesso. Il suo rig deve essere lo scheletro di gioco di questo modello: scegli «Esporta rig GLB...» in «**Parti**», assegna i pesi del tuo modello a quel rig in Blender e non spostare, ruotare o ridimensionare le ossa.
 - **Riduci a sei influenze** mantiene le sei ossa con i pesi maggiori per ogni vertice e riequilibra i pesi. Un vertice di gioco può averne sei.
+- **Sposta sulle ossa genitore** mantiene i pesi del modello, ma sposta il peso di un osso che il modello originale non usa sul suo osso genitore più vicino che invece usa. Quei vertici seguono quindi rigidamente quell'osso genitore. Usalo per un modello unito da due parti del gioco, come due acconciature.
+- **Aggiungi ossa al modello (sperimentale)** mantiene esattamente i pesi e aggiunge le ossa di gioco usate dal modello all'elenco delle ossa di questo modello. Un modello con ossa aggiunte non è ancora stato provato nel gioco, quindi provalo prima di condividere la mod.
 - **Trasferimento da originale** sostituisce i pesi del modello con quelli del modello originale sulla superficie più vicina. Funziona con qualsiasi rig, anche senza.
 
 - Passa il puntatore su un'opzione non disponibile per scoprirne il motivo, ad esempio l'osso più lontano dallo scheletro di gioco.
@@ -1577,6 +1594,20 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 <a id="mesh_editor-14"></a>
 
+### Esporta PAC come…
+
+- Dopo **Termina la modifica della mesh**, scegli Esporta PAC come… per salvare solo il PAC con un nuovo nome o percorso.
+- La destinazione completa viene ricordata; le esportazioni esistenti vengono sovrascritte.
+- Non viene creata alcuna cartella mod né alcun rapporto.
+
+Se la modifica richiede file associati o più mesh, usa **Costruisci mod**.
+
+> [!NOTE]
+> - La sorgente originale non può essere sovrascritta.
+> - Rinominare il PAC non modifica i riferimenti negli altri file di gioco.
+
+<a id="mesh_editor-15"></a>
+
 ### Costruisci mod
 
 - **Costruisci mod** scrive pacchetti di file sciolti per DMM (Definitive Mod Manager).
@@ -1609,7 +1640,7 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 - Aspetto dell'anteprima e convalida del pacchetto restano distinti dalle prove nel gioco.
 
-- **Esporta file mesh** scrive una risorsa ricostruita separata.
+- Esporta PAC come… scrive solo il PAC completato nel percorso scelto.
 - Gli overlay degli archivi sono disattivati perché incompatibili con l’aggiornamento DLC.
 - Gruppo archivio DMM scrive la mesh come gruppo di archivi in una cartella di pacchetto che DMM fornisce per percorso; nel gioco non viene installato nulla. Le acconciature vengono sempre create in questo modo, insieme alla loro scelta dal barbiere.
 
@@ -1621,7 +1652,7 @@ Editor di mesh segue la lingua selezionata per l'interfaccia.
 > [!NOTE]
 > La disponibilità degli strumenti dipende comunque dal formato di origine, dal LOD selezionato e dal percorso di output.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Scorciatoie da tastiera
 
@@ -2440,7 +2471,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=fbcbcafc9debef1f971bbfd5debfb0a0ee287211fbf6da20c4be00c2da57e886)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=fe0aa11c7c2c838401ae0527f19b86ed855036bf88de30395a8da2c879ede688)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3189,4 +3220,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.4` · `fd792ae68319`
+CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`
