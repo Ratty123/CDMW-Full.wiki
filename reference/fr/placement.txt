@@ -1901,4 +1901,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

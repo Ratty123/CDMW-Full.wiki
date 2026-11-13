@@ -288,4 +288,4 @@
 
 **來源**: [`final_package_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_material_authority.py)
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

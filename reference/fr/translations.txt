@@ -162,4 +162,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Could not list languages: {error}`
 - `Load failed: {error}`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

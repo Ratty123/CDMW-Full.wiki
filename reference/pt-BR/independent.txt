@@ -1196,4 +1196,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Runtime readiness failed; no verified Steam game acknowledged this session`
 - `Session pipe failed`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

@@ -1901,4 +1901,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

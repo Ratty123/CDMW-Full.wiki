@@ -185,4 +185,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 - `replace`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

@@ -138,4 +138,4 @@
 
 **來源**: [`mesh_editor_error_codes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_editor_error_codes.py)
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

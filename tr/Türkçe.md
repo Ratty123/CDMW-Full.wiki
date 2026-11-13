@@ -1045,6 +1045,13 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 
 ### Sorun giderme
 
+- Oyunun 1.0.0.3663 sürümündeki güncellenmiş mağaza verileri desteklenir.
+- Eski kompakt biçimler okunmaya devam eder ve dışa aktarımlar yeni mağaza ve ödül alanlarını korur.
+
+1. Bu oyun güncellemesiyle uyumlu bir DMM sürümü kullanın.
+
+- Yeni eşya modlarının hâlâ oyun içinde test edilmesi gerekir.
+
 - Oyun veya bir mod arşivleri değiştirdikten sonraki ilk okuma, önbelleğe alınmış arşiv kataloğunu oyunun dizin dosyalarıyla karşılaştırır.
 - Yavaş bir sürücüde bu bir dakika kadar sürebilir; sonraki okumalar, arşivler yeniden değişene kadar sonucu yeniden kullanır.
 
@@ -2464,7 +2471,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=7955fe8aeb980654efcad97be153b42e9c82851c4411f08cb0e5458fd5c8c976)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=997235563b66699be2122ad0d99479adbbb59ad8c0a822cf9c1a6d8678664d48)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3213,4 +3220,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`
+CDMW `0.12.0-alpha.5` · `c45322a578a5`

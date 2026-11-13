@@ -1046,6 +1046,13 @@ Después activa el mod en DMM y haz clic en Mount.
 
 ### Solución de problemas
 
+- Se admiten los datos de las tiendas actualizados en la versión 1.0.0.3663 del juego.
+- Los formatos compactos anteriores siguen siendo legibles y las exportaciones conservan los nuevos campos de tiendas y recompensas.
+
+1. Usa una versión de DMM compatible con esta actualización del juego.
+
+- Los mods con objetos nuevos aún deben probarse en el juego.
+
 - La primera lectura de los archivos después de que el juego o un mod los cambie comprueba el catálogo de archivos en caché con los archivos de índice del juego.
 - Puede tardar hasta un minuto en una unidad lenta; las lecturas posteriores reutilizan el resultado hasta que los archivos vuelvan a cambiar.
 
@@ -2473,7 +2480,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=531abc626b5c2de823d41e8ca2e89675df6637a505b2da657c5d8a47340223bf)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=636da905d4141d09275ca249f3fc315278a34efb4a58393605fc2ed949e9eb30)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3222,4 +3229,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`
+CDMW `0.12.0-alpha.5` · `c45322a578a5`

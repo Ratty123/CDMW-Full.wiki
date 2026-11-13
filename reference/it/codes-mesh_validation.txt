@@ -793,4 +793,4 @@ Questi risultati provengono da analisi delle mesh, revisione dell'importazione, 
 
 **Fonte**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

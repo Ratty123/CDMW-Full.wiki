@@ -1031,6 +1031,13 @@ Następnie włącz mod w DMM i kliknij Mount.
 
 ### Rozwiązywanie problemów
 
+- Obsługiwane są zaktualizowane dane sklepów z wersji gry 1.0.0.3663.
+- Starsze formaty kompaktowe pozostają czytelne, a eksport zachowuje nowe pola sklepów i nagród.
+
+1. Używaj wersji DMM zgodnej z tą aktualizacją gry.
+
+- Mody dodające nowe przedmioty nadal wymagają testów w grze.
+
 - Pierwszy odczyt archiwów po tym, jak gra lub mod je zmieni, sprawdza buforowany katalog archiwów względem plików indeksu gry.
 - Na wolnym dysku może to potrwać do minuty; kolejne odczyty używają tego wyniku, dopóki archiwa ponownie się nie zmienią.
 
@@ -2434,7 +2441,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=586ec7940d0b2333c85aabccc0a35f95291eeef641122fba74964ddc71234e00)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=a5731066027bc430078cecf32e152bbf8b7b8d9b36130ce01df032cbaaf8d024)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3183,4 +3190,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`
+CDMW `0.12.0-alpha.5` · `c45322a578a5`

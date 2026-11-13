@@ -1445,4 +1445,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `No report files match: {text}`
 - `source paths are not allowed with --merge-reports.`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

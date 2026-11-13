@@ -1196,4 +1196,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Runtime readiness failed; no verified Steam game acknowledged this session`
 - `Session pipe failed`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

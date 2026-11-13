@@ -260,4 +260,4 @@
 
 **ソース**: [`ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

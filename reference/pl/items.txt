@@ -2327,4 +2327,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

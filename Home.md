@@ -1051,6 +1051,13 @@ Then enable the mod in DMM and click Mount.
 
 ### Troubleshooting
 
+- Game 1.0.0.3663's updated shop data is supported.
+- Older compact layouts remain readable, and exports retain the new shop and reward fields.
+
+1. Use a DMM version compatible with this game update.
+
+- New-item mods still need in-game testing.
+
 - The first archive read after the game or a mod changes the archives checks the cached archive catalogue against the game's index files.
 - This can take up to a minute on a slow drive; later reads reuse the result until the archives change again.
 
@@ -2476,7 +2483,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=968f8c28e6efe7f921530da0b45b93aec5f2c2de504d0a818ae20b078a35c4c9)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=35be98a2b963db718d687feafc960f47c6b67bb11cbb876c4d4c373ae8f4f6a8)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3225,4 +3232,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`
+CDMW `0.12.0-alpha.5` · `c45322a578a5`

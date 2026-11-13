@@ -1035,6 +1035,13 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 
 ### Fehlerbehebung
 
+- Die aktualisierten Händlerdaten aus Spielversion 1.0.0.3663 werden unterstützt.
+- Ältere kompakte Formate bleiben lesbar, und Exporte behalten die neuen Händler- und Belohnungsfelder bei.
+
+1. Verwenden Sie eine DMM-Version, die mit diesem Spielupdate kompatibel ist.
+
+- Mods mit neuen Gegenständen müssen weiterhin im Spiel getestet werden.
+
 - Das erste Lesen der Archive, nachdem das Spiel oder eine Mod sie geändert hat, gleicht den zwischengespeicherten Archivkatalog mit den Indexdateien des Spiels ab.
 - Auf einem langsamen Laufwerk kann das bis zu einer Minute dauern; spätere Lesevorgänge verwenden das Ergebnis wieder, bis sich die Archive erneut ändern.
 
@@ -2440,7 +2447,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=f4102632b6a8122ce59b88561001a6aac6f16e66a7c53585c66e88a3400cfd3d)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=36776d7ad7783d6d811b4f54c470739201584768f787d6ba8e11cc52a5c3af65)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3189,4 +3196,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.4` · `2c5ef15bad9b`
+CDMW `0.12.0-alpha.5` · `c45322a578a5`

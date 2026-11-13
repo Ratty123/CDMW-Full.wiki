@@ -937,4 +937,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

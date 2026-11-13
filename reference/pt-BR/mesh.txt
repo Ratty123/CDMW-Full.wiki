@@ -7890,4 +7890,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5

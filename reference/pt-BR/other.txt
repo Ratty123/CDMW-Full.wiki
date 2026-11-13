@@ -478,6 +478,7 @@ O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compat
 - `Unsupported compact static discriminant.`
 - `Unsupported compact static record.`
 - `Unsupported or ambiguous compact ItemInfo layout ({detail}).`
+- `Unsupported or ambiguous compact static layout.`
 
 [`cdmw/core/dmm_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dmm_item_fields.py)
 
@@ -1295,6 +1296,7 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 [`cdmw/core/item_reward_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_reward_table.py)
 
 - `Blocked reward definition`
+- `Compact reward data cannot be written in a legacy layout`
 - `Invalid item reward quantity or identity`
 - `Invalid reward condition references`
 - `Invalid reward policy or cache`
@@ -3157,6 +3159,7 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Compact recipes carry one elemental status reference without a label.`
 - `Edited compact recipe did not round-trip.`
 - `Edited compact reward did not round-trip.`
+- `Item reward enchantment layout differs from its source`
 
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
@@ -4489,4 +4492,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `{mesh_object.name}: {len(unknown)} vertex group(s) name no bone, e.g. {unknown[:5]}`
 - `{mesh_object.name}: {unweighted} vertex/vertices belong to no vertex group`
 
-CDMW 0.12.0-alpha.4
+CDMW 0.12.0-alpha.5
