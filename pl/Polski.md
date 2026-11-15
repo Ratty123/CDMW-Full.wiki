@@ -169,11 +169,23 @@ Otwórz **Szkice i mody** i wybierz **Kontynuuj edycję** dla wersji roboczej lu
 
 ##### Czy mogę edytować model w Blenderze i wczytać go z powrotem?
 
-Użyj Eksportuj…, aby zapisać GLB, FBX lub OBJ z plikami towarzyszącymi, a potem Otwórz pakiet w CDMW..., aby wczytać go z powrotem. Przechowuj pliki towarzyszące razem. Dokładny powrót wymaga zachowania tożsamości wierzchołków i stawów; zmiany topologii mogą go uniemożliwić.
+Użyj Eksportuj…, aby zapisać GLB, FBX lub OBJ z plikami towarzyszącymi, a potem **Otwórz pakiet w CDMW...**, aby wczytać go z powrotem. Przechowuj pliki towarzyszące razem. Dokładny powrót wymaga zachowania tożsamości wierzchołków i stawów; zmiany topologii mogą go uniemożliwić.
 
 ##### Którą opcję wag wybrać przy imporcie w Edytor siatki?
 
 **Zachowaj importowane wagi** wymaga pasującego rigu gry dla tego modelu. **Ogranicz do sześciu wpływów** ogranicza zgodne wagi do limitu gry. **Przenieś na kości nadrzędne** zachowuje wagi kości, których oryginalny model nie używa, przenosząc je na kość nadrzędną. **Transfer z oryginału** kopiuje wagi z oryginalnej powierzchni; sprawdź wynik w **Szkielet i wagi**.
+
+##### Jakie ustawienia eksportu w Blenderze pozwalają zwrócić siatkę?
+
+Eksportuj glTF 2.0 ograniczony do Selected Objects, z zaznaczonym Data > Mesh > Attributes, Use Vertex Color ustawionym na Active i zaznaczonym Include All Bone Influences. Zapisz na miejscu wyeksportowanego GLB obok jego pliku towarzyszącego .meta.json, a potem wybierz **Otwórz pakiet w CDMW...**. Wszystkie kroki opisuje sekcja Tam i z powrotem przez Blendera w Edytorze siatki.
+
+##### Dlaczego CDMW odrzuca moją siatkę z Blendera?
+
+Jej wierzchołki nie zgadzają się już z eksportem: dodano lub usunięto wierzchołki, modyfikator zmienił topologię, nie wyeksportowano ID wierzchołków albo plik wrócił w innym formacie. Komunikat podaje część. Cofnij tę zmianę albo użyj Importuj zamiennik… dla nowego kształtu.
+
+##### Dlaczego mój zaimportowany model błyszczy jak lustro?
+
+Przy **Importowane materiały i tekstury** Chropowatość zaczyna od 0%, gdy model nie ma mapy ani wartości chropowatości. Zwiększ Chropowatość, aby uzyskać bardziej matowe wykończenie.
 
 ### [Utwórz nowy przedmiot](#new_item_studio)
 
@@ -208,6 +220,18 @@ W **Ciało pod spodem** zachowaj ciało lub warstwy ubrania, których wybrany ko
 ##### Dlaczego pomalowana tkanina nie porusza się w podglądzie?
 
 Utwórz nowy przedmiot nie symuluje ruchu tkaniny. Dla importu z malowaniem tkaniny pozostaw włączone **Tkanina / fizyka szablonu**, zastosuj położenie i sprawdź ostrzeżenia o tkaninie. **Pomalowana tkanina** i wygenerowane prowadnice są eksperymentalne i nie zostały sprawdzone w grze.
+
+##### Dlaczego mój zaimportowany przedmiot jest malutki, ogromny lub źle obrócony?
+
+Zbroje i ubrania są umieszczane dokładnie tak, jak je wyeksportowano, więc eksportuj je stojące prosto w układzie ciała gry, najlepiej na szkielecie z **Eksportuj szkielet GLB…**. **Dopasuj do szablonu** skaluje, obraca i przesuwa model na szablon, a **Resetuj obrót** cofa obrót. Przy broni użyj **Szybki obrót** i wartości rozmieszczenia. Potem wybierz **Zastosuj rozmieszczenie**.
+
+##### Czy mogę importować FBX?
+
+Tak. CDMW konwertuje FBX za pomocą Blendera, dlatego za pierwszym razem pyta o blender.exe. Dla modeli ze szkieletem lepszym wyborem jest GLB.
+
+##### Co zrobić, gdy mój model ma za dużo wierzchołków?
+
+Każda sekcja siatki może mieć najwyżej 65 535 wierzchołków. Zmniejsz model w Blenderze przed importem, na przykład modyfikatorem Decimate.
 
 ### [Tekstury](#workflow_overview)
 
@@ -672,6 +696,7 @@ Aby ponownie użyć edycji, **Eksportuj JSON edycji prefabrykatu...** zapisuje j
 - [Dystrybucja](#new_item_studio-7)
 - [Wyjście](#new_item_studio-8)
 - [Rozwiązywanie problemów](#new_item_studio-9)
+- [Przykłady krok po kroku](#new_item_studio-10)
 
 </details>
 
@@ -1062,6 +1087,40 @@ Następnie włącz mod w DMM i kliknij Mount.
 > [!NOTE]
 > Rozróżniaj oryginalny model, pliki robocze, wyeksportowany pakiet i potwierdzenie instalacji, aby odzyskiwanie nie zależało od sesji podglądu.
 
+<a id="new_item_studio-10"></a>
+
+### Przykłady krok po kroku
+
+**Pierwszy test: kopia miecza z gry pod nową nazwą**
+
+1. W **Szablon** wyszukaj miecz i zaznacz go.
+1. W **Tożsamość** zachowaj przydzielone ID i wpisz angielską nazwę oraz opis.
+1. W Model i rozmieszczenie zachowaj w tym pierwszym teście własny model szablonu.
+1. W **Dystrybucja** wybierz jeden obsługiwany sklep i ustaw cenę.
+1. W **Wyjście** wybierz **Zbuduj plan** i przeczytaj ostrzeżenia. Potem wyeksportuj folder moda DMM albo wybierz **Wyślij do DMM**.
+1. W DMM włącz mod i jego wpis rejestracji przedmiotów, a potem zamontuj. Kup miecz w tym sklepie w grze.
+
+Gdy to działa, utwórz nowy pakiet z własnym modelem, aby późniejszy problem dotyczył modelu, a nie konfiguracji przedmiotu.
+
+**Własny miecz lub tarcza z Blendera**
+
+1. W Blenderze wyeksportuj model jako GLB z teksturami. FBX też działa, ale wymaga Blendera wybranego w kroku modelu. Każda sekcja siatki musi mieć mniej niż 65 535 wierzchołków.
+1. W **Szablon** wybierz przedmiot z gry tego samego typu broni.
+1. W Model i rozmieszczenie zaimportuj swój plik. Broń jest dopasowywana do rękojeści i ciężkiego końca szablonu.
+1. Używaj **Szybki obrót**, **Przesuń**, **Obróć** i **Skala** albo wartości rozmieszczenia, aż broń będzie dobrze wyglądać przy postaci referencyjnej z kilku stron.
+1. Wybierz **Zastosuj rozmieszczenie**, a potem sprawdź Wygląd i ikonę.
+1. Wybierz sklep w **Dystrybucja**, potem **Zbuduj plan**, i wyeksportuj jak w pierwszym przykładzie.
+
+**Zbroja lub ubranie z Blendera**
+
+1. W **Szablon** wybierz przedmiot z gry na to samo miejsce ciała. Dla ubrania, które ma się poruszać, wybierz takie, którego materiał z grubsza odpowiada twojemu.
+1. W Model i rozmieszczenie wybierz **Eksportuj szkielet GLB…** w wierszu Szkielet. Zapisuje to siatkę szablonu na szkielecie bieżącego wariantu.
+1. W Blenderze zaimportuj ten GLB. Modeluj ubranie stojące prosto na tym ciele i przypisz jego wagi do tej armatury. Nie przesuwaj, nie obracaj i nie skaluj kości ani nie stosuj pozy jako pozy spoczynkowej.
+1. Wyeksportuj ubranie z Blendera jako GLB, razem z armaturą.
+1. W sekcji Wagi wybierz **Zachowaj zaimportowane wagi**, a potem zaimportuj plik. Jeśli zostanie odrzucony, komunikat poda kość z największym odchyleniem. Popraw to w Blenderze albo wybierz **Importuj ponownie z opcją „Przenieś z szablonu”**.
+1. W **Ciało pod spodem** zachowaj warstwy ciała lub ubrań, których twoje ubranie nie musi już wycinać. Wymaga to folderu moda DMM.
+1. Wybierz **Zastosuj rozmieszczenie**, potem **Zbuduj plan**, i wyeksportuj folder moda DMM. Przetestuj go w grze z każdą postacią, która może nosić to ubranie.
+
 #### Referencje
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1135,6 +1194,8 @@ Następnie włącz mod w DMM i kliknij Mount.
 - [Eksportuj PAC jako…](#mesh_editor-14)
 - [Zbuduj mod](#mesh_editor-15)
 - [Skróty klawiszowe](#mesh_editor-16)
+- [Tam i z powrotem przez Blendera](#mesh_editor-17)
+- [Przykłady krok po kroku](#mesh_editor-18)
 
 </details>
 
@@ -1233,7 +1294,7 @@ Model ze szkieletem wyświetla wybór „Wagi” przed „**Zastosuj wymianę**�
 - Sprawdź je w „**Szkielet i wagi**” i przypnij tam do właściwej kości.
 
 - Import zachowuje odkodowany rozmiar i położenie.
-- **Fit** to Original jest opcjonalne; **Reset** Placement przywraca położenie z importu.
+- **Fit to Original** jest opcjonalne; **Reset Placement** przywraca położenie z importu.
 - **Mod** określa zawartość eksportu niezależnie od widoczności w podglądzie.
 
 > [!WARNING]
@@ -1556,15 +1617,14 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 1. Eksport zapisuje bieżące zmiany i pliki towarzyszące CDMW bez kończenia edycji.
 1. Przechowuj te pliki razem.
 
-- Aby ponownie zaimportować edytowany plik z plikiem towarzyszącym, wybierz Otwórz pakiet w CDMW... i wskaż jego folder.
+- Aby ponownie zaimportować edytowany plik z plikiem towarzyszącym, wybierz **Otwórz pakiet w CDMW...** i wskaż jego folder.
 - Oddzielny eksport .gltf jest niedostępny.
 
 1. Do edycji w zewnętrznym programie zachowaj wyeksportowany GLB, FBX lub OBJ wraz z plikami towarzyszącymi CDMW.
 
 - Dokładny powrót wymaga stabilnej tożsamości wierzchołków i stawów; modyfikatory zmieniające topologię mogą go uniemożliwić.
 - W Blenderze zachowaj atrybuty _CDMW_VERTEX_ID dla GLB lub warstwę UV CDMW_VERTEX_ID dla FBX, eksportuj właściwe siatki i armaturę oraz uwzględnij wszystkie wpływy kości.
-
-1. Ustawienia dla poszczególnych formatów opisuje przewodnik wymiany edytowalnej.
+- Kroki i ustawienia eksportu w Blenderze opisuje sekcja Tam i z powrotem przez Blendera na końcu tego tematu.
 
 <a id="mesh_editor-14"></a>
 
@@ -1643,6 +1703,60 @@ Edytor siatki używa wybranego języka interfejsu.
 - **Zresetuj** wszystko przywraca ustawienia domyślne.
 - Strony, pozostałe kształty zaznaczania, opcje Operacji i narzędzia do włosów początkowo nie mają klawiszy.
 - Zmiany są zachowywane na kolejne sesje.
+
+<a id="mesh_editor-17"></a>
+
+### Tam i z powrotem przez Blendera
+
+Te kroki zwracają do tego samego pliku gry siatkę z gry, którą przesunięto, wyrzeźbiono lub przekształcono w Blenderze, o ile każda część zachowa te same wierzchołki.
+
+1. Otwórz plik gry w Edytorze siatki. Otwórz **Wyjście**, wybierz Eksportuj… i GLB (.glb). Zapisz go w nowym, pustym folderze.
+1. Trzymaj wyeksportowany GLB i jego plik towarzyszący .meta.json razem w tym folderze i nie zmieniaj ich nazw.
+1. W Blenderze wybierz File > Import > glTF 2.0 i otwórz GLB.
+1. Zmień kształt siatki, przesuwając, obracając, skalując lub rzeźbiąc jej wierzchołki. Nie dodawaj ani nie usuwaj wierzchołków i nie stosuj Subdivision, Decimate, Remesh ani innych modyfikatorów zmieniających topologię.
+1. Zaznacz siatki modelu i armaturę. Pomiń kształty, które tylko wyświetlają kości.
+1. Wybierz File > Export > glTF 2.0. W Limit to zaznacz Selected Objects. W Data > Mesh zaznacz Attributes i ustaw Use Vertex Color na Active. Zaznacz Include All Bone Influences i pozostaw włączone +Y Up.
+1. Zapisz na miejscu wyeksportowanego GLB, pod tą samą nazwą w tym samym folderze.
+1. W CDMW otwórz **Wyjście**, wybierz **Otwórz pakiet w CDMW...** i wskaż folder. Sprawdź wynik, a potem wybierz **Zakończ edycję siatki** i **Zbuduj mod**.
+
+> [!NOTE]
+> Jeśli CDMW odrzuci plik, komunikat podaje część, której wierzchołki już się nie zgadzają.
+
+- Cofnij zmianę topologii w Blenderze albo wyeksportuj ponownie i powtórz edycję.
+- Zwracaj siatkę w formacie, w którym ją wyeksportowano: GLB jako GLB, FBX jako FBX.
+- W FBX zachowaj warstwę UV CDMW_VERTEX_ID.
+- Blender może rozdzielić wspólne wierzchołki na płaskich obszarach; CDMW łączy je ponownie, gdy GLB wraca.
+
+Aby dodać lub usunąć geometrię albo użyć innego modelu, użyj zamiast tego Importuj zamiennik…, jak w drugim przykładzie poniżej.
+
+<a id="mesh_editor-18"></a>
+
+### Przykłady krok po kroku
+
+**Usunięcie peleryny ze stroju**
+
+1. W Przeglądarce archiwów znajdź PAC stroju i wybierz **Otwórz w Edytorze siatki**.
+1. Otwórz **Części** i włącz **Kolory części**, aby zobaczyć, która część jest peleryną.
+1. Odznacz **Mod** lub **Uwzględnij** dla tej części. Ukrycie jej przez **Widok** ukrywa ją tylko w oknie podglądu.
+1. Sprawdź **Podgląd wyjściowy**. Peleryny nie powinno już być.
+1. Wybierz **Zakończ edycję siatki**, a potem **Zbuduj mod**.
+1. W DMM włącz mod i zamontuj go, a potem sprawdź strój w grze.
+
+> [!NOTE]
+> Jeśli nie możesz odznaczyć części, najedź na nią kursorem, aby zobaczyć powód; niższy LOD, którego CDMW nie potrafi dopasować, blokuje pominięcie części.
+
+**Własny model w miejsce siatki z gry**
+
+1. Otwórz w Edytorze siatki plik gry, który chcesz zastąpić.
+1. Dla modelu, który zgina się z ciałem, otwórz **Części** i wybierz Eksportuj szkielet GLB…. W Blenderze zaimportuj ten GLB, dopasuj do niego model i przypisz wagi modelu do jego armatury. Nie przesuwaj, nie obracaj i nie skaluj kości.
+1. Wyeksportuj model z Blendera jako GLB, razem z armaturą.
+1. W Edytorze siatki wybierz Importuj zamiennik… i wskaż swój plik. Przypisz każdą zaimportowaną część do części z gry.
+1. Wybierz **Zachowaj oryginalne materiały**, aby zachować wygląd z gry, albo **Importowane materiały i tekstury** dla własnych. Przy własnych zwiększ Chropowatość, jeśli powierzchnia błyszczy jak lustro.
+1. W sekcji Wagi wybierz **Zachowaj importowane wagi**, jeśli przypisano wagi modelu do wyeksportowanego szkieletu. W przeciwnym razie wybierz **Transfer z oryginału**.
+1. Wybierz **Zastosuj wymianę**. Sprawdź sztywne elementy w **Szkielet i wagi**, a potem **Podgląd wyjściowy**.
+1. Wybierz **Zakończ edycję siatki**, potem **Zbuduj mod**, i przetestuj mod w grze.
+
+Import zachowuje rozmiar i położenie, z jakimi go wyeksportowano; **Dopasuj do oryginału** nakłada go na siatkę z gry, a **Zresetuj umiejscowienie** to cofa.
 
 #### Referencje
 
@@ -3190,4 +3304,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`

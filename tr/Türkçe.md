@@ -169,11 +169,23 @@ Arşiv Tarayıcısı üzerinden açılan bir modelde **Mesh Düzenlemeyi Bitir**
 
 ##### Bir modeli Blender'da düzenleyip geri getirebilir miyim?
 
-Dışa aktar… ile GLB, FBX veya OBJ dosyasını eşlik eden dosyalarıyla kaydedin, ardından geri getirmek için Paketi CDMW'te açın... kullanın. Eşlik eden dosyaları birlikte tutun. Birebir geri dönüş, köşe ve eklem kimliklerinin korunmasını gerektirir; topoloji değişiklikleri bunu engelleyebilir.
+Dışa aktar… ile GLB, FBX veya OBJ dosyasını eşlik eden dosyalarıyla kaydedin, ardından geri getirmek için **Paketi CDMW'te açın...** kullanın. Eşlik eden dosyaları birlikte tutun. Birebir geri dönüş, köşe ve eklem kimliklerinin korunmasını gerektirir; topoloji değişiklikleri bunu engelleyebilir.
 
 ##### Mesh Düzenleyici içe aktarımında hangi ağırlık seçeneğini seçmeliyim?
 
 **İçe Aktarılan Ağırlıkları Koru**, modelin eşleşen oyun rigini gerektirir. **Altı Etkiye İndir**, uyumlu ağırlıkları oyunun sınırına indirir. **Üst Kemiklere Taşı**, orijinal modelin kullanmadığı kemiklerdeki ağırlıkları bir üst kemiğe taşıyarak korur. **Orijinalden aktar**, ağırlıkları özgün yüzeyden kopyalar; sonucu **Rig ve Ağırlıklar** bölümünde kontrol edin.
+
+##### Bir mesh'i geri getirmek için hangi Blender dışa aktarma ayarları gerekir?
+
+glTF 2.0'ı Selected Objects ile sınırlı olarak, Data > Mesh > Attributes işaretli, Use Vertex Color Active ve Include All Bone Influences işaretli şekilde dışa aktarın. Dışa aktarılan GLB'nin üzerine, .meta.json yardımcı dosyasının yanına kaydedin, ardından **Paketi CDMW'te açın...** seçeneğini seçin. Tüm adımlar Mesh Düzenleyici'deki Blender ile gidiş dönüş bölümündedir.
+
+##### CDMW, Blender'dan gelen mesh'imi neden reddediyor?
+
+Köşeleri artık dışa aktarmayla eşleşmiyor: köşe eklendi veya silindi, bir değiştirici topolojiyi değiştirdi, köşe kimlikleri dışa aktarılmadı ya da dosya başka bir biçimde geri geldi. Mesaj parçayı belirtir. Bu değişikliği geri alın veya yeni bir şekil için Değiştirme Modelini İçe Aktar… kullanın.
+
+##### İçe aktardığım model neden ayna gibi parlıyor?
+
+**İthal Malzemeler ve Dokular** ile, modelde pürüzlülük haritası veya değeri yoksa Pürüzlülük %0'dan başlar. Daha mat bir yüzey için Pürüzlülük'ü artırın.
 
 ### [Yeni Öğe Oluştur](#new_item_studio)
 
@@ -208,6 +220,18 @@ Hayır. Giyebilenler, eşyayı kimin kuşanabileceğini değiştirir. Oturtma re
 ##### Boyanmış kumaş neden önizlemede hareket etmiyor?
 
 Yeni Öğe Oluştur, kumaş hareketini simüle etmez. Kumaş boyaması olan bir içe aktarım için **Şablon kumaşı / fizik** açık kalsın; yerleştirmeyi uygulayıp kumaş uyarılarını inceleyin. Boyanmış kumaş ve oluşturulan kılavuzlar deneyseldir ve oyunda kontrol edilmemiştir.
+
+##### İçe aktardığım eşya neden çok küçük, çok büyük veya yanlış yöne dönük?
+
+Zırh ve giysiler tam dışa aktarıldıkları gibi yerleştirilir; bu yüzden onları oyunun vücut çerçevesinde dik durur halde, tercihen **Rig'i GLB olarak dışa aktar…** ile alınan rig üzerinde dışa aktarın. **Şablona sığdır** modeli şablona göre ölçekler, döndürür ve taşır; **Döndürmeyi sıfırla** dönüşü geri alır. Silahlar için **Hızlı döndürme** ve yerleştirme değerlerini kullanın. Ardından **Yerleştirmeyi uygula**'yı seçin.
+
+##### FBX içe aktarabilir miyim?
+
+Evet. CDMW, FBX'i Blender ile dönüştürür; bu yüzden ilk seferde blender.exe'yi sorar. Rig'li modeller için GLB daha iyi bir seçimdir.
+
+##### Modelimde çok fazla köşe varsa ne yapmalıyım?
+
+Her mesh bölümü 65.535 köşeyle sınırlıdır. Modeli içe aktarmadan önce Blender'da, örneğin Decimate ile azaltın.
 
 ### [Dokular](#workflow_overview)
 
@@ -666,6 +690,7 @@ Düzenlemeleri yeniden kullanmak için **Prefab Düzenleme JSON'unu Dışa Aktar
 - [Dağıtım](#new_item_studio-7)
 - [Çıktı](#new_item_studio-8)
 - [Sorun giderme](#new_item_studio-9)
+- [Uygulamalı örnekler](#new_item_studio-10)
 
 </details>
 
@@ -1072,6 +1097,40 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 > [!NOTE]
 > Kurtarmanın önizleme oturumuna bağlı kalmaması için özgün modeli, çalışma dosyalarını, dışa aktarılan paketi ve kurulum kaydını birbirinden ayırın.
 
+<a id="new_item_studio-10"></a>
+
+### Uygulamalı örnekler
+
+**İlk test: bir oyun kılıcının yeniden adlandırılmış kopyası**
+
+1. **Şablon**'da kılıcı arayın ve seçin.
+1. **Kimlik**'te ayrılan kimlikleri koruyun ve İngilizce bir ad ile açıklama girin.
+1. Model ve Yerleştirme'de bu ilk test için şablonun kendi modelini koruyun.
+1. **Dağıtım**'da desteklenen bir dükkân seçin ve bir fiyat belirleyin.
+1. **Çıktı**'da **Plan oluştur**'u seçin ve uyarılarını okuyun. Ardından bir DMM mod klasörü dışa aktarın veya **DMM'ye gönder**'i seçin.
+1. DMM'de modu ve eşya kayıt girdisini etkinleştirin, ardından bağlayın. Kılıcı oyunda o dükkândan satın alın.
+
+Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonraki bir sorun eşya kurulumunda değil modelde olur.
+
+**Blender'dan kendi kılıcınız veya kalkanınız**
+
+1. Blender'da modeli dokularıyla birlikte GLB olarak dışa aktarın. FBX de çalışır ancak Model adımında Blender'ın seçilmiş olmasını gerektirir. Her mesh bölümünü 65.535 köşenin altında tutun.
+1. **Şablon**'da aynı silah türünden bir oyun eşyası seçin.
+1. Model ve Yerleştirme'de dosyanızı içe aktarın. Silahlar şablonun kabzasına ve ağır ucuna göre oturtulur.
+1. Silah birkaç açıdan karakter referansına göre doğru görünene kadar **Hızlı döndürme**, **Taşı**, **Döndür** ve **Ölçek**'i veya yerleştirme değerlerini kullanın.
+1. **Yerleştirmeyi uygula**'yı seçin, ardından Görünüm'ü ve simgeyi kontrol edin.
+1. **Dağıtım**'da bir dükkân seçin, ardından **Plan oluştur**'u seçin ve ilk örnekteki gibi dışa aktarın.
+
+**Blender'dan zırh veya giysi**
+
+1. **Şablon**'da aynı vücut yuvası için bir oyun eşyası seçin. Sallanması gereken bir giysi için kumaşı sizinkine kabaca benzeyen birini seçin.
+1. Model ve Yerleştirme'de Rig satırındaki **Rig'i GLB olarak dışa aktar…**'ı seçin. Bu, şablon mesh'ini geçerli varyantın rig'i üzerinde kaydeder.
+1. Blender'da bu GLB'yi içe aktarın. Giysinizi o vücut üzerinde dik durur halde modelleyin ve ağırlıklarını o iskelete atayın. Kemikleri taşımayın, döndürmeyin veya ölçeklemeyin ve bir pozu dinlenme pozu olarak uygulamayın.
+1. Giysinizi Blender'dan iskeletiyle birlikte GLB olarak dışa aktarın.
+1. Ağırlıklar altında **İçe aktarılan ağırlıkları koru**'yu seçin, ardından dosyanızı içe aktarın. Reddedilirse mesaj en çok sapan kemiği belirtir. Bunu Blender'da düzeltin veya **“Şablondan aktar” ile yeniden içe aktar**'ı seçin.
+1. **Alttaki vücut**'ta giysinizin artık kesmesi gerekmeyen vücut veya giysi katmanlarını koruyun. Bunun için bir DMM mod klasörü gerekir.
+1. **Yerleştirmeyi uygula**'yı, ardından **Plan oluştur**'u seçin ve bir DMM mod klasörü dışa aktarın. Oyunda, giysiyi giyebilen her karakterle test edin.
+
 #### Referanslar
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1145,6 +1204,8 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 - [PAC'ı Farklı Dışa Aktar…](#mesh_editor-14)
 - [Mod Oluştur](#mesh_editor-15)
 - [Klavye kısayolları](#mesh_editor-16)
+- [Blender ile gidiş dönüş](#mesh_editor-17)
+- [Uygulamalı örnekler](#mesh_editor-18)
 
 </details>
 
@@ -1244,7 +1305,7 @@ Ardından modu DMM'de etkinleştirip Mount'a tıklayın.
 - Bunları “**Rig ve Ağırlıklar**” içinde kontrol edin ve orada doğru kemiğe sabitleyin.
 
 - İçe aktarılan modeller çözümlenmiş boyut ve konumlarını korur.
-- **Fit** to Original isteğe bağlıdır; **Reset** Placement içe aktarma konumunu geri yükler.
+- **Fit to Original** isteğe bağlıdır; **Reset Placement** içe aktarma konumunu geri yükler.
 - **Mod**, görünümdeki gizlemeden bağımsız olarak dışa aktarılacak parçaları belirler.
 
 > [!WARNING]
@@ -1589,8 +1650,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 - Tam dönüş, kararlı köşe ve eklem kimliği gerektirir; topolojiyi değiştiren düzenleyiciler bunu geçersiz kılabilir.
 - Blender'da GLB için _CDMW_VERTEX_ID özniteliklerini veya FBX için CDMW_VERTEX_ID UV katmanını koruyun, amaçlanan meshleri ve iskelet sistemini dışa aktarın ve tüm kemik etkilerini dahil edin.
-
-1. Biçime özgü ayarlar için düzenlenebilir alışveriş kılavuzunu izleyin.
+- Bu konunun sonundaki Blender ile gidiş dönüş bölümü, Blender adımlarını ve dışa aktarma ayarlarını listeler.
 
 <a id="mesh_editor-14"></a>
 
@@ -1672,6 +1732,60 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 - Tümünü **Sıfırla** varsayılanları geri yükler.
 - Sayfalar, diğer seçim şekilleri, İşlem seçenekleri ve saç araçları tuşsuz başlar.
 - Değişiklikler sonraki oturumlar için saklanır.
+
+<a id="mesh_editor-17"></a>
+
+### Blender ile gidiş dönüş
+
+Bu adımlar, Blender'da taşıdığınız, şekillendirdiğiniz veya yeniden biçimlendirdiğiniz bir oyun mesh'ini, her parça aynı köşeleri koruduğu sürece aynı oyun dosyasına geri getirir.
+
+1. Oyun dosyasını Mesh Düzenleyici'de açın. **Çıktı**'yı açın, Dışa aktar… ve ardından GLB (.glb) seçin. Dosyayı yeni ve boş bir klasöre kaydedin.
+1. Dışa aktarılan GLB'yi ve .meta.json yardımcı dosyasını o klasörde birlikte tutun ve adlarını değiştirmeyin.
+1. Blender'da File > Import > glTF 2.0 seçin ve GLB'yi açın.
+1. Mesh'in köşelerini taşıyarak, döndürerek, ölçekleyerek veya şekillendirerek biçimini değiştirin. Köşe eklemeyin veya silmeyin; Subdivision, Decimate, Remesh ya da topolojiyi değiştiren başka değiştiricileri uygulamayın.
+1. Model mesh'lerini ve iskeleti seçin. Yalnızca kemikleri gösteren şekilleri dışarıda bırakın.
+1. File > Export > glTF 2.0 seçin. Limit to altında Selected Objects'i işaretleyin. Data > Mesh altında Attributes'u işaretleyin ve Use Vertex Color'ı Active yapın. Include All Bone Influences'ı işaretleyin ve +Y Up'ı açık bırakın.
+1. Dışa aktarılan GLB'nin üzerine, aynı adla ve aynı klasöre kaydedin.
+1. CDMW'de **Çıktı**'yı açın, **Paketi CDMW'te açın...** seçeneğini seçin ve klasörü gösterin. Sonucu kontrol edin, ardından **Mesh Düzenlemeyi Bitir** ve **Mod Oluştur**'u seçin.
+
+> [!NOTE]
+> CDMW dosyayı reddederse mesaj, köşeleri artık eşleşmeyen parçayı belirtir.
+
+- Blender'daki topoloji değişikliğini geri alın veya yeniden dışa aktarıp düzenlemeyi tekrarlayın.
+- Mesh'i dışa aktardığınız biçimde geri getirin: GLB'yi GLB olarak, FBX'i FBX olarak.
+- FBX için CDMW_VERTEX_ID UV katmanını koruyun.
+- Blender düz alanlarda ortak köşeleri ayırabilir; GLB geri geldiğinde CDMW bunları yeniden birleştirir.
+
+Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun yerine Değiştirme Modelini İçe Aktar… kullanın; aşağıdaki ikinci örnekte olduğu gibi.
+
+<a id="mesh_editor-18"></a>
+
+### Uygulamalı örnekler
+
+**Bir kıyafetten pelerini çıkarma**
+
+1. Arşiv Tarayıcısı'nda kıyafetin PAC dosyasını bulun ve **Mesh Düzenleyici'de aç**'ı seçin.
+1. **Parçalar**'ı açın ve hangi parçanın pelerin olduğunu görmek için **Parça renkleri**'ni açın.
+1. O parça için **Mod** veya **Dahil et** işaretini kaldırın. **Görünüm** ile gizlemek onu yalnızca görüntü alanında gizler.
+1. **Çıktı Önizlemesi**'ni kontrol edin. Pelerin artık görünmemelidir.
+1. **Mesh Düzenlemeyi Bitir**'i, ardından **Mod Oluştur**'u seçin.
+1. DMM'de modu etkinleştirip bağlayın, ardından kıyafeti oyunda kontrol edin.
+
+> [!NOTE]
+> Parçanın işaretini kaldıramıyorsanız nedenini görmek için imleci üzerine getirin; CDMW'nin eşleyemediği daha düşük bir LOD, parçanın dışarıda bırakılmasını engeller.
+
+**Oyun mesh'inin yerine kendi modelinizi koyma**
+
+1. Değiştirmek istediğiniz oyun dosyasını Mesh Düzenleyici'de açın.
+1. Vücutla birlikte bükülen bir model için **Parçalar**'ı açın ve Rig'i GLB Olarak Dışa Aktar…'ı seçin. Blender'da bu GLB'yi içe aktarın, modelinizi ona oturtun ve modelinizin ağırlıklarını onun iskeletine atayın. Kemikleri taşımayın, döndürmeyin veya ölçeklemeyin.
+1. Modelinizi Blender'dan iskeletiyle birlikte GLB olarak dışa aktarın.
+1. Mesh Düzenleyici'de Değiştirme Modelini İçe Aktar…'ı seçin ve dosyanızı seçin. İçe aktarılan her parçayı bir oyun parçasıyla eşleyin.
+1. Oyunun görünümü için **Orijinal Malzemeleri Koru**'yu, kendi malzemeleriniz için **İthal Malzemeler ve Dokular**'ı seçin. Kendi malzemelerinizde yüzey ayna gibi parlıyorsa Pürüzlülük'ü artırın.
+1. Ağırlıklar altında, modelinizin ağırlıklarını dışa aktarılan rig'e atadıysanız **İçe Aktarılan Ağırlıkları Koru**'yu seçin. Aksi halde **Orijinalden aktar**'ı seçin.
+1. **Değiştirmeyi Uygula**'yı seçin. Sert parçaları **Rig ve Ağırlıklar**'da, ardından **Çıktı Önizlemesi**'ni kontrol edin.
+1. **Mesh Düzenlemeyi Bitir**'i, ardından **Mod Oluştur**'u seçin ve modu oyunda test edin.
+
+İçe aktarma, dışa aktarıldığı boyutu ve konumu korur; **Orijinale Sığdır** onu oyun mesh'inin üzerine taşır, **Yerleştirmeyi Sıfırla** bunu geri alır.
 
 #### Referanslar
 
@@ -3220,4 +3334,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`

@@ -169,11 +169,23 @@ Abra **Rascunhos e mods** e escolha **Continuar editando** no rascunho ou no mod
 
 ##### Posso editar um modelo no Blender e trazê-lo de volta?
 
-Use Exportar… para salvar GLB, FBX ou OBJ com seus arquivos complementares, depois Abrir pacote em CDMW... para trazê-lo de volta. Mantenha os arquivos complementares juntos. O retorno exato exige identidades estáveis de vértices e articulações; alterações de topologia podem impedi-lo.
+Use Exportar… para salvar GLB, FBX ou OBJ com seus arquivos complementares, depois **Abrir pacote em CDMW...** para trazê-lo de volta. Mantenha os arquivos complementares juntos. O retorno exato exige identidades estáveis de vértices e articulações; alterações de topologia podem impedi-lo.
 
 ##### Qual opção de pesos devo escolher ao importar em Editor de malha?
 
 **Manter pesos importados** exige o rig do jogo correspondente ao modelo. **Reduzir para seis influências** reduz os pesos compatíveis ao limite do jogo. **Mover para ossos pai** mantém os pesos de ossos que o modelo original não usa, movendo-os para um osso pai. **Transferência do Original** copia os pesos da superfície original; confira o resultado em **Rig e pesos**.
+
+##### Quais configurações de exportação do Blender trazem uma malha de volta?
+
+Exporte glTF 2.0 limitado a Selected Objects, com Data > Mesh > Attributes marcado, Use Vertex Color em Active e Include All Bone Influences marcado. Salve por cima do GLB exportado, ao lado do arquivo auxiliar .meta.json, e escolha **Abrir pacote em CDMW...**. Todos os passos estão em Ida e volta com o Blender, no Editor de malha.
+
+##### Por que o CDMW recusa minha malha do Blender?
+
+Os vértices não correspondem mais à exportação: vértices foram adicionados ou excluídos, um modificador mudou a topologia, os IDs de vértice não foram exportados ou o arquivo voltou em outro formato. A mensagem informa a parte. Desfaça essa mudança, ou use Importar substituição… para uma forma nova.
+
+##### Por que meu modelo importado brilha como um espelho?
+
+Com **Materiais e Texturas Importados**, a Rugosidade começa em 0% quando o modelo não tem mapa nem valor de rugosidade. Aumente a Rugosidade para um acabamento mais fosco.
 
 ### [Criar novo item](#new_item_studio)
 
@@ -208,6 +220,18 @@ Em **Corpo por baixo**, mantenha o corpo ou as camadas de roupa que o componente
 ##### Por que o tecido pintado não se move na prévia?
 
 Criar novo item não simula movimento de tecido. Mantenha **Tecido / física de referência** ativado para um modelo importado com pintura de tecido, aplique o posicionamento e confira os avisos. **Tecido pintado** e guias geradas são experimentais e ainda não foram verificados no jogo.
+
+##### Por que meu item importado está minúsculo, enorme ou virado?
+
+Armaduras e roupas são posicionadas exatamente como foram exportadas, então exporte-as em pé e eretas no referencial do corpo do jogo, de preferência no rig de **Exportar rig em GLB…**. **Ajustar ao modelo de referência** redimensiona, gira e move o modelo sobre o modelo-base, e **Redefinir rotação** desfaz o giro. Para armas, use **Giro rápido** e os valores de posicionamento. Depois escolha **Aplicar posicionamento**.
+
+##### Posso importar FBX?
+
+Sim. O CDMW converte FBX com o Blender, por isso pede o blender.exe na primeira vez. GLB é a melhor escolha para modelos com rig.
+
+##### E se meu modelo tiver vértices demais?
+
+Cada seção da malha é limitada a 65.535 vértices. Reduza o modelo no Blender antes de importá-lo, por exemplo com Decimate.
 
 ### [Texturas](#workflow_overview)
 
@@ -672,6 +696,7 @@ Para reutilizar edições, **Exportar JSON de edição do prefab...** as salva c
 - [Distribuição](#new_item_studio-7)
 - [Saída](#new_item_studio-8)
 - [Solução de problemas](#new_item_studio-9)
+- [Exemplos práticos](#new_item_studio-10)
 
 </details>
 
@@ -1077,6 +1102,40 @@ Depois ative o mod no DMM e clique em Mount.
 > [!NOTE]
 > Diferencie modelo original, arquivos de trabalho, pacote exportado e recibo de instalação para que a recuperação não dependa da sessão de visualização.
 
+<a id="new_item_studio-10"></a>
+
+### Exemplos práticos
+
+**Primeiro teste: uma cópia renomeada de uma espada do jogo**
+
+1. Em **Modelo**, pesquise a espada e selecione-a.
+1. Em **Identidade**, mantenha os IDs alocados e digite um nome e uma descrição em inglês.
+1. Em Modelo e posicionamento, mantenha o próprio modelo do modelo-base neste primeiro teste.
+1. Em **Distribuição**, escolha uma loja compatível e defina um preço.
+1. Em **Saída**, escolha **Criar plano** e leia os avisos. Depois exporte uma pasta de mod DMM, ou escolha **Enviar para o DMM**.
+1. No DMM, ative o mod e a entrada de registro de itens dele, depois monte. Compre a espada nessa loja no jogo.
+
+Quando isso funcionar, crie um pacote novo com seu próprio modelo, para que um problema posterior esteja no modelo e não na configuração do item.
+
+**Sua própria espada ou escudo do Blender**
+
+1. No Blender, exporte o modelo como GLB com as texturas. FBX também funciona, mas precisa do Blender escolhido na etapa do modelo. Mantenha cada seção da malha abaixo de 65.535 vértices.
+1. Em **Modelo**, escolha um item do jogo do mesmo tipo de arma.
+1. Em Modelo e posicionamento, importe seu arquivo. As armas são ajustadas ao punho e à ponta pesada do modelo-base.
+1. Use **Giro rápido**, **Mover**, **Girar** e **Escala**, ou os valores de posicionamento, até a arma parecer certa junto à referência do personagem em vários ângulos.
+1. Escolha **Aplicar posicionamento** e depois confira a Aparência e o ícone.
+1. Escolha uma loja em **Distribuição**, depois **Criar plano**, e exporte como no primeiro exemplo.
+
+**Armadura ou roupa do Blender**
+
+1. Em **Modelo**, escolha um item do jogo para o mesmo espaço do corpo. Para uma peça que deve balançar, escolha uma cujo tecido seja parecido com o seu.
+1. Em Modelo e posicionamento, escolha **Exportar rig em GLB…** na linha Rig. Ele salva a malha do modelo-base no rig da variante atual.
+1. No Blender, importe esse GLB. Modele sua peça em pé e ereta sobre esse corpo e atribua os pesos a essa armação. Não mova, gire nem redimensione os ossos, e não aplique uma pose como pose de repouso.
+1. Exporte sua peça do Blender como GLB, com a armação.
+1. Em Pesos, escolha **Manter pesos importados** e depois importe seu arquivo. Se for recusado, a mensagem informa o osso mais distante. Corrija isso no Blender, ou escolha **Importar novamente com «Transferir do modelo»**.
+1. Em **Corpo por baixo**, mantenha as camadas de corpo ou roupa que sua peça não precisa mais cortar. Isso exige uma pasta de mod DMM.
+1. Escolha **Aplicar posicionamento**, depois **Criar plano**, e exporte uma pasta de mod DMM. Teste no jogo com cada personagem que pode usar a peça.
+
 #### Referências
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1150,6 +1209,8 @@ Depois ative o mod no DMM e clique em Mount.
 - [Exportar PAC como…](#mesh_editor-14)
 - [Criar mod](#mesh_editor-15)
 - [Atalhos de teclado](#mesh_editor-16)
+- [Ida e volta com o Blender](#mesh_editor-17)
+- [Exemplos práticos](#mesh_editor-18)
 
 </details>
 
@@ -1248,7 +1309,7 @@ Um modelo com rig mostra uma opção de “Pesos” antes de “**Aplicar Substi
 - Confira essas peças em “**Rig e pesos**” e prenda-as ao osso correto ali.
 
 - As importações mantêm o tamanho e a posição decodificados.
-- **Fit** to Original é opcional; **Redefinir** posicionamento restaura o posicionamento importado.
+- **Fit to Original** é opcional; **Redefinir posicionamento** restaura o posicionamento importado.
 - **Mod** controla o que será exportado, independentemente da visibilidade.
 
 > [!WARNING]
@@ -1596,8 +1657,7 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 - O retorno exato exige identidade estável de vértices e juntas; modificadores que alteram a topologia podem invalidá-lo.
 - No Blender, preserve os atributos _CDMW_VERTEX_ID para GLB ou a camada UV CDMW_VERTEX_ID para FBX, exporte as malhas e a armação pretendidas e inclua todas as influências dos ossos.
-
-1. Siga o guia de intercâmbio editável para configurações específicas de cada formato.
+- Ida e volta com o Blender, no fim deste tópico, traz os passos e as configurações de exportação do Blender.
 
 <a id="mesh_editor-14"></a>
 
@@ -1679,6 +1739,60 @@ Editor de malha segue o idioma selecionado para a interface.
 - **Redefinir** tudo restaura os padrões.
 - Páginas, as outras formas de seleção, as opções de Operação e as ferramentas de cabelo começam sem teclas.
 - As alterações são mantidas para as próximas sessões.
+
+<a id="mesh_editor-17"></a>
+
+### Ida e volta com o Blender
+
+Estes passos devolvem ao mesmo arquivo do jogo uma malha do jogo que você moveu, esculpiu ou remodelou no Blender, desde que cada parte mantenha os mesmos vértices.
+
+1. Abra o arquivo do jogo no Editor de malha. Abra **Saída**, escolha Exportar… e depois GLB (.glb). Salve-o em uma pasta nova e vazia.
+1. Mantenha juntos nessa pasta o GLB exportado e seu arquivo auxiliar .meta.json, sem renomeá-los.
+1. No Blender, escolha File > Import > glTF 2.0 e abra o GLB.
+1. Remodele a malha movendo, girando, redimensionando ou esculpindo seus vértices. Não adicione nem exclua vértices, e não aplique Subdivision, Decimate, Remesh ou outros modificadores que mudem a topologia.
+1. Selecione as malhas do modelo e a armação. Deixe de fora as formas que só exibem os ossos.
+1. Escolha File > Export > glTF 2.0. Em Limit to, marque Selected Objects. Em Data > Mesh, marque Attributes e defina Use Vertex Color como Active. Marque Include All Bone Influences e deixe +Y Up ativado.
+1. Salve por cima do GLB exportado, com o mesmo nome na mesma pasta.
+1. No CDMW, abra **Saída**, escolha **Abrir pacote em CDMW...** e selecione a pasta. Confira o resultado e depois escolha **Concluir edição de malha** e **Criar mod**.
+
+> [!NOTE]
+> Se o CDMW recusar o arquivo, a mensagem informa a parte cujos vértices não correspondem mais.
+
+- Desfaça a mudança de topologia no Blender, ou exporte de novo e repita a edição.
+- Devolva a malha no formato em que você a exportou: GLB como GLB, FBX como FBX.
+- No FBX, mantenha a camada UV CDMW_VERTEX_ID.
+- O Blender pode separar vértices compartilhados em áreas planas; o CDMW os junta de novo quando o GLB volta.
+
+Para adicionar ou remover geometria, ou usar outro modelo, use Importar substituição… em vez disso, como no segundo exemplo abaixo.
+
+<a id="mesh_editor-18"></a>
+
+### Exemplos práticos
+
+**Tirar uma capa de um traje**
+
+1. No Navegador de arquivos, encontre o PAC do traje e escolha **Abrir no Editor de malha**.
+1. Abra **Partes** e ative **Cores por parte** para ver qual parte é a capa.
+1. Desmarque **Mod** ou **Incluir** nessa parte. Ocultá-la com **Ver** só a esconde na janela de visualização.
+1. Confira a **Visualização de saída**. A capa não deve mais aparecer.
+1. Escolha **Concluir edição de malha** e depois **Criar mod**.
+1. No DMM, ative o mod e monte-o; depois confira o traje no jogo.
+
+> [!NOTE]
+> Se você não conseguir desmarcar a parte, passe o ponteiro sobre ela para ver o motivo; um LOD inferior que o CDMW não consegue mapear impede deixar uma parte de fora.
+
+**Colocar seu próprio modelo no lugar de uma malha do jogo**
+
+1. Abra no Editor de malha o arquivo do jogo que você quer substituir.
+1. Para um modelo que se dobra com o corpo, abra **Partes** e escolha Exportar rig como GLB…. No Blender, importe esse GLB, ajuste seu modelo a ele e atribua os pesos do seu modelo à armação dele. Não mova, gire nem redimensione os ossos.
+1. Exporte seu modelo do Blender como GLB, com a armação.
+1. No Editor de malha, escolha Importar substituição… e selecione seu arquivo. Associe cada parte importada a uma parte do jogo.
+1. Escolha **Manter os materiais originais** para a aparência do jogo, ou **Materiais e Texturas Importados** para os seus. Com os seus, aumente a Rugosidade se a superfície brilhar como um espelho.
+1. Em Pesos, escolha **Manter pesos importados** se você atribuiu os pesos do modelo ao rig exportado. Caso contrário, escolha **Transferência do Original**.
+1. Escolha **Aplicar Substituição**. Confira as peças rígidas em **Rig e pesos** e depois a **Visualização de saída**.
+1. Escolha **Concluir edição de malha**, depois **Criar mod**, e teste o mod no jogo.
+
+A importação mantém o tamanho e a posição com que foi exportada; **Ajuste ao Original** a coloca sobre a malha do jogo, e **Redefinir posicionamento** desfaz isso.
 
 #### Referências
 
@@ -3228,4 +3342,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`

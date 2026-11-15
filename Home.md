@@ -169,11 +169,23 @@ Open **Drafts & Mods** and choose **Continue Editing** on the draft or built mod
 
 ##### Can I edit a model in Blender and bring it back?
 
-Use Export… to save GLB, FBX or OBJ with its companion files, then Open Package in CDMW... to return it. Keep the companions together. Exact return needs stable vertex and joint identities; topology edits can prevent it.
+Use Export… to save GLB, FBX or OBJ with its companion files, then **Open Package in CDMW...** to return it. Keep the companions together. Exact return needs stable vertex and joint identities; topology edits can prevent it.
 
 ##### Which Mesh Editor import weight option should I choose?
 
 **Keep Imported Weights** needs the model's matching game rig. **Reduce to Six Influences** trims compatible weights to the game's limit. **Move to Parent Bones** keeps weights on bones the original model does not use by moving them to a parent bone. **Transfer from Original** copies weights from the original surface; check the result in **Rig & Weights**.
+
+##### Which Blender export settings bring a mesh back?
+
+Export glTF 2.0 limited to Selected Objects, with Data > Mesh > Attributes ticked, Use Vertex Color set to Active and Include All Bone Influences ticked. Save over the exported GLB beside its .meta.json companion, then choose **Open Package in CDMW...**. Mesh Editor's Blender round trip has every step.
+
+##### Why does CDMW refuse my mesh from Blender?
+
+Its vertices no longer match the export: vertices were added or deleted, a modifier changed the topology, the vertex IDs were not exported, or the file came back in another format. The message names the Part. Undo that change, or use **Import Replacement...** for a new shape.
+
+##### Why does my imported model shine like a mirror?
+
+With **Imported Materials & Textures**, Roughness starts at 0% when the model has no roughness map or value. Raise Roughness for a duller finish.
 
 ### [Create New Item](#new_item_studio)
 
@@ -208,6 +220,18 @@ In **Body underneath**, keep the body or clothing layers that the selected compo
 ##### Why doesn't painted cloth move in the preview?
 
 Create New Item does not simulate cloth movement. Keep **Template cloth / physics** on for a cloth-painted import, apply placement and review the cloth warnings. **Painted cloth** and generated guides are experimental and have not been checked in game.
+
+##### Why is my imported item tiny, huge or turned the wrong way?
+
+Armour and clothing are placed exactly as exported, so export them standing upright in the game's body frame, best on the rig from **Export rig GLB…**. **Fit to template** scales, turns and moves the model onto the template, and **Reset rotation** undoes the turn. For weapons, use **Quick turn** and the placement numbers. Then choose **Apply placement**.
+
+##### Can I import FBX?
+
+Yes. CDMW converts FBX with Blender, so it asks for blender.exe the first time. GLB is the better choice for rigged models.
+
+##### What if my model has too many vertices?
+
+Each mesh section is limited to 65,535 vertices. Reduce the model in Blender, for example with Decimate, before you import it.
 
 ### [Textures](#workflow_overview)
 
@@ -672,6 +696,7 @@ To reuse edits, **Export Prefab Edit JSON...** saves them as a text file, and **
 - [Distribution](#new_item_studio-7)
 - [Output](#new_item_studio-8)
 - [Troubleshooting](#new_item_studio-9)
+- [Worked examples](#new_item_studio-10)
 
 </details>
 
@@ -1082,6 +1107,40 @@ Then enable the mod in DMM and click Mount.
 > [!NOTE]
 > Keep the original model, working files, exported package and installation receipt distinct so recovery does not depend on the preview session.
 
+<a id="new_item_studio-10"></a>
+
+### Worked examples
+
+**First test: a renamed copy of a game sword**
+
+1. In **Template**, search for the sword and select it.
+1. In **Identity**, keep the allocated IDs and enter an English name and description.
+1. In Model & Placement, keep the template's own model for this first test.
+1. In **Distribution**, choose one supported shop and set a price.
+1. In **Output**, choose **Build plan** and read its warnings. Then export a DMM mod folder, or choose **Send to DMM**.
+1. In DMM, enable the mod and its item registrations entry, then mount. Buy the sword at that shop in game.
+
+When this works, make a new package with your own model, so that a later problem is in the model and not in the item setup.
+
+**Your own sword or shield from Blender**
+
+1. In Blender, export the model as GLB with its textures. FBX also works, but needs Blender chosen on the Model step. Keep each mesh section under 65,535 vertices.
+1. In **Template**, choose a game item of the same weapon type.
+1. In Model & Placement, import your file. Weapons are fitted to the template's grip and heavy end.
+1. Use **Quick turn**, **Move**, **Rotate** and **Scale**, or the placement numbers, until the weapon looks right against the character reference from several angles.
+1. Choose **Apply placement**, then check Appearance and the icon.
+1. Choose a shop in **Distribution**, then **Build plan**, and export as in the first example.
+
+**Armour or clothing from Blender**
+
+1. In **Template**, choose a game item for the same body slot. For a garment that should swing, choose one whose cloth roughly matches yours.
+1. In Model & Placement, choose **Export rig GLB…** in the Rig row. It saves the template mesh on the current variant's rig.
+1. In Blender, import that GLB. Model your garment standing upright on that body and weight it to that armature. Do not move, rotate or rescale the bones, and do not apply a pose as the rest pose.
+1. Export your garment from Blender as GLB, with the armature.
+1. Under Weights, choose **Keep imported weights**, then import your file. If it is refused, the message names the bone that is off the most. Fix that in Blender, or choose **Import again with Transfer from template**.
+1. In **Body underneath**, keep the body or clothing layers that your garment no longer needs to cut. This needs a DMM mod folder.
+1. Choose **Apply placement**, then **Build plan**, and export a DMM mod folder. Test it in game on every character that can wear it.
+
 #### References
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1155,6 +1214,8 @@ Then enable the mod in DMM and click Mount.
 - [Export PAC As…](#mesh_editor-14)
 - [Build Mod](#mesh_editor-15)
 - [Keyboard shortcuts](#mesh_editor-16)
+- [Blender round trip](#mesh_editor-17)
+- [Worked examples](#mesh_editor-18)
 
 </details>
 
@@ -1253,7 +1314,7 @@ A rigged model shows a Weights choice before **Apply Replacement**:
 - Check them in **Rig & Weights** and pin them to the right bone there.
 
 - Imports keep their decoded size and position.
-- **Fit** to Original is optional; **Reset** Placement restores the import.
+- **Fit to Original** is optional; **Reset Placement** restores the import.
 - **Mod** controls output inclusion; viewport hiding stays independent.
 
 > [!WARNING]
@@ -1594,15 +1655,14 @@ Incompatible shapes may still need manual mesh edits.
 1. Export saves the current edits and their CDMW companion files without finishing the edit.
 1. Keep the files together.
 
-- To return an edited file with its companion, choose Open Package in CDMW... and select its folder.
+- To return an edited file with its companion, choose **Open Package in CDMW...** and select its folder.
 - Separate .gltf export is not available.
 
 1. For external editing, keep the exported GLB, FBX or OBJ with its CDMW companions.
 
 - Exact return needs stable vertex and joint identity; topology-changing modifiers can invalidate it.
 - In Blender, preserve _CDMW_VERTEX_ID attributes for GLB or the CDMW_VERTEX_ID UV layer for FBX, export the intended meshes and armature, and include all bone influences.
-
-1. Follow the editable exchange guide for format-specific settings.
+- Blender round trip, at the end of this topic, lists the Blender steps and export settings.
 
 <a id="mesh_editor-14"></a>
 
@@ -1684,6 +1744,60 @@ Mesh Editor follows the selected interface language.
 - **Reset** All restores the defaults.
 - Pages, the other selection shapes, Operation choices and hair tools start without keys.
 - Changes are kept for later sessions.
+
+<a id="mesh_editor-17"></a>
+
+### Blender round trip
+
+These steps bring a game mesh that you moved, sculpted or reshaped in Blender back into the same game file, as long as each Part keeps the same vertices.
+
+1. Open the game file in Mesh Editor. Open **Output**, choose Export… and choose GLB (.glb). Save it in a new, empty folder.
+1. Keep the exported GLB and its .meta.json companion together in that folder, and do not rename them.
+1. In Blender, choose File > Import > glTF 2.0 and open the GLB.
+1. Reshape the mesh by moving, rotating, scaling or sculpting its vertices. Do not add or delete vertices, and do not apply Subdivision, Decimate, Remesh or other modifiers that change the topology.
+1. Select the model meshes and the armature. Leave out the shapes that only display the bones.
+1. Choose File > Export > glTF 2.0. Under Limit to, tick Selected Objects. Under Data > Mesh, tick Attributes and set Use Vertex Color to Active. Tick Include All Bone Influences and keep +Y Up on.
+1. Save over the exported GLB, with the same name in the same folder.
+1. In CDMW, open **Output**, choose **Open Package in CDMW...** and select the folder. Check the result, then choose **Finish Edit Mesh** and **Build Mod**.
+
+> [!NOTE]
+> If CDMW refuses the file, the message names the Part whose vertices no longer match.
+
+- Undo the topology change in Blender, or export again and repeat the edit.
+- Bring a mesh back in the format you exported: GLB as GLB, FBX as FBX.
+- For FBX, keep the CDMW_VERTEX_ID UV layer.
+- Blender can split shared vertices on flat areas; CDMW joins them again when the GLB comes back.
+
+To add or remove geometry, or to use a different model, use **Import Replacement...** instead, as in the second example below.
+
+<a id="mesh_editor-18"></a>
+
+### Worked examples
+
+**Leave a cape out of an outfit**
+
+1. In Archive Browser, find the outfit's PAC and choose **Open in Mesh Editor**.
+1. Open **Parts** and turn on **Part colors** to see which Part is the cape.
+1. Untick **Mod** or **Include** for that Part. Hiding it with **View** only hides it in the viewport.
+1. Check **Output Preview**. The cape should be gone.
+1. Choose **Finish Edit Mesh**, then **Build Mod**.
+1. In DMM, enable the mod and mount it, then check the outfit in game.
+
+> [!NOTE]
+> If you cannot untick the Part, hover it to see why; a lower LOD that CDMW cannot map blocks leaving a Part out.
+
+**Put your own model in place of a game mesh**
+
+1. Open the game file you want to replace in Mesh Editor.
+1. For a model that bends with the body, open **Parts** and choose **Export Rig GLB...**. In Blender, import that GLB, fit your model to it and weight your model to its armature. Do not move, rotate or rescale the bones.
+1. Export your model from Blender as GLB, with the armature.
+1. In Mesh Editor, choose **Import Replacement...** and select your file. Map every imported part to a game Part.
+1. Choose **Keep Original Materials** for the game's look, or **Imported Materials & Textures** for your own. With your own, raise Roughness if the surface shines like a mirror.
+1. Under Weights, choose **Keep Imported Weights** if you weighted your model to the exported rig. Otherwise choose **Transfer from Original**.
+1. Choose **Apply Replacement**. Check rigid pieces in **Rig & Weights**, then check **Output Preview**.
+1. Choose **Finish Edit Mesh**, then **Build Mod**, and test the mod in game.
+
+The import keeps the size and position it was exported with; **Fit to Original** moves it onto the game mesh, and **Reset Placement** undoes that.
 
 #### References
 
@@ -3232,4 +3346,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`

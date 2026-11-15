@@ -169,11 +169,23 @@ Abre **Borradores y mods** y elige **Seguir editando** en el borrador o mod crea
 
 ##### ¿Puedo editar un modelo en Blender y traerlo de vuelta?
 
-Usa Exportar… para guardar GLB, FBX u OBJ con sus archivos complementarios, y luego Abrir paquete en CDMW... para traerlo de vuelta. Mantén juntos los archivos complementarios. El retorno exacto necesita identidades estables de vértices y articulaciones; los cambios de topología pueden impedirlo.
+Usa Exportar… para guardar GLB, FBX u OBJ con sus archivos complementarios, y luego **Abrir paquete en CDMW...** para traerlo de vuelta. Mantén juntos los archivos complementarios. El retorno exacto necesita identidades estables de vértices y articulaciones; los cambios de topología pueden impedirlo.
 
 ##### ¿Qué opción de pesos debo elegir al importar en Editor de mallas?
 
 **Conservar pesos importados** requiere el rig del juego correspondiente al modelo. **Reducir a seis influencias** reduce los pesos compatibles al límite del juego. **Mover a huesos padre** conserva los pesos de huesos que el modelo original no usa moviéndolos a un hueso padre. **Transferencia desde el original** copia los pesos de la superficie original; revisa el resultado en **Esqueleto y pesos**.
+
+##### ¿Qué ajustes de exportación de Blender permiten devolver una malla?
+
+Exporta glTF 2.0 limitado a Selected Objects, con Data > Mesh > Attributes marcado, Use Vertex Color en Active e Include All Bone Influences marcado. Guarda encima del GLB exportado, junto a su archivo complementario .meta.json, y luego elige **Abrir paquete en CDMW...**. Todos los pasos están en Ida y vuelta con Blender, en el Editor de mallas.
+
+##### ¿Por qué CDMW rechaza mi malla de Blender?
+
+Sus vértices ya no coinciden con la exportación: se añadieron o borraron vértices, un modificador cambió la topología, no se exportaron los ID de vértice o el archivo regresó en otro formato. El mensaje nombra la parte. Deshaz ese cambio, o usa Importar reemplazo… para una forma nueva.
+
+##### ¿Por qué mi modelo importado brilla como un espejo?
+
+Con **Materiales y texturas importados**, la Rugosidad empieza en 0 % cuando el modelo no tiene mapa ni valor de rugosidad. Sube la Rugosidad para un acabado más mate.
 
 ### [Crear objeto nuevo](#new_item_studio)
 
@@ -208,6 +220,18 @@ En **Cuerpo debajo**, conserva el cuerpo o las capas de ropa que el componente s
 ##### ¿Por qué la tela pintada no se mueve en la vista previa?
 
 Crear objeto nuevo no simula el movimiento de la tela. Mantén **Tela / física de la plantilla** activado para un modelo importado con pintura de tela, aplica la colocación y revisa las advertencias. La tela pintada y las guías generadas son experimentales y no se han comprobado en el juego.
+
+##### ¿Por qué mi objeto importado es diminuto, enorme o está girado?
+
+La armadura y la ropa se colocan exactamente como se exportaron, así que expórtalas de pie y erguidas en el marco corporal del juego, preferiblemente sobre el esqueleto de **Exportar esqueleto GLB…**. **Ajustar a la plantilla** escala, gira y mueve el modelo sobre la plantilla, y **Restablecer rotación** deshace el giro. Para armas, usa **Giro rápido** y los valores de colocación. Luego elige **Aplicar colocación**.
+
+##### ¿Puedo importar FBX?
+
+Sí. CDMW convierte FBX con Blender, por eso pide blender.exe la primera vez. GLB es la mejor opción para modelos con esqueleto.
+
+##### ¿Qué hago si mi modelo tiene demasiados vértices?
+
+Cada sección de malla está limitada a 65.535 vértices. Reduce el modelo en Blender antes de importarlo, por ejemplo con Decimate.
 
 ### [Texturas](#workflow_overview)
 
@@ -672,6 +696,7 @@ Para reutilizar ediciones, **Exportar JSON de edición de prefab...** las guarda
 - [Distribución](#new_item_studio-7)
 - [Salida](#new_item_studio-8)
 - [Solución de problemas](#new_item_studio-9)
+- [Ejemplos prácticos](#new_item_studio-10)
 
 </details>
 
@@ -1077,6 +1102,40 @@ Después activa el mod en DMM y haz clic en Mount.
 > [!NOTE]
 > Distingue el modelo original, los archivos de trabajo, el paquete exportado y el recibo de instalación para que la recuperación no dependa de la sesión de vista previa.
 
+<a id="new_item_studio-10"></a>
+
+### Ejemplos prácticos
+
+**Primera prueba: una copia renombrada de una espada del juego**
+
+1. En **Plantilla**, busca la espada y selecciónala.
+1. En **Identidad**, conserva los ID asignados y escribe un nombre y una descripción en inglés.
+1. En Modelo y ubicación, conserva el modelo propio de la plantilla para esta primera prueba.
+1. En **Distribución**, elige una tienda compatible y fija un precio.
+1. En **Salida**, elige **Construir plan** y lee sus advertencias. Luego exporta una carpeta de mod DMM, o elige **Enviar a DMM**.
+1. En DMM, activa el mod y su entrada de registro de objetos y luego monta. Compra la espada en esa tienda dentro del juego.
+
+Cuando esto funcione, crea un paquete nuevo con tu propio modelo, para que un problema posterior esté en el modelo y no en la configuración del objeto.
+
+**Tu propia espada o escudo desde Blender**
+
+1. En Blender, exporta el modelo como GLB con sus texturas. FBX también funciona, pero necesita Blender elegido en el paso del modelo. Mantén cada sección de malla por debajo de 65.535 vértices.
+1. En **Plantilla**, elige un objeto del juego del mismo tipo de arma.
+1. En Modelo y ubicación, importa tu archivo. Las armas se ajustan a la empuñadura y al extremo pesado de la plantilla.
+1. Usa **Giro rápido**, **Mover**, Rotar y **Escala**, o los valores de colocación, hasta que el arma se vea bien junto a la referencia del personaje desde varios ángulos.
+1. Elige **Aplicar colocación** y luego revisa la Apariencia y el icono.
+1. Elige una tienda en **Distribución**, luego **Construir plan**, y exporta como en el primer ejemplo.
+
+**Armadura o ropa desde Blender**
+
+1. En **Plantilla**, elige un objeto del juego para la misma ranura del cuerpo. Para una prenda que debe ondear, elige una cuya tela se parezca más o menos a la tuya.
+1. En Modelo y ubicación, elige **Exportar esqueleto GLB…** en la fila Esqueleto. Guarda la malla de la plantilla sobre el esqueleto de la variante actual.
+1. En Blender, importa ese GLB. Modela tu prenda de pie y erguida sobre ese cuerpo y asigna sus pesos a ese esqueleto. No muevas, rotes ni escales los huesos, y no apliques una pose como pose de reposo.
+1. Exporta tu prenda desde Blender como GLB, con el esqueleto.
+1. En Pesos, elige **Conservar pesos importados** y luego importa tu archivo. Si se rechaza, el mensaje nombra el hueso que más se desvía. Corrígelo en Blender o elige **Volver a importar con «Transferir desde plantilla»**.
+1. En **Cuerpo debajo**, conserva las capas de cuerpo o ropa que tu prenda ya no necesita recortar. Esto requiere una carpeta de mod DMM.
+1. Elige **Aplicar colocación**, luego **Construir plan**, y exporta una carpeta de mod DMM. Pruébala en el juego con cada personaje que pueda llevar la prenda.
+
 #### Referencias
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1151,6 +1210,8 @@ Después activa el mod en DMM y haz clic en Mount.
 - [Exportar PAC como…](#mesh_editor-14)
 - [Construir mod](#mesh_editor-15)
 - [Atajos de teclado](#mesh_editor-16)
+- [Ida y vuelta con Blender](#mesh_editor-17)
+- [Ejemplos prácticos](#mesh_editor-18)
 
 </details>
 
@@ -1249,7 +1310,7 @@ Un modelo con esqueleto muestra una opción de «Pesos» antes de «**Aplicar Re
 - Revísalas en «**Esqueleto y pesos**» y fíjalas al hueso correcto allí.
 
 - Los modelos conservan su tamaño y posición decodificados.
-- **Fit** to Original es opcional; **Reset** Placement restaura la colocación importada.
+- **Fit to Original** es opcional; **Reset Placement** restaura la colocación importada.
 - **Mod** controla qué se exporta, independientemente de la visibilidad.
 
 > [!WARNING]
@@ -1590,15 +1651,14 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 1. La exportación guarda los cambios actuales y sus archivos complementarios de CDMW sin finalizar la edición.
 1. Mantén los archivos juntos.
 
-- Para reimportar un archivo editado con su archivo complementario, elige Abrir paquete en CDMW... y selecciona su carpeta.
+- Para reimportar un archivo editado con su archivo complementario, elige **Abrir paquete en CDMW...** y selecciona su carpeta.
 - No está disponible la exportación separada a .gltf.
 
 1. Para editar en otra aplicación, conserva el GLB, FBX u OBJ exportado junto con sus archivos complementarios de CDMW.
 
 - El retorno exacto requiere identidades estables de vértices y articulaciones; los modificadores que cambian la topología pueden invalidarlo.
 - En Blender, conserva los atributos _CDMW_VERTEX_ID para GLB o la capa UV CDMW_VERTEX_ID para FBX, exporta las mallas y el esqueleto deseados e incluye todas las influencias de huesos.
-
-1. Sigue la guía de intercambio editable para los ajustes específicos del formato.
+- Ida y vuelta con Blender, al final de este tema, indica los pasos y los ajustes de exportación de Blender.
 
 <a id="mesh_editor-14"></a>
 
@@ -1680,6 +1740,60 @@ El Editor de mallas sigue el idioma seleccionado para la interfaz.
 - **Restablecer** todo recupera los valores predeterminados.
 - Las páginas, las demás formas de selección, las opciones de Operación y las herramientas de cabello empiezan sin teclas.
 - Los cambios se conservan para sesiones posteriores.
+
+<a id="mesh_editor-17"></a>
+
+### Ida y vuelta con Blender
+
+Estos pasos devuelven al mismo archivo del juego una malla del juego que moviste, esculpiste o cambiaste de forma en Blender, siempre que cada parte conserve los mismos vértices.
+
+1. Abre el archivo del juego en el Editor de mallas. Abre **Salida**, elige Exportar… y luego GLB (.glb). Guárdalo en una carpeta nueva y vacía.
+1. Mantén juntos en esa carpeta el GLB exportado y su archivo complementario .meta.json, y no les cambies el nombre.
+1. En Blender, elige File > Import > glTF 2.0 y abre el GLB.
+1. Cambia la forma de la malla moviendo, rotando, escalando o esculpiendo sus vértices. No añadas ni borres vértices, y no apliques Subdivision, Decimate, Remesh ni otros modificadores que cambien la topología.
+1. Selecciona las mallas del modelo y el esqueleto. Deja fuera las formas que solo muestran los huesos.
+1. Elige File > Export > glTF 2.0. En Limit to, marca Selected Objects. En Data > Mesh, marca Attributes y pon Use Vertex Color en Active. Marca Include All Bone Influences y deja +Y Up activado.
+1. Guarda encima del GLB exportado, con el mismo nombre y en la misma carpeta.
+1. En CDMW, abre **Salida**, elige **Abrir paquete en CDMW...** y selecciona la carpeta. Revisa el resultado y luego elige **Finalizar edición de malla** y **Construir mod**.
+
+> [!NOTE]
+> Si CDMW rechaza el archivo, el mensaje nombra la parte cuyos vértices ya no coinciden.
+
+- Deshaz el cambio de topología en Blender, o exporta de nuevo y repite la edición.
+- Devuelve una malla en el formato en que la exportaste: GLB como GLB y FBX como FBX.
+- En FBX, conserva la capa UV CDMW_VERTEX_ID.
+- Blender puede separar vértices compartidos en zonas planas; CDMW los vuelve a unir cuando regresa el GLB.
+
+Para añadir o quitar geometría, o para usar otro modelo, usa Importar reemplazo… en su lugar, como en el segundo ejemplo de abajo.
+
+<a id="mesh_editor-18"></a>
+
+### Ejemplos prácticos
+
+**Quitar una capa de un atuendo**
+
+1. En el Explorador de archivos, busca el PAC del atuendo y elige **Abrir en el Editor de mallas**.
+1. Abre **Partes** y activa **Colores por parte** para ver qué parte es la capa.
+1. Desmarca **Mod** o **Incluir** en esa parte. Ocultarla con **Vista** solo la oculta en la ventana gráfica.
+1. Revisa la **Vista previa de salida**. La capa ya no debería aparecer.
+1. Elige **Finalizar edición de malla** y luego **Construir mod**.
+1. En DMM, activa el mod y móntalo; luego revisa el atuendo en el juego.
+
+> [!NOTE]
+> Si no puedes desmarcar la parte, pasa el puntero sobre ella para ver por qué; un LOD inferior que CDMW no puede asignar impide dejar fuera una parte.
+
+**Poner tu propio modelo en lugar de una malla del juego**
+
+1. Abre en el Editor de mallas el archivo del juego que quieres reemplazar.
+1. Para un modelo que se dobla con el cuerpo, abre **Partes** y elige Exportar esqueleto como GLB…. En Blender, importa ese GLB, ajusta tu modelo a él y asigna los pesos de tu modelo a su esqueleto. No muevas, rotes ni escales los huesos.
+1. Exporta tu modelo desde Blender como GLB, con el esqueleto.
+1. En el Editor de mallas, elige Importar reemplazo… y selecciona tu archivo. Asigna cada parte importada a una parte del juego.
+1. Elige **Conservar los materiales originales** para el aspecto del juego, o **Materiales y texturas importados** para los tuyos. Con los tuyos, sube la Rugosidad si la superficie brilla como un espejo.
+1. En Pesos, elige **Conservar pesos importados** si asignaste los pesos de tu modelo al esqueleto exportado. Si no, elige **Transferencia desde el original**.
+1. Elige **Aplicar Reemplazo**. Revisa las piezas rígidas en **Esqueleto y pesos** y luego la **Vista previa de salida**.
+1. Elige **Finalizar edición de malla**, luego **Construir mod**, y prueba el mod en el juego.
+
+La importación conserva el tamaño y la posición con que se exportó; **Ajustar al original** la coloca sobre la malla del juego, y **Restablecer colocación** lo deshace.
 
 #### Referencias
 
@@ -3229,4 +3343,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`

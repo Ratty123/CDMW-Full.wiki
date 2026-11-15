@@ -169,11 +169,23 @@ Bei einem über Archiv-Browser geöffneten Modell übernimmt **Mesh-Bearbeitung 
 
 ##### Kann ich ein Modell in Blender bearbeiten und zurückbringen?
 
-Speichere mit Exportieren… eine GLB-, FBX- oder OBJ-Datei samt Begleitdateien und kehre über Paket in CDMW öffnen... zurück. Bewahre die Begleitdateien zusammen auf. Die exakte Rückübernahme braucht unveränderte Vertex- und Gelenkidentitäten; Topologieänderungen können sie verhindern.
+Speichere mit Exportieren… eine GLB-, FBX- oder OBJ-Datei samt Begleitdateien und kehre über **Paket in CDMW öffnen...** zurück. Bewahre die Begleitdateien zusammen auf. Die exakte Rückübernahme braucht unveränderte Vertex- und Gelenkidentitäten; Topologieänderungen können sie verhindern.
 
 ##### Welche Gewichtsoption soll ich beim Import in Mesh-Editor wählen?
 
 **Importierte Gewichte beibehalten** benötigt das passende Spiel-Rig des Modells. **Auf sechs Einflüsse reduzieren** begrenzt kompatible Gewichte auf das Spiellimit. **Auf Elternknochen verschieben** behält Gewichte auf Knochen, die das Originalmodell nicht verwendet, indem es sie auf einen Elternknochen verschiebt. **Übertragung vom Original** kopiert Gewichte von der Originaloberfläche; prüfen Sie das Ergebnis unter **Rig und Gewichte**.
+
+##### Welche Exporteinstellungen in Blender bringen ein Mesh zurück?
+
+Exportiere glTF 2.0 beschränkt auf Selected Objects, mit aktiviertem Data > Mesh > Attributes, Use Vertex Color auf Active und aktiviertem Include All Bone Influences. Überschreibe die exportierte GLB-Datei neben ihrer .meta.json-Begleitdatei und wähle dann **Paket in CDMW öffnen...**. Alle Schritte stehen im Mesh-Editor unter Hin und zurück mit Blender.
+
+##### Warum lehnt CDMW mein Mesh aus Blender ab?
+
+Seine Vertices passen nicht mehr zum Export: Vertices wurden hinzugefügt oder gelöscht, ein Modifikator hat die Topologie geändert, die Vertex-IDs wurden nicht exportiert oder die Datei kam in einem anderen Format zurück. Die Meldung nennt das Teil. Mache diese Änderung rückgängig oder verwende Ersatz importieren… für eine neue Form.
+
+##### Warum glänzt mein importiertes Modell wie ein Spiegel?
+
+Bei **Importierte Materialien und Texturen** beginnt die Rauheit bei 0 %, wenn das Modell keine Rauheitskarte und keinen Rauheitswert hat. Erhöhe die Rauheit für eine mattere Oberfläche.
 
 ### [Neuen Gegenstand erstellen](#new_item_studio)
 
@@ -208,6 +220,18 @@ Behalte unter **Körper darunter** die Körper- oder Kleidungsschichten bei, die
 ##### Warum bewegt sich bemalter Stoff nicht in der Vorschau?
 
 Neuen Gegenstand erstellen simuliert keine Stoffbewegung. Lasse **Vorlagenstoff / Physik** für einen Import mit Stoffbemalung aktiviert, wende die Platzierung an und prüfe die Stoffwarnungen. **Bemalter Stoff** und erzeugte Stoffführungen sind experimentell und wurden noch nicht im Spiel geprüft.
+
+##### Warum ist mein importierter Gegenstand winzig, riesig oder falsch gedreht?
+
+Rüstungen und Kleidung werden genau so platziert, wie sie exportiert wurden. Exportiere sie daher aufrecht stehend im Körperkoordinatensystem des Spiels, am besten auf dem Rig aus **Rig als GLB exportieren…**. **An Vorlage anpassen** skaliert, dreht und verschiebt das Modell auf die Vorlage, und **Drehung zurücksetzen** macht die Drehung rückgängig. Verwende bei Waffen **Schnelldrehung** und die Platzierungswerte. Wähle danach **Platzierung anwenden**.
+
+##### Kann ich FBX importieren?
+
+Ja. CDMW wandelt FBX mit Blender um und fragt deshalb beim ersten Mal nach blender.exe. Für Modelle mit Rig ist GLB die bessere Wahl.
+
+##### Was tun, wenn mein Modell zu viele Vertices hat?
+
+Jeder Mesh-Abschnitt ist auf 65.535 Vertices begrenzt. Reduziere das Modell vor dem Import in Blender, zum Beispiel mit Decimate.
 
 ### [Texturen](#workflow_overview)
 
@@ -671,6 +695,7 @@ Um Bearbeitungen wiederzuverwenden, speichert **Prefab-Bearbeitungs-JSON exporti
 - [Verteilung](#new_item_studio-7)
 - [Ausgabe](#new_item_studio-8)
 - [Fehlerbehebung](#new_item_studio-9)
+- [Beispiele aus der Praxis](#new_item_studio-10)
 
 </details>
 
@@ -1063,6 +1088,40 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 > [!NOTE]
 > Halten Sie Originalmodell, Arbeitsdateien, exportiertes Paket und Installationsbeleg getrennt, damit die Wiederherstellung nicht von der Vorschau abhängt.
 
+<a id="new_item_studio-10"></a>
+
+### Beispiele aus der Praxis
+
+**Erster Test: eine umbenannte Kopie eines Spielschwerts**
+
+1. Suchen Sie unter **Vorlage** nach dem Schwert und wählen Sie es aus.
+1. Behalten Sie unter **Identität** die zugewiesenen IDs und geben Sie einen englischen Namen und eine Beschreibung ein.
+1. Behalten Sie unter Modell und Platzierung für diesen ersten Test das eigene Modell der Vorlage.
+1. Wählen Sie unter **Verteilung** einen unterstützten Shop und legen Sie einen Preis fest.
+1. Wählen Sie unter **Ausgabe** **Plan erstellen** und lesen Sie die Warnungen. Exportieren Sie dann einen DMM-Mod-Ordner oder wählen Sie **An DMM senden**.
+1. Aktivieren Sie in DMM die Mod und ihren Eintrag für Gegenstandsregistrierungen und mounten Sie dann. Kaufen Sie das Schwert im Spiel in diesem Shop.
+
+Wenn das funktioniert, erstellen Sie ein neues Paket mit Ihrem eigenen Modell, damit ein späteres Problem am Modell liegt und nicht an der Gegenstandseinrichtung.
+
+**Ein eigenes Schwert oder Schild aus Blender**
+
+1. Exportieren Sie das Modell in Blender als GLB mit seinen Texturen. FBX funktioniert auch, braucht aber Blender, das im Modellschritt ausgewählt ist. Halten Sie jeden Mesh-Abschnitt unter 65.535 Vertices.
+1. Wählen Sie unter **Vorlage** einen Spielgegenstand desselben Waffentyps.
+1. Importieren Sie Ihre Datei unter Modell und Platzierung. Waffen werden an Griff und schwerem Ende der Vorlage ausgerichtet.
+1. Verwenden Sie **Schnelldrehung**, **Verschieben**, **Drehen** und **Skalierung** oder die Platzierungswerte, bis die Waffe aus mehreren Blickwinkeln neben der Charakterreferenz richtig aussieht.
+1. Wählen Sie **Platzierung anwenden** und prüfen Sie dann Darstellung und das Symbol.
+1. Wählen Sie unter **Verteilung** einen Shop, dann **Plan erstellen**, und exportieren Sie wie im ersten Beispiel.
+
+**Rüstung oder Kleidung aus Blender**
+
+1. Wählen Sie unter **Vorlage** einen Spielgegenstand für denselben Körperplatz. Für ein Kleidungsstück, das schwingen soll, wählen Sie eines, dessen Stoff ungefähr zu Ihrem passt.
+1. Wählen Sie unter Modell und Platzierung in der Rig-Zeile **Rig als GLB exportieren…**. Damit wird das Vorlagen-Mesh auf dem Rig der aktuellen Variante gespeichert.
+1. Importieren Sie diese GLB-Datei in Blender. Modellieren Sie Ihr Kleidungsstück aufrecht stehend an diesem Körper und gewichten Sie es auf diese Armature. Verschieben, drehen oder skalieren Sie die Knochen nicht, und wenden Sie keine Pose als Ruhepose an.
+1. Exportieren Sie Ihr Kleidungsstück aus Blender als GLB, mit der Armature.
+1. Wählen Sie unter Gewichte die Option **Importierte Gewichte beibehalten** und importieren Sie dann Ihre Datei. Wird sie abgelehnt, nennt die Meldung den Knochen mit der größten Abweichung. Beheben Sie das in Blender oder wählen Sie **Mit „Von Vorlage übertragen“ erneut importieren**.
+1. Behalten Sie unter **Körper darunter** die Körper- oder Kleidungsschichten, die Ihr Kleidungsstück nicht mehr ausschneiden muss. Dafür ist ein DMM-Mod-Ordner nötig.
+1. Wählen Sie **Platzierung anwenden**, dann **Plan erstellen**, und exportieren Sie einen DMM-Mod-Ordner. Testen Sie ihn im Spiel mit jedem Charakter, der das Kleidungsstück tragen kann.
+
 #### Referenzen
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1137,6 +1196,8 @@ Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 - [PAC exportieren als…](#mesh_editor-14)
 - [Mod erstellen](#mesh_editor-15)
 - [Tastenkürzel](#mesh_editor-16)
+- [Hin und zurück mit Blender](#mesh_editor-17)
+- [Beispiele aus der Praxis](#mesh_editor-18)
 
 </details>
 
@@ -1235,7 +1296,7 @@ Bei einem Modell mit Rig erscheint vor „**Ersatz anwenden**“ eine Auswahl un
 - Prüfen Sie sie in „**Rig und Gewichte**“ und binden Sie sie dort fest an den richtigen Knochen.
 
 - Importe behalten ihre dekodierte Größe und Position.
-- **Fit** to Original ist optional; **Reset** Placement stellt die Importplatzierung wieder her.
+- **Fit to Original** ist optional; **Reset Placement** stellt die Importplatzierung wieder her.
 - **Mod** bestimmt den Exportumfang; die Sichtbarkeit im Ansichtsfenster ist davon unabhängig.
 
 > [!WARNING]
@@ -1557,15 +1618,14 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 1. Der Export speichert die aktuellen Änderungen und ihre CDMW-Begleitdateien, ohne die Bearbeitung abzuschließen.
 1. Bewahren Sie die Dateien zusammen auf.
 
-- Um eine bearbeitete Datei mit ihrer Begleitdatei zurückzuholen, wählen Sie Paket in CDMW öffnen... und dessen Ordner.
+- Um eine bearbeitete Datei mit ihrer Begleitdatei zurückzuholen, wählen Sie **Paket in CDMW öffnen...** und dessen Ordner.
 - Ein separater .gltf-Export ist nicht verfügbar.
 
 1. Bewahren Sie für externe Bearbeitung die exportierte GLB-, FBX- oder OBJ-Datei zusammen mit den CDMW-Begleitdateien auf.
 
 - Eine exakte Rückübernahme braucht stabile Vertex- und Gelenkidentitäten; topologieändernde Modifikatoren können sie ungültig machen.
 - Erhalten Sie in Blender die _CDMW_VERTEX_ID-Attribute für GLB oder die CDMW_VERTEX_ID-UV-Ebene für FBX, exportieren Sie die vorgesehenen Meshes und die Armature und schließen Sie alle Knocheneinflüsse ein.
-
-1. Folgen Sie den formatspezifischen Einstellungen im Leitfaden zum editierbaren Austausch.
+- Hin und zurück mit Blender, am Ende dieses Themas, beschreibt die Schritte und Exporteinstellungen in Blender.
 
 <a id="mesh_editor-14"></a>
 
@@ -1648,6 +1708,60 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 - Alle zurücksetzen stellt die Standardwerte wieder her.
 - Seiten, die übrigen Auswahlformen, die Vorgangsoptionen und die Haarwerkzeuge haben anfangs keine Tasten.
 - Änderungen bleiben für spätere Sitzungen erhalten.
+
+<a id="mesh_editor-17"></a>
+
+### Hin und zurück mit Blender
+
+Mit diesen Schritten bringen Sie ein Spiel-Mesh, das Sie in Blender verschoben, geformt oder umgeformt haben, in dieselbe Spieldatei zurück, solange jedes Teil dieselben Vertices behält.
+
+1. Öffnen Sie die Spieldatei im Mesh-Editor. Öffnen Sie **Ausgabe**, wählen Sie Exportieren… und dann GLB (.glb). Speichern Sie die Datei in einem neuen, leeren Ordner.
+1. Bewahren Sie die exportierte GLB-Datei und ihre .meta.json-Begleitdatei zusammen in diesem Ordner auf und benennen Sie sie nicht um.
+1. Wählen Sie in Blender File > Import > glTF 2.0 und öffnen Sie die GLB-Datei.
+1. Formen Sie das Mesh um, indem Sie seine Vertices verschieben, drehen, skalieren oder modellieren. Fügen Sie keine Vertices hinzu und löschen Sie keine, und wenden Sie weder Subdivision, Decimate, Remesh noch andere Modifikatoren an, die die Topologie ändern.
+1. Wählen Sie die Modell-Meshes und die Armature aus. Lassen Sie die Formen weg, die nur die Knochen anzeigen.
+1. Wählen Sie File > Export > glTF 2.0. Aktivieren Sie unter Limit to die Option Selected Objects. Aktivieren Sie unter Data > Mesh die Option Attributes und setzen Sie Use Vertex Color auf Active. Aktivieren Sie Include All Bone Influences und lassen Sie +Y Up eingeschaltet.
+1. Überschreiben Sie die exportierte GLB-Datei mit demselben Namen im selben Ordner.
+1. Öffnen Sie in CDMW **Ausgabe**, wählen Sie **Paket in CDMW öffnen...** und wählen Sie den Ordner. Prüfen Sie das Ergebnis und wählen Sie dann **Mesh-Bearbeitung abschließen** und **Mod erstellen**.
+
+> [!NOTE]
+> Lehnt CDMW die Datei ab, nennt die Meldung das Teil, dessen Vertices nicht mehr übereinstimmen.
+
+- Machen Sie die Topologieänderung in Blender rückgängig oder exportieren Sie erneut und wiederholen Sie die Bearbeitung.
+- Bringen Sie ein Mesh im exportierten Format zurück: GLB als GLB, FBX als FBX.
+- Behalten Sie bei FBX die UV-Ebene CDMW_VERTEX_ID.
+- Blender kann gemeinsame Vertices auf flachen Flächen aufteilen; CDMW fügt sie wieder zusammen, wenn die GLB-Datei zurückkommt.
+
+Um Geometrie hinzuzufügen oder zu entfernen oder ein anderes Modell zu verwenden, nutzen Sie stattdessen Ersatz importieren…, wie im zweiten Beispiel unten.
+
+<a id="mesh_editor-18"></a>
+
+### Beispiele aus der Praxis
+
+**Einen Umhang aus einem Outfit entfernen**
+
+1. Suchen Sie im Archiv-Browser die PAC-Datei des Outfits und wählen Sie **Im Mesh-Editor öffnen**.
+1. Öffnen Sie **Teile** und schalten Sie **Farben pro Teil** ein, um zu sehen, welches Teil der Umhang ist.
+1. Deaktivieren Sie **Mod** oder **Einschließen** für dieses Teil. Ausblenden über **Ansicht** blendet es nur im Ansichtsfenster aus.
+1. Prüfen Sie die **Ausgabevorschau**. Der Umhang sollte verschwunden sein.
+1. Wählen Sie **Mesh-Bearbeitung abschließen** und dann **Mod erstellen**.
+1. Aktivieren Sie die Mod in DMM, mounten Sie sie und prüfen Sie das Outfit im Spiel.
+
+> [!NOTE]
+> Wenn Sie das Teil nicht deaktivieren können, zeigen Sie mit der Maus darauf, um den Grund zu sehen; eine niedrigere LOD-Stufe, die CDMW nicht zuordnen kann, verhindert das Weglassen eines Teils.
+
+**Ein eigenes Modell anstelle eines Spiel-Meshes einsetzen**
+
+1. Öffnen Sie die Spieldatei, die Sie ersetzen möchten, im Mesh-Editor.
+1. Für ein Modell, das sich mit dem Körper biegt, öffnen Sie **Teile** und wählen Sie Rig als GLB exportieren…. Importieren Sie diese GLB-Datei in Blender, passen Sie Ihr Modell daran an und gewichten Sie es auf ihre Armature. Verschieben, drehen oder skalieren Sie die Knochen nicht.
+1. Exportieren Sie Ihr Modell aus Blender als GLB, mit der Armature.
+1. Wählen Sie im Mesh-Editor Ersatz importieren… und wählen Sie Ihre Datei. Ordnen Sie jedes importierte Teil einem Spielteil zu.
+1. Wählen Sie **Originalmaterialien behalten** für das Aussehen des Spiels oder **Importierte Materialien und Texturen** für Ihre eigenen. Erhöhen Sie bei eigenen Materialien die Rauheit, wenn die Oberfläche wie ein Spiegel glänzt.
+1. Wählen Sie unter Gewichte die Option **Importierte Gewichte beibehalten**, wenn Sie Ihr Modell auf das exportierte Rig gewichtet haben. Andernfalls wählen Sie **Übertragung vom Original**.
+1. Wählen Sie **Ersatz anwenden**. Prüfen Sie starre Teile in **Rig und Gewichte** und danach die **Ausgabevorschau**.
+1. Wählen Sie **Mesh-Bearbeitung abschließen**, dann **Mod erstellen**, und testen Sie die Mod im Spiel.
+
+Der Import behält die Größe und Position, mit der er exportiert wurde; **An Original anpassen** setzt ihn auf das Spiel-Mesh, und **Platzierung zurücksetzen** macht das rückgängig.
 
 #### Referenzen
 
@@ -3196,4 +3310,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`

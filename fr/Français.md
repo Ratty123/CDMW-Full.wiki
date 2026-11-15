@@ -169,11 +169,23 @@ Ouvrez **Brouillons et mods** et choisissez **Continuer l'édition** sur le brou
 
 ##### Puis-je modifier un modèle dans Blender et le réimporter ?
 
-Utilisez Exporter… pour enregistrer un GLB, FBX ou OBJ avec ses fichiers compagnons, puis Ouvrir le paquet dans CDMW... pour le réimporter. Gardez les fichiers compagnons ensemble. Le retour exact exige des identités de sommets et d'articulations stables ; modifier la topologie peut l'empêcher.
+Utilisez Exporter… pour enregistrer un GLB, FBX ou OBJ avec ses fichiers compagnons, puis **Ouvrir le paquet dans CDMW...** pour le réimporter. Gardez les fichiers compagnons ensemble. Le retour exact exige des identités de sommets et d'articulations stables ; modifier la topologie peut l'empêcher.
 
 ##### Quelle option de poids choisir à l'importation dans Éditeur de maillage ?
 
 **Conserver les poids importés** exige le rig du jeu correspondant au modèle. **Réduire à six influences** réduit les poids compatibles à la limite du jeu. **Déplacer vers les os parents** conserve les poids des os que le modèle d’origine n’utilise pas en les déplaçant vers un os parent. **Transfert depuis l'original** copie les poids de la surface d'origine ; vérifiez le résultat dans **Armature et poids**.
+
+##### Quels réglages d'export de Blender permettent de renvoyer un maillage ?
+
+Exportez en glTF 2.0 limité à Selected Objects, avec Data > Mesh > Attributes coché, Use Vertex Color réglé sur Active et Include All Bone Influences coché. Enregistrez par-dessus le GLB exporté, à côté de son fichier associé .meta.json, puis choisissez **Ouvrir le paquet dans CDMW...**. Toutes les étapes figurent dans Aller-retour avec Blender, dans l'Éditeur de maillage.
+
+##### Pourquoi CDMW refuse-t-il mon maillage venant de Blender ?
+
+Ses sommets ne correspondent plus à l'export : des sommets ont été ajoutés ou supprimés, un modificateur a changé la topologie, les ID de sommet n'ont pas été exportés, ou le fichier est revenu dans un autre format. Le message nomme la pièce. Annulez ce changement, ou utilisez Importer un remplacement… pour une nouvelle forme.
+
+##### Pourquoi mon modèle importé brille-t-il comme un miroir ?
+
+Avec **Matériaux et textures importés**, la Rugosité commence à 0 % quand le modèle n'a ni carte ni valeur de rugosité. Augmentez la Rugosité pour un rendu plus mat.
 
 ### [Créer un nouvel objet](#new_item_studio)
 
@@ -208,6 +220,18 @@ Dans **Corps en dessous**, conservez le corps ou les couches de vêtements que l
 ##### Pourquoi le tissu peint ne bouge-t-il pas dans l'aperçu ?
 
 Créer un nouvel objet ne simule pas le mouvement du tissu. Gardez **Tissu / physique de référence** activé pour un modèle importé avec de la peinture de tissu, appliquez le placement et examinez les avertissements. Le tissu peint et les guides générés sont expérimentaux et n'ont pas été vérifiés en jeu.
+
+##### Pourquoi mon objet importé est-il minuscule, énorme ou mal orienté ?
+
+Les armures et vêtements sont placés exactement tels qu'exportés : exportez-les donc debout, droits dans le repère corporel du jeu, de préférence sur l'armature obtenue avec **Exporter l'armature en GLB…**. **Adapter au modèle de référence** met le modèle à l'échelle, le tourne et le déplace sur le modèle de référence, et **Réinitialiser la rotation** annule la rotation. Pour les armes, utilisez **Rotation rapide** et les valeurs de placement. Choisissez ensuite **Appliquer le placement**.
+
+##### Puis-je importer du FBX ?
+
+Oui. CDMW convertit le FBX avec Blender ; il demande donc blender.exe la première fois. GLB est le meilleur choix pour les modèles avec armature.
+
+##### Que faire si mon modèle a trop de sommets ?
+
+Chaque section de maillage est limitée à 65 535 sommets. Réduisez le modèle dans Blender avant de l'importer, par exemple avec Decimate.
 
 ### [Textures](#workflow_overview)
 
@@ -673,6 +697,7 @@ Pour réutiliser des modifications, **Exporter le JSON de modification du prefab
 - [Répartition](#new_item_studio-7)
 - [Sortie](#new_item_studio-8)
 - [Dépannage](#new_item_studio-9)
+- [Exemples concrets](#new_item_studio-10)
 
 </details>
 
@@ -1078,6 +1103,40 @@ Activez ensuite le mod dans DMM et cliquez sur Mount.
 > [!NOTE]
 > Distinguez modèle original, fichiers de travail, paquet exporté et reçu d'installation afin que la récupération ne dépende pas de l'aperçu.
 
+<a id="new_item_studio-10"></a>
+
+### Exemples concrets
+
+**Premier test : une copie renommée d'une épée du jeu**
+
+1. Dans **Modèle**, recherchez l'épée et sélectionnez-la.
+1. Dans **Identité**, gardez les ID attribués et saisissez un nom et une description en anglais.
+1. Dans Modèle et emplacement, gardez le modèle propre au modèle de référence pour ce premier test.
+1. Dans **Répartition**, choisissez une boutique prise en charge et fixez un prix.
+1. Dans **Sortie**, choisissez **Construire le plan** et lisez ses avertissements. Exportez ensuite un dossier de mod DMM, ou choisissez **Envoyer vers DMM**.
+1. Dans DMM, activez le mod et son entrée d'enregistrement des objets, puis montez. Achetez l'épée dans cette boutique en jeu.
+
+Quand cela fonctionne, créez un nouveau paquet avec votre propre modèle, afin qu'un problème ultérieur vienne du modèle et non de la configuration de l'objet.
+
+**Votre propre épée ou bouclier depuis Blender**
+
+1. Dans Blender, exportez le modèle en GLB avec ses textures. FBX fonctionne aussi, mais demande Blender choisi à l'étape du modèle. Gardez chaque section de maillage sous 65 535 sommets.
+1. Dans **Modèle**, choisissez un objet du jeu du même type d'arme.
+1. Dans Modèle et emplacement, importez votre fichier. Les armes sont ajustées sur la poignée et l'extrémité lourde du modèle de référence.
+1. Utilisez **Rotation rapide**, **Déplacer**, **Rotation** et **Échelle**, ou les valeurs de placement, jusqu'à ce que l'arme paraisse correcte face à la référence du personnage sous plusieurs angles.
+1. Choisissez **Appliquer le placement**, puis vérifiez Apparence et l'icône.
+1. Choisissez une boutique dans **Répartition**, puis **Construire le plan**, et exportez comme dans le premier exemple.
+
+**Armure ou vêtement depuis Blender**
+
+1. Dans **Modèle**, choisissez un objet du jeu pour le même emplacement du corps. Pour un vêtement qui doit onduler, choisissez-en un dont le tissu ressemble à peu près au vôtre.
+1. Dans Modèle et emplacement, choisissez **Exporter l'armature en GLB…** dans la ligne Armature. Cela enregistre le maillage du modèle de référence sur l'armature de la variante actuelle.
+1. Dans Blender, importez ce GLB. Modélisez votre vêtement debout, droit sur ce corps, et attribuez ses poids à cette armature. Ne déplacez, ne tournez et ne mettez pas à l'échelle les os, et n'appliquez pas une pose comme pose de repos.
+1. Exportez votre vêtement depuis Blender en GLB, avec l'armature.
+1. Sous Poids, choisissez **Conserver les poids importés**, puis importez votre fichier. S'il est refusé, le message nomme l'os le plus éloigné. Corrigez-le dans Blender, ou choisissez **Réimporter avec « Transférer depuis le modèle »**.
+1. Dans **Corps en dessous**, gardez les couches de corps ou de vêtements que votre vêtement n'a plus besoin de découper. Cela nécessite un dossier de mod DMM.
+1. Choisissez **Appliquer le placement**, puis **Construire le plan**, et exportez un dossier de mod DMM. Testez-le en jeu avec chaque personnage qui peut porter le vêtement.
+
 #### Références
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md)
@@ -1151,6 +1210,8 @@ Activez ensuite le mod dans DMM et cliquez sur Mount.
 - [Exporter le PAC sous…](#mesh_editor-14)
 - [Créer un mod](#mesh_editor-15)
 - [Raccourcis clavier](#mesh_editor-16)
+- [Aller-retour avec Blender](#mesh_editor-17)
+- [Exemples concrets](#mesh_editor-18)
 
 </details>
 
@@ -1249,7 +1310,7 @@ Un modèle avec armature affiche un choix de « Poids » avant « **Appliquer le
 - Vérifiez-les dans « **Armature et poids** » et fixez-les au bon os à cet endroit.
 
 - Les imports conservent leur taille et leur position décodées.
-- **Fit** to Original est facultatif ; **Reset** Placement restaure le placement importé.
+- **Fit to Original** est facultatif ; **Reset Placement** restaure le placement importé.
 - **Mod** contrôle les parties exportées, indépendamment de leur visibilité.
 
 > [!WARNING]
@@ -1590,15 +1651,14 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 1. L’export enregistre les modifications en cours et leurs fichiers associés CDMW sans terminer l’édition.
 1. Conservez ces fichiers ensemble.
 
-- Pour réimporter un fichier modifié avec son fichier associé, choisissez Ouvrir le paquet dans CDMW... et sélectionnez son dossier.
+- Pour réimporter un fichier modifié avec son fichier associé, choisissez **Ouvrir le paquet dans CDMW...** et sélectionnez son dossier.
 - L’export séparé en .gltf n’est pas disponible.
 
 1. Pour modifier dans un autre logiciel, conservez le GLB, FBX ou OBJ exporté avec ses fichiers associés CDMW.
 
 - Un retour exact exige une identité stable des sommets et articulations ; les modificateurs de topologie peuvent l'invalider.
 - Dans Blender, conservez les attributs _CDMW_VERTEX_ID pour GLB ou la couche UV CDMW_VERTEX_ID pour FBX, exportez les maillages et l'armature prévus et incluez toutes les influences des os.
-
-1. Suivez le guide d'échange éditable pour les réglages propres à chaque format.
+- Aller-retour avec Blender, à la fin de ce sujet, donne les étapes et les réglages d'export de Blender.
 
 <a id="mesh_editor-14"></a>
 
@@ -1680,6 +1740,60 @@ Si la modification nécessite des fichiers associés ou plusieurs maillages, uti
 - Tout réinitialiser rétablit les valeurs par défaut.
 - Les pages, les autres formes de sélection, les choix d’Opération et les outils de coiffure commencent sans touche.
 - Les modifications sont conservées pour les sessions suivantes.
+
+<a id="mesh_editor-17"></a>
+
+### Aller-retour avec Blender
+
+Ces étapes renvoient dans le même fichier du jeu un maillage du jeu que vous avez déplacé, sculpté ou remodelé dans Blender, à condition que chaque pièce garde les mêmes sommets.
+
+1. Ouvrez le fichier du jeu dans l'Éditeur de maillage. Ouvrez **Sortie**, choisissez Exporter… puis GLB (.glb). Enregistrez-le dans un nouveau dossier vide.
+1. Gardez ensemble dans ce dossier le GLB exporté et son fichier associé .meta.json, sans les renommer.
+1. Dans Blender, choisissez File > Import > glTF 2.0 et ouvrez le GLB.
+1. Remodelez le maillage en déplaçant, tournant, mettant à l'échelle ou sculptant ses sommets. N'ajoutez ni ne supprimez de sommets, et n'appliquez pas Subdivision, Decimate, Remesh ni d'autres modificateurs qui changent la topologie.
+1. Sélectionnez les maillages du modèle et l'armature. Laissez de côté les formes qui servent seulement à afficher les os.
+1. Choisissez File > Export > glTF 2.0. Sous Limit to, cochez Selected Objects. Sous Data > Mesh, cochez Attributes et réglez Use Vertex Color sur Active. Cochez Include All Bone Influences et laissez +Y Up activé.
+1. Enregistrez par-dessus le GLB exporté, avec le même nom dans le même dossier.
+1. Dans CDMW, ouvrez **Sortie**, choisissez **Ouvrir le paquet dans CDMW...** et sélectionnez le dossier. Vérifiez le résultat, puis choisissez **Terminer l'édition du maillage** et **Créer un mod**.
+
+> [!NOTE]
+> Si CDMW refuse le fichier, le message nomme la pièce dont les sommets ne correspondent plus.
+
+- Annulez le changement de topologie dans Blender, ou exportez à nouveau et refaites la modification.
+- Renvoyez un maillage dans le format exporté : GLB en GLB, FBX en FBX.
+- Pour FBX, gardez la couche UV CDMW_VERTEX_ID.
+- Blender peut séparer des sommets partagés sur les zones plates ; CDMW les réunit à nouveau au retour du GLB.
+
+Pour ajouter ou retirer de la géométrie, ou utiliser un autre modèle, utilisez plutôt Importer un remplacement…, comme dans le deuxième exemple ci-dessous.
+
+<a id="mesh_editor-18"></a>
+
+### Exemples concrets
+
+**Retirer une cape d'une tenue**
+
+1. Dans le Navigateur d'archives, trouvez le PAC de la tenue et choisissez **Ouvrir dans l'Éditeur de maillage**.
+1. Ouvrez **Pièces** et activez **Couleurs par pièce** pour voir quelle pièce est la cape.
+1. Décochez **Mod** ou **Inclure** pour cette pièce. La masquer avec **Vue** la cache seulement dans la fenêtre d'affichage.
+1. Vérifiez l'**Aperçu de la sortie**. La cape doit avoir disparu.
+1. Choisissez **Terminer l'édition du maillage**, puis **Créer un mod**.
+1. Dans DMM, activez le mod et montez-le, puis vérifiez la tenue en jeu.
+
+> [!NOTE]
+> Si vous ne pouvez pas décocher la pièce, survolez-la pour voir pourquoi ; un LOD inférieur que CDMW ne sait pas faire correspondre empêche d'exclure une pièce.
+
+**Mettre votre propre modèle à la place d'un maillage du jeu**
+
+1. Ouvrez dans l'Éditeur de maillage le fichier du jeu que vous voulez remplacer.
+1. Pour un modèle qui se plie avec le corps, ouvrez **Pièces** et choisissez Exporter l’armature en GLB…. Dans Blender, importez ce GLB, ajustez votre modèle dessus et attribuez ses poids à son armature. Ne déplacez, ne tournez et ne mettez pas à l'échelle les os.
+1. Exportez votre modèle depuis Blender en GLB, avec l'armature.
+1. Dans l'Éditeur de maillage, choisissez Importer un remplacement… et sélectionnez votre fichier. Associez chaque pièce importée à une pièce du jeu.
+1. Choisissez **Conserver les matériaux originaux** pour l'aspect du jeu, ou **Matériaux et textures importés** pour les vôtres. Avec les vôtres, augmentez la Rugosité si la surface brille comme un miroir.
+1. Sous Poids, choisissez **Conserver les poids importés** si vous avez attribué les poids de votre modèle à l'armature exportée. Sinon, choisissez **Transfert depuis l'original**.
+1. Choisissez **Appliquer le remplacement**. Vérifiez les pièces rigides dans **Armature et poids**, puis l'**Aperçu de la sortie**.
+1. Choisissez **Terminer l'édition du maillage**, puis **Créer un mod**, et testez le mod en jeu.
+
+L'import garde la taille et la position avec lesquelles il a été exporté ; **Ajustement à l'original** le place sur le maillage du jeu, et **Réinitialiser le placement** annule cela.
 
 #### Références
 
@@ -3228,4 +3342,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.5` · `c45322a578a5`
+CDMW `0.12.0-alpha.5` · `61c3f4d6541f`
