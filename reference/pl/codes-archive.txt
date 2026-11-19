@@ -36,6 +36,12 @@ Kody pochodzą z procesu archiwów, połączenia z CDMW lub odzyskiwania katalog
 
 **Źródło**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW nie zapisuje do folderu gry ani do pamięci podręcznej archiwów. Miejsce docelowe eksportu jest w jednym z nich, zawiera jeden z nich lub prowadzi do niego przez łącze; wybierz folder poza oboma, bez punktu połączenia ani łącza symbolicznego w ścieżce, i wyeksportuj ponownie.
+
+**Źródło**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - Inny proces blokuje plik w sposób powodujący konflikt. Zakończ konkurującą operację i spróbuj ponownie.

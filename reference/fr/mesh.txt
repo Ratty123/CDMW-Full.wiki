@@ -87,11 +87,19 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 
 - `missing`
 
+[`cdmw/domain/mesh/topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+- `Vertex blend(s) {missing} do not correspond to a derived output vertex.`
+
 [`cdmw/domain/mesh/ui_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state.py)
 
 - `Authoring is unavailable for the active output policy.`
 - `Mesh Editor is recovering renderer synchronization. Editing is temporarily unavailable.`
 - `Mesh Editor is synchronizing with the renderer. Editing is temporarily unavailable.`
+
+[`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
+
+- `Mesh Editor unavailable: {reason}`
 
 [`cdmw/modding/mesh_edit_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_edit_ops.py)
 
@@ -120,6 +128,7 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 - `native normal recompute unavailable after in-place mirror`
 - `native normal recompute unavailable after transform`
 - `native refine smooth unavailable`
+- `native remove collapsed faces unavailable`
 - `native remove doubles unavailable`
 - `native selected-face flip normals unavailable`
 - `native separate unavailable`
@@ -302,6 +311,7 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 
 - `cdmw_mesh_lab.exe was not found`
 - `control contract is missing`
+- `shader compiler file is missing or unreadable: {name}`
 - `{path.resolve()}|missing`
 
 [`cdmw/services/mesh_rust_hair.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_hair.py)
@@ -365,17 +375,11 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 [`cdmw/services/mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
 
 - `native mesh editor skin weight edit unavailable; Python skin weight fallback is disabled`
-- `native_skeleton_snapshot_unavailable`
-
-[`cdmw/services/mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
-
-- `native_compare_snapshot_unavailable`
-- `native_uv_snapshot_unavailable`
-- `native_workspace_snapshot_unavailable`
 
 [`cdmw/services/mesh_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls.py)
 
 - `Source material information is unavailable; shader experiments are disabled.`
+- `The chosen texture file does not exist.`
 - `The matching material sidecar is missing or incomplete for: {detail}`
 - `The shader mask is unavailable: {path}. Reopen this mesh from Browse Archives.`
 
@@ -409,7 +413,10 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 [`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
 
 - `Load the archive catalogue to choose a hairstyle. Start is unavailable until it is ready.`
-- `The mounted character is missing its barber registration. Refresh the catalogue.`
+
+[`cdmw/ui/mesh_editor/item_set_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/item_set_preparation.py)
+
+- `These files could not be found in the archives: {missing}`
 
 [`cdmw/ui/mesh_editor/native_preview_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/native_preview_payloads.py)
 
@@ -423,6 +430,10 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 - `native triangle update group unavailable; Python fallback is disabled`
 - `native vertex update group unavailable`
 - `native vertex update group unavailable; Python fallback is disabled`
+
+[`cdmw/ui/mesh_editor/saved_work_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_commands.py)
+
+- `Unavailable`
 
 [`cdmw/ui/mesh_editor/saved_work_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_page.py)
 
@@ -463,7 +474,6 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 [`cdmw/ui/mesh_editor/tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
 
 - `Native Mesh Editor unavailable: C++ mesh core missing.`
-- `{panel_name.value}_provider_unavailable`
 
 [`cdmw/ui/mesh_editor/tab_rust_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_editor.py)
 
@@ -935,6 +945,10 @@ L'opération du moteur a dépassé son délai. Examinez la dernière étape et r
 
 - `native preview-core service timed out`
 
+[`cdmw/services/mesh_service_morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph.py)
+
+- `Resident C++ {command} timed out after {timeout_seconds} s.`
+
 [`cdmw/ui/preview/dotnet_session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/dotnet_session.py)
 
 - `Package replacement timed out.`
@@ -1021,6 +1035,10 @@ L'opération a été annulée ou son propriétaire fermé. Une annulation ne pro
 [`cdmw/ui/mesh_editor/saved_work_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_bridge.py)
 
 - `Continue Editing was cancelled.`
+
+[`cdmw/ui/mesh_editor/saved_work_combine.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_combine.py)
+
+- `Combine into One Mod was cancelled. Nothing was written.`
 
 [`cdmw/ui/mesh_editor/startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/startup_smoke.py)
 
@@ -1320,6 +1338,7 @@ Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez u
 - `Unsupported Mesh Editor copy target: {target}`
 - `Unsupported Mesh Editor output policy: {output_policy}`
 - `Unsupported mesh edit action: {edit_command.action}`
+- `Unsupported mesh edit action: {name}`
 - `Unsupported mesh file type: {Path(source_name).suffix or source_name}`
 - `Unsupported mesh file type: {source_path.suffix or source_path}`
 - `unsupported non-native mesh edit action: {execution.action}`
@@ -1543,6 +1562,11 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 [`cdmw/domain/mesh/morph_targets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/morph_targets.py)
 
 - `Authored target source vertex mapping is incomplete.`
+
+[`cdmw/domain/mesh/topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+- `Topology {label} {parsed} is negative.`
+- `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
 
 [`cdmw/modding/mesh_exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_exporter.py)
 
@@ -1791,6 +1815,10 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 - `This choice has incomplete or ambiguous dependencies.`
 - `This hairstyle has incomplete or ambiguous dependencies.`
 
+[`cdmw/ui/mesh_editor/item_set_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/item_set_preparation.py)
+
+- `This choice has incomplete or ambiguous dependencies.`
+
 [`cdmw/ui/mesh_editor/native_topology_updates.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/native_topology_updates.py)
 
 - `native replace-all topology snapshot is incomplete`
@@ -1931,6 +1959,7 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 - `archive Refit material identity does not match its payload`
 - `invalid decoded jiggle snapshot reference`
 - `invalid host control payload`
+- `morph_state needs an object payload`
 - `payload path escaped the session root`
 - `payload path must be one owned JSON filename`
 
@@ -1973,7 +2002,6 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
-- `DDS upload slice is truncated`
 - `failed to write headless capture PNG header {}: {error}`
 
 <a id="errors-mesh-input"></a>
@@ -2229,6 +2257,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Invalid experimental shader controls.`
 - `Painted cutouts require Patterned reveal.`
 - `Painted transparency requires Transparent surface blending.`
+- `Replacing a material requires the shader's own parameter set.`
 - `Shader controls must name unique material parts.`
 - `Surface response painting requires Transparent surface blending.`
 - `World-object shaders require a static object in Mesh Editor; they cannot be applied to New Item equipment.`
@@ -2261,8 +2290,15 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/domain/mesh/topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
+- `A topology result must keep at least one triangle.`
 - `TOPOLOGY_FACE_ORIGIN_INVALID`
 - `TOPOLOGY_VERTEX_ORIGIN_INVALID`
+- `Topology weight {value} is not a real number.`
+- `Topology weight {value} must be finite and strictly positive.`
+- `Topology {label} must be an integer, not a boolean.`
+- `Topology {label} {value} is not an exact integer.`
+- `Topology {label} {value} is not an integer.`
+- `Vertex blend must carry index, left, right, and factor; got {len(values)} value(s).`
 
 [`cdmw/domain/mesh/translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/translucency.py)
 
@@ -2289,6 +2325,23 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `Source mesh has no finite vertices for skin-weight transfer.`
 - `Target skin-weight position is not finite.`
+
+[`cdmw/domain/packages/mesh_build_combine.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/packages/mesh_build_combine.py)
+
+- `Invalid game file path: {value}`
+- `Select at least two built mods to combine.`
+- `The same built mod is selected more than once.`
+- `These builds cannot be combined: {detail}`
+
+[`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
+
+- `{what}: '{key}' is not a part number.`
+
+[`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
+
+- `Select a mesh in Browse Archives first, or give its path.`
+- `The Mesh Editor did not take the selection.`
+- `This Mesh Editor cannot light a part up.`
 
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
@@ -2596,6 +2649,15 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `particle mesh has invalid coordinates`
 - `particle mesh has invalid triangle indices`
 
+[`cdmw/services/mesh_asset_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_asset_context.py)
+
+- `Cannot delete every part of a source file: {asset.entry.basename}`
+
+[`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
+
+- `Choose an output folder separate from the game and every selected build.`
+- `These builds cannot be combined: {detail}`
+
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
 - `Invalid collision volume restore request.`
@@ -2642,6 +2704,11 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `The loaded hair is not a current barber choice for this character.`
 - `The required hair material was not captured; reopen with its archive dependencies.`
 
+[`cdmw/services/mesh_history_journal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_history_journal.py)
+
+- `journal record digest is invalid`
+- `the history journal has lines that cannot be read`
+
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
 
 - `Mesh export requires a filename without directory components.`
@@ -2653,6 +2720,28 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Invalid island inclusion request.`
 - `Reversible island inclusion requires an original PAC at LOD0.`
 - `Select whole mesh islands before changing their output inclusion.`
+
+[`cdmw/services/mesh_item_set_budget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_budget.py)
+
+- `Cannot prepare a bounded item-set reference mesh`
+
+[`cdmw/services/mesh_item_set_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_editing.py)
+
+- `Cannot delete every part of a source file: {asset.entry.basename}`
+- `Cannot finish sculpted normals for source file: {asset.entry.basename}`
+- `Cannot paste geometry between source files; select its original file`
+- `Item set dependencies do not match the selected mesh`
+- `Item set selection no longer matches its parts`
+- `Topology edits must stay within one source file`
+
+[`cdmw/services/mesh_item_set_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_references.py)
+
+- `Item set dependencies do not match the selected mesh`
+
+[`cdmw/services/mesh_item_set_weights.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_weights.py)
+
+- `Select one or more vertices or whole parts before editing skin weights.`
+- `Selected bone does not belong to this source rig: {asset.entry.basename}`
 
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
@@ -2764,6 +2853,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `The selected editable package does not contain a GLB, FBX, or OBJ mesh.`
 - `The selected skeleton bone is not present in the PAC bone palette.`
 - `Unexpected Mesh session entry: {name}`
+- `Unexpected live texture edit entry: {item.name}`
 - `Vertex inspection requires arguments.`
 - `canonical material compiler returned an invalid generated-channel list`
 - `canonical material compiler returned an invalid submesh list`
@@ -2851,7 +2941,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/services/mesh_rust_preview_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_package.py)
 
-- `Direct preview requires Preview Core material graph v4 and semantics v10.`
+- `Direct preview requires Preview Core material graph v4 or v5 and semantics v10.`
 - `Direct preview requires a conserved Preview Core material graph.`
 - `Effect preview texture archive path is invalid.`
 - `Effect preview texture is not a bounded DDS resource: {archive_path}`
@@ -3007,9 +3097,13 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/services/mesh_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls.py)
 
+- `Invalid replacement texture request.`
+- `Invalid shader preset request.`
 - `Invalid shader-control reset request.`
 - `Select all parts sharing this material and use the same shader controls.`
 - `Select at least one material part for shader controls.`
+- `Texture sides must be powers of two between 4 and 8192; this image is {width}x{height}.`
+- `The chosen texture is not a DDS or a readable image file.`
 
 [`cdmw/services/mesh_skin_import_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skin_import_policy.py)
 
@@ -3076,6 +3170,14 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `Hair icons must be resolved one page at a time.`
 
+[`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
+
+- `CDMW cannot read {profile.name}'s barber list ({profile.mesh_param_path}): {choices} A game update or another mod may have changed it. Loading again will not change this; choose another character, or turn off mods that change this file.`
+
+[`cdmw/ui/mesh_editor/live_edit/browse_viewport.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/live_edit/browse_viewport.py)
+
+- `this viewport cannot edit in place`
+
 [`cdmw/ui/mesh_editor/live_stroke_dispatcher.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/live_stroke_dispatcher.py)
 
 - `; selection restore failed: {type(restore_exc).__name__}: {restore_exc}`
@@ -3090,6 +3192,10 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `This item package no longer exists, so it cannot be reopened.`
 - `This mod's folder no longer exists, so it cannot be reopened.`
 
+[`cdmw/ui/mesh_editor/saved_work_combine.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_combine.py)
+
+- `The selected mods could not be checked: {error}`
+
 [`cdmw/ui/mesh_editor/shell_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/shell_bridge.py)
 
 - `Mesh Editor cannot open: {preflight_reason}.`
@@ -3103,6 +3209,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 [`cdmw/ui/mesh_editor/tab_direct_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_direct_output.py)
 
 - `Mesh output returned an invalid result.`
+- `Some edited textures cannot be written: {detail}`
 
 [`cdmw/ui/mesh_editor/tab_dotnet_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_commands.py)
 
@@ -3155,6 +3262,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/ui/mesh_editor/tab_rust_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_process.py)
 
+- `Browse's viewport cannot edit now`
 - `Mesh Editor does not support the required embedded child-window contract.`
 - `Mesh Editor embedding failed: {reason or 'child window was rejected'}.`
 - `Mesh Editor rejected the operation: {message}`
@@ -3163,6 +3271,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 [`cdmw/ui/mesh_editor/tab_session_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_session_runtime.py)
 
 - `Archive loader returned an invalid result.`
+- `Item set dependencies do not match the selected mesh`
 - `Mesh Editor cannot open: {preflight_reason}`
 - `Mesh Editor cannot open: {preflight_reason}.`
 - `The current Finish must stop before another mesh file can open.`
@@ -3191,6 +3300,10 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 [`cdmw/ui/preview/dotnet_session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/dotnet_session.py)
 
 - `preview package is invalid: {exc}`
+- `this preview process cannot hold an editor window`
+- `this preview process cannot open other windows`
+- `this preview process cannot open pages`
+- `this viewport's helper cannot edit in place`
 
 [`cdmw/ui/preview/profile.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/profile.py)
 
@@ -3211,6 +3324,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `PAC export requires a validated mesh snapshot.`
 - `This edit requires companion files. Use Build Mod to export the complete result.`
 - `{entry.path} is already part of this mod; Layers underneath cannot change it as well.`
+- `{texture.entry.path} is already part of this mod; the edited texture cannot change it as well.`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
 
@@ -3648,7 +3762,6 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `Emission animation requires four numbers`
 - `Glow surface color requires three numbers`
-- `Preview received invalid JSON: {error}`
 - `RGB glow reveal requires four numbers`
 - `Shader controls require 32 numbers`
 - `Translucency requires thickness and extinction numbers`
@@ -3666,38 +3779,47 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `LOD{} material presentation contains invalid material {}`
 - `Preview Core geometry metadata is invalid`
 - `Preview Core material DDS reference is invalid`
-- `Preview Core material contract must be graph v4 and semantics v10`
+- `Preview Core material contract must be graph v4 or v5 and semantics v10`
 - `Preview Core material graph must contain exactly one neutral/base layer`
 - `Preview Core material graph ownership or base contract is invalid`
 - `Preview Core material layer semantics are invalid`
 - `Preview Core {role} path must be one owned filename`
+- `a pending Mesh Editor helper cannot handle {event} before open_session`
 - `archive Refit material reference is invalid`
 - `archive Refit materials require a mesh document`
 - `binary mesh path must be one owned document filename`
 - `binary mesh reference type, count, or size is invalid`
+- `cdmw_command arguments must be an object`
 - `effect texture directory must not be a link`
+- `file must stay inside the session folder`
 - `file reference type or count is invalid`
 - `host message {key} is invalid`
 - `host rejected {event} without a recovery state`
 - `initial replacement material reference is invalid`
 - `initial replacement material states are invalid`
+- `invalid editable piece`
 - `invalid hair rest-state reference`
 - `invalid host control reference`
 - `invalid initial hair state reference`
+- `invalid item set reference identity`
+- `invalid item set reference membership`
 - `material alpha mode {:?} is invalid`
 - `material normal-Y policy {:?} is invalid`
 - `mesh_slider_profiles contains an unexpected entry at {}`
 - `native topology must be committed through CDMW before export`
+- `select_parts needs part numbers`
 - `source.lod_index must be a non-negative integer`
 - `surface-profile coating is invalid`
 - `surface-profile finish is invalid`
 - `surface-profile structure is invalid`
+- `texture edit directory must not be a link`
 - `texture label and one ownership list per LOD are required`
 - `texture path must be one owned DDS filename`
 - `texture reference type or count is invalid`
 - `the manifest must be named manifest.json`
 - `unexpected effect texture entry {name}`
 - `unexpected session entry {name}`
+- `unexpected texture edit entry {name}`
 - `vertex source index is invalid`
 - `vertex submesh is invalid`
 
@@ -3713,7 +3835,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_shader_controls.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_shader_controls.rs)
 
-- `These controls preserve the source maps. Game shader activation, shadows and timing still require an in-game test.`
+- `Lets the net veil and layered glass replace any equipment material, including ones the source checks refuse (Cloth, Cloth_Ver2 and others). Every row of the material is deleted and written anew; only the textures kept below carry over. Colours the source mixes from dye or layers are lost.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
 
@@ -3730,6 +3852,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `This topology action requires Free Edit output`
 - `Tightness requires Surface or Rigid component mode on every selected garment.`
 - `Use the model's own weights. Its rig must be this model's game skeleton: export it with Export Rig GLB…, weight to it in Blender and keep the bones where they are.`
+- `{target} is a helper material for the inside of the model and cannot take imported textures. Map {part} to a main part, join it with one before exporting, or choose Keep Original Materials.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_authoring.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_authoring.rs)
 
@@ -3753,6 +3876,11 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `invalid Rust product control row`
 - `invalid control contract row`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs)
+
+- `Preview received invalid JSON: {error}`
+- `the editor's parent window is invalid: {error}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
 
@@ -3789,6 +3917,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `invalid CDMW LOD{active_lod_index} state`
 - `invalid {option} value '{value}'`
 - `material audit output cannot contain parent traversal: {}`
+- `pending Mesh Editor helper refused: {error}`
 - `{label} rejected: {}`
 - `{option} must be finite`
 - `{option} requires a non-negative integer`
@@ -3917,6 +4046,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `DDS texture has no owning material range`
 - `Invalid experimental shader controls`
 - `PNG dimensions require {expected_len} BGRA bytes, received {}`
+- `adapter requires CPU material composition`
 - `blended material {case}: BGRA pixel {actual:?}, expected {expected:?}`
 - `deformation positions must be finite`
 - `deformation reference contains a non-finite coordinate`
@@ -3945,6 +4075,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `scene transform must be finite and invertible`
 - `selected adapter does not support BC texture upload`
 - `selected adapter does not support filterable RGBA32F texture upload`
+- `the shared adapter cannot present to this window`
 - `translucency factors must be in 0..=1`
 - `translucent surface factors must be in 0..=1`
 - `transmission {case}: BGRA pixel {actual:?}, expected {expected:?}`
@@ -4034,6 +4165,7 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 [`cdmw/domain/mesh/topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
 - `TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`
+- `Vertex origin parent {parent} is outside the original vertex range [0, {original_vertex_count}).`
 
 [`cdmw/domain/mesh/vertex_parameters.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/vertex_parameters.py)
 
@@ -4121,6 +4253,15 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 
 - `Preview-core package exceeds the canonical preview vertex limit.`
 
+[`cdmw/services/mesh_item_set_budget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_budget.py)
+
+- `Selected source file exceeds the Mesh Editor session limits: {first['entry'].basename}`
+- `The selected source and its bounded references exceed the Mesh Editor session limits`
+
+[`cdmw/services/mesh_item_set_weights.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_weights.py)
+
+- `This bone exceeds the weight display limit; no partial influence is shown.`
+
 [`cdmw/services/mesh_morph_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_profiles.py)
 
 - `Morph preset file is empty or exceeds its size limit`
@@ -4147,6 +4288,8 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
 - `CDMW material-state translator returned an out-of-range material index`
+- `Live texture edit is too large: {item.name}`
+- `Live texture edits contain too many entries`
 - `Mesh authoring action label exceeds the 128-character limit`
 - `Mesh channel exceeds finite f32 range`
 - `Mesh command would exceed the 512 MiB state payload limit`
@@ -4213,6 +4356,7 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
 
 - `The draft's edited source files exceed the 1 GiB limit.`
+- `The mod folder's material files exceed the 1 GiB limit.`
 
 [`cdmw/services/mesh_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service.py)
 
@@ -4256,6 +4400,7 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 [`cdmw/services/mesh_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls.py)
 
 - `Shader dependencies exceed the 512 MiB snapshot limit.`
+- `The chosen texture file exceeds the 256 MiB limit.`
 
 [`cdmw/ui/character_finder/preview_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/preview_preparation.py)
 
@@ -4414,12 +4559,14 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 - `mesh_slider_profiles exceeds the directory-depth limit at {}`
 - `mesh_slider_profiles exceeds the total size limit`
 - `mesh_slider_profiles file exceeds the size limit at {}`
+- `session exceeds 768 MiB`
 - `session texture resources exceed the 512 MiB aggregate limit`
 - `source.lod_index exceeds this platform`
 - `surface-profile height scale exceeds profile fallback authority`
 - `the session contains too many effect sprite textures`
 - `the session contains too many material presentation rows`
 - `the session contains too many texture resources`
+- `verified texture sources exceed the 512 MiB limit`
 - `{} exceeds the payload limit`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs)
@@ -4434,6 +4581,10 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 - `translation parts exceed their declared transfer`
 - `translation transfer exceeds available memory`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs)
+
+- `CDMW control queue overflowed`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
 
 - `{kind} {} is {} bytes, above the {max_bytes}-byte limit`
@@ -4445,6 +4596,11 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 - `The skeleton hierarchy contains an out-of-range bone position`
 - `material audit evidence must be outside the source package`
 - `runtime DDS payload offset exceeds its binary length`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_gpu_layers.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_gpu_layers.rs)
+
+- `layer byte budget overflow`
+- `material sources exceed the 512 MiB limit`
 
 [`tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
 
@@ -4496,6 +4652,10 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 - `triangle index {index} exceeds the texture-coordinate count`
 - `triangle index {index} exceeds the vertex count`
 
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lighting_depth.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lighting_depth.rs)
+
+- `orthographic depth proof failed: limit={limit}, samples={samples}, mode={mode:?}, changed={changed}`
+
 <a id="errors-mesh-empty"></a>
 
 ### Aucun élément à traiter
@@ -4537,6 +4697,10 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 - `panel session id must not be empty`
 - `panel unavailability code must not be empty`
 - `panel unavailability message must not be empty`
+
+[`cdmw/domain/mesh/topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+- `An empty topology result cannot retain triangles.`
 
 [`cdmw/domain/mesh/weight_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/weight_transfer.py)
 
@@ -4580,9 +4744,9 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 
 - `{name}: spawn type {spawn_volume} requires a target mesh surface. An empty surface produces no particles; the preview requires an item or character surface selected in the Surface control. That preview selection does not verify the game target binding.`
 
-[`cdmw/services/mesh_layer_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_visibility.py)
+[`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
 
-- `The shrink rules this mesh uses do not cut {', '.join(unlisted)}; there is nothing to change.`
+- `Choose a new or empty output folder. The selected builds are kept as they are.`
 
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
@@ -4640,6 +4804,10 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 [`cdmw/ui/mesh_editor/startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/startup_smoke.py)
 
 - `Mesh Editor startup smoke failed: editable package import returned no validation.`
+
+[`cdmw/ui/mesh_editor/tab_direct_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_direct_output.py)
+
+- `No part in this mod uses the edited textures, so there is nothing to build.`
 
 [`cdmw/ui/mesh_editor/tab_rust_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_process.py)
 
@@ -4758,6 +4926,7 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 [`cdmw/domain/mesh/shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/shader_controls.py)
 
 - `Unknown or duplicate experimental shader control.`
+- `Unknown or duplicate replacement texture.`
 
 [`cdmw/modding/mesh_edit_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_edit_ops.py)
 
@@ -4783,6 +4952,10 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 
 - `Bone {name} already exists.`
 
+[`cdmw/services/mesh_asset_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_asset_context.py)
+
+- `Item set contains duplicate source files`
+
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
 - `Duplicate replacement companion: {edit.source}`
@@ -4796,6 +4969,10 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 
 - `Hair texture identity already exists: {new_path}`
 - `The hair archive contains an incomplete or duplicate bundle.`
+
+[`cdmw/services/mesh_item_set_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_editing.py)
+
+- `Item set contains duplicate source files`
 
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
@@ -4944,6 +5121,7 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 
 - `Conflicting shader controls`
 - `Verified coloured, clear and overlapping glass transmission and material diagnostic pixels.`
+- `duplicate material layer ownership`
 - `material {material} has conflicting RGB glow reveal`
 - `material {material} has conflicting alpha blend modes in LOD {lod_index}`
 - `material {material} has conflicting alpha cutoffs in LOD {lod_index}`
@@ -5058,10 +5236,16 @@ La source, la sélection, la révision ou le résultat ne correspond plus à l'o
 
 - `Hair donor source changed; reopen its draft against the original asset.`
 
+[`cdmw/services/mesh_history_journal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_history_journal.py)
+
+- `journal generation is outside the draft`
+- `journal record names no generation`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `A replacement draft cannot fall back to a generation without its output state.`
 - `Layer generation path escapes the project`
+- `Mesh Editor layer project has no generation to step from`
 - `Morph & Refit generation omitted its runtime state`
 - `Native Mesh Editor returned an incomplete snapshot generation`
 - `No valid Mesh Editor layer-project generation: {detail}`
@@ -5137,6 +5321,7 @@ La source, la sélection, la révision ou le résultat ne correspond plus à l'o
 - `mesh export session changed before capture: expected revision {int(expected_mesh_revision)}, current revision {session.revision}`
 - `native mesh editor session export failed; Python mesh state is stale`
 - `native mesh export revision mismatch: service={captured_revision}, native={native_revision}`
+- `stale resident texture revision: expected {int(expected_revision)}, current {current}`
 - `stale resident texture revision: expected {int(expected_revision)}, current {resource.revision}`
 
 [`cdmw/services/mesh_service_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_reports.py)
@@ -5156,7 +5341,14 @@ La source, la sélection, la révision ou le résultat ne correspond plus à l'o
 - `Cloth paint is unavailable while the native mesh state is stale.`
 - `Cloth pins are unavailable while the native mesh state is stale.`
 - `native mesh editor skeleton controls unavailable; Python mesh state is stale`
+- `native mesh editor skeleton summary unavailable; Python mesh state is stale`
 - `native mesh editor skin weight edit unavailable; Python mesh state is stale`
+
+[`cdmw/services/mesh_service_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_uv.py)
+
+- `native mesh editor UV summary unavailable; Python mesh state is stale`
+- `native mesh editor compare summary unavailable; Python mesh state is stale`
+- `native mesh editor workspace summary failed; Python mesh state is stale`
 
 [`cdmw/ui/mesh_editor/native_preview_payloads.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/native_preview_payloads.py)
 
@@ -5316,10 +5508,12 @@ Les octets, l'empreinte, la signature ou l'identité de la source ne corresponde
 
 [`cdmw/services/mesh_rust_contract.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_contract.py)
 
+- `executable changed while being hashed`
 - `executable could not be hashed`
 - `provenance control contract hash is invalid`
 - `provenance executable hash is invalid`
 - `provenance manifest is missing`
+- `shader compiler provenance is invalid`
 
 [`cdmw/services/mesh_rust_hair.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_hair.py)
 
@@ -5458,6 +5652,7 @@ Le moteur de rendu n'a pas pu créer ou utiliser un périphérique, une surface,
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs)
 
+- `Shader preview failed: {error}`
 - `· GPU warning: {error}{}`
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/gpu_lifecycle.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/gpu_lifecycle.rs)
@@ -5530,13 +5725,17 @@ Les réglages, le schéma du document ou le protocole ne correspondent pas à ce
 
 - `Invalid physics profile settings.`
 
+[`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
+
+- `Load the game archives first: open Browse Archives with the game folder set in Settings > Paths.`
+
 [`cdmw/modding/mesh_glb_interchange.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_glb_interchange.py)
 
 - `Unsupported GLB sidecar schema version: {schema_version}.`
 
 [`cdmw/modding/mesh_native_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_client.py)
 
-- `native mesh-core protocol line exceeds 16 MiB`
+- `native mesh-core protocol line exceeds 256 MiB`
 
 [`cdmw/modding/mesh_native_session_api.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_session_api.py)
 
@@ -5663,19 +5862,24 @@ Les réglages, le schéma du document ou le protocole ne correspondent pas à ce
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
-- `Preview protocol line exceeded its safety limit{detail}`
 - `Preview protocol queue is full{detail}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
 - `CDMW reported a protocol error`
 - `CDMW session protocol failed: {0}`
+- `a pending Mesh Editor helper accepts only its own protocol`
 - `schema, protocol, renderer, or edit backend does not match`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs)
 
 - `schema or LOD collection is invalid`
 - `version, flags, or metadata length is invalid`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs)
+
+- `engine input line over every protocol's bound; dropped`
+- `engine input line over its protocol's bound; dropped`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs)
 
@@ -5708,6 +5912,11 @@ L'écriture, la validation ou la publication de la sortie a échoué. Vérifiez 
 
 - `only a pending panel request can publish a ready value`
 - `only a pending panel request can publish an error`
+
+[`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
+
+- `Export PAC As writes a .pac file.`
+- `Free Edit writes an editable package: give 'destination', an existing folder outside the game.`
 
 [`cdmw/modding/mesh_exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_exporter.py)
 
@@ -5823,6 +6032,7 @@ L'écriture, la validation ou la publication de la sortie a échoué. Vérifiez 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `Only the body is left to write. Turn on Include the body to build it.`
+- `The included item set files have no changes to write`
 
 [`native/cdmw_mesh_core/src/owners/interchange_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_01.cpp)
 
@@ -6104,7 +6314,9 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/domain/mesh/shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/shader_controls.py)
 
+- `This shader has no known parameter layout to rebuild from.`
 - `Unknown colour coverage mapping.`
+- `Unknown texture to leave out of the rebuilt material.`
 - `{field.label}: enter {len(field.default)} value(s) between {field.minimum} and {field.maximum}.`
 - `{name}: restore Glow and Translucency before choosing another shader experiment.`
 
@@ -6121,6 +6333,22 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `stroke buffer accepts StrokeSample values`
 
+[`cdmw/domain/mesh/topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
+
+- `Output triangle {position} names pre-operation face {face_index} outside [0, {previous.output_face_count}).`
+- `Output vertex {index} has more than one blend derivation.`
+- `Output vertex {output_index} copies pre-operation vertex {copy_index} outside [0, {previous_count}).`
+- `Output vertex {output_index} has neither a copy source nor a blend derivation.`
+- `Output vertex {output_index} is both a copy and a blend derivation.`
+- `Vertex blend for output vertex {index} references a pre-operation vertex outside [0, {previous_count}).`
+- `Vertex blend names output vertex {index} outside [0, {output_vertex_count}).`
+- `Vertex origin has no parents.`
+- `Vertex origin has {len(raw_parents)} parent(s) but {len(raw_weights)} weight(s).`
+- `Vertex origin merged to a non-positive parent weight.`
+- `Vertex origin normalization produced a non-positive weight.`
+- `Vertex origin weights do not sum to a positive total.`
+- `Vertex origin weights sum to {math.fsum(normalized)} after normalization.`
+
 [`cdmw/domain/mesh/ui_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/ui_state.py)
 
 - `Mesh Editor renderer synchronization failed. Reload the session to continue editing.`
@@ -6136,6 +6364,46 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Keep the last influence at 1, or add another bone first.`
 - `Skin-weight row has ambiguous influences.`
 - `{channel} needs {width} components.`
+
+[`cdmw/domain/packages/mesh_build_combine.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/packages/mesh_build_combine.py)
+
+- `"{source.label}" lists {item.path} twice.`
+
+[`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
+
+- `An edge of part {part} is not two of its vertices 0 to {count - 1}.`
+- `Give translate, rotate_degrees or scale.`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `Part {part} has triangles 0 to {count - 1}.`
+- `Part {part} has vertices 0 to {count - 1}.`
+- `The Mesh Editor did not take the command.`
+- `The Mesh Editor is working on the last request; try again in a moment.`
+- `The mesh has parts 0 to {len(parts) - 1}.`
+- `The {family} commands are: {', '.join(PANEL_COMMANDS[family])}.`
+- `This Mesh Editor helper does not take editing commands from CDMW; it is older than this app (host_edit_commands_v1).`
+- `This Mesh Editor helper does not take its panels' commands from CDMW; it is older than this app (host_panel_commands_v1).`
+- `{what}: the mesh has parts 0 to {len(parts) - 1}.`
+
+[`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
+
+- `Browse Archives did not show {wanted} as a mesh it can open. search_archive finds the path of a .pac, .pam or .pamlod file.`
+- `Export an .obj or .glb file (FBX needs Blender: use the Export Mesh File button through app_ui_act).`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `The Mesh Editor did not take the command.`
+- `The Mesh Editor did not take the export.`
+- `The Mesh Editor has no command {call.arguments['command']}. commands_list with context mesh_editor lists them.`
+- `The Mesh Editor has {len(rows)} open documents.`
+- `The Mesh Editor is not asking whether to continue a draft.`
+- `The Mesh Editor is still preparing this mesh; mesh_state says when it is ready.`
+- `The Mesh Editor is working on the last request; try again in a moment.`
+- `The mesh has parts 0 to {len(parts) - 1}.`
+- `This Mesh Editor helper does not take commands from CDMW; it is older than this app.`
+
+[`cdmw/mcp/model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py)
+
+- `A checked row is absent from the current Model Library results.`
+- `Use models_output with download_use for a mirror row.`
+- `Wait for the current Model Library task to finish.`
 
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
@@ -6411,6 +6679,19 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `the archives have no {effect_path}`
 
+[`cdmw/services/mesh_asset_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_asset_context.py)
+
+- `Item set lost a part's unique source identity`
+- `Part does not belong to its source file: {asset.entry.basename}`
+
+[`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
+
+- `"{label}" changed since it was checked: {item.path}. Check the builds again.`
+- `"{label}" contains no mod files.`
+- `"{label}" no longer lists {item.path}. Check the builds again.`
+- `Combining these builds into a DMM archive group needs the game folder. Load the game first.`
+- `The built mod folder no longer exists: {root}`
+
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
 - `Another file with this PABV's path is already part of this edit.`
@@ -6485,10 +6766,35 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Finish the imported PAC, then choose Start next edit pass before changing island inclusion.`
 - `Finish the modified PAC, then choose Start next edit pass before changing island inclusion.`
 
+[`cdmw/services/mesh_item_set_budget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_budget.py)
+
+- `Item set material staging escaped its owning directory`
+
+[`cdmw/services/mesh_item_set_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_editing.py)
+
+- `Item set contains no editable files`
+- `Item set inclusion no longer matches its parts`
+- `Item set needs an original game mesh: {entry.basename}`
+- `No editable item set is open`
+- `Part rig differs from its source file: {asset.entry.basename}`
+
+[`cdmw/services/mesh_item_set_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_output.py)
+
+- `Item set output inclusion no longer matches its source sections`
+- `Part lost its original face mapping: {part.name}`
+- `Part lost its original vertex mapping: {part.name}`
+- `Part topology no longer belongs to its source: {part.name}`
+
+[`cdmw/services/mesh_item_set_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_references.py)
+
+- `A set preview supports at most 32 additional model files.`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Experimental replacement draft omitted its coordinate transform.`
 - `Hair draft omitted its authoring state.`
+- `Item set draft inclusion lost its part identity`
+- `Item set draft snapshot lost its source identity`
 - `Mesh Editor layer project source fingerprint does not match this asset`
 - `Native Mesh Editor did not return a snapshot summary`
 - `Native Mesh Editor snapshot omitted a submesh index`
@@ -6500,11 +6806,9 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/services/mesh_layer_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_visibility.py)
 
 - `Choose at least one layer to keep underneath.`
-- `No prefab binds {pac_path}; there is no shrink rule to change.`
 - `No unused {size}-byte visibility tag is available for {old}.`
 - `The game mount catalogue contains an unsafe directory.`
 - `The mounted game has no {SHRINK_PATH}.`
-- `The prefabs that use this mesh have no shrink tag CDMW can change.`
 
 [`cdmw/services/mesh_morph_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_draft.py)
 
@@ -6563,6 +6867,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Export presets outside the internal profile and edit-session folders`
 - `Finish or cancel neutral face editing before loading a different source mesh.`
 - `Free Edit output parent folder no longer exists: {target.parent}`
+- `Mesh Editor companion parts were skipped`
 - `Mesh authoring session is closed`
 - `Mesh candidate UV count does not match positions`
 - `Mesh candidate belongs to another session`
@@ -6591,6 +6896,8 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Morph profiles changed while the command result was being finalized.`
 - `Morph profiles changed while the shadow session was being created.`
 - `Morph runtime cleanup is pending: {type(exc).__name__}: {exc}; defer failed: {type(defer_exc).__name__}: {defer_exc}`
+- `Open one piece separately before importing a replacement`
+- `Open one piece separately before loading a Refit source`
 - `Physics profile context belongs to a different archive entry.`
 - `Preview Core applied surface-profile fallback {name} over authored data`
 - `Preview Core surface-profile confidence does not match its material category`
@@ -6719,8 +7026,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
 
+- `A combined mod needs at least one game file.`
 - `Built mods are removed from the list, never deleted here.`
 - `Choose an existing mod folder.`
+- `Choose between 1 and 64 models that this folder contains.`
 - `Enter a name.`
 - `Only built mods can be removed from the list.`
 - `The mod folder no longer contains the edited mesh.`
@@ -6732,6 +7041,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `This draft is not in CDMW's draft folder.`
 - `This draft was made from another version of the game file and has no saved copy of it.`
 - `This folder contains no mesh files.`
+- `This folder holds more than one copy of the same game file. Choose the folder of a single mod or variant.`
 - `This mesh has no draft yet.`
 - `This mod folder is already in the list.`
 - `This project no longer exists.`
@@ -6745,10 +7055,17 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Import a replacement or change part inclusion before choosing replacement output.`
 - `Mesh Editor has unsaved geometry layers; retry saving or explicitly close without saving`
 - `Mesh Editor paste returned no geometry`
+- `Mesh Editor recovery snapshot session failed to open.`
 - `Mesh layer project assigns one submesh to multiple layers`
 - `Mesh layer project does not account for every saved submesh`
 - `Mesh layer project omitted its layer list`
 - `Replacement draft snapshot session failed to open.`
+- `Saved steps are not restored while Morph & Refit is open; its history ends with the session.`
+- `The draft's history could not be read fully when it opened, so this session adds no step to it and removes nothing ({session.history_journal_readonly}).`
+- `The opened state of %s could not be journalled; its first step stays the oldest Undo.`
+- `The saved step could not be restored ({exc}). History stops at the last good step; the draft is unchanged.`
+- `The saved step could not be restored ({problem}). History stops at the last good step; the draft is unchanged.`
+- `This saved step holds Morph & Refit state, which is restored only when the draft reopens.`
 - `Turn outfit corrections back on before editing the mesh.`
 - `Undo the replacement operations before switching output policy.`
 - `Unknown Mesh Editor layer: {requested}`
@@ -6819,6 +7136,9 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Resident C++ Morph & Refit runtime snapshot omitted retained bytes.`
 - `Resident C++ Morph & Refit runtime snapshot restore failed. {reason}`
 - `Resident C++ morph report omitted submesh counts.`
+- `Resident C++ {command} failed.`
+- `Resident C++ {command} failed: {reason}`
+- `The mesh helper lost this edit's Morph & Refit state: one of its jobs did not finish in time, or the helper started again. Cancel this edit and open the model again to keep using Morph & Refit.`
 
 [`cdmw/services/mesh_service_morph_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph_authoring.py)
 
@@ -6901,7 +7221,9 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/services/mesh_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls.py)
 
+- `Replacement textures are supported on equipment models only.`
 - `Shader material sources are ambiguous.`
+- `The image could not be encoded as DDS. Choose a DDS file instead.`
 - `{name}: restore Glow and Translucency before choosing another shader experiment.`
 
 [`cdmw/services/mesh_shader_controls_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls_preview.py)
@@ -6995,6 +7317,19 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `The registered hairstyle needs one unambiguous mounted prefab.`
 - `Unknown Hair reference role`
 
+[`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
+
+- `None of {profile.name}'s {listed} barber hairstyles can be opened in Hair Tools. Choose another character.`
+- `{profile.name}'s barber list ({profile.mesh_param_path}) is not in the loaded archives. Refresh the archive catalogue, then use Retry loading choices.`
+
+[`cdmw/ui/mesh_editor/item_set_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/item_set_preparation.py)
+
+- `The archive catalogue changed while preparing the item set.`
+
+[`cdmw/ui/mesh_editor/live_edit/end_edit_prompt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/live_edit/end_edit_prompt.py)
+
+- `Finish is not available while the editor is starting, restarting or parked. Show its tab and try again when the editor is ready, or choose Discard.`
+
 [`cdmw/ui/mesh_editor/refit_reference_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_reference_preparation.py)
 
 - `the archive worker could not list the authored bodies ({error})`
@@ -7048,6 +7383,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/ui/mesh_editor/tab_direct_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_direct_output.py)
 
 - `Run validation successfully before building a mesh mod.`
+- `The mod was not built. {message}`
 
 [`cdmw/ui/mesh_editor/tab_dotnet_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_commands.py)
 
@@ -7061,7 +7397,6 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/ui/mesh_editor/tab_dotnet_named_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_named_commands.py)
 
-- `Mesh .NET editor layer command failed: {exc}`
 - `Mesh .NET editor part action failed: {command}: {exc}`
 
 [`cdmw/ui/mesh_editor/tab_dotnet_part_colour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_part_colour.py)
@@ -7125,6 +7460,8 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Mesh Editor became ready before hello.`
 - `Mesh Editor command queue is full`
 - `Mesh Editor could not create its embedded native host window.`
+- `Mesh Editor could not restart after its 3D view stopped: {error}`
+- `Mesh Editor did not finish preparing its renderer and textures.`
 - `Mesh Editor handshake failed: {exc}.`
 - `Mesh Editor is not ready for authoring commands`
 - `Mesh Editor process failed.{suffix}`
@@ -7133,6 +7470,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Mesh Editor wrote non-JSON data to its control stream.`
 - `Rust renderer reported an error`
 - `The Mesh Editor executable package changed while its shadow session was being prepared. Open the mesh again to use the newly validated package.`
+- `The pre-started Mesh Editor did not accept its session.`
 - `replace`
 - `session id does not match`
 
@@ -7189,6 +7527,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `Model resolution failed: {message}`
 
+[`cdmw/ui/preview/dotnet_host_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/dotnet_host_protocol.py)
+
+- `The preview window could not be placed in its viewport (Windows error {code}).`
+
 [`cdmw/ui/preview/dotnet_session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/dotnet_session.py)
 
 - `Authoritative Mesh Editor state could not be restored.`
@@ -7207,6 +7549,8 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Preview renderer identity or embedded window did not match.`
 - `Preview renderer reported the wrong profile.`
 - `Preview session restarted before capture completed.`
+- `The finished mesh could not be shown; Browse shows the file as it was before the edit.`
+- `The finished package failed to load (%s); Browse's own scene is back.`
 - `authoring package belongs to a different active edit session. Close the current editor before opening another mesh.`
 - `helper started with the wrong runtime profile.`
 - `replace`
@@ -7214,6 +7558,16 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/ui/preview/dotnet_session_localization.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/dotnet_session_localization.py)
 
 - `Helper localization keys are absent from the host catalog: {detail}`
+
+[`cdmw/ui/preview/engine_channel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/engine_channel.py)
+
+- `replace`
+
+[`cdmw/ui/preview/engine_viewport.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/engine_viewport.py)
+
+- `Browse's preview process could not open this window.`
+- `The window could not be opened.`
+- `replace`
 
 [`cdmw/ui/preview_widgets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview_widgets.py)
 
@@ -7247,11 +7601,13 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
+- `A texture-only mod needs edited textures.`
 - `An archive result needs a workspace output folder.`
 - `Archive Refit output target no longer matches the loaded source`
 - `Archive mesh path escapes the loose package`
 - `Choose an edited GLB, FBX, or OBJ mesh.`
 - `DMM Mesh Editor output needs a package folder`
+- `Edited textures are written only by Build Mod.`
 - `Layers underneath apply only to Build Mod outputs.`
 - `Loose Mesh Editor output needs a package folder`
 - `Mesh archive-group packages are supported only for the DMM manager profile`
@@ -7262,6 +7618,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
 
+- `Mesh Editor could not bind the resolved preview textures: {exc}`
 - `{exc} (session cleanup pending: {cleanup_exc})`
 - `{failure} (session cleanup pending: {cleanup_exc})`
 
@@ -7537,14 +7894,20 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs)
 
+- `Click the scalp to place the root`
 - `Draw is available in Create hairstyle. Existing hair can be reshaped, cut or deleted.`
 - `Group sections from one material at a time, then set their shared root`
+- `Start the stroke on the scalp`
 - `mouse sample density changed smoothing by {error}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_motion.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_motion.rs)
 
 - `Hair display stopped: {error}`
 - `Motion stopped: {error}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_handoff.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_handoff.rs)
+
+- `Your latest changes could not be saved to the draft.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle.rs)
 
@@ -7563,12 +7926,16 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `A preview capture is already in progress`
 - `Preview document could not create its requested LOD`
-- `Preview input failed: {error}`
+- `The renderer was lost while editing.`
 - `binary descriptor byte length does not match its declaration`
 - `failed to load the initial Preview package`
+- `preview changed while textures were preparing`
+- `preview could not follow the edit's parts: {error}`
+- `preview could not show its own mesh again: {error}`
 - `triangle update index count is not divisible by three`
 - `triangle update position count does not match source indices`
 - `vertex update position count does not match source indices`
+- `window falls back to a device of its own: {error}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
 
@@ -7577,6 +7944,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+- `CDMW closed the control input{detail}`
 - `CDMW control input failed: {error}`
 - `CDMW session IO failed: {0}`
 - `CDMW session JSON failed: {0}`
@@ -7593,11 +7961,13 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Preview Core {role} size does not match`
 - `binary mesh path escaped the session root`
 - `binary mesh reference size does not match`
+- `cdmw_command names no command CDMW may send`
 - `document has no source LOD {lod_index}`
 - `effect sprite path escaped the package texture directory`
 - `effect sprite reference does not match its DDS contract`
 - `effect texture directory does not conserve declared resources`
 - `file reference size does not match`
+- `highlight_part needs a part number or null`
 - `host message identity does not match`
 - `host state session identity does not match`
 - `host {event} omitted its authoritative state`
@@ -7612,6 +7982,8 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `material texture tint is outside 0..=2`
 - `material {label} is outside {minimum}..={maximum}`
 - `mesh_slider_profiles contains a link at {}`
+- `open_session needs a manifest path`
+- `run_command names no editor command`
 - `source LOD {source_lod_index} is not present in the authoring document`
 - `surface-profile anisotropy was not enabled for rendering`
 - `surface-profile confidence does not match its category`
@@ -7619,6 +7991,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `surface-profile family does not match its material category`
 - `texture path escaped the session root`
 - `texture reference size does not match`
+- `texture_update {what}`
 - `unknown hairstyle preset`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs)
@@ -7636,6 +8009,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
 
 - `Could not save editor layout: {error}`
+- `Roughness and Metallic are not available for this item's material shader.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/keyboard.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/keyboard.rs)
 
@@ -7644,7 +8018,6 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/refit_diagnostics.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/refit_diagnostics.rs)
 
 - `Fit highlight failed: {error}`
-- `Fit to body`
 - `Fit to body:`
 - `Part highlight failed: {error}`
 - `clearance displacement solve did not converge`
@@ -7654,6 +8027,16 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Choose a resolved bone.`
 - `Enter all three components of the normal direction.`
 - `Enter one or more changes first.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs)
+
+- `CDMW closed the control input`
+- `Preview input failed: {error}`
+- `a line for a viewport that is not open was dropped`
+- `engine input thread could not start: {spawn_error}`
+- `the editor's renderer could not start: {error}`
+- `the editor's window could not be created: {error}`
+- `the preview's renderer is not ready`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/loader.rs)
 
@@ -7684,6 +8067,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Axis scale failed: {error}`
 - `CDMW LOD{} material {} presentation could not be installed`
 - `CDMW audit package has no material-owned triangles`
+- `CDMW authoring document could not create LOD{source_lod_index}`
 - `CDMW handshake failed: {error}`
 - `CDMW material audit capture failed`
 - `CDMW material audit wrote {} captures to {}`
@@ -7701,6 +8085,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Mesh Editor event loop failed`
 - `Mesh load failed: {message}`
 - `Preview event loop failed`
+- `Reference materials failed: {error}`
 - `Skeleton overlay upload failed: {error}`
 - `The host did not provide an editable skeleton hierarchy`
 - `The skeleton hierarchy bone counts do not match`
@@ -7719,6 +8104,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `failed to load CDMW audit package {}`
 - `failed to load CDMW capture package {}`
 - `failed to open CDMW session {}`
+- `failed to open CDMW session {}: {error}`
 - `failed to read material audit capture {}`
 - `failed to reserve a unique capture temporary beside {}`
 - `failed to reserve capture temporary file {}`
@@ -7727,6 +8113,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `frame failed: {error}`
 - `mesh upload failed: {error}`
 - `only one CDMW capture package type may be supplied`
+- `pending Mesh Editor helper could not announce itself: {error}`
 - `skeleton overlay upload failed: {error}`
 - `window creation failed: {error}`
 - `{label} failed: {error}`
@@ -7813,6 +8200,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Capture material owns no visible triangles`
 - `DDS texture upload failed: {0}`
 - `DDS upload plan contains {} mip levels for a declared count of {}`
+- `another DDS upload is still pending`
 - `constant emissive factors without a texture did not change any rendered pixel`
 - `deformation reference has {} positions for {} current vertices`
 - `failed to create headless capture PNG {}: {error}`

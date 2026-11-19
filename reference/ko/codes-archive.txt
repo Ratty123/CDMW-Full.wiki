@@ -36,6 +36,12 @@
 
 **소스**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW는 게임 폴더나 아카이브 캐시에 쓰지 않습니다. 내보내기 대상이 그중 하나의 안에 있거나, 그것을 포함하거나, 링크를 통해 그 안으로 이어집니다. 둘 다의 바깥에 있고 경로에 정션이나 심볼릭 링크가 없는 폴더를 선택한 후 다시 내보내세요.
+
+**소스**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - 다른 프로세스의 파일 잠금이 충돌합니다. 해당 작업을 종료한 뒤 다시 시도하세요.

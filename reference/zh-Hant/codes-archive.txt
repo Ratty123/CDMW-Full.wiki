@@ -36,6 +36,12 @@
 
 **來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW 不會寫入遊戲資料夾或封存快取。匯出目標位於其中之一內、包含其中之一，或透過連結指向其中之一；請選擇兩者之外、路徑上沒有連接點或符號連結的資料夾，然後重新匯出。
+
+**來源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - 其他處理程序持有衝突的檔案鎖定。請結束衝突操作後重試。

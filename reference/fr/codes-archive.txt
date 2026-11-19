@@ -36,6 +36,12 @@ Ces codes proviennent du processus d'archives, de sa liaison avec CDMW ou de la 
 
 **Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW n'écrit pas dans le dossier du jeu ni dans le cache des archives. La destination de l'exportation se trouve dans l'un d'eux, en contient un ou y mène par un lien ; choisissez un dossier hors des deux, sans jonction ni lien symbolique sur son chemin, puis exportez à nouveau.
+
+**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - Un autre processus verrouille le fichier de manière incompatible. Fermez l'opération concurrente puis réessayez.

@@ -30,6 +30,20 @@
 
 - `A socket unlock material is missing from the active item table.`
 
+[`cdmw/mcp/new_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_fields.py)
+
+- `Choose existing shops. Unavailable: {unknown}.`
+- `Item groups {sorted(missing)} are outside the current search results.`
+
+[`cdmw/mcp/new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py)
+
+- `Drafts & Mods is unavailable in this workspace.`
+
+[`cdmw/mcp/new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py)
+
+- `These parts or layers are unavailable: {sorted(missing)}.`
+- `This part is unavailable in the Translucency editor.`
+
 [`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
 
 - `Missing behavior animation dependency.`
@@ -71,17 +85,6 @@
 [`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
 
 - `Source folder does not exist.`
-
-[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
-
-- `Mounted archive is missing or outside the game folder: {pamt}`
-- `Mounted item {key} is missing required assets: {detail}`
-- `Mounted material {path} is missing a required texture: {texture}`
-- `The underlying game ItemInfo table is unavailable. Use the original mod folder instead.`
-
-[`cdmw/services/new_item_overlay_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_overlay_preview.py)
-
-- `Installed item {item_key} is missing from the currently mounted item table.`
 
 [`cdmw/services/new_item_recipes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipes.py)
 
@@ -222,12 +225,6 @@
 
 - `Operation cancelled.`
 
-[`cdmw/ui/new_item/overlay_manager_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/overlay_manager_dialog.py)
-
-- `Change cancelled. The installed overlays are unchanged.`
-- `Operation finished or cancelled. Refresh to read the installed state.`
-- `Starting fresh cancelled. The saved overlay set is unchanged.`
-
 <a id="errors-items-unsupported"></a>
 
 ### Неподдерживаемые операции
@@ -308,6 +305,10 @@
 
 - `Unsupported reference kind, ownership or lifetime.`
 
+[`cdmw/mcp/new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py)
+
+- `Unsupported New Item control {type(widget).__name__}.`
+
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
 - `Map icon texture is missing or unsupported.`
@@ -321,11 +322,6 @@
 [`cdmw/services/new_item_eye_cover_overlap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_eye_cover_overlap.py)
 
 - `Cannot turn off the character visibility test in this existing package safely. Export to a new mod folder for the off comparison.`
-
-[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
-
-- `Unsupported metadata inside a mounted archive: {path}`
-- `Unsupported mounted archive folder: {name}. Use the original mod folder instead.`
 
 [`cdmw/services/new_item_recipe_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipe_outputs.py)
 
@@ -443,13 +439,9 @@
 
 - `Incomplete table pair in mod base: {path}`
 
-[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
-
-- `Mounted overlay {name} has an incomplete ItemInfo table pair.`
-
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
-- `The source item table already contains custom items: {detail}. Their records would be included in the exported tables. To create a separate mod, unmount existing item mods and read the archives again before building the plan. To combine mounted items, select Include mounted items in a new mod and rebuild. To extend a mod folder, select it with Add to existing mod. Source: {snapshot.iteminfo.payload_entry.pamt_path}`
+- `The source item table already contains custom items: {detail}. Their records would be included in the exported tables. To create a separate mod, unmount existing item mods and read the archives again before building the plan. To extend a mod folder, select it with Add to existing mod. Source: {snapshot.iteminfo.payload_entry.pamt_path}`
 - `the rebuilt stat block did not parse back the way it was written`
 - `{self.template.string_key} has no decoded stat block; stats, prices and socket items cannot be edited`
 
@@ -464,7 +456,7 @@
 [`cdmw/services/new_item_snapshot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_snapshot.py)
 
 - `ItemInfo row {entry.row_id} did not decode: {exc} Source: {pair.payload_entry.path} ({pair.payload_entry.pamt_path}); row offset 0x{start}, length {end - start} bytes.`
-- `ItemInfo row {row.row_id} did not decode: {exc} Source: {iteminfo.payload_entry.path} ({iteminfo.payload_entry.pamt_path}); row offset 0x{start}, length {end - start} bytes.`
+- `ItemInfo row {row.row_id} did not decode: {exc} {scope}Source: {iteminfo.payload_entry.path} ({iteminfo.payload_entry.pamt_path}); row offset 0x{start}, length {end - start} bytes.`
 - `StoreInfo did not decode: {exc}`
 
 [`cdmw/services/new_item_template_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_template_materials.py)
@@ -699,6 +691,31 @@
 - `Translucency thickness and extinction must be between 0 and 1.`
 - `Transparency masks must name unique selected parts.`
 
+[`cdmw/mcp/new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py)
+
+- `Select an effect layer.`
+- `That bonus is not selected at this level.`
+- `There is no such selected perk.`
+
+[`cdmw/mcp/new_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_fields.py)
+
+- `Search for the previously selected groups before removing them, or clear the filter.`
+- `The selected reward consumer changed while its details loaded.`
+
+[`cdmw/mcp/new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py)
+
+- `Wait for the selected template to finish loading.`
+
+[`cdmw/mcp/new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py)
+
+- `Paint points must be within the {width} by {height} mask.`
+- `Select a model first.`
+
+[`cdmw/mcp/new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py)
+
+- `{name} is required for this action.`
+- `{value} is not an available choice.`
+
 [`cdmw/services/new_item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_behavior.py)
 
 - `Blocked {table} dependency {key}.`
@@ -751,12 +768,13 @@
 - `Invalid or oversized field JSON manifest.`
 - `This semantic export retains required package intent. Import it through CDMW or select it in Merge; it cannot be used as an ordinary mod folder or a New Item base.`
 
-[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+[`cdmw/services/new_item_painting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_painting.py)
 
-- `Cannot read the installed archive list (meta/0.papgt). Read the archives again.`
-- `No separate mounted overlay archives were found. Items written into the shipped archives cannot be recovered by this option; use their original mod folder.`
-- `Only the current mounted result is preserved; already overwritten changes cannot be recovered automatically.`
-- `The shipped archives also contain custom items; their original assets cannot be isolated. Use the original mod folder. Item IDs: {detail}`
+- `{name} is not a key in this row.`
+
+[`cdmw/services/new_item_painting_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_painting_preview.py)
+
+- `The picture {source.name} cannot be read: {exc}`
 
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
@@ -804,9 +822,7 @@
 
 [`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
 
-- `A combined mod from mounted items must be written to a new folder. Choose another mod name.`
-- `Cannot create a separate mod from source tables containing other custom items: {detail}. Unmount existing item mods and read the archives again before building the plan, or rebuild with Include mounted items in a new mod or Add to existing mod.`
-- `Installing a new item into the game archives requires explicit confirmation.`
+- `Cannot create a separate mod from source tables containing other custom items: {detail}. Unmount existing item mods and read the archives again before building the plan, or rebuild with Add to existing mod.`
 
 [`cdmw/services/new_item_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_shader_controls.py)
 
@@ -884,6 +900,10 @@
 
 - `Invalid behavior value, range or record structure.`
 
+[`cdmw/ui/new_item/item_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview.py)
+
+- `The resident viewport rejected the preview package.`
+
 [`cdmw/ui/new_item/item_preview_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview_materials.py)
 
 - `A progressive material upgrade requires a placement scene.`
@@ -896,10 +916,18 @@
 
 - `Invalid stat or passive skill value.`
 
+[`cdmw/ui/new_item/mod_merge_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/mod_merge_dialog.py)
+
+- `These mods cannot be combined into one package. CDMW combines mods built from item packages.`
+
 [`cdmw/ui/new_item/model_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/model_import.py)
 
 - `Installed character models are fitting references only and cannot be exported.`
 - `Run imported skin preflight against the selected template before Apply placement.`
+
+[`cdmw/ui/new_item/painting_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/painting_dialog.py)
+
+- `{len(self._frames)} frames found; {left_out} left out because CDMW cannot map their canvas.`
 
 [`cdmw/ui/new_item/panels_model_preview_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_model_preview_mixin.py)
 
@@ -1249,6 +1277,10 @@
 
 - `the import owns no material wrapper with a base colour texture; nothing to route`
 
+[`cdmw/services/new_item_painting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_painting.py)
+
+- `{root.name} holds another mod, or one CDMW has no record of. Choose an empty folder, or a painting mod CDMW made on this computer.`
+
 [`cdmw/services/new_item_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_variants.py)
 
 - `The variant import contains no supported mesh geometry.`
@@ -1340,6 +1372,10 @@
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
 - `Map icon registry has conflicting filename attributes.`
+
+[`cdmw/services/new_item_painting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_painting.py)
+
+- `{path} already exists; a new painting must not overwrite it.`
 
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
@@ -1474,16 +1510,6 @@
 
 - `PAPGT checksum does not match its body`
 
-<a id="errors-items-recovery"></a>
-
-### Отказы безопасности и восстановления
-
-Операция не может подтвердить безопасность записи, отката или восстановления. Сохраните резервные копии и квитанции, изучите отчёт восстановления и следуйте документированной процедуре для конкретной цели. Не обходите подтверждение и не удаляйте материалы восстановления.
-
-[`cdmw/ui/new_item/panels_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_output.py)
-
-- `Nothing to move: no archive file differs from the oldest backup of it, so the shipped archives carry no installed item.`
-
 <a id="errors-items-gpu"></a>
 
 ### Ошибки графики и отрисовки
@@ -1586,7 +1612,7 @@
 
 [`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
 
-- `Direct archive installation is no longer available. Use Install as an overlay or write a mod folder.`
+- `Installing into the game is no longer available. Write a mod folder, or send the item to DMM.`
 
 [`cdmw/services/new_item_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_table_edits.py)
 
@@ -1723,6 +1749,66 @@
 
 - `Parts sharing one material need the same transparency mask. Import them separately to paint each part.`
 
+[`cdmw/mcp/new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py)
+
+- `Choose an effect first. The Layers editor supports at most 16 layers.`
+- `Enter a valid colour, for example #ff8844.`
+- `Find the effect in the library first with the search action.`
+- `The Layers editor is not ready.`
+- `The staged effect could not be applied.`
+- `There is no such effect layer.`
+- `There is no such equipment preset.`
+
+[`cdmw/mcp/new_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_fields.py)
+
+- `Enter text for this language.`
+- `Only an added stat can be removed.`
+- `The page allows up to {_MAX_EXTRA_LEVELS} added levels.`
+- `The reward consumer is outside the loaded choices.`
+- `There is no such recipe output on the page.`
+- `There is no such row on the page.`
+
+[`cdmw/mcp/new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py)
+
+- `Check compatibility with the merge action first.`
+- `Choose existing source mod folders.`
+- `Item {key} is not in the snapshot.`
+- `Read the archives first.`
+- `There is no item package at {path}.`
+- `Use a Create New Item package filename ending in .cdmw.`
+
+[`cdmw/mcp/new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py)
+
+- `Close the current transparency painter first.`
+- `Open Model Library and find a model first.`
+- `The transparency painter could not be prepared.`
+- `The transparency painter is still preparing.`
+- `The transparency stroke is still preparing.`
+- `There is no such imported part in Skin weights.`
+- `There is no such model component.`
+- `There is no such row in Model Library.`
+- `This paint mode has one mask target.`
+- `{detail} Set uniform_scale to false to enter all three axes.`
+
+[`cdmw/mcp/new_item_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_output.py)
+
+- `Choose an output folder first.`
+- `There is no folder {folder}.`
+
+[`cdmw/mcp/new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py)
+
+- `Create New Item is not open yet: app_open_tool new_item_studio shows it; ask again when it is built.`
+- `Name the template: match (text in its row) or row (its number).`
+- `New painting is not open: new_item_painting_open opens it.`
+- `No template in the list matches. new_item_search changes the list.`
+
+[`cdmw/mcp/new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py)
+
+- `Complete the file or colour dialog before editing the item.`
+- `Create New Item is not open yet: app_open_tool new_item_studio shows it; ask again when it is built.`
+- `Enter a number from {widget.minimum()} to {widget.maximum()}.`
+- `Wait for the current operation to finish, then try again.`
+
 [`cdmw/services/new_item_acquisition_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_acquisition_index.py)
 
 - `Static table round trip failed`
@@ -1829,23 +1915,42 @@
 
 - `Incompatible mod base {folder}: {path} uses a different static-table format. Rebuild the affected items for this game version; the folder is preserved.`
 
-[`cdmw/services/new_item_mounted_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mounted_base.py)
+[`cdmw/services/new_item_painting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_painting.py)
 
-- `Mounted file is not in the current archive catalogue: {path}. Read the archives again.`
-- `Mounted overlay file is hidden by a shipped archive: {path}. Review the mount order first.`
-- `Mounted overlay {name} contains no readable files.`
-- `Mounted overlay {name} refers to an archive outside its folder.`
-- `Mounted overlays already conflict: {label} (item {key}) from {name} is hidden or overwritten by another table. Merge the original mod folders to resolve this first.`
-- `Mounted texture registration is ambiguous or does not match its DDS: {path}`
-- `No added items were found in the active mounted tables. Read the archives again or use a separate mod.`
-- `The mounted textures have no readable meta/0.pathc registry. Use the original mod folder.`
+- `A custom painting has not been tested in the game. Check it there before sharing the mod.`
+- `Add at least one painting.`
+- `Choose a frame for the painting.`
+- `Icon registry: {exc}`
+- `The frame {mesh} is not one CDMW can use.`
+- `The game has no StringInfo table for the icon names.`
+- `The game has no file {path}.`
+- `The game has no icon registry ({ICON_REGISTRY_PATH}).`
+- `The game has no {gimmick_path}.`
+- `The game has no {stem} table.`
+- `The game tables have not been read yet. Read the archives first.`
+- `The game's housing groups have no {PICTURE_GROUP_NAME}.`
+- `The gimmick names no prefab.`
+- `The picture could not be encoded: CDMW's texture helper is not available.`
+- `The {language} gimmick texts have no entry for {src.name}.`
+- `The {language} item texts have no description for {src.name}.`
+- `The {language} item texts have no entry for {src.name}.`
+- `its gimmick names another housing object`
+- `its icon is not named after the item`
+- `its item names another gimmick`
+- `its material file names no mesh`
+- `its painting {chosen.name} has no icon file`
+- `its prefab names {len(pamis)} material files, not one`
+- `{label}: give the painting an English name.`
+- `{label}: unknown picture fit {request.fit}.`
+- `{own.name}: the encoded picture is not {texture_plan.width} x {texture_plan.height}.`
+- `{own.name}: the frame's prefab could not be copied: {exc}`
+- `{root.name} has lost {path} of {painting.get('internal_name')}. Build the paintings into a new folder.`
 
-[`cdmw/services/new_item_overlay_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_overlay_preview.py)
+[`cdmw/services/new_item_painting_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_painting_preview.py)
 
-- `A mounted archive is outside the game package.`
-- `Installed item {item_key} has no previewable model.`
-- `The overlay folder is outside the game package.`
-- `This overlay is no longer mounted. Refresh Installed overlays.`
+- `The frame {frame.stem} could not be read for the 3D view.`
+- `The frame {frame.stem} has no canvas part to show the picture on.`
+- `The game has no file {frame.mesh}.`
 
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
@@ -1910,14 +2015,10 @@
 
 [`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
 
-- `Choose a new output folder outside the game installation for the combined mod.`
-- `The archive mutation service is not available in this window.`
-- `The plan changes nothing.`
 - `The plan names no archive to install into.`
 - `The previous archive group escapes the mod package.`
 - `Unknown loose-mod manager profile {manager}; one of {', '.join(LOOSE_EXPORT_PROFILES)}`
 - `the spec asks for a generated icon; give an icon or an image to build one from`
-- `{GAME_EXECUTABLE} is running; close the game before installing, its archives are open.`
 - `{snapshot.row(spec.template_key).string_key} has no icon file to shape the new one after`
 
 [`cdmw/services/new_item_settings.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_settings.py)
@@ -2015,6 +2116,7 @@
 - `ambiguous`
 - `inherited`
 - `not_equipment`
+- `not_player_equipment`
 
 [`cdmw/ui/new_item/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller.py)
 
@@ -2087,8 +2189,10 @@
 
 - `Fast textures remain visible; full textures failed to load: {failure}`
 - `The material preview ended without a package.`
+- `The preview could not be built: {message}`
 - `The resident viewport is not available here.`
 - `The resident viewport is not available here. ({self._host_error})`
+- `The viewport reported an error.`
 - `new_item_direct_texture_tier_failed; continuing with full quality`
 
 [`cdmw/ui/new_item/item_preview_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/item_preview_materials.py)
@@ -2109,9 +2213,10 @@
 - `Imported weights belong to another template variant; import against this variant again.`
 - `replace`
 
-[`cdmw/ui/new_item/overlay_manager_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/overlay_manager_dialog.py)
+[`cdmw/ui/new_item/painting_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/painting_dialog.py)
 
-- `Wait for the current operation to finish, then refresh.`
+- `The 3D view could not be shown.`
+- `The 3D view is not available here: {exc}`
 
 [`cdmw/ui/new_item/panels_model_preview_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_model_preview_mixin.py)
 
@@ -2119,7 +2224,6 @@
 
 [`cdmw/ui/new_item/panels_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/panels_output.py)
 
-- `Overlay installation failed: {message}`
 - `The mod was created, but its folder could not be opened: {root}`
 - `The plan could not be built: {message}`
 
@@ -2173,9 +2277,7 @@
 - `Another mesh was opened while this model was being prepared.`
 - `Archive read failed: {message}`
 - `Effect indexing failed: {message}`
-- `Enter an archive folder number from 0036 to 9999, or leave it blank for Auto.`
 - `No deferred page {index}`
-- `The archive mutation service is not available in this window.`
 - `The archives could not be read for a new item. {message}`
 - `{launch.title} could not be continued: {exc}`
 - `{launch.title} could not be continued: {message}`
@@ -2194,10 +2296,8 @@
 
 [`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
 
-- `Choose either mounted items or an existing mod folder as the base.`
 - `No image in {source} matched the new item closely enough; pick a file instead.`
 - `No package tables (0.pamt) were found under {root}.`
-- `The archive mutation service is not available in this window.`
 
 [`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
 

@@ -299,6 +299,8 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 [`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
 
 - `Cannot identify the material shader.`
+- `Cannot identify the material's parameter block.`
+- `Cannot identify the material's permutation block.`
 - `EyeCover requires Create New Item texture preparation.`
 - `EyeCover requires an explicit {name} binding; its game default uses a face texture.`
 - `Painted cutouts require owned mask texture preparation.`
@@ -371,6 +373,10 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 - `Generated DDS has the wrong preview dimensions: expected {expected_width}x{expected_height}, got {info.width}x{info.height}`
 - `Source {channel} DDS failed readback: {source_info.reason or 'invalid DDS metadata'}`
 
+[`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
+
+- `Item set dependencies do not match the selected mesh`
+
 [`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
 
 - `committed resident material resource must be a DDS file`
@@ -439,6 +445,10 @@ A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Redu
 
 - `Cannot atlas/bake {target_name}: atlas size {atlas_width}x{atlas_height} exceeds 4096.`
 
+[`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
+
+- `Preview Core manifest exceeds the 16 MiB limit`
+
 [`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
 
 - `resident material parameter sequence is too large`
@@ -458,6 +468,7 @@ A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Redu
 - `Preview Core source DDS count exceeds this platform`
 - `Preview Core source DDS decode count overflowed`
 - `Preview Core source DDS reference count overflowed`
+- `Transformed material sources exceed the 512 MiB limit`
 
 <a id="errors-materials-empty"></a>
 
@@ -675,8 +686,12 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 [`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
 
 - `Ambiguous material binding: {name}`
+- `Ambiguous material binding: {wrapper.submesh_name}`
 - `Dye roughness is inactive because the source hair dye alpha is zero. This edit will not enable dye or change its colour.`
+- `Rebuilding needs a source material with a base colour texture.`
+- `Rebuilding the parameter layout is supported on equipment models only.`
 - `The static material has no parameter block.`
+- `This shader has no known parameter layout to rebuild from.`
 - `World-object and equipment shaders use different vertex pipelines.`
 - `{field.label}: the owned texture override was not prepared.`
 
@@ -852,6 +867,10 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 [`cdmw/services/mesh_material_publication.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_publication.py)
 
 - `failed`
+
+[`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
+
+- `The resolved Archive Browser texture package could not be leased.`
 
 [`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
 

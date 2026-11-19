@@ -53,6 +53,16 @@
 - `Current HKX type registry is unavailable.`
 - `Current {field_name} is unavailable.`
 
+[`cdmw/core/archive_hkx_structural_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_structural_edits.py)
+
+- `Item {item_index} does not exist.`
+- `No replaceable string equals {missing[0]}.`
+
+[`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+- `A reference names a missing item.`
+- `{len(missing)} item(s) are not reached by any known reference ({', '.join(names)}); an unlisted reference field may point at them.`
+
 [`cdmw/core/prefab_array_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_array_edit.py)
 
 - `Element {index} is missing from the resized collection`
@@ -159,7 +169,7 @@
 
 [`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
 
-- `unsupported_sdk`
+- `Unsupported packed integer marker 0x{first}.`
 
 [`cdmw/core/archive_hkx_xml_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_xml_import.py)
 
@@ -302,7 +312,9 @@
 
 [`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
 
-- `malformed`
+- `Item {index} payload is not count x stride bytes.`
+- `PTCH has trailing bytes.`
+- `Truncated section header at {offset}.`
 
 [`cdmw/core/archive_hkx_xml_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_xml_import.py)
 
@@ -479,6 +491,11 @@
 - `{shape_label}.mass_properties must be an object.`
 - `{shape_label}.sphere_radius must be greater than zero.`
 
+[`cdmw/core/archive_hkx_joint_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_joint_limits.py)
+
+- `{key} cannot be edited.`
+- `{key} must be between {field.minimum} and {field.maximum}.`
+
 [`cdmw/core/archive_hkx_patch_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_patch_ops.py)
 
 - `physics_tuning record {record.index} cannot infer a fixed item stride.`
@@ -529,6 +546,20 @@
 - `{name}[{index}].offset must be an integer byte offset.`
 - `{name}[{index}].value must be finite.`
 - `{name}[{index}].value must be numeric.`
+
+[`cdmw/core/archive_hkx_structural_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_structural_edits.py)
+
+- `HKX strings cannot contain NUL characters.`
+
+[`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+- `A relative reference cannot name the null item.`
+- `Data order must name every item exactly once.`
+- `ITEM size is not a whole number of entries.`
+- `Item {index} ({type_names[item.type_index]}) starts at {item.offset}, the layout rule gives {expected}.`
+- `Section {tag} has unexpected flags {sections[tag][1]}.`
+- `Unexpected INDX layout {[section[0] for section in index]}.`
+- `Unexpected TAG0 layout {[section[0] for section in level1]}.`
 
 [`cdmw/core/crimson_formats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/crimson_formats.py)
 
@@ -638,6 +669,11 @@
 - `Prefab edit JSON source path does not match the selected prefab.`
 - `Prefab placement replacement must be ASCII in V1.`
 
+[`cdmw/services/hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
+
+- `Replacing the collision cannot be combined with other edits.`
+- `This file cannot be edited.`
+
 [`cdmw/services/independent_prefab_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_package.py)
 
 - `A prefab replacement must be bounded prefab bytes.`
@@ -738,6 +774,10 @@
 - `{shape_label}.hull_topology.face_records[{expected_index}] exceeds face_indices length.`
 - `{shape_label}.sphere_radius cannot be patched because the sphere payload is too small.`
 
+[`cdmw/core/archive_hkx_joint_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_joint_limits.py)
+
+- `{joint.class_name} has no {key} limit.`
+
 [`cdmw/core/archive_hkx_patch_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_patch_ops.py)
 
 - `HKX mesh primitive record {record.index} is too small for its declared primitive count.`
@@ -748,6 +788,14 @@
 - `{field_name} payload is too small for {record.count} float3 row(s).`
 - `{field_name} payload is too small for {record.count} float4 row(s).`
 - `{field_name} payload is too small for {record.count} pair(s).`
+
+[`cdmw/core/archive_hkx_structural_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_structural_edits.py)
+
+- `Strings are limited to {_MAX_STRING_BYTES - 1} bytes.`
+
+[`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+- `ITEM count {count} is outside the measured range.`
 
 [`cdmw/core/crimson_formats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/crimson_formats.py)
 
@@ -876,6 +924,10 @@
 ### 已存在或冲突的输出
 
 目标已存在，或与其他包或操作冲突。请先检查，再选择独立的输出名称或使用工具明确提供的替换流程。不要为了消除警告而删除未知文件或合并相互覆盖的模组。
+
+[`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+- `Item {index} ({type_names[item.type_index]}) overlaps or is misaligned.`
 
 [`cdmw/core/crimson_formats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/crimson_formats.py)
 
@@ -1085,8 +1137,8 @@
 
 [`cdmw/core/archive_hkx_joint_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_joint_limits.py)
 
-- `bad_edit`
-- `unproven_edit`
+- `Item {data_item} is not the constraint data of a listed joint.`
+- `{joint.name or joint.child_body}: the minimum is above the maximum.`
 
 [`cdmw/core/archive_hkx_mesh_export_helpers_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_mesh_export_helpers_0.py)
 
@@ -1119,24 +1171,31 @@
 
 - `ignore`
 
-[`cdmw/core/archive_hkx_structural_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_structural_edits.py)
-
-- `bad_edit`
-- `unproven_edit`
-
 [`cdmw/core/archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
 
-- `bad_item_table`
-- `bad_layout`
-- `bad_model`
-- `bad_patch_table`
-- `bad_reference`
-- `bad_section`
-- `bad_type_table`
-- `nonzero_padding`
-- `unproven_layout`
-- `unproven_type`
-- `unreached_items`
+- `A reference word lies outside its item.`
+- `An item of {type_names[type_index]} overruns DATA.`
+- `DATA does not end with zero padding to 16 bytes.`
+- `ITEM 0 is not the null item.`
+- `ITEM word 0x{word} is outside the measured kinds.`
+- `Item type {type_name} (kind 0x{kind}) has no measured stride and alignment.`
+- `Item {index} has count {item.count}.`
+- `Null relative slot at DATA {word_offset} has count {count}.`
+- `PTCH groups are not in ascending type order.`
+- `PTCH offsets are not ascending.`
+- `PTCH word at DATA {word_offset} names item {target}.`
+- `Padding before item {index} is not zero.`
+- `Reference word at DATA {word_offset} lies outside every item.`
+- `Relative array at DATA {word_offset} counts {count}, its item holds {items[target].count}.`
+- `Relative slot at DATA {word_offset} is also a PTCH entry.`
+- `Relative slot {type_names[item.type_index]}+{spec.offset} at DATA {word_offset} does not land on an item.`
+- `SDK {sdk} is not the measured {HKX_TAGFILE_SDK_VERSION}.`
+- `Section {tag} at {offset} overruns its parent.`
+- `TNA1 ends inside a packed integer.`
+- `TNA1 names string {index}; TST1 holds {len(strings)}.`
+- `TYPE has no TST1/TNA1 tables.`
+- `The file is not one TAG0 section.`
+- `The file's tables are inconsistent ({type(exc).__name__}: {exc}).`
 
 [`cdmw/core/crimson_formats.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/crimson_formats.py)
 
@@ -1343,9 +1402,12 @@
 
 [`cdmw/services/hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
 
-- `bad_edit`
-- `unproven_edit`
-- `verification_failed`
+- `A joint edit changed byte {position} outside the edited joints.`
+- `A joint edit changed the file size.`
+- `The edited file does not rebuild exactly.`
+- `The name '{text}' did not read back.`
+- `There are no changes to save.`
+- `{key} did not read back as {value}.`
 
 [`cdmw/services/independent_prefab_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_authoring.py)
 

@@ -36,6 +36,12 @@ These codes come from the archive worker, its connection to CDMW, or catalogue r
 
 **Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW does not write into the game folder or the archive cache. The export destination is inside, contains or leads through a link into one of them; choose a folder outside both, with no junction or symbolic link on its path, and export again.
+
+**Source**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - Another process holds a conflicting file lock. Close the competing operation and retry.

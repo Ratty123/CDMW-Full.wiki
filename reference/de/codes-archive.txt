@@ -36,6 +36,12 @@ Diese Codes stammen vom Archivprozess, seiner Verbindung zu CDMW oder der Katalo
 
 **Quelle**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW schreibt nicht in den Spielordner oder den Archiv-Cache. Das Exportziel liegt in einem davon, enthält einen davon oder führt über eine Verknüpfung hinein; wählen Sie einen Ordner außerhalb beider, ohne Junction oder symbolische Verknüpfung im Pfad, und exportieren Sie erneut.
+
+**Quelle**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - Ein anderer Prozess hält eine widersprüchliche Dateisperre. Beenden Sie den konkurrierenden Vorgang und versuchen Sie es erneut.

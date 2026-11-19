@@ -25,6 +25,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Target material sidecar was not found; donor sidecar bytes will be written to the derived target sidecar path.`
 - `{len(donor_texture_missing_paths)} donor sidecar DDS reference(s) were not found in the archive index.`
 
+[`cdmw/core/chacha20.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chacha20.py)
+
+- `OpenSSL ChaCha20 is unavailable: {_openssl_failure}`
+
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
 
 - `Character appearance bundle file is missing: {relative_path}`
@@ -80,6 +84,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Glow material bindings were not found: {detail}`
 - `RGB glow material bindings were not found: {detail}`
 
+[`cdmw/core/painting_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/painting_picture.py)
+
+- `The picture {source.name} does not exist.`
+
 [`cdmw/core/pipeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pipeline.py)
 
 - `Missing planner entry for DDS rebuild: {rel_display}`
@@ -121,10 +129,28 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `The template hair choice does not exist.`
 
+[`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
+
+- `The folder for the output does not exist: {parent}`
+
 [`cdmw/domain/pac_xml_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/pac_xml_editor.py)
 
 - `Could not locate RGB attributes for {field.parameter_name}.`
 - `Could not locate a safe editable value for {field.parameter_name}.`
+
+[`cdmw/mcp/errors.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/errors.py)
+
+- `unavailable`
+
+[`cdmw/mcp/rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py)
+
+- `The output folder does not exist: {target}`
+- `The {key} page is unavailable.`
+- `{control.text()} is unavailable.`
+
+[`cdmw/mcp/turn_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/turn_tools.py)
+
+- `The {editor.kind} history has changed or is unavailable.`
 
 [`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
 
@@ -163,31 +189,6 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `{len(missing_parts)} part(s) have missing/incomplete UV data or no faces.`
 - `{missing + partial} part(s) have missing or partial tangent data.`
 - `{missing_normals} part(s) have missing or partial normals.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `An action result is missing, failed or ambiguous; recover before input.`
-- `Baseline observation only; native item scenarios and launch/save operations are unavailable.`
-- `The bound game input desktop is unavailable or changed.`
-- `The execution ownership record is missing after work began; preserve this unknown state.`
-- `The owned execution journal is missing; preserve this unknown state.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `The live context is missing its owned game/session receipt.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `The active save-context ownership record is missing; preserve all trees.`
-
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
-
-- `The active input desktop is unavailable.`
-- `The desktop geometry is unavailable.`
-- `The game window is unavailable or hung.`
-- `The input desktop changed or is unavailable.`
-- `The input recovery supervisor is unavailable.`
-- `The owned game window is unavailable.`
 
 [`cdmw/services/character_context_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/character_context_service.py)
 
@@ -235,10 +236,6 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `The game texture registry is unavailable.`
 - `{name}: the recorded baseline for {path} is unavailable. Use the matching game version and include any required base mod.`
 
-[`cdmw/services/overlay_inventory_details.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/overlay_inventory_details.py)
-
-- `This earlier overlay is managed as one bundle. Individual ownership history is unavailable.`
-
 [`cdmw/services/translucency_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/translucency_surface.py)
 
 - `Translucency material bindings were not found: {detail}`
@@ -260,6 +257,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `Not in the loaded archives: {', '.join(missing)}`
 - `{path} is missing; reinstall Character Creator.`
+
+[`cdmw/ui/commands/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/commands/registry.py)
+
+- `Unavailable`
 
 [`cdmw/ui/item_icons/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/item_icons/tab.py)
 
@@ -331,9 +332,17 @@ Falta un programa auxiliar, una biblioteca o un entorno requerido, está bloquea
 
 Otro proceso mantiene un bloqueo de archivo incompatible. Cierra la operación que lo utiliza y reintenta.
 
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
+[`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
 
-- `The observed window belongs to another process.`
+- `The painting dialog is busy (reading the frames or building).`
+
+[`cdmw/core/painting_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/painting_records.py)
+
+- `The frame's material file has {len(blocks)} materials named {wanted}, not one.`
+
+[`cdmw/mcp/item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py)
+
+- `An icon output is already running.`
 
 <a id="errors-other-timeout"></a>
 
@@ -341,23 +350,13 @@ Otro proceso mantiene un bloqueo de archivo incompatible. Cierra la operación q
 
 La operación del motor superó el tiempo límite. Revisa la última etapa y reintenta tras solucionar la causa.
 
+[`cdmw/automation/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/bridge.py)
+
+- `no {name} event within the timeout`
+
 [`cdmw/core/common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/common.py)
 
 - `External helper timed out: %s`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `Every device state needs an explicit bounded deadline.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `The {self.state} state exceeded its deadline.`
-- `Unknown device-test deadline.`
-
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
-
-- `Invalid frame capture timeout.`
-- `Target-window capture timed out; no game pixels were certified.`
 
 [`cdmw/services/fbx_blender_conversion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/fbx_blender_conversion.py)
 
@@ -381,22 +380,21 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Texture Replacer build cancelled by user.`
 
+[`cdmw/mcp/jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py)
+
+- `Cancelled.`
+
+[`cdmw/mcp/read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py)
+
+- `Cancelled.`
+
+[`cdmw/mcp/server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py)
+
+- `Cancelled.`
+
 [`cdmw/services/application_shutdown_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/application_shutdown_service.py)
 
 - `Archive write cancelled because CDMW is closing.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `A refused focus request permits only cleanup and cancellation, not further execution.`
-- `Cancellation does not establish complete input cleanup.`
-- `Execution cancelled; the bound game remains running and baseline completion is not established.`
-- `Exit cleanup cancellation does not establish zero input and complete release.`
-- `Exit cleanup must pin the original cancelled execution journal.`
-- `Exit cleanup requires one exact cancelled legacy close request with complete input cleanup.`
-- `Exit cleanup terminal status lacks matching completion or zero-input cancellation evidence.`
-- `The cancelled execution has unexpected later events.`
-- `The execution cancellation record is inconsistent.`
-- `This execution already {run.state}; it cannot be cancelled again.`
 
 [`cdmw/services/dmm_send_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_send_process.py)
 
@@ -409,6 +407,19 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`cdmw/services/game_executable_fingerprints.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_executable_fingerprints.py)
 
 - `Game executable check cancelled.`
+
+[`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
+
+- `Cancelled before anything was changed; the backup is kept.`
+
+[`cdmw/ui/ai_connections/catalogue_calls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/catalogue_calls.py)
+
+- `Cancelled.`
+- `The request was cancelled, for example because the archives were reloaded.`
+
+[`cdmw/ui/ai_connections/context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/context.py)
+
+- `Cancelled.`
 
 [`cdmw/ui/character_finder/creator_look.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/creator_look.py)
 
@@ -606,6 +617,15 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `Unsupported PAC XML encoding: {declared}`
 - `{field.parameter_name} is read-only because its value format is not safely recognized.`
 
+[`cdmw/mcp/schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py)
+
+- `{where} uses unsupported keywords: {sorted(unknown)}`
+
+[`cdmw/mcp/ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
+
+- `The field is read-only.`
+- `The text is read-only.`
+
 [`cdmw/modding/pac_cloth_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_preparation.py)
 
 - `Automatic weighting has an unsupported non-real power result.`
@@ -649,42 +669,6 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 [`cdmw/modding/working_mod_recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/working_mod_recipe.py)
 
 - `unsupported package type: {package_path.suffix or package_path}`
-
-[`cdmw/services/cditem_device_cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_cli.py)
-
-- `--game-root is required for read-only device inspection.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `Unsupported bounded exit cleanup request.`
-- `Unsupported device execution manifest.`
-
-[`cdmw/services/cditem_device_installation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_installation.py)
-
-- `Unsupported installation recovery manifest.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `Unsupported live save context.`
-
-[`cdmw/services/cditem_device_review.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_review.py)
-
-- `Unsupported inspected frame review.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `Unsupported policy replay format or observation count.`
-- `Unsupported policy replay input.`
-- `Unsupported synthetic observation.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `Unsupported offline save context.`
-
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
-
-- `Unsupported device action.`
-- `Unsupported owned game close confirmation.`
 
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
@@ -812,6 +796,10 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `Texture contract warning: generated/copied DDS payloads not referenced by parsed material sidecar: {detail} ...`
 - `Texture contract warning: generated/copied payload overrides stock/shared shader texture {final_path}. This can tint the model, add grime/speckles, or affect shared material layers.`
 - `Visible texture payload exists but failed preview decoding.`
+
+[`cdmw/core/image_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/image_ops.py)
+
+- `PNG encoding failed.`
 
 [`cdmw/core/item_icon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_icon.py)
 
@@ -960,6 +948,11 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `Edited PAC XML cannot be encoded as {source_format.encoding}: {exc}`
 - `PAC XML is not valid {encoding} text: {exc}`
 
+[`cdmw/mcp/read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py)
+
+- `CDMW does not decode {table}. It decodes: {', '.join(sorted(DECODED_TABLES))}`
+- `{table} row {key} is in {stem}, but CDMW cannot decode it: {reason}`
+
 [`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
 
 - `Collision volume edits cannot move undecoded data after the PAC sections.`
@@ -1075,19 +1068,6 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `{sidecar_path}: sidecar decode failed: {exc}`
 
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `Exit cleanup is incomplete or unknown; preserve its evidence before recovery.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `The native known-writer census was incomplete.`
-- `The observed app/account toggle binding is incomplete.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `The baseline scenario result is incomplete or unrelated.`
-
 [`cdmw/services/diagnostics_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostics_service.py)
 
 - `{detail}...<truncated>`
@@ -1169,6 +1149,27 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 Un valor, una selección o una relación necesaria no cumple las reglas de la herramienta. Corrige el campo, intervalo, objeto o dependencia indicado y vuelve a generar el plan o informe de validación. Usa identificadores de los datos de origen correspondientes, sin inventarlos.
 
+[`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
+
+- `The scope is entire, or selected with the part ids.`
+
+[`cdmw/automation/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/bridge.py)
+
+- `Build Mod refuses until validation passes: finish the edit first.`
+- `The preview cannot capture a frame now.`
+
+[`cdmw/automation/client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/client.py)
+
+- `The app sent an unexpected reply.`
+
+[`cdmw/automation/policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/policy.py)
+
+- `Automation refuses the app's own folder as its profile.`
+
+[`cdmw/automation/review_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/review_commands.py)
+
+- `{source} is not a file.`
+
 [`cdmw/core/acquisition_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/acquisition_compact.py)
 
 - `Blocked recipe`
@@ -1198,6 +1199,12 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Invalid prefab name for a bone offset entry: {target}`
 - `mismatched end tag`
+
+[`cdmw/core/chacha20.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chacha20.py)
+
+- `ChaCha20 key must be {KEY_SIZE} bytes, not {len(key)}.`
+- `ChaCha20 nonce must be {NONCE_SIZE} bytes, not {len(nonce)}.`
+- `OpenSSL refused the ChaCha20 key or nonce.`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
 
@@ -1267,6 +1274,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/core/final_package_pac_xml_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_pac_xml_preflight.py)
 
 - `{wrapper_name} material shader name is the source material label ({material_name}) in {PurePosixPath(sidecar_path).name}; complete source-owned swap must keep a game shader family such as SkinnedMeshStandard_Ver2.`
+
+[`cdmw/core/image_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/image_ops.py)
+
+- `The median filter size must be odd and at least 3.`
 
 [`cdmw/core/item_icon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_icon.py)
 
@@ -1390,6 +1401,20 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Cannot locate the model resource path attribute.`
 
+[`cdmw/core/painting_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/painting_picture.py)
+
+- `The frame's picture texture is not a DDS file.`
+
+[`cdmw/core/painting_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/painting_records.py)
+
+- `Item {source_key} cannot be cloned: {exc}`
+- `The housing group's member list cannot be read: {exc}`
+- `The new prefab path must keep the source path's leading slash.`
+- `The source {kind} row cannot be read: {exc}`
+- `{field} is not a text value in this row.`
+- `{field} is not a {width * 8}-bit key in this row.`
+- `{value} is not a gimmick prefab path of the shipped shape.`
+
 [`cdmw/core/papgt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papgt_format.py)
 
 - `Compact PAPGT string table or trailer has invalid bounds`
@@ -1508,17 +1533,19 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
 - `Expected a MeshParam customization document.`
-- `Hair MeshSet indexes must be unique and contiguous from zero.`
 - `Hair prefab names must be lowercase ASCII file stems (at most 127 characters).`
 - `Invalid hair option XML: {exc}`
 - `That hair prefab is already selectable.`
 - `The document must have exactly one hairstyle slot at Index 2.`
 - `The hair icon must be a contained ui/texture DDS path.`
-- `The hair slot must contain a valid default choice.`
 
 [`cdmw/domain/library/scene_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/library/scene_selection.py)
 
 - `Selected ZIP model member is not available: {requested}`
+
+[`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
+
+- `The output path must be absolute: {text}`
 
 [`cdmw/domain/pac_xml_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/pac_xml_editor.py)
 
@@ -1529,6 +1556,49 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `{field.parameter_name} requires {expected} numeric value(s).`
 - `{label} must be between {minimum} and {maximum}.`
 - `{label} requires an integer value.`
+
+[`cdmw/mcp/approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py)
+
+- `CDMW cannot ask you now, so the call was declined.`
+
+[`cdmw/mcp/local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py)
+
+- `The local file path must be absolute.`
+
+[`cdmw/mcp/read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py)
+
+- `path is required`
+
+[`cdmw/mcp/schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py)
+
+- `arguments must be an object`
+- `{name} is required`
+- `{where} must be {' or '.join(names)}`
+- `{where}.{name} is required`
+
+[`cdmw/mcp/server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py)
+
+- `{tool.wire} is a command, not a tool of its own: run it with app_run_command, command {tool.command_id}.`
+
+[`cdmw/mcp/text_search_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/text_search_tools.py)
+
+- `Select a result from the game archives.`
+
+[`cdmw/mcp/tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/tools.py)
+
+- `{tool.name}: clients cannot call {tool.wire}`
+- `{tool.name}: output path {name} is not an argument`
+- `{tool.name}: runs_on must be {ON_WORKER}, {ON_UI} or {ON_CALL}`
+- `{tool.name}: {tool.family} is not a typed tool family`
+
+[`cdmw/mcp/ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
+
+- `value must be a number.`
+
+[`cdmw/mcp/view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
+
+- `Browse Archives shows no 3D preview now: select a model first (view_open).`
+- `The preview cannot take a picture now: nothing is shown in it yet.`
 
 [`cdmw/modding/_pbd_numeric.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/_pbd_numeric.py)
 
@@ -1641,6 +1711,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/modding/pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
 
 - `A guide-free PAC contains unexpected existing render guide bindings.`
+- `Every disconnected guide piece needs a fixed guide ({where} without one). Lower the pin height, paint a pin on each piece or select fewer parts.`
 - `Every disconnected guide piece needs a fixed guide. Lower the pin height, paint a pin on each piece or select fewer parts.`
 - `Guide bounds cannot be represented in the PAC format.`
 - `Guide bounds must be finite.`
@@ -1652,8 +1723,9 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Guide creation requires complete PAC sections.`
 - `Guide creation requires the known PAC 3/9 layout.`
 - `New cloth bindings require valid existing bone influences at every LOD.`
-- `New cloth requires 3 to 1024 welded guides in total. Choose a lower source LOD or fewer parts.`
+- `New cloth requires 3 to 1024 welded guides in total; these parts give {len(points)}. Choose a lower source LOD or fewer parts.`
 - `The selected guide source LOD has no geometry for this part.`
+- `{names[index]}, LOD {rule.source_lod}: {len(users)} edges are shared by more than two triangles, which cloth guides cannot use. Choose a simpler source LOD.`
 
 [`cdmw/modding/pac_cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guides.py)
 
@@ -1883,128 +1955,6 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `OpenImageIO numeric arguments must be finite non-negative numbers.`
 - `OpenImageIO {name} must be a finite non-negative number.`
 
-[`cdmw/services/cditem_device_cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_cli.py)
-
-- `Device output requires a new absolute JSON path in an existing folder.`
-- `The windowed executable requires --output before the device command.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `A competing unfinished device run must be reconciled first.`
-- `An exact UTC execution expiry is required.`
-- `An exact live save context reference is required.`
-- `An exact process birth identity is required.`
-- `Execution evidence must use an existing separate parent outside game and save trees.`
-- `Exit cleanup authority must expire within five minutes.`
-- `Exit cleanup must use a new named child of its original execution directory.`
-- `Exit cleanup requires a fresh exact foreground exit confirmation for the owned save.`
-- `Invalid bounded device action contract.`
-- `Invalid bounded frame classification.`
-- `Invalid exact execution file guard.`
-- `Invalid execution expiry.`
-- `Invalid execution file guard or runtime inventory bounds.`
-- `Invalid exit cleanup expiry.`
-- `Invalid observed control point.`
-- `Invalid retained capture sequence.`
-- `Invalid retained execution observation.`
-- `Invalid retained exit cleanup capture.`
-- `One previously observed owned game window is required.`
-- `The bounded invocation ended; resuming requires another fresh frame.`
-- `The completed execution has unexpected later events.`
-- `The executable and current native status require exact file guards.`
-- `The observer must classify this fresh frame using the bounded observation fields.`
-- `The prior close request requires complete input cleanup before another capture.`
-- `The terminal exit cleanup has unexpected later events.`
-
-[`cdmw/services/cditem_device_installation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_installation.py)
-
-- `A completed or interrupted recovery cannot be reopened for setup.`
-- `Installation recovery requires bounded independent regular files.`
-- `Invalid exact CDMW installation recovery request.`
-- `Invalid installation recovery file metadata.`
-- `Invalid installation recovery journal.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `A fresh timestamped ordinary-shutdown receipt is required (at most ten minutes old).`
-- `A visual and persisted per-game Cloud OFF witness is required.`
-- `An exact ordinary Steam/game shutdown receipt is required for this run.`
-- `Invalid app-scoped Cloud observation.`
-- `Invalid explicit live save request.`
-- `Invalid live Cloud evidence renewal record.`
-- `Invalid live save recovery journal.`
-- `Invalid ordinary-shutdown evidence.`
-- `Live Crimson Desert save containment requires Windows.`
-- `Live save staging must remain separate on the native save volume.`
-- `The disposable input must preserve the exact account marker and shared original files.`
-- `The explicit live save context type is required.`
-- `The live save receipt has an invalid process path, birth or fingerprint.`
-- `The native readiness receipt is not an actual member of the complete session chain.`
-
-[`cdmw/services/cditem_device_review.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_review.py)
-
-- `A bounded PNG game frame is required.`
-- `A bounded inspected screen classification is required.`
-- `An inspected explanation and bounded pixel tolerance are required.`
-- `Invalid inspected control point.`
-- `One exact next capture sequence is required.`
-- `One to eight inspected stable regions are required.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `A fresh exit confirmation must identify the owned disposable save.`
-- `A fresh target-window screenshot is required.`
-- `A unique run identity and exact disposable save are required.`
-- `A usable active console desktop is required.`
-- `An observed {control} control is required.`
-- `Gameplay did not follow the owned save selection.`
-- `Invalid observed game window.`
-- `Invalid owned game process identity.`
-- `Invalid {label}.`
-- `Loading did not follow the owned save selection.`
-- `Native item scenarios require their own verified action contract.`
-- `Replay time must be finite and monotonic.`
-- `The game screen is unrecognized or blocked by a dialog.`
-- `The game unexpectedly returned to its title screen.`
-- `The observed confirmation must identify the selected disposable save.`
-- `The owned game window was unexpectedly replaced.`
-- `The selected disposable save has not been identified.`
-- `Unexpected main menu after save selection.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `Invalid save-context recovery journal.`
-- `Offline exchange requires storage on the fixture volume.`
-- `Offline save rehearsal cannot mutate the live save tree.`
-- `Save-context inputs and storage must be separate trees.`
-- `Save-context parents and the disposable input must exist.`
-- `Save-context paths must be absolute.`
-- `The save-context root must be a directory.`
-- `Unexpected save-context state; retained files were not overwritten.`
-
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
-
-- `Cannot establish current desktop input ownership.`
-- `Cannot establish physical per-monitor coordinates.`
-- `Cannot identify game process creation time.`
-- `Cannot identify the active input desktop.`
-- `Cannot identify the game Windows session.`
-- `Cannot identify the game executable path.`
-- `Cannot identify the runner Windows session.`
-- `Cannot inspect the game client area.`
-- `Cannot inspect the owned game process.`
-- `Cannot locate the game client area.`
-- `Cannot restore the runner DPI context.`
-- `Cannot verify the owned game exit.`
-- `Desktop input occurred during capture; the frame is not an action receipt.`
-- `Invalid input guardian request.`
-- `Invalid process ID.`
-- `The device runner requires Windows x64.`
-- `The game client area or DPI is invalid.`
-- `The owned game refused an ordinary close request.`
-- `The target-window capture is black or uniform; another capture route is required.`
-- `Windows refused the game focus request.`
-
 [`cdmw/services/character_context_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/character_context_service.py)
 
 - `Archive catalogue rows cannot be prepared.`
@@ -2060,6 +2010,12 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `spawn surface has invalid positions`
 - `spawn surface has invalid triangle indices`
 
+[`cdmw/services/game_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_records.py)
+
+- `CDMW's copy of the item identities ({kept}) cannot be read: {error}`
+- `The older item identities in {LEGACY_REGISTRY_PATH} and the ones CDMW keeps for this game cannot be combined: {error}`
+- `The older item identities in {LEGACY_REGISTRY_PATH} cannot be read: {error}`
+
 [`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
 
 - `{edit.table} is not an editable table name.`
@@ -2097,9 +2053,9 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid legacy source record.`
 - `Invalid mod metadata.`
 
-[`cdmw/services/overlay_inventory_details.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/overlay_inventory_details.py)
+[`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
-- `Archive mount table is unexpectedly large.`
+- `{root} is not a Crimson Desert game folder. Choose the game folder first.`
 
 [`cdmw/services/problem_report_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_diagnostics.py)
 
@@ -2135,6 +2091,14 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Body & Face Finder requires an updated archive helper. Rebuild the archive worker or install a current CDMW build, then reopen the archives.`
 - `Export needs the selection's complete file set; its details are bounded.`
+
+[`cdmw/ui/commands/helper_keys.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/commands/helper_keys.py)
+
+- `The Mesh Editor cannot use this key.`
+
+[`cdmw/ui/commands/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/commands/registry.py)
+
+- `{command.id} is not a {context} helper command`
 
 [`cdmw/ui/item_icons/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/item_icons/controller.py)
 
@@ -2178,6 +2142,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/ui/shell/lazy_tool_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/lazy_tool_tab.py)
 
 - `Lazy tool factory must return QWidget.`
+
+[`cdmw/ui/shell/shell_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/shell_commands.py)
+
+- `This tool cannot be moved to a window of its own.`
 
 [`cdmw/ui/text_search/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/text_search/workers.py)
 
@@ -2232,6 +2200,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 - `animation {animation.index}: frame event offset {ref.dword_offset * 4} is outside the buffer`
 - `descriptor string index {index} is out of range`
+
+[`cdmw/core/chacha20.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chacha20.py)
+
+- `Exceeded the maximum number of bytes that can be encrypted with ChaCha20 for this nonce. The 32-bit counter portion of the nonce would overflow.`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
 
@@ -2343,6 +2315,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `The hair option count exceeds the supported byte-index proof limit.`
 - `The hair option document is empty or exceeds 2 MiB.`
 
+[`cdmw/mcp/local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py)
+
+- `The loose language table is too large for a single parse.`
+
 [`cdmw/modding/_pbd_numeric.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/_pbd_numeric.py)
 
 - `PBD calculation exceeds finite float32 range.`
@@ -2442,42 +2418,6 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 [`cdmw/modding/scene_import_uv.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_import_uv.py)
 
 - `{source_path.suffix.upper().lstrip('.')} source has non-finite or out-of-range {channel} in part {submesh.name}. Fix the source model and import again.`
-
-[`cdmw/services/cditem_device_cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_cli.py)
-
-- `The policy replay exceeds its size limit.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `The cleanup action exceeded its single exit-confirmation contract.`
-- `The device run parent exceeds its bounded reconciliation inventory.`
-- `The execution exceeded its immutable action budget.`
-
-[`cdmw/services/cditem_device_installation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_installation.py)
-
-- `Installation recovery file grew beyond its size limit.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `The live Cloud evidence renewal history exceeds its supported bounds.`
-
-[`cdmw/services/cditem_device_review.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_review.py)
-
-- `The inspected regions exceed their total pixel limit.`
-- `The reviewed frame exceeds its byte limit.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `The device-run event limit was reached.`
-- `The device-run journal exceeds its size limit.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `The save-context journal exceeds its size limit.`
-
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
-
-- `Input arming exceeded its bounded pre-dispatch interval.`
 
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
@@ -2596,6 +2536,22 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 - `PAC XML payload is empty.`
 - `{field.parameter_name} requires a non-empty asset path with a file extension.`
 
+[`cdmw/mcp/control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py)
+
+- `There is nothing to take a picture of.`
+
+[`cdmw/mcp/schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py)
+
+- `{where} must not be empty`
+
+[`cdmw/mcp/text_search_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/text_search_tools.py)
+
+- `Choose an empty folder so the export cannot replace files.`
+
+[`cdmw/mcp/ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
+
+- `The list is empty.`
+
 [`cdmw/modding/pac_cloth_collisions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_collisions.py)
 
 - `Degenerate average collider axis has no supported finite motion result.`
@@ -2615,10 +2571,9 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 [`cdmw/modding/pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
 
 - `PAC optional metadata arrays cannot be empty when enabled.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `Fresh, empty process/writer inventories are required for save exchange.`
+- `{names[index]}, LOD {rule.source_lod}: all {plan.flat[index] + collapsed[index]} triangles are too thin to store as guide faces, so there is nothing to build guides from. Choose another source LOD or leave this part out.`
+- `{name}, LOD {lod}: {len(invalid)} vertices have no valid bone influence. New cloth bindings require valid existing bone influences at every LOD.`
+- `{name}, LOD {rule.source_lod}: all {len(source.faces)} triangles collapse when the guide source is welded, so there is nothing to build guides from. Choose another source LOD or leave this part out.`
 
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
@@ -2640,6 +2595,10 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 [`cdmw/ui/character_finder/dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/dialog.py)
 
 - `No matching bodies or faces`
+
+[`cdmw/ui/empty_states.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/empty_states.py)
+
+- `The empty state's step failed`
 
 [`cdmw/ui/shell/path_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/path_controller.py)
 
@@ -2712,9 +2671,17 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 - `Invalid or duplicate shared-string identifier.`
 - `Sequence edits overlap.`
 
+[`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
+
+- `Something already exists at {target}; outputs never replace a file or folder.`
+
 [`cdmw/domain/pac_xml_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/pac_xml_editor.py)
 
 - `PAC XML edits overlap and cannot be applied safely.`
+
+[`cdmw/mcp/item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py)
+
+- `An icon already exists at {destination}.`
 
 [`cdmw/modding/scene_geometry_utils.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_geometry_utils.py)
 
@@ -2727,28 +2694,6 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 [`cdmw/services/action_chart_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/action_chart_edit_service.py)
 
 - `A folder named {folder.name} already exists and CDMW did not write it. Choose another mod name.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `Conflicting execution file guards.`
-- `Duplicate runtime inventory entries.`
-- `The cleanup directory already exists; explicitly reconcile it instead of replacing evidence.`
-- `The run directory already exists; explicitly reconcile/resume it.`
-- `Unknown or overlapping exit cleanup input scope.`
-- `Unknown or overlapping input cleanup scope.`
-
-[`cdmw/services/cditem_device_installation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_installation.py)
-
-- `Installation recovery cannot overlap the game root.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `Duplicate account path in the Cloud observation.`
-- `Invalid or duplicate Steam configuration field.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `Save-context storage overlaps the fixture.`
 
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
@@ -2827,6 +2772,10 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 - `Semantic export source index changed: {row['path']}.`
 - `Source changed during the game build check: {path}`
 
+[`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
+
+- `Hairstyle {len(result) + 1} in the barber list is out of order: its MeshSet indexes must be unique and contiguous from zero.`
+
 [`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
 
 - `The collision volume source changed since it was edited. Restore the edits and make them again.`
@@ -2843,29 +2792,6 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 [`cdmw/services/asset_authoring_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/asset_authoring_service.py)
 
 - `{missing_uv} part(s) need complete UVs before tangent generation.`
-
-[`cdmw/services/cditem_device_cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_cli.py)
-
-- `The device result already exists; it must not be overwritten or replayed.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `An unfinished prior action requires recovery; no input was replayed.`
-- `Invalid execution journal shape or revision.`
-- `Unknown execution journal event; no input was replayed.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `stale or future receipt`
-
-[`cdmw/services/cditem_device_review.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_review.py)
-
-- `The inspected frame review is stale or belongs to another capture sequence.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `The observation receipt is stale or reused.`
-- `The screenshot observation is stale.`
 
 [`cdmw/services/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hair_registration.py)
 
@@ -2885,6 +2811,11 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 ### Comprobaciones de integridad e identidad
 
 Los bytes, la huella, la firma o la identidad de origen no coinciden con la entrada o salida esperada. Conserva los originales y el informe de fallo, restaura los archivos complementarios correspondientes y detén las escrituras repetidas. No modifiques manifiestos ni comprobantes para ocultar la discrepancia.
+
+[`cdmw/automation/review_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/review_commands.py)
+
+- `No CrimsonDesert.exe hash is recorded yet (start once with the game connected).`
+- `No CrimsonDesert.exe hash is recorded yet.`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
 
@@ -2941,18 +2872,6 @@ Los bytes, la huella, la firma o la identidad de origen no coinciden con la entr
 - `glTF UV bake refuses to hash growing file {path.name} beyond {max_bytes} bytes.`
 - `glTF UV bake refuses to hash {path.name}: {size} bytes exceeds {max_bytes}.`
 
-[`cdmw/services/cditem_device_cli.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_cli.py)
-
-- `A frame review requires both --review and --review-sha256.`
-
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `An exact execution evidence path and SHA-256 are required.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `A bounded, exact evidence path/hash is required for live save containment.`
-
 [`cdmw/services/mod_update_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_update_service.py)
 
 - `Invalid legacy source hashes.`
@@ -2963,9 +2882,12 @@ Los bytes, la huella, la firma o la identidad de origen no coinciden con la entr
 
 La operación no puede demostrar que una escritura, reversión o restauración sea segura. Conserva copias de seguridad y comprobantes, revisa el informe de recuperación y sigue el procedimiento documentado para ese destino exacto. No omitas la confirmación ni elimines los datos de recuperación.
 
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
+[`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
-- `The save folder exceeds the supported backup size or file count.`
+- `A step failed; putting every file back from the backup...`
+- `{STOPPED_PARTWAY} ({failure}), and putting the files back failed too ({restore_failure}). Changed before it stopped: {', '.join(removed)}. Every one of them is in the backup {backup_dir}; use Restore Backup... to put them back.`
+- `{STOPPED_PARTWAY} ({failure}). Everything it had changed ({', '.join(removed)}) was put back from the backup {backup_dir}.`
+- `{conflict} Nothing was changed; the backup is kept.`
 
 <a id="errors-other-gpu"></a>
 
@@ -2982,6 +2904,10 @@ El renderizador no pudo crear o usar un dispositivo, superficie, shader o textur
 ### Ajustes, esquemas y versiones
 
 Los ajustes, el esquema del documento o el protocolo no corresponden a esta compilación. Usa versiones coincidentes de la aplicación y sus programas auxiliares, revisa el ajuste indicado y abre o exporta de nuevo con el formato compatible. Conserva la configuración original antes de modificarla.
+
+[`cdmw/automation/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/bridge.py)
+
+- `The shared Preview settings are not available.`
 
 [`cdmw/core/common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/common.py)
 
@@ -3006,6 +2932,37 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 - `{kind} has no closed record schema.`
 - `{stem} has no closed record schema.`
 
+[`cdmw/mcp/approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py)
+
+- `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool.`
+
+[`cdmw/mcp/control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py)
+
+- `Only you can run this command in CDMW: it can change the AI connection settings or the game folder, or it writes into the game.`
+
+[`cdmw/mcp/read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py)
+
+- `Set the game folder in Settings > Paths first.`
+
+[`cdmw/mcp/schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py)
+
+- `{where} must be at least {schema['minimum']}`
+- `{where} must be at most {schema['maximum']}`
+- `{where} must be one of {', '.join(map(str, schema['enum']))}`
+- `{where} must have at least {schema['minLength']} characters`
+- `{where} must have at most {schema['maxLength']} characters`
+- `{where} needs at least {schema['minItems']} items`
+- `{where} takes at most {schema['maxItems']} items`
+
+[`cdmw/mcp/ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_actions.py)
+
+- `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool. It was put back.`
+
+[`cdmw/mcp/view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
+
+- `Load the game archives first: open Browse Archives with the game folder set in Settings > Paths.`
+- `The shared Preview settings are not available yet.`
+
 [`cdmw/modding/pac_cloth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth.py)
 
 - `Cloth settings refer to an invalid PAC part.`
@@ -3022,16 +2979,6 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 
 - `Jiggle runtime settings need eight floats per block.`
 
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `Incomplete Steam configuration structure.`
-- `Invalid Steam configuration structure.`
-- `Steam Cloud is not the exact persisted per-game OFF setting; preserve all saves.`
-- `The observed OFF setting does not match the bound account/configuration.`
-- `The ordinary shutdown did not witness the current disabled Cloud configuration.`
-- `The toggle intent does not bind the original per-game Cloud setting.`
-- `Unsupported Steam configuration syntax.`
-
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
 - `This DMM configuration format is not supported.`
@@ -3039,6 +2986,14 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 [`cdmw/services/skinned_decal_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/skinned_decal_service.py)
 
 - `A decal setting cannot be edited twice in one save.`
+
+[`cdmw/ui/ai_connections/context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/context.py)
+
+- `Load the game archives first: open Browse Archives with the game folder set in Settings > Paths.`
+
+[`cdmw/ui/commands/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/commands/registry.py)
+
+- `A command id names its area and action, such as shell.settings: {self.id}`
 
 <a id="errors-other-write"></a>
 
@@ -3052,6 +3007,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `atomic publication requires every staged file`
 - `atomic publication targets must be unique`
 
+[`cdmw/core/image_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/image_ops.py)
+
+- `Cannot write a PNG from an array shaped {array.shape}.`
+
 [`cdmw/core/iteminfo_row.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/iteminfo_row.py)
 
 - `level {level} has no stat {status_key} to rewrite; adding stats needs a row rebuild`
@@ -3059,6 +3018,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 [`cdmw/core/mod_compatibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/mod_compatibility.py)
 
 - `Semantic export failed final on-disk readback.`
+
+[`cdmw/core/pac_xml_surface_layer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_surface_layer.py)
+
+- `Roughness and Metallic found no material texture to write.`
 
 [`cdmw/core/pathc_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pathc_format.py)
 
@@ -3071,6 +3034,22 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `chaiNNer finished, but no PNG files were found in the configured PNG root. The chain likely still points at old folders or writes somewhere else. {detail}`
 - `chaiNNer finished, but no PNG files were found in the configured PNG root. The chain likely still points at old folders or writes somewhere else.Native DDS encode did not produce this output.`
 
+[`cdmw/core/protected_roots.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/protected_roots.py)
+
+- `CDMW could not tell whether {path} lies in the game folder, so it did not write there.`
+- `CDMW does not write into the game folder ({root}), or clear or replace anything in it; it refused {path}.`
+- `CDMW does not write into the game folder ({root}); it refused {path}.`
+- `{holder} may not write into the game folder.`
+
+[`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
+
+- `CDMW does not write into the game folder. Choose a folder outside it; a mod manager installs the mod.`
+- `CDMW does not write into {what} ({holder}). Choose a folder outside it; a mod manager installs the mod.`
+
+[`cdmw/mcp/tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/tools.py)
+
+- `{tool.name}: an output tool names the arguments it writes to`
+
 [`cdmw/modding/pac_weapon_collisions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_weapon_collisions.py)
 
 - `Weapon collider output failed independent decoding.`
@@ -3080,15 +3059,6 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `glTF UV bake publication received an invalid RGBA raster.`
 - `glTF UV bake publication requires an RGBA raster.`
 - `glTF UV bake refuses to publish unsafe PNG dimensions.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `A candidate save/Cloud process is unreadable; writer absence is unknown.`
-- `A known or unexpected Steam/game/session writer is still running; close it normally.`
-- `Cannot enumerate known save/Cloud writers.`
-- `Cannot start the known-writer process census.`
-- `Native writer census requires Windows.`
-- `The known-writer census did not include this runner.`
 
 [`cdmw/services/dmm_send.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_send.py)
 
@@ -3106,6 +3076,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 [`cdmw/services/mod_update_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_update_service.py)
 
 - `Resolve the compatibility conflicts before writing an updated mod.`
+
+[`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
+
+- `The game's mount list ({MOUNT_LIST}) still names {', '.join(mount_entries)}, and CDMW cannot rewrite the mount list of the current game version. Use Steam's Verify integrity of game files first, then check again.`
 
 [`cdmw/services/problem_report_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_service.py)
 
@@ -3153,6 +3127,74 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 ### Fallos inesperados o transmitidos
 
 El componente se detuvo o transmitió un error cuya causa exacta está en los detalles adjuntos. Anota la acción, el mensaje completo, la versión de la aplicación o programa auxiliar y una entrada reproducible. Abre el último trabajo aceptado; comunica los fallos repetidos en vez de forzar la operación.
+
+[`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
+
+- `An FBX asks for Blender with a second chooser; give an OBJ, DAE, glTF or GLB file.`
+- `Choose how to handle the imported weights. {skin.summary}`
+- `Export an OBJ or GLB file (FBX needs Blender).`
+- `Give the full path of an existing OBJ, DAE, glTF or GLB file.`
+- `Give the full path of an existing picture.`
+- `Name at least one file to look up.`
+- `New painting is not open; open it first.`
+- `No Mesh Editor document is ready.`
+- `No frame {wanted} is offered.`
+- `No language {language}.`
+- `No lookup has that token.`
+- `No replacement model waits in the mapping step; import one first.`
+- `The archive index is not open yet.`
+- `The fit is fill or whole.`
+- `The frames are not read yet.`
+- `The materials are original or imported.`
+- `The view is front or 3d.`
+- `This Mesh Editor helper does not take commands from CDMW; it is older than this app.`
+- `{what} is written inside the run's own profile folder only.`
+
+[`cdmw/automation/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/bridge.py)
+
+- `A capture is written inside the run's own profile folder only.`
+- `Build Mod output is written inside the run's own profile folder only.`
+- `The archive has no entry {args['path']}`
+- `Unknown automation command: {command or '(none)'}`
+- `{command} did not finish on the UI thread`
+
+[`cdmw/automation/client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/client.py)
+
+- `The app did not start listening: {last}`
+- `The app exited with {self.process.returncode} before listening.`
+- `The command failed.`
+
+[`cdmw/automation/pass_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/pass_commands.py)
+
+- `No theme {theme}.`
+
+[`cdmw/automation/pipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/pipe.py)
+
+- `The automation pipe is Windows-only.`
+
+[`cdmw/automation/policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/policy.py)
+
+- `Automation needs a private profile: set CDMW_PROFILE_DIR to a folder of its own.`
+- `Automation needs a token of at least {_MIN_TOKEN_BYTES} bytes, as hex, in {TOKEN_ENV}.`
+- `The automation pipe needs a name.`
+
+[`cdmw/automation/review_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/review_commands.py)
+
+- `Create New Item is not open yet.`
+- `No Scene panel is shown.`
+- `No Scene panel row for {wanted or 'any file'}.`
+- `No archive catalogue is open, so there is no current.json to change.`
+- `The finder is not shown.`
+- `action is show_all or isolate`
+- `current.json has no fingerprint field.`
+- `kind is catalogue or executable`
+- `{target} is inside a game folder.`
+- `{target} is outside the run's own profile folder.`
+
+[`cdmw/automation/saved_work_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/saved_work_commands.py)
+
+- `A combined mod is written inside the run's own profile folder only.`
+- `Drafts & Mods is not available.`
 
 [`cdmw/core/acquisition_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/acquisition_compact.py)
 
@@ -3227,6 +3269,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `declarations and processing instructions`
 - `larger than 4 MiB`
 - `the file ends inside a tag`
+
+[`cdmw/core/chacha20.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chacha20.py)
+
+- `EVP_CIPHER_CTX_new failed`
+- `OpenSSL ChaCha20 returned a short block.`
+- `OpenSSL ChaCha20 update failed.`
+- `Unknown ChaCha20 backend {backend}.`
+- `libcrypto has no ChaCha20 cipher`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
 
@@ -3326,6 +3376,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `_subMeshResources in {PurePosixPath(sidecar_path).name} has material wrapper ItemID(s) but no IdBase.`
 - `ignore`
 
+[`cdmw/core/image_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/image_ops.py)
+
+- `A lookup table needs 256 entries.`
+- `Unknown interpolation {interpolation}.`
+- `approx_polygon takes int32 or float32 points, as OpenCV does.`
+
 [`cdmw/core/item_icon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_icon.py)
 
 - `Auto transparent background removal could not isolate a foreground; preserved source background.`
@@ -3357,6 +3413,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/core/item_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_layout.py)
 
+- `Ambiguous compact item-use DropInfoData width.`
 - `Ambiguous root item field.`
 - `An owned recipe has no declared ItemInfo reference.`
 - `Item layout edit changed an unassigned field.`
@@ -3505,7 +3562,35 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/core/pac_xml_surface_layer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_surface_layer.py)
 
-- `Roughness and Metallic need a Ver2 equipment material, which this item does not use.`
+- `Roughness and Metallic are not available for this item's material shader.`
+
+[`cdmw/core/painting_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/painting_picture.py)
+
+- `Choose a picture for the painting.`
+- `The frame {Path(str(getattr(mesh, 'path', '') or 'mesh')).name} has {len(found)} canvas surfaces CDMW can map, not one.`
+- `The frame's canvas covers too few texels to hold a picture.`
+- `The frame's picture texture has no size.`
+- `The frame's picture texture is {width} x {height}; BC1 needs sides that are multiples of 4.`
+- `Unknown picture fit {fit}.`
+- `{source.name} could not be read as a picture: {exc}`
+- `{source.name} has no pixels.`
+
+[`cdmw/core/painting_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/painting_records.py)
+
+- `GimmickInfo row {source_key} carries another key.`
+- `GimmickInfo {source_key} does not name housing object {source_housing}.`
+- `GimmickInfo {source_key} does not turn into item {source_item}.`
+- `GimmickInfo {source_key} has no name of the shipped painting shape.`
+- `GimmickInfo {source_key} names no prefab.`
+- `Housing object {housing_key} is already in this group.`
+- `HousingObjectInfo row {source_key} carries another key.`
+- `HousingObjectInfo {source_key} does not name gimmick {source_gimmick}.`
+- `Item {source_key} does not name gimmick {source_gimmick}.`
+- `ItemInfo row {source_key} carries another key.`
+- `Material {wanted} has {len(found)} base colour textures, not one.`
+- `No free {what} key is left.`
+- `The source painting's prefab or material path has no folder.`
+- `The {layout.kind} clone could not be written: {exc}`
 
 [`cdmw/core/papgt_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papgt_format.py)
 
@@ -3578,6 +3663,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `too short to be a package description`
 - `{len(data) - at} bytes left over after the module list`
 
+[`cdmw/core/protected_roots.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/protected_roots.py)
+
+- `CDMW could not tell whether {path} holds the game folder, so it did not remove it.`
+- `a folder CDMW could not look into ({current}: {error.strerror or error})`
+- `{message} Everything CDMW keeps for itself lives in the CDMW folder.`
+
 [`cdmw/core/recolor_variants.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/recolor_variants.py)
 
 - `Could not stage {copy_result.failed_files} recolor output file(s).`
@@ -3603,6 +3694,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Replace package not written because {unresolved_items} item(s) were unresolved and {failed_items} item(s) failed.`
 - `[{index}/{total_items}] FAIL {source_path} -> original DDS could not be resolved`
 - `[{index}/{total_items}] FAIL {source_path} -> {exc}`
+
+[`cdmw/core/shader_preset_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/shader_preset_store.py)
+
+- `Give the preset a name of up to 48 characters.`
+- `Presets can be saved only for a shader this panel edits.`
+- `That preset is no longer saved.`
+- `There are no values to save as a preset.`
+- `This shader already has 48 saved presets. Delete one first.`
 
 [`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
 
@@ -3720,7 +3819,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Appending a hairstyle changed an existing choice.`
 - `Could not determine the hair slot insertion boundary.`
-- `The registration proof supports one MeshList per hairstyle.`
+- `No hairstyle in the barber list has an icon to copy for the new one.`
+- `The barber list has no hairstyles.`
+- `The barber list's default hairstyle is not in the list.`
+
+[`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
+
+- `An output path is needed.`
 
 [`cdmw/domain/pac_xml_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/pac_xml_editor.py)
 
@@ -3735,6 +3840,165 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `replace`
 - `strict`
 - `windows-mojibake`
+
+[`cdmw/mcp/app_read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/app_read_tools.py)
+
+- `Help has no topic {wanted}. Call app_manual without a topic for the list.`
+- `Open a mesh in the Mesh Editor first: the Textures panel lists the textures of the shown tab.`
+- `The Mesh Editor is still preparing this mesh; try again in a moment.`
+
+[`cdmw/mcp/approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py)
+
+- `Declined in CDMW.`
+
+[`cdmw/mcp/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/bridge.py)
+
+- `The connection to CDMW closed.`
+- `replace`
+
+[`cdmw/mcp/control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py)
+
+- `CDMW's window is not ready yet.`
+- `Name the control: widget (its id from app_ui) or text (what it says).`
+- `There is no command {command_id} now. commands_list lists them; the Mesh Editor's and the Texture Editor's exist while their tool is open.`
+
+[`cdmw/mcp/errors.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/errors.py)
+
+- `Unknown tool error code {code}`
+- `failed`
+
+[`cdmw/mcp/item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py)
+
+- `Choose a source image and an existing target icon path.`
+- `No existing icon target matches {args['target']}.`
+- `No source folder has that row.`
+
+[`cdmw/mcp/jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py)
+
+- `There is no job {job_id}.`
+- `failed`
+
+[`cdmw/mcp/local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py)
+
+- `No regular file exists at {path}.`
+- `offset is past the end ({size} bytes).`
+- `replace`
+
+[`cdmw/mcp/paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py)
+
+- `That page is gone: it was already read or is more than 15 minutes old. Run the search again.`
+- `That page token belongs to another tool.`
+
+[`cdmw/mcp/rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py)
+
+- `A requested row is absent from the current results.`
+- `CDMW's window is not ready yet.`
+- `No control choice matches {value}.`
+- `This action needs '{key}'.`
+
+[`cdmw/mcp/read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py)
+
+- `At most {MAX_BYTES} bytes a call; read the rest with a higher offset.`
+- `Body & Face Finder needs an updated archive helper.`
+- `Give an extension or a path`
+- `Give key or name`
+- `Give key, keys or search`
+- `The Format Explorer has no row for {extension}.`
+- `The Model Library has no catalogue yet: index one in Model Library first.`
+- `The archives have no {wanted}.`
+- `The reference search could not start.`
+- `offset is past the end ({len(data)} bytes)`
+- `replace`
+- `{error}. The archives have: {languages}.`
+- `{table} has no row {key if key is not None else name}.`
+
+[`cdmw/mcp/saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py)
+
+- `A requested draft or mod is absent from Drafts & Mods.`
+- `Combine into One Mod closed before producing an output.`
+- `Combine into One Mod did not finish in time.`
+- `Drafts & Mods has no project {project}.`
+
+[`cdmw/mcp/schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py)
+
+- `Unknown argument {extra[0]}`
+- `{where} has an unknown field {extra[0]}`
+- `{where} has an unknown type {name}`
+
+[`cdmw/mcp/server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py)
+
+- `CDMW does not offer {method}.`
+- `CDMW has no tool {name or '(none)'}.`
+- `CDMW is not running or AI connections are off.`
+- `The call's safety class could not be worked out.`
+- `{tool.wire} is not built yet.`
+
+[`cdmw/mcp/tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/tools.py)
+
+- `The command {call.tool.command_id} is not registered now.`
+- `{tool.name} and {wires[tool.wire]} have the same client name`
+- `{tool.name}: a command tool is named after its command id`
+- `{tool.name}: a tool whose class depends on the call is not listed as read`
+- `{tool.name}: a typed tool is named <family>.<action>`
+- `{tool.name}: command tools come from the registry`
+- `{tool.name}: unknown effect class {tool.effect}`
+
+[`cdmw/mcp/translation_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/translation_tools.py)
+
+- `A requested line is absent from the current table.`
+- `Load a language table and wait for its current operation to finish.`
+- `No AI translation is running.`
+- `The translation table changed while replacements were prepared.`
+- `Wait for the translation pass to finish, or stop it first.`
+- `Wait for the translation pass to finish.`
+
+[`cdmw/mcp/transport.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/transport.py)
+
+- `AI connections are Windows-only.`
+- `Another app is connected to CDMW. Close it, or its MCP server, and try again.`
+- `The Windows user of this process could not be read.`
+
+[`cdmw/mcp/turn_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/turn_tools.py)
+
+- `The Mesh Editor did not take the history command.`
+- `The turn is no longer adjacent in the {editor.kind} history.`
+- `The {editor.kind} editor did not finish the history step.`
+- `The {editor.kind} history changed during the turn operation.`
+- `The {editor.kind} history moved outside the turn.`
+- `The {self.kind} editor closed.`
+
+[`cdmw/mcp/ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_actions.py)
+
+- `An AI tool's interface action failed`
+
+[`cdmw/mcp/ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
+
+- `It is disabled now.`
+- `It is not shown now.`
+- `No control shown has the text {text}. Call app_ui for the controls shown.`
+- `The action is one of {', '.join(ACTIONS)}.`
+- `The list has no item {row}.`
+- `The list has no row {wanted}.`
+- `There is no control {text} now. Call app_ui for the controls shown.`
+- `There is no tab {row}.`
+- `row is needed: a row's number or its text.`
+- `{action} does not apply to a {kind_of(widget) or 'widget'}.`
+- `{len(found)} controls have the text {text}; name one by its widget id.`
+
+[`cdmw/mcp/view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
+
+- `Browse Archives did not show {wanted}. search_archive finds a file's path.`
+- `Browse Archives has no Scene panel yet.`
+- `Browse Archives is not ready yet.`
+- `Name an action (show_all, isolate), a part or a file.`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `The Mesh Editor's view can only be copied from the screen while CDMW is the window in front: click CDMW's window, then ask again.`
+- `The Mesh Editor's view is not on screen: show the Mesh Editor (app_open_tool mesh_editor) with CDMW's window visible.`
+- `The Scene panel has no file {a['file']}.`
+- `The Scene panel has no part {a['part']}.`
+- `The Scene panel's button is disabled now.`
+- `The preview did not deliver the picture in time.`
+- `The preview did not take the camera now.`
 
 [`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
 
@@ -3768,13 +4032,16 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Cloth pins on {name} no longer line up with its vertices. Create the cloth guides again; paint the pins first if they are gone.`
 - `Generated guide topology did not pass independent decoding.`
 - `Guide creation changed the retained bone palette.`
+- `Skipped {len(collapsed_faces)} collapsed triangles on {name}, LOD {rule.source_lod}.`
+- `Skipped {len(flat_faces[index])} triangles too thin to store on {names[index]}, LOD {rule.source_lod}.`
 - `The captured guide bone palette does not match this PAC.`
 - `The guide source LOD is not stored in this PAC.`
 - `The guide source contains a degenerate triangle.`
 - `The guide source has a non-manifold edge. Choose a simpler source LOD.`
 - `This PAC already has authored guides. Restore or edit those guides instead.`
 - `This source needs skeletal weight conversion. Enable Reduce skinning to four bones to allow it at every LOD.`
-- `Welding the guide source produces a degenerate triangle.`
+- `{name}, LOD {lod}: {guides} guides; at most 1,024 are allowed.`
+- `{name}, LOD {lod}: {len(heavy)} vertices need skeletal weight conversion. Enable Reduce skinning to four bones to allow it at every LOD.`
 
 [`cdmw/modding/pac_cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guides.py)
 
@@ -3802,11 +4069,16 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Every cloth guide is pinned, so nothing would move. Paint a larger area or fewer pins.`
 - `Guide removal changed the retained bone palette.`
 - `Guide removal left a guide block behind.`
+- `LOD {lod}: no painted faces`
+- `LOD {lod}: {problem}`
 - `Nothing holds the painted cloth. Leave the area it hangs from unpainted, or paint pins where it attaches.`
 - `Paint at least one area as cloth.`
+- `Reduced LOD {lod} from {source_vertices} to {len(points)} guides.`
+- `Skipped {len(flat)} triangles too thin to store at LOD {lod}.`
 - `The new cloth guides did not pass independent decoding.`
 - `The painted area could not be reduced to {target} cloth guides without breaking its surface (it stops at {len(alive)}). Paint a smaller area.`
 - `The template's cloth guide block could not be located exactly.`
+- `{riding} painted pieces have no fixed guide and follow the nearest held cloth.`
 
 [`cdmw/modding/pac_cloth_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_skinning.py)
 
@@ -3948,165 +4220,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Topology changed from original mesh; regenerated tangents should be reviewed.`
 - `{count} {label} detected.`
 
-[`cdmw/services/cditem_device_execution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_execution.py)
-
-- `A competing unfinished device run owns this live context.`
-- `A retained current-run frame changed or belongs to another run.`
-- `A terminal competing run has unknown immutable binding evidence.`
-- `An execution action has no unique current-run observation.`
-- `An unfinished action conflicts with a retained capture.`
-- `Execution evidence changed; preserve this run before continuing.`
-- `Exit cleanup completion has no owned input scope.`
-- `Exit cleanup has no unique owned confirmation intent.`
-- `Exit cleanup input release was not established; do not retry input.`
-- `Exit cleanup intent does not match its fixed observed confirmation.`
-- `Exit cleanup lacks an exact successful owned exit result.`
-- `Exit cleanup observation changed its capture identity.`
-- `Exit cleanup observation has no current owned capture.`
-- `Exit confirmation was already attempted; preserve this cleanup journal and do not retry input.`
-- `Input cleanup completion has no unique input scope.`
-- `Input cleanup was not durably completed; this execution needs recovery.`
-- `Input cleanup was not established; this execution needs recovery.`
-- `One invocation supports at most 64 fresh-frame steps.`
-- `Only one exact baseline scenario and disposable save are supported.`
-- `Retained observations changed order or clock.`
-- `The bounded execution manifest has expired.`
-- `The cleanup action journal changed before dispatch.`
-- `The cleanup journal does not bind this immutable request and clock.`
-- `The cleanup predecessor execution manifest changed.`
-- `The durable execution ownership record changed; no input was dispatched.`
-- `The execution completion record is inconsistent.`
-- `The execution game or profile differs from its bound save context.`
-- `The execution journal does not bind this immutable manifest and clock.`
-- `The execution names a different native game binding receipt.`
-- `The immutable execution action budget is exhausted.`
-- `The installed loader/bootstrap/ASI inventory changed.`
-- `The legitimately bound game process birth identity changed.`
-- `The live save context has not bound this exact owned game and run.`
-- `The observation has no durable input cleanup scope.`
-- `The owned process is not the named installation executable.`
-- `The retained action does not follow the current-run observation policy.`
-- `The terminal cleanup journal belongs to a different request.`
-- `The terminal run manifest changed.`
-- `This execution already {run.state}; do not replay it.`
-- `Unknown device execution ownership state; preserve it for review.`
-- `Unknown execution journal event.`
-- `Unknown execution pause record.`
-- `Unknown exit cleanup journal event.`
-- `Unknown exit cleanup pause record.`
-- `Unknown or inconsistent execution journal status.`
-- `Unknown terminal cleanup ownership; no owner record was replaced.`
-
-[`cdmw/services/cditem_device_installation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_installation.py)
-
-- `An installation recovery target changed; preserve remaining files.`
-- `An installed CDMW file changed outside this run; preserve it.`
-- `Installation recovery bytes changed; preserve installed state.`
-- `Installation recovery manifest changed.`
-- `Installation recovery readback failed.`
-- `Installation recovery readback failed; retain all recovery files.`
-- `Installed CDMW files changed during recovery preparation.`
-- `Settle the game and supported profile transaction before installation recovery.`
-- `Supported setup did not produce the exact reviewed CDMW files.`
-- `This completed recovery belongs to an earlier run; preserve the later setup.`
-
-[`cdmw/services/cditem_device_live_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_live_saves.py)
-
-- `Live save evidence changed; preserve the current context.`
-- `Recover the unfinished live context before exchanging again.`
-- `Recover the unfinished live context before restoring it.`
-- `Retain an independent immutable native report instead of referencing mutable status.`
-- `The Cloud OFF observation belongs to a different run.`
-- `The causal app toggle does not uniquely bind this save account.`
-- `The complete native chain no longer reports this running game/profile at bind time.`
-- `The current token-named native status, executable or profile changed before binding.`
-- `The exact game, Steam executable or bound profile changed.`
-- `The execution manifest belongs to a different run.`
-- `The immutable live save manifest changed.`
-- `The live Cloud evidence renewal chain changed.`
-- `The live context already has an owned game or is not active.`
-- `The live context has an orphaned game/session receipt.`
-- `The live context is not awaiting retained outputs.`
-- `The live request does not name the exact native Windows save root.`
-- `The native Windows LocalAppData save root could not be established.`
-- `The native Windows save root and configured save root disagree.`
-- `The native readiness receipt predates this process birth or is from the future.`
-- `The native-session receipt does not bind this owned game/run.`
-- `The observed Cloud account candidate sets changed.`
-- `The owned game process changed before save-context binding.`
-- `The retained native report is not the exact successful status bound by the sealed receipt.`
-- `The retained renewal shutdown belongs to a different live context.`
-- `The save account marker does not match the observed Steam/config account.`
-- `The sealed native receipt is not ready for this exact token, game and profile.`
-- `Use distinct existing parents and same-volume live staging outside the save tree.`
-
-[`cdmw/services/cditem_device_review.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_review.py)
-
-- `An inspected region lies outside the template.`
-- `Every inspected text region needs at least 32 stable light pixels.`
-- `The fresh frame belongs to another reviewed run.`
-- `The inspected control is outside the template.`
-- `The inspected frame belongs to another execution.`
-- `The reviewed execution has no run identity.`
-- `The reviewed or captured frame changed.`
-
-[`cdmw/services/cditem_device_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_runner.py)
-
-- `No verified action exists for this screen.`
-- `Retain the previous action result before observing again.`
-- `The baseline exit control is unrecognized.`
-- `The device-run journal belongs to another run.`
-- `The device-run journal changed outside this runner.`
-- `The device-test input changed: {path}`
-- `The intended save and fresh gameplay are not established.`
-- `The keyboard E prompt has not been observed.`
-- `The observation belongs to another run or process.`
-- `The observed control is outside the current client area.`
-- `The owned game exit confirmation has not been established.`
-- `This run needs recovery or has already finished.`
-
-[`cdmw/services/cditem_device_saves.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_saves.py)
-
-- `Offline save contexts do not support Windows device paths.`
-- `Recover the active owned save context before preparing another exchange.`
-- `Recover the unfinished save context before another exchange.`
-- `Recover the unfinished save context before restoring it.`
-- `Save contexts do not support hard links.`
-- `The offline save context is not awaiting experiment outputs.`
-- `The save-context copy changed during preparation.`
-- `The save-context files changed during inspection.`
-- `The save-context manifest changed.`
-- `Unknown concurrent save state; preserve all trees and investigate before recovery.`
-
-[`cdmw/services/cditem_device_windows.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cditem_device_windows.py)
-
-- `Desktop input changed while arming; observe again.`
-- `Desktop input was detected after capture; observe again before continuing.`
-- `The bound game process was replaced or its executable changed.`
-- `The capture expired before action dispatch; observe again.`
-- `The game PID was reused before its close request.`
-- `The game changed before frame capture.`
-- `The game changed during frame capture.`
-- `The game window geometry or DPI changed; capture again.`
-- `The input point is outside the observed game client area.`
-- `The input recovery supervisor failed; verify held input before continuing.`
-- `The input recovery supervisor has not exited; retain this run for recovery.`
-- `The mouse button is already held; input ownership is unknown.`
-- `The observation is not bound to this run and current capture receipt.`
-- `The observed click point is covered by another window.`
-- `The observed menu key is already held; input ownership is unknown.`
-- `The observed screenshot changed.`
-- `The owned frame-capture worker has not exited.`
-- `The owned game has not exited; preserve evidence before recovery.`
-- `The owned game is no longer in the foreground.`
-- `The owned game lost foreground while arming input.`
-- `The owned game process changed before binding.`
-- `The owned game process has exited.`
-- `The unarmed input supervisor did not exit after startup failure.`
-- `This menu keyboard mapping has not been calibrated; observe it before input.`
-- `Windows did not accept every injected input event.`
-- `Windows did not return target-window pixels.`
-
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
 - `Could not resolve chain path: {exc}`
@@ -4186,6 +4299,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Reading an FBX needs Blender, and the studio has not been pointed at one. Choose blender.exe on the Model step, or export the model as glTF, GLB, OBJ or DAE yourself.`
 - `{path.name} is not there to convert.`
 
+[`cdmw/services/game_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_records.py)
+
+- `The older item identities in {LEGACY_REGISTRY_PATH} are in another format than the ones CDMW keeps for this game.`
+
 [`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
 
 - `Set the game folder in Archive Browser before editing game tables.`
@@ -4206,7 +4323,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/installation_lane.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/installation_lane.py)
 
-- `Recover the interrupted virtual profile transaction before changing this installation.`
+- `An older CDMW left an unfinished virtual-loader change in this game folder. Use Browse Archives > Remove What an Older CDMW Installed... to take it out.`
 - `This installation is in use by another CDMW operation or virtual game session.`
 
 [`cdmw/services/item_package_saved_work.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/item_package_saved_work.py)
@@ -4220,6 +4337,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Unknown borrowed model resource boundary.`
 
+[`cdmw/services/keymap_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/keymap_store.py)
+
+- `A keymap listener failed after the save: %r`
+
 [`cdmw/services/mod_merge_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_merge_service.py)
 
 - `Cyclic baseline history for {path}.`
@@ -4232,13 +4353,24 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Choose a mod folder separate from the game installation.`
 - `Choose an output folder separate from the game and the original mod.`
-- `No installed CDMW overlay history is available. Check an exported mod folder instead.`
 - `The game build changed. Check compatibility again.`
 
-[`cdmw/services/overlay_inventory_details.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/overlay_inventory_details.py)
+[`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
-- `Choose a game archive folder to read installed overlays.`
-- `Mounted archive is outside the game folder: {record.name}`
+- `Another program holds {held[0]}. Close it, then check again.`
+- `CDMW could not check whether Crimson Desert or DMM is running ({exc}). Close them, then check again.`
+- `Nothing an older CDMW installed was found.`
+- `Removing what an older CDMW installed needs your confirmation.`
+- `The game folder changed since the check. Check again.`
+- `The texture registry ({TEXTURE_REGISTRY}) still lists {len(present)} texture(s) of CDMW's old overlays on the current game version. Use Steam's Verify integrity of game files first, then check again.`
+- `Unsafe path in an old install record: {relative}`
+- `replace`
+- `tasklist did not run: {exc}`
+- `tasklist ended with code {done.returncode}`
+- `{conflict} CDMW leaves {CDMW_FOLDER} alone so no item loses its identity. If you no longer need the items an older CDMW installed, move {LEGACY_REGISTRY} out of the game folder yourself, then check again.`
+- `{relative} changed since the check. Check again.`
+- `{relative} passes through a link; it is left alone.`
+- `{relative} resolves outside the game folder; it is left alone.`
 
 [`cdmw/services/problem_report_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_diagnostics.py)
 
@@ -4299,6 +4431,23 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `This image has no alpha channel.`
 - `Use an 8-bit grayscale, RGB or RGBA PNG for the mask.`
 
+[`cdmw/ui/ai_connections/catalogue_calls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/catalogue_calls.py)
+
+- `The archive worker did not answer in time.`
+- `The archive worker failed.`
+
+[`cdmw/ui/ai_connections/context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/context.py)
+
+- `The reference search did not finish in time.`
+
+[`cdmw/ui/ai_connections/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/controller.py)
+
+- `AI connections could not start: {exc}`
+
+[`cdmw/ui/ai_connections/executor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/executor.py)
+
+- `The interface did not answer in time; try again when CDMW is idle.`
+
 [`cdmw/ui/character_finder/creator_look.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/creator_look.py)
 
 - `None of the look's models is in the loaded archives.`
@@ -4314,6 +4463,18 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Scan the archives before opening Body & Face Finder.`
 - `The interactive preview could not load this package.`
+
+[`cdmw/ui/commands/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/commands/registry.py)
+
+- `Command %s failed`
+- `Command ids may not start with {reserved_prefix(self.id)}; typed AI tools use it: {self.id}`
+- `Command {command.id} is already registered`
+- `Command {self.id} needs a label`
+- `No command {command_id}`
+- `The availability check of %s failed`
+- `The command failed. The log has the details.`
+- `Unknown command context {self.context} for {self.id}`
+- `Unknown effect class {self.effect} for {self.id}`
 
 [`cdmw/ui/item_icons/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/item_icons/tab.py)
 
@@ -4362,6 +4523,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `ignore`
 
+[`cdmw/ui/shell/app_window.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/app_window.py)
+
+- `AI connections could not start; the app runs without them.`
+
 [`cdmw/ui/shell/dashboard_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/dashboard_controller.py)
 
 - `Cache Status: Healthy. Built the standalone archive catalogue.`
@@ -4395,7 +4560,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Tool: choose where the problem happened.`
 - `actual`
 - `game_involved`
-- `ignore`
 - `input_item`
 - `input_source`
 - `install_method`
@@ -4407,6 +4571,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `tool`
 - `waited`
 - `workflow`
+
+[`cdmw/ui/shell/shell_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/shell_commands.py)
+
+- `This tool is not available.`
 
 [`cdmw/ui/shell/tab_registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/tab_registry.py)
 
@@ -4442,6 +4610,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/workers/effect_catalogue_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/effect_catalogue_worker.py)
 
 - `The effect catalogue could not be cached: {exc}`
+
+[`cdmw/workers/problem_report_network.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/problem_report_network.py)
+
+- `aborted`
 
 [`cdmw/workers/qt_worker_runner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/qt_worker_runner.py)
 

@@ -109,6 +109,11 @@
 - `Workflow profile {index} is missing label.`
 - `Workflow profile {index} is missing profile_id.`
 
+[`cdmw/mcp/texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py)
+
+- `The native DirectXTex encoder is unavailable.`
+- `The rail Textures workspace is unavailable.`
+
 [`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
 
 - `glossiness roughness unavailable:{label}`
@@ -122,6 +127,10 @@
 
 - `A required texture replacement resource is missing.`
 - `The witnessed texture registry is missing or linked.`
+
+[`cdmw/services/mesh_live_texture_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_live_texture_output.py)
+
+- `The game file was not found in the archives.`
 
 [`cdmw/services/mesh_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_texture_sources.py)
 
@@ -177,6 +186,10 @@
 - `partial DDS PATHC header is missing or invalid`
 - `partial DDS metadata was not found: {detail}`
 
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_view.rs)
+
+- `texture surface unavailable: {other:?}`
+
 [`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
 
 - `DDS header is missing or truncated`
@@ -205,6 +218,14 @@
 ### 文件正在使用
 
 其他进程持有冲突的文件锁。请结束冲突操作后重试。
+
+[`cdmw/mcp/texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py)
+
+- `The Textures workspace is busy.`
+
+[`cdmw/mcp/texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py)
+
+- `The Texture Editor is busy; try again in a moment.`
 
 [`cdmw/ui/texture_workflow/job_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/job_operations.py)
 
@@ -402,6 +423,9 @@
 [`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
 
 - `Native DirectXTex compressed preview failed.`
+- `The encoder wrote an incomplete texture ({exc}); nothing was saved.`
+- `The encoder wrote {header.width}x{header.height} instead of {original.width}x{original.height}; nothing was saved.`
+- `{len(data) - offset} of {expected} payload bytes`
 
 [`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
 
@@ -430,6 +454,15 @@
 - `partial DDS PATHC header index is outside the header table`
 - `partial DDS block is truncated`
 - `partial DDS header is truncated`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_live_textures.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_live_textures.rs)
+
+- `could not read {}: {error}`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs)
+
+- `DDS upload is incomplete`
+- `DDS upload slice is truncated`
 
 [`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
 
@@ -481,6 +514,11 @@
 - `Source format is precision-sensitive; the high-precision path reduces generic PNG loss risk, but careful review is still required.`
 - `Technical high-precision mask path unexpectedly rebuilt with alpha capability.`
 - `{channel} channel range collapsed in the rebuilt preview.`
+
+[`cdmw/core/shader_texture_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/shader_texture_store.py)
+
+- `Invalid replacement texture reference.`
+- `The replacement texture is not a DDS file.`
 
 [`cdmw/core/texture_decode_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_decode_cache.py)
 
@@ -543,6 +581,19 @@
 - `Texture conflict at {path}: {'; '.join(prior[1])}; {label} require different final bytes.`
 - `{label}: texture journal differs from its declared requirement: {path}.`
 
+[`cdmw/domain/textures/editor_brush.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_brush.py)
+
+- `Pen pressure must be between 0 and 1.`
+
+[`cdmw/domain/textures/editor_layers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_layers.py)
+
+- `Select an unlocked raster layer first.`
+
+[`cdmw/domain/textures/original_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/original_output.py)
+
+- `CDMW cannot read this texture, so it cannot edit it: {exc}`
+- `This texture is stored as {dds_format}, which holds more than 8 bits per channel or negative values. The editor works in 8 bits, so editing it would lose detail, and it stays as it is.`
+
 [`cdmw/domain/textures/output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/output.py)
 
 - `semantic_decision or decision_factory is required`
@@ -580,6 +631,20 @@
 - `Invalid transparency mask.`
 - `Transparency masks require 8-bit pixels, at most 8192 per side and 16 megapixels.`
 
+[`cdmw/mcp/texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py)
+
+- `{args['action']} requires {key}.`
+
+[`cdmw/mcp/texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py)
+
+- `Add Textures requires existing files in paths.`
+- `The destination must end in {suffix}.`
+
+[`cdmw/mcp/texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py)
+
+- `Commit or cancel the floating selection first.`
+- `Invalid PNG: {exc}`
+
 [`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
 
 - `invalid DDS path`
@@ -614,6 +679,19 @@
 - `The texture package requires a different original texture registry.`
 - `The texture target is not an existing shipped resource: {path}.`
 
+[`cdmw/services/mesh_draft_textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_draft_textures.py)
+
+- `{self.source_path} is not known to be this model's own, so the edit cannot be written at its own path. Make it unique first.`
+- `{texture.source_path} is not known to be this model's own, so the edit cannot be written at its own path. Make it unique first.`
+
+[`cdmw/services/mesh_live_texture_drafts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_live_texture_drafts.py)
+
+- `The edit of {edit.game_path} is not an RGBA image.`
+
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `The edited texture is not an RGBA image.`
+
 [`cdmw/services/texture_job_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_job_service.py)
 
 - `A texture target must end in .dds.`
@@ -626,6 +704,14 @@
 
 - `resident texture update rect is invalid`
 - `resident texture update requires session and resource ids`
+
+[`cdmw/ui/mesh_editor/texture_tools_dock.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/texture_tools_dock.py)
+
+- `texture pixels must be RGBA`
+
+[`cdmw/ui/preview/texture_view.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/texture_view.py)
+
+- `Invalid DDS preview dimensions`
 
 [`cdmw/ui/texture_workflow/asset_authoring_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/asset_authoring_panel.py)
 
@@ -669,6 +755,20 @@
 
 - `not a DDS file: {path}`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/texture_view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/texture_view.rs)
+
+- `DDS capture requires a new PNG output path`
+- `DDS capture requires exactly two paths: --capture-dds-texture <dds> <png>`
+- `DDS path must be absolute`
+- `The texture view requires --cdmw-texture-view --embedded-parent-hwnd <decimal>`
+- `invalid parent HWND`
+- `invalid viewport size`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_view.rs)
+
+- `invalid offscreen texture capture`
+- `invalid texture view state`
+
 [`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
 
 - `DDS dimensions or mip count are invalid`
@@ -686,6 +786,10 @@
 - `{label} exceeds the {limit}-byte resource limit.`
 - `{label} limit must be positive.`
 
+[`cdmw/core/shader_texture_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/shader_texture_store.py)
+
+- `The replacement texture exceeds the 256 MiB limit.`
+
 [`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
 - `DDS file exceeds the {DDS_MAX_PAYLOAD_BYTES}-byte resource limit.`
@@ -699,6 +803,11 @@
 
 - `custom mip count {config.dds_custom_mip_count} exceeds output max {max_possible_mips}, clamped to {mip_count}`
 - `original mip count {dds_info.mip_count} exceeds output max {max_possible_mips}, clamped to {mip_count}`
+
+[`cdmw/mcp/texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py)
+
+- `The PNG exceeds 16 megapixels.`
+- `The PNG exceeds 6 MiB.`
 
 [`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
 
@@ -732,6 +841,14 @@
 - `partial DDS block exceeds the resource limit`
 - `partial DDS dimensions exceed the resource limit`
 - `partial DDS exceeds the decoded resource limit`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/texture_view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/texture_view.rs)
+
+- `DDS exceeds 512 MiB`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs)
+
+- `DDS slice exceeded its budget or stalled`
 
 [`tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texture/src/lib.rs)
 
@@ -801,6 +918,14 @@
 
 - `A duplicate or non-DDS texture target is unsupported: {path}.`
 
+[`cdmw/services/model_textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/model_textures.py)
+
+- `{new_path} already exists, so a unique copy cannot take that name.`
+
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `Texture output already exists: {dds_path}`
+
 <a id="errors-textures-stale"></a>
 
 ### 已变更或过期的状态
@@ -867,6 +992,10 @@
 
 - `Texture rule line {line_number} has an invalid mip setting: {value}`
 
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `The output settings were made for another size; make them again for this document.`
+
 [`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
 
 - `protocol write failed`
@@ -890,6 +1019,11 @@
 
 - `published DDS DXGI format mismatch: expected {reported_dxgi}, got {inspected.dxgi_format}`
 
+[`cdmw/domain/textures/original_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/original_output.py)
+
+- `This texture is stored as {dds_format}, which CDMW's texture encoder cannot write. Editing it would change its format, so it stays as it is.`
+- `This texture's format is unknown, so CDMW cannot write it back unchanged.`
+
 [`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
 
 - `Write an update to the explicitly selected package path.`
@@ -898,6 +1032,10 @@
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
 - `The package contains contradictory writes to its texture target: {path}.`
+
+[`cdmw/services/mesh_live_texture_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_live_texture_output.py)
+
+- `CDMW does not know which game file this texture came from, so it cannot write it.`
 
 [`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
 
@@ -995,6 +1133,11 @@
 - `sRGB normal maps are usually suspicious.`
 - `sRGB/linear usage changed between original and rebuilt DDS.`
 
+[`cdmw/core/shader_texture_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/shader_texture_store.py)
+
+- `A replacement texture of this edit is no longer on this computer. Choose the texture again.`
+- `A stored replacement texture has been changed. Choose the texture again.`
+
 [`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
 
 - `Texture Editor project has an unreadable version: {data.get('version')}`
@@ -1050,11 +1193,26 @@
 - `Texture workflow rule '{rule.pattern}' references unknown workflow profile id '{target_id}'.`
 - `Unknown upscale texture preset: {upscale_texture_preset}`
 
+[`cdmw/domain/textures/editor_brush.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_brush.py)
+
+- `A stroke needs one pressure per point ({len(points)} points, {len(values)} pressures).`
+
+[`cdmw/domain/textures/editor_layers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_layers.py)
+
+- `The PNG extends outside the texture.`
+- `The region extends outside the active layer.`
+
 [`cdmw/domain/textures/editor_presets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_presets.py)
 
 - `Packed mask export preserves independent channel data; review R/G/B/A assignments before saving.`
 - `{resolved_format} is not valid for {preset.label}.`
 - `{resolved_mip_mode} mips are not valid for {preset.label}.`
+
+[`cdmw/domain/textures/original_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/original_output.py)
+
+- `An edited texture needs a positive size.`
+- `This texture is a {kind}. The editor edits one flat image, so it stays as it is.`
+- `This {dds_format} texture can only be kept as it is; CDMW does not rebuild it.`
 
 [`cdmw/domain/textures/policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/policy.py)
 
@@ -1066,6 +1224,53 @@
 [`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
 
 - `Texture rule line {line_number} has an unknown key: {key}`
+
+[`cdmw/mcp/texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py)
+
+- `A point is outside the texture.`
+- `Choose one of {', '.join(values)}.`
+- `Load an image stamp first.`
+- `No layer has ID {layer_id}.`
+- `This control is disabled in the Texture Editor.`
+- `Unknown {name}: {options[name]}.`
+- `{args['action']} takes {minimum} to {maximum} points.`
+
+[`cdmw/mcp/texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py)
+
+- `Add Mod takes one existing folder or ZIP in paths.`
+- `Choose editor=tool for the rail's Textures workflow.`
+- `Give a file, project or archive texture path.`
+- `More than one package contains this path. Specify package.`
+- `Open a Mesh Editor document first.`
+- `The Texture Editor closed or stopped the task.`
+- `The loaded archive index has no such texture.`
+- `The rail Texture Editor did not finish opening.`
+- `There is no file {wanted}.`
+
+[`cdmw/mcp/texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py)
+
+- `Leave mask editing before importing raster pixels.`
+- `No raster layer has ID {layer}.`
+- `Read at most 1,048,576 pixels per region.`
+- `Supply exactly one PNG path or base64 data.`
+- `The PNG file could not be opened.`
+- `The requested region extends outside the image.`
+- `The texture changed while the edit was being prepared. Try again.`
+
+[`cdmw/mcp/texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py)
+
+- `A point lies outside the texture ({width} x {height}).`
+- `Choose an adjustment first.`
+- `No texture is open in the Texture Editor: open one from the Mesh Editor's Textures panel (textures_list, then textures_open).`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `Open a texture in the rail's Textures tool first.`
+- `The Texture Editor did not add the adjustment.`
+- `The Texture Editor has no such history entry.`
+- `The Texture Editor has no tool {tool}.`
+- `The Texture Editor has no tool {tool}. textures_state lists them.`
+- `The Textures panel has no texture {wanted}. textures_list lists them.`
+- `The adjustments are: {', '.join(kinds)}.`
+- `The docked editor opens a mesh texture by texture ID or game path.`
 
 [`cdmw/modding/scene_texture_discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_texture_discovery.py)
 
@@ -1095,6 +1300,33 @@
 - `The source texture descriptor disagrees with its registry: {path}.`
 - `The witnessed texture descriptor changed: {path}.`
 
+[`cdmw/services/mesh_draft_textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_draft_textures.py)
+
+- `The edit of {texture.source_path} has no output path.`
+- `This draft's texture list was saved by a newer CDMW.`
+- `its project is outside the draft`
+
+[`cdmw/services/mesh_live_texture_drafts.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_live_texture_drafts.py)
+
+- `Some texture edits could not be kept in the draft: {detail}`
+
+[`cdmw/services/model_textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/model_textures.py)
+
+- `Make unique needs at least one part.`
+- `None of the chosen parts' materials uses {source_path}.`
+- `The model's material file is not readable text.`
+
+[`cdmw/services/texture_document_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_document_authority.py)
+
+- `No open texture document for {key.resource_id}:{key.channel}`
+
+[`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
+
+- `The encoder wrote {'sRGB' if written_srgb else 'linear'} colour instead of {'sRGB' if original.srgb else 'linear'}; nothing was saved.`
+- `The encoder wrote {normalized.get('mip_count')} mips instead of {original.mip_count}; nothing was saved.`
+- `The encoder wrote {written} instead of {original.dds_format}; nothing was saved.`
+- `export_matching_original needs an OriginalTextureOutput.`
+
 [`cdmw/services/texture_job_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_job_service.py)
 
 - `Choose an explicit game-relative texture target.`
@@ -1109,11 +1341,20 @@
 - `No renderable model preview is available.`
 - `This DDS preview has not been written back to the game archives yet.`
 
+[`cdmw/ui/mesh_editor/live_texture_updates.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/live_texture_updates.py)
+
+- `RGBA8 pixels do not match the size`
+- `The editor could not show the edit.`
+
 [`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
 
 - `resident texture current RGBA dimensions changed`
 - `resident texture update batch has no region`
 - `resident texture update was retired`
+
+[`cdmw/ui/preview/texture_view.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/texture_view.py)
+
+- `No image preview available.`
 
 [`cdmw/ui/shell/texture_panel_persistence.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/texture_panel_persistence.py)
 
@@ -1191,5 +1432,9 @@
 [`tools/correlate_renderdoc_dds_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/correlate_renderdoc_dds_paths.py)
 
 - `ignore`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs)
+
+- `DDS streaming changed mip {}`
 
 CDMW 0.12.0-alpha.5

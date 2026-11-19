@@ -36,6 +36,12 @@
 
 **来源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW 不会写入游戏文件夹或归档缓存。导出目标位于其中之一内、包含其中之一，或通过链接指向其中之一；请选择两者之外、路径上没有联结或符号链接的文件夹，然后重新导出。
+
+**来源**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - 其他进程持有冲突的文件锁。请结束冲突操作后重试。

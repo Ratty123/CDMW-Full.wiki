@@ -70,6 +70,17 @@
 - Na primeira execução, siga as instruções em [Lista de verificação da primeira execução](#first_run_checklist).
 - O Espaço de trabalho compacto é o layout do primeiro uso; uma escolha salva de Compacto ou Clássico continua prevalecendo.
 
+**Ajuda > Documentação** abre o manual da wiki do GitHub no idioma da interface.
+
+> [!NOTE]
+> Se o CDMW não conseguir abrir um navegador, ele abre o manual integrado.
+
+- **Paleta de comandos** abre com Ctrl+Shift+P pelo aplicativo ou na vista 3D do Editor de malha.
+- Busque comandos da ferramenta atual ou do aplicativo.
+- Os comandos recentes aparecem primeiro, com seus atalhos.
+- Os indisponíveis mostram o motivo.
+- No Editor de malha, os comandos agem na aba visível.
+
 > [!NOTE]
 > - A documentação acompanha a compilação de origem que descreve.
 > - Versões publicadas e de desenvolvimento podem diferir; confira as notas de versão se os controles ou opções de saída não corresponderem à versão instalada.
@@ -85,7 +96,18 @@
 - **Perfis do planejador** e **caminhos do planejador** são controles avançados para alterar essas suposições quando você conhece a família de arquivos.
 - **Política de visualização** é a visualização de simulação por arquivo. Use-o antes de grandes execuções.
 - **Teste a seco** filtros de pastas pequenas são úteis para validar um plano sem se comprometer com uma passagem de saída completa.
-- A aplicação de patches aos arquivos requer ação explícita e usa backups quando suportado; a extração e a visualização são somente leitura.
+- O CDMW nunca grava nos arquivos do jogo: a extração e a visualização apenas os leem, e o que você cria é gravado como um mod.
+
+- O CDMW nunca grava na pasta do jogo.
+- Uma pasta de saída, de build ou de mod que você escolher dentro dela, dentro de uma pasta de DLC do jogo ou dentro de qualquer outra instalação do Crimson Desert é recusada antes de qualquer gravação, e a mensagem mostra a pasta.
+
+1. Escolha uma pasta fora do jogo; um gerenciador de mods instala o mod.
+
+- Só Restaurar backup... e Remover o que um CDMW anterior instalou... em Explorar arquivos gravam lá, para devolver ou tirar o que um CDMW anterior mudou.
+- Se você mudar a pasta do jogo com o CDMW aberto, a anterior continua protegida até o CDMW fechar.
+
+> [!NOTE]
+> **Limpar raiz** e **Limpar raízes do fluxo de trabalho** também recusam pastas que contêm uma instalação do jogo.
 
 Se você não tiver certeza do que é um arquivo, classifique-o ou inspecione-o em Pesquisa antes de atribuir um perfil de fluxo de trabalho agressivo.
 
@@ -106,7 +128,7 @@ Se você não tiver certeza do que é um arquivo, classifique-o ou inspecione-o 
 1. Use o [Índice da documentação](#guide-tools-and-navigation) ou pesquise para escolher uma ferramenta.
 1. Em **Texturas > Aumentar resolução**, defina **Raiz DDS original**, **Raiz PNG**, e **Raiz de saída**. Primeiro, use **Desativado** e depois um **Real-ESRGAN NCNN** ou **chaiNNer** configurado.
 1. Mantenha ativadas a política de textura que prioriza a preservação e as regras automáticas, visualize o plano e teste um pequeno lote filtrado antes de ampliá-lo.
-1. Trate as ações de aplicar patch e instalar arquivos como gravações deliberadas: revise o destino, a confirmação, o backup e o modo de saída. A visualização, a extração e a criação comum de pacotes soltos não alteram os arquivos.
+1. Escolha pastas de saída fora da pasta do jogo. Ative e monte os mods prontos no DMM.
 1. Quando a configuração estiver estável, acesse **Configurações > Geral** e exporte um perfil do aplicativo para que caminhos, preferências, idioma e layout possam ser restaurados juntos.
 
 Se algo falhar, abra [Solução de problemas e limites](#troubleshooting) e verifique o Live Log antes de alterar muitas configurações de uma vez.
@@ -165,7 +187,7 @@ Para um modelo aberto pelo Navegador de arquivos, **Concluir edição de malha**
 
 ##### Como continuo uma edição de malha salva?
 
-Abra **Rascunhos e mods** e escolha **Continuar editando** no rascunho ou no mod criado. Conclua as alterações antes de fechar; edições ainda abertas no editor e o histórico de Desfazer/Refazer não são salvos.
+Abra **Rascunhos e mods** e escolha **Continuar editando** no rascunho ou no mod criado. Edições ainda abertas no editor ficam guardadas até você concluí-las ou descartá-las, e o rascunho mantém o histórico de Desfazer.
 
 ##### Posso editar um modelo no Blender e trazê-lo de volta?
 
@@ -185,7 +207,7 @@ Os vértices não correspondem mais à exportação: vértices foram adicionados
 
 ##### Por que meu modelo importado brilha como um espelho?
 
-Com **Materiais e Texturas Importados**, a Rugosidade começa em 0% quando o modelo não tem mapa nem valor de rugosidade. Aumente a Rugosidade para um acabamento mais fosco.
+Com **Materiais e Texturas Importados**, a superfície vem do mapa ou valor de rugosidade do próprio modelo ou, caso contrário, da peça do jogo que ele substitui. Uma rugosidade perto de 0% brilha como um espelho; aumente a Rugosidade para um acabamento mais fosco.
 
 ### [Criar novo item](#new_item_studio)
 
@@ -237,7 +259,7 @@ Cada seção da malha é limitada a 65.535 vértices. Reduza o modelo no Blender
 
 ##### Preciso instalar um conversor DDS?
 
-Não. Pacotes CDMW **cd-texture-dx.exe** e use-o para todos os fluxos de trabalho de visualização e reconstrução do DDS.
+Não. O cd-texture-dx.exe incluído converte e reconstrói DDS. Prévias GPU compatíveis leem DDS diretamente; as demais continuam usando o conversor.
 
 ##### Devo aumentar a escala de cada textura?
 
@@ -257,9 +279,13 @@ Modelos sofisticados e modos de correção podem alterar luma, contraste, alfa o
 
 ### Geral
 
+##### Um aplicativo de IA pode fazer mods para mim?
+
+As conexões de IA são experimentais. Um aplicativo de IA pode interpretar mal os controles do CDMW ou escolher a parte ou o valor errado. Acompanhe o trabalho, revise cada alteração antes de compilar e teste o mod no jogo.
+
 ##### O aplicativo pode aplicar patches aos arquivos diretamente?
 
-A aplicação direta de patches nos arquivos do jogo e a instalação de overlays estão indisponíveis no momento. Navegação, prévia e extração são somente leitura; use as saídas de mod DMM compatíveis para suas edições.
+O CDMW compila mods para o DMM. Navegar, visualizar e extrair apenas leem os arquivos do jogo.
 
 ##### Onde as configurações são armazenadas?
 
@@ -291,8 +317,9 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 
 ### Navegador de arquivos
 
-- **Navegador de arquivos** é a superfície de inspeção no aplicativo para dados do pacote Crimson Desert.
-- Ele pode navegar pelos arquivos em visualização simples ou em árvore, visualizar muitos formatos suportados diretamente, extrair arquivos e, para fluxos de trabalho suportados, aplicar patches aos arquivos do jogo ou gravar saída solta pronta para mod com confirmação e suporte para backup.
+- **Navegador de arquivos** escaneia e navega pelos arquivos de Crimson Desert em modo plano ou de árvore.
+
+1. Use para visualizar e extrair arquivos ou salvar edições compatíveis como mods soltos para DMM.
 
 > [!WARNING]
 > - **Nota da primeira verificação:** definir **Configurações > Caminhos > Locais de arquivo > Jogo / Pacote** .
@@ -333,7 +360,9 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 - Inspecione texturas de modelos referenciados, exporte malhas compatíveis como OBJ/FBX com dependências ou abra uma diretamente no Editor de malha. Substituição/visualização de importação, troca, edição de materiais e transferência de ferramentas de textura não são ações de malha do Navegador de arquivos.
 - Uso [Posicionamento e animações](#placement_studio) para revisar o posicionamento de equipamentos suportados, soquetes e substituições de animação.
 - Uso [Inspetor de prefabs](#prefab_inspector) para alterar o que compõe um prefab e salvá-lo como mod.
-- Inspecione e extraia entradas DDS sem editá-las aqui e restaure backups criados por operações de patch não texturizadas compatíveis.
+- Inspecione e extraia entradas DDS sem editá-las aqui.
+- Restaurar backup... devolve os arquivos que uma versão anterior do CDMW alterou no jogo, a partir do backup criado naquela época. Ele pergunta antes de gravar e restaura apenas os arquivos desse backup. O próprio CDMW não altera mais os arquivos do jogo; tudo o que ele cria é um mod. Ele só grava um arquivo de volta dentro da pasta do jogo definida no CDMW; um backup feito para outra pasta do jogo é recusado antes de gravar qualquer coisa, e a mensagem cita o arquivo.
+- Remover o que um CDMW anterior instalou... retira as sobreposições e o carregador do jogo que o CDMW até a 0.11.0-alpha.31 podia instalar na pasta do jogo. Primeiro ele verifica e lista cada pasta, arquivo e entrada que vai remover; só remove o que consegue provar que o CDMW colocou ali e lista todo o resto como não sendo do CDMW. Seu carregador ASI e seus backups de saves são mantidos, e os números de itens que **Enviar para o DMM** usa passam antes para a pasta do CDMW. Ele pergunta antes de remover qualquer coisa, recusa enquanto o jogo ou o DMM estiver aberto e faz backup de cada arquivo que altera, então Restaurar backup... devolve tudo. Se a verificação disser que a lista de montagem da versão atual do jogo ainda cita pastas do CDMW, use primeiro Verificar integridade dos arquivos do jogo na Steam e confira de novo.
 - Substitua sons e edite bancos de sons como mods soltos do DMM: **Importar WAV como mod solto** em um `.wem`, e **Substituir som incorporado como mod solto** ou **Editar banco de sons como mod solto** em um `.bnk`. Os arquivos do jogo instalados não são alterados. Consulte [Guias do Navegador de arquivos](#archive_guides).
 - Use Texturas para editar, recolorir, aumentar a resolução e revisar substituições.
 
@@ -351,6 +380,25 @@ Uma tabela de extensões PAMT compacta pode omitir o byte zero final se o tamanh
 > [!NOTE]
 > Tabelas inválidas continuam sendo rejeitadas; a gravação em arquivos do jogo continua sem suporte.
 
+- **Localizador de itens** abre juntas as partes usadas por um item em Explorar arquivos, com as variantes de material do item e sem o modelo que aparece ao soltá-lo no chão.
+- **Componentes do conjunto** agrupa o conjunto por arquivo.
+- Ao selecionar um arquivo, suas partes são destacadas e o conjunto permanece visível.
+
+- **Cena** é uma lista redimensionável de arquivos e partes ao lado da prévia 3D.
+
+1. Marque um arquivo ou parte para exibi-lo, incluindo peças de prefab não carregadas, como uma bainha.
+
+- Passe o cursor para destacar, clique para selecionar e clique no espaço vazio ou pressione Esc para limpar a seleção.
+
+1. Uso **Mostrar tudo** ou **Isolar** no painel ou no menu de contexto.
+
+- O menu também oferece **Esconder** e **Pré-visualizar apenas este arquivo**.
+
+1. Escolha **Abrir as partes marcadas no Editor de malha** para abrir em uma sessão todos os arquivos com uma parte marcada, com as partes desmarcadas ocultas.
+
+- Explorar arquivos mostra o painel para todos os modelos.
+- Biblioteca de modelos, Criar novo item, o localizador de personagens e a prévia de referência o mostram para modelos com várias partes.
+
 - O Localizador de itens mostra os ícones de navios e os vínculos de modelos recuperados; ícones indisponíveis mantêm o bloco com uma letra.
 - O Buscador de corpos e rostos lê os nomes dos personagens do jogo base e do DLC.
 
@@ -359,6 +407,16 @@ Uma tabela de extensões PAMT compacta pode omitir o byte zero final se o tamanh
 - A busca pelo nome do item também encontra itens da DLC.
 - Pacotes de texturas podem substituir texturas que só a DLC traz; um pacote assim exige a DLC instalada.
 - Entradas de áudio oferecem **Importar** WAV como mod solto, que grava um mod solto para o DMM em vez de alterar os arquivos do jogo.
+
+1. Explorar arquivos e a prévia de substituição de texturas mostram DDS compatíveis na GPU.
+1. Escolha RGB, R, G, B ou A, um nível mip e a reconstrução opcional do Z das normais; use Ajustar, 100%, zoom e deslocamento.
+
+- Canais com sinal vão do preto em -1 ao branco em +1.
+
+> [!NOTE]
+> Entradas incompatíveis usam prévias de imagem.
+
+- A tela de edição não muda.
 
 Se a prévia de um DDS mostrar bytes brutos, abra Detalhes e inclua no relato o caminho do arquivo e a linha que começa com Decoded preview failed.
 
@@ -371,8 +429,7 @@ Se a prévia de um DDS mostrar bytes brutos, abra Detalhes e inclua no relato o 
 - Reabra a entrada DDS ou escolha Atualizar para tentar novamente uma prévia que falhou.
 - A exibição de bytes brutos não é salva como uma prévia bem-sucedida.
 
-- Nem todo formato de arquivo é editável.
-- O suporte à navegação e visualização é mais amplo do que o suporte a patches, portanto, use as ações visíveis ao lado da visualização para ver o que está atualmente disponível para a entrada selecionada.
+1. As ações ao lado da prévia mostram as edições ou exportações disponíveis para a entrada selecionada.
 
 - Se as texturas referenciadas por um modelo estiverem indisponíveis, a prévia mostra sua geometria com o aviso Texturas indisponíveis.
 - As texturas padrão de outro material não são reutilizadas.
@@ -402,6 +459,9 @@ Se a prévia de um DDS mostrar bytes brutos, abra Detalhes e inclua no relato o 
 
 - OBJ contém apenas geometria.
 
+- Para armaduras e roupas de NPC em `character/model/3_npc/`, **GLB** e **FBX** as exportações usam o esqueleto de jogador da raça e do corpo do NPC.
+- Algumas peças ainda pedem que você escolha um esqueleto.
+
 A exportação OBJ aceita caracteres chineses e outros caracteres não ingleses nos nomes das pastas e dos arquivos de saída, independentemente do idioma da interface.
 
 1. Selecione linhas de arquivos PAC, PAM ou PAMLOD com Ctrl ou Shift. Pastas e outros tipos de arquivo são excluídos.
@@ -417,6 +477,7 @@ A exportação OBJ aceita caracteres chineses e outros caracteres não ingleses 
 
 1. Defina a raiz do pacote em **Configurações > Caminhos > Locais dos arquivos**. Esta deve ser a pasta do Crimson Desert ou a raiz de pacotes que contém os arquivos de jogo.
 1. Clique **Digitalizar**. Em verificações repetidas, use o resultado em cache quando os arquivos do pacote não tiverem mudado.
+1. Uso **Atualizar** depois de uma atualização do jogo. O botão muda para **Cancelar** desde a primeira verificação de versão. A opção de escanear e o campo da pasta do jogo ficam desativados até terminar a atualização.
 1. Use a visualização plana ao pesquisar amplamente e a visualização em árvore ao seguir pastas.
 
 > [!NOTE]
@@ -430,6 +491,7 @@ A exportação OBJ aceita caracteres chineses e outros caracteres não ingleses 
 - Use filtros de inclusão para o que você deseja e filtros de exclusão para famílias barulhentas.
 - Para malhas e arquivos auxiliares, clique em **Família de ativos** para carregar texturas relacionadas, XML, arquivos auxiliares de materiais, esqueletos e metadados somente quando necessário.
 - Uso **Localizador de itens** para pesquisa baseada em nome/ícone/categoria quando o caminho do arquivo é desconhecido.
+- Encontre flechas em **Arma > Flechas / Munição** no Localizador de itens.
 
 #### Busca reversa de referências
 
@@ -542,9 +604,15 @@ Nenhuma dessas alterações foi testada no jogo.
 
 - Pesquise nomes, IDs ou caminhos e filtre por componente, família e estado de resolução.
 
-- **Usado por / Componentes** conecta malhas compartilhadas e aparências.
-- **Mostrar arquivos exatos** ou **Mostrar arquivos relacionados** devolve a seleção ao Navegador de arquivos para extração ou exportação.
-- As miniaturas carregam durante a navegação.
+- **Usado por / Componentes** associa malhas e aparências compartilhadas.
+- Clique duas vezes em um resultado ou escolha **Mostrar arquivos exatos** para abrir os arquivos exatos em Explorar arquivos.
+
+1. Use **Mostrar arquivos relacionados** para ver as dependências.
+
+- As miniaturas carregam enquanto você navega.
+
+- A prévia do rosto e **Exportar FBX…** incluem os olhos, as sobrancelhas e as outras partes faciais da aparência.
+- **Mostrar arquivos exatos** ainda lista apenas o arquivo da cabeça nos resultados de rosto.
 
 - **Aparência base** aplica o contexto compatível; a personalização completa não é reproduzida.
 - **Texturas indisponíveis** indica uma visualização apenas da geometria.
@@ -688,15 +756,16 @@ Para reutilizar edições, **Exportar JSON de edição do prefab...** as salva c
 <summary>Índice da documentação</summary>
 
 - [Modelo](#new_item_studio-1)
-- [Identidade](#new_item_studio-2)
-- [Continuar um pacote](#new_item_studio-3)
-- [Modelo e posicionamento](#new_item_studio-4)
-- [estatísticas e preços](#new_item_studio-5)
-- [Efeitos e vantagens](#new_item_studio-6)
-- [Distribuição](#new_item_studio-7)
-- [Saída](#new_item_studio-8)
-- [Solução de problemas](#new_item_studio-9)
-- [Exemplos práticos](#new_item_studio-10)
+- [Pinturas](#new_item_studio-2)
+- [Identidade](#new_item_studio-3)
+- [Continuar um pacote](#new_item_studio-4)
+- [Modelo e posicionamento](#new_item_studio-5)
+- [estatísticas e preços](#new_item_studio-6)
+- [Efeitos e vantagens](#new_item_studio-7)
+- [Distribuição](#new_item_studio-8)
+- [Saída](#new_item_studio-9)
+- [Solução de problemas](#new_item_studio-10)
+- [Exemplos práticos](#new_item_studio-11)
 
 </details>
 
@@ -729,8 +798,6 @@ Os encaixes válidos do modelo são preservados.
 - Cada seção da malha é limitada a 65,535 vértices.
 - As tinturas de modelos importados ficam desativadas por padrão.
 
-As sobreposições de arquivos estão desativadas porque são incompatíveis com a atualização do DLC.
-
 > [!NOTE]
 > Os efeitos são visualizações aproximadas e não adicionam dano elemental.
 
@@ -752,6 +819,14 @@ As sobreposições de arquivos estão desativadas porque são incompatíveis com
 
 > [!NOTE]
 > A possibilidade de equipar ainda precisa ser verificada no jogo.
+
+> [!NOTE]
+> Os modelos também incluem equipamentos que nenhum personagem jogável usa: equipamento de cavalo, de mascote, armadura para montarias e para o dragão, peças de navio, peças de carroça e peças da máquina de guerra.
+
+- Para eles, Pode ser equipado por mostra quem usa o modelo em vez das opções de personagem: o tipo, as raças de cavalo, mascotes, cascos de navio ou carroças para os quais seus modelos foram feitos e quantos modelos usados ele tem.
+- Só mostra.
+- Usado por, ao lado da categoria, lista os modelos de um tipo por vez, com quantos cada tipo tem; Todos lista todos os modelos.
+- Itens novos feitos a partir desses modelos não foram testados no jogo.
 
 - Para armaduras e roupas, «Modelo e posicionamento» pode mostrar um modelo instalado pelo DMM como referência de ajuste: abaixo da prévia, escolha «Explorar modelos instalados…» em «Referência de ajuste — somente prévia».
 
@@ -786,6 +861,32 @@ Os tingimentos de novos modelos precisam de linhas próprias por caminho do mode
 
 <a id="new_item_studio-2"></a>
 
+### Pinturas
+
+- **Nova pintura...**, ao lado de Buscar na página **Modelo**, adiciona suas próprias imagens como novas pinturas.
+
+1. Escolha uma moldura (as molduras que as pinturas do jogo usam, listadas por tamanho), uma imagem PNG ou JPG e se a imagem preenche a tela ou aparece inteira.
+
+- Digite um nome e uma descrição; o inglês é obrigatório e os outros idiomas usam o inglês quando faltam.
+- **Adicionar pintura** coloca várias pinturas em uma só criação.
+
+- O centro da caixa de diálogo mostra o resultado.
+- **Vista frontal** desenha a moldura escolhida em escala com a sua imagem na tela, tão suave quanto a textura que a compilação grava.
+- **Visualização 3D** mostra a malha da moldura do jogo com a sua imagem na tela, na pré-visualização 3D de Criar novo item; arraste para girar e role para aproximar.
+- Nenhuma delas é o próprio jogo.
+- **Registro da compilação**, ao lado da linha de status, mostra o que a última compilação gravou.
+
+- **Criar mod** grava uma pasta de mod do DMM.
+- Cada pintura recebe seu próprio item, gimmick e objeto de moradia com chaves novas e entra no grupo de moradia das pinturas.
+- A malha da moldura é compartilhada e a imagem vira uma textura própria, então nenhuma pintura do jogo é substituída.
+- Para adicionar mais pinturas depois, crie-as na mesma pasta; as pinturas que já estão nela são mantidas.
+- Uma pasta com outro mod é recusada.
+
+- Uma nova pintura mantém o preço e a entrada de conhecimento de uma pintura do jogo com a mesma moldura, e não é adicionada a nenhuma loja nem grupo de itens.
+- Pinturas personalizadas não foram testadas no jogo: não está estabelecido se aparecem no menu de moradia nem como um jogador obtém uma.
+
+<a id="new_item_studio-3"></a>
+
 ### Identidade
 
 1. Use nome e descrição visíveis para o que o jogador verá.
@@ -794,7 +895,7 @@ Os tingimentos de novos modelos precisam de linhas próprias por caminho do mode
 - Mudar o nome da pasta do mod altera os metadados do pacote, não a identidade do item.
 - Atualizar um pacote independente existente exige preservar explicitamente a identidade do pacote selecionado.
 
-<a id="new_item_studio-3"></a>
+<a id="new_item_studio-4"></a>
 
 ### Continuar um pacote
 
@@ -808,7 +909,7 @@ Os tingimentos de novos modelos precisam de linhas próprias por caminho do mode
 - Para alterar o posicionamento, a transparência, a superfície ou as configurações de shader, importe o modelo de origem novamente.
 - Um ícone personalizado cuja imagem foi movida mantém o ícone do pacote até você escolher outra imagem.
 
-<a id="new_item_studio-4"></a>
+<a id="new_item_studio-5"></a>
 
 ### Modelo e posicionamento
 
@@ -901,7 +1002,7 @@ Um rig diferente é recusado, e a mensagem indica o osso mais deslocado.
 > [!NOTE]
 > Isso altera regras de encolhimento compartilhadas, então gere uma saída para DMM em vez de um pacote de item e teste no jogo; a pré-visualização não mostra isso.
 
-<a id="new_item_studio-5"></a>
+<a id="new_item_studio-6"></a>
 
 ### estatísticas e preços
 
@@ -1004,7 +1105,7 @@ Um rig diferente é recusado, e a mensagem indica o osso mais deslocado.
 
 Dados auxiliares opacos e buscas em execução continuam sendo dependências de origem.
 
-<a id="new_item_studio-6"></a>
+<a id="new_item_studio-7"></a>
 
 ### Efeitos e vantagens
 
@@ -1025,7 +1126,7 @@ Dados auxiliares opacos e buscas em execução continuam sendo dependências de 
 - Partículas de vida infinita, como a chama de Torch 4, permanecem na visualização onde termina sua vida definida e continuam reproduzindo sua animação; não foi decifrado como o jogo as move depois disso.
 - Ciclo, ativado por padrão, reproduz novamente os efeitos que tocam uma só vez.
 
-<a id="new_item_studio-7"></a>
+<a id="new_item_studio-8"></a>
 
 ### Distribuição
 
@@ -1037,7 +1138,7 @@ Dados auxiliares opacos e buscas em execução continuam sendo dependências de 
 
 - Um registro válido sem uma forma funcional de distribuição pode nunca ficar disponível durante o jogo normal.
 
-<a id="new_item_studio-8"></a>
+<a id="new_item_studio-9"></a>
 
 ### Saída
 
@@ -1067,7 +1168,7 @@ Depois ative o mod no DMM e clique em Mount.
 
 1. Adicione-o na página Mods do Gerenciamento de mods e escolha **Enviar para o DMM**; o DMM o carrega no jogo.
 
-<a id="new_item_studio-9"></a>
+<a id="new_item_studio-10"></a>
 
 ### Solução de problemas
 
@@ -1102,7 +1203,7 @@ Depois ative o mod no DMM e clique em Mount.
 > [!NOTE]
 > Diferencie modelo original, arquivos de trabalho, pacote exportado e recibo de instalação para que a recuperação não dependa da sessão de visualização.
 
-<a id="new_item_studio-10"></a>
+<a id="new_item_studio-11"></a>
 
 ### Exemplos práticos
 
@@ -1204,13 +1305,15 @@ Quando isso funcionar, crie um pacote novo com seu próprio modelo, para que um 
 - [Rig e pesos](#mesh_editor-9)
 - [Transformação e ajuste](#mesh_editor-10)
 - [Concluir edição de malha](#mesh_editor-11)
-- [Rascunhos salvos e mods criados](#mesh_editor-12)
-- [Exportar arquivo de malha](#mesh_editor-13)
-- [Exportar PAC como…](#mesh_editor-14)
-- [Criar mod](#mesh_editor-15)
-- [Atalhos de teclado](#mesh_editor-16)
-- [Ida e volta com o Blender](#mesh_editor-17)
-- [Exemplos práticos](#mesh_editor-18)
+- [Várias malhas ao mesmo tempo](#mesh_editor-12)
+- [Editar texturas](#mesh_editor-13)
+- [Rascunhos salvos e mods criados](#mesh_editor-14)
+- [Exportar arquivo de malha](#mesh_editor-15)
+- [Exportar PAC como…](#mesh_editor-16)
+- [Criar mod](#mesh_editor-17)
+- [Atalhos de teclado](#mesh_editor-18)
+- [Ida e volta com o Blender](#mesh_editor-19)
+- [Exemplos práticos](#mesh_editor-20)
 
 </details>
 
@@ -1221,6 +1324,10 @@ Quando isso funcionar, crie um pacote novo com seu próprio modelo, para que um 
 > [!NOTE]
 > Um auxiliar ausente ou incompatível bloqueia a edição e oferece Nova tentativa.
 
+1. Abrir no editor de malhas edita uma peça com as demais como referências.
+
+- Trocar peça editável pede para resolver alterações não salvas antes de trocar o arquivo.
+
 <a id="mesh_editor-1"></a>
 
 ### Abrir e editar uma malha
@@ -1229,7 +1336,7 @@ Quando isso funcionar, crie um pacote novo com seu próprio modelo, para que um 
 - Use seleção, transformações, pincéis, topologia, limpeza, normais, UVs, camadas e Transformação e ajuste quando estiverem habilitados. Cada controle desabilitado explica sua limitação.
 - **Exact Game Asset** preserva registros de origem protegidos. **Free Edit** permite alterações de geometria suportadas para uma nova saída validada.
 - As Camadas Geométricas também funcionam em Exato para arquivos PAC: Copiar Seleção e Colar Nova Camada; ao concluir, cada cópia é gravada na Parte do jogo de onde veio, somente no nível de detalhe máximo. Uma cópia precisa ficar dentro dos limites dessa Parte; PAM, PAMLOD e Archive Refit precisam de **Edição livre** para geometria nova.
-- **Saída**, ao lado de Concluir Editar Malha e no topo de Ferramentas, mostra o caminho que a conclusão segue. Abra-a para alternar entre Exact e **Free Edit**, escolher uma pasta de pacote do **Free Edit** ou abrir um pacote no CDMW.
+- **Saída**, ao lado de **Concluir** Editar Malha e no topo de Ferramentas, mostra o caminho que a conclusão segue. Abra-a para alternar entre Exact e **Free Edit**, escolher uma pasta de pacote do **Free Edit** ou abrir um pacote no CDMW.
 - Edições e Desfazer/Refazer permanecem em sessão isolada até que **Concluir edição de malha** valide e publique o resultado. Execute a validação novamente antes de exportar a revisão alterada.
 
 1. Use **Orbitar** para navegar sem editar: arraste com o botão direito para orbitar, com o central para deslocar a vista e use a roda para ampliar ou reduzir.
@@ -1239,12 +1346,48 @@ Quando isso funcionar, crie um pacote novo com seu próprio modelo, para que um 
 - **Cor Base** também os exige e mostra a textura de cor base de cada material sem iluminação nem reflexos, o que facilita ver modelos escuros ou muito reflexivos.
 - Sólido + Aramado, **Raio X**, **Normais**, **Limites** e **Ossos** oferecem vistas de inspeção.
 
+- **Chão** mostra o chão e a sombra sobre ele.
+- **Grade do chão** mostra a grade e os eixos X vermelho e Z azul.
+- **Sombras** e **Oclusão de ambiente** começam ativas nas vistas texturizada e de exterior do jogo.
+- Ícones e miniaturas omitem o chão.
+- Os ícones preservam suas próprias sombras sobre fundo transparente.
+
+- **Estúdio (luzes fixas)** é a opção padrão de **Predefinição de iluminação**.
+- As luzes ficam no lugar quando você gira a vista e são ajustadas aos ícones de itens do jogo.
+- A prévia usa iluminação e pós-processamento próprios.
+
+- Modo de visualização, cor de fundo, iluminação e chão são compartilhados entre o Editor de malha e as prévias 3D.
+- Criar novo item pode usar o próprio **Modo escuro** ou **Usar configurações globais**.
+
+1. Desative **Carregar texturas automaticamente após a geometria** para começar só com a geometria.
+
+- Quando declarados pelo recurso, os olhos e os dentes são carregados com o rosto nas prévias de cabeça, que aplicam sua forma definida.
+- As texturas da íris e da pupila mantêm suas próprias cores.
+
 - Modelos muito grandes com muitos materiais compõem seus materiais apenas enquanto couberem no limite de texturas de 768 MiB.
 - As partes restantes mostram as texturas simples do jogo, e a linha de status informa quantas partes usam materiais simplificados.
+
+- **Abrir conjunto no Mesh Editor** edita as partes em conjunto.
+- **Ver** controla a visibilidade.
+- **Incluir** controla a saída.
+- A compilação grava um PAC separado para cada arquivo alterado e incluído.
+- Alterações de topologia e colagem ficam no mesmo arquivo de origem.
+- Rigs incompatíveis e saídas vazias são recusados.
+- Antes de abrir um conjunto grande demais, o CDMW indica quais referências ficam com menos detalhe e por quê.
+- Salve um rascunho do conjunto para continuar depois.
+
+1. A saída do conjunto ainda não foi testada no jogo.
+
+- As prévias texturizadas usam as regras de material do jogo para tingimento, cores e símbolos de camadas, desgaste, olhos, pele, cabelo e folhagem.
+- A abertura pelo Localizador de itens usa as variantes do item.
+- As prévias em cache de versões anteriores são reconstruídas no primeiro acesso.
 
 <a id="mesh_editor-2"></a>
 
 ### Partes
+
+- **Partes** tem os mesmos comandos no menu de contexto do [Painel de cena](#archive_browser)inclusive nas partes ocultas.
+- Clique no espaço vazio ou pressione Esc quando não houver nada a fechar ou cancelar para limpar a seleção.
 
 1. Abra **Partes** para encontrar **Cores por parte** e **Cores por ilha** acima das duas listas.
 
@@ -1285,10 +1428,12 @@ Quando isso funcionar, crie um pacote novo com seu próprio modelo, para que um 
 
 - Mapeie cada parte importada e escolha os materiais originais ou os materiais e texturas importados.
 
-- Com "**Materiais e Texturas Importados**", "Rugosidade" e "Metálico" definem uma única superfície para toda a importação.
-- Eles começam com os mapas ou valores de rugosidade e metálico do próprio modelo quando o MTL ou glTF os tem; caso contrário, começam em 0%.
-- O jogo não lê rugosidade da textura de cor, então em 0% a superfície brilha como um espelho; aumente "Rugosidade" para um acabamento mais fosco.
-- Funcionam com os materiais de equipamento Ver2 usados pelas armaduras; passe o cursor sobre eles para ver por que não estão disponíveis em outros itens.
+- Com "**Materiais e Texturas Importados**", a superfície importada usa os mapas ou valores de rugosidade e metálico do próprio modelo quando o MTL ou glTF os tem e, caso contrário, a superfície média da peça do jogo que ela substitui, então ela não brilha mais como um espelho.
+- "Rugosidade" e "Metálico" começam nessa superfície; mover um deles define em vez disso um único valor para toda a importação, que substitui os mapas do próprio modelo.
+- Funcionam com os materiais de equipamento Ver2 usados pelas armaduras e com os materiais padrão usados pela maioria das criaturas; passe o cursor sobre eles para ver por que não estão disponíveis em outros itens.
+
+- Partes auxiliares, como a parte interna do elmo chamada `_inside` mantêm o material do jogo.
+- Se o mapeamento avisar sobre uma delas, associe a importação a uma parte principal ou mantenha os materiais originais.
 
 - “**Importar substituição**” lê OBJ, DAE, glTF, GLB e FBX.
 - FBX é convertido com o Blender escolhido para “Criar novo item”; o primeiro FBX pede blender.exe.
@@ -1353,6 +1498,24 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 - **Partes** que compartilham um invólucro de material precisam de configurações iguais.
 - Restaure as sobreposições incompatíveis antes de escolher outro experimento.
 - As visualizações aproximam os shaders do jogo; refração, iluminação e animação podem ser diferentes no jogo.
+
+- Em **Experimentos de shader**os controles deslizantes começam nos valores originais e mostram as mudanças enquanto você arrasta.
+- Redefina um campo, escolha uma predefinição integrada ou salva ou use **Índice** para escolher uma variante de material.
+- Use **Copiar linhas** para obter os valores de origem e **Mostrar material original** para comparar.
+- **Substituir...** aceita DDS ou converte PNG, TGA, JPG ou BMP em DDS.
+- A textura substituta é recarregada quando é salva novamente.
+
+- Para mudar para véu de rede ou vidro em camadas, use **Regravar com o conjunto de parâmetros próprio deste shader**.
+- As camadas Ver2 são pré-calculadas primeiro.
+- **Substituir o material por completo (forçar)** pode reescrever outros materiais de equipamento, mantendo as texturas escolhidas.
+- As cores de tingimento e de camadas são perdidas.
+- Essas conversões ainda não foram testadas no jogo.
+
+- No véu de noiva, use **Escala da espessura do fio**, **Intensidade da renda** e a repetição, o deslocamento e a rotação da renda.
+- **Tamanho da tela do jogo** define o espaçamento da rede na prévia.
+- As edições de renda ainda não foram testadas no jogo.
+
+1. Use **Ocultar o destaque da seleção** (Shift+H) para avaliar o material sem a cor de seleção.
 
 </details>
 
@@ -1435,6 +1598,8 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 > Cada peça separada precisa de um pino ou de um vértice acima da altura.
 
 - Depois de alterar os pinos, escolha «**Criar/atualizar guias**» novamente para usá-los; o painel avisa você.
+- Um triângulo que colapsa ao soldar uma costura, ou que é fino demais para salvar, fica fora das guias; o painel mostra quantos foram ignorados em cada parte, e o modelo em si não muda.
+- Guias criadas assim não foram verificadas no jogo.
 
 - «Formas de colisão» lista as formas com as quais o tecido colide.
 
@@ -1477,11 +1642,25 @@ A substituição aceita um arquivo PAC, PAM ou PAMLOD compatível por vez.
 >
 > O cabelo e o movimento não foram testados no jogo e podem não funcionar corretamente.
 
+- **Editar** lista todos os penteados da tabela do jogo do personagem.
+- Um penteado marcado como "not offered by the barber" existe no jogo, mas não é oferecido pela barbearia; um mod criado a partir dele é oferecido, com um ícone emprestado.
+
+> **ℹ️ Informações**
+>
+> - Um penteado formado por várias malhas aparece como indisponível, e um cuja malha o jogo não inclui é omitido.
+> - Se a tabela não puder ser lida, a janela de configuração informa o arquivo e o penteado com problema.
+
+Recarregar opções consulta o catálogo de arquivos novamente.
+
 - **Draw** oferece **Freehand**, **Straight**, **Arc** e **Circle**.
 
 1. Use **Stroke smoothing**, **Bend**, **Follow scalp** e **Move reach** para controlar a forma.
 
 - Ctrl permite desenhar temporariamente longe do couro cabeludo enquanto as colisões continuam ativas.
+
+- Depois **Preparar seções de cabelo existentes**a prévia de movimento pode ser reproduzida mesmo que algumas seções não tenham guias.
+- Essas seções seguem a cabeça.
+- Defina as raízes para fazê-las balançar.
 
 </details>
 
@@ -1610,23 +1789,89 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 <a id="mesh_editor-12"></a>
 
+### Várias malhas ao mesmo tempo
+
+1. Abra outra malha durante uma edição em andamento para abrir uma nova aba.
+
+- Cada aba mantém sua edição, seleção, vista e histórico.
+- **Concluir** e **Descartar** atuam na aba visível.
+- Ao fechar uma aba ou sair do CDMW, há uma confirmação para cada edição não concluída.
+
+- Até quatro abas mantêm aberta a vista 3D.
+- As outras vistas reabrem com as suas edições quando selecionadas.
+- Se uma etapa exceder o tempo limite, apenas a sessão dessa aba reabre.
+
+<a id="mesh_editor-13"></a>
+
+### Editar texturas
+
+- Clique **Texturas** para abrir a lista ao lado da vista 3D.
+- Ela começa fechada e lembra a sua escolha.
+- Expanda uma parte para ver miniaturas, funções, caminhos no jogo e estados das texturas.
+- Com vários arquivos abertos, cada arquivo fica no topo de seu grupo.
+- Passe o cursor sobre uma parte ou textura para destacar a parte sem selecioná-la.
+
+- Clique duas vezes em uma textura para abri-la ou substituir a que está aberta no painel **Editor de texturas** abaixo da lista.
+- As ferramentas e suas opções ficam em duas colunas acima de Camadas, Ajustes e Histórico.
+- A textura se ajusta à tela e o painel segue o tamanho de texto e as configurações do Editor de malha.
+
+- Os dois painéis podem ser encaixados em qualquer lado, flutuar, mudar de tamanho e lembrar a posição.
+- Ocultar a lista amplia o editor aberto até cerca de metade do Editor de malha.
+- **Texturas** traz a lista de volta na largura anterior.
+- **Fechar editor** fecha o painel do editor e mantém as edições.
+
+- Os traços e ajustes aparecem no modelo ao soltar, incluindo camadas, detalhes e máscaras de material.
+- **Não é um arquivo** abre o arquivo de origem de uma cor composta ou pede que você selecione um.
+
+> [!NOTE]
+> O editor sinaliza as texturas que não consegue mostrar ao vivo.
+
+- Antes de pintar, passe o cursor sobre o aviso junto ao nome do arquivo para ver quais partes compartilham a textura.
+- A linha de estado informa se as edições ficam salvas e lista outros arquivos do jogo que o CDMW encontra em segundo plano, como em **Localizar referências**.
+
+- Edições de malha e de textura compartilham um histórico.
+- **Desfazer** e **Refazer** e suas teclas funcionam nas duas edições, inclusive no painel Editor de texturas.
+- O modelo é atualizado na hora, e **Histórico de Ação** indica o nome da textura alterada.
+
+- **Concluir** cria um rascunho que guarda as edições de textura.
+- Ao continuar o rascunho após reiniciar o CDMW, as edições reaparecem no modelo.
+- Antes de existir um rascunho, o estado informa que elas ainda não estão salvas e pede confirmação ao fechar a malha.
+
+- **Criar mod** pode compilar um mod só com edições de textura.
+- Grava cada textura alterada no caminho do jogo, dentro do mesmo mod, com formato, tamanho e níveis de mip originais.
+- Texturas sem mudanças são ignoradas.
+- A linha de cada textura editada indica **gravada**, **deixada de fora** ou **Bloqueado**com o motivo e os outros arquivos do jogo afetados.
+
+- Uma textura fica de fora se nenhuma parte do mod a usa, por exemplo, se as partes forem excluídas, se **Incluir** estiver desativado ou se só o corpo ajustado excluído a usar.
+- Uma textura bloqueada interrompe a compilação.
+- As edições de textura do Editor de malha ainda não foram testadas no jogo.
+
+<a id="mesh_editor-14"></a>
+
 ### Rascunhos salvos e mods criados
 
 - Uma malha aberta pelo Navegador de arquivos salva um rascunho sempre que você escolhe **Concluir edição de malha**, então você pode fechar o CDMW e continuar depois.
-- As alterações ainda abertas no editor são salvas quando você as conclui.
+- As alterações ainda abertas no editor ficam guardadas junto ao rascunho até você concluí-las ou descartá-las; se o CDMW fechar antes, o editor continua a partir delas na próxima vez que você abrir o rascunho.
 - **Criar mod** também guarda o estado de edição junto com o mod.
+
+Na próxima inicialização após um encerramento inesperado, o CDMW lista os rascunhos salvos enquanto você editava e oferece abrir **Rascunhos e mods** nesses rascunhos.
 
 - Abra **Rascunhos e mods** pela lista de ferramentas. **Continuar trabalho anterior...**, no Editor de malha ou no menu do botão direito de uma malha no Navegador de arquivos, também abre esta página.
 - Cada linha mostra quando foi salvo, o nome, o arquivo do jogo, se é um rascunho ou um mod criado, a rodada de edição e se corresponde aos arquivos atuais do jogo.
+- Uma compilação que altera vários arquivos do jogo mostra o primeiro na coluna Arquivo do jogo com o número dos demais; sua dica e Detalhes listam cada arquivo. A coluna mostra cada nome de arquivo inteiro e encurta as pastas antes dele.
 - Selecione uma linha e escolha **Continuar editando**. O CDMW seleciona o arquivo do jogo no Navegador de arquivos e depois restaura as partes removidas, a configuração de Transformação e ajuste e a forma ajustada.
 - Escolha **Nomear rascunho...** no Editor de malha para dar nome ao rascunho aberto e escolher o projeto dele. Em **Rascunhos e mods**, altere um nome, um projeto ou suas notas em Detalhes e depois escolha **Salvar alterações**.
 - Escolha **Novo projeto...** para agrupar trabalhos relacionados e depois **Mover para projeto...** para colocar nele os rascunhos e mods selecionados. Excluir um projeto mantém os rascunhos e mods dele.
 - Escolha **Duplicar...** para copiar um rascunho e testar uma variação sem alterar o original.
 - Escolha **Excluir...** para apagar um rascunho. Para um mod criado, **Remover da lista...** mantém a pasta do mod; use **Abrir pasta** para excluir os arquivos você mesmo.
 - Escolha **Adicionar pasta de mod...** para um mod criado por uma versão anterior ou por outra pessoa. **Continuar editando** abre a malha finalizada como uma nova rodada de edição, com os materiais, o esqueleto e as texturas do próprio jogo.
+- **Adicionar pasta de mod...** também abre mods que contêm apenas arquivos de material pac_xml. Para pastas extraídas grandes, use os filtros de nome e shader do seletor de modelos.
+- Selecione dois ou mais mods criados que alteram arquivos do jogo diferentes, como duas peças de uma mesma armadura, e escolha Combinar em um só mod... para gravá-los em um novo mod. O CDMW primeiro lista cada arquivo que o novo mod terá e se ele será um mod solto ou um grupo de arquivos DMM; se duas compilações alteram o mesmo arquivo do jogo, ele informa o arquivo e as duas compilações e não grava nada. Informe um título e uma pasta nova ou vazia fora da pasta do jogo e escolha Combinar. Os mods selecionados são mantidos como estão e o novo mod aparece ao lado deles na lista. Cancelar para em qualquer etapa e não deixa nenhuma pasta.
 - Criar novo item lista cada pacote de item .cdmw que grava, com as configurações com que foi gravado. Selecione o pacote e escolha **Continuar editando** para abri-lo em Criar novo item.
 - Escolha Adicionar pacote de item... para um .cdmw gravado por uma versão anterior ou por outra pessoa. **Continuar editando** então reconstrói as configurações dele a partir do pacote. Pacotes criados por outras ferramentas, como pacotes de prefab ou de textura, aparecem na lista, mas não podem ser continuados.
 - Para um pacote de item, **Remover da lista...** mantém o arquivo .cdmw e remove apenas as configurações salvas dele.
+
+Os mods combinados ainda não foram testados no jogo.
 
 - Ao abrir um arquivo do jogo que já tem rascunhos, o CDMW pergunta antes de carregar qualquer coisa.
 
@@ -1634,11 +1879,17 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 
 - Seus rascunhos são mantidos em qualquer caso.
 
-- Se o jogo alterou o arquivo desde que o trabalho foi salvo, o CDMW pergunta antes de continuar a partir da cópia salva da versão anterior do arquivo.
-- O histórico de Desfazer/Refazer não é salvo.
-- Um salvamento antigo recuperado pode não incluir a edição mais recente.
+- Se o jogo alterou o arquivo desde que o trabalho foi salvo, o CDMW pergunta antes de continuar a partir da cópia salva do arquivo anterior.
+- Um salvamento mais antigo recuperado pode não incluir a edição mais recente.
 
-<a id="mesh_editor-13"></a>
+- Um rascunho mantém o histórico de Desfazer depois que o CDMW fecha, até 64 etapas e 256 MiB por rascunho.
+- As edições não concluídas guardadas para uma falha contam nos 256 MiB, até a metade, e nunca tiram as três etapas mais recentes.
+- Os arquivos de textura e material que os rascunhos compartilham não contam.
+- Desfazer volta pelas edições que você concluiu, e Refazer avança de novo.
+- Edições não concluídas voltam no editor como uma única etapa: Edições recuperadas.
+- Uma malha aberta do disco não tem rascunho e mantém o histórico apenas enquanto está aberta.
+
+<a id="mesh_editor-15"></a>
 
 ### Exportar arquivo de malha
 
@@ -1659,7 +1910,7 @@ Formas incompatíveis ainda podem exigir edições manuais da malha.
 - No Blender, preserve os atributos _CDMW_VERTEX_ID para GLB ou a camada UV CDMW_VERTEX_ID para FBX, exporte as malhas e a armação pretendidas e inclua todas as influências dos ossos.
 - Ida e volta com o Blender, no fim deste tópico, traz os passos e as configurações de exportação do Blender.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-16"></a>
 
 ### Exportar PAC como…
 
@@ -1673,7 +1924,7 @@ Se a edição precisar de arquivos complementares ou várias malhas, use **Criar
 > - O arquivo de origem não pode ser sobrescrito.
 > - Renomear o PAC não altera referências em outros arquivos do jogo.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-17"></a>
 
 ### Criar mod
 
@@ -1700,6 +1951,8 @@ Se a edição precisar de arquivos complementares ou várias malhas, use **Criar
 > [!NOTE]
 > Teste no jogo; a pré-visualização não mostra isso.
 
+Se a roupa não recorta nenhuma das camadas selecionadas, a compilação deixa de fora as regras de recorte personalizadas e lista as camadas que a roupa de fato recorta.
+
 1. Para verificar uma exportação, reabra a saída realmente concluída com suas dependências e compare uma edição conhecida.
 
 > [!NOTE]
@@ -1708,7 +1961,6 @@ Se a edição precisar de arquivos complementares ou várias malhas, use **Criar
 - A aparência da visualização e a validação do pacote continuam separadas dos testes no jogo.
 
 - Exportar PAC como… grava apenas o PAC finalizado no caminho escolhido.
-- As sobreposições de arquivos estão desativadas porque são incompatíveis com a atualização do DLC.
 - Grupo de arquivo DMM grava a malha como um grupo de arquivos em uma pasta de pacote que o DMM fornece pelo caminho; nada é instalado no jogo. Penteados são sempre criados assim, junto com a opção da barbearia.
 
 1. Use Texturas para editar texturas; Aparência do cabelo também oferece um fluxo dedicado à edição DDS.
@@ -1719,7 +1971,7 @@ Editor de malha segue o idioma selecionado para a interface.
 > [!NOTE]
 > A disponibilidade das ferramentas ainda depende do formato de origem, do LOD selecionado e da forma de saída.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-18"></a>
 
 ### Atalhos de teclado
 
@@ -1740,7 +1992,7 @@ Editor de malha segue o idioma selecionado para a interface.
 - Páginas, as outras formas de seleção, as opções de Operação e as ferramentas de cabelo começam sem teclas.
 - As alterações são mantidas para as próximas sessões.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-19"></a>
 
 ### Ida e volta com o Blender
 
@@ -1765,7 +2017,7 @@ Estes passos devolvem ao mesmo arquivo do jogo uma malha do jogo que você moveu
 
 Para adicionar ou remover geometria, ou usar outro modelo, use Importar substituição… em vez disso, como no segundo exemplo abaixo.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-20"></a>
 
 ### Exemplos práticos
 
@@ -1818,7 +2070,7 @@ A importação mantém o tamanho e a posição com que foi exportada; **Ajuste a
 
 **Mover uma arma para outro lugar no corpo**
 
-1. Abrir **Porte**. **Onde fica pendurado** mostra onde a arma fica pendurada agora e qual mão a segura.
+1. Abrir **Porte**. **Onde fica pendurado** mostra onde a arma fica pendurada e qual mão a segura. Explica pontos ausentes, como o ponto de mosquete da versão feminina de Kliff adicionado por outro mod. O CDMW só pode mover pontos presentes nos arquivos do jogo.
 1. Escolha um local em **Mover para**. A nota abaixo diz o que a mudança faz; passe o mouse sobre ela para ver cada linha e arquivo que ela altera.
 1. Mantenha **Espelhar para o outro lado** marcado para um corpo que segura a arma na mão esquerda, como Damiane ou uma Kliff feminina. Assim, um novo ponto de fixação pendura a arma no local espelhado.
 1. Pressione **Movê-lo**. A arma e sua bainha se movem juntas, e nada mais que fica pendurado nesse local se move com elas.
@@ -1828,13 +2080,20 @@ A importação mantém o tamanho e a posição com que foi exportada; **Ajuste a
 
 **Ajustar a posição ou o ângulo**
 
-- Em **Porte > Ajuste fino**, escolha em **Ajustar** se quer mover o ponto de fixação próprio do item ou o local no corpo. Uma nota avisa quando outros itens compartilham esse ponto.
+- Em **Porte > Ajuste fino**, escolha em **Ajustar** se quer mover o ponto do item ou o ponto do corpo. Um ponto compartilhado do corpo move todos os itens listados no aviso. A alteração pode ser salva.
+- **Para o outro ombro** espelha um ponto das costas sem par esquerdo ou direito em cada arquivo do corpo. Para pontos no quadril, use **Espelhar para o outro lado** em **Onde fica pendurado**.
+- **Pendurar como…** copia o ponto de outro item para o arquivo do item selecionado. Todos os modelos que compartilham o arquivo mudam juntos, como os modelos do mesmo tipo de escudo.
+- **Nas costas** move um tipo de item em um ponto compartilhado do corpo. Selecione uma direção ou giro e ajuste por etapas com − ou +. **Com os arquivos em sincronia** move também os outros arquivos associados, como as duas bainhas. Desfazer uma vez restaura todos eles.
 - Digite um valor em **Posição** ou **Ângulo**, use as setas **Deslocar** e **Virar** com o passo de cada uma, ou escolha **Mover**, **Girar** ou **Inclinação** acima da visualização e arraste o item.
 - Para girar a visualização sem mover o item, segure Alt enquanto arrasta, ou arraste com o botão direito do mouse.
 - Alterne a visualização entre **Na mão** e **Guardar** acima da visualização. O menu **Mostrar** abaixo da visualização liga ou desliga o esqueleto, os rótulos, os pontos não usados, as malhas e o corpo sólido.
 
 > [!NOTE]
-> Um ponto de fixação compartilhado por vários slots não pode ser salvo após uma alteração, porque moveria todos eles; use **Movê-lo** em vez disso.
+> Uma edição manual de um ponto de item que vários espaços compartilham no mesmo arquivo não pode ser salva.
+
+1. Use **Movê-lo** para alterar um espaço específico.
+
+- Os novos ajustes de porte ainda não foram testados no jogo.
 
 **Dar a ela saques que alcancem o novo local**
 
@@ -1866,8 +2125,17 @@ A importação mantém o tamanho e a posição com que foi exportada; **Ajuste a
 1. Dê um nome ao mod, escolha **Pasta de mods do DMM** ou **Uma pasta que eu escolher**, e pressione **Salvar como mod do DMM**.
 1. No DMM, marque o mod e pressione Mount. O README.txt do mod lista o que verificar no jogo.
 
+As alterações nos pontos de encaixe do próprio item normalmente são salvas como `.sockets.xml.patch`.
+
+> [!NOTE]
+> Um novo ponto pode exigir o arquivo inteiro.
+
+Outro mod que forneça o arquivo inteiro pode sobrescrever seu patch.
+
 > [!WARNING]
 > **Avançado** tem uma lista suspensa de páginas: a lista completa de pontos de fixação com o que cada um afeta, novos pontos de fixação, ossos acionados (experimental: o jogo pode não ler esses arquivos), comportamento do rig, redirecionamento de gráficos de ação e as alterações exatas nos arquivos.
+
+**Desfazer** e **Refazer** também abrangem mudanças em **Restrições** e **Comportamento do rig**também estão disponíveis no editor de animação.
 
 > [!WARNING]
 > - **Experimental:** animações editadas e novas, Alcançar, Fixar, junções e ajustes de tempo, e mods salvos a partir de **Seu mod** ainda não foram testados no jogo.
@@ -1922,6 +2190,16 @@ Sempre que a ferramenta abre, ela compara suas cópias dos arquivos do jogo com 
 - **Aumentar resolução**: examine a raiz de DDS originais configurada ou use os recursos atuais, configure caminhos de saída, perfis, regras e um mecanismo e visualize a política.
 - **Revisar e exportar**: escolha exportação de imagens editadas, correspondências de substituição, pacotes recoloridos ou saída ampliada. Originais ambíguos exigem uma associação explícita.
 
+1. Explorar arquivos e a prévia de substituição de texturas mostram DDS compatíveis na GPU.
+1. Escolha RGB, R, G, B ou A, um nível mip e a reconstrução opcional do Z das normais; use Ajustar, 100%, zoom e deslocamento.
+
+- Canais com sinal vão do preto em -1 ao branco em +1.
+
+> [!NOTE]
+> Entradas incompatíveis usam prévias de imagem.
+
+- A tela de edição não muda.
+
 - As tarefas em lote preparam as saídas e só as publicam após o sucesso.
 - Cancelamentos ou falhas preservam a saída anterior.
 - Essas exportações não modificam os mods de origem nem os arquivos do jogo.
@@ -1956,6 +2234,12 @@ Sempre que a ferramenta abre, ela compara suas cópias dos arquivos do jogo com 
 ### Texturas: Editar
 
 **Texturas > Editar** oferece camadas, máscaras, seleções, bloqueio de canais, pincéis, clonagem/correção, borrão, nitidez e suavização.
+
+- **Opacidade** limita a cobertura de um único traço, inclusive na sobreposição das marcas do pincel.
+- **Fluxo** define quanto cada marca de pincel acrescenta.
+- Pressionar menos a caneta dá um traço mais leve.
+
+Quando o Editor de texturas independente e o do Editor de malha estão abertos, os atalhos de teclado e o menu **Ações** operam no editor que você está usando.
 
 - Ao alternar para Recolorir ou Aumentar resolução, as sessões, o histórico, os DDS originais e os vínculos de destino são mantidos.
 
@@ -2238,7 +2522,10 @@ Na prática, use perfis de fluxo de trabalho para o comportamento em lote voltad
 
 1. Mantenha todos os seus itens do CDMW nesse único mod: um mod do DMM contém tabelas completas de itens e lojas, então dois mods desse tipo substituem os itens um do outro.
 
-- Cada item mantém seu ID de um envio para o outro, para que os jogos salvos encontrem seus itens novamente; o CDMW registra os IDs na pasta .cdmw dentro da pasta do jogo.
+- Cada item mantém seu ID de um envio para o outro, para que os jogos salvos encontrem seus itens novamente.
+- O CDMW registra os IDs na própria pasta, separadamente para cada pasta do jogo, e não grava nada na pasta do jogo.
+
+**Enviar para o DMM** leva os IDs dos itens da pasta antiga `.cdmw` do diretório do jogo no próximo envio e mantém o registro antigo intacto.
 
 Após uma atualização do jogo, envie os itens de novo.
 
@@ -2267,7 +2554,7 @@ O aplicativo mantém a saída normal do fluxo de trabalho e o pacote pronto para
 - **Exportação pronta para mod** gravam uma árvore solta prefixada por pacote com `manifest.json` e metadados opcionais do gerenciador quando o modo de exportação estiver ativado.
 - **Gerenciadores de mods de destino**: os pacotes são gravados para o DMM. Pacotes de malhas, texturas e itens novos têm estruturas e limites de compatibilidade diferentes. Mantenha a estrutura de pastas e os descritores gerados; não copie regras de metadados de outro fluxo de trabalho.
 - **Substituto de Textura** geralmente é o caminho mais limpo para uma saída única de textura pronta para mod porque começa a partir do arquivo editado e seu original correspondente.
-- **Navegador de arquivos** fluxos de trabalho de patch são operações explícitas e confirmadas com suporte de backup/restauração quando implementado. Eles não fazem parte da navegação comum.
+- O CDMW exporta mods para o DMM. Para desfazer mudanças de uma versão anterior do CDMW, use **Restaurar backup...** ou **Remover o que um CDMW anterior instalou...** em Explorar arquivos.
 
 Prática recomendada: crie uma pasta de revisão, inspecione no Compare ou em um visualizador externo e, em seguida, copie ou aponte seu gerenciador de mods para a pasta final pronta para mod.
 
@@ -2299,7 +2586,6 @@ Prática recomendada: crie uma pasta de revisão, inspecione no Compare ou em um
 #### Referências
 
 - [INDEPENDENT_ITEMS.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/INDEPENDENT_ITEMS.md)
-- [VIRTUAL_LOADER.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/VIRTUAL_LOADER.md)
 - [INDEPENDENT_TEXTURES.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/INDEPENDENT_TEXTURES.md)
 
 [↑ Conteúdo](#contents)
@@ -2442,13 +2728,15 @@ Pesquisa de recursos estuda as texturas da exibição atual do Navegador de arqu
 - Os perfis não salvam arquivos abertos, documentos ativos ou sessões de projeto por guia.
 - **Exportar diagnóstico** inclui a mesma carga útil do perfil mais logs, resumos de cache, análise de cadeia, contexto de falha quando disponível, um resumo de problema pronto para colar, README, licença e avisos de terceiros. Os relatórios permanecem locais até você exportá-los e compartilhá-los.
 
-As **Configurações** têm cinco páginas na lista à esquerda: **Configuração inicial**, **Geral**, **Caminhos**, **Desempenho**, e **Aparência**.
+As **Configurações** têm estas páginas na lista à esquerda: **Configuração inicial**, **Geral**, **Caminhos**, **Desempenho**, **Aparência**, **Atalhos**, e **Conexões de IA**.
 
 - **Configurações / Preparação** reúne a inicialização do espaço de trabalho, a detecção de ferramentas externas e o status dos auxiliares de criação de recursos.
 - **Configurações / Geral** reúne o carregamento automático de arquivos, a preferência de cache, a restauração da última aba, as confirmações de limpeza, o contexto de diagnóstico, os registros detalhados do Navegador de arquivos e a importação ou exportação direta de perfis. Os filtros de arquivo começam sem restrições após a inicialização.
 - **Configurações / Caminhos** reúne as pastas raiz dos fluxos de trabalho, os locais dos arquivos, as pastas raiz do jogo ou dos pacotes e as pastas de extração.
 - **Configurações / Desempenho** controla predefinições de carga de trabalho, lote de lista de arquivos/uso de auxiliar nativo, indexação opcional de arquivos relacionados ao DDS, caches de visualização e cache de pacote de visualização.
-- **Configurações / Aparência** controla o layout, o tema compartilhado, a memória do tamanho dos painéis, todos os 14 idiomas integrados do aplicativo e os arquivos de idioma personalizados importados, as fontes, a densidade, as cores do registro e da visualização e os padrões de gráficos 3D. **Configurações de visualização...** abre a janela completa existente de configurações de visualização e reutiliza os mesmos controles ativos e valores salvos.
+- **Configurações / Aparência** controla o layout, o tema compartilhado, a memória do tamanho dos painéis, todos os 14 idiomas integrados do aplicativo e os arquivos de idioma personalizados importados, as fontes, a densidade, as cores do registro e da visualização e os padrões de gráficos 3D. As fontes da interface, das listas e do log aceitam tamanhos de 6 a 16 pt. **Configurações de visualização...** abre a janela completa existente de configurações de visualização e reutiliza os mesmos controles ativos e valores salvos.
+- **Configurações / Atalhos** lista as teclas de todos os comandos de todas as ferramentas, incluindo o Editor de malha e o Editor de texturas, em uma tabela com o comando, suas teclas, onde funciona e com o que conflita. Agrupe por área, ordene por qualquer coluna, pesquise ou mostre só os conflitos ou as teclas alteradas. Clique duas vezes em uma tecla e pressione a nova para alterá-la ali mesmo; Alterar... também define uma segunda tecla. **Redefinir** para o padrão restaura um comando e Restaurar todos os padrões restaura todos. Os atalhos definidos nas janelas do Editor de malha ou do Editor de texturas também aparecem aqui.
+- **Configurações / Conexões de IA** permite que apps de IA neste computador, como Claude Desktop, Claude Code e Codex CLI, vejam e façam no CDMW o que você pode enquanto o CDMW está aberto: pesquisar os arquivos e ler arquivos, editar com valores numéricos em todas as ferramentas da barra lateral, como você faria à mão (o Editor de malha, o Editor de texturas, Criar novo item, Posicionamento e animações, **Editar** traduções e as demais), desfazer de uma só vez todas as alterações de um turno da IA, apertar os botões e preencher os campos de qualquer página e tirar imagens das janelas e das vistas 3D. Este recurso é experimental. Um aplicativo de IA usa os controles do CDMW um passo por vez. Pode interpretar mal uma página ou modelo, escolher a parte ou o valor errado e não consegue avaliar se um mod tem o aspecto esperado ou funciona no jogo. Acompanhe o que ele faz, revise cada alteração antes de compilar e teste o resultado no jogo. Ative “Permitir conexões de IA”, adicione o CDMW ao app com uma das linhas que esta página mostra e depois reinicie o app. As ferramentas que só leem sempre rodam. As que alteram algo, gravam um arquivo ou excluem algo perguntam a você primeiro no CDMW, a menos que você permita esse tipo ou ative o acesso total. Nenhuma ferramenta grava no jogo, altera estas configurações ou a pasta do jogo, nem responde à própria pergunta, e o CDMW registra cada chamada.
 
 - A exportação de idioma grava um arquivo JSON com chaves em inglês e valores traduzidos.
 
@@ -2473,6 +2761,11 @@ O aplicativo armazena suas configurações locais e cache de arquivo ao lado do 
 - O executável portátil para Windows se chama CDMW.exe.
 - Confira a versão em Sobre ou nas propriedades do arquivo no Windows; o arquivo de configurações continua se chamando CrimsonDesertModWorkbench.cfg.
 
+- Use uma pasta do CDMW com permissão de gravação.
+- Os arquivos temporários ficam em `workspace/temp` dentro dela.
+- Sobras de falhas são removidas após um dia.
+- O caminho do Blender, a pasta de rigs e as opções de prévia de Criar novo item são copiados uma vez do registro do Windows para o arquivo de configurações.
+
 - **Arquivo de configuração**: `CrimsonDesertModWorkbench.cfg`
 - **Cache de arquivo**: `workspace/cache`
 - **README**: `README.md`
@@ -2481,8 +2774,9 @@ O aplicativo armazena suas configurações locais e cache de arquivo ao lado do 
 
 #### Requisitos externos
 
-- **cd-texture-dx.exe** está incluído e é necessário para visualização de DDS, conversão de DDS para PNG, visualização de comparação e DDS reconstruir.
+- O cd-texture-dx.exe incluído é necessário para converter DDS em PNG, comparar prévias, reconstruir DDS e usar a prévia de imagem alternativa. Prévias GPU compatíveis leem DDS diretamente.
 - **Real-ESRGAN NCNN** e **chaiNNer** são back-ends opcionais.
+- O CDMW usa a sua instalação do **OpenImageIO** para formatos que precisam dele, como EXR, PTX/Ptex e PSD em camadas. Se estiver ausente, a mensagem do arquivo explica como configurá-lo.
 
 #### Referências
 
@@ -2501,7 +2795,17 @@ O aplicativo armazena suas configurações locais e cache de arquivo ao lado do 
 
 <a id="troubleshooting"></a>
 
-- **Auxiliar DDS nativo ausente**: visualização DDS e parada de reconstrução com um back-end nativo explícito erro. Verifique se `cd-texture-dx.exe` foi empacotado ao lado do aplicativo.
+- Se a pasta do CDMW estiver dentro da instalação do Crimson Desert, o CDMW avisa ao iniciar, mostra as duas pastas e fecha.
+
+> [!NOTE]
+> O CDMW nunca grava na pasta do jogo, então não pode manter lá suas configurações, sua área de trabalho e seus arquivos temporários.
+
+1. Mova a pasta do CDMW para fora do jogo, por exemplo para sua pasta de usuário ou outra unidade, e inicie-o de novo.
+
+- Nada na pasta do jogo é alterado.
+- Esta mensagem está só em inglês, porque aparece antes de o restante do CDMW iniciar.
+
+- Se cd-texture-dx.exe estiver ausente, a conversão, a comparação, a reconstrução DDS e a prévia de imagem alternativa param. Confira se ele está ao lado do aplicativo. Prévias GPU compatíveis continuam disponíveis.
 - **Modelos NCNN ausentes**: NCNN direto requer um executável válido e correspondente `.param` / `.bin` modelos.
 - **Nenhuma saída PNG correspondente**: se o back-end selecionado não produzir saída PNG utilizável, a reconstrução do DDS não terá nada para converter.
 - **Caminhos de chaiNNer errados**: caminhos de cadeia codificados podem fazer com que a cadeia leia ou grave no diretório errado.
@@ -2548,6 +2852,9 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 ### Relatar um problema
 
+- Após uma falha no código nativo, a pasta `logs` do perfil guarda um pequeno despejo de memória e o relatório de texto correspondente.
+- Se o processo de arquivos falhar, **Copiar relatório de erro** inclui o código de saída do processo e explica códigos de falha comuns do Windows.
+
 - **Relatar um problema** fica abaixo de Apoie-me na barra lateral e também em Ajuda.
 - Inclua versão instalada, ação exata, passos para reproduzir, resultado esperado e real e configuração relevante do jogo ou gerenciador.
 - Prepare e revise o rascunho de diagnóstico e as capturas antes de enviar.
@@ -2593,7 +2900,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=e3657e87ba6c267812040421647e622c5068982351cc512258c66206ae78d068)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=7cac284a22e56de9da9aa0cbc28637e31cfa7199b726e81b861e3d1ed767539d)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -2687,6 +2994,10 @@ O auxiliar de arquivos ou sua biblioteca não funciona com esta versão ou arqui
 **`dispatch_failed`**
 
 O CDMW não conseguiu enviar a solicitação ao arquivo. Confira a exceção e tente novamente após restabelecer a conexão.
+
+**`export_destination_protected`**
+
+O CDMW não grava na pasta do jogo nem no cache dos arquivos. O destino da exportação está dentro de um deles, contém um deles ou leva a um deles por um link; escolha uma pasta fora de ambos, sem junção nem link simbólico no caminho, e exporte de novo.
 
 **`file_sharing`**
 
@@ -2907,7 +3218,7 @@ Esses resultados vêm da leitura de malhas, revisão de importação, validaçã
 
 [Mensagens e arquivos de origem destes códigos](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/codes-mesh_validation.txt)
 
-Códigos cobertos pelas orientações acima: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `capture_file_collected`, `capture_file_timeout`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `existing_game_window_running`, `hair_output`, `import_failed`, `inferred_parse_confidence`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `pasted_copy_not_exact`, `pose_completed`, `pose_failed`, `pose_skipped`, `pose_unknown`, `preserved_unnormalized_bone_weights`, `renderdoc_capture_launch_requested`, `replacement_mapping`, `replacement_vertex_limit`, `replacement_writer`, `selected-sidecar-no-bindings`, `shutdown_failed`, `shutdown_requested`, `shutdown_skipped`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_pose_action`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Códigos cobertos pelas orientações acima: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `capture_file_collected`, `capture_file_timeout`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `existing_game_window_running`, `failed`, `import_failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `pose_completed`, `pose_failed`, `pose_skipped`, `pose_unknown`, `preserved_unnormalized_bone_weights`, `refused`, `renderdoc_capture_launch_requested`, `selected-sidecar-no-bindings`, `shutdown_failed`, `shutdown_requested`, `shutdown_skipped`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_pose_action`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -2972,7 +3283,7 @@ Esses diagnósticos de isolamento e evidência se referem a itens independentes 
 
 [Mensagens e arquivos de origem destes códigos](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/codes-independent.txt)
 
-Códigos cobertos pelas orientações acima: `:bindings`, `:environment`, `:other-packages`, `:provider`, `:restored-context`, `:same-absent-context`, `:selected-files`, `absent-load-input`, `absent-load-no-save`, `added-proposed-provider`, `baseline-provider`, `borrowed-contribution-resources`, `changed-proposed-context`, `changed-proposed-provider`, `existing-content-edits`, `missing-proposed-provider`, `new-absent-save`, `no-new-item`, `package-dependency`, `restore-new-save-input`, `restore-save-attempt-input`, `restored-load-no-save`, `shared-file-composition`, `shared-integration`, `unknown-proposed-context`, `unverified-resource-assessment`, `unverified-resource-boundaries`
+Códigos cobertos pelas orientações acima: `borrowed-contribution-resources`, `existing-content-edits`, `no-new-item`, `package-dependency`, `shared-file-composition`, `shared-integration`, `unverified-resource-assessment`, `unverified-resource-boundaries`
 
 </details>
 
@@ -3342,4 +3653,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.5` · `61c3f4d6541f`
+CDMW `0.12.0-alpha.5` · `156c24deb24f`

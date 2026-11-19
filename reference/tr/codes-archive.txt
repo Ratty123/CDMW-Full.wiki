@@ -36,6 +36,12 @@ Kodlar arşiv sürecinden, CDMW bağlantısından veya katalog kurtarmasından g
 
 **Kaynak**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW oyun klasörüne veya arşiv önbelleğine yazmaz. Dışa aktarma hedefi bunlardan birinin içinde, birini içeriyor ya da bir bağlantı üzerinden birine çıkıyor; her ikisinin dışında, yolunda bağlantı noktası veya sembolik bağlantı olmayan bir klasör seçin ve yeniden dışa aktarın.
+
+**Kaynak**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - Başka bir süreç dosyayı çakışan biçimde kilitliyor. Diğer işlemi kapatıp yeniden deneyin.

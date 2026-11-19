@@ -141,6 +141,87 @@
 
 **來源**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
 
+**`bad_edit`**
+
+- `HKX strings cannot contain NUL characters.`
+- `Item {data_item} is not the constraint data of a listed joint.`
+- `Item {item_index} does not exist.`
+- `No replaceable string equals {missing[0]}.`
+- `Replacing the collision cannot be combined with other edits.`
+- `Strings are limited to {_MAX_STRING_BYTES - 1} bytes.`
+- `There are no changes to save.`
+- `{joint.class_name} has no {key} limit.`
+- `{joint.name or joint.child_body}: the minimum is above the maximum.`
+- `{key} must be between {field.minimum} and {field.maximum}.`
+
+**來源**: [`archive_hkx_joint_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_joint_limits.py), [`archive_hkx_structural_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_structural_edits.py), [`hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
+
+**`bad_item_table`**
+
+- `ITEM 0 is not the null item.`
+- `ITEM count {count} is outside the measured range.`
+- `ITEM size is not a whole number of entries.`
+- `ITEM word 0x{word} is outside the measured kinds.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`bad_layout`**
+
+- `An item of {type_names[type_index]} overruns DATA.`
+- `Item {index} ({type_names[item.type_index]}) overlaps or is misaligned.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`bad_model`**
+
+- `A reference names a missing item.`
+- `A reference word lies outside its item.`
+- `A relative reference cannot name the null item.`
+- `Data order must name every item exactly once.`
+- `Item {index} has count {item.count}.`
+- `Item {index} payload is not count x stride bytes.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`bad_patch_table`**
+
+- `PTCH groups are not in ascending type order.`
+- `PTCH has trailing bytes.`
+- `PTCH offsets are not ascending.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`bad_reference`**
+
+- `Null relative slot at DATA {word_offset} has count {count}.`
+- `PTCH word at DATA {word_offset} names item {target}.`
+- `Reference word at DATA {word_offset} lies outside every item.`
+- `Relative array at DATA {word_offset} counts {count}, its item holds {items[target].count}.`
+- `Relative slot at DATA {word_offset} is also a PTCH entry.`
+- `Relative slot {type_names[item.type_index]}+{spec.offset} at DATA {word_offset} does not land on an item.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`bad_section`**
+
+- `Section {tag} at {offset} overruns its parent.`
+- `Section {tag} has unexpected flags {sections[tag][1]}.`
+- `The file is not one TAG0 section.`
+- `Truncated section header at {offset}.`
+- `Unexpected INDX layout {[section[0] for section in index]}.`
+- `Unexpected TAG0 layout {[section[0] for section in level1]}.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`bad_type_table`**
+
+- `TNA1 ends inside a packed integer.`
+- `TNA1 names string {index}; TST1 holds {len(strings)}.`
+- `TYPE has no TST1/TNA1 tables.`
+- `Unsupported packed integer marker 0x{first}.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
 **`blocked_edit_operation`**
 
 - `Edit operation is blocked by default: {name}.`
@@ -170,6 +251,112 @@
 - 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
 
 **來源**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
+
+**`cloth_guide.collapsed_triangles`**
+
+- `Skipped {len(collapsed_faces)} collapsed triangles on {name}, LOD {rule.source_lod}.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.flat_triangles`**
+
+- `Skipped {len(flat)} triangles too thin to store at LOD {lod}.`
+- `Skipped {len(flat_faces[index])} triangles too thin to store on {names[index]}, LOD {rule.source_lod}.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py), [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.guide_limit`**
+
+- `New cloth requires 3 to 1024 welded guides in total; these parts give {len(points)}. Choose a lower source LOD or fewer parts.`
+- `{name}, LOD {lod}: {guides} guides; at most 1,024 are allowed.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.invalid_influences`**
+
+- `{name}, LOD {lod}: {len(invalid)} vertices have no valid bone influence. New cloth bindings require valid existing bone influences at every LOD.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.layout`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.needs_reduce_skinning`**
+
+- `{name}, LOD {lod}: {len(heavy)} vertices need skeletal weight conversion. Enable Reduce skinning to four bones to allow it at every LOD.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.non_manifold_edge`**
+
+- `{names[index]}, LOD {rule.source_lod}: {len(users)} edges are shared by more than two triangles, which cloth guides cannot use. Choose a simpler source LOD.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.nothing_left`**
+
+- `The painted area is too small for cloth. Paint at least one whole face.`
+- `{names[index]}, LOD {rule.source_lod}: all {plan.flat[index] + collapsed[index]} triangles are too thin to store as guide faces, so there is nothing to build guides from. Choose another source LOD or leave this part out.`
+- `{name}, LOD {rule.source_lod}: all {len(source.faces)} triangles collapse when the guide source is welded, so there is nothing to build guides from. Choose another source LOD or leave this part out.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py), [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.painted_lod_unused`**
+
+- `LOD {lod}: no painted faces`
+- `LOD {lod}: {problem}`
+
+**來源**: [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.painted_no_source`**
+
+- `The painted area cannot become a cloth guide mesh (). Paint whole faces of a single-layer surface.`
+- `The painted area cannot become a cloth guide mesh ({detail}). Paint whole faces of a single-layer surface.`
+
+**來源**: [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.pins`**
+
+- `Choose a pin height or pins that leave both fixed and moving guides.`
+- `Every cloth guide is pinned, so nothing would move. Paint a larger area or fewer pins.`
+- `Nothing holds the painted cloth. Leave the area it hangs from unpainted, or paint pins where it attaches.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py), [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.pins_misaligned`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.reduced`**
+
+- `Reduced LOD {lod} from {source_vertices} to {len(points)} guides.`
+
+**來源**: [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.riding_pieces`**
+
+- `{riding} painted pieces have no fixed guide and follow the nearest held cloth.`
+
+**來源**: [`pac_cloth_painted_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_painted_guides.py)
+
+**`cloth_guide.rule`**
+
+- `The captured guide bone palette does not match this PAC.`
+- `The guide source LOD is not stored in this PAC.`
+- `The selected guide source LOD has no geometry for this part.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
+
+**`cloth_guide.unheld_piece`**
+
+- `Every disconnected guide piece needs a fixed guide ({where} without one). Lower the pin height, paint a pin on each piece or select fewer parts.`
+
+**來源**: [`pac_cloth_guide_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_cloth_guide_builder.py)
 
 **`degenerate_face`**
 
@@ -207,11 +394,23 @@
 
 **來源**: [`calibrate_crimson_startup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/calibrate_crimson_startup.py)
 
-**`hair_output`**
+**`failed`**
 
-- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+- `Combine into One Mod closed before producing an output.`
+- `Combine into One Mod did not finish in time.`
+- `The Mesh Editor did not take the command.`
+- `The Mesh Editor did not take the export.`
+- `The Mesh Editor did not take the selection.`
+- `The archive worker did not answer in time.`
+- `The call's safety class could not be worked out.`
+- `The interface did not answer in time; try again when CDMW is idle.`
+- `The preview did not deliver the picture in time.`
+- `The reference search did not finish in time.`
+- `The {editor.kind} editor did not finish the history step.`
+- `The {editor.kind} history moved outside the turn.`
+- `{table} row {key} is in {stem}, but CDMW cannot decode it: {reason}`
 
-**來源**: [`mesh_service_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rebuild.py)
+**來源**: [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`turn_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/turn_tools.py), [`ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_actions.py), [`view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py), [`catalogue_calls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/catalogue_calls.py), [`context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/context.py), [`executor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/executor.py)
 
 **`import_failed`**
 
@@ -224,6 +423,83 @@
 - `Parser confidence is inferred; verify the no-op round-trip before final rebuild.`
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`invalid_arguments`**
+
+- `A point is outside the texture.`
+- `A point lies outside the texture ({width} x {height}).`
+- `Add Mod takes one existing folder or ZIP in paths.`
+- `Add Textures requires existing files in paths.`
+- `An edge of part {part} is not two of its vertices 0 to {count - 1}.`
+- `CDMW does not decode {table}. It decodes: {', '.join(sorted(DECODED_TABLES))}`
+- `Choose a supported numeric preset or value.`
+- `Choose a supported worker count.`
+- `Choose a value from {control.minimum()} to {control.maximum()}.`
+- `Choose editor=tool for the rail's Textures workflow.`
+- `Choose existing source mod folders.`
+- `Choose one of {', '.join(values)}.`
+- `Enter a nonnegative whole number.`
+- `Enter a valid colour, for example #ff8844.`
+- `Enter an absolute path or clear the setting.`
+- `Enter the numeric setting value.`
+- `Export PAC As writes a .pac file.`
+- `Export an .obj or .glb file (FBX needs Blender: use the Export Mesh File button through app_ui_act).`
+- `Free Edit writes an editable package: give 'destination', an existing folder outside the game.`
+- `Give a file, project or archive texture path.`
+- `Give an extension or a path`
+- `Give key or name`
+- `Give key, keys or search`
+- `Give translate, rotate_degrees or scale.`
+- `Invalid PNG: {exc}`
+- `More than one package contains this path. Specify package.`
+- `Name the control: widget (its id from app_ui) or text (what it says).`
+- `Name the template: match (text in its row) or row (its number).`
+- `Paint points must be within the {width} by {height} mask.`
+- `Part {part} has triangles 0 to {count - 1}.`
+- `Part {part} has vertices 0 to {count - 1}.`
+- `Supply exactly one PNG path or base64 data.`
+- `Supply the list of paths to ignore.`
+- `That page token belongs to another tool.`
+- `The action is one of {', '.join(ACTIONS)}.`
+- `The destination must end in {suffix}.`
+- `The docked editor opens a mesh texture by texture ID or game path.`
+- `The local file path must be absolute.`
+- `The output folder does not exist: {target}`
+- `The requested region extends outside the image.`
+- `The value does not match the Settings control.`
+- `The {family} commands are: {', '.join(PANEL_COMMANDS[family])}.`
+- `There is no such row in Model Library.`
+- `This action needs '{key}'.`
+- `Unknown argument {extra[0]}`
+- `Unknown {name}: {options[name]}.`
+- `Unrecognized shortcut {key}.`
+- `Use a Create New Item package filename ending in .cdmw.`
+- `arguments must be an object`
+- `offset is past the end ({len(data)} bytes)`
+- `offset is past the end ({size} bytes).`
+- `path is required`
+- `row is needed: a row's number or its text.`
+- `value must be a number.`
+- `{action} does not apply to a {kind_of(widget) or 'widget'}.`
+- `{args['action']} requires {key}.`
+- `{args['action']} takes {minimum} to {maximum} points.`
+- `{len(found)} controls have the text {text}; name one by its widget id.`
+- `{name} is required`
+- `{name} is required for this action.`
+- `{what}: '{key}' is not a part number.`
+- `{where} has an unknown field {extra[0]}`
+- `{where} must be at least {schema['minimum']}`
+- `{where} must be at most {schema['maximum']}`
+- `{where} must be one of {', '.join(map(str, schema['enum']))}`
+- `{where} must be {' or '.join(names)}`
+- `{where} must have at least {schema['minLength']} characters`
+- `{where} must have at most {schema['maxLength']} characters`
+- `{where} must not be empty`
+- `{where} needs at least {schema['minItems']} items`
+- `{where} takes at most {schema['maxItems']} items`
+- `{where}.{name} is required`
+
+**來源**: [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py), [`new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py), [`new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py), [`new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py), [`new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py), [`paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py), [`placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py), [`texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
 
 **`invalid_bone_index`**
 
@@ -290,6 +566,12 @@
 - `LOD submesh count changed; topology replacement is blocked by default.`
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`malformed`**
+
+- `The file's tables are inconsistent ({type(exc).__name__}: {exc}).`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
 
 **`material_slot_changed`**
 
@@ -393,6 +675,73 @@
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
+**`nonzero_padding`**
+
+- `Padding before item {index} is not zero.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`not_built`**
+
+- `{tool.wire} is a command, not a tool of its own: run it with app_run_command, command {tool.command_id}.`
+- `{tool.wire} is not built yet.`
+
+**來源**: [`server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py)
+
+**`not_found`**
+
+- `A requested draft or mod is absent from Drafts & Mods.`
+- `A requested line is absent from the current table.`
+- `A requested package is absent from Mod Management.`
+- `A requested row is absent from the current results.`
+- `Browse Archives did not show {wanted} as a mesh it can open. search_archive finds the path of a .pac, .pam or .pamlod file.`
+- `Browse Archives did not show {wanted}. search_archive finds a file's path.`
+- `Choose a single merge folder by row.`
+- `Drafts & Mods has no project {project}.`
+- `Help has no topic {wanted}. Call app_manual without a topic for the list.`
+- `No control choice matches {value}.`
+- `No control shown has the text {text}. Call app_ui for the controls shown.`
+- `No existing icon target matches {args['target']}.`
+- `No format report matches {key}.`
+- `No layer has ID {layer_id}.`
+- `No raster layer has ID {layer}.`
+- `No regular file exists at {path}.`
+- `No research note has the key {key}.`
+- `No shortcut command matches {command}.`
+- `No source folder has that row.`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `That page is gone: it was already read or is more than 15 minutes old. Run the search again.`
+- `The Format Explorer has no row for {extension}.`
+- `The Mesh Editor has no command {call.arguments['command']}. commands_list with context mesh_editor lists them.`
+- `The Mesh Editor has {len(rows)} open documents.`
+- `The PNG file could not be opened.`
+- `The Scene panel has no file {a['file']}.`
+- `The Scene panel has no part {a['part']}.`
+- `The Texture Editor has no such history entry.`
+- `The Texture Editor has no tool {tool}.`
+- `The Texture Editor has no tool {tool}. textures_state lists them.`
+- `The Textures panel has no texture {wanted}. textures_list lists them.`
+- `The adjustments are: {', '.join(kinds)}.`
+- `The archives have no {wanted}.`
+- `The command {call.tool.command_id} is not registered now.`
+- `The family contains no resolved mesh files.`
+- `The list has no item {row}.`
+- `The list has no row {wanted}.`
+- `The list is empty.`
+- `The loaded archive index has no such texture.`
+- `The mesh has parts 0 to {len(parts) - 1}.`
+- `There is no command {command_id} now. commands_list lists them; the Mesh Editor's and the Texture Editor's exist while their tool is open.`
+- `There is no control {text} now. Call app_ui for the controls shown.`
+- `There is no file {wanted}.`
+- `There is no job {job_id}.`
+- `There is no supported Settings control for {raw}.`
+- `There is no tab {row}.`
+- `{error}. The archives have: {languages}.`
+- `{table} has no row {key if key is not None else name}.`
+- `{what}: the mesh has parts 0 to {len(parts) - 1}.`
+
+**來源**: [`app_read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/app_read_tools.py), [`browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py), [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`mod_management_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mod_management_tools.py), [`paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py), [`texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py), [`tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/tools.py), [`translation_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/translation_tools.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py), [`view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
+
 **`operation_source_map_invalid`**
 
 - `Same-count edit operation source vertex map contains invalid entries.`
@@ -432,12 +781,6 @@
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
-**`pasted_copy_not_exact`**
-
-- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
-
-**來源**: [`mesh_pac_paste_fold.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_paste_fold.py)
-
 **`pose_completed`**
 
 - 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
@@ -468,29 +811,25 @@
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
+**`refused`**
+
+- `An icon already exists at {destination}.`
+- `CDMW cannot ask you now, so the call was declined.`
+- `CDMW is not running or AI connections are off.`
+- `Choose an empty folder so the export cannot replace files.`
+- `Declined in CDMW.`
+- `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool.`
+- `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool. It was put back.`
+- `Only you can run this command in CDMW: it can change the AI connection settings or the game folder, or it writes into the game.`
+- `The current animation draft was kept.`
+
+**來源**: [`approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py), [`browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py), [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py), [`new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py), [`new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py), [`placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`text_search_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/text_search_tools.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_actions.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
+
 **`renderdoc_capture_launch_requested`**
 
 - 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
 
 **來源**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
-
-**`replacement_mapping`**
-
-- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
-
-**來源**: [`mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
-
-**`replacement_vertex_limit`**
-
-- `{submesh.name or part.part_id} has {count} vertices; a PAC/PAM draw section holds at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}. Decimate it, or split it into parts imported over separate target parts.`
-
-**來源**: [`mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
-
-**`replacement_writer`**
-
-- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
-
-**來源**: [`mesh_service_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rebuild.py)
 
 **`selected-sidecar-no-bindings`**
 
@@ -672,6 +1011,16 @@
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
+**`too_large`**
+
+- `At most {MAX_BYTES} bytes a call; read the rest with a higher offset.`
+- `Read at most 1,048,576 pixels per region.`
+- `The PNG exceeds 16 megapixels.`
+- `The PNG exceeds 6 MiB.`
+- `The loose language table is too large for a single parse.`
+
+**來源**: [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py)
+
 **`too_many_bone_influences`**
 
 - `Vertex has more than {influence_limit} bone influences.`
@@ -714,6 +1063,12 @@
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
+**`unknown_tool`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py)
+
 **`unmapped-sidecar-targets`**
 
 - `{len(unmapped)} selected sidecar file(s) could not be mapped back to archive targets. Examples: {_summarize_import_values(names)}.`
@@ -725,6 +1080,32 @@
 - `Vertex bone weights are not normalized.`
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`unproven_edit`**
+
+- `This file cannot be edited.`
+- `{key} cannot be edited.`
+
+**來源**: [`archive_hkx_joint_limits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_joint_limits.py), [`archive_hkx_structural_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_structural_edits.py), [`hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
+
+**`unproven_layout`**
+
+- `DATA does not end with zero padding to 16 bytes.`
+- `Item {index} ({type_names[item.type_index]}) starts at {item.offset}, the layout rule gives {expected}.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`unproven_type`**
+
+- `Item type {type_name} (kind 0x{kind}) has no measured stride and alignment.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
+**`unreached_items`**
+
+- `{len(missing)} item(s) are not reached by any known reference ({', '.join(names)}); an unlisted reference field may point at them.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
 
 **`unsafe_parse_confidence`**
 
@@ -756,6 +1137,12 @@
 
 **來源**: [`run_crimson_renderdoc_hotkey_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/run_crimson_renderdoc_hotkey_capture.py)
 
+**`unsupported_sdk`**
+
+- `SDK {sdk} is not the measured {HKX_TAGFILE_SDK_VERSION}.`
+
+**來源**: [`archive_hkx_tagfile_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_tagfile_model.py)
+
 **`unsupported_{mesh_format}_topology_change`**
 
 - `{mesh_format.upper()} export cannot use this topology change safely yet.`
@@ -774,6 +1161,16 @@
 - `UV count does not match vertex count.`
 
 **來源**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
+
+**`verification_failed`**
+
+- `A joint edit changed byte {position} outside the edited joints.`
+- `A joint edit changed the file size.`
+- `The edited file does not rebuild exactly.`
+- `The name '{text}' did not read back.`
+- `{key} did not read back as {value}.`
+
+**來源**: [`hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
 
 **`vertex_stride_changed`**
 

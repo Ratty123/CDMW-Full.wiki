@@ -36,6 +36,12 @@
 
 **Источник**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW не записывает в папку игры и в кэш архивов. Папка для экспорта находится внутри одной из них, содержит её или ведёт в неё через ссылку; выберите папку вне обеих, без соединений и символических ссылок на пути, и повторите экспорт.
+
+**Источник**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - Другой процесс удерживает конфликтующую блокировку файла. Закройте конкурирующую операцию и повторите попытку.

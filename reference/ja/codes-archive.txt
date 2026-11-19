@@ -36,6 +36,12 @@
 
 **ソース**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
 
+**`export_destination_protected`**
+
+- CDMW はゲームフォルダーやアーカイブキャッシュには書き込みません。エクスポート先がそのいずれかの中にあるか、それを含むか、リンク経由でその中を指しています。両方の外にあり、パスにジャンクションやシンボリックリンクのないフォルダーを選んで、もう一度エクスポートしてください。
+
+**ソース**: [`WorkerServer.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerServer.cs)
+
 **`file_sharing`**
 
 - 別のプロセスが競合するファイルロックを保持しています。競合する操作を終了して再試行してください。

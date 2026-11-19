@@ -143,6 +143,11 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Referenced by UI XML with GetRect {rect_width}x{rect_height}. Upscaling the DDS alone may not change rendered size if the UI layout still uses the same rect.`
 - `replace`
 
+[`cdmw/mcp/research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py)
+
+- `No format report matches {key}.`
+- `No research note has the key {key}.`
+
 [`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
 
 - `Captured game client area.`
@@ -181,8 +186,20 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
 - `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
 
+[`cdmw/services/engine_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/engine_capture.py)
+
+- `No preview host is running.`
+- `The preview process could not capture the thumbnail.`
+- `The preview process did not answer the thumbnail capture in time.`
+
 [`tools/extract_renderdoc_shader_blobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/extract_renderdoc_shader_blobs.py)
 
 - `replace`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs)
+
+- `the capture queue is full`
+- `the capture thread could not start: {error}`
+- `the capture thread stopped`
 
 CDMW 0.12.0-alpha.5

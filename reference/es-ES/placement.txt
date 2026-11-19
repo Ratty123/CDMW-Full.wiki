@@ -490,6 +490,17 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Collision volume edits must name each source once.`
 - `Weapon collision authoring must be explicitly enabled or disabled.`
 
+[`cdmw/mcp/placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py)
+
+- `Start an edit on the selected character.`
+- `The quaternion must have unit length (x, y, z, w).`
+- `Time must be in the clip (0 to {last / 30} seconds).`
+- `Value must be between {spin.minimum()} and {spin.maximum()}.`
+- `include must contain saveable keys from the pending change list.`
+- `{action} requires a source clip path.`
+- `{args.get('action', 'This action')} requires {name}.`
+- `{name} must be finite.`
+
 [`cdmw/modding/asset_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/asset_replacement.py)
 
 - `Color blending masks affect export, but the current preview shader cannot reproduce the blend layer exactly.`
@@ -542,6 +553,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Material mapping is not an unambiguous target wrapper: {name}`
 - `Selected parts share a material with an untouched part. Select all parts using that material.`
 - `The archive target and its dependency snapshot are required for replacement.`
+- `{helpers[target]} is a helper material for the inside of the model and cannot take imported textures. Map {part.name or part.material} to a main part, join it with one before exporting, or choose Keep Original Materials.`
 
 [`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
 
@@ -780,6 +792,12 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid skin weights`
 - `Non-finite bind data`
 
+[`tools/placement_studio/back_move.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/back_move.py)
+
+- `A direction of zero length cannot be followed`
+- `Not a back move: {key}`
+- `The item points straight out of the back, so it cannot tip further out`
+
 [`tools/placement_studio/blend_playback.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/blend_playback.py)
 
 - `Invalid blend elapsed time`
@@ -811,6 +829,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `No attribute tells the {len(same)} rows named {name} apart, so a patch cannot edit just one of them`
 - `Not an <xml-patch> document`
 - `Socket {name} is defined more than once in this file, so a patch cannot edit just one of them`
+- `Socket {name} on {parent} is defined more than once in this file, so a patch cannot edit just one of them`
 
 [`tools/placement_studio/documents.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/documents.py)
 
@@ -976,10 +995,6 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 [`cdmw/services/mesh_replacement_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_materials.py)
 
 - `Replacement dependencies exceed the 512 MiB snapshot limit.`
-
-[`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
-
-- `{submesh.name or part.part_id} has {count} vertices; a PAC/PAM draw section holds at most {_STATIC_REPLACEMENT_VERTEX_LIMIT}. Decimate it, or split it into parts imported over separate target parts.`
 
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
@@ -1288,6 +1303,22 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Replacement part identities changed. Undo the part operation before exporting.`
 
+[`cdmw/mcp/placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py)
+
+- `Load a clip before controlling playback.`
+- `Load a clip first.`
+- `Load the animation and character used for the import.`
+- `Prepare or finish loading the character with placement_open first.`
+- `Start an animation edit first.`
+- `Start editing the playing clip first.`
+- `The character or draft changed during import.`
+- `The character or edits changed while preparing the move.`
+- `The character, target or animation changed while preparing the clip.`
+- `The clip index is loading. Retry when clips_ready is true.`
+- `The current animation draft was kept.`
+- `There is no change to apply.`
+- `This chain has no editable strength.`
+
 [`cdmw/modding/asset_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/asset_replacement.py)
 
 - `Direct arbitrary .pamlod replacement is not enabled yet. Replace the paired .pam when available so LOD handling can stay consistent.`
@@ -1358,6 +1389,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Material mapping has an ambiguous model-property index.`
 - `Replacement material sidecar is not readable text.`
 - `Roughness and Metallic found no replaced equipment material to apply to.`
+- `The imported roughness and metallic maps could not be encoded as a game texture.`
 
 [`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
 
@@ -1394,7 +1426,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Choose a replacement model first.`
 - `Choose an existing folder for the rig GLB.`
 - `Import a replacement or change output inclusion before previewing output.`
-- `Roughness and Metallic need a Ver2 equipment material, which this item does not use.`
+- `Roughness and Metallic are not available for this item's material shader.`
 - `Roughness and Metallic need the item's equipment material file.`
 - `The mesh changed after import preparation. Import again before applying.`
 - `This replacement mapping belongs to an older import. Review the current import before applying.`
@@ -1402,6 +1434,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/mesh_rust_replacement_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement_materials.py)
 
+- `Edited source material preview could not be compiled: {detail}`
 - `Prepared replacement material preview could not be compiled: {detail}`
 - `Prepared replacement materials produced no renderer resources.`
 
@@ -1656,8 +1689,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Mesh bind-pose reconstruction failed`
 - `Unresolved embedded palette`
 
+[`tools/placement_studio/back_move.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/back_move.py)
+
+- `The item lies edge-on to the back, so it has no back plane to move in`
+- `This character has no skeleton to measure the back on`
+
 [`tools/placement_studio/carry_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_plan.py)
 
+- `No body socket file of this character defines {socket_name}`
 - `No body socket file of this character defines {source}`
 - `No free name for a mirror of {source}`
 - `The mirrored {source.name} could not be solved (off by {error})`
@@ -1665,6 +1704,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The skeleton has no left and right bones to mirror across`
 - `This character has no skeleton to mirror across`
 - `{source or 'That spot'} has no other side to mirror to`
+- `{source.name} has a point on the other side; mirror to that one`
 
 [`tools/placement_studio/carry_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/carry_timing.py)
 
@@ -1694,8 +1734,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`tools/placement_studio/dmm_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/dmm_patch.py)
 
 - `A body socket file needs exactly one SocketList`
+- `A socket was added or removed, which an item's file only takes whole`
 - `Applying the patch to the game's file does not give the edited file`
+- `Socket {name or '(unnamed)'} has no Name and Parent to find it by`
 - `Socket {name or '(unnamed)'} is defined more than once`
+- `Socket {name} gained or lost an attribute`
+- `Socket {name} was renamed or moved to another bone`
+- `Something other than a socket's values was changed`
 - `Something other than equipment rows was changed`
 - `The descriptor has {len(edited_rows)} equipment rows where the game's has {len(base_rows)}; a patch can change rows but not add or remove them`
 - `The descriptor's rows are in a different order from the game's (at {before.attributes()[_DESCRIPTOR_KEY]})`
