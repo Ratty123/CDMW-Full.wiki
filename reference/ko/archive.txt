@@ -3708,4 +3708,4 @@
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

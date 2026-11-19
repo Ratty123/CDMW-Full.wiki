@@ -202,4 +202,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `the capture thread could not start: {error}`
 - `the capture thread stopped`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

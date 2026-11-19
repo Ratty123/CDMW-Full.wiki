@@ -2898,7 +2898,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=6bad783281b7174decd0601ea01288ea62977a9e85754f7ce1a10281c47abfd9)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=6276aa55c66ca0ecea29fd16d9b843d79882de7a3b38e006e48878550158b7a8)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3651,4 +3651,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.5` · `156c24deb24f`
+CDMW `0.12.0-alpha.6` · `08c4bfdea2fc`

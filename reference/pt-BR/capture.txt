@@ -202,4 +202,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `the capture thread could not start: {error}`
 - `the capture thread stopped`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

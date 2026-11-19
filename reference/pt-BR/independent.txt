@@ -37,33 +37,6 @@ Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e 
 
 - `Archive Browser is open. Could not find {display_path} in the loaded archive catalogue.`
 
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Missing virtual mount list`
-- `Test mode is unavailable in the production runtime`
-
-[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
-
-- `The game's resource loader classes were not found`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Imported module unavailable`
-
-[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
-
-- `Installation lane unavailable`
-
-<a id="errors-independent-timeout"></a>
-
-### Tempo limite excedido
-
-A operação excedeu o tempo limite. Confira a última etapa e tente novamente após corrigir a causa.
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Steam session binding timed out`
-
 <a id="errors-independent-unsupported"></a>
 
 ### Operações não compatíveis
@@ -116,26 +89,6 @@ O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compat
 
 - `Unsupported virtual profile.`
 
-[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
-
-- `Linked composition paths are unsupported`
-- `Unsupported composition record`
-- `Unsupported input:`
-
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Linked virtual paths are unsupported`
-- `Unsupported launcher`
-- `Unsupported manifest`
-
-[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
-
-- `Unsupported PE`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Unsupported PE`
-
 <a id="errors-independent-format"></a>
 
 ### Dados de arquivo inválidos ou incompletos
@@ -172,28 +125,6 @@ O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados i
 [`cdmw/services/independent_item_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_references.py)
 
 - `The effect reference graph did not decode completely.`
-
-[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
-
-- `Text is not valid UTF-8`
-- `Truncated composition record`
-
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Truncated manifest`
-- `Truncated path`
-
-[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
-
-- `Invalid DOS header`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Invalid DOS header`
-
-[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
-
-- `Truncated runtime handshake`
 
 <a id="errors-independent-input"></a>
 
@@ -301,92 +232,6 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 - `Invalid virtual source inventory.`
 - `Virtual profile paths cannot pass through links or junctions.`
 
-[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
-
-- `Cannot identify lock directory`
-- `Cannot identify the runtime`
-- `Cannot inspect a composition source`
-- `Cannot list the change sets`
-- `Cannot open a composition source`
-- `Cannot pin a composed file`
-- `Cannot read`
-- `Cannot resolve the game folder`
-- `Cannot retire an earlier composition`
-- `Invalid composition file`
-- `Invalid composition files`
-- `Invalid composition group`
-- `Invalid composition record text`
-- `The composition record cannot be read back`
-
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `A standalone profile cannot name a session host or launcher`
-- `Cannot identify executable`
-- `Cannot identify lock directory`
-- `Cannot normalize path`
-- `Invalid catalogue guard`
-- `Invalid game root`
-- `Invalid installation lock`
-- `Invalid launcher descriptor`
-- `Invalid logical depth`
-- `Invalid map size`
-- `Invalid path length`
-- `Invalid session identity`
-- `Invalid source guard`
-- `Map targets must be archives or game metadata`
-
-[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
-
-- `Cannot allocate a served path`
-- `Cannot open a resource loader slot`
-- `Invalid served resource count`
-- `Invalid served resource path`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Cannot claim Steam session`
-- `Cannot create bounded trace`
-- `Cannot open a profile source`
-- `Cannot pin a prepared item file`
-- `Cannot pin runtime module`
-- `Cannot pin snapshot file`
-- `Cannot protect import slot`
-- `Cannot retain runtime lease`
-- `Cannot size a prepared item file`
-- `Invalid import descriptor`
-- `Invalid import directory`
-- `Invalid import name`
-- `Steam session binding was refused`
-- `Unverified startup path; virtual loading refused. Loader callout`
-
-[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
-
-- `An existing game cannot claim a new session`
-- `Cannot await runtime`
-- `Cannot create readiness event`
-- `Cannot create session pipe`
-- `Cannot encode session owner`
-- `Cannot exclude an existing game process`
-- `Cannot grant Steam runtime claim`
-- `Cannot identify game process`
-- `Cannot identify process creation time`
-- `Cannot identify runtime process`
-- `Cannot identify session owner`
-- `Cannot inspect active game processes`
-- `Cannot inspect catalogue source`
-- `Cannot pin catalogue source`
-- `Cannot pin launch input`
-- `Cannot protect session pipe`
-- `Cannot request the Steam game launch`
-- `Cannot resume fixture process`
-- `Cannot start fixture executable`
-- `Cannot transfer runtime lease`
-- `Cannot verify Steam parent`
-- `Controlled loading requires a separately reviewed host opt-in`
-- `Game launch blocked: startup timing, Steam handoff and save tests are not verified`
-- `Invalid Steam runtime claim`
-- `Runtime refused activation`
-
 <a id="errors-independent-limits"></a>
 
 ### Limites de recursos e formatos
@@ -440,10 +285,6 @@ A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Redu
 - `Virtual profile exceeds its size limit.`
 - `Virtual redirection is limited to prepared archive and metadata files.`
 
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Import exceeds image`
-
 <a id="errors-independent-empty"></a>
 
 ### Nada disponível para processar
@@ -457,10 +298,6 @@ A operação não tem entrada, seleção, resultado correspondente ou alteraçã
 [`cdmw/services/independent_item_install.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_install.py)
 
 - `An installed table has no matching directory.`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `No supported file imports`
 
 <a id="errors-independent-conflict"></a>
 
@@ -490,10 +327,6 @@ O destino já existe ou conflita com outro pacote ou operação. Examine-o e esc
 
 - `Duplicate virtual profile field.`
 
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Invalid or duplicate resource path`
-
 <a id="errors-independent-stale"></a>
 
 ### Estado alterado ou desatualizado
@@ -507,10 +340,6 @@ A origem, seleção, revisão ou resultado não corresponde mais à operação a
 [`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
 
 - `The active virtual profile does not match its retained generation.`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `No live session host; stale activation refused`
 
 <a id="errors-independent-integrity"></a>
 
@@ -533,27 +362,6 @@ Os bytes, hash, assinatura ou identidade da origem não correspondem à entrada 
 [`cdmw/services/virtual_loader_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/virtual_loader_state.py)
 
 - `Invalid virtual file checksum.`
-
-[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
-
-- `SHA256 failed`
-- `SHA256 unavailable`
-
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Cannot pin input file for hashing`
-- `SHA256 finalization failed`
-- `SHA256 initialization failed`
-- `SHA256 unavailable`
-- `SHA256 update failed`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Snapshot checksum mismatch`
-
-[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
-
-- `Snapshot checksum mismatch`
 
 <a id="errors-independent-recovery"></a>
 
@@ -589,28 +397,6 @@ As configurações, o esquema do documento ou o protocolo não correspondem a es
 [`cdmw/services/independent_item_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_physics.py)
 
 - `Physics settings inside a render material are unverified.`
-
-<a id="errors-independent-write"></a>
-
-### Falhas de saída e publicação
-
-A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
-
-[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
-
-- `Cannot publish the composition`
-- `Cannot write a composed file`
-- `Cannot write the composition record`
-
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Cannot publish session manifest`
-- `Cannot write session manifest`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `: {detail}. Apply changes in CDMW and publish the profile again.`
-- `Cannot start trace writer`
 
 <a id="errors-independent-internal"></a>
 
@@ -739,30 +525,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Archive Browser could not show {display_path}; the catalogue session changed.`
 - `Could not look up {display_path}: {message}`
 
-[`native/cdmw_virtual_loader/compose_launch.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/compose_launch.cpp)
-
-- `Packages conflict:`
-- `Path is not valid Unicode`
-- `Unreadable change set (`
-- `Unreadable input:`
-
-[`native/cdmw_virtual_loader/protocol.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/protocol.cpp)
-
-- `Input read failed`
-
-[`native/cdmw_virtual_loader/resource_serving.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/resource_serving.cpp)
-
-- `Served path is not valid Unicode`
-
-[`native/cdmw_virtual_loader/runtime.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/runtime.cpp)
-
-- `Import slot changed or protection restore failed`
-- `Readiness handshake failed`
-
-[`native/cdmw_virtual_loader/session.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_virtual_loader/session.cpp)
-
-- `Runtime handshake read failed`
-- `Runtime readiness failed; no verified Steam game acknowledged this session`
-- `Session pipe failed`
-
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

@@ -1238,6 +1238,7 @@
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
+- `PAC descriptor set does not match the parsed original parts, so this file cannot be rebuilt safely.`
 - `PAC part {index} LOD {lod} uses shared or invalid vertex indices; original LOD preservation is unsupported.`
 - `PAC submesh {sm_idx} is missing source vertex metadata and cannot be rebuilt safely.`
 
@@ -1585,6 +1586,7 @@
 - `Non-finite or incomplete UV.`
 - `Original PAC could not be parsed into usable geometry`
 - `PAC descriptor count does not match the parsed original submesh set.`
+- `PAC submesh {sm_idx} has stored triangles the parser skipped and no record of where each face is stored, so its faces cannot be rewritten in place.`
 
 [`cdmw/modding/mesh_pam_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pam_builder.py)
 
@@ -2398,6 +2400,7 @@
 
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
+- `Island exclusion cannot locate the stored triangles of this part.`
 - `Island exclusion cannot preserve an invisible part at LOD {lod_index}.`
 - `Island exclusion cannot prove the stored triangle mapping.`
 - `Island exclusion requires a complete original triangle index mapping.`
@@ -2514,6 +2517,7 @@
 - `PAC output draw section {output_index} has an invalid descriptor source.`
 - `PAC part {sm_idx} cannot preserve unverified original skin records.`
 - `PAC runtime ABI preservation cannot clone or rename draw descriptors.`
+- `This PAC has a draw section CDMW cannot read, and rebuilding the file would lose it. ({exc})`
 
 [`cdmw/modding/mesh_pac_legacy_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_legacy_builder.py)
 
@@ -2612,7 +2616,6 @@
 
 - `Dense preserve-split output requires PAC draw-section cloning. PAM/PAMLOD cloning is not enabled; reduce the source mesh or map fewer source parts into each target.`
 - `Independent added mesh parts cannot be written into this PAC/PAM layout yet because the current serializer preserves the original draw-section descriptor set. Attach the part to an existing target draw slot, or export after native draw-section cloning is available. Independent part(s): {labels}.`
-- `LOD replacement was requested, but this first version only replaces the selected mesh/LOD.`
 
 [`cdmw/modding/static_mesh_output_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_output_plan.py)
 
@@ -4197,6 +4200,7 @@
 - `Exact PAC skin-weight replacement for submesh {submesh_index} references a vertex record outside the source file.`
 - `PAC face in submesh {sm_idx} references an out-of-range vertex.`
 - `PAC face {fi} in submesh {sm_idx} references an out-of-range vertex.`
+- `PAC part name {text[:40]}... is {len(encoded)} characters long; the limit is {PAC_NAME_MAX_LENGTH}. Rename it before export.`
 - `PAC part {index} LOD {lod} records exceed their geometry section.`
 
 [`cdmw/modding/mesh_pac_topology_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_topology_builder.py)
@@ -6522,7 +6526,6 @@
 - `Exact PAC skin-weight replacement for submesh {submesh_index} vertex {vertex_index} attempted to change a protected record byte.`
 - `PAC LOD {lod} has no geometry section to preserve.`
 - `PAC bounds expansion changes a shared lower-LOD vertex inconsistently.`
-- `PAC descriptor count does not match the planned submesh set.`
 - `PAC descriptor {sm_idx} points outside section 0.`
 - `PAC face record {fi} for submesh {sm_idx} points outside the file.`
 - `PAC import contains extra unnamed submeshes that could not be matched to the original mesh.`
@@ -6530,12 +6533,17 @@
 - `PAC import edited a shared index buffer inconsistently across submeshes.`
 - `PAC import edited a shared vertex buffer inconsistently across submeshes. Apply the same change to every linked PAC submesh before reimport.`
 - `PAC import only contained a partial mesh without recognizable original submesh names.`
+- `PAC part name {text} contains characters other than plain ASCII; rename it before export.`
+- `PAC part name {text} contains control characters; rename it before export.`
 - `PAC part {index} no longer matches its original descriptor and geometry.`
 - `PAC source-owned output descriptor plan does not match the working mesh: {len(output_descriptor_sources)} descriptor source(s), {len(working_mesh.submeshes)} submesh(es).`
 - `PAC submesh {sm_idx} changed face count ({len(orig_sm.faces)} -> {len(new_sm.faces)}). Keep the same topology when importing OBJ for PAC meshes.`
 - `PAC submesh {sm_idx} changed vertex count ({len(orig_sm.vertices)} -> {len(new_sm.vertices)}). Keep the same topology when importing OBJ for PAC meshes.`
 - `PAC vertex record for submesh {sm_idx} points outside the file.`
 - `PAC vertex record {vi} for submesh {sm_idx} points outside the file.`
+- `The rebuilt PAC would read back from one of its lower LODs instead of LOD0, so it was not written.`
+- `This PAC declares {lod_count} LODs; CDMW can only adjust PAC bounds with at most 4.`
+- `This PAC declares {n_lods} LODs; CDMW can rebuild PAC files with at most 4.`
 
 [`cdmw/modding/mesh_pac_paste_fold.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_paste_fold.py)
 
@@ -6632,6 +6640,7 @@
 
 [`cdmw/modding/static_mesh_build.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_build.py)
 
+- `Replaced parts use the full replacement mesh at every LOD distance; CDMW does not build reduced LODs. Parts left unchanged keep their original LODs.`
 - `The build options no longer describe the operation they were built for, so no output was written: {disagreement}.`
 
 [`cdmw/modding/static_mesh_mapping.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/static_mesh_mapping.py)
@@ -8278,4 +8287,4 @@
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

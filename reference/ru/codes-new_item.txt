@@ -630,4 +630,4 @@
 
 **Источник**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

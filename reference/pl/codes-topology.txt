@@ -95,4 +95,4 @@ Dokładna przebudowa wymaga potwierdzonego powiązania zmienionej geometrii z or
 
 **Źródło**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

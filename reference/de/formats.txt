@@ -1507,4 +1507,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `No report files match: {text}`
 - `source paths are not allowed with --merge-reports.`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

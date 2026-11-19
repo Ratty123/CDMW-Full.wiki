@@ -162,4 +162,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Could not list languages: {error}`
 - `Load failed: {error}`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

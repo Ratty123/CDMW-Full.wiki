@@ -384,4 +384,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `pre_e_interaction_failed`
 - `window_capture_failed`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

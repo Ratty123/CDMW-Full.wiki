@@ -4641,6 +4641,11 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `dxc produced no disassembly`
 - `no stride-40 record load found`
 
+[`tools/patch_day_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/patch_day_check.py)
+
+- `error`
+- `replace`
+
 [`tools/report_crimson_normal_y_policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/report_crimson_normal_y_policy.py)
 
 - `ignore`
@@ -4664,4 +4669,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `{mesh_object.name}: {len(unknown)} vertex group(s) name no bone, e.g. {unknown[:5]}`
 - `{mesh_object.name}: {unweighted} vertex/vertices belong to no vertex group`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

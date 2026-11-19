@@ -956,4 +956,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.5
+CDMW 0.12.0-alpha.6

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "ko",
-  "source_build": "0.12.0-alpha.5",
+  "source_build": "0.12.0-alpha.6",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "메시지 색인에는 코드 없는 오류, 검증 거부, 경고와 네이티브/도우미 진단이 포함됩니다. 코드와 함께 메시지의 특징적인 부분도 검색하세요. 중괄호와 백분율 자리표시자는 경로, 숫자, 이전 오류 같은 실행 시 값을 나타내며 직접 입력할 텍스트가 아닙니다.\n\n각 그룹에는 가능한 원인과 복구 절차, 메시지와 담당 소스 파일이 표시됩니다. 원인은 조사 출발점이며 문구만으로 입증된 진단이 아닙니다. 실제 오류에 더 구체적인 안내가 있으면 따르세요. 같은 메시지가 서로 다른 도구에서 나올 수 있습니다.\n\n소스 감사에는 앱의 Python 코드, 기능 도구와 프로젝트 자체 Rust, C++, .NET 도우미가 포함됩니다. 단위 테스트, 개발용 테스트 장치, 생성 파일과 포함된 타사 라이브러리는 제외합니다. 선택적 도우미나 설치 버전에서 사용하지 않는 보호된 경로의 항목도 있을 수 있습니다.\n\n일부 오류에는 실행 중 전달된 예외, 운영 체제 메시지, 공급자 응답 또는 하위 프로세스 출력만 포함됩니다. 가능한 모든 문구를 유한한 CDMW 목록으로 만들 수는 없습니다. 외부 오류 안내에서는 출처를 확인하고 진단에 필요한 내용을 보관하는 방법을 설명합니다.",
   "areas": {
@@ -27009,14 +27009,6 @@
     },
     {
       "area": "independent",
-      "message": ": {detail}. Apply changes in CDMW and publish the profile again.",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 253
-      }
-    },
-    {
-      "area": "independent",
       "message": "A batch contains two different versions of the same item. Select one version.",
       "recovery": "input",
       "sources": {
@@ -27045,14 +27037,6 @@
       "recovery": "input",
       "sources": {
         "cdmw/services/independent_item_native_resources.py": 153
-      }
-    },
-    {
-      "area": "independent",
-      "message": "A standalone profile cannot name a session host or launcher",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 104
       }
     },
     {
@@ -27101,14 +27085,6 @@
       "recovery": "internal",
       "sources": {
         "cdmw/services/independent_item_references.py": 103
-      }
-    },
-    {
-      "area": "independent",
-      "message": "An existing game cannot claim a new session",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 186
       }
     },
     {
@@ -27265,403 +27241,10 @@
     },
     {
       "area": "independent",
-      "message": "Cannot allocate a served path",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 143
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot await runtime",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 256
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot claim Steam session",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 468
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot create bounded trace",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 341
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot create readiness event",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 251
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot create session pipe",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 249
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot encode session owner",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 132
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot exclude an existing game process",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 177
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot grant Steam runtime claim",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 304
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify executable",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 25
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify game process",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 161
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify lock directory",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 454,
-        "native/cdmw_virtual_loader/protocol.cpp": 169
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify process creation time",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 166
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify runtime process",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 292
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify session owner",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 127
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot identify the runtime",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 403
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot inspect a composition source",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 89
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot inspect active game processes",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 171
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot inspect catalogue source",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 47
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot list the change sets",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 129
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot normalize path",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 14
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot open a composition source",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 110
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot open a profile source",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 303
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot open a resource loader slot",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 240
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin a composed file",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 228
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin a prepared item file",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 320
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin catalogue source",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 45
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin input file for hashing",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 45
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin launch input",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 62
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin runtime module",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 344
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot pin snapshot file",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 506
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot protect import slot",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 148
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot protect session pipe",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 134
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot publish session manifest",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 222
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot publish the composition",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 315
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot read",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 64
-      }
-    },
-    {
-      "area": "independent",
       "message": "Cannot read identity profile: {exc}",
       "recovery": "input",
       "sources": {
         "cdmw/services/independent_item_install.py": 120
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot request the Steam game launch",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 284
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot resolve the game folder",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 443
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot resume fixture process",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 270
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot retain runtime lease",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 315
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot retire an earlier composition",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 312
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot size a prepared item file",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 333
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot start fixture executable",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 264
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot start trace writer",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 357
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot transfer runtime lease",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 236
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot verify Steam parent",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 188
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot write a composed file",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 245
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot write session manifest",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 221
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Cannot write the composition record",
-      "recovery": "write",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 175
       }
     },
     {
@@ -27726,14 +27309,6 @@
       "recovery": "conflict",
       "sources": {
         "cdmw/services/independent_item_install.py": 86
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Controlled loading requires a separately reviewed host opt-in",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 221
       }
     },
     {
@@ -27834,38 +27409,6 @@
     },
     {
       "area": "independent",
-      "message": "Game launch blocked: startup timing, Steam handoff and save tests are not verified",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 222
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Import exceeds image",
-      "recovery": "limits",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 199
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Import slot changed or protection restore failed",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 151
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Imported module unavailable",
-      "recovery": "missing",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 195
-      }
-    },
-    {
-      "area": "independent",
       "message": "Incompatible owned mesh {path}: {exc}",
       "recovery": "internal",
       "sources": {
@@ -27946,83 +27489,10 @@
     },
     {
       "area": "independent",
-      "message": "Input read failed",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 49
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Installation lane unavailable",
-      "recovery": "missing",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 230
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid DOS header",
-      "recovery": "format",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 166,
-        "native/cdmw_virtual_loader/runtime.cpp": 178
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid Steam runtime claim",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 295
-      }
-    },
-    {
-      "area": "independent",
       "message": "Invalid asset reservations.",
       "recovery": "input",
       "sources": {
         "cdmw/services/independent_item_install.py": 94
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid catalogue guard",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 165
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid composition file",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 212
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid composition files",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 207
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid composition group",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 194
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid composition record text",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 153
       }
     },
     {
@@ -28047,38 +27517,6 @@
       "recovery": "integrity",
       "sources": {
         "cdmw/services/independent_item_package.py": 591
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid game root",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 106
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid import descriptor",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 191
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid import directory",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 183
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid import name",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 203
       }
     },
     {
@@ -28115,14 +27553,6 @@
     },
     {
       "area": "independent",
-      "message": "Invalid installation lock",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 172
-      }
-    },
-    {
-      "area": "independent",
       "message": "Invalid item package title.",
       "recovery": "input",
       "sources": {
@@ -28139,38 +27569,6 @@
     },
     {
       "area": "independent",
-      "message": "Invalid launcher descriptor",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 201
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid logical depth",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 124
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid map size",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 119
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid or duplicate resource path",
-      "recovery": "conflict",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 143
-      }
-    },
-    {
-      "area": "independent",
       "message": "Invalid owned texture {path}: {exc}",
       "recovery": "input",
       "sources": {
@@ -28183,14 +27581,6 @@
       "recovery": "input",
       "sources": {
         "cdmw/services/independent_item_package.py": 160
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid path length",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 68
       }
     },
     {
@@ -28231,38 +27621,6 @@
       "recovery": "input",
       "sources": {
         "cdmw/services/independent_item_package.py": 659
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid served resource count",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 263
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid served resource path",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 267
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid session identity",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 105
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Invalid source guard",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 153
       }
     },
     {
@@ -28467,42 +27825,10 @@
     },
     {
       "area": "independent",
-      "message": "Linked composition paths are unsupported",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 74
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Linked virtual paths are unsupported",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 94
-      }
-    },
-    {
-      "area": "independent",
       "message": "Local dye mask files are not supported in independent packages. Clear the custom dye mask before exporting.",
       "recovery": "unsupported",
       "sources": {
         "cdmw/services/independent_item_package.py": 627
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Map targets must be archives or game metadata",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 129
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Missing virtual mount list",
-      "recovery": "missing",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 138
       }
     },
     {
@@ -28531,22 +27857,6 @@
     },
     {
       "area": "independent",
-      "message": "No live session host; stale activation refused",
-      "recovery": "stale",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 457
-      }
-    },
-    {
-      "area": "independent",
-      "message": "No supported file imports",
-      "recovery": "empty",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 231
-      }
-    },
-    {
-      "area": "independent",
       "message": "Owned physics has no unambiguous template mesh binding.",
       "recovery": "internal",
       "sources": {
@@ -28563,22 +27873,6 @@
     },
     {
       "area": "independent",
-      "message": "Packages conflict:",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 265
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Path is not valid Unicode",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 27
-      }
-    },
-    {
-      "area": "independent",
       "message": "Physics settings inside a render material are unverified.",
       "recovery": "configuration",
       "sources": {
@@ -28591,14 +27885,6 @@
       "recovery": "input",
       "sources": {
         "cdmw/services/independent_item_package.py": 610
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Readiness handshake failed",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 239
       }
     },
     {
@@ -28647,71 +27933,6 @@
       "recovery": "unsupported",
       "sources": {
         "cdmw/services/independent_item_compatibility.py": 678
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Runtime handshake read failed",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 203
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Runtime readiness failed; no verified Steam game acknowledged this session",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 155
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Runtime refused activation",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 312
-      }
-    },
-    {
-      "area": "independent",
-      "message": "SHA256 failed",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 58
-      }
-    },
-    {
-      "area": "independent",
-      "message": "SHA256 finalization failed",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 54
-      }
-    },
-    {
-      "area": "independent",
-      "message": "SHA256 initialization failed",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 40
-      }
-    },
-    {
-      "area": "independent",
-      "message": "SHA256 unavailable",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 46,
-        "native/cdmw_virtual_loader/protocol.cpp": 37
-      }
-    },
-    {
-      "area": "independent",
-      "message": "SHA256 update failed",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 51
       }
     },
     {
@@ -28772,51 +27993,10 @@
     },
     {
       "area": "independent",
-      "message": "Served path is not valid Unicode",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 156
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Session pipe failed",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 157
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Snapshot checksum mismatch",
-      "recovery": "integrity",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 504,
-        "native/cdmw_virtual_loader/session.cpp": 34
-      }
-    },
-    {
-      "area": "independent",
       "message": "Stack count cannot be edited through both legacy and inventory settings.",
       "recovery": "configuration",
       "sources": {
         "cdmw/services/independent_item_operations.py": 27
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Steam session binding timed out",
-      "recovery": "timeout",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 473
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Steam session binding was refused",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 478
       }
     },
     {
@@ -28841,22 +28021,6 @@
       "recovery": "internal",
       "sources": {
         "cdmw/services/independent_item_compatibility.py": 497
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Test mode is unavailable in the production runtime",
-      "recovery": "missing",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 99
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Text is not valid UTF-8",
-      "recovery": "format",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 35
       }
     },
     {
@@ -28933,14 +28097,6 @@
     },
     {
       "area": "independent",
-      "message": "The composition record cannot be read back",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 431
-      }
-    },
-    {
-      "area": "independent",
       "message": "The contribution depends on other packages with exact installation pins.",
       "recovery": "internal",
       "sources": {
@@ -28969,14 +28125,6 @@
       "recovery": "unsupported",
       "sources": {
         "cdmw/services/independent_item_package.py": 213
-      }
-    },
-    {
-      "area": "independent",
-      "message": "The game's resource loader classes were not found",
-      "recovery": "missing",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 208
       }
     },
     {
@@ -29397,42 +28545,10 @@
     },
     {
       "area": "independent",
-      "message": "Truncated composition record",
-      "recovery": "format",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 145
-      }
-    },
-    {
-      "area": "independent",
       "message": "Truncated item package resource.",
       "recovery": "format",
       "sources": {
         "cdmw/services/independent_item_package.py": 777
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Truncated manifest",
-      "recovery": "format",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 65
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Truncated path",
-      "recovery": "format",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 70
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Truncated runtime handshake",
-      "recovery": "format",
-      "sources": {
-        "native/cdmw_virtual_loader/session.cpp": 207
       }
     },
     {
@@ -29501,22 +28617,6 @@
     },
     {
       "area": "independent",
-      "message": "Unreadable change set (",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 281
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Unreadable input:",
-      "recovery": "internal",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 267
-      }
-    },
-    {
-      "area": "independent",
       "message": "Unresolved item dependency: {path}",
       "recovery": "internal",
       "sources": {
@@ -29533,27 +28633,10 @@
     },
     {
       "area": "independent",
-      "message": "Unsupported PE",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/resource_serving.cpp": 168,
-        "native/cdmw_virtual_loader/runtime.cpp": 180
-      }
-    },
-    {
-      "area": "independent",
       "message": "Unsupported XML declaration.",
       "recovery": "unsupported",
       "sources": {
         "cdmw/services/independent_item_physics.py": 20
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Unsupported composition record",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 188
       }
     },
     {
@@ -29594,30 +28677,6 @@
       "recovery": "unsupported",
       "sources": {
         "cdmw/services/independent_item_references.py": 372
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Unsupported input:",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/compose_launch.cpp": 266
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Unsupported launcher",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 116
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Unsupported manifest",
-      "recovery": "unsupported",
-      "sources": {
-        "native/cdmw_virtual_loader/protocol.cpp": 180
       }
     },
     {
@@ -29707,14 +28766,6 @@
       "recovery": "internal",
       "sources": {
         "cdmw/services/independent_item_references.py": 299
-      }
-    },
-    {
-      "area": "independent",
-      "message": "Unverified startup path; virtual loading refused. Loader callout",
-      "recovery": "input",
-      "sources": {
-        "native/cdmw_virtual_loader/runtime.cpp": 493
       }
     },
     {
@@ -46323,7 +45374,7 @@
       "message": "Dense preserve-split output requires PAC draw-section cloning. PAM/PAMLOD cloning is not enabled; reduce the source mesh or map fewer source parts into each target.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/static_mesh_build.py": 101
+        "cdmw/modding/static_mesh_build.py": 106
       }
     },
     {
@@ -46837,7 +45888,7 @@
       "message": "Exact PAC skin-weight replacement cannot be combined with a full PAC rebuild.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 564
+        "cdmw/modding/mesh_pac_builder.py": 565
       }
     },
     {
@@ -46845,7 +45896,7 @@
       "message": "Exact PAC skin-weight replacement cannot change shared source vertex record {record_offset}; it is also used by unedited submesh {owner_submesh} vertex {owner_vertex}.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 524
+        "cdmw/modding/mesh_pac_builder.py": 525
       }
     },
     {
@@ -46853,7 +45904,7 @@
       "message": "Exact PAC skin-weight replacement cannot change the submesh count.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 448
+        "cdmw/modding/mesh_pac_builder.py": 449
       }
     },
     {
@@ -46861,7 +45912,7 @@
       "message": "Exact PAC skin-weight replacement changed an unowned byte at file offset {offset}; only record bytes 20:34 are authorized.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 782
+        "cdmw/modding/mesh_importer.py": 790
       }
     },
     {
@@ -46869,7 +45920,7 @@
       "message": "Exact PAC skin-weight replacement changed the file size; byte ownership could not be proven.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 710
+        "cdmw/modding/mesh_importer.py": 718
       }
     },
     {
@@ -46877,7 +45928,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} changed the source bone palette.",
       "recovery": "stale",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 400
+        "cdmw/modding/mesh_pac_builder.py": 401
       }
     },
     {
@@ -46885,7 +45936,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} references a vertex record outside the source file.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 419
+        "cdmw/modding/mesh_pac_builder.py": 420
       }
     },
     {
@@ -46893,7 +45944,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} requires an unchanged non-empty vertex count.",
       "recovery": "empty",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 370
+        "cdmw/modding/mesh_pac_builder.py": 371
       }
     },
     {
@@ -46901,7 +45952,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} requires complete skin-weight rows.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 424
+        "cdmw/modding/mesh_pac_builder.py": 425
       }
     },
     {
@@ -46909,7 +45960,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} requires every original vertex-record offset.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 411
+        "cdmw/modding/mesh_pac_builder.py": 412
       }
     },
     {
@@ -46917,7 +45968,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} requires the original one-to-one LOD0 source map.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 383
+        "cdmw/modding/mesh_pac_builder.py": 384
       }
     },
     {
@@ -46925,7 +45976,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} requires the proven 40-byte pac_slot_u10x6 layout.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 393
+        "cdmw/modding/mesh_pac_builder.py": 394
       }
     },
     {
@@ -46933,7 +45984,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} requires unchanged faces.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 375
+        "cdmw/modding/mesh_pac_builder.py": 376
       }
     },
     {
@@ -46941,7 +45992,7 @@
       "message": "Exact PAC skin-weight replacement for submesh {submesh_index} vertex {vertex_index} attempted to change a protected record byte.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 502
+        "cdmw/modding/mesh_pac_builder.py": 503
       }
     },
     {
@@ -46949,7 +46000,7 @@
       "message": "Exact PAC skin-weight replacement lacks the proven 40-byte source records for submesh {submesh_index}.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 744
+        "cdmw/modding/mesh_importer.py": 752
       }
     },
     {
@@ -46957,7 +46008,7 @@
       "message": "Exact PAC skin-weight replacement may target only valid LOD 0 submeshes.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 718
+        "cdmw/modding/mesh_importer.py": 726
       }
     },
     {
@@ -46965,7 +46016,7 @@
       "message": "Exact PAC skin-weight replacement produced conflicting edits for shared source vertex record {record_offset}.",
       "recovery": "conflict",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 510
+        "cdmw/modding/mesh_pac_builder.py": 511
       }
     },
     {
@@ -46973,7 +46024,7 @@
       "message": "Exact PAC skin-weight replacement references missing submesh {submesh_index}.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 551
+        "cdmw/modding/mesh_pac_builder.py": 552
       }
     },
     {
@@ -46981,7 +46032,7 @@
       "message": "Exact PAC skin-weight replacement references missing submesh(es): {detail}.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 455
+        "cdmw/modding/mesh_pac_builder.py": 456
       }
     },
     {
@@ -46989,7 +46040,7 @@
       "message": "Exact PAC skin-weight replacement requires an in-place base rebuild of unchanged size.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 441
+        "cdmw/modding/mesh_pac_builder.py": 442
       }
     },
     {
@@ -46997,7 +46048,7 @@
       "message": "Exact PAC skin-weight replacement source record is outside the file for submesh {submesh_index} vertex {vertex_index}.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 752
+        "cdmw/modding/mesh_importer.py": 760
       }
     },
     {
@@ -47005,7 +46056,7 @@
       "message": "Exact PAC skin-weight replacement targets missing submesh {submesh_index}.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 731
+        "cdmw/modding/mesh_importer.py": 739
       }
     },
     {
@@ -49382,7 +48433,7 @@
       "recovery": "input",
       "sources": {
         "cdmw/domain/mesh/export_validation.py": 1799,
-        "cdmw/modding/mesh_importer.py": 827
+        "cdmw/modding/mesh_importer.py": 835
       }
     },
     {
@@ -49462,7 +48513,7 @@
       "message": "Input is missing the PAR mesh header.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 2840
+        "cdmw/modding/mesh_parser.py": 2913
       }
     },
     {
@@ -49510,7 +48561,7 @@
       "message": "Invalid PAC LOD count: {n_lods}",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1052
+        "cdmw/modding/mesh_pac_builder.py": 1119
       }
     },
     {
@@ -49526,7 +48577,7 @@
       "message": "Invalid PAC part requested for original LOD preservation.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 994
+        "cdmw/modding/mesh_pac_builder.py": 1045
       }
     },
     {
@@ -50190,6 +49241,14 @@
     },
     {
       "area": "mesh",
+      "message": "Island exclusion cannot locate the stored triangles of this part.",
+      "recovery": "input",
+      "sources": {
+        "cdmw/modding/mesh_islands.py": 304
+      }
+    },
+    {
+      "area": "mesh",
       "message": "Island exclusion cannot preserve an invisible part at LOD {lod_index}.",
       "recovery": "input",
       "sources": {
@@ -50209,7 +49268,7 @@
       "message": "Island exclusion lost its original LOD mapping.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_islands.py": 306
+        "cdmw/modding/mesh_islands.py": 315
       }
     },
     {
@@ -50217,7 +49276,7 @@
       "message": "Island exclusion lost its original part mapping.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_islands.py": 312
+        "cdmw/modding/mesh_islands.py": 321
       }
     },
     {
@@ -50233,7 +49292,7 @@
       "message": "Island exclusion requires unchanged source topology. Restore islands before replacing or rebuilding this part.",
       "recovery": "stale",
       "sources": {
-        "cdmw/modding/mesh_islands.py": 315
+        "cdmw/modding/mesh_islands.py": 324
       }
     },
     {
@@ -50758,14 +49817,6 @@
       "recovery": "internal",
       "sources": {
         "tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs": 6640
-      }
-    },
-    {
-      "area": "mesh",
-      "message": "LOD replacement was requested, but this first version only replaces the selected mesh/LOD.",
-      "recovery": "input",
-      "sources": {
-        "cdmw/modding/static_mesh_build.py": 93
       }
     },
     {
@@ -52486,7 +51537,7 @@
       "message": "Mesh edit operation blocked rebuild: {blockers[0].message}",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 839
+        "cdmw/modding/mesh_importer.py": 847
       }
     },
     {
@@ -53361,7 +52412,7 @@
       "message": "Mesh sidecar metadata drift blocked rebuild: {message}",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 975
+        "cdmw/modding/mesh_importer.py": 983
       }
     },
     {
@@ -54785,7 +53836,7 @@
       "message": "Neutral OBJ edit exceeds PAC normal precision for {part.name} (reconstructed direction error {degrees} degrees). Use a source-coordinate OBJ for this normal edit.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 562
+        "cdmw/modding/mesh_importer.py": 570
       }
     },
     {
@@ -54793,7 +53844,7 @@
       "message": "Neutral OBJ edit exceeds PAC normal precision for {part.name}: the Blender input contains a zero-length normal. Restore its normal direction before reimport.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 554
+        "cdmw/modding/mesh_importer.py": 562
       }
     },
     {
@@ -54801,7 +53852,7 @@
       "message": "Neutral OBJ edit exceeds PAC position precision for {part.name} (reconstructed displacement {error}). Use a source-coordinate OBJ or Mesh Replacement for this edit.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 546
+        "cdmw/modding/mesh_importer.py": 554
       }
     },
     {
@@ -55082,7 +54133,7 @@
       "message": "Non-finite or incomplete UV.",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 58
+        "cdmw/modding/mesh_pac_builder.py": 59
       }
     },
     {
@@ -55138,7 +54189,7 @@
       "message": "Not a valid PAC file: bad magic {data[:4]}",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 1460
+        "cdmw/modding/mesh_parser.py": 1465
       }
     },
     {
@@ -55146,7 +54197,7 @@
       "message": "Not a valid PAM file: bad magic {data[:4]}",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 681
+        "cdmw/modding/mesh_parser.py": 686
       }
     },
     {
@@ -55226,7 +54277,7 @@
       "message": "OBJ round-trip changed protected PAC tangent bits in submesh {submesh_index} vertex {vertex_index}.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 677
+        "cdmw/modding/mesh_importer.py": 685
       }
     },
     {
@@ -55234,7 +54285,7 @@
       "message": "OBJ round-trip changed protected PAC vertex bytes for submesh {submesh_index} vertex {vertex_index} at record bytes {start}:{end}.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 682
+        "cdmw/modding/mesh_importer.py": 690
       }
     },
     {
@@ -55242,7 +54293,7 @@
       "message": "OBJ round-trip changed the PAC file size; protected vertex-byte preservation could not be proven.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 628
+        "cdmw/modding/mesh_importer.py": 636
       }
     },
     {
@@ -55250,7 +54301,7 @@
       "message": "OBJ round-trip could not prove protected PAC vertex-byte preservation for submesh {submesh_index} vertex {vertex_index}: source record is outside the file.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 670
+        "cdmw/modding/mesh_importer.py": 678
       }
     },
     {
@@ -55258,7 +54309,7 @@
       "message": "OBJ round-trip could not prove protected PAC vertex-byte preservation for submesh {submesh_index}: source offsets or stride are incomplete.",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 654
+        "cdmw/modding/mesh_importer.py": 662
       }
     },
     {
@@ -55555,7 +54606,7 @@
       "message": "Original PAC LOD preservation requires the original draw-section layout.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1067
+        "cdmw/modding/mesh_pac_builder.py": 1141
       }
     },
     {
@@ -55563,7 +54614,7 @@
       "message": "Original PAC could not be parsed into usable geometry",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1393
+        "cdmw/modding/mesh_pac_builder.py": 1551
       }
     },
     {
@@ -55571,7 +54622,7 @@
       "message": "Original PAC data required for rebuild",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1389,
+        "cdmw/modding/mesh_pac_builder.py": 1547,
         "cdmw/modding/mesh_pac_legacy_builder.py": 24
       }
     },
@@ -55852,7 +54903,7 @@
       "message": "PAC LOD index is invalid.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 2506
+        "cdmw/modding/mesh_parser.py": 2575
       }
     },
     {
@@ -55860,7 +54911,7 @@
       "message": "PAC LOD {lod} has no geometry section to preserve.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1003
+        "cdmw/modding/mesh_pac_builder.py": 1008
       }
     },
     {
@@ -55868,7 +54919,7 @@
       "message": "PAC UV for submesh {submesh_index} vertex {vertex_index} must fit finite half-float coordinates.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 61
+        "cdmw/modding/mesh_pac_builder.py": 62
       }
     },
     {
@@ -55884,7 +54935,7 @@
       "message": "PAC bounds expansion cannot locate the shared LOD descriptors.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 604
+        "cdmw/modding/mesh_pac_builder.py": 605
       }
     },
     {
@@ -55892,7 +54943,7 @@
       "message": "PAC bounds expansion cannot preserve LOD{lod} position precision.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 636
+        "cdmw/modding/mesh_pac_builder.py": 639
       }
     },
     {
@@ -55900,7 +54951,7 @@
       "message": "PAC bounds expansion cannot prove LOD{lod} vertex ownership.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 618
+        "cdmw/modding/mesh_pac_builder.py": 621
       }
     },
     {
@@ -55908,7 +54959,7 @@
       "message": "PAC bounds expansion cannot prove all LOD{lod} vertex records.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 643
+        "cdmw/modding/mesh_pac_builder.py": 646
       }
     },
     {
@@ -55916,7 +54967,7 @@
       "message": "PAC bounds expansion changes a shared lower-LOD vertex inconsistently.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 640
+        "cdmw/modding/mesh_pac_builder.py": 643
       }
     },
     {
@@ -55924,7 +54975,7 @@
       "message": "PAC bounds expansion overlaps another edited LOD.",
       "recovery": "conflict",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 646
+        "cdmw/modding/mesh_pac_builder.py": 649
       }
     },
     {
@@ -55932,7 +54983,7 @@
       "message": "PAC cloned draw section {clone_ordinal} has an invalid descriptor source.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 817
+        "cdmw/modding/mesh_pac_builder.py": 849
       }
     },
     {
@@ -55940,7 +54991,7 @@
       "message": "PAC cloned draw section {clone_ordinal} references missing descriptor {source_index}.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 819
+        "cdmw/modding/mesh_pac_builder.py": 851
       }
     },
     {
@@ -55948,7 +54999,7 @@
       "message": "PAC cloned submesh {sm_idx} references invalid source target {source_target_index}.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1120
+        "cdmw/modding/mesh_pac_builder.py": 1222
       }
     },
     {
@@ -55956,7 +55007,7 @@
       "message": "PAC dense replacement output plan does not match the working mesh: {len(working_mesh.submeshes)} submesh(es), expected {expected_submesh_count}.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1092
+        "cdmw/modding/mesh_pac_builder.py": 1175
       }
     },
     {
@@ -55964,15 +55015,7 @@
       "message": "PAC descriptor count does not match the parsed original submesh set.",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1062
-      }
-    },
-    {
-      "area": "mesh",
-      "message": "PAC descriptor count does not match the planned submesh set.",
-      "recovery": "internal",
-      "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1104
+        "cdmw/modding/mesh_pac_builder.py": 1133
       }
     },
     {
@@ -55981,6 +55024,14 @@
       "recovery": "internal",
       "sources": {
         "native/cdmw_preview_core/src/owners/mesh_rebuild_pac.cpp": 343
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "PAC descriptor set does not match the parsed original parts, so this file cannot be rebuilt safely.",
+      "recovery": "unsupported",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 990
       }
     },
     {
@@ -55996,7 +55047,7 @@
       "message": "PAC descriptor {sm_idx} points outside section 0.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1184
+        "cdmw/modding/mesh_pac_builder.py": 1300
       }
     },
     {
@@ -56004,7 +55055,7 @@
       "message": "PAC descriptor {source_index} cannot be cloned from section 0.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 824
+        "cdmw/modding/mesh_pac_builder.py": 856
       }
     },
     {
@@ -56012,7 +55063,7 @@
       "message": "PAC descriptor {source_index} cannot be copied from section 0.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 875
+        "cdmw/modding/mesh_pac_builder.py": 907
       }
     },
     {
@@ -56028,7 +55079,7 @@
       "message": "PAC face in submesh {sm_idx} references an out-of-range vertex.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1305
+        "cdmw/modding/mesh_pac_builder.py": 1449
       }
     },
     {
@@ -56060,7 +55111,7 @@
       "message": "PAC face record {fi} for submesh {sm_idx} points outside the file.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 758
+        "cdmw/modding/mesh_pac_builder.py": 781
       }
     },
     {
@@ -56076,7 +55127,7 @@
       "message": "PAC face {fi} in submesh {sm_idx} references an out-of-range vertex.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 755
+        "cdmw/modding/mesh_pac_builder.py": 778
       }
     },
     {
@@ -56212,7 +55263,7 @@
       "message": "PAC import contains duplicate submesh name '{sm.name}'. Keep unique object names when exporting OBJ from Blender.",
       "recovery": "conflict",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 117
+        "cdmw/modding/mesh_pac_builder.py": 118
       }
     },
     {
@@ -56220,7 +55271,7 @@
       "message": "PAC import contains extra unnamed submeshes that could not be matched to the original mesh.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 201
+        "cdmw/modding/mesh_pac_builder.py": 202
       }
     },
     {
@@ -56228,7 +55279,7 @@
       "message": "PAC import contains more renamed submeshes than the original mesh can match.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 135
+        "cdmw/modding/mesh_pac_builder.py": 136
       }
     },
     {
@@ -56236,7 +55287,7 @@
       "message": "PAC import edited a shared index buffer inconsistently across submeshes.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 764
+        "cdmw/modding/mesh_pac_builder.py": 787
       }
     },
     {
@@ -56244,7 +55295,7 @@
       "message": "PAC import edited a shared vertex buffer inconsistently across submeshes. Apply the same change to every linked PAC submesh before reimport.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 743
+        "cdmw/modding/mesh_pac_builder.py": 765
       }
     },
     {
@@ -56252,7 +55303,7 @@
       "message": "PAC import only contained a partial mesh without recognizable original submesh names.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 211
+        "cdmw/modding/mesh_pac_builder.py": 212
       }
     },
     {
@@ -56276,7 +55327,7 @@
       "message": "PAC output draw section {output_index} has an invalid descriptor source.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 868
+        "cdmw/modding/mesh_pac_builder.py": 900
       }
     },
     {
@@ -56284,7 +55335,7 @@
       "message": "PAC output draw section {output_index} references missing descriptor {source_index}.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 870
+        "cdmw/modding/mesh_pac_builder.py": 902
       }
     },
     {
@@ -56292,7 +55343,31 @@
       "message": "PAC parse failed while inspecting layout: {exc}",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 2959
+        "cdmw/modding/mesh_parser.py": 3032
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "PAC part name {text[:40]}... is {len(encoded)} characters long; the limit is {PAC_NAME_MAX_LENGTH}. Rename it before export.",
+      "recovery": "limits",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 827
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "PAC part name {text} contains characters other than plain ASCII; rename it before export.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 821
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "PAC part name {text} contains control characters; rename it before export.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 825
       }
     },
     {
@@ -56300,7 +55375,7 @@
       "message": "PAC part {index} LOD {lod} records exceed their geometry section.",
       "recovery": "limits",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1020
+        "cdmw/modding/mesh_pac_builder.py": 1025
       }
     },
     {
@@ -56308,7 +55383,7 @@
       "message": "PAC part {index} LOD {lod} uses shared or invalid vertex indices; original LOD preservation is unsupported.",
       "recovery": "unsupported",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1023
+        "cdmw/modding/mesh_pac_builder.py": 1028
       }
     },
     {
@@ -56316,7 +55391,7 @@
       "message": "PAC part {index} no longer matches its original descriptor and geometry.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 998
+        "cdmw/modding/mesh_pac_builder.py": 1049
       }
     },
     {
@@ -56324,7 +55399,7 @@
       "message": "PAC part {sm_idx} cannot preserve unverified original skin records.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1164
+        "cdmw/modding/mesh_pac_builder.py": 1266
       }
     },
     {
@@ -56348,7 +55423,7 @@
       "message": "PAC runtime ABI preservation cannot clone or rename draw descriptors.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1072
+        "cdmw/modding/mesh_pac_builder.py": 1146
       }
     },
     {
@@ -56380,7 +55455,7 @@
       "message": "PAC section table is missing section 0.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1048,
+        "cdmw/modding/mesh_pac_builder.py": 1115,
         "cdmw/modding/mesh_pac_topology_builder.py": 672
       }
     },
@@ -56389,7 +55464,7 @@
       "message": "PAC source-owned output descriptor plan does not match the working mesh: {len(output_descriptor_sources)} descriptor source(s), {len(working_mesh.submeshes)} submesh(es).",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1076
+        "cdmw/modding/mesh_pac_builder.py": 1155
       }
     },
     {
@@ -56405,7 +55480,7 @@
       "message": "PAC submesh {sm_idx} changed face count ({len(orig_sm.faces)} -> {len(new_sm.faces)}). Keep the same topology when importing OBJ for PAC meshes.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 669
+        "cdmw/modding/mesh_pac_builder.py": 691
       }
     },
     {
@@ -56413,7 +55488,15 @@
       "message": "PAC submesh {sm_idx} changed vertex count ({len(orig_sm.vertices)} -> {len(new_sm.vertices)}). Keep the same topology when importing OBJ for PAC meshes.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 663
+        "cdmw/modding/mesh_pac_builder.py": 685
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "PAC submesh {sm_idx} has stored triangles the parser skipped and no record of where each face is stored, so its faces cannot be rewritten in place.",
+      "recovery": "format",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 666
       }
     },
     {
@@ -56421,7 +55504,7 @@
       "message": "PAC submesh {sm_idx} is missing source vertex metadata and cannot be rebuilt safely.",
       "recovery": "unsupported",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 675
+        "cdmw/modding/mesh_pac_builder.py": 697
       }
     },
     {
@@ -56429,7 +55512,7 @@
       "message": "PAC submesh {sm_idx} is missing source vertex metadata for a full rebuild.",
       "recovery": "missing",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1142
+        "cdmw/modding/mesh_pac_builder.py": 1244
       }
     },
     {
@@ -56501,7 +55584,7 @@
       "message": "PAC vertex record for submesh {sm_idx} points outside the file.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 1149
+        "cdmw/modding/mesh_pac_builder.py": 1251
       }
     },
     {
@@ -56509,7 +55592,7 @@
       "message": "PAC vertex record {vi} for submesh {sm_idx} points outside the file.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_pac_builder.py": 699
+        "cdmw/modding/mesh_pac_builder.py": 721
       }
     },
     {
@@ -56637,7 +55720,7 @@
       "message": "PAM parse failed while inspecting layout: {exc}",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 2885
+        "cdmw/modding/mesh_parser.py": 2958
       }
     },
     {
@@ -56693,7 +55776,7 @@
       "message": "PAMLOD %s has no consistent level block table; scanning for its layout",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 1134
+        "cdmw/modding/mesh_parser.py": 1139
       }
     },
     {
@@ -56821,7 +55904,7 @@
       "message": "PAMLOD geometry blocks are still LZ4-compressed; read the archive entry decoded.",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 1197
+        "cdmw/modding/mesh_parser.py": 1202
       }
     },
     {
@@ -56861,7 +55944,7 @@
       "message": "PAMLOD parse failed while inspecting layout: {exc}",
       "recovery": "format",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 2920
+        "cdmw/modding/mesh_parser.py": 2993
       }
     },
     {
@@ -56877,7 +55960,7 @@
       "message": "PAMLOD {filename or '(unnamed)'}: level {lod_i} part {entry_index} indexes vertex {highest} of {e['nv']}.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 1221
+        "cdmw/modding/mesh_parser.py": 1226
       }
     },
     {
@@ -56885,7 +55968,7 @@
       "message": "PAMLOD {filename or '(unnamed)'}: the part descriptors do not account for the stated level blocks with {PAMLOD_VERTEX_STRIDE}-byte vertices.",
       "recovery": "locked",
       "sources": {
-        "cdmw/modding/mesh_parser.py": 1211
+        "cdmw/modding/mesh_parser.py": 1216
       }
     },
     {
@@ -59235,6 +58318,14 @@
     },
     {
       "area": "mesh",
+      "message": "Replaced parts use the full replacement mesh at every LOD distance; CDMW does not build reduced LODs. Parts left unchanged keep their original LODs.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/modding/static_mesh_build.py": 96
+      }
+    },
+    {
+      "area": "mesh",
       "message": "Replacement OBJ has no parsed submeshes.",
       "recovery": "format",
       "sources": {
@@ -60718,7 +59809,7 @@
       "message": "Select faces from one part before splitting.",
       "recovery": "input",
       "sources": {
-        "cdmw/modding/mesh_deformer.py": 860
+        "cdmw/modding/mesh_deformer.py": 861
       }
     },
     {
@@ -61785,7 +60876,7 @@
       "message": "Subdivision interchange vertex ordering changed.",
       "recovery": "internal",
       "sources": {
-        "cdmw/modding/mesh_deformer.py": 332
+        "cdmw/modding/mesh_deformer.py": 333
       }
     },
     {
@@ -62957,6 +62048,14 @@
     },
     {
       "area": "mesh",
+      "message": "The rebuilt PAC would read back from one of its lower LODs instead of LOD0, so it was not written.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 1513
+      }
+    },
+    {
+      "area": "mesh",
       "message": "The reference body has no surface to fit against.",
       "recovery": "internal",
       "sources": {
@@ -63418,6 +62517,30 @@
       "recovery": "format",
       "sources": {
         "cdmw/modding/pac_cloth_preview.py": 212
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "This PAC declares {lod_count} LODs; CDMW can only adjust PAC bounds with at most 4.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 608
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "This PAC declares {n_lods} LODs; CDMW can rebuild PAC files with at most 4.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 1123
+      }
+    },
+    {
+      "area": "mesh",
+      "message": "This PAC has a draw section CDMW cannot read, and rebuilding the file would lose it. ({exc})",
+      "recovery": "input",
+      "sources": {
+        "cdmw/modding/mesh_pac_builder.py": 1204
       }
     },
     {
@@ -63885,7 +63008,7 @@
       "message": "Topology provenance is only rebuildable into PAC; this mesh is {fmt or 'unknown'}.",
       "recovery": "integrity",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 593
+        "cdmw/modding/mesh_importer.py": 601
       }
     },
     {
@@ -64569,7 +63692,7 @@
       "message": "Unsupported mesh format for rebuild: {fmt}",
       "recovery": "unsupported",
       "sources": {
-        "cdmw/modding/mesh_importer.py": 524
+        "cdmw/modding/mesh_importer.py": 532
       }
     },
     {
@@ -64762,7 +63885,7 @@
       "message": "Unsupported static replacement mesh format: {original_mesh.format or 'unknown'}",
       "recovery": "unsupported",
       "sources": {
-        "cdmw/modding/static_mesh_build.py": 143
+        "cdmw/modding/static_mesh_build.py": 148
       }
     },
     {
@@ -89438,6 +88561,14 @@
     },
     {
       "area": "other",
+      "message": "error",
+      "recovery": "internal",
+      "sources": {
+        "tools/patch_day_check.py": 223
+      }
+    },
+    {
+      "area": "other",
       "message": "event at {event.offset} is {event.kind_name}, not ModelAttachmentSocket",
       "recovery": "internal",
       "sources": {
@@ -91204,7 +90335,8 @@
         "cdmw/services/old_install_removal.py": 596,
         "cdmw/services/problem_report_diagnostics.py": 61,
         "tools/audit_crimson_shader_corpus.py": 22,
-        "tools/extract_crimson_shader_corpus.py": 27
+        "tools/extract_crimson_shader_corpus.py": 27,
+        "tools/patch_day_check.py": 146
       }
     },
     {
@@ -104431,7 +103563,7 @@
       "message": "Not a Texture Editor project: {resolved.name}",
       "recovery": "input",
       "sources": {
-        "cdmw/core/texture_editor_project_io.py": 518
+        "cdmw/core/texture_editor_project_io.py": 541
       }
     },
     {
@@ -105187,10 +104319,18 @@
     },
     {
       "area": "textures",
+      "message": "Texture Editor layer {layer.name} has no pixels to save.",
+      "recovery": "internal",
+      "sources": {
+        "cdmw/core/texture_editor_project_io.py": 359
+      }
+    },
+    {
+      "area": "textures",
       "message": "Texture Editor project has an unreadable version: {data.get('version')}",
       "recovery": "internal",
       "sources": {
-        "cdmw/core/texture_editor_project_io.py": 522
+        "cdmw/core/texture_editor_project_io.py": 545
       }
     },
     {
@@ -105198,7 +104338,7 @@
       "message": "Texture Editor project is missing required asset files: {sample}",
       "recovery": "missing",
       "sources": {
-        "cdmw/core/texture_editor_project_io.py": 580
+        "cdmw/core/texture_editor_project_io.py": 603
       }
     },
     {
@@ -105206,7 +104346,7 @@
       "message": "Texture Editor project save failed and rollback was incomplete. Recovery data was retained at: {recovery_paths or 'no recoverable backup path'}",
       "recovery": "recovery",
       "sources": {
-        "cdmw/core/texture_editor_project_io.py": 446
+        "cdmw/core/texture_editor_project_io.py": 469
       }
     },
     {
@@ -107501,7 +106641,7 @@
       "message": "{resolved.name} was saved by a newer version of the Texture Editor (project version {project_version}; this build reads up to {_PROJECT_VERSION}).",
       "recovery": "internal",
       "sources": {
-        "cdmw/core/texture_editor_project_io.py": 524
+        "cdmw/core/texture_editor_project_io.py": 547
       }
     },
     {
@@ -108074,12 +107214,7 @@
       "cdmw/services/independent_item_native_resources.py",
       "cdmw/services/independent_item_package.py",
       "cdmw/services/independent_item_physics.py",
-      "cdmw/services/virtual_loader_state.py",
-      "native/cdmw_virtual_loader/compose_launch.cpp",
-      "native/cdmw_virtual_loader/protocol.cpp",
-      "native/cdmw_virtual_loader/resource_serving.cpp",
-      "native/cdmw_virtual_loader/runtime.cpp",
-      "native/cdmw_virtual_loader/session.cpp"
+      "cdmw/services/virtual_loader_state.py"
     ],
     "items": [
       "cdmw/domain/new_item/authoring_rules.py",
@@ -108569,6 +107704,7 @@
       "tools/pac_shader_consumer_study.py",
       "tools/pac_vertex_channel_sampling.py",
       "tools/pac_vertex_channel_study.py",
+      "tools/patch_day_check.py",
       "tools/report_crimson_normal_y_policy.py",
       "tools/report_crimson_shader_long_run_status.py",
       "tools/report_format_decode_progress.py",
