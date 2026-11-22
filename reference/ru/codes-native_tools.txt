@@ -153,41 +153,6 @@
 
 **Источник**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- Входные данные превышают ограничение размера, количества, индексов или ресурсов. Уменьшите выборку либо экспортируйте поддерживаемыми частями. Ограничение формата может требовать другого способа работы; не убирайте защиту и не принуждайте к усечённому результату.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Источник**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- Компонент остановился или передал ошибку, точная причина которой приведена в подробностях. Запишите действие, полный текст, версию приложения или вспомогательной программы и воспроизводимые входные данные. Откройте последний принятый результат; сообщайте о повторных сбоях вместо принудительного продолжения.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Источник**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- Обязательное значение, выбор или связь не соответствует правилам инструмента. Исправьте указанное поле, диапазон, предмет или зависимость и заново создайте план либо отчёт проверки. Используйте идентификаторы соответствующих исходных данных, не подбирайте их наугад.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Источник**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- Компонент остановился или передал ошибку, точная причина которой приведена в подробностях. Запишите действие, полный текст, версию приложения или вспомогательной программы и воспроизводимые входные данные. Откройте последний принятый результат; сообщайте о повторных сбоях вместо принудительного продолжения.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Источник**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- Исполнительный модуль не поддерживает операцию или входные данные. Используйте поддерживаемый путь.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Источник**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - Входные данные превышают ограничение размера, количества, индексов или ресурсов. Уменьшите выборку либо экспортируйте поддерживаемыми частями. Ограничение формата может требовать другого способа работы; не убирайте защиту и не принуждайте к усечённому результату.

@@ -86,6 +86,10 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 
 - `Source folder does not exist.`
 
+[`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
+
+- `The template {self.template.string_key} has no display {what} in the game's text tables (entry {key} is missing in every language). The game ships it without text, so it cannot be used as a template; choose another one.`
+
 [`cdmw/services/new_item_recipes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_recipes.py)
 
 - `A recipe tool or knowledge requirement is missing from the active tables.`
@@ -168,14 +172,6 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 
 - `Skipping missing mod archive folders: {detail}`
 - `The icon source {source} does not exist.`
-
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `Missing PAZ file: {detail}`
-
-[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
-
-- `the member's data is missing`
 
 [`tools/new_item_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/new_item_corpus.py)
 
@@ -366,32 +362,6 @@ Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez u
 
 - `Unsupported authoring index: {kind}`
 
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `Unsupported archive compression type {detail} for {detail}`
-- `Unsupported archive encryption type for {detail}`
-
-[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
-
-- `Unsupported bone offset table: {detail}.`
-
-[`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
-
-- `nested Texture elements are unsupported`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `Unsupported icon registry in {detail}: {detail}`
-- `Unsupported table directory layout.`
-
-[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
-
-- `unsupported part-prefab table layout; {detail}`
-
-[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
-
-- `That compression method is not supported`
-
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
 
 - `Unsupported New Item image colour format`
@@ -482,66 +452,6 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 [`cdmw/ui/new_item/workflow_header.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/workflow_header.py)
 
 - `WorkflowHeader requires at least one step`
-
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `is truncated.`
-- `short read from {detail}`
-
-[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
-
-- `a malformed attribute`
-- `not UTF-8`
-
-[`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
-
-- `the change set has trailing bytes`
-- `the change set is truncated`
-
-[`native/cdmw_item_composer/src/lz4_block.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/lz4_block.cpp)
-
-- `a match offset is truncated`
-
-[`native/cdmw_item_composer/src/overlay_archive.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_archive.cpp)
-
-- `overlay paths must be UTF-8`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `Incomplete table row directory.`
-
-[`native/cdmw_item_composer/src/pabgh_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pabgh_table.cpp)
-
-- `PABGH row table count {detail} does not fit the payload.`
-
-[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
-
-- `'ascii' codec can't decode a PAPGT name`
-- `Compact PAPGT directory table is truncated`
-- `a PAPGT header holds the directory count in one byte`
-- `a PAPGT header is twelve bytes`
-
-[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
-
-- `buffer is too short to hold the header`
-- `is not UTF-8`
-- `the reserved header is eight bytes`
-
-[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
-
-- `every texture header must be header_size bytes`
-
-[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
-
-- `Corrupt extra field`
-- `Corrupt unicode path extra field (0x7075)`
-- `Corrupt unicode path extra field (0x7075): invalid utf-8 bytes`
-- `Truncated central directory`
-- `Truncated file header`
-
-[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
-
-- `truncated request`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
 
@@ -691,11 +601,17 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Translucency thickness and extinction must be between 0 and 1.`
 - `Transparency masks must name unique selected parts.`
 
+[`cdmw/mcp/new_item_advanced.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_advanced.py)
+
+- `That cell cannot be edited.`
+- `Tick override first; this row cannot be edited now.`
+
 [`cdmw/mcp/new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py)
 
 - `Select an effect layer.`
 - `That bonus is not selected at this level.`
 - `There is no such selected perk.`
+- `{parameter['key']} cannot be edited on this emitter.`
 
 [`cdmw/mcp/new_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_fields.py)
 
@@ -704,6 +620,7 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 [`cdmw/mcp/new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py)
 
+- `The draft cannot be saved: {exc}`
 - `Wait for the selected template to finish loading.`
 
 [`cdmw/mcp/new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py)
@@ -1001,70 +918,6 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Cannot read archive index {pamt}; New Item needs a complete source catalogue: {error}`
 - `Independent packages cannot include a mod base.`
 
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `Invalid PAZ index {detail} for {detail}`
-
-[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
-
-- `expected one BoneOffsetByPrefab section, found`
-- `mismatched end tag`
-
-[`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
-
-- `not a change set`
-- `the change set has an invalid {detail} mark`
-- `the change set names an invalid path`
-
-[`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
-
-- `Texture elements must be self-closing`
-- `invalid flat icon registry XML: mismatched tag`
-- `invalid flat icon registry XML: the file ends inside a tag`
-- `invalid flat icon registry XML: unclosed element`
-- `invalid flat icon registry XML: unterminated attribute value`
-
-[`native/cdmw_item_composer/src/inflate.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/inflate.cpp)
-
-- `invalid deflate stream: {detail}`
-
-[`native/cdmw_item_composer/src/itemgroupinfo.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/itemgroupinfo.cpp)
-
-- `: expected the NUL and 08 80 tag after the name`
-
-[`native/cdmw_item_composer/src/lz4_block.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/lz4_block.cpp)
-
-- `LZ4 block is invalid: {detail}`
-
-[`native/cdmw_item_composer/src/overlay_archive.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_archive.cpp)
-
-- `'I' format requires 0 <= number <= 4294967295`
-- `ushort format requires 0 <= number <= 65535`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `'I' format requires 0 <= number <= 4294967295`
-- `Both table files are required to compose {detail}.`
-
-[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
-
-- `Compact PAPGT string table or trailer has invalid bounds`
-
-[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
-
-- `the per-record tag prefix is not a supported part-prefab layout`
-
-[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
-
-- `ushort format requires 0 <= number <= 65535`
-
-[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
-
-- `cannot read {detail}`
-- `not a compose request`
-- `not a merge request`
-- `not an overlay request`
-
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
 
 - `Headless New Item UI requires --new-item-ui-report`
@@ -1206,24 +1059,6 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 - `The template exceeds the bounded preview component limit.`
 - `The template exceeds the bounded preview dependency limit.`
 
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `Exceeded the maximum number of bytes that can be encrypted with ChaCha20 for this nonce.`
-- `archive entry is too large to compose`
-- `is too small to be a valid .pamt file.`
-
-[`native/cdmw_item_composer/src/lz4_block.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/lz4_block.cpp)
-
-- `LZ4 input exceeds the block size limit`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `tuple index out of range`
-
-[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
-
-- `PAPGT is too small to hold a header`
-
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
 
 - `New Item document changed beyond its limit`
@@ -1304,18 +1139,6 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 [`cdmw/workers/new_item_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/new_item_workers.py)
 
 - `The archive list is empty and no package root was given.`
-
-[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
-
-- `an empty section without a closing tag`
-
-[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
-
-- `PATHC declares more empty headers than an entry can address`
-
-[`native/cdmw_item_composer/src/storeinfo.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/storeinfo.cpp)
-
-- `stock condition data must be empty (legacy) or eight bytes (current)`
 
 <a id="errors-items-conflict"></a>
 
@@ -1407,19 +1230,6 @@ La destination existe déjà ou entre en conflit avec un autre paquet ou une aut
 
 - `Invalid inventory value or duplicate entry.`
 
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `PAMT has duplicate or invalid PAZ identifiers`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `Duplicate primary keys in an overlay table.`
-- `Overlay conflict in {detail}; overlapping file edits cannot be separated safely.`
-
-[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
-
-- `Compact PAPGT has an invalid or duplicate directory name`
-
 <a id="errors-items-stale"></a>
 
 ### État modifié ou périmé
@@ -1501,14 +1311,6 @@ Les octets, l'empreinte, la signature ou l'identité de la source ne corresponde
 [`cdmw/services/new_item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_definition.py)
 
 - `Equipment compatibility hash has no source definition.`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `repeated texture checksums`
-
-[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
-
-- `PAPGT checksum does not match its body`
 
 <a id="errors-items-gpu"></a>
 
@@ -1617,10 +1419,6 @@ L'écriture, la validation ou la publication de la sortie a échoué. Vérifiez 
 [`cdmw/services/new_item_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_table_edits.py)
 
 - `Game table edits are written to DMM mod folders only. Clear them on the Game tables tab to write an item package.`
-
-[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
-
-- `cannot write {detail}`
 
 <a id="errors-items-internal"></a>
 
@@ -1749,15 +1547,36 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `Parts sharing one material need the same transparency mask. Import them separately to paint each part.`
 
+[`cdmw/mcp/new_item_advanced.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_advanced.py)
+
+- `Choose a template first; its mesh and rig are exported.`
+- `Give steps to apply.`
+- `That cell has no box to tick.`
+- `That row has no box to tick.`
+- `The table has {table.rowCount()} rows.`
+- `There is no cell at row {row}, column {column}.`
+- `There is no folder {folder}.`
+- `There is no tree row {list(path)}.`
+- `There is no {what} {key} here.`
+- `This editor has no tree.`
+- `Unknown step kind {kind}.`
+- `Wait for the current operation to finish, then try again.`
+
 [`cdmw/mcp/new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py)
 
 - `Choose an effect first. The Layers editor supports at most 16 layers.`
+- `Choose an effect first; it has no emitters to edit.`
 - `Enter a valid colour, for example #ff8844.`
 - `Find the effect in the library first with the search action.`
+- `The Emitters editor is not ready; pick an effect first.`
 - `The Layers editor is not ready.`
 - `The staged effect could not be applied.`
+- `There is no saved effect named {a['saved_name']}.`
 - `There is no such effect layer.`
+- `There is no such emitter.`
 - `There is no such equipment preset.`
+- `This emitter has no property {parameter['key']}.`
+- `{parameter['key']} takes {len(spins)} values.`
 
 [`cdmw/mcp/new_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_fields.py)
 
@@ -1793,6 +1612,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/mcp/new_item_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_output.py)
 
 - `Choose an output folder first.`
+- `The item would be added to {root}, not to {folder}.`
 - `There is no folder {folder}.`
 
 [`cdmw/mcp/new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py)
@@ -1954,6 +1774,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/services/new_item_planning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_planning.py)
 
+- `For DMM: {detail}`
 - `No icon registry ({ICON_REGISTRY_PATH}) in the archives; the generated icon will not draw until it is registered there.`
 - `No texture registry (meta/0.pathc) was found beside the archives; the new textures will not draw when installed directly until it is rebuilt.`
 - `The item has {len(own)} enhancement row(s) of its own; cloned rows are unproven in game.`
@@ -1976,8 +1797,6 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `the spec needs a stem and none is allocated`
 - `the spec's {name} is not allocated`
 - `the template has no enchant level to copy for {what}`
-- `the {language} table has no entry {template.desc_key} for the template's description`
-- `the {language} table has no entry {template.name_key} for the template's name`
 - `{len(unshipped)} of the chosen perks are carried by no shipped item ({', '.join(labels[:4])}{', ...' if len(labels) > 4 else ''}); whether an equipment row may hold them is unproven in game.`
 - `{part.prefab_path} names no mesh to re-path to the imported model`
 - `{path} is added twice`
@@ -2004,6 +1823,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `Ambiguous private texture source binding.`
 - `Texture {source} retains its source binding: {exc}`
+- `The game's own material file names a texture it does not ship; the reference is left as it is: {source}`
 
 [`cdmw/services/new_item_rust_protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_rust_protocol.py)
 
@@ -2298,123 +2118,6 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `No image in {source} matched the new item closely enough; pick a file instead.`
 - `No package tables (0.pamt) were found under {root}.`
-
-[`native/cdmw_item_composer/src/archive_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/archive_reader.cpp)
-
-- `Archive patching does not support compression type {detail} yet.`
-- `ChaCha20 decryption validation failed for {detail}`
-- `ChaCha20 keys for non-ASCII file names follow Python's Unicode case folding`
-- `Compact VFS offset is outside the name block`
-- `Compact VFS path is too deep`
-- `DDS entries are not composed`
-- `a path outside the indexed set was looked up: {detail}`
-- `could not open {detail}`
-- `encrypted DDS entries are not composed`
-- `partial PAR containers are not composed`
-- `the mount list names a directory twice`
-
-[`native/cdmw_item_composer/src/bone_offset_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/bone_offset_table.cpp)
-
-- `a prefab entry without PrefabName`
-- `a repeated attribute`
-- `a tag without a name`
-- `an attribute without a value`
-- `an end tag that does not close`
-- `an end tag without an element`
-- `an unclosed element`
-- `an unquoted attribute value`
-- `an unterminated attribute value`
-- `an unterminated comment`
-- `declarations and processing instructions`
-- `larger than 4 MiB`
-- `the file ends inside a tag`
-
-[`native/cdmw_item_composer/src/change_set.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/change_set.cpp)
-
-- `the change set names {detail} twice`
-
-[`native/cdmw_item_composer/src/composer_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/composer_internal.hpp)
-
-- `Overlay conflict in {detail}; both installs change the same record.`
-
-[`native/cdmw_item_composer/src/composition.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/composition.cpp)
-
-- `no free archive directory name is left under the package root`
-- `the game has no mount list`
-
-[`native/cdmw_item_composer/src/icon_registry.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/icon_registry.cpp)
-
-- `icon registry: {detail}`
-
-[`native/cdmw_item_composer/src/itemgroupinfo.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/itemgroupinfo.cpp)
-
-- `: the digit string runs past the row`
-- `: the repeated key reads`
-- `item group {detail}: the name runs past the row`
-- `members run past the row`
-- `row is too short for a key and a name length`
-- `sub-groups run past the row`
-
-[`native/cdmw_item_composer/src/overlay_archive.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_archive.cpp)
-
-- `'{detail}' is longer than a name record can hold (255 bytes)`
-- `'{detail}' names no file`
-- `an overlay file needs a path`
-- `an overlay needs at least one file`
-
-[`native/cdmw_item_composer/src/overlay_merge.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/overlay_merge.cpp)
-
-- `Ambiguous added shop entries in {detail} for item {detail}.`
-- `Table layout changed in {detail}.`
-- `int too big to convert`
-
-[`native/cdmw_item_composer/src/pabgh_table.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pabgh_table.cpp)
-
-- `PABGH table is too short to contain a row count.`
-
-[`native/cdmw_item_composer/src/papgt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/papgt.cpp)
-
-- `'ascii' codec can't encode a PAPGT name`
-- `PAPGT directory count {detail} leaves no string table size`
-- `PAPGT does not end where the string table for {detail} directories says it should`
-- `PAPGT name is not terminated`
-- `PAPGT name offset is past the string table`
-- `the game checks its archive mount list since the October 2026 update and will not start with a private archive group added`
-
-[`native/cdmw_item_composer/src/pappt.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pappt.cpp)
-
-- `, which does not fit the table`
-- `flag runs past the table`
-- `flags run past the table`
-- `has length`
-- `head record count runs past the table`
-- `is`
-- `is not NUL-terminated`
-- `original layout:`
-- `part`
-- `part count does not fit a byte`
-- `runs past the table`
-- `tag prefix does not match`
-- `the walk ends before the end of the table`
-
-[`native/cdmw_item_composer/src/pathc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/pathc.cpp)
-
-- `PATHC counts describe {detail} bytes but the buffer holds {detail}`
-- `buffer is too short for a PATHC head`
-- `collision rows are 24 bytes`
-
-[`native/cdmw_item_composer/src/zip_reader.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/zip_reader.cpp)
-
-- `Bad zip file: {detail}`
-- `ZIP64 archives are not read`
-- `ZIP64 members are not read`
-- `a member whose stream runs past its directory size or ends unfinished`
-- `bzip2, LZMA and Zstandard members are not read`
-- `cp437 file names outside ASCII are not read`
-
-[`native/cdmw_item_composer/tools/compose_cli.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/tools/compose_cli.cpp)
-
-- `trailing request bytes`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/new_item_ui/mod.rs)
 

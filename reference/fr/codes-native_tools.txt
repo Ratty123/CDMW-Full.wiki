@@ -153,41 +153,6 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 **Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. Réduisez la sélection concernée ou exportez en parties prises en charge. Une limite du format peut imposer un autre flux de travail ; ne retirez pas la protection et ne forcez pas un résultat tronqué.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez une voie compatible.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. Réduisez la sélection concernée ou exportez en parties prises en charge. Une limite du format peut imposer un autre flux de travail ; ne retirez pas la protection et ne forcez pas un résultat tronqué.

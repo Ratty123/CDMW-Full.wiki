@@ -153,41 +153,6 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 
 **Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- The input exceeds a size, count, index or resource limit. Reduce the affected selection or export in supported parts. A format limit may require a different workflow; do not remove the guard or force a truncated result.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- The component stopped or forwarded an error whose exact cause is in the accompanying detail. Record the action, full message, application/helper version and reproducible input. Reopen the last accepted work; report repeated failures instead of forcing the operation.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- A required value, selection or relationship does not satisfy the tool's rules. Correct the named field, range, item or dependency and rebuild the plan or validation report. Keep identifiers from the matching source data instead of guessing replacements.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- The component stopped or forwarded an error whose exact cause is in the accompanying detail. Record the action, full message, application/helper version and reproducible input. Reopen the last accepted work; report repeated failures instead of forcing the operation.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- The backend does not support the requested operation or input. Use a supported route.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Source**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - The input exceeds a size, count, index or resource limit. Reduce the affected selection or export in supported parts. A format limit may require a different workflow; do not remove the guard or force a truncated result.

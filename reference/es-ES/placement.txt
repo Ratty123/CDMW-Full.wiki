@@ -26,7 +26,7 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/services/mesh_replacement_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_import.py)
 
 - `Missing imported dependency: {uri}`
-- `Missing imported material library: {library}`
+- `Missing imported material library: {written}. Put it next to {path.name}, or name the MTL {same_name.name}.`
 - `Missing imported texture: {reference}`
 - `Missing imported {role} texture: {texture_path}`
 
@@ -553,6 +553,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Material mapping is not an unambiguous target wrapper: {name}`
 - `Selected parts share a material with an untouched part. Select all parts using that material.`
 - `The archive target and its dependency snapshot are required for replacement.`
+- `The game's textures for {wrapper} were not loaded with this model, so the imported textures cannot be fitted to it. Select the model in Browse Archives again, open it in Mesh Editor as a new edit and import again. If that does not help, choose Keep Original Materials.`
+- `{bare[target]} has no textures in the game's material, so it cannot take imported textures. Map {part.name or part.material} to another part, join it with one before exporting, or choose Keep Original Materials.`
 - `{helpers[target]} is a helper material for the inside of the model and cannot take imported textures. Map {part.name or part.material} to a main part, join it with one before exporting, or choose Keep Original Materials.`
 
 [`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
@@ -1032,6 +1034,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 La operación no tiene una entrada, selección, coincidencia o cambio pendiente utilizable. Comprueba filtros y rutas, carga los datos necesarios y selecciona el contenido deseado. Una salida vacía no demuestra que la exportación o instalación haya funcionado.
 
+[`cdmw/mcp/placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py)
+
+- `There are no edited files to export.`
+
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
 - `Imported rig has no matching bind joints.`
@@ -1309,6 +1315,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Load a clip first.`
 - `Load the animation and character used for the import.`
 - `Prepare or finish loading the character with placement_open first.`
+- `Start an animation edit first (placement_animation start).`
 - `Start an animation edit first.`
 - `Start editing the playing clip first.`
 - `The character or draft changed during import.`
@@ -1316,6 +1323,8 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The character, target or animation changed while preparing the clip.`
 - `The clip index is loading. Retry when clips_ready is true.`
 - `The current animation draft was kept.`
+- `The export did not finish in time. {detail}`
+- `The export stopped; see asked for the window's message.`
 - `There is no change to apply.`
 - `This chain has no editable strength.`
 
@@ -1376,20 +1385,21 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Saved import normals do not match the replacement geometry.`
 - `The imported model has no editable triangle geometry.`
 - `This older replacement draft has no saved import normals. Import the model again before using Reset Placement or Fit to Original.`
+- `ignore`
 
 [`cdmw/services/mesh_replacement_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_materials.py)
 
 - `Ambiguous original material dependency: {binding.texture_path}`
-- `Imported material conversion failed: no representable source material textures`
 - `Imported material conversion failed: {detail}`
-- `Imported material {part.material or part.name} has no proven target binding.`
 - `Imported materials have no proven target sidecar wrapper mapping.`
 - `Imported materials produced no output textures or sidecars; original-material fallback is disabled.`
+- `Imported texture {path.name} could not be read ({reason}). Save it as BC7 or as PNG, then import again.`
 - `Material mapping changed the target model-property variants.`
 - `Material mapping has an ambiguous model-property index.`
 - `Replacement material sidecar is not readable text.`
 - `Roughness and Metallic found no replaced equipment material to apply to.`
 - `The imported roughness and metallic maps could not be encoded as a game texture.`
+- `{targets.count(shared)} imported parts are mapped to {name}. With Imported Materials & Textures each game part takes one imported part. Join them before exporting, map them to different parts, or choose Keep Original Materials.`
 
 [`cdmw/services/mesh_replacement_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_output.py)
 

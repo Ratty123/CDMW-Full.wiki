@@ -25,6 +25,7 @@
 
 - [Mesh-Editor](#guide-mesh-editor)
 - [Platzierung & Animationen](#guide-placement-and-animations)
+- [Tempo & Prefabs](#guide-speed-and-prefabs)
 - [Texturen](#guide-textures)
 
 **Werkzeuge**
@@ -64,11 +65,11 @@
 | Bereich | Werkzeuge |
 | --- | --- |
 | Vermögenswerte | [Neuen Gegenstand erstellen](#new_item_studio), [Archiv-Browser](#archive_browser), [Modellbibliothek](#model_library), und [Icon-Ersteller](#icon_creator) |
-| Erstellen | [Mesh-Editor](#mesh_editor), [Platzierung & Animationen](#placement_studio), und [Texturen](#workflow_overview) |
+| Erstellen | [Mesh-Editor](#mesh_editor), [Platzierung & Animationen](#placement_studio), [Tempo & Prefabs](#speed_prefabs), und [Texturen](#workflow_overview) |
 | Werkzeuge | [Mod-Verwaltung](#mod_management), [Format-Explorer](#format_explorer), [Übersetzungen](#translation_studio), [Recherche](#research), und [Textsuche](#text_search) |
 
 - Befolgen Sie beim ersten Ausführen die folgenden Schritte: [Checkliste zum Erststart](#first_run_checklist).
-- Der kompakte Arbeitsbereich ist das Layout beim ersten Start; eine gespeicherte Auswahl von Kompakt oder Klassisch bleibt maßgeblich.
+- Die App startet im kompakten Arbeitsbereich.
 
 **Hilfe > Dokumentation** öffnet das Handbuch im GitHub-Wiki in Ihrer Oberflächensprache.
 
@@ -121,7 +122,7 @@ Wenn Sie nicht sicher sind, was eine Datei ist, klassifizieren oder überprüfen
 
 <a id="first_run_checklist"></a>
 
-1. Unter **Einstellungen > Darstellung**, wählen Sie die gewünschte Sprache, das gemeinsame Design und das Layout Kompakt oder Klassisch aus. Kompakt ist die Standardeinstellung beim ersten Start; eine gespeicherte Auswahl bleibt maßgeblich.
+1. Unter **Einstellungen > Darstellung**, wählen Sie die gewünschte Sprache und das gemeinsame Design aus.
 1. Unter **Einstellungen > Einrichtung**, führen Sie **Arbeitsbereich einrichten** aus, wenn die App die üblichen Arbeitsordner anlegen soll, und prüfen Sie anschließend den Status der mitgelieferten und optionalen Hilfsprogramme.
 1. Unter **Einstellungen > Pfade > Archivspeicherorte**, setzen Sie **Spiel / Paket** auf den Crimson-Desert-Ordner oder den Paketstamm, bevor Sie den Archiv-Browser zum ersten Mal scannen.
 1. Beginnen Sie im **Archiv-Browser** mit einer schreibgeschützten Erkundung: Scannen und filtern Sie, zeigen Sie Vorschauen an, prüfen Sie Asset-Family-Verknüpfungen und extrahieren Sie eine kleine Auswahl, bevor Sie ein Autorenwerkzeug öffnen.
@@ -154,6 +155,7 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](#troubleshooti
 | [Mesh-Editor](#guide-mesh-editor) | Erstellen > Mesh-Editor |
 | [Entwürfe & Mods](#guide-mesh-editor) | Erstellen > **Entwürfe & Mods** |
 | [Platzierung & Animationen](#guide-placement-and-animations) | Erstellen > Platzierung & Animationen |
+| [Tempo & Prefabs](#guide-speed-and-prefabs) | Erstellen > Tempo & Prefabs |
 | [Texturen](#guide-textures) | Erstellen > Texturen |
 | [Mod-Verwaltung](#guide-mod-management) | Werkzeuge > Mod-Verwaltung |
 | [Dateiformate untersuchen](#guide-formats-and-research) | Werkzeuge > Dateiformate untersuchen |
@@ -357,6 +359,7 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Wählen Sie im Gegenstandsfinder Schiffe, um Schiffsausrüstung, Baupläne und Materialien zu durchsuchen. Aktivieren Sie Nur DLC-Gegenstände, um in jeder Kategorie neu hinzugekommene Gegenstände anzuzeigen; vom DLC aktualisierte Gegenstände des Grundspiels sind ausgeschlossen. Die Kategorieanzahlen richten sich nach dem Kontrollkästchen. Der Filter bleibt beim erneuten Öffnen des Finders erhalten. Leeren setzt ihn zurück.
 - Sockelbare Abyss-Ausrüstung finden Sie unter Progression / Reward in Skill oder Stat. Hinweise auf Ausrüstungsplätze ordnen diese Gegenstände nicht den Rüstungskategorien zu.
 - Verwenden Sie **Körper- und Gesichtssuche** zum Durchsuchen von Charaktermodellen und Aussehensvarianten einschließlich Kreaturen und Reittieren, mit Miniaturen und eigener interaktiver Vorschau.
+- Verwenden Sie **NPC-Finder** , um einen NPC nach Name oder ID zu finden und jedes Teil aufzulisten, das seine Aussehensdatei aufführt: Rüstung, Körper, Kopf und Haare, jeweils mit seiner `.pac` -Datei.
 - Referenzierte Modelltexturen untersuchen, unterstützte Meshes als OBJ/FBX mit Abhängigkeiten exportieren oder eines direkt in Mesh-Editor öffnen. Ersetzen/Import-Vorschau, Austauschen, Materialbearbeitung und Übergabe von Texturwerkzeugen sind keine Mesh-Aktionen der Kategorie Archiv-Browser.
 - Verwenden Sie [Platzierung & Animationen](#placement_studio) um unterstützte Ausrüstungsplatzierung, Anbindungspunkte und Animationsersetzungen zu prüfen.
 - Verwenden Sie [Prefab-Inspektor](#prefab_inspector) um zu ändern, woraus ein Prefab besteht, und es als Mod zu speichern.
@@ -432,6 +435,15 @@ Wenn eine DDS-Vorschau Rohbytes anzeigt, öffnen Sie Einzelheiten und geben Sie 
 
 - Wenn die referenzierten Texturen eines Modells nicht verfügbar sind, zeigt die Vorschau dessen Geometrie mit der Warnung Texturen nicht verfügbar.
 - Standardtexturen eines anderen Materials werden nicht übernommen.
+
+**Aktionen > Bearbeitete Ergebnisse...** listet Meshes auf, die während der aktuellen App-Sitzung aus dem Mesh-Editor hinzugefügt wurden, sodass Sie eines für einen weiteren Durchgang öffnen können.
+
+#### In DMM eingebundene Mods (experimentell)
+
+- Wenn DMM 5 Mods über `bin64\dmm\manifest.tsv`, öffnen Archive durchsuchen, Vorschauen, Mesh-Editor, Textur-Editor und Extrahieren die von DMM eingebundenen Dateien anstelle der Spieldateien, während Spieltabellen unverändert bleiben.
+- Vorschauen zeigen ein DMM-Mod-Abzeichen und Details nennt die aktive Mod; CDMW ändert niemals Dateien von DMM.
+
+Klick **DMM-Mods** in der Werkzeugleiste von Archive durchsuchen oder wähle **Aktionen > In DMM eingebundene Mods...** um jede eingebundene Datei (sowohl ersetzte Spieldateien als auch von Mods hinzugefügte Dateien) anzuzeigen, nach Mod oder Typ zu filtern, mit sofortiger Vorschauaktualisierung zwischen DMM und Original zu wechseln, Archive durchsuchen zu filtern oder eingebundene Meshes und DDS-Texturen direkt zu öffnen.
 
 #### Skinned-Decal-Sequenzen
 
@@ -547,6 +559,14 @@ Dateien über 32 MiB werden übersprungen; die Suche läuft in begrenzten Stapel
 > [!NOTE]
 > Prüfe die Anzahl übersprungener, unlesbarer und nicht unterstützter Dateien; keine Treffer bedeutet nicht ungenutzt.
 
+Um zu ändern, wie schnell Bewegungen, Prefab-Effekte oder KI-Bewegung abspielen, nutze [Tempo & Prefabs](#speed_prefabs) unter Erstellen.
+
+> [!WARNING]
+> Klicke auf **Aktionsdiagramme** und wähle Tempo & Prefabs (experimentell)..., oder klicke mit der rechten Maustaste auf ein Aktionsdiagramm (.paac), um es mit dem Satz dieses Diagramms zu öffnen.
+
+> [!WARNING]
+> Spieltabellenwerte bearbeiten bietet außerdem KI-Bewegungsgeschwindigkeiten und die Tempo-Rate geschobener Objekte an (experimentell, im Spiel nicht getestet).
+
 #### Spieltabellenwerte bearbeiten
 
 1. Klicken Sie im Archiv-Browser mit der rechten Maustaste auf eine Spieldatentabelle (`.staticinfoheader` oder `.staticinfobody`), etwa inventory oder dropsetinfo, und wählen Sie **Spieltabellenwerte bearbeiten...**.
@@ -633,6 +653,24 @@ Größe, Kopfskalierung, Farben und Schieberegler werden angezeigt, aber nicht a
 > [!NOTE]
 > - Nur Kliffs Look wird gelesen, da die Profile von Damiane und Oongka diese Figuren im Spiel nicht erreichen.
 > - CDMW liest Character Creator 9.1.16 und lehnt andere Versionen ab.
+
+#### Die Teile eines NPC finden
+
+- Nach dem Scan öffnen Sie **NPC-Finder** in „Archive durchsuchen“, oder wählen Sie **Im NPC-Finder öffnen** in der Körper- und Gesichtssuche.
+- Suchen Sie einen Namen wie *Ross*, einen internen Namen, eine Aussehensdatei oder eine Charakter-ID; eine genaue ID zeigt nur diesen Charakter.
+- **Typ** beschränkt die Liste auf NPCs, Kreaturen, Reittiere oder den Spieler, und **Mit Rüstung** blendet Aussehen ohne Rüstung aus.
+
+- Wenn Sie einen NPC auswählen, werden die Teile seiner Aussehensdatei aufgeführt: zuerst die Rüstung aus jedem `<Armor>` -Prefab, mit seinem Slot (Upperbody, Lowerbody, Cloak, Foot, Hand, Helm), dann Körper, Kopf und Haare.
+- Ein NPC mit mehreren Aussehensvarianten hat eine Variantenliste.
+- Der erste Scan einer Sitzung liest jede Aussehensdatei und jedes Prefab; spätere Öffnungen nutzen einen Cache.
+
+- **Outfit in „Archive durchsuchen“ anzeigen** zeigt jedes Teil des Outfits als getragenes Set, **In „Archive durchsuchen“ anzeigen** zeigt das ausgewählte Teil, und **Im Mesh-Editor öffnen** öffnet das ausgewählte Teil.
+- **In „Neuen Gegenstand erstellen“ verwenden** startet mit einem Gegenstand, der das Teil verwendet, sofern einer bekannt ist.
+- **Getragen von** listet jedes Aussehen auf, das dasselbe Modell oder Prefab verwendet.
+- **Liste exportieren…** speichert das Outfit als CSV oder Text.
+
+- Ein Teil, dessen Prefab oder Modell nicht in den Archiven liegt, bleibt mit dem Grund aufgeführt.
+- CDMW liest hier nur die Dateien und ändert nichts.
 
 | Ziel | Verwenden Sie | Notizen |
 | --- | --- | --- |
@@ -1341,6 +1379,9 @@ Wenn das funktioniert, erstellen Sie ein neues Paket mit Ihrem eigenen Modell, d
 - Die Lichter bleiben beim Drehen der Ansicht an Ort und Stelle und sind auf die Gegenstandssymbole des Spiels abgestimmt.
 - Die Vorschau hat ihre eigene Beleuchtung und Nachbearbeitung.
 
+1. Unter Studio (feste Lichter) ändern die Regler Nässe, Belichtung und Lichtdrehung im **Ansicht**-Bereich nur, wie die 3D-Ansicht aussieht, nicht das Mesh oder seine Dateien.
+1. **Zurücksetzen** stellt sie wieder her.
+
 - Ansichtsmodus, Hintergrundfarbe, Beleuchtung und Boden sind im Mesh-Editor und in allen 3D-Vorschauen gleich eingestellt.
 - Neuen Gegenstand erstellen kann seinen eigenen Modus verwenden: **Dunkelmodus** oder **Globale Einstellungen verwenden**.
 
@@ -1746,7 +1787,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 1. **Nächsten Bearbeitungsdurchgang starten** baut die übernommenen Spieldaten als neue Basis auf.
 
 > [!NOTE]
-> **Zum Archiv-Browser hinzufügen** erstellt **Bearbeitete Ergebnisse** für die aktuelle App-Sitzung; diese Einträge bleiben nach einem Neustart von CDMW nicht erhalten.
+> **Zum Archiv-Browser hinzufügen** überträgt das Ergebnis nach **Archive durchsuchen > Aktionen > Bearbeitete Ergebnisse...** für die aktuelle App-Sitzung; diese Einträge bleiben nach einem Neustart von CDMW nicht erhalten.
 
 <a id="mesh_editor-12"></a>
 
@@ -2113,9 +2154,60 @@ Bei jedem Öffnen prüft das Werkzeug seine Kopien der Spieldateien gegen das in
 > - Änderungen, die vor einem Update vorgenommen wurden, können nicht gespeichert werden.
 > - Vorschauen und Prüfungen in diesem Werkzeug beweisen nicht das Verhalten im Spiel; testen Sie den Mod im Spiel.
 
-#### Referenzen
+[↑ Inhalt](#contents)
 
-- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#placement--animations)
+---
+
+<a id="guide-speed-and-prefabs"></a>
+
+## Tempo & Prefabs
+
+<a id="speed_prefabs"></a>
+
+- **Tempo & Prefabs** (Erstellen) legt fest, wie schnell Dinge abspielen.
+- Es hat drei Seiten: **Animationstempo**, **Prefabs** und **Spieltabellen**.
+
+> [!WARNING]
+> Alles hier ist experimentell, und die Spieldateien werden nur gelesen.
+
+**Animationstempo**
+
+1. Wähle einen Charakter und einen Satz. Ein Satz ist ein Aktionsdiagramm, etwa Zweihandschwert oder Basis (Beine). Beim ersten Besuch werden die Aktionsdiagramme des Spiels gelesen, was einige Sekunden dauert.
+1. Setze einen Faktor von 0.1x bis 5x: für den ganzen Satz, für eine Bewegungsart (Angriffe, Sprünge, Blocken und Parieren, Ausweichen, Ziehen und Wegstecken, Fortbewegung, Leerlauf), für Moves named oder für eine einzelne Bewegung. 2x spielt doppelt so schnell. Moves named nimmt Teile von Clipnamen, etwa finish, takedown, und gibt seinen Faktor jeder Bewegung, deren Clipname einen davon enthält. Der eigene Faktor einer Bewegung schlägt Moves named, und dieser schlägt den ihrer Art; der Faktor des ganzen Satzes skaliert zusätzlich die Rate des Diagramms.
+1. Lass Verknüpfte Diagramme auch ändern angehakt: Eine Bewegung kann aus einem anderen Diagramm abgespielt werden, daher zeigt eine Änderung an nur einem Diagramm im Spiel womöglich nichts.
+1. Prüfe die Übersicht, klicke auf **DMM-Mod exportieren...**, benenne den Mod und klicke auf **An DMM senden**, aktiviere ihn dann in DMM und klicke auf Mount. Sätze, die unter einem Modnamen exportiert werden, landen in einem Mod; ein Satz, der wieder auf 1x steht, verlässt ihn.
+
+> [!NOTE]
+> **Ungenutzte anzeigen** über den Bewegungskategorien zeigt Kategorien an, die das ausgewählte Set nicht verwendet.
+
+- Um eine ganze Figur auf einmal zu ändern, wähle **Alle aufgelisteten Sätze** neben **Anwenden** auf.
+- Die Faktoren gelten dann für jeden Satz, den die Liste zeigt (tippe in Sätze suchen, um sie einzugrenzen), und Exportieren prüft alle, sagt dir, wie viele Sätze sich ändern und welche ausgelassen werden, und schreibt einen Mod.
+- Der Faktor für den ganzen Satz funktioniert nur mit einem Satz auf einmal.
+
+- **Ausgehen von…** füllt einen Ausgangspunkt ein, etwa Faster attacks (1.25x) oder Slow-motion finishers (0.5x); die Zahlen sind eine erste Schätzung, die du im Spiel anpasst.
+- **Ein Tempo-Mod von dir…** öffnet den Ordner eines Tempo-Mods, den CDMW geschrieben hat: Seine Sätze werden fett angezeigt und öffnen sich mit den Faktoren des Mods, und der nächste Export aktualisiert diesen Mod.
+
+- **Prefabs**: Wähle eine Kategorie und klicke auf Suchen, um Prefabs mit Tempowerten aufzulisten (Szenenkameras, drehende und windgetriebene Objekte, Wolkendrift).
+- Die erste Suche liest jedes Prefab und zeigt ihren Fortschritt; spätere Suchen sind schnell.
+
+> [!NOTE]
+> Wähle ein Prefab, dann öffnet sich der Prefab-Inspektor neben der Liste mit angehaktem Tempowerte.
+
+- Wähle Zeilen aus, klicke auf Mit Faktor skalieren..., dann auf **Änderungen speichern...** und wähle, wie das Prefab gespeichert wird.
+
+1. Die Spalte Tempowerte zeigt, wie viele Werte jedes Prefab enthält und welche; Prefabs ohne Werte oder nur teilweise gelesene sind ausgegraut und können nicht skaliert werden.
+
+- Um viele auf einmal zu ändern, gib neben Aufgelistete Prefabs skalieren mit einen Faktor ein und klicke auf Aufgelistete Prefabs skalieren…: CDMW sagt dir, wie viele Werte sich ändern und welche Prefabs ausgelassen werden, und speichert dann ein Gegenstandspaket (höchstens 128 Prefabs), das du auf der Seite Mods hinzufügst.
+
+- **Spieltabellen**: Wähle KI-Bewegungsgeschwindigkeiten oder Geschobene Objekte.
+- Die Tabelle lädt direkt hier; wähle eine Zeile und einen Wert, gib den neuen Wert ein und klicke auf **Wert festlegen**, benenne dann den Mod und klicke auf **DMM-Mod schreiben…**.
+- Um viele Zeilen auf einmal zu ändern, gib einen Teil ihres Namens in die Suche ein, wähle das Tempo neben Multiplizieren, gib einen Faktor ein und klicke auf Passende Zeilen hinzufügen; der Spielwert jeder Zeile wird multipliziert, und die Änderungen kommen zu Änderungen in diesem Mod.
+
+> [!WARNING]
+> - **Experimentell:** Tempofenster und die Diagrammrate funktionierten im Spiel, als sie über Crimson Live **Edit** geändert wurden.
+> - Tempoänderungen an Prefabs und Spieltabellen wurden im Spiel noch nicht getestet, und Effekt-Tempos (Emitter) in Prefabs lassen sich noch nicht bearbeiten, weil CDMW diese Prefabs nicht so tief lesen kann.
+> - Um Tempos im laufenden Spiel ohne Mod auszuprobieren, nutze Crimson Live **Edit**.
+> - KI-Apps erreichen all das über die experimentellen Tempo-Werkzeuge.
 
 [↑ Inhalt](#contents)
 
@@ -2685,7 +2777,7 @@ Asset-Recherche untersucht die Texturen in der aktuell gefilterten Liste des Arc
 
 ### Profil und Einstellungen
 
-- **Profil > Profil exportieren** schreibt sowohl die Workflow-Konfiguration als auch einen vollständigen Einstellungs-Snapshot.
+- **Einstellungen / Allgemein > Profil exportieren...** schreibt sowohl die Workflow-Konfiguration als auch einen vollständigen Einstellungs-Snapshot.
 - Aktuelle Profile umfassen Pfade, Workflow-Regeln/-Profile, Mod-Paket-Metadaten, aktuelle Archiv-Browser-Steuerelemente, Aussehen, Sprache, Startwiederherstellung, Leistung, Archiv-Cache/Indizierungseinstellungen, 3D-Vorschau-Grafiksteuerelemente, Textur-Ersetzer-Optionen, Textur-Editor-Pinsel-/Werkzeugeinstellungen, Sicherheitsaufforderungen und gespeicherte Fenstergeometrie.
 
 - Ein App-Profil ist ein App-weiter Schnappschuss, kein separates Profil pro Registerkarte. Es enthält Werkzeugeinstellungen und ein getrenntes Fensterlayout in dieser einen Profildatei.
@@ -2698,11 +2790,11 @@ Die **Einstellungen** enthalten in der linken Liste diese Seiten: **Einrichtung*
 
 - **Einstellungen / Einrichtung** enthält die Initialisierung des Arbeitsbereichs, die Erkennung externer Werkzeuge und den Status der Hilfsprogramme zur Ressourcenerstellung.
 - **Einstellungen / Allgemein** bündelt automatisches Laden von Archiven, Cache-Voreinstellung, Wiederherstellung des letzten Tabs, Bereinigungsbestätigungen, Diagnosekontext, ausführliche Archiv-Browser-Protokollierung und direkten Profilimport/-export. Archivfilter starten nach dem Programmstart neutral.
-- **Einstellungen / Pfade** enthält Stammverzeichnisse für Arbeitsabläufe, Archivspeicherorte, Spiel-/Paketverzeichnisse und Extraktionsverzeichnisse.
+- **Einstellungen / Pfade** enthält Stammverzeichnisse für Arbeitsabläufe, Archivspeicherorte, Spiel-/Paketverzeichnisse, Extraktionsverzeichnisse sowie die Option „In DMM eingebundene Mods (experimentell)“.
 - **Einstellungen / Leistung** Steuert Workload-Voreinstellungen, Archivlisten-Batching/Nutzung nativer Hilfsprogramme, optionale DDS-bezogene Indizierung, Vorschau-Caches und Vorschau-Paket-Caching.
-- **Einstellungen / Darstellung** steuert Layout, gemeinsames Design, Speicherung der Bereichsgrößen, alle 14 integrierten Anwendungssprachen sowie importierte benutzerdefinierte Sprachdateien, Schriftarten, Dichte, Protokollfarben, Vorschaufarben und 3D-Grafikvorgaben. Schriftgrößen für Oberfläche, Listen und Protokoll reichen von 6 bis 16 pt. **Vorschaueinstellungen...** öffnet das vorhandene vollständige Fenster mit den Vorschaueinstellungen und verwendet dieselben aktiven Steuerelemente und gespeicherten Werte.
+- **Einstellungen / Darstellung** steuert das gemeinsame Design, Speicherung der Bereichsgrößen, alle 14 integrierten Anwendungssprachen sowie importierte benutzerdefinierte Sprachdateien, Schriftarten, Dichte, Protokollfarben, Vorschaufarben und 3D-Grafikvorgaben. Schriftgrößen für Oberfläche, Listen und Protokoll reichen von 6 bis 16 pt. **Vorschaueinstellungen...** öffnet das vorhandene vollständige Fenster mit den Vorschaueinstellungen und verwendet dieselben aktiven Steuerelemente und gespeicherten Werte.
 - **Einstellungen / Tastenkürzel** listet die Tasten aller Befehle in allen Werkzeugen auf, einschließlich Mesh-Editor und Textur-Editor, in einer Tabelle mit dem Befehl, seinen Tasten, wo er gilt und womit er kollidiert. Gruppieren Sie nach Bereich, sortieren Sie nach jeder Spalte, suchen Sie oder zeigen Sie nur Konflikte oder geänderte Tasten. Doppelklicken Sie auf eine Taste und drücken Sie die neue, um sie direkt zu ändern; Ändern... legt auch eine zweite Taste fest. Auf Standard zurücksetzen stellt einen Befehl wieder her, Alle Standardwerte wiederherstellen stellt alle Befehle wieder her. Tastenkürzel aus den Dialogen des Mesh-Editors und des Textur-Editors erscheinen ebenfalls hier.
-- **Einstellungen / KI-Verbindungen** erlaubt KI-Apps auf diesem Computer, etwa Claude Desktop, Claude Code und Codex CLI, in CDMW zu sehen und zu tun, was Sie können, solange CDMW geöffnet ist: die Archive durchsuchen und Dateien lesen, in jedem Werkzeug der Seitenleiste wie von Hand Änderungen anhand von Zahlenwerten vornehmen (Mesh-Editor, Textur-Editor, „Neuen Gegenstand erstellen“, „Platzierung & Animationen“, „Übersetzungen bearbeiten“ und alle übrigen), alle Änderungen eines KI-Durchgangs auf einmal rückgängig machen, die Schaltflächen jeder Seite drücken und ihre Felder ausfüllen sowie Bilder der Fenster und 3D-Ansichten aufnehmen. Das ist experimentell. Eine KI-App bedient CDMW Schritt für Schritt. Sie kann eine Seite oder ein Modell falsch verstehen, den falschen Teil oder Wert wählen und kann nicht beurteilen, ob ein Mod im Spiel richtig aussieht oder funktioniert. Beobachten Sie ihre Aktionen, prüfen Sie jede Änderung vor dem Erstellen und testen Sie das Ergebnis im Spiel. Schalten Sie „KI-Verbindungen erlauben“ ein, fügen Sie CDMW der App mit einer Zeile hinzu, die diese Seite zeigt, und starten Sie die App dann neu. Werkzeuge, die nur lesen, laufen immer. Werkzeuge, die etwas ändern, eine Datei schreiben oder etwas löschen, fragen Sie zuerst in CDMW, sofern Sie diese Art nicht auf „Erlauben“ stellen oder den Vollzugriff einschalten. Kein Werkzeug schreibt in das Spiel, ändert diese Einstellungen oder den Spielordner oder beantwortet seine eigene Frage, und CDMW protokolliert jeden Aufruf.
+- **Einstellungen / KI-Verbindungen** erlaubt KI-Apps auf diesem Computer, etwa Claude Desktop, Claude Code und Codex CLI, in CDMW zu sehen und zu tun, was Sie können, solange CDMW geöffnet ist: die Archive durchsuchen und Dateien lesen, in jedem Werkzeug der Seitenleiste wie von Hand Änderungen anhand von Zahlenwerten vornehmen (Mesh-Editor, Textur-Editor, „Neuen Gegenstand erstellen“, „Platzierung & Animationen“, „Übersetzungen bearbeiten“ und alle übrigen), alle Änderungen eines KI-Durchgangs auf einmal rückgängig machen, die Schaltflächen jeder Seite drücken und ihre Felder ausfüllen sowie Bilder der Fenster und 3D-Ansichten aufnehmen. Auch die Editoren von „Archive durchsuchen“ haben eigene Werkzeuge (Spieltabellen, gehäutete Decals, Soundbanken, Aktionsdiagramme, HKX-Physik, „**Knochen** hinzufügen“ und der Prefab-Inspektor), ebenso Init Workspace und Sprachdateien, und eine App, die MCP-Ressourcen liest, kann diese Hilfe und eine Übersicht dessen anhängen, was die KI-Werkzeuge erreichen. Das ist experimentell. Eine KI-App bedient CDMW Schritt für Schritt. Sie kann eine Seite oder ein Modell falsch verstehen, den falschen Teil oder Wert wählen und kann nicht beurteilen, ob ein Mod im Spiel richtig aussieht oder funktioniert. Beobachten Sie ihre Aktionen, prüfen Sie jede Änderung vor dem Erstellen und testen Sie das Ergebnis im Spiel. Schalten Sie „KI-Verbindungen erlauben“ ein, fügen Sie CDMW der App mit einer Zeile hinzu, die diese Seite zeigt, und starten Sie die App dann neu. Werkzeuge, die nur lesen, laufen immer. Werkzeuge, die etwas ändern, eine Datei schreiben oder etwas löschen, fragen Sie zuerst in CDMW, sofern Sie diese Art nicht auf „Erlauben“ stellen oder den Vollzugriff einschalten. Kein Werkzeug schreibt in das Spiel, ändert diese Einstellungen oder den Spielordner oder beantwortet seine eigene Frage, und CDMW protokolliert jeden Aufruf.
 
 - Sprachexport schreibt eine JSON-Datei mit englischen Schlüsseln und übersetzten Werten.
 
@@ -2712,9 +2804,8 @@ Die **Einstellungen** enthalten in der linken Liste diese Seiten: **Einrichtung*
 
 ### Fenster & Layout
 
-1. Unter **Einstellungen** > Darstellung > Anordnung Kompakt oder Klassisch auswählen und neu starten.
-
-Kompakt ist die Standardeinstellung; eine gespeicherte Layoutwahl bleibt erhalten.
+- CDMW verwendet den kompakten Arbeitsbereich.
+- Der klassische Arbeitsbereich wurde eingestellt; eine gespeicherte Auswahl Klassisch öffnet den kompakten Arbeitsbereich.
 
 Wählen Sie im Layout „Kompakt“ in der Seitenleiste Discord oberhalb von „Hilfe“, um die Einladung zur Community in Ihrem Standardbrowser zu öffnen.
 
@@ -2865,7 +2956,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=a86f261a64af1bb5c5641cda195e79a3ce79124595dc1c51e9ec7a036cc76d39)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=7ebc4cb67b8fd7d1c0b429d8b56a96bb278bad94d18d5f96398a76ffa86bdd6d)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -2919,13 +3010,13 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 
 [Abgebrochene Vorgänge](#errors-recovery-cancelled): `ArchiveError::Cancelled`, `HairError::Cancelled`, `OracleError::Cancelled`
 
-[Nicht unterstützte Vorgänge](#errors-recovery-unsupported): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_ARCHIVE_UNSUPPORTED`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
+[Nicht unterstützte Vorgänge](#errors-recovery-unsupported): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
 
 [Ungültige oder unvollständige Dateidaten](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Ungültige Werte oder Auswahl](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_ARCHIVE_INVALID_ARGUMENT`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Ungültige Werte oder Auswahl](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
-[Ressourcen- und Formatgrenzen](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
+[Ressourcen- und Formatgrenzen](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
 [Keine verarbeitbaren Inhalte](#errors-recovery-empty): `ArchiveError::EmptyPath`, `EvidenceError::InvalidDestination`, `FormatError::EmptyGeometry`, `RenderError::SurfaceFormat`
 
@@ -2939,7 +3030,7 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 
 [Ausgabe- und Veröffentlichungsfehler](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Unerwartete oder weitergegebene Fehler](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_ARCHIVE_FORMAT_ERROR`, `CDMW_ARCHIVE_IO_ERROR`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Unerwartete oder weitergegebene Fehler](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3183,7 +3274,7 @@ Diese Befunde stammen aus Netzlesen, Importprüfung, Operationsvalidierung und E
 
 [Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-mesh_validation.txt)
 
-Codes, für die die obigen Hinweise gelten: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `capture_file_collected`, `capture_file_timeout`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `existing_game_window_running`, `failed`, `import_failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `pose_completed`, `pose_failed`, `pose_skipped`, `pose_unknown`, `preserved_unnormalized_bone_weights`, `refused`, `renderdoc_capture_launch_requested`, `selected-sidecar-no-bindings`, `shutdown_failed`, `shutdown_requested`, `shutdown_skipped`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_pose_action`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Codes, für die die obigen Hinweise gelten: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3260,12 +3351,6 @@ Codes, für die die obigen Hinweise gelten: `borrowed-contribution-resources`, `
 Diese Kennungen stammen aus Aufnahme- und Vergleichswerkzeugen. Manche melden erfolgreiche Aktionen; andere eine fehlende oder abweichende Fensteraufnahme oder einen nicht verfügbaren Vergleich. Prüfen Sie Zielfenster, Fokus, Aufnahmeberechtigungen und übereinstimmende Referenzbedingungen. Farb- und Helligkeitsunterschiede sind Prüfhinweise, keine automatischen Korrekturen oder Belege für Spieltreue. Bewahren Sie Originalbild und Diagnosedetails auf.
 
 [Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-capture.txt)
-
-**`source_missing`**
-
-Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
-
-Codes, für die die obigen Hinweise gelten: `capture_blocked`, `client_to_screen_failed`, `comparison_unavailable`, `focus_failed`, `game_exe_missing`, `game_launch_failed`, `game_launch_requested`, `game_window_not_found`, `increase_masked_detail_contrast`, `increase_masked_gold_strength`, `increase_masked_green_strength`, `increase_masked_silver_strength`, `increase_preview_luma_or_source_brightness`, `increase_red_gem_or_emissive_strength`, `increase_tint_or_mask_saturation`, `key_send_failed`, `key_sent`, `lower_roughness_or_raise_reflection`, `missing_masked_details`, `mouse_click_sent`, `mouse_move_failed`, `raise_roughness_or_reduce_reflection`, `reduce_blue_gem_or_check_channel_swizzle`, `reduce_preview_luma_or_source_brightness`, `reduce_tint_or_mask_saturation`, `too_bright`, `too_dark`, `too_dull`, `too_glossy`, `too_matte`, `too_saturated`, `unexpected_blue`, `unexpected_mod_name`, `unsupported_mouse_button`, `unsupported_platform`, `window_capture_failed`, `window_captured`, `window_interacted_for_keyboard_prompts`, `window_rect_empty`, `window_rect_failed`
 
 </details>
 
@@ -3618,4 +3703,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.6` · `08c4bfdea2fc`
+CDMW `0.12.0-alpha.6` · `fac83a40d021`

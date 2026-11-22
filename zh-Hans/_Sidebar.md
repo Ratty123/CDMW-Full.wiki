@@ -23,6 +23,7 @@
 
 - [网格编辑器](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-mesh-editor)
 - [放置和动画](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-placement-and-animations)
+- [速度与预制件](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-speed-and-prefabs)
 - [纹理](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-textures)
 
 **实用工具**

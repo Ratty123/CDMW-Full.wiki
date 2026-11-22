@@ -23,6 +23,7 @@
 
 - [Éditeur de maillage](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-mesh-editor)
 - [Placement et animations](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-placement-and-animations)
+- [Vitesse et prefabs](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-speed-and-prefabs)
 - [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Fran%C3%A7ais#guide-textures)
 
 **Utilitaires**

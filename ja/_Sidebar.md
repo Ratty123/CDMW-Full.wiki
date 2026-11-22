@@ -23,6 +23,7 @@
 
 - [メッシュ エディタ](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-mesh-editor)
 - [配置 & アニメーション](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-placement-and-animations)
+- [速度とプレハブ](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-speed-and-prefabs)
 - [テクスチャ](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-textures)
 
 **ユーティリティ**

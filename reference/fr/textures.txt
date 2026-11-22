@@ -114,14 +114,19 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 - `The native DirectXTex encoder is unavailable.`
 - `The rail Textures workspace is unavailable.`
 
-[`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
+[`cdmw/mcp/texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py)
 
-- `glossiness roughness unavailable:{label}`
-- `legacy PBR map missing:{Path(raw).name}`
-- `missing UVs`
-- `specular-glossiness roughness unavailable:{label}`
-- `{slot_name} generated texture missing:{Path(local_path).name}`
-- `{slot_name} missing texture:{Path(raw).name}`
+- `Build Variants is unavailable: check textures_recolor_state.`
+- `Build Variants is unavailable: {detail}`
+
+[`cdmw/mcp/texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py)
+
+- `The folder does not exist: {folder}`
+- `There is no queue row {min(missing)}.`
+
+[`cdmw/mcp/texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py)
+
+- `{missing[0]} is not among the matched files; refresh_matches first.`
 
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
@@ -172,13 +177,6 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 
 - `Matched files preview unavailable: {exc}`
 
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `partial DDS PATHC collision entry was not found for {detail}`
-- `partial DDS PATHC entry was not found for {detail}`
-- `partial DDS PATHC header is missing or invalid`
-- `partial DDS metadata was not found: {detail}`
-
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
 - `partial DDS PATHC collision entry was not found for {detail}`
@@ -223,9 +221,21 @@ Un autre processus verrouille le fichier de manière incompatible. Fermez l'opé
 
 - `The Textures workspace is busy.`
 
+[`cdmw/mcp/texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py)
+
+- `Texture Recolor is busy; read textures_recolor_state until it is not.`
+
+[`cdmw/mcp/texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py)
+
+- `Texture Replacer is busy; read textures_replace_state until it is not.`
+
 [`cdmw/mcp/texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py)
 
 - `The Texture Editor is busy; try again in a moment.`
+
+[`cdmw/mcp/texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py)
+
+- `Textures is busy; read textures_upscale_state until it is not.`
 
 [`cdmw/ui/texture_workflow/job_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/job_operations.py)
 
@@ -356,11 +366,6 @@ Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez u
 
 - `unsupported output_pixel_type`
 
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `PATHC header size is unsupported`
-- `unsupported partial DDS pixel format`
-
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
 - `PATHC header size is unsupported`
@@ -430,18 +435,6 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 [`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
 
 - `resident texture update BGRA payload size is invalid`
-
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `PATHC collision table is truncated`
-- `PATHC entry table is truncated`
-- `PATHC filename table is truncated`
-- `PATHC texture header table is truncated`
-- `partial DDS LZ4 block decoded to an unexpected size`
-- `partial DDS LZ4 match offset is truncated`
-- `partial DDS PATHC header index is outside the header table`
-- `partial DDS block is truncated`
-- `partial DDS header is truncated`
 
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
@@ -645,13 +638,6 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Commit or cancel the floating selection first.`
 - `Invalid PNG: {exc}`
 
-[`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
-
-- `invalid DDS path`
-- `legacy PBR map invalid path`
-- `{slot_name} invalid generated path`
-- `{slot_name} invalid path`
-
 [`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
 
 - `An update must retain its existing texture target. Create a new package for another target.`
@@ -743,17 +729,9 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `target dimensions must be positive`
 
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `partial DDS LZ4 match offset is invalid`
-
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
 - `partial DDS LZ4 match offset is invalid`
-
-[`tools/correlate_renderdoc_dds_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/correlate_renderdoc_dds_paths.py)
-
-- `not a DDS file: {path}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/texture_view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/texture_view.rs)
 
@@ -823,15 +801,6 @@ L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. R
 [`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
 
 - `resident texture update rect exceeds texture bounds`
-
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `PATHC file is too small`
-- `partial DDS LZ4 literal run is outside its buffer`
-- `partial DDS LZ4 match run is outside its output buffer`
-- `partial DDS block exceeds the resource limit`
-- `partial DDS dimensions exceed the resource limit`
-- `partial DDS exceeds the decoded resource limit`
 
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
@@ -950,10 +919,6 @@ La source, la sélection, la révision ou le résultat ne correspond plus à l'o
 
 Les octets, l'empreinte, la signature ou l'identité de la source ne correspondent pas à l'entrée ou à la sortie attendue. Conservez les originaux et le rapport d'échec, restaurez les fichiers associés correspondants et cessez les écritures répétées. Ne modifiez pas un manifeste ou un reçu pour masquer l'écart.
 
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `PATHC checksum table is truncated`
-
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
 - `PATHC checksum table is truncated`
@@ -991,6 +956,10 @@ Les réglages, le schéma du document ou le protocole ne correspondent pas à ce
 [`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
 
 - `Texture rule line {line_number} has an invalid mip setting: {value}`
+
+[`cdmw/mcp/texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py)
+
+- `settings takes fields.`
 
 [`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
 
@@ -1258,6 +1227,27 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `The requested region extends outside the image.`
 - `The texture changed while the edit was being prepared. Try again.`
 
+[`cdmw/mcp/texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py)
+
+- `Analyze a Source Mod first.`
+- `Build Variants did not finish in time.`
+- `Build Variants did not start.`
+- `Build Variants wrote nothing; the log says why.`
+- `The analysis has no target {target_id}.`
+- `There is no mod folder or ZIP at {source}.`
+- `Unknown manager output {sorted(unknown)[0]}; the page offers {sorted(tab.profile_checkboxes)}.`
+- `Unknown template field {sorted(unknown)[0]}.`
+- `import_templates takes an existing .json file.`
+- `targets takes targets (ids to build) or active (one id).`
+- `{name} is a colour such as #C85A30.`
+- `{name} is a whole number from {control.minimum()} to {control.maximum()}.`
+
+[`cdmw/mcp/texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py)
+
+- `Build Package did not finish in time.`
+- `There is no file {original}.`
+- `add_files takes existing .png or .dds files in paths.`
+
 [`cdmw/mcp/texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py)
 
 - `A point lies outside the texture ({width} x {height}).`
@@ -1273,21 +1263,27 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `The adjustments are: {', '.join(kinds)}.`
 - `The docked editor opens a mesh texture by texture ID or game path.`
 
+[`cdmw/mcp/texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py)
+
+- `No row matches that profile or rule.`
+- `Preview Policy did not open.`
+- `Run Summary did not open.`
+- `Start did not finish in time.`
+- `Start did not run.`
+- `There is no rule at index {index}.`
+- `There is no workflow profile {profile_id}.`
+- `Unknown {what} field {sorted(unknown)[0]}; known: {sorted(table)}.`
+- `{name} is a whole number from {control.minimum()} to {control.maximum()}.`
+- `{name} is an existing folder; there is none at {path}.`
+- `{name} is true or false.`
+- `{what} did not finish in time.`
+
 [`cdmw/modding/scene_texture_discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/scene_texture_discovery.py)
 
 - `Failed to discover glTF texture files for %s: %s`
 - `Failed to read OBJ material library %s: %s`
 - `ignore`
 - `replace`
-
-[`cdmw/rendering/native_preview_texture_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_texture_sources.py)
-
-- `DDS inspect failed: {exc}`
-- `glossiness split failed:{exc}`
-- `material combiner failed:{exc}`
-- `replace`
-- `specular-glossiness split failed:{exc}`
-- `{slot_name} copy failed:{exc}`
 
 [`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
 
@@ -1406,6 +1402,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `No DDS files were found under the original root with the current filter.`
 - `Runtime/config validation warning: {exc} The semantic policy preview below is still valid, but Start would fail until this is fixed.`
 
+[`cdmw/ui/texture_workflow/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workspace.py)
+
+- `{type(self).__name__} object has no attribute {name}`
+
 [`native/cd_texture_dx/src/common.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/common.cpp)
 
 - `%s failed with a C++ exception: %s`
@@ -1418,21 +1418,9 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `failed: 0x`
 
-[`native/cdmw_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/partial_dds.cpp)
-
-- `could not inspect PATHC timestamp: {detail}`
-
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
 - `could not inspect PATHC timestamp: {detail}`
-
-[`tools/audit_texture_relationships.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_texture_relationships.py)
-
-- `replace`
-
-[`tools/correlate_renderdoc_dds_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/correlate_renderdoc_dds_paths.py)
-
-- `ignore`
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs)
 

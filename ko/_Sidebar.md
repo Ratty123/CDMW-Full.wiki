@@ -23,6 +23,7 @@
 
 - [메시 편집기](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-mesh-editor)
 - [배치 및 애니메이션](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-placement-and-animations)
+- [속도 및 프리팹](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-speed-and-prefabs)
 - [텍스처](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-textures)
 
 **유틸리티**

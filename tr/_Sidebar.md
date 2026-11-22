@@ -23,6 +23,7 @@
 
 - [Mesh Düzenleyici](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-mesh-editor)
 - [Yerleştirme ve Animasyonlar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-placement-and-animations)
+- [Hız ve Prefab'lar](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-speed-and-prefabs)
 - [Dokular](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e#guide-textures)
 
 **Yardımcı Araçlar**

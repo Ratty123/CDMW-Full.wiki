@@ -153,41 +153,6 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 
 **Quelle**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze. Verkleinern Sie die betroffene Auswahl oder exportieren Sie unterstützte Teilmengen. Eine Formatgrenze kann einen anderen Ablauf erfordern; entfernen Sie nicht die Schutzprüfung und erzwingen Sie kein abgeschnittenes Ergebnis.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Quelle**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Quelle**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln des Werkzeugs nicht. Korrigieren Sie das genannte Feld, den Bereich, den Gegenstand oder die Abhängigkeit und erstellen Sie den Plan oder Prüfbericht erneut. Übernehmen Sie Kennungen aus den passenden Quelldaten, statt Ersatzwerte zu erraten.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Quelle**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Quelle**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwenden Sie einen unterstützten Weg.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Quelle**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze. Verkleinern Sie die betroffene Auswahl oder exportieren Sie unterstützte Teilmengen. Eine Formatgrenze kann einen anderen Ablauf erfordern; entfernen Sie nicht die Schutzprüfung und erzwingen Sie kein abgeschnittenes Ergebnis.

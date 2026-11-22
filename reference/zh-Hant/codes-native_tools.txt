@@ -153,41 +153,6 @@
 
 **來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- 後端不支援所要求的操作或輸入。請使用支援的方式。
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**來源**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。

@@ -23,6 +23,7 @@
 
 - [Editor de malha](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-mesh-editor)
 - [Posicionamento e animações](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-placement-and-animations)
+- [Velocidade e prefabs](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-speed-and-prefabs)
 - [Texturas](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-textures)
 
 **Utilitários**

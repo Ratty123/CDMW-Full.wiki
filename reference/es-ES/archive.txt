@@ -222,6 +222,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `The standalone archive backend is unavailable.`
 - `{action_label} is unavailable until the refreshed archive session is published.`
 
+[`cdmw/ui/archive_browser/dmm_added_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_added_files.py)
+
+- `The Mesh Editor is unavailable.`
+
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
 - `Archive export is unavailable until the v2 session is ready.`
@@ -317,10 +321,6 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Preview package unavailable`
 - `The canonical preview cache root is unavailable.`
 
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `archive root does not exist`
-
 [`native/cdmw_full_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/pamt_index.cpp)
 
 - `archive root does not exist`
@@ -374,6 +374,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `Archive name sources are unavailable.`
 
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalog.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalog.cs)
+
+- `NPC Finder result is unavailable. Search again.`
+
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ExportPathPolicy.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ExportPathPolicy.cs)
 
 - `Export directory does not exist: {root}`
@@ -413,10 +417,6 @@ Otro proceso mantiene un bloqueo de archivo incompatible. Cierra la operación q
 
 - `file-name block is truncated`
 - `file-name block length is truncated`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `PAMT filename block is truncated`
 
 [`native/cdmw_full_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/pamt_index.cpp)
 
@@ -463,11 +463,6 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`cdmw/domain/archives/filters.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/filters.py)
 
 - `Archive category indexing cancelled.`
-
-[`cdmw/domain/archives/lightweight_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/lightweight_lookup.py)
-
-- `Archive companion indexing cancelled.`
-- `Archive lookup indexing cancelled.`
 
 [`cdmw/services/archive_path_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_path_export.py)
 
@@ -535,10 +530,6 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Native character presentation preparation cancelled.`
 - `Native preview-core job cancelled.`
-
-[`native/cdmw_archive_core/src/archive_core.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_core.cpp)
-
-- `archive index build was cancelled`
 
 [`native/cdmw_full_archive_core/src/archive_core.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/archive_core.cpp)
 
@@ -645,19 +636,6 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `DLC ItemInfo row directory is unsupported: {detail}`
 - `unsupported PALOC container version`
 
-[`native/cdmw_archive_core/include/cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-[`native/cdmw_archive_core/src/archive_core_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_core_internal.hpp)
-
-- `file exceeds the read-only resource limit: {detail}`
-
-[`native/cdmw_archive_core/src/archive_decode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_decode.cpp)
-
-- `unsupported archive compression type {detail}`
-- `unsupported archive encryption type {detail}`
-
 [`native/cdmw_full_archive_core/include/cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
 
 - `CDMW_FULL_ARCHIVE_UNSUPPORTED = 4`
@@ -752,10 +730,6 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `The gimmick cache header is truncated.`
 
-[`cdmw/core/archive_entry_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_store.py)
-
-- `Archive entry store is incomplete.`
-
 [`cdmw/core/archive_extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_extraction.py)
 
 - `DDS block decompressed to an unexpected size.`
@@ -830,6 +804,7 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `The action chart could not be decoded: {exc}`
 - `The reflection object could not be decoded: {exc}`
+- `This TGA image could not be decoded for preview: {exc}`
 - `This archive DDS is stored as truncated type 1 data. The image shown here is a padded best-effort preview and may be corrupted, noisy, or incomplete.`
 
 [`cdmw/core/archive_preview_support.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_preview_support.py)
@@ -1006,6 +981,11 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `No exact archive replacement payloads were selected.`
 
+[`cdmw/ui/archive_browser/speed_tuning_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/speed_tuning_actions.py)
+
+- `Could not read the action charts: {result}`
+- `Could not read the speed mod: {message}`
+
 [`cdmw/ui/archive_browser/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/workers.py)
 
 - `This choice has incomplete or ambiguous dependencies.`
@@ -1031,27 +1011,6 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `file table length is truncated`
 - `folder table length is truncated`
 - `paz table is truncated`
-
-[`native/cdmw_archive_core/src/archive_core_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_core_internal.hpp)
-
-- `archive field is truncated`
-- `short read from {detail}`
-
-[`native/cdmw_archive_core/src/archive_decode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_decode.cpp)
-
-- `LZ4 block decompressed to an unexpected size`
-- `LZ4 match offset is truncated`
-- `short read from PAZ file`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `PAMT PAZ table is truncated`
-- `PAMT directory block is truncated`
-- `PAMT file table is truncated`
-- `PAMT folder table is truncated`
-- `VFS path record is truncated`
-- `VFS path text is truncated`
-- `archive index header size is invalid`
 
 [`native/cdmw_full_archive_core/src/archive_core_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/archive_core_internal.hpp)
 
@@ -1230,18 +1189,6 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `ffmpeg could not normalize the selected replacement audio.`
 - `ffmpeg.exe is required to convert this audio stream to WAV.`
 - `ffmpeg.exe is required to normalize replacement audio for patching.`
-
-[`cdmw/core/archive_entry_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_store.py)
-
-- `Archive entry store PAMT id is invalid.`
-- `Archive entry store extension index is invalid.`
-- `Archive entry store extension ranges are invalid.`
-- `Archive entry store manifest is invalid.`
-- `Archive entry store path bytes are invalid.`
-- `Archive entry store path index is invalid.`
-- `Archive entry store path offsets are invalid.`
-- `Archive entry store row contract is invalid.`
-- `Archive entry store rows are invalid.`
 
 [`cdmw/core/archive_extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_extraction.py)
 
@@ -1442,22 +1389,38 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Invalid DDS texture {path}: {exc}`
 
+[`cdmw/domain/archives/npc_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/npc_catalogue.py)
+
+- `NPC row key must start with npc: or appearance:`
+- `kind must be one of {', '.join(NPC_KINDS)}.`
+- `maximum_results must be between 1 and 1000.`
+- `page_size must be between 1 and {NPC_CATALOG_MAXIMUM_PAGE_SIZE}.`
+- `page_start must not be negative.`
+- `piece must name a model path, a model file name or a prefab name.`
+- `{key} must contain integers`
+
 [`cdmw/domain/archives/overlay_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/overlay_merge.py)
 
 - `Both table files are required to compose {body}.`
 
 [`cdmw/mcp/browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py)
 
+- `Select PAC, PAM or PAMLOD files first (view_open with paths). Folders and other file types are not included.`
+- `Select a .pac model first: the neutral appearance is a character's.`
 - `Select a file in Browse Archives first.`
 - `Select a member of an asset family first.`
 - `Select an archive file before extracting it.`
+- `Select archive files or one archive folder before extracting. (view_open with folder selects one.)`
+- `Some selected rows are not loaded yet; select the files with view_open paths instead of a folder or a filter.`
 - `The selected archive family changed. Choose it again.`
+- `The {scope} scope is not available now (select files or a folder first).`
 
 [`cdmw/services/archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
 
 - `Archive backend returned an invalid result.`
 - `Archive page does not match the requested query, range or session.`
 - `Body & Face Finder requires an updated archive helper. Rebuild the archive worker or install a current CDMW build, then reopen the archives.`
+- `NPC Finder requires an updated archive helper. Rebuild the archive worker or install a current CDMW build, then reopen the archives.`
 - `compatibility_entry requires one bounded ArchiveEntryDto.`
 
 [`cdmw/services/archive_mesh_batch_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_mesh_batch_export.py)
@@ -1577,6 +1540,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Could not build dependency plan: unexpected worker result.`
 - `The archive worker returned an invalid character catalogue result.`
+
+[`cdmw/ui/archive_browser/dmm_added_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_added_files.py)
+
+- `{row.game_path} is not a path inside the folder.`
 
 [`cdmw/ui/archive_browser/edit_in_place.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/edit_in_place.py)
 
@@ -1714,21 +1681,6 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `StringInfo row directory is invalid`
 - `invalid paz index`
 
-[`native/cdmw_archive_core/include/cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-[`native/cdmw_archive_core/src/archive_decode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_decode.cpp)
-
-- `LZ4 match offset is invalid`
-- `archive entry range is outside the PAZ file`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `PAMT entry has an invalid PAZ index`
-- `PAMT folder range is outside the file table`
-- `archive file is not a PAMT`
-
 [`native/cdmw_full_archive_core/include/cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
 
 - `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT = 1`
@@ -1846,6 +1798,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Archive name index mapping count is invalid.`
 
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalog.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalog.cs)
+
+- `NPC kind must be all, npc, creature, mount, player or other.`
+
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ExportPathPolicy.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ExportPathPolicy.cs)
 
 - `Archive path must be relative.`
@@ -1894,10 +1850,6 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 [`cdmw/core/archive_attachment_patches.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_attachment_patches.py)
 
 - `{field.field_name} replacement is too long for the prefab placement profile patch.`
-
-[`cdmw/core/archive_entry_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_store.py)
-
-- `Archive entry store has too many extension values.`
 
 [`cdmw/core/archive_extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_extraction.py)
 
@@ -2009,23 +1961,6 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `u16 read outside buffer`
 - `u32 read outside buffer`
 
-[`native/cdmw_archive_core/include/cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-[`native/cdmw_archive_core/src/archive_decode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_decode.cpp)
-
-- `LZ4 literal run is outside its buffer`
-- `LZ4 match run is outside its output buffer`
-- `decoded entry exceeds the one GiB resource limit`
-- `stored entry exceeds the one GiB resource limit`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `VFS path depth exceeds 255 records`
-- `index string is too large`
-- `is too small to be a PAMT file`
-
 [`native/cdmw_full_archive_core/include/cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
 
 - `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL = 5`
@@ -2099,6 +2034,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `PALOC LZ4 literal run is outside its buffer`
 - `PALOC LZ4 match run is outside its output buffer`
 - `PALOC uncompressed size is out of bounds`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalogBuilder.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalogBuilder.cs)
+
+- `Character metadata exceeds 128 MiB: {entry.Path}`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveSession.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveSession.cs)
 
@@ -2230,18 +2169,6 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 - `Archive Refit source must be a non-empty mesh no larger than 256 MiB`
 - `Hair reference must be a non-empty mesh no larger than 256 MiB`
 
-[`native/cdmw_archive_core/src/archive_core_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_core_internal.hpp)
-
-- `path must not be empty`
-
-[`native/cdmw_archive_core/src/archive_decode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_decode.cpp)
-
-- `virtual path must not be empty`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `index path must not be empty`
-
 [`native/cdmw_full_archive_core/src/archive_core.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/archive_core.cpp)
 
 - `PAMT source paths must not be empty`
@@ -2353,10 +2280,6 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 
 - `PAMT has duplicate or invalid PAZ identifiers`
 
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `PAMT has duplicate or invalid PAZ identifiers`
-
 [`native/cdmw_full_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/pamt_index.cpp)
 
 - `PAMT has duplicate or invalid PAZ identifiers`
@@ -2449,12 +2372,10 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveCacheStore.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveCacheStore.cs)
 
-- `Archive generation is outside the v2 cache family.`
 - `The archive cache pointer does not name a generation of this cache.`
 - `The archive generation entry count is inconsistent.`
 - `The archive generation is incomplete.`
 - `The archive generation manifest does not match its source or pointer.`
-- `The archive generation manifest is empty.`
 - `The native index entry count does not match its generation manifest.`
 
 [`tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
@@ -2547,10 +2468,6 @@ La operación no puede demostrar que una escritura, reversión o restauración s
 
 Los ajustes, el esquema del documento o el protocolo no corresponden a esta compilación. Usa versiones coincidentes de la aplicación y sus programas auxiliares, revisa el ajuste indicado y abre o exporta de nuevo con el formato compatible. Conserva la configuración original antes de modificarla.
 
-[`cdmw/core/archive_entry_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_store.py)
-
-- `Archive entry store schema is unsupported.`
-
 [`cdmw/core/archive_resident_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_resident_index.py)
 
 - `Archive catalogue ranges/version are invalid.`
@@ -2632,6 +2549,7 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 [`cdmw/ui/archive_browser/game_table_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/game_table_actions.py)
 
+- `Add {count} changes? Writing a mod with this many changes can take minutes and cannot be stopped part-way.`
 - `Name the mod before writing it.`
 
 [`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
@@ -2642,6 +2560,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `An archive session must be published before applying a query.`
 
+[`cdmw/ui/archive_browser/speed_tuning_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/speed_tuning_actions.py)
+
+- `Speed Tuning export failed: {message}`
+
 [`cdmw/workers/archive_item_finder_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/archive_item_finder_workers.py)
 
 - `Converted thumbnail was not published.`
@@ -2651,10 +2573,6 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `could not finish writing {detail}`
 - `could not write entry output`
 - `could not write {detail}`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `could not atomically publish archive index`
 
 [`native/cdmw_full_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/pamt_index.cpp)
 
@@ -2678,6 +2596,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `Export destination changed while the export ran and now leads elsewhere. Nothing was published; choose a folder outside the game folder and export again.`
 - `Export destination is inside a game installation or holds game archives. CDMW does not write into the game folder; choose a folder outside it.`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalogService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalogService.cs)
+
+- `NPC catalogue was not published.`
 
 <a id="errors-archive-internal"></a>
 
@@ -2733,10 +2655,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The DLC id length does not match the file size.`
 - `The file ends inside a 32-bit field.`
 - `The key count does not match the file size.`
-
-[`cdmw/core/archive_entry_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_entry_store.py)
-
-- `surrogatepass`
 
 [`cdmw/core/archive_extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_extraction.py)
 
@@ -3055,6 +2973,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/mcp/browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py)
 
+- `A path list is a .txt or .csv file.`
 - `The catalogue no longer has this family member: {entry.path}.`
 - `The family contains no resolved mesh files.`
 - `The family is being prepared. Retry after its preview is ready.`
@@ -3259,6 +3178,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Animation and motion files were matched only within the resolved character dependency set; files the appearance does not name are not searched for across the whole archive.`
 
+[`cdmw/ui/archive_browser/dmm_added_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_added_files.py)
+
+- `DMM has nothing mounted at run time.`
+- `DMM no longer serves {row.game_path}. Press Find again.`
+- `ignore`
+
 [`cdmw/ui/archive_browser/edit_in_place.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/edit_in_place.py)
 
 - `The edit could not move to the Mesh Editor tab now.`
@@ -3434,6 +3359,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Could not build preview for {label}.`
 - `Preview failed for {label}: {message}`
 
+[`cdmw/ui/archive_browser/speed_tuning_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/speed_tuning_actions.py)
+
+- `No character action charts were found in the game archives.`
+- `Scaling the listed prefabs failed: {message}`
+- `The game's action charts are still being read.`
+
 [`cdmw/ui/archive_browser/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/workers.py)
 
 - `Archive preview failed: {exc}`
@@ -3449,6 +3380,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The edited result contains no mesh assets.`
 - `The prepared archive dependency set does not contain the requested file.`
 
+[`cdmw/ui/archive_browser/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/workspace.py)
+
+- `{type(self).__name__} object has no attribute {name}`
+
 [`cdmw/ui/mesh_editor/archive_refit_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/archive_refit_flow.py)
 
 - `Choose a body or armor archive mesh`
@@ -3458,6 +3393,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/mesh_editor/replace_from_archive_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_dialog.py)
 
 - `Source preparation failed.`
+- `module {__name__} has no attribute {name}`
+
+[`cdmw/ui/mesh_editor/replace_from_archive_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_flow.py)
+
+- `module {__name__} has no attribute {name}`
 
 [`cdmw/ui/shell/archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
 
@@ -3498,33 +3438,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `could not open {detail}`
 - `entry has zero original size`
 - `no .pamt files were found under {detail}`
-
-[`native/cdmw_archive_core/include/cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-[`native/cdmw_archive_core/src/archive_core.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_core.cpp)
-
-- `unknown native archive failure`
-
-[`native/cdmw_archive_core/src/archive_core_internal.hpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_core_internal.hpp)
-
-- `could not determine file size for {detail}`
-- `could not open {detail}`
-
-[`native/cdmw_archive_core/src/archive_decode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/archive_decode.cpp)
-
-- `could not determine PAZ size: {detail}`
-- `could not open PAZ file: {detail}`
-
-[`native/cdmw_archive_core/src/pamt_index.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/src/pamt_index.cpp)
-
-- `VFS path contains a parent cycle`
-- `VFS path offset is outside the name block`
-- `could not create archive index staging file`
-- `could not flush archive index staging file`
-- `no PAMT files were found under the archive root`
 
 [`native/cdmw_full_archive_core/include/cdmw_full_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/include/cdmw_full_archive_core.h)
 
@@ -3653,6 +3566,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNameIndexService.cs)
 
 - `Archive name index has trailing data.`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalog.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalog.cs)
+
+- `Give a model path, a model file name or a prefab name.`
+
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalogBuilder.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveNpcCatalogBuilder.cs)
+
+- `Appearance could not be read: {error.Message}`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveQueryService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveQueryService.cs)
 

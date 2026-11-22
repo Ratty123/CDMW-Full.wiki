@@ -153,41 +153,6 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 **Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi küçültün veya desteklenen parçalar halinde dışa aktarın. Biçim sınırı farklı bir iş akışı gerektirebilir; korumayı kaldırmayın veya kesilmiş sonucu zorlamayın.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Kaynak**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Kaynak**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Kaynak**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Kaynak**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullanın.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Kaynak**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi küçültün veya desteklenen parçalar halinde dışa aktarın. Biçim sınırı farklı bir iş akışı gerektirebilir; korumayı kaldırmayın veya kesilmiş sonucu zorlamayın.

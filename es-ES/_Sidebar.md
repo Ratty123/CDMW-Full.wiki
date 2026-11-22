@@ -23,6 +23,7 @@
 
 - [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor)
 - [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-placement-and-animations)
+- [Velocidad y prefabs](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-speed-and-prefabs)
 - [Texturas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-textures)
 
 **Utilidades**

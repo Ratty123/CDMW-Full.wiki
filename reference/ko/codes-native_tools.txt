@@ -153,41 +153,6 @@
 
 **소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- 필수 값, 선택 또는 관계가 도구의 규칙을 충족하지 않습니다. 표시된 필드, 범위, 아이템 또는 종속성을 수정하고 계획이나 검증 보고서를 다시 만드세요. 식별자를 추측하지 말고 해당 원본 데이터의 값을 사용하세요.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- 백엔드가 요청한 작업이나 입력을 지원하지 않습니다. 지원되는 방식을 사용하세요.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**소스**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - 입력이 크기, 개수, 인덱스 또는 리소스 제한을 초과합니다. 해당 선택을 줄이거나 지원되는 단위로 나누어 내보내세요. 형식 제한 때문에 다른 작업 흐름이 필요할 수 있습니다. 보호 검사를 제거하거나 잘린 결과를 강제로 만들지 마세요.

@@ -153,41 +153,6 @@ Questi identificatori provengono da ausiliari nativi, attività sulle texture e 
 
 **Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci la selezione interessata o esporta in parti supportate. Un limite del formato può richiedere un altro flusso di lavoro; non rimuovere la protezione né forzare un risultato troncato.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei dettagli allegati. Registra azione, messaggio completo, versione dell'applicazione/ausiliario e ingresso riproducibile. Riapri l'ultimo lavoro accettato; segnala errori ripetuti invece di forzare l'operazione.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- Un valore, una selezione o una relazione richiesta non rispetta le regole dello strumento. Correggi campo, intervallo, oggetto o dipendenza indicati e rigenera il piano o il rapporto di convalida. Usa gli identificatori dei dati sorgente corrispondenti senza inventarne altri.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei dettagli allegati. Registra azione, messaggio completo, versione dell'applicazione/ausiliario e ingresso riproducibile. Riapri l'ultimo lavoro accettato; segnala errori ripetuti invece di forzare l'operazione.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- Il motore non supporta l'operazione o l'input richiesto. Usa un percorso supportato.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Fonte**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci la selezione interessata o esporta in parti supportate. Un limite del formato può richiedere un altro flusso di lavoro; non rimuovere la protezione né forzare un risultato troncato.

@@ -523,6 +523,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/ui/archive_browser/virtual_path_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/virtual_path_lookup.py)
 
 - `Archive Browser could not show {display_path}; the catalogue session changed.`
+- `Could not look up the files: {message}`
 - `Could not look up {display_path}: {message}`
 
 CDMW 0.12.0-alpha.6

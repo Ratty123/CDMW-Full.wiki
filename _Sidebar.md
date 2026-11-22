@@ -23,6 +23,7 @@
 
 - [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor)
 - [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations)
+- [Speed & Prefabs](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-speed-and-prefabs)
 - [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures)
 
 **Utilities**

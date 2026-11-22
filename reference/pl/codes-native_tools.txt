@@ -153,41 +153,6 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 
 **Źródło**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
-**`CDMW_ARCHIVE_BUFFER_TOO_SMALL`**
-
-- Dane przekraczają limit rozmiaru, liczby, indeksu lub zasobów. Zmniejsz zaznaczenie albo eksportuj w obsługiwanych częściach. Limit formatu może wymagać innego sposobu pracy; nie usuwaj zabezpieczenia i nie wymuszaj uciętego wyniku.
-- `CDMW_ARCHIVE_BUFFER_TOO_SMALL = 5`
-
-**Źródło**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_FORMAT_ERROR`**
-
-- Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna jest w szczegółach. Zapisz działanie, pełny komunikat, wersję aplikacji/programu pomocniczego i dane pozwalające odtworzyć problem. Otwórz ostatnią zaakceptowaną pracę; zgłaszaj powtarzające się błędy zamiast wymuszać operację.
-- `CDMW_ARCHIVE_FORMAT_ERROR = 3`
-
-**Źródło**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_INVALID_ARGUMENT`**
-
-- Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popraw wskazane pole, zakres, przedmiot lub zależność i ponownie utwórz plan albo raport walidacji. Używaj identyfikatorów z odpowiednich danych źródłowych zamiast zgadywać zamienniki.
-- `CDMW_ARCHIVE_INVALID_ARGUMENT = 1`
-
-**Źródło**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_IO_ERROR`**
-
-- Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna jest w szczegółach. Zapisz działanie, pełny komunikat, wersję aplikacji/programu pomocniczego i dane pozwalające odtworzyć problem. Otwórz ostatnią zaakceptowaną pracę; zgłaszaj powtarzające się błędy zamiast wymuszać operację.
-- `CDMW_ARCHIVE_IO_ERROR = 2`
-
-**Źródło**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
-**`CDMW_ARCHIVE_UNSUPPORTED`**
-
-- Moduł wykonawczy nie obsługuje żądanej operacji lub danych. Użyj obsługiwanej metody.
-- `CDMW_ARCHIVE_UNSUPPORTED = 4`
-
-**Źródło**: [`cdmw_archive_core.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_core/include/cdmw_archive_core.h)
-
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - Dane przekraczają limit rozmiaru, liczby, indeksu lub zasobów. Zmniejsz zaznaczenie albo eksportuj w obsługiwanych częściach. Limit formatu może wymagać innego sposobu pracy; nie usuwaj zabezpieczenia i nie wymuszaj uciętego wyniku.

@@ -20,12 +20,6 @@
 - `{len(missing_refs)} referenced texture file(s) are missing on disk.`
 - `{len(tuple(missing_refs or ()))} referenced texture file(s) are missing on disk.`
 
-[`cdmw/core/external_model_audit_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit_check.py)
-
-- `material row(s) lack emissive present/missing evidence`
-- `nearby texture candidate(s) are available for missing references`
-- `referenced texture path(s) are missing`
-
 [`cdmw/core/final_package_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_preview.py)
 
 - `Material preflight override used; in-game result may inherit original tint/gloss/layers or render grey/missing textures.`
@@ -100,6 +94,12 @@
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Mesh Editor unavailable: {reason}`
+- `The archives have no file {missing[0]}.`
+
+[`cdmw/mcp/skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py)
+
+- `Browse Archives is unavailable.`
+- `The output folder does not exist: {folder}`
 
 [`cdmw/modding/mesh_edit_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_edit_ops.py)
 
@@ -246,10 +246,6 @@
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
 - `The collision volume source {edit.source} is missing from this edit.`
-
-[`cdmw/services/mesh_dotnet_experiment_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_experiment_output.py)
-
-- `Mesh .NET package output directory is unavailable.`
 
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
@@ -1002,6 +998,10 @@
 
 - `preview package preparation cancelled.`
 
+[`cdmw/services/mesh_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service.py)
+
+- `Export snapshot cancelled`
+
 [`cdmw/services/mesh_service_object_transform.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_object_transform.py)
 
 - `Mesh object transform cancelled`
@@ -1146,10 +1146,6 @@
 - `ZIP indexed read-only; content audit skipped because {skip_reason}.`
 - `ZIP indexed read-only; material inventory is not parsed until user enables temporary content audit.`
 
-[`cdmw/core/external_model_audit_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit_check.py)
-
-- `Unsupported external model audit tool: {tool or '<missing>'}.`
-
 [`cdmw/core/model_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/model_catalogue.py)
 
 - `Encrypted model archive member is not supported: {member.filename}`
@@ -1254,6 +1250,7 @@
 [`cdmw/modding/mesh_pamlod_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pamlod_builder.py)
 
 - `This PAMLOD layout currently supports position-only patching. Topology/UV edits are not supported for it yet ({layout.get('reason', 'unknown layout')}).`
+- `This PAMLOD's LOD0 geometry does not match its level block table, so its lower LODs cannot be kept safely after a LOD0 vertex count change.`
 
 [`cdmw/modding/mesh_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_skinning.py)
 
@@ -1821,10 +1818,6 @@
 
 - `This choice has incomplete or ambiguous dependencies.`
 
-[`cdmw/ui/mesh_editor/native_topology_updates.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/native_topology_updates.py)
-
-- `native replace-all topology snapshot is incomplete`
-
 [`cdmw/ui/mesh_editor/tab_dotnet_lifecycle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_lifecycle.py)
 
 - `status JSON could not be parsed`
@@ -1958,6 +1951,7 @@
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
 - `CDMW session payload is invalid: {0}`
+- `Preview Core batch decode worker failed`
 - `archive Refit material identity does not match its payload`
 - `invalid decoded jiggle snapshot reference`
 - `invalid host control payload`
@@ -2016,11 +2010,6 @@
 
 - `FBX ASCII material inventory inferred from embedded Material/Texture/Connection records; geometry import requires a selected Blender executable.`
 - `FBX binary material inventory inferred from embedded texture filename strings; geometry import requires a selected Blender executable.`
-
-[`cdmw/core/external_model_audit_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit_check.py)
-
-- `External model audit report is not a JSON object: {report_path}`
-- `source texture slot-route mismatch diagnostic(s) need review`
 
 [`cdmw/core/item_model_family.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_model_family.py)
 
@@ -2337,6 +2326,7 @@
 
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
+- `colours.{name} must be #RRGGBB.`
 - `{what}: '{key}' is not a part number.`
 
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
@@ -2344,6 +2334,17 @@
 - `Select a mesh in Browse Archives first, or give its path.`
 - `The Mesh Editor did not take the selection.`
 - `This Mesh Editor cannot light a part up.`
+
+[`cdmw/mcp/model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py)
+
+- `Row {row} is not a downloaded copy; only downloaded mirror folders can be deleted this way.`
+- `Row {row} is not a mirror model; only those have file URLs.`
+- `This row cannot be previewed in Browse Archives; download it first.`
+
+[`cdmw/mcp/skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py)
+
+- `Select a .pab skeleton in Browse Archives first (view_open selects one).`
+- `The Add Bones dialog refused the bones.`
 
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
@@ -2476,7 +2477,6 @@
 - `OBJ sidecar bone metadata vertex count mismatch for submesh {submesh_index}: expected {expected_vertices}, got {layout_vertices}.`
 - `OBJ sidecar is required for non-trivial mesh rebuilds.`
 - `OBJ sidecar lods must be a list.`
-- `OBJ sidecar material changed for submesh {submesh_index}: expected {expected_material}, got {actual_material}.`
 - `OBJ sidecar raw vertex record count mismatch for submesh {submesh_index}: expected {expected_count}, got {len(records)}.`
 - `OBJ sidecar source index map is required for indexed submeshes.`
 - `OBJ sidecar source index map length mismatch for submesh {submesh_index}: expected {expected_indices}, got {len(source_index_map)}.`
@@ -2487,6 +2487,7 @@
 - `OBJ sidecar texture changed for submesh {submesh_index}: expected {expected_texture}, got {actual_texture}.`
 - `OBJ sidecar topology changed for submesh {submesh_index}: expected {expected_indices} indices, got {actual_indices}.`
 - `OBJ sidecar topology changed: expected {len(expected_entries)} submeshes, got {len(submeshes)}.`
+- `Package sidecar material changed for submesh {submesh_index}: expected {expected_material}, got {actual_material}.`
 - `{path.name} has no companion of its own, and CDMW cannot choose between the companions of {path.stem} exports in {len(found)} formats ({', '.join((item.name for item in found))}). Rename the companion of the export you edited to {path.name}.meta.json.`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
@@ -2546,11 +2547,6 @@
 [`cdmw/modding/mesh_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_parser.py)
 
 - `PAC LOD index is invalid.`
-
-[`cdmw/modding/mesh_region_decompose.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_region_decompose.py)
-
-- `Cannot capture a body difference: no submesh shares the other body's topology.`
-- `Cannot capture a body difference: submesh count differs (base {len(base_submeshes)}, target {len(target_submeshes)}).`
 
 [`cdmw/modding/mesh_roundtrip.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_roundtrip.py)
 
@@ -2665,11 +2661,6 @@
 
 - `Invalid collision volume restore request.`
 - `Invalid collision volume {name}.`
-
-[`cdmw/services/mesh_dotnet_experiment_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_experiment_output.py)
-
-- `Mesh .NET edit operations must be a JSON list.`
-- `Mesh .NET {label} path is invalid.`
 
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
@@ -2805,6 +2796,7 @@
 - `Cannot add {role} mesh: {blockers[0]}`
 - `Delete Part cannot remove every Part because the editable mesh must retain geometry.`
 - `Delete Part requires at least one explicitly selected Part.`
+- `Deleting whole parts requires Free Edit. To remove a part from the exported game file, untick Include instead.`
 - `Edit Mesh cannot run {action} under the current output policy.`
 - `Edit Mesh cannot run {command}.`
 - `Edit Mesh cannot {operation} under the current output policy.`
@@ -2814,7 +2806,7 @@
 - `Finish named invalid hidden parts`
 - `Free Edit output folder must still be new; the selected destination now exists: {target}`
 - `Free Edit requires a valid new output folder before Finish.`
-- `Generate Tangents would split vertices and cannot be written by Exact PAC output. Choose Free Edit before generating tangents for this mesh.`
+- `Generate Tangents would split vertices along a UV seam, and Exact output cannot add vertices. Choose Free Edit before generating tangents for this mesh.`
 - `Mesh authoring action label must be text`
 - `Mesh authoring action params must be an object`
 - `Mesh candidate vertex indices must be integers`
@@ -2977,6 +2969,7 @@
 - `an adopted owned mesh cannot load a mutable layer project`
 - `native Mesh Editor clipboard selection sync failed`
 - `native mesh history snapshot capture failed and Python fallback was blocked`
+- `shared_base_mesh must be distinct from the adopted working mesh`
 - `{action} cannot run while native mesh state is dirty; export/read the native mesh first`
 - `{session.mesh_format or 'unknown'} cannot use {requested.value}`
 
@@ -3673,14 +3666,6 @@
 - `Partial PAMLOD geometry table is invalid`
 - `Partial PAMLOD geometry table is invalid or ambiguous`
 
-[`tools/audit_external_model_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_external_model_catalogue.py)
-
-- `Resume report must contain a JSON object: {path}`
-
-[`tools/refit_bulk_pilot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/refit_bulk_pilot.py)
-
-- `item {item_key} has no tribe/gender selectors to copy`
-
 [`tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs)
 
 - `headless LOD {lod_level} {name} undo/redo mismatch: baseline={baseline_fingerprint}, operation={}, undo={}, redo={}`
@@ -3788,6 +3773,7 @@
 - `Preview Core material layer semantics are invalid`
 - `Preview Core {role} path must be one owned filename`
 - `a pending Mesh Editor helper cannot handle {event} before open_session`
+- `a target of three finite numbers`
 - `archive Refit material reference is invalid`
 - `archive Refit materials require a mesh document`
 - `binary mesh path must be one owned document filename`
@@ -3855,6 +3841,7 @@
 - `This topology action requires Free Edit output`
 - `Tightness requires Surface or Rigid component mode on every selected garment.`
 - `Use the model's own weights. Its rig must be this model's game skeleton: export it with Export Rig GLB…, weight to it in Blender and keep the bones where they are.`
+- `{target} has no textures in the game's material, so it cannot take imported textures. Map {part} to another part, join it with one before exporting, or choose Keep Original Materials.`
 - `{target} is a helper material for the inside of the model and cannot take imported textures. Map {part} to a main part, join it with one before exporting, or choose Keep Original Materials.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_authoring.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_authoring.rs)
@@ -4711,6 +4698,10 @@
 - `Interpolated source skin weights are empty or invalid.`
 - `Source skin-weight row {source_index} is empty or invalid.`
 
+[`cdmw/mcp/mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py)
+
+- `That name is empty once cleaned up.`
+
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
 - `Cannot transfer displacement from an empty source mesh.`
@@ -5036,6 +5027,10 @@
 [`cdmw/services/mesh_service_resident_transaction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_resident_transaction.py)
 
 - `Resident interaction transaction has duplicate or non-finite vertex data.`
+
+[`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
+
+- `{target} already exists; choose another folder. CDMW does not replace it.`
 
 [`cdmw/services/pab_skeleton_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/pab_skeleton_edit_service.py)
 
@@ -5698,10 +5693,6 @@
 
 設定、文件結構描述或通訊協定與此建置的需求不符。請使用相符的應用程式和輔助程式版本，檢查指出的設定，並以支援的格式重新開啟或匯出。修改前先保留原始設定。
 
-[`cdmw/core/external_model_audit_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit_check.py)
-
-- `Unsupported external model audit schema_version: {schema_version or '<missing>'}.`
-
 [`cdmw/domain/mesh/cloth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cloth.py)
 
 - `Invalid cloth influence settings.`
@@ -5728,6 +5719,12 @@
 [`cdmw/domain/mesh/physics_profile.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/physics_profile.py)
 
 - `Invalid physics profile settings.`
+
+[`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
+
+- `The Mesh Editor did not report its view settings.`
+- `The Mesh Editor did not take the view settings.`
+- `This Mesh Editor helper does not take its view settings from CDMW; it is older than this app (host_view_state_v1).`
 
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
@@ -5873,6 +5870,7 @@
 - `CDMW reported a protocol error`
 - `CDMW session protocol failed: {0}`
 - `a pending Mesh Editor helper accepts only its own protocol`
+- `protocol failure: {}`
 - `schema, protocol, renderer, or edit backend does not match`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs)
@@ -5888,7 +5886,6 @@
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs)
 
 - `CDMW protocol failure: {message}`
-- `protocol failure`
 
 [`tools/rust_mesh_lab/crates/cdmw_mesh/src/cloth.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/cloth.rs)
 
@@ -5920,6 +5917,7 @@
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
 - `Export PAC As writes a .pac file.`
+- `Export rig GLB writes into 'folder', an existing folder outside the game.`
 - `Free Edit writes an editable package: give 'destination', an existing folder outside the game.`
 
 [`cdmw/modding/mesh_exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_exporter.py)
@@ -6080,6 +6078,10 @@
 
 - `hair publication queue is full: {e}`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
+
+- `Flip Normals reverses face winding, which Exact output cannot write. Choose Free Edit to flip faces.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs)
 
 - `Neutral export failed: {message}`
@@ -6120,13 +6122,6 @@
 - `{len(tuple(ambiguous_refs or ()))} ambiguous texture role assignment(s) need manual review.`
 - `{len(tuple(unresolved_candidates or ()))} unresolved texture candidate(s) available for manual review.`
 - `{len(unresolved_candidates)} unresolved texture candidate(s) available for manual review.`
-
-[`cdmw/core/external_model_audit_check.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit_check.py)
-
-- `Blocking external model audit risk flag(s): {detail}`
-- `External model audit has no model rows.`
-- `Review external model audit risk flag: {flag}.`
-- `model audit row(s) failed`
 
 [`cdmw/core/final_package_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_preview.py)
 
@@ -6375,24 +6370,48 @@
 
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
+- `A part can be in show_parts or hide_parts, not both.`
 - `An edge of part {part} is not two of its vertices 0 to {count - 1}.`
+- `Give 'path', a new .json file outside the game.`
 - `Give translate, rotate_degrees or scale.`
+- `Morph presets and fitting setups are saved as .json files.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
 - `Part {part} has triangles 0 to {count - 1}.`
 - `Part {part} has vertices 0 to {count - 1}.`
+- `The Mesh Editor did not report its camera.`
+- `The Mesh Editor did not take the camera.`
 - `The Mesh Editor did not take the command.`
 - `The Mesh Editor is working on the last request; try again in a moment.`
 - `The mesh has parts 0 to {len(parts) - 1}.`
 - `The {family} commands are: {', '.join(PANEL_COMMANDS[family])}.`
+- `There is no package at {path}.`
 - `This Mesh Editor helper does not take editing commands from CDMW; it is older than this app (host_edit_commands_v1).`
+- `This Mesh Editor helper does not take its camera from CDMW; it is older than this app (host_camera_v1).`
+- `This Mesh Editor helper does not take its lighting or Studio look from CDMW; it is older than this app (host_view_look_v1).`
 - `This Mesh Editor helper does not take its panels' commands from CDMW; it is older than this app (host_panel_commands_v1).`
 - `{what}: the mesh has parts 0 to {len(parts) - 1}.`
 
+[`cdmw/mcp/mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py)
+
+- `Give the draft's name.`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `That button is not shown: finish the edit first (mesh_finish), and Return to Create New Item only shows for a Create New Item model.`
+- `There is no project {project}; make it in Drafts & Mods first.`
+- `This mesh has no draft to name: open it from Browse Archives first.`
+
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
+- `Browse Archives could not show this set.`
+- `Browse Archives did not find the set's files in time.`
+- `Browse Archives did not show {first} as part of the set.`
 - `Browse Archives did not show {wanted} as a mesh it can open. search_archive finds the path of a .pac, .pam or .pamlod file.`
-- `Export an .obj or .glb file (FBX needs Blender: use the Export Mesh File button through app_ui_act).`
+- `Browse Archives is listing its files again; call mesh_open once more.`
+- `Export a .glb, .fbx or .obj file, as the editor's Export menu offers.`
+- `Give path, set or ticked_parts, not more than one.`
+- `Load the archives in Browse Archives first.`
+- `Offered for a model that is part of a worn set opened from Item Finder.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `The Mesh Editor did not open this set; app_state shows why.`
 - `The Mesh Editor did not take the command.`
 - `The Mesh Editor did not take the export.`
 - `The Mesh Editor has no command {call.arguments['command']}. commands_list with context mesh_editor lists them.`
@@ -6400,14 +6419,24 @@
 - `The Mesh Editor is not asking whether to continue a draft.`
 - `The Mesh Editor is still preparing this mesh; mesh_state says when it is ready.`
 - `The Mesh Editor is working on the last request; try again in a moment.`
+- `The Scene panel has no ticked parts of a set to open.`
 - `The mesh has parts 0 to {len(parts) - 1}.`
+- `The set names a file twice.`
 - `This Mesh Editor helper does not take commands from CDMW; it is older than this app.`
 
 [`cdmw/mcp/model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py)
 
 - `A checked row is absent from the current Model Library results.`
+- `Give the rows of the downloaded copies to delete.`
+- `The delete question has no Delete button.`
+- `There is no result row {row}.`
 - `Use models_output with download_use for a mirror row.`
 - `Wait for the current Model Library task to finish.`
+
+[`cdmw/mcp/skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py)
+
+- `Give 1 to {MAX_BONES} bones.`
+- `position, angles and scale take three numbers each.`
 
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
@@ -6566,7 +6595,10 @@
 [`cdmw/modding/mesh_pamlod_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pamlod_builder.py)
 
 - `PAMLOD LOD0 entry rebuild supports at most 65535 vertices per entry.`
+- `PAMLOD lower LOD vertex lies outside its stated level block.`
 - `PAMLOD topology-changing rebuild is currently supported for LOD0 only.`
+- `Rebuilt PAMLOD level block table does not validate; the output was not written.`
+- `Rebuilt PAMLOD lower LODs do not read back as the source levels; the output was not written.`
 
 [`cdmw/modding/mesh_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_parser.py)
 
@@ -6706,13 +6738,6 @@
 - `Another file with this PABV's path is already part of this edit.`
 - `Choose a collision volume set to edit.`
 - `Load that collision volume set before editing it.`
-
-[`cdmw/services/mesh_dotnet_experiment_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_experiment_output.py)
-
-- `Mesh .NET package output directory escapes its package root.`
-- `Mesh .NET {label} path aliases an input OBJ.`
-- `Mesh .NET {label} path contains traversal.`
-- `Mesh .NET {label} path escapes the package output directory.`
 
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
@@ -7393,6 +7418,7 @@
 
 - `Run validation successfully before building a mesh mod.`
 - `The mod was not built. {message}`
+- `module {__name__} has no attribute {name}`
 
 [`cdmw/ui/mesh_editor/tab_dotnet_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_commands.py)
 
@@ -7594,6 +7620,7 @@
 - `External Model`
 - `Model library import failed: {message}`
 - `This is a model-library preview. It has not been imported or written into any game archive.`
+- `module {__name__} has no attribute {name}`
 - `{scene_path.name} could not be imported. {message}`
 
 [`cdmw/ui/text_search/preview_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/text_search/preview_panel.py)
@@ -7859,17 +7886,6 @@
 - `Partial PAMLOD geometry block has inconsistent sizes or offsets`
 - `Partial PAMLOD geometry blocks do not match the archive size`
 
-[`tools/mesh_pipeline.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/mesh_pipeline.py)
-
-- `error`
-
-[`tools/refit_bulk_pilot.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/refit_bulk_pilot.py)
-
-- `Build the native mesh core first, or set CDMW_MESH_CORE_BIN.`
-- `No archive entries under {game_root}: {errors[:1]}`
-- `{args.stage} needs --inventory`
-- `{variation} is not in the game archive.`
-
 [`tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_asset_probe/src/headless.rs)
 
 - `headless LOD {lod_level} {name} changed an out-of-scope normal {handle:?}`
@@ -7968,9 +7984,12 @@
 - `Preview Core {role} path escaped the session root`
 - `Preview Core {role} reference does not match its binary contract`
 - `Preview Core {role} size does not match`
+- `a distance above zero`
+- `a part to be in show_parts or hide_parts, not both`
 - `binary mesh path escaped the session root`
 - `binary mesh reference size does not match`
 - `cdmw_command names no command CDMW may send`
+- `colours as an object`
 - `document has no source LOD {lod_index}`
 - `effect sprite path escaped the package texture directory`
 - `effect sprite reference does not match its DDS contract`
@@ -7993,6 +8012,8 @@
 - `mesh_slider_profiles contains a link at {}`
 - `open_session needs a manifest path`
 - `run_command names no editor command`
+- `set_camera needs {what}`
+- `set_view_state needs {what}`
 - `source LOD {source_lod_index} is not present in the authoring document`
 - `surface-profile anisotropy was not enabled for rendering`
 - `surface-profile confidence does not match its category`
@@ -8002,6 +8023,7 @@
 - `texture reference size does not match`
 - `texture_update {what}`
 - `unknown hairstyle preset`
+- `{key} to be part numbers`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs)
 
@@ -8265,6 +8287,7 @@
 - `the {role:?} role is not sampled by the current material approximation`
 - `triangle index count is not divisible by three`
 - `{} normals have {} cached tangents`
+- `{} positions have {} authored tangents`
 - `{} positions have {} normals and {} texture coordinates`
 - `{} positions have {} tangents`
 - `{} triangles have {} material owners`

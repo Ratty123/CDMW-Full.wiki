@@ -18,38 +18,6 @@
 
 - `- Entry metadata unavailable in the current archive view.`
 
-[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-- `Source mod directory is missing: {source}`
-
-[`tools/capture_crimson_renderdoc_frame.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/capture_crimson_renderdoc_frame.py)
-
-- `game_exe_missing`
-- `renderdoccmd_not_found`
-
-[`tools/export_renderdoc_candidate_truth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/export_renderdoc_candidate_truth.py)
-
-- `candidate rank not found: {rank}`
-
-[`tools/process_renderdoc_capture_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/process_renderdoc_capture_reports.py)
-
-- `rdc_not_found`
-- `renderdoccmd_not_found`
-
-[`tools/trigger_renderdoc_capture_api.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/trigger_renderdoc_capture_api.py)
-
-- `rustc_not_found`
-
-<a id="errors-capture-helper"></a>
-
-### 辅助程序缺失或不兼容
-
-辅助程序、库或必需的运行环境缺失、被阻止或来自其他构建。请使用完整且匹配的CDMW发行包，并检查报告的可执行文件路径。保留辅助程序的错误输出，不要从无关网站下载单独的DLL。
-
-[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-- `Crimson Desert executable is missing: {exe}`
-
 <a id="errors-capture-timeout"></a>
 
 ### 超时
@@ -66,23 +34,9 @@
 
 后端不支持所请求的操作或输入。请使用受支持的方式。
 
-[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-- `Unsupported mouse button: {button}`
-
 [`cdmw/workers/research_analysis_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/research_analysis_workers.py)
 
 - `Unsupported research detail kind: {request.kind}`
-
-<a id="errors-capture-format"></a>
-
-### 无效或不完整的文件数据
-
-读取器发现异常的文件头、编码、布局或不完整的数据。请确认文件类型和匹配的配套文件，再尝试未经修改的原件，或使用支持的设置重新导出。仅有解析错误并不能证明游戏安装已损坏。
-
-[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-- `Could not read game client bounds.`
 
 <a id="errors-capture-input"></a>
 
@@ -90,36 +44,10 @@
 
 必需的值、选择或关系不符合工具规则。请修正指出的字段、范围、物品或依赖项，再重新生成计划或验证报告。使用对应源数据中的标识符，不要猜测替代值。
 
-[`cdmw/rendering/renderdoc_truth_pass.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/renderdoc_truth_pass.py)
-
-- `RenderDoc truth JSON must be an object`
-
-[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-- `Refusing to sync anything except TestRunSword.`
-
 [`cdmw/workers/research_analysis_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/research_analysis_workers.py)
 
 - `Mip detail requires an output root.`
 - `Research analysis snapshots require dataclass rows.`
-
-[`tools/export_renderdoc_candidate_truth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/export_renderdoc_candidate_truth.py)
-
-- `--draw-candidates-json or --dispatch-candidates-json required`
-
-[`tools/process_renderdoc_capture_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/process_renderdoc_capture_reports.py)
-
-- `--capture-xml and --blob-zip required unless --rdc is supplied`
-
-<a id="errors-capture-limits"></a>
-
-### 资源与格式限制
-
-输入超出大小、数量、索引或资源限制。请缩小相关选择，或按支持的部分分批导出。格式限制可能需要改用其他流程；不要移除保护检查或强行生成被截断的结果。
-
-[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-- `Preview has too many highlights; raise roughness or reduce specular/environment reflection.`
 
 <a id="errors-capture-empty"></a>
 
@@ -127,9 +55,9 @@
 
 操作没有可用的输入、选择、匹配结果或待处理更改。请检查筛选条件与路径，加载所需数据并选择目标内容。输出为空并不能证明导出或安装成功。
 
-[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
+[`cdmw/mcp/research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py)
 
-- `Game client bounds were empty.`
+- `Run a research refresh first; the texture analysis report is empty.`
 
 <a id="errors-capture-internal"></a>
 
@@ -147,54 +75,15 @@
 
 - `No format report matches {key}.`
 - `No research note has the key {key}.`
-
-[`cdmw/rendering/ingame_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/ingame_capture.py)
-
-- `Captured game client area.`
-- `Could not capture game window: {exc}`
-- `Could not launch Crimson Desert: {exc}`
-- `Could not map game client point to screen.`
-- `Could not move cursor inside game window.`
-- `Could not send key {key_label} to game window.`
-- `Focused game window and clicked inside client area.`
-- `Game window did not have focus after prompt interaction.`
-- `Game window did not have focus; skipped key {key_label}.`
-- `Game window did not have focus; skipped window capture.`
-- `Game window did not have focus; skipped {button_key} mouse click.`
-- `In-game window capture is only available on Windows.`
-- `Key send is only available on Windows.`
-- `Launched Crimson Desert process.`
-- `Mouse input is only available on Windows.`
-- `No running Crimson Desert game window was found.`
-- `Sent key {key_label} to game window.`
-- `Sent {button_key} mouse click to game window.`
-- `Start/load the game, then rerun capture or pass --launch-game when launch is intended.`
-- `Window capture is only available on Windows.`
-- `Window interaction is only available on Windows.`
-
-[`cdmw/rendering/test_run_sword_tuning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/test_run_sword_tuning.py)
-
-- `Preview has more blue than the reference; check gem base/emissive color and possible red/blue channel swizzle.`
-- `Preview has weaker masked detail contrast than the reference; increase masked detail contrast before brightness hacks.`
-- `Preview is brighter than the reference; lower source brightness or compress the metal base tone response.`
-- `Preview is darker than the reference; raise source brightness slightly or lift the neutral metal base/tone response.`
-- `Preview is less saturated than the reference; increase tint strength or masked green/gold/silver layer visibility.`
-- `Preview is more saturated than the reference; reduce tint strength or masked layer saturation.`
-- `Preview lacks highlights; lower roughness or raise specular/environment reflection.`
-- `Reference contains gold that preview under-represents; raise masked gold strength or mask contrast.`
-- `Reference contains green that preview under-represents; raise masked green strength or mask visibility.`
-- `Reference contains red that preview under-represents; check gem base/emissive color and red channel handling.`
-- `Reference contains silver that preview under-represents; raise masked silver strength or neutral metal base visibility.`
+- `References are still being resolved; wait for research_read status.`
+- `Save the report as a .csv or .json file.`
+- `The report export did not finish in time; CDMW's status line says why.`
 
 [`cdmw/services/engine_capture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/engine_capture.py)
 
 - `No preview host is running.`
 - `The preview process could not capture the thumbnail.`
 - `The preview process did not answer the thumbnail capture in time.`
-
-[`tools/extract_renderdoc_shader_blobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/extract_renderdoc_shader_blobs.py)
-
-- `replace`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs)
 

@@ -23,6 +23,7 @@
 
 - [Editor di mesh](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-mesh-editor)
 - [Posizionamento e animazioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-placement-and-animations)
+- [Velocità e prefab](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-speed-and-prefabs)
 - [Texture](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-textures)
 
 **Utilità**

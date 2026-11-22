@@ -152,10 +152,6 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 
 - `DDS candidate skipped:missing header:`
 
-[`tools/build_mesh_material_profile_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/build_mesh_material_profile_corpus.py)
-
-- `Representative {category} PAC is missing: {virtual_path}`
-
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
 
 - `Preview Core material graph is missing its base layer`
@@ -260,6 +256,11 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 
 - `Compiled material payload could not be sent.`
 - `compiled material payload could not be sent`
+
+[`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
+
+- `a replaced DDS kept its old header`
+- `prepared DDS header misread`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
 
@@ -416,10 +417,6 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `rejected layer-selector mask candidate`
 - `rejected placeholder candidate`
 - `rejected support-only skin detail candidate`
-
-[`tools/audit_pac_xml_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_pac_xml_material_authority.py)
-
-- `Resume report must contain a JSON object: {args.out_json}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
 
@@ -933,20 +930,9 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
 
 - `DDS read failed:`
-
-[`tools/audit_crimson_material_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_crimson_material_profiles.py)
-
-- `replace`
-
-[`tools/audit_pac_xml_material_authority.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/audit_pac_xml_material_authority.py)
-
-- `PAC_XML audit source has no readable owner`
-- `replace`
-
-[`tools/build_mesh_material_profile_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/build_mesh_material_profile_corpus.py)
-
-- `Could not prepare canonical real PAC.`
-- `Representative hair PAC resolved no source DDS resources: {entry.path}`
+- `a larger prepared DDS was not read from its own file`
+- `a prepared DDS was written to the cache`
+- `prepared DDS shares a cache identity`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
 

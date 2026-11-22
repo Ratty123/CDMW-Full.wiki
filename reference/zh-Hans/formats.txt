@@ -71,9 +71,23 @@
 
 - `{label} is missing required field(s): {', '.join(missing)}.`
 
+[`cdmw/mcp/hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py)
+
+- `Browse Archives is unavailable.`
+- `The output folder does not exist: {folder}`
+
+[`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
+
+- `Browse Archives is unavailable.`
+- `The output folder does not exist: {folder}`
+
 [`cdmw/services/independent_prefab_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_package.py)
 
 - `A required prefab replacement resource is missing.`
+
+[`cdmw/services/prefab_speed_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/prefab_speed_service.py)
+
+- `Not speed values of this prefab: {', '.join(map(str, missing))}.`
 
 [`cdmw/ui/archive_browser/hkx_document_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_document_actions.py)
 
@@ -130,6 +144,10 @@
 ### 已取消的操作
 
 操作已取消，或其所属窗口/对象已关闭。取消不代表输入损坏。请保留最后接受的工作成果，并在再次尝试前检查输出或恢复报告。
+
+[`cdmw/services/prefab_speed_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/prefab_speed_service.py)
+
+- `The prefab search was cancelled.`
 
 [`cdmw/ui/archive_browser/prefab_inspector_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/prefab_inspector_dialog.py)
 
@@ -205,9 +223,10 @@
 - `unsupported name count {count}`
 - `unsupported prefab version {version}`
 
-[`cdmw/core/prefab_corpus_report.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report.py)
+[`cdmw/core/prefab_component_graft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_component_graft.py)
 
-- `Report {index} has unsupported format.`
+- `{collection.member_name} lists {keys} preamble key(s) with element indexes; adding or removing its elements is not supported`
+- `{collection.member_name} lists {keys} preamble key(s); adding or removing its elements is not supported`
 
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
 
@@ -270,10 +289,6 @@
 [`native/cd_hkx/src/readiness.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/readiness.rs)
 
 - `Unsupported structure`
-
-[`native/cdmw_item_composer/src/paloc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/paloc.cpp)
-
-- `unsupported PALOC container version {detail}`
 
 <a id="errors-formats-format"></a>
 
@@ -386,25 +401,6 @@
 - `the target prefab did not decode completely: unknown`
 - `the target prefab did not decode completely: {tdoc.walk_note}`
 
-[`cdmw/core/prefab_corpus_edit_probes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_edit_probes.py)
-
-- `Experimental length-changing rebuild probe failed parser/layout/JSON checks.`
-- `Experimental placement length-changing rebuild probe failed parser/layout/JSON checks.`
-
-[`cdmw/core/prefab_corpus_probe_metrics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_probe_metrics.py)
-
-- `Array count-hint descriptor mutation did not survive parser/rebuild checks.`
-- `Descriptor word3 mutation did not survive parser/rebuild checks.`
-- `No non-header preserved span available for direct mutation.`
-- `Preserved unknown byte mutation did not survive parser/rebuild checks.`
-- `Reference descriptor word3 mutation did not survive parser/rebuild checks.`
-- `Transform descriptor word3 mutation did not survive parser/rebuild checks.`
-
-[`cdmw/core/prefab_corpus_report_stages_1.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report_stages_1.py)
-
-- `array theoretical payload later fits are separated by strings or member declarations`
-- `transform theoretical payload later fits are separated by strings or member declarations`
-
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
 
 - `Prefab edit JSON layout rebuild did not account for the full payload.`
@@ -431,6 +427,10 @@
 - `Could not read {entry.path}: {exc}`
 - `Could not read {entry.path}: {result}`
 
+[`cdmw/ui/speed_prefabs/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/speed_prefabs/workspace.py)
+
+- `Could not read {path}: {exc}`
+
 [`native/cd_hkx/src/editing.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/editing.rs)
 
 - `record {record_index} stride changed from decoded {} to {stride}`
@@ -445,14 +445,6 @@
 - `Could not fully decode TNA1 type {index}: {error}`
 - `Truncated Havok packed integer.`
 - `Unexpected end of Havok packed integer stream.`
-
-[`native/cdmw_item_composer/src/paloc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/paloc.cpp)
-
-- `PALOC container LZ4 decompression failed: {detail}`
-- `PALOC container compressed size does not match its bytes`
-- `PALOC container header is truncated`
-- `record header runs past the table`
-- `record {detail} is not UTF-8`
 
 [`tools/format_explorer/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/format_explorer/tab.py)
 
@@ -594,6 +586,7 @@
 
 [`cdmw/core/prefab_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_binary.py)
 
+- `expected a collection here but found count {count}`
 - `expected a collection here but found {_describe_cursor(cursor)} (read count {count}, kind {kind})`
 - `invalid indexed object-list reference on {member.name}`
 - `invalid member count`
@@ -601,6 +594,7 @@
 - `invalid motion object-list reference on {member.name}`
 - `invalid motion root mask width {width}`
 - `invalid numeric array {member.name}: {count} elements`
+- `invalid object-list preamble on {member.name} at 0x{at}`
 - `invalid stated motion component {type_index} for mask 0x{mask}`
 
 [`cdmw/core/prefab_binary_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_binary_edit.py)
@@ -618,20 +612,6 @@
 - `the target prefab's walk is not determined; refusing to splice into it`
 - `the target's {collection_member} collection declares {t_coll.count} element(s) and walked {len(t_coll.elements)}; refusing`
 - `type {item.type_name} does not re-encode to its own bytes; refusing to grow the type table`
-
-[`cdmw/core/prefab_corpus_edit_probes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_edit_probes.py)
-
-- `Same-length placement edit probe changed unexpected bytes or broke layout accounting.`
-
-[`cdmw/core/prefab_corpus_report.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report.py)
-
-- `Merged shard coverage ends at {cursor}; expected {files_discovered}.`
-- `Report {report_index} covers [{start}, {end}); expected start {cursor}.`
-- `Report {report_index} is a sample report, not a contiguous shard.`
-
-[`cdmw/core/prefab_corpus_report_stages_1.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report_stages_1.py)
-
-- `potential offset references in preserved prefab bytes must be understood before resizing`
 
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
 
@@ -669,6 +649,19 @@
 - `Prefab edit JSON source path does not match the selected prefab.`
 - `Prefab placement replacement must be ASCII in V1.`
 
+[`cdmw/mcp/hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py)
+
+- `Joints cannot change while another file's collision is used.`
+- `Select a Crimson Desert .hkx file in Browse Archives first (view_open selects one).`
+- `The HKX Physics Editor is not open. Select a .hkx file and call files_hkx_edit with action open.`
+- `The HKX Physics Editor refused the save.`
+- `{key} cannot change on this joint.`
+
+[`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
+
+- `Row {row} ({child.text(0)}) cannot change.`
+- `Select a .prefab file in Browse Archives first (view_open selects one).`
+
 [`cdmw/services/hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
 
 - `Replacing the collision cannot be combined with other edits.`
@@ -687,6 +680,13 @@
 - `Select at least one prefab replacement.`
 - `Select between one and 128 existing prefab replacements.`
 - `The prefab target is not an existing shipped resource: {path}.`
+
+[`cdmw/services/prefab_speed_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/prefab_speed_service.py)
+
+- `Offset {edit.offset} is not a speed value this prefab holds.`
+- `The factor must be between {MIN_SCALE} and {MAX_SCALE}.`
+- `This prefab's values cannot be changed: {state}.`
+- `{what} must be finite numbers.`
 
 [`cdmw/ui/archive_browser/hkx_document_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_document_actions.py)
 
@@ -728,11 +728,21 @@
 - `Partly read. {head}{where} What is shown was read from the file; the rest uses a structure this tool cannot follow yet. You can still swap a file for another whose name is exactly the same length - that moves nothing in the file - but anything that would resize it is refused.{caveat}`
 - `Refused: {exc}`
 
+[`cdmw/ui/archive_browser/prefab_inspector_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/prefab_inspector_editing.py)
+
+- `The factor must be above 0 and at most 100.`
+- `This prefab is only partly read, so its values cannot be changed.`
+
 [`cdmw/ui/archive_browser/prefab_inspector_structure.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/prefab_inspector_structure.py)
 
 - `Refused: save or undo the pending changes before changing the object list.`
 - `Refused: this prefab is not fully readable, so objects cannot be added or removed.`
 - `Refused: {exc}`
+
+[`cdmw/ui/speed_prefabs/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/speed_prefabs/workspace.py)
+
+- `Factors cannot be applied`
+- `These factors cannot be applied: {exc}`
 
 [`native/cd_hkx/src/editing.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/editing.rs)
 
@@ -755,12 +765,6 @@
 - `native no-edit segment '{}' byte length mismatch: declared {}, actual {}`
 - `native no-edit segment coverage ended at 0x{:X}, expected file length 0x{:X}`
 - `native no-edit segment gap before 0x{:X}: expected 0x{:X}`
-
-[`tools/report_prefab_json_import_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/report_prefab_json_import_corpus.py)
-
-- `--merge-reports cannot be combined with --shard-dir.`
-- `--shard-size must be greater than 0.`
-- `source path is required unless --merge-reports is used.`
 
 <a id="errors-formats-limits"></a>
 
@@ -835,17 +839,6 @@
 
 - `type table too large`
 
-[`cdmw/core/prefab_corpus_probe_metrics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_probe_metrics.py)
-
-- `Array count-hint descriptor word is outside the payload.`
-- `Descriptor word3 is outside the payload.`
-- `Reference descriptor word3 is outside the payload.`
-- `Transform descriptor word3 is outside the payload.`
-
-[`cdmw/core/prefab_corpus_report.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report.py)
-
-- `Report {report_index} used discovery_limit and cannot prove full corpus coverage.`
-
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
 
 - `Prefab edit JSON layout span points outside the payload.`
@@ -860,6 +853,10 @@
 - `The logical prefab replacement size limit is exhausted.`
 - `The replacement count limit is exhausted.`
 
+[`cdmw/services/prefab_speed_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/prefab_speed_service.py)
+
+- `{value.member}: the value is too large for this field.`
+
 [`native/cd_hkx/src/editing.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/editing.rs)
 
 - `patched float value is outside the conservative safe range`
@@ -869,10 +866,6 @@
 
 - `HKX collision preview geometry limit reached; remaining shapes were omitted.`
 - `preview geometry limit`
-
-[`native/cdmw_item_composer/src/paloc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/paloc.cpp)
-
-- `PALOC container uncompressed size is out of bounds`
 
 <a id="errors-formats-empty"></a>
 
@@ -891,6 +884,7 @@
 
 [`cdmw/core/prefab_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_binary.py)
 
+- `unselected {member.name}{where} is not empty at 0x{cursor.pos - 4}`
 - `unselected {member.name}{where} is not empty at 0x{cursor.pos}`
 
 [`cdmw/ui/archive_browser/hkx_document_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_document_actions.py)
@@ -914,10 +908,6 @@
 [`native/cd_hkx/src/no_edit.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/no_edit.rs)
 
 - `HKX input is empty`
-
-[`native/cdmw_item_composer/src/paloc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/paloc.cpp)
-
-- `a localization key cannot be empty`
 
 <a id="errors-formats-conflict"></a>
 
@@ -950,11 +940,6 @@
 
 - `the donor element carries no 40-byte _offsetTransform to overwrite`
 
-[`cdmw/core/prefab_corpus_report_stages_1.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report_stages_1.py)
-
-- `array theoretical payload ownership is blocked by immediate string-span overlap`
-- `transform theoretical payload ownership is blocked by immediate string-span overlap`
-
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
 
 - `Duplicate prefab references must all be present before editing.`
@@ -971,10 +956,6 @@
 
 - `A duplicate or non-prefab replacement target is unsupported: {path}.`
 
-[`native/cdmw_item_composer/src/paloc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/paloc.cpp)
-
-- `localization key '{detail}' already exists in the table`
-
 <a id="errors-formats-stale"></a>
 
 ### 已变更或过期的状态
@@ -984,10 +965,6 @@
 [`cdmw/core/prefab_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_binary.py)
 
 - `name record entries are out of order`
-
-[`cdmw/core/prefab_corpus_edit_probes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_edit_probes.py)
-
-- `Same-length resource edit probe changed unexpected bytes or broke layout accounting.`
 
 <a id="errors-formats-integrity"></a>
 
@@ -1117,6 +1094,7 @@
 [`cdmw/core/archive_hkx_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_hkx_editing.py)
 
 - `Patch SDK {document_sdk} does not match HKX SDK {summary.sdk_version}.`
+- `The HKX document has different edits under "shapes" and "collision_shapes". They are two copies of the same list; make the edit in one of them.`
 - `{record_label} does not reference a valid ITEM record.`
 - `{shape_label}.capsule_endpoints does not reference a valid two-row hkFloat3 record.`
 - `{shape_label}.capsule_radius does not reference a valid hknpCapsuleShape record.`
@@ -1284,6 +1262,7 @@
 - `no pointer record near 0x{cursor.pos}`
 - `non-utf8 string at 0x{start}`
 - `numeric array {member.name} opens with kind {kind}, not 0 or 1`
+- `object-list preamble on {member.name} lists {keys} keys`
 - `pointee length {declared} != {actual}`
 - `pointer at 0x{cursor.pos} is not self-relative`
 - `string array {member.name} has {count} elements`
@@ -1327,63 +1306,6 @@
 - `the target has {len(targets)} {collection_member} collection(s), none at index {target_collection}`
 - `the target's own strings did not survive the graft in order`
 
-[`cdmw/core/prefab_corpus_audit_rows_0.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_audit_rows_0.py)
-
-- `Prefab JSON import, layout rebuild, or same-length edit probe failed.`
-
-[`cdmw/core/prefab_corpus_audit_stages.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_audit_stages.py)
-
-- `Edit probes disabled for no-edit-only corpus scan.`
-
-[`cdmw/core/prefab_corpus_edit_probes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_edit_probes.py)
-
-- `Experimental placement length-changing rebuild probe failed offset-candidate remap checks.`
-- `No editable placement field with a safe length-changing probe candidate.`
-- `No editable placement field with a safe same-length probe candidate.`
-- `No editable resource reference with a safe length-changing probe candidate.`
-- `No editable resource reference with a safe same-length probe candidate.`
-- `Placement length-changing probe did not increase byte length.`
-- `Prefab edit document has no editable object.`
-- `Prefab edit document has no placement field rows.`
-- `Prefab edit document has no resource reference rows.`
-
-[`cdmw/core/prefab_corpus_probe_metrics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_probe_metrics.py)
-
-- `No array descriptor with a nonzero count hint.`
-- `No non-array/non-reference/non-transform descriptor with a nonzero word3.`
-- `No reference descriptor with a nonzero word3.`
-- `No transform descriptor with a nonzero word3.`
-
-[`cdmw/core/prefab_corpus_report.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report.py)
-
-- `Report {index} edit probe mode differs.`
-- `Report {index} files_discovered differs.`
-- `Report {index} has no rows array.`
-- `Report {index} source_paths differ.`
-- `Report {index} source_type differs.`
-- `Report {report_index} scanned more rows than its declared shard count.`
-- `full-corpus no-edit rebuild has not been run`
-
-[`cdmw/core/prefab_corpus_report_stages_1.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_corpus_report_stages_1.py)
-
-- `array count-hint direct mutation preserves bytes but proves no count semantics`
-- `array resize semantics are not proven`
-- `descriptor word3 direct mutation preserves bytes but proves no count semantics`
-- `full-corpus no-edit rebuild has not been run`
-- `offset/count rebuild is not proven`
-- `placement length-changing probe failed rows still block resize-offset readiness`
-- `placement length-changing probe skipped rows still block resize-offset readiness`
-- `placement length-changing probes include non-strict effective remap statuses`
-- `preserved unknown-byte direct mutation preserves bytes but proves no semantics`
-- `reference descriptor tail records are preserved but lack semantic column ownership`
-- `reference word3 direct mutation preserves bytes but proves no semantics`
-- `resource length-changing probe failed rows still block resize-offset readiness`
-- `resource length-changing probe skipped rows still block resize-offset readiness`
-- `resource length-changing probes include non-strict effective remap statuses`
-- `same-length import readiness is not proven`
-- `transform value editing is not proven`
-- `unknown/reference descriptor edit semantics are not proven`
-
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
 
 - `Prefab edit JSON is not valid JSON.`
@@ -1400,6 +1322,27 @@
 - `{kind} needs exactly {count} numbers`
 - `{name or 'value'} is not editable`
 
+[`cdmw/mcp/hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py)
+
+- `Choose a factor from {box.minimum()} to {box.maximum()}.`
+- `Choose {key} from {spin.minimum()} to {spin.maximum()}.`
+- `Save the edited file as a .hkx file.`
+- `The HKX Physics Editor did not open in time.`
+- `The HKX Physics Editor did not save in time.`
+- `There is no joint {index}; files_hkx_state lists them.`
+- `There is no name {item}; files_hkx_state lists them.`
+- `This HKX file has no joints CDMW can edit.`
+- `This HKX file has no names CDMW can change.`
+- `This joint has no {key}.`
+
+[`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
+
+- `Give 1 to {MAX_CHANGES} changes.`
+- `Nothing was built.`
+- `The export question has no Loose Folder choice.`
+- `The review lists warnings; give accept_warnings to save anyway.`
+- `There is no row {row}; files_prefab_read lists them.`
+
 [`cdmw/services/hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
 
 - `A joint edit changed byte {position} outside the edited joints.`
@@ -1411,8 +1354,12 @@
 
 [`cdmw/services/independent_prefab_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_authoring.py)
 
+- `A package holds at most {MAX_PREFAB_REPLACEMENTS} prefabs; {len(edits)} were given.`
 - `The item package changed while the prefab edit was prepared. Add the edit again.`
 - `The prefab you edited differs from the game's own copy of {target_path}, probably because another mod changes it. Disable that mod and edit the prefab again.`
+- `The prefab you edited differs from the game's own copy of {target}, probably because another mod changes it. Disable that mod and edit the prefab again.`
+- `There is no prefab edit to package.`
+- `{target} is given twice.`
 
 [`cdmw/services/independent_prefab_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_package.py)
 
@@ -1420,6 +1367,15 @@
 - `The game copy of this prefab has changed since the package was made: {path}. Edit it again in the Prefab Inspector on this game.`
 - `The package was made against a different copy of {path} than this game has. Update the package on this game first.`
 - `The prefab replacement is identical to the game copy: {path}.`
+
+[`cdmw/services/prefab_speed_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/prefab_speed_service.py)
+
+- `A byte outside the edited values changed.`
+- `The edited prefab does not read back with the same speed values.`
+- `The prefab could not be read: {exc}`
+- `The value at {edit.offset} reads back as {stored}, not {wanted}.`
+- `This prefab holds no speed value to scale.`
+- `{value.member} would change size`
 
 [`cdmw/services/prefab_structure_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/prefab_structure_service.py)
 
@@ -1429,6 +1385,7 @@
 
 - `ERROR: {message}`
 - `HKX editor could not build an editable XML document.`
+- `module {__name__} has no attribute {name}`
 - `replace`
 
 [`cdmw/ui/archive_browser/hkx_editor_dialog_collision_part_01.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hkx_editor_dialog_collision_part_01.py)
@@ -1453,6 +1410,10 @@
 
 - `Could not check what else uses {path}: {exc}`
 - `This file could not be read as a prefab: {self._error}`
+
+[`cdmw/ui/speed_prefabs/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/speed_prefabs/workspace.py)
+
+- `The action charts could not be read.`
 
 [`native/cd_hkx/src/editing.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/editing.rs)
 
@@ -1490,21 +1451,5 @@
 [`native/cd_hkx/src/parsing.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_hkx/src/parsing.rs)
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
-
-[`native/cdmw_item_composer/src/paloc.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_item_composer/src/paloc.cpp)
-
-- `buffer is too short to hold a count`
-- `key runs past the table`
-- `localization key '{detail}' is repeated in the additions`
-- `localization key may be a Unicode number`
-- `text runs past the table`
-- `the footer counts {detail} records but the table walks {detail}`
-
-[`tools/report_prefab_json_import_corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/report_prefab_json_import_corpus.py)
-
-- `--archive expects exactly one source path.`
-- `Generated report contains a NUL byte: {path}`
-- `No report files match: {text}`
-- `source paths are not allowed with --merge-reports.`
 
 CDMW 0.12.0-alpha.6
