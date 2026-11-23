@@ -36,6 +36,7 @@
 **도움말**
 
 - [프로필 및 설정](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-settings-and-profiles)
+- [AI 연결 (MCP)](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-ai-connections)
 - [문제 해결 및 제한 사항](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-troubleshooting-and-reporting)
 - [오류 코드 라이브러리](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-error-code-library)
 - [기여](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4#guide-contributing)

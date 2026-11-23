@@ -36,6 +36,7 @@
 **Ajuda**
 
 - [Perfil e configurações](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-settings-and-profiles)
+- [Conexões de IA (MCP)](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-ai-connections)
 - [Solução de problemas e limites](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-troubleshooting-and-reporting)
 - [Biblioteca de códigos de erro](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-error-code-library)
 - [Contribuir](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29#guide-contributing)

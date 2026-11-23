@@ -36,6 +36,7 @@
 **Hilfe**
 
 - [Profil und Einstellungen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-settings-and-profiles)
+- [KI-Verbindungen (MCP)](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-ai-connections)
 - [Fehlerbehebung und Grenzen](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-troubleshooting-and-reporting)
 - [Fehlercode-Bibliothek](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-error-code-library)
 - [Mitwirken](https://github.com/Ratty123/CDMW-Full/wiki/Deutsch#guide-contributing)

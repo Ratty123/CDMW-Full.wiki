@@ -91,4 +91,4 @@
 - `the capture thread could not start: {error}`
 - `the capture thread stopped`
 
-CDMW 0.12.0-alpha.6
+CDMW 0.12.0-alpha.7

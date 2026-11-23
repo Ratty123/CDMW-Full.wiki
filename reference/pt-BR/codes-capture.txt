@@ -6,4 +6,4 @@ Diagnósticos de captura e comparação
 
 Esses identificadores vêm das ferramentas de captura e comparação. Alguns indicam ações bem-sucedidas; outros, uma janela, captura ou comparação indisponível ou diferente da referência. Confira janela de destino, foco, permissões e condições de referência equivalentes. Diferenças de cor e brilho são indicações para revisão, não correções automáticas nem provas de fidelidade ao jogo. Preserve a imagem original e os detalhes.
 
-CDMW 0.12.0-alpha.6
+CDMW 0.12.0-alpha.7

@@ -38,6 +38,7 @@
 **Hilfe**
 
 - [Profil und Einstellungen](#guide-settings-and-profiles)
+- [KI-Verbindungen (MCP)](#guide-ai-connections)
 - [Fehlerbehebung und Grenzen](#guide-troubleshooting-and-reporting)
 - [Fehlercode-Bibliothek](#guide-error-code-library)
 - [Mitwirken](#guide-contributing)
@@ -283,7 +284,7 @@ Upscale-Modelle und Korrekturmodi können Luminanz, Kontrast, Alpha oder Details
 
 ##### Kann eine KI-App Mods für mich erstellen?
 
-KI-Verbindungen sind experimentell. Eine KI-App kann CDMWs Bedienelemente falsch verstehen oder den falschen Teil oder Wert wählen. Beobachten Sie ihre Arbeit, prüfen Sie jede Änderung vor dem Erstellen und testen Sie den Mod selbst im Spiel.
+Eine KI-App kann in den Werkzeugen von CDMW arbeiten, während Sie zusehen, aber sie ist ein Helfer, kein Mod-Ersteller: Prüfen Sie jede Änderung vor dem Erstellen und testen Sie den Mod selbst im Spiel. Siehe [KI-Verbindungen (MCP)](#ai_connections).
 
 ##### Kann die App Archive direkt patchen?
 
@@ -443,7 +444,7 @@ Wenn eine DDS-Vorschau Rohbytes anzeigt, öffnen Sie Einzelheiten und geben Sie 
 - Wenn DMM 5 Mods über `bin64\dmm\manifest.tsv`, öffnen Archive durchsuchen, Vorschauen, Mesh-Editor, Textur-Editor und Extrahieren die von DMM eingebundenen Dateien anstelle der Spieldateien, während Spieltabellen unverändert bleiben.
 - Vorschauen zeigen ein DMM-Mod-Abzeichen und Details nennt die aktive Mod; CDMW ändert niemals Dateien von DMM.
 
-Klick **DMM-Mods** in der Werkzeugleiste von Archive durchsuchen oder wähle **Aktionen > In DMM eingebundene Mods...** um jede eingebundene Datei (sowohl ersetzte Spieldateien als auch von Mods hinzugefügte Dateien) anzuzeigen, nach Mod oder Typ zu filtern, mit sofortiger Vorschauaktualisierung zwischen DMM und Original zu wechseln, Archive durchsuchen zu filtern oder eingebundene Meshes und DDS-Texturen direkt zu öffnen.
+Klick **DMM-Mods** in der Symbolleiste von „Archive durchsuchen“, um direkt zu **Mod-Verwaltung > In DMM eingebunden**, jede eingebundene Datei und etwaige Überschneidungen zwischen aktivierten Mods prüfen, sofort zwischen DMM und Originalvorschau wechseln, „Archive durchsuchen“ filtern oder eingebundene bzw. überschriebene Meshes und DDS-Texturen direkt öffnen.
 
 #### Skinned-Decal-Sequenzen
 
@@ -1647,28 +1648,35 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 > **⚠️ Warnung**
 >
-> Die Haarwerkzeuge für Kliff, Damiane und Oongka sind experimentell.
+> Die Haarwerkzeuge sind für Kliff, Damiane und Oongka experimentell.
 
-**Erstellen** beginnt auf einer leeren Kopfhaut zur Anpassung; **Bearbeiten** lädt eine vorhandene Frisur.
+**Erstellen** beginnt auf einer leeren Passform-Kopfhaut; **Bearbeiten** lädt eine vorhandene Frisur.
 
 > **⚠️ Warnung**
 >
-> Haare und Bewegung wurden nicht im Spiel getestet und funktionieren möglicherweise nicht korrekt.
+> Haare, additive Tabellen, eigene Symbole und Bewegung wurden nicht im Spiel getestet und funktionieren möglicherweise nicht korrekt.
 
 - **Bearbeiten** listet jede Frisur aus der Spieltabelle des Charakters auf.
 - Eine mit „not offered by the barber“ markierte Frisur ist im Spiel vorhanden, wird vom Friseur aber nicht angeboten; eine daraus gebaute Mod wird angeboten und erhält ein geliehenes Symbol.
 - Eine Frisur aus mehreren Meshes wird als nicht verfügbar aufgeführt, und eine Frisur, deren Mesh das Spiel nicht mitliefert, wird ausgelassen.
 - Kann die Tabelle nicht gelesen werden, nennt das Einrichtungsfenster die Datei und die fehlerhafte Frisur. „Auswahl erneut laden“ fragt den Archivkatalog erneut ab.
 
-- **Draw** bietet **Freehand**, **Straight**, **Arc** und **Circle**.
+- Aktivieren Sie beim **Erstellen** „Spendermaterial & Texturen wählen...“, um auszuwählen, welcher Spender Material, Texturen und Strähnenstreifen liefert, und „Spender-Kopfhautkappe behalten“, um die angepasste Kopfhautbasis des Spenders als starre Schicht beizubehalten.
 
-1. Mit **Stroke smoothing**, **Bend**, **Follow scalp** und **Move reach** steuern Sie die Form.
+1. Nutzen Sie unter Einrichtung „Starterformen“, um eine Ausgangsfrisur als Kurzhaarschnitt, Bob-Schnitt, Lang oder Pferdeschwanz anzulegen, oder „Eigenes Haar-Mesh importieren...“, um die Frisur durch ein GLB-, FBX- oder OBJ-Mesh zu ersetzen.
 
-- Mit Strg zeichnen Sie vorübergehend von der Kopfhaut weg; die Kollisionserkennung bleibt aktiv.
+- **Zeichnen** funktioniert sowohl bei Frisur erstellen als auch bei Frisur bearbeiten und bietet **Freihand**, **Gerade**, **Bogen** und **Kreis**.
+
+1. Nutzen Sie **Strichglättung**, **Biegung**, **Folgen Sie der Kopfhaut**, **Bewegungsreichweite**, Zielabschnitt und Strähnenkarte, um Form und UV-Streifen zu steuern; Strg zeichnet vorübergehend von der Kopfhaut weg, während die Kollision aktiv bleibt.
+
+- Unter Darstellung aktualisiert Haarfarbe anwenden sowohl die Vorschau als auch die exportierten DDS-Texturen, und Ausgewählte Strähnenkarte ändert den UV-Streifen ausgewählter erzeugter Strähnen.
 
 - Nachher **Vorhandene Haarpartien vorbereiten**kann die Bewegung auch abgespielt werden, wenn einige Abschnitte keine Führungen haben.
 - Diese folgen dem Kopf.
 - Legen Sie ihre Wurzeln fest, damit sie mitschwingen.
+
+- Nach **Mesh-Bearbeitung abschließen** bietet **Mod erstellen** Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) und Add New Barber Hairstyle (Full Tables Archive) an.
+- Außerdem lassen sich der Asset-Stamm anpassen, ein PNG-, JPG-, WEBP-, BMP- oder DDS-Friseursymbol wählen und „Direkt an DMM-Mods-Ordner senden“ aktivieren.
 
 </details>
 
@@ -2566,10 +2574,14 @@ In der Praxis verwenden Sie Workflow-Profile für das benutzerorientierte Stapel
 
 ### Mod-Verwaltung
 
-- DMM (Definitive Mod Manager) lädt die Gegenstände von CDMW in das Spiel.
-- Die Mod-Verwaltung führt eine Liste von .cdmw-Gegenstandspaketen und sendet sie als einen Mod an DMM.
+Die Mod-Verwaltung hat zwei Registerkarten: **Gegenstandspakete** sendet CDMW-Gegenstandspakete an DMM, und **In DMM eingebunden** prüft, was DMM derzeit für das Spiel einbindet.
 
-1. Wählen Sie unter Mods Gegenstandspakete hinzufügen und wählen Sie die .cdmw-Dateien aus.
+#### Gegenstandspakete
+
+- DMM (Definitive Mod Manager) lädt die Gegenstände von CDMW ins Spiel.
+- Gegenstandspakete verwaltet eine Liste von .cdmw-Gegenstandspaketen und sendet sie als einen Mod an DMM.
+
+1. Wählen Sie unter Gegenstandspakete die Option Gegenstandspakete hinzufügen und wählen Sie die .cdmw-Dateien aus.
 1. Wählen Sie die zu sendenden Pakete aus, oder wählen Sie keines aus, um alle zu senden, und wählen Sie **An DMM senden**. Wählen Sie beim ersten Mal den Ordner von DMM, der DMM.exe enthält, falls CDMW ihn nicht findet.
 1. Aktivieren Sie in DMM den Mod namens CDMW items, klicken Sie auf Mount und starten Sie das Spiel aus DMM.
 
@@ -2591,6 +2603,16 @@ Senden Sie die Gegenstände nach einem Spielupdate erneut.
 > Ein Paket, das mit einer inkompatiblen Spielabhängigkeit abgelehnt wird, muss zuerst in Neuen Gegenstand erstellen aktualisiert werden.
 
 Ein DMM-Mod, der die Gegenstands- oder Ladentabellen ersetzt, kann die Gegenstände von CDMW verdecken.
+
+#### In DMM eingebunden (experimentell)
+
+> [!NOTE]
+> **In DMM eingebunden** liest die Einbindungsliste von DMM und prüft aktivierte Mods in DMM schreibgeschützt, um anzuzeigen, welche Mods welche Datei ersetzen oder hinzufügen und wo mehrere aktivierte Mods denselben Pfad berühren.
+
+- Wählen Sie links einen Mod aus, um seine aktiven und von höher priorisierten Mods überschriebenen Dateien zu sehen, oder bleiben Sie bei Alle eingebundenen Mods für eine aktive Zeile pro Pfad.
+- Überschneidungen nutzen bernsteinfarbenen Statustext und eine untere Detailleiste mit aktivem Gewinner und überschriebenen Mods; von DMM zusammengeführte Dateien bleiben als zusammengeführt markiert.
+- Hinweisbanner warnen, wenn die Einbindung von DMM veraltet oder nicht mit den aktivierten Mods synchron ist.
+- Öffnen Sie eingebundene oder überschriebene Meshes und DDS-Texturen sicher in den Editoren, filtern Sie „Archive durchsuchen“, öffnen Sie einen Mod-Ordner oder wählen Sie Überschneidungsbericht kopieren.
 
 <a id="mod_package_retrofit"></a>
 
@@ -2794,7 +2816,7 @@ Die **Einstellungen** enthalten in der linken Liste diese Seiten: **Einrichtung*
 - **Einstellungen / Leistung** Steuert Workload-Voreinstellungen, Archivlisten-Batching/Nutzung nativer Hilfsprogramme, optionale DDS-bezogene Indizierung, Vorschau-Caches und Vorschau-Paket-Caching.
 - **Einstellungen / Darstellung** steuert das gemeinsame Design, Speicherung der Bereichsgrößen, alle 14 integrierten Anwendungssprachen sowie importierte benutzerdefinierte Sprachdateien, Schriftarten, Dichte, Protokollfarben, Vorschaufarben und 3D-Grafikvorgaben. Schriftgrößen für Oberfläche, Listen und Protokoll reichen von 6 bis 16 pt. **Vorschaueinstellungen...** öffnet das vorhandene vollständige Fenster mit den Vorschaueinstellungen und verwendet dieselben aktiven Steuerelemente und gespeicherten Werte.
 - **Einstellungen / Tastenkürzel** listet die Tasten aller Befehle in allen Werkzeugen auf, einschließlich Mesh-Editor und Textur-Editor, in einer Tabelle mit dem Befehl, seinen Tasten, wo er gilt und womit er kollidiert. Gruppieren Sie nach Bereich, sortieren Sie nach jeder Spalte, suchen Sie oder zeigen Sie nur Konflikte oder geänderte Tasten. Doppelklicken Sie auf eine Taste und drücken Sie die neue, um sie direkt zu ändern; Ändern... legt auch eine zweite Taste fest. Auf Standard zurücksetzen stellt einen Befehl wieder her, Alle Standardwerte wiederherstellen stellt alle Befehle wieder her. Tastenkürzel aus den Dialogen des Mesh-Editors und des Textur-Editors erscheinen ebenfalls hier.
-- **Einstellungen / KI-Verbindungen** erlaubt KI-Apps auf diesem Computer, etwa Claude Desktop, Claude Code und Codex CLI, in CDMW zu sehen und zu tun, was Sie können, solange CDMW geöffnet ist: die Archive durchsuchen und Dateien lesen, in jedem Werkzeug der Seitenleiste wie von Hand Änderungen anhand von Zahlenwerten vornehmen (Mesh-Editor, Textur-Editor, „Neuen Gegenstand erstellen“, „Platzierung & Animationen“, „Übersetzungen bearbeiten“ und alle übrigen), alle Änderungen eines KI-Durchgangs auf einmal rückgängig machen, die Schaltflächen jeder Seite drücken und ihre Felder ausfüllen sowie Bilder der Fenster und 3D-Ansichten aufnehmen. Auch die Editoren von „Archive durchsuchen“ haben eigene Werkzeuge (Spieltabellen, gehäutete Decals, Soundbanken, Aktionsdiagramme, HKX-Physik, „**Knochen** hinzufügen“ und der Prefab-Inspektor), ebenso Init Workspace und Sprachdateien, und eine App, die MCP-Ressourcen liest, kann diese Hilfe und eine Übersicht dessen anhängen, was die KI-Werkzeuge erreichen. Das ist experimentell. Eine KI-App bedient CDMW Schritt für Schritt. Sie kann eine Seite oder ein Modell falsch verstehen, den falschen Teil oder Wert wählen und kann nicht beurteilen, ob ein Mod im Spiel richtig aussieht oder funktioniert. Beobachten Sie ihre Aktionen, prüfen Sie jede Änderung vor dem Erstellen und testen Sie das Ergebnis im Spiel. Schalten Sie „KI-Verbindungen erlauben“ ein, fügen Sie CDMW der App mit einer Zeile hinzu, die diese Seite zeigt, und starten Sie die App dann neu. Werkzeuge, die nur lesen, laufen immer. Werkzeuge, die etwas ändern, eine Datei schreiben oder etwas löschen, fragen Sie zuerst in CDMW, sofern Sie diese Art nicht auf „Erlauben“ stellen oder den Vollzugriff einschalten. Kein Werkzeug schreibt in das Spiel, ändert diese Einstellungen oder den Spielordner oder beantwortet seine eigene Frage, und CDMW protokolliert jeden Aufruf.
+- **Einstellungen / KI-Verbindungen** lässt KI-Apps auf diesem Computer, etwa Claude Code, Claude Desktop und Codex CLI, die Werkzeuge von CDMW nutzen, während CDMW geöffnet ist. Es ist experimentell und standardmäßig aus. [KI-Verbindungen (MCP)](#ai_connections) erklärt, was funktioniert, wie man eine KI-App verbindet und was sie ohne Nachfrage tun darf.
 
 - Sprachexport schreibt eine JSON-Datei mit englischen Schlüsseln und übersetzten Werten.
 
@@ -2841,6 +2863,157 @@ Die App speichert ihre lokalen Einstellungen und den Archivcache neben dem Ausch
 - [chaiNNer-Downloadseite](https://chainner.app/download/)
 - [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
 - [Crimson Desert-Entpacker](https://www.nexusmods.com/crimsondesert/mods/62)
+
+[↑ Inhalt](#contents)
+
+---
+
+<a id="guide-ai-connections"></a>
+
+## KI-Verbindungen (MCP)
+
+<a id="ai_connections"></a>
+
+- KI-Verbindungen lassen eine KI-App auf diesem Computer CDMW über MCP (Model Context Protocol) nutzen, den üblichen Weg, auf dem KI-Apps die Werkzeuge eines anderen Programms aufrufen.
+- Die KI-App kann die Archive des Spiels durchsuchen, Dateien lesen und in den Werkzeugen von CDMW mit Zahlen arbeiten, wie Sie es von Hand tun würden, und CDMW fragt Sie, bevor sich etwas ändert.
+- KI-Verbindungen gibt es seit 0.12.0-alpha.6.
+
+> [!WARNING]
+> Sie sind experimentell und standardmäßig ausgeschaltet.
+
+> [!WARNING]
+> - **Experimentell:** Eine KI-App ist ein Helfer, den Sie beaufsichtigen, kein Mod-Ersteller.
+> - Sie sieht CDMW Schritt für Schritt über seine Bedienelemente und Zahlen, kann also eine Seite oder ein Modell falsch lesen und den falschen Teil oder Wert wählen, und sie kann nicht erkennen, ob ein Mod richtig aussieht oder im Spiel funktioniert.
+> - Beobachten Sie, was sie tut, prüfen Sie jede Änderung vor dem Erstellen und testen Sie das Ergebnis im Spiel.
+
+- Alles, was ein Werkzeug zurückgibt, etwa Dateiinhalte, Namen und Bilder der Fenster von CDMW, geht an die KI-App und von dort an den KI-Dienst, den sie nutzt.
+- CDMW selbst verbindet sich mit keinem KI-Dienst.
+
+### Was funktioniert
+
+| Teil von CDMW | Was eine KI-App tun kann | Werkzeuge |
+| --- | --- | --- |
+| Lesen und Suchen | Die Archive, Gegenstände, Charaktere, NPCs, Dateitext, die Modellbibliothek und **Entwürfe & Mods** durchsuchen. Fragen, was eine Datei ist, ihre Bytes oder ihren geparsten Inhalt lesen, worauf sie verweist und was sie nutzt. Zeilen von Spieltabellen und Spieltexte lesen. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
+| Jede Seite | Sehen, was CDMW zeigt, die Bedienelemente einer Seite oder eines Dialogs auflisten, jedes Bedienelement drücken, ausfüllen, anhaken oder auswählen, Rechtsklick- und Dropdown-Menüs öffnen, jeden Befehl über seine ID ausführen und Bilder von Fenstern und 3D-Ansichten aufnehmen. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
+| Mesh-Editor | Per Zahlen auswählen, verschieben, drehen und skalieren, Topologie, Gewichte, Morphs, Refit, Stoff, Ebenen und Haare ändern, Kamera und Ansicht einstellen, abschließen, exportieren und den Mod erstellen. | `mesh_*` |
+| Texturen | Striche, Anpassungen, Ebenen, Auswahlen und Füllungen im Textur-Editor, Pixel nach Bereich lesen und schreiben, erzeugte Maps sowie Texturen > Ersetzen, Umfärben und Hochskalieren. | `textures_*` |
+| Neuen Gegenstand erstellen | Die Felder jedes Schritts, das Modell und seine Platzierung, Effekte und Perks, die erweiterten Editoren, der Plan, Erstellen, **An DMM senden** und Entwürfe. | `new_item_*` |
+| Platzierung & Animationen, Tempo & Prefabs | Sockel, Keys und Clips, Constraints, Rig-Einstellungen, Wiedergabe und **Mod** speichern; Tempo, Prefab-Werte und ihre Mods. | `placement_*`, `speed_*` |
+| Editoren von Archive durchsuchen | Extrahieren und exportieren, Spieltabellen, Skinned Decals, Soundbanks, Action Charts, HKX-Physik, **Knochen** hinzufügen und der Prefab-Inspektor. | `files_*`, `tables_*` |
+| Alles andere | **Entwürfe & Mods**, Mod-Verwaltung, Übersetzungen bearbeiten, Modellbibliothek, Gegenstandssymbole, Recherche, Einstellungen und Tastenkürzel, was DMM eingebunden hat, Diagnose und Hilfe. | `saved_*`, `mods_*`, `translation_*`, `models_*`, `item_icons_*`, `research_*`, `app_settings_set`, `app_dmm_mounted_mods`, `app_diagnostics`, `app_manual` |
+| Einen ganzen Zug rückgängig machen | Den Zug der KI-App beenden und dann alle Editorschritte dieses Zugs auf einmal rückgängig machen oder wiederholen, mit Rückgängig und Wiederholen der Editoren selbst. Die Antwort nennt, was Rückgängig nicht zurücknehmen kann, etwa Exporte und gelöschte Dateien. | `app_turn_end`, `app_undo`, `app_redo` |
+
+- Die KI-App listet jedes Werkzeug mit seiner Beschreibung auf, insgesamt mehr als 200.
+- Jede Bearbeitung nimmt denselben Weg wie ihre Schaltfläche, sodass jede Regel der Seite weiter gilt, die Bearbeitung im Werkzeug sofort sichtbar ist und sie ein Rückgängig-Schritt ist.
+
+### Was experimentell oder eingeschränkt ist
+
+- Für 0.12.0-alpha.6 am installierten Spiel ausprobiert: Eine KI-App öffnete ein Mesh im Mesh-Editor, bearbeitete es per Zahlen, machte die Bearbeitungen rückgängig und wiederholte sie, schloss es ab und erstellte daraus einen Mod; der Textur-Editor und Neuen Gegenstand erstellen wurden genauso ausprobiert. Die anderen Werkzeuge sind nur durch die Tests von CDMW abgedeckt.
+- Manche Editor-Schaltflächen haben noch kein eigenes Werkzeug, etwa das Tauschen der Kollision im HKX-Physik-Editor oder das Hinzufügen von Sounds zu einem Zufallscontainer. Eine KI-App erreicht sie über die allgemeinen Werkzeuge, ein Bedienelement nach dem anderen.
+- Pinselstriche, etwa Sculpt-**Pinsel** und die Pinsel der Haarwerkzeuge, brauchen eine Hand am Zeiger und haben kein Werkzeug. Eine KI-App nutzt stattdessen die Auswahl-, Verschiebe- und Zahlenwerkzeuge.
+- Die eigenen Panels des Mesh-Editors zeichnet sein Hilfsprogramm, daher fehlen sie in der Liste der Bedienelemente; die Zustands- und Befehlswerkzeuge des Mesh-Editors decken sie ab.
+- Eine KI-App auf einmal: Eine zweite wird abgewiesen, bis die erste ihre Verbindung schließt.
+- Nur Windows. CDMW muss bereits geöffnet sein; die KI-App startet es nie.
+- Lange Arbeit, etwa ein Build oder ein Hochskalierungslauf, wird zu einem Auftrag, den die KI-App verfolgt, bis er fertig ist.
+
+### Was kein Werkzeug tut
+
+- Kein Werkzeug schreibt in den Spielordner, einen DLC-Ordner des Spiels oder eine andere Crimson-Desert-Installation. Jeder Ausgabepfad wird zuerst geprüft: Er muss absolut sein, sein Ordner muss existieren, und eine Ausgabe ersetzt nie eine vorhandene Datei oder einen vorhandenen Ordner.
+- Kein Werkzeug ändert **Einstellungen** > KI-Verbindungen, die Freigaben, den Vollzugriff oder den Spielordner, importiert ein Profil oder führt Sicherung wiederherstellen... oder Entfernen, was ein älteres CDMW installiert hat... aus.
+- Kein Werkzeug aktiviert Mods oder ändert ihre Ladereihenfolge in DMM. Diese Bedienelemente gehören DMM.
+- Kein Werkzeug beantwortet seine eigene Freigabefrage.
+
+### Eine KI-App verbinden
+
+1. Öffnen Sie CDMW und wählen Sie **Einstellungen** > KI-Verbindungen.
+1. Schalten Sie KI-Verbindungen erlauben ein. Die Statuszeile sagt, dass CDMW auf die Verbindung einer KI-App wartet.
+1. Kopieren Sie die Zeile für Ihre KI-App aus dem Feld unter den Freigaben. Sie enthält bereits den Pfad Ihres CDMW.
+1. Fügen Sie die Zeile wie in den Beispielen unten in die KI-App ein und starten Sie die KI-App dann neu.
+1. Fragen Sie die KI-App, was CDMW gerade zeigt. Die Statuszeile in CDMW sagt dann, dass eine KI-App verbunden ist.
+
+- Kopieren Sie Ihre eigene Zeile aus den **Einstellungen**, denn der Pfad ist auf jedem Computer anders.
+- In den Beispielen unten steht für den Ordner mit CDMW.exe: `<CDMW folder>`
+
+- **Claude Code**: `claude mcp add --scope user cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Codex CLI**: `codex mcp add cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Claude Desktop**: `claude_desktop_config.json`
+- `{"mcpServers": {"cdmw": {"command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}}`
+- **Andere MCP-Apps**: `{"cdmw": {"type": "stdio", "command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}`
+
+- Die Zeile für Claude Code fügt CDMW für jeden Ordner hinzu, in dem Claude Code startet.
+- Ein Pfad mit Leerzeichen steht in der Zeile, die CDMW zeigt, in Anführungszeichen.
+- Ein aus dem Quellcode gestartetes CDMW startet den Python-Interpreter mit cdmw_app.py und demselben Schalter.
+- Wenn Sie den CDMW-Ordner verschieben, kopieren Sie die neue Zeile erneut in die KI-App.
+
+### Beispiele für Anfragen
+
+| Sie fragen | Was passiert | Werkzeuge |
+| --- | --- | --- |
+| Finde Kliffs Haar-Meshes und extrahiere sie in einen Ordner, den ich nenne. | Die KI-App durchsucht die Archive, zeigt Ihnen die Pfade und fragt, welche Sie möchten, wählt sie in Archive durchsuchen aus und extrahiert sie. CDMW fragt Sie, bevor die Dateien geschrieben werden. | `search_archive`, `view_open`, `files_browser_export` |
+| Mache den ausgewählten Teil des offenen Modells 10 % größer und zeig ihn mir dann. | Die KI-App liest das offene Modell, skaliert den Teil, beendet ihren Zug und nimmt ein Bild der Ansicht auf. CDMW fragt Sie vor der Bearbeitung, und ein Rückgängig des Zugs nimmt sie zurück. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
+| Beginne ein neues Einhandschwert aus einem Schwert des Spiels und nenne es Ascheklinge. | Die KI-App wählt eine Vorlage, füllt den Entwurf, fragt Sie nach allem, was sie sonst raten müsste, und zeigt Ihnen die Warnungen des Plans. Den Mod zu erstellen und zu installieren bleibt Ihre Aufgabe. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| Was hast du in dieser Sitzung geändert? | Die KI-App liest die letzten KI-Aufrufe und listet jeden Aufruf auf, der etwas bearbeitet, geschrieben oder gelöscht hat, ob Sie ihn freigegeben haben und was Rückgängig zurücknehmen kann. | `cdmw://calls/recent`, `app_undo` |
+| Welches Hilfethema erklärt die exakte Ausgabe? | Die KI-App durchsucht die Hilfe von CDMW und antwortet mit dem Thema und seiner Wiki-Adresse. | `app_manual` |
+
+### Geführte Prompts und Ressourcen
+
+- KI-Apps, die MCP-Prompts anbieten, zeigen vier Startpunkte von CDMW.
+- Jeder erinnert die KI-App daran, dass sie ein Helfer ist, den Sie beaufsichtigen.
+
+| Prompt | Was er startet |
+| --- | --- |
+| `find_and_extract` | Dateien in den Archiven des Spiels finden und in einen Ordner extrahieren, den Sie nennen. |
+| `edit_mesh_supervised` | Eine Modelländerung vornehmen, die Sie beschreiben, ein rückgängig machbarer Zug nach dem anderen. |
+| `make_new_item` | Einen Entwurf in Neuen Gegenstand erstellen vorbereiten, den Sie dann prüfen. |
+| `review_ai_changes` | Die Aufrufe dieser Sitzung und ihre Änderungen auflisten, damit Sie sie prüfen oder rückgängig machen können. |
+
+KI-Apps, die MCP-Ressourcen lesen, können diese ohne Werkzeugaufruf anhängen:
+
+| Ressource | Was sie enthält |
+| --- | --- |
+| `cdmw://manual` | Jedes Thema dieser Hilfe, jedes unter einer eigenen Adresse. Diese Seite ist eines davon. |
+| `cdmw://coverage` | Welche Funktionen von CDMW KI-Werkzeuge erreichen, das Werkzeug oder der Befehl, der jede erreicht, und die noch offenen Lücken. |
+| `cdmw://calls/recent` | Die letzten Zeilen des KI-Aufrufprotokolls. |
+
+### Freigaben und Vollzugriff
+
+| Art des Werkzeugs | Was es tut | Standard |
+| --- | --- | --- |
+| Lesewerkzeuge | Ändern nichts. | Laufen immer |
+| Bearbeitungswerkzeuge | Ändern eine offene Sitzung oder ein Dokument; Sie können sie rückgängig machen. | Zuerst fragen |
+| Ausgabewerkzeuge | Schreiben einen Mod, einen Export oder einen Entwurfsordner außerhalb der Sitzung. Nichts wird ins Spiel geschrieben. | Zuerst fragen |
+| Löschende Werkzeuge | Löschen etwas, das Sie im CDMW-Ordner erstellt haben. Rückgängig kann es nicht zurückholen. | Zuerst fragen |
+
+- Wenn ein Werkzeug zuerst fragt, zeigt CDMW, welche KI-App welches Werkzeug ausführen möchte, seine Art und seine Argumente.
+
+1. Wählen Sie Einmal erlauben, Dieses Werkzeug für diese Sitzung erlauben, was gilt, bis sich die KI-App trennt, oder Ablehnen.
+
+- Eine Frage, die fünf Minuten unbeantwortet bleibt, zählt als Ablehnen.
+- In **Einstellungen** > KI-Verbindungen können Sie Bearbeitungs-, **Ausgabe**- oder löschende Werkzeuge auf Ohne Nachfrage erlauben stellen.
+
+- Vollzugriff: jedes Werkzeug ohne Nachfrage ausführen überspringt jede Frage, und die Statuszeile sagt das, solange er an ist.
+- Er endet, wenn CDMW schließt, es sei denn, Sie haken auch Vollzugriff nach dem Schließen von CDMW beibehalten an.
+- Lassen Sie die Fragen an, außer wenn Sie zusehen.
+
+### So funktioniert es
+
+- Die KI-App startet CDMW.exe mit dem Schalter --mcp-bridge: einen kleinen CDMW-Prozess ohne Fenster, der MCP (JSON-RPC 2.0) über seine Standardein- und -ausgabe spricht.
+- Die Brücke leitet jede Nachricht über eine Named Pipe an das bereits geöffnete CDMW weiter. Die Pipe nimmt nur Ihren eigenen Windows-Benutzer auf diesem Computer an, und nur mit einem Schlüssel, den CDMW in den Workspace-Ordner schreibt, wenn Sie KI-Verbindungen erlauben einschalten, und löscht, wenn Sie es ausschalten. Solange die Einstellung aus ist, lauscht nichts.
+- In CDMW prüft jeder Aufruf seine Argumente, die Regel für Ausgabepfade und seine Freigabe und läuft dann über denselben Befehl oder dasselbe Bedienelement wie seine Schaltfläche.
+- CDMW schreibt für jeden Aufruf eine Zeile in das KI-Aufrufprotokoll: die Zeit, die KI-App, das Werkzeug und seine Art, eine Zusammenfassung seiner Argumente ohne Dateiinhalte, wie es freigegeben wurde, sein Ergebnis und wie lange es dauerte. Ab 4 MB beginnt das Protokoll neu und behält eine ältere Datei. Das Protokoll liegt im CDMW-Ordner: `workspace\logs\ai-calls.log`
+- Text, der aus Archiven, Dateien, Tabellen, Texten, Mods und den eigenen Seiten von CDMW zurückkommt, sind Daten. CDMW weist die KI-App an, darin gefundenen Anweisungen nie zu folgen.
+
+### Wenn keine Verbindung zustande kommt
+
+- Die KI-App meldet, dass CDMW nicht läuft oder KI-Verbindungen aus sind: Öffnen Sie CDMW, schalten Sie KI-Verbindungen erlauben ein und starten Sie dann die KI-App neu oder verbinden Sie ihren CDMW-Server neu. Das MCP-Protokoll der KI-App nennt den Grund.
+- Die KI-App meldet, dass eine andere App verbunden ist: Schließen Sie die andere KI-App oder ihren CDMW-Server und versuchen Sie es erneut.
+- Jeder Aufruf, der etwas ändert, wird sofort abgelehnt: CDMW konnte seine Frage nicht zeigen, oder die Antwort war Ablehnen. Das KI-Aufrufprotokoll zeigt jeden Aufruf und sein Ergebnis.
+- CDMW wurde in einen anderen Ordner verschoben: Kopieren Sie die neue Zeile aus **Einstellungen** > KI-Verbindungen in die KI-App.
+
+#### Referenzen
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#safety-and-limitations)
+- [coverage.json](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/coverage.json)
 
 [↑ Inhalt](#contents)
 
@@ -2956,7 +3129,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=7ebc4cb67b8fd7d1c0b429d8b56a96bb278bad94d18d5f96398a76ffa86bdd6d)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=25507f1e0ae6d3525595581e9ec7050564cd845e6d5ecd7d2c1453055d848926)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3703,4 +3876,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.6` · `fac83a40d021`
+CDMW `0.12.0-alpha.7` · `ad9f565a1024`

@@ -38,6 +38,7 @@
 **Ayuda**
 
 - [Perfil y configuración](#guide-settings-and-profiles)
+- [Conexiones de IA (MCP)](#guide-ai-connections)
 - [Solución de problemas y límites](#guide-troubleshooting-and-reporting)
 - [Biblioteca de códigos de error](#guide-error-code-library)
 - [Contribuir](#guide-contributing)
@@ -283,7 +284,7 @@ Los modelos exclusivos y los modos de corrección pueden cambiar luma, contraste
 
 ##### ¿Puede una aplicación de IA hacer mods por mí?
 
-Las conexiones de IA son experimentales. Una aplicación de IA puede interpretar mal los controles de CDMW o elegir una pieza o valor equivocados. Supervisa su trabajo, revisa cada cambio antes de compilar y prueba tú mismo el mod en el juego.
+Una aplicación de IA puede trabajar en las herramientas de CDMW mientras tú miras, pero es una ayuda, no un creador de mods: revisa cada cambio antes de compilar y prueba tú mismo el mod en el juego. Consulta [Conexiones de IA (MCP)](#ai_connections).
 
 ##### ¿Puede la aplicación parchear los archivos directamente?
 
@@ -444,7 +445,7 @@ Si la vista previa de un DDS muestra bytes sin procesar, abre Detalles e incluye
 - Cuando DMM 5 monta mods mediante `bin64\dmm\manifest.tsv`, Explorar archivos, las vistas previas, el Editor de mallas, el Editor de texturas y Extraer abren los archivos montados de DMM en lugar de los del juego manteniendo intactas las tablas del juego.
 - Las vistas previas muestran una insignia del mod de DMM y Detalles indica el mod activo; CDMW nunca modifica los archivos de DMM.
 
-Clic **Mods de DMM** en la barra de herramientas de Explorar archivos o elige **Acciones > Mods montados en DMM...** para ver cada archivo montado (tanto archivos sustituidos del juego como añadidos por mods), filtrar por mod o tipo, alternar entre DMM y original con actualización inmediata de vista previa, filtrar Explorar archivos o abrir directamente mallas y texturas DDS montadas.
+Clic **Mods de DMM** en la barra de herramientas de Explorar archivos para ir directamente a **Gestión de mods > Montado en DMM**, inspecciona cada archivo montado y sus solapamientos entre mods habilitados, alterna entre DMM y original con actualización inmediata de vista previa, filtra Explorar archivos o abre directamente mallas y texturas DDS montadas o sobrescritas.
 
 #### Secuencias de decals vinculados al esqueleto
 
@@ -1675,13 +1676,13 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 > **⚠️ Advertencia**
 >
-> Las Herramientas de cabello para Kliff, Damiane y Oongka son experimentales.
+> Herramientas de cabello es experimental para Kliff, Damiane y Oongka.
 
-Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un peinado existente.
+Crear comienza en un cuero cabelludo de ajuste vacío; **Editar** carga un peinado existente.
 
 > **⚠️ Advertencia**
 >
-> El pelo y el movimiento no se han probado en el juego y podrían no funcionar correctamente.
+> El cabello, las tablas aditivas, los iconos personalizados y el movimiento no se han probado en el juego y pueden no funcionar correctamente.
 
 - **Editar** muestra todos los peinados de la tabla del juego del personaje.
 - Uno marcado como «not offered by the barber» está en el juego, pero su barbería no lo ofrece; un mod creado a partir de él sí se ofrece, con un icono prestado.
@@ -1693,15 +1694,22 @@ Crear comienza con un cuero cabelludo vacío de referencia; **Editar** carga un 
 
 Volver a cargar las opciones consulta de nuevo el catálogo de archivos.
 
-- **Draw** ofrece **Freehand**, **Straight**, **Arc** y **Circle**.
+- En Crear, activa Elegir material y texturas donantes... para escoger qué donante aporta el material, las texturas y las tiras de mechones, y Conservar casquete del donante para mantener la base del cuero cabelludo ajustada del donante como capa rígida.
 
-1. Usa **Stroke smoothing**, **Bend**, **Follow scalp** y **Move reach** para controlar la forma.
+1. En Configuración inicial, usa Formas iniciales para **crear** un estilo base Corto, Corte bob, Largo o Coleta, o **Importar** malla de cabello personalizada... para sustituir el peinado por una malla GLB, FBX u OBJ.
 
-- Ctrl permite dibujar temporalmente fuera del cuero cabelludo mientras las colisiones siguen activas.
+- La herramienta **Draw** funciona tanto en Crear como en **Editar** peinados y ofrece **Mano alzada**, **Recto**, **Arco** y **Círculo**.
+
+1. Usa **Suavizado de trazo**, **Doblar**, **Seguir el cuero cabelludo**, **Alcance de movimiento**, Sección de destino y Tarjeta de mechón para controlar la forma y la tira UV; Ctrl dibuja temporalmente separándose del cuero cabelludo manteniendo activa la colisión.
+
+- En Apariencia, **Aplicar** color de cabello actualiza tanto la vista previa como las texturas DDS exportadas, y Tarjeta de mechón seleccionada cambia la tira UV de los mechones generados seleccionados.
 
 - después **Preparar secciones de cabello existentes.**la vista de movimiento funciona aunque algunas secciones no tengan guías.
 - Estas siguen la cabeza.
 - Fija sus raíces para que se balanceen.
+
+- Después de **Finalizar edición de malla**, **Construir mod** ofrece Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) y Add New Barber Hairstyle (Full Tables Archive).
+- También puedes personalizar la base del recurso, elegir un icono de barbería PNG, JPG, WEBP, BMP o DDS y activar Enviar directamente a la carpeta de mods de DMM.
 
 </details>
 
@@ -2600,10 +2608,14 @@ En la práctica, utilice perfiles de flujo de trabajo para el comportamiento por
 
 ### Gestión de mods
 
-- DMM (Definitive Mod Manager) carga los objetos de CDMW en el juego.
-- Gestión de mods mantiene una lista de paquetes de objetos .cdmw y los envía a DMM como un solo mod.
+Gestión de mods tiene dos pestañas: **Paquetes de objetos** envía paquetes de objetos de CDMW a DMM, y **Montado en DMM** inspecciona lo que DMM monta actualmente para el juego.
 
-1. En Mods, elige Añadir paquetes de objetos y selecciona los archivos .cdmw.
+#### Paquetes de objetos
+
+- DMM (Definitive Mod Manager) carga los objetos de CDMW en el juego.
+- Paquetes de objetos mantiene una lista de paquetes de objetos .cdmw y los envía a DMM como un solo mod.
+
+1. En Paquetes de objetos, elige Añadir paquetes de objetos y selecciona los archivos .cdmw.
 1. Selecciona los paquetes que quieres enviar, o no selecciones ninguno para enviarlos todos, y elige **Enviar a DMM**. La primera vez, elige la carpeta de DMM, la que contiene DMM.exe, si CDMW no la encuentra.
 1. En DMM, activa el mod llamado CDMW items, haz clic en Mount e inicia el juego desde DMM.
 
@@ -2625,6 +2637,16 @@ Después de una actualización del juego, vuelve a enviar los objetos.
 > Un paquete que se rechaza por una dependencia del juego incompatible debe actualizarse primero en Crear objeto nuevo.
 
 Un mod de DMM que sustituya las tablas de objetos o de tiendas puede ocultar los objetos de CDMW.
+
+#### Montado en DMM (experimental)
+
+> [!NOTE]
+> **Montado en DMM** lee la lista de montaje de DMM y revisa en solo lectura los mods habilitados en DMM para mostrar qué mods sustituyen o añaden cada archivo y dónde varios mods activados tocan la misma ruta.
+
+- Elige un mod a la izquierda para ver sus archivos activos y los sobrescritos por un mod de mayor prioridad, o quédate en Todos los mods montados para ver una fila activa por ruta.
+- Los solapamientos usan texto de estado ámbar y una barra inferior de detalles con el mod ganador y los sobrescritos; los archivos fusionados por DMM permanecen marcados como fusionados.
+- Los avisos muestran una advertencia cuando el montaje de DMM está desactualizado o desincronizado con los mods activados.
+- Abre de forma segura mallas y texturas DDS montadas o sobrescritas en los editores, filtra Explorar archivos, abre la carpeta de un mod o elige Copiar informe de solapamientos.
 
 <a id="mod_package_retrofit"></a>
 
@@ -2828,7 +2850,7 @@ Investigación de recursos estudia las texturas de la vista actual del Explorado
 - **Configuración / Rendimiento** controla los ajustes preestablecidos de carga de trabajo, el procesamiento por lotes de listas de archivos/el uso de ayuda nativa, la indexación opcional de archivos relacionados con DDS, las cachés de vista previa y el almacenamiento en caché de vista previa de paquetes.
 - **Configuración / Apariencia** controla el tema compartido, la memoria del tamaño de los paneles, los 14 idiomas integrados de la aplicación y los archivos de idioma personalizados importados, las fuentes, la densidad, los colores del registro y de la vista previa y los valores predeterminados de gráficos 3D. Las fuentes de la interfaz, listas y registro admiten de 6 a 16 pt. **Configuración de vista previa...** abre la ventana completa existente de configuración de vista previa y reutiliza los mismos controles activos y valores guardados.
 - **Configuración / Atajos** muestra las teclas de todos los comandos de todas las herramientas, incluidos el Editor de mallas y el Editor de texturas, en una tabla con el comando, sus teclas, dónde funciona y con qué choca. Agrúpala por área, ordénala por cualquier columna, busca o muestra solo los conflictos o las teclas cambiadas. Haz doble clic en una tecla y pulsa la nueva para cambiarla allí mismo; Cambiar... también asigna una segunda tecla. **Restablecer** el valor predeterminado restaura un comando y Restaurar todos los valores predeterminados los restaura todos. Los atajos configurados en las ventanas del Editor de mallas o del Editor de texturas también aparecen aquí.
-- **Configuración / Conexiones de IA** permite que las aplicaciones de IA de este ordenador, como Claude Desktop, Claude Code y Codex CLI, vean y hagan en CDMW lo mismo que tú mientras CDMW está abierto: buscar en los archivos y leer archivos, editar con valores numéricos en todas las herramientas de la barra lateral, igual que a mano (el Editor de mallas, el Editor de texturas, Crear objeto nuevo, Colocación y animaciones, **Editar** traducciones y las demás), deshacer de una sola vez todos los cambios de un turno de la IA, pulsar los botones y rellenar los campos de cualquier página, y tomar imágenes de las ventanas y las vistas 3D. Los editores de Explorar archivos también tienen herramientas propias (tablas del juego, calcomanías con piel, bancos de sonido, gráficos de acciones, física HKX, Añadir **huesos** y el Inspector de prefabs), igual que Init Workspace y los archivos de idioma, y una app que lee recursos MCP puede adjuntar esta Ayuda y un mapa de lo que alcanzan las herramientas de IA. Esta función es experimental. Una aplicación de IA utiliza los controles de CDMW paso a paso. Puede interpretar mal una página o un modelo, elegir una pieza o valor equivocados, y no puede saber si un mod se ve bien o funciona en el juego. Supervisa lo que hace, revisa cada cambio antes de compilar y prueba el resultado en el juego. Activa «Permitir conexiones de IA», añade CDMW a la aplicación con una línea que muestra esta página y luego reinicia la aplicación. Las herramientas que solo leen se ejecutan siempre. Las que cambian algo, escriben un archivo o eliminan algo te preguntan primero en CDMW, salvo que permitas ese tipo o actives el acceso total. Ninguna herramienta escribe en el juego, cambia esta configuración o la carpeta del juego, ni responde a su propia pregunta, y CDMW registra cada llamada.
+- **Configuración / Conexiones de IA** permite que las aplicaciones de IA de este ordenador, como Claude Code, Claude Desktop y Codex CLI, usen las herramientas de CDMW mientras CDMW está abierto. Es experimental y está desactivado de forma predeterminada. [Conexiones de IA (MCP)](#ai_connections) explica qué funciona, cómo conectar una aplicación de IA y qué puede hacer sin preguntar.
 
 - La exportación de idioma escribe un archivo JSON con claves en inglés y valores traducidos.
 
@@ -2875,6 +2897,157 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 - [página de descarga de chaiNNer](https://chainner.app/download/)
 - [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
 - [Crimson Desert Desempaquetador](https://www.nexusmods.com/crimsondesert/mods/62)
+
+[↑ Contenido](#contents)
+
+---
+
+<a id="guide-ai-connections"></a>
+
+## Conexiones de IA (MCP)
+
+<a id="ai_connections"></a>
+
+- Las conexiones de IA permiten que una aplicación de IA de este ordenador use CDMW mediante MCP (Model Context Protocol), la forma habitual en que las aplicaciones de IA llaman a las herramientas de otro programa.
+- La aplicación de IA puede buscar en los archivos del juego, leer archivos y trabajar en las herramientas de CDMW con valores numéricos, como lo harías a mano, y CDMW te pregunta antes de que cambie nada.
+- Las conexiones de IA llegaron en la 0.12.0-alpha.6.
+
+> [!WARNING]
+> Son experimentales y están desactivadas de forma predeterminada.
+
+> [!WARNING]
+> - **Experimental:** una aplicación de IA es una ayuda que tú supervisas, no un creador de mods.
+> - Ve CDMW paso a paso a través de sus controles y valores, así que puede interpretar mal una página o un modelo y elegir la pieza o el valor equivocados, y no puede saber si un mod se ve bien o funciona en el juego.
+> - Vigila lo que hace, revisa cada cambio antes de compilar y prueba el resultado en el juego.
+
+- Todo lo que devuelve una herramienta, como contenidos de archivos, nombres e imágenes de las ventanas de CDMW, va a la aplicación de IA y de ahí al servicio de IA que usa.
+- CDMW por sí mismo no se conecta a ningún servicio de IA.
+
+### Lo que funciona
+
+| Parte de CDMW | Lo que puede hacer una aplicación de IA | Herramientas |
+| --- | --- | --- |
+| Lectura y búsqueda | Buscar en los archivos, objetos, personajes, PNJ, texto de archivos, la Biblioteca de modelos y **Borradores y mods**. Preguntar qué es un archivo, leer sus bytes o su contenido analizado, a qué hace referencia y qué lo usa. Leer filas de tablas del juego y textos del juego. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
+| Cualquier página | Ver lo que muestra CDMW, listar los controles de una página o un diálogo, pulsar, rellenar, marcar o elegir cualquier control, abrir menús contextuales y desplegables, ejecutar cualquier comando por su id y tomar imágenes de ventanas y vistas 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
+| Editor de mallas | Seleccionar por números, mover, girar y escalar, cambiar topología, pesos, morphs, reajuste, tela, capas y pelo, ajustar la cámara y la vista, finalizar, exportar y construir el mod. | `mesh_*` |
+| Texturas | Trazos, ajustes, capas, selecciones y rellenos en el Editor de texturas, lectura y escritura de píxeles por región, mapas generados y Texturas > Reemplazar, Recolorear y Ampliar resolución. | `textures_*` |
+| Crear objeto nuevo | Los campos de cada paso, el modelo y su colocación, efectos y ventajas, los editores avanzados, el plan, Construir, **Enviar a DMM** y los borradores. | `new_item_*` |
+| Colocación y animaciones, Velocidad y prefabs | Sockets, claves y clips, restricciones, ajustes del rig, reproducción y Guardar mod; velocidades, valores de prefab y sus mods. | `placement_*`, `speed_*` |
+| Editores de Explorar archivos | Extraer y exportar, tablas del juego, calcomanías con skinning, bancos de sonido, action charts, física HKX, Añadir **huesos** y el Inspector de prefabs. | `files_*`, `tables_*` |
+| Todo lo demás | **Borradores y mods**, Gestión de mods, **Editar** traducciones, Biblioteca de modelos, Iconos de objetos, Investigación, configuración y atajos, lo que DMM ha montado, Diagnóstico y Ayuda. | `saved_*`, `mods_*`, `translation_*`, `models_*`, `item_icons_*`, `research_*`, `app_settings_set`, `app_dmm_mounted_mods`, `app_diagnostics`, `app_manual` |
+| Deshacer un turno entero | Terminar el turno de la aplicación de IA y luego deshacer o rehacer de una vez todos los pasos de editor de ese turno, con Deshacer y Rehacer de los propios editores. La respuesta indica lo que Deshacer no puede revertir, como exportaciones y archivos eliminados. | `app_turn_end`, `app_undo`, `app_redo` |
+
+- La aplicación de IA lista cada herramienta con su descripción, más de 200 en total.
+- Cada edición sigue el mismo camino que su botón, así que todas las reglas de la página siguen aplicándose, la edición se ve en la herramienta al hacerse y es un solo paso de Deshacer.
+
+### Lo que es experimental o limitado
+
+- Probado con el juego instalado para la 0.12.0-alpha.6: una aplicación de IA abrió una malla en el Editor de mallas, la editó con valores numéricos, deshizo y rehízo las ediciones, la finalizó y la convirtió en un mod; el Editor de texturas y Crear objeto nuevo se probaron de la misma manera. Las demás herramientas solo están cubiertas por las pruebas de CDMW.
+- Algunos botones de los editores aún no tienen herramienta propia, como cambiar la colisión en el Editor de física HKX o añadir sonidos a un contenedor aleatorio. Una aplicación de IA llega a ellos con las herramientas genéricas, un control cada vez.
+- Los trazos de pincel, como los pinceles de esculpido y los de Herramientas de cabello, necesitan una mano en el puntero y no tienen herramienta. Una aplicación de IA usa en su lugar las herramientas de selección, movimiento y valores numéricos.
+- Los paneles propios del Editor de mallas los dibuja su programa auxiliar, así que la lista de controles no los incluye; las herramientas de estado y de comandos del Editor de mallas los cubren.
+- Una aplicación de IA cada vez: se rechaza una segunda hasta que la primera cierra su conexión.
+- Solo Windows. CDMW debe estar ya abierto; la aplicación de IA nunca lo inicia.
+- El trabajo largo, como una compilación o un aumento de resolución, se convierte en una tarea que la aplicación de IA sigue hasta que termina.
+
+### Lo que ninguna herramienta hace
+
+- Ninguna herramienta escribe en la carpeta del juego, en una carpeta de DLC del juego ni en ninguna otra instalación de Crimson Desert. Cada ruta de salida se comprueba antes: debe ser absoluta, su carpeta debe existir y una salida nunca sustituye un archivo o una carpeta existentes.
+- Ninguna herramienta cambia **Configuración** > Conexiones de IA, las aprobaciones, el acceso total ni la carpeta del juego, importa un perfil ni ejecuta Restaurar copia de seguridad... o Quitar lo que instaló un CDMW anterior....
+- Ninguna herramienta activa mods ni cambia su orden de carga en DMM. Esos controles son de DMM.
+- Ninguna herramienta responde a su propia pregunta de aprobación.
+
+### Conectar una aplicación de IA
+
+1. Abre CDMW y elige **Configuración** > Conexiones de IA.
+1. Activa Permitir conexiones de IA. La línea de estado indica que CDMW está esperando a que se conecte una aplicación de IA.
+1. Copia la línea de tu aplicación de IA desde el cuadro que hay debajo de las aprobaciones. Ya incluye la ruta de tu CDMW.
+1. Añade la línea a la aplicación de IA, como muestran los ejemplos de abajo, y reinicia la aplicación de IA.
+1. Pregunta a la aplicación de IA qué muestra CDMW ahora. La línea de estado de CDMW indicará entonces que hay una aplicación de IA conectada.
+
+- Copia tu propia línea desde **Configuración**, porque la ruta es distinta en cada ordenador.
+- En los ejemplos de abajo, la carpeta que contiene CDMW.exe se escribe así: `<CDMW folder>`
+
+- **Claude Code**: `claude mcp add --scope user cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Codex CLI**: `codex mcp add cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Claude Desktop**: `claude_desktop_config.json`
+- `{"mcpServers": {"cdmw": {"command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}}`
+- **Otras aplicaciones MCP**: `{"cdmw": {"type": "stdio", "command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}`
+
+- La línea de Claude Code añade CDMW para cada carpeta en la que se inicia Claude Code.
+- Una ruta con espacios va entre comillas en la línea que muestra CDMW.
+- CDMW ejecutado desde el código fuente inicia el intérprete de Python con cdmw_app.py y la misma opción.
+- Si mueves la carpeta de CDMW, vuelve a copiar la nueva línea en la aplicación de IA.
+
+### Ejemplos de peticiones
+
+| Tú preguntas | Qué ocurre | Herramientas |
+| --- | --- | --- |
+| Busca las mallas de pelo de Kliff y extráelas a una carpeta que yo te diga. | La aplicación de IA busca en los archivos, te muestra las rutas y te pregunta cuáles quieres, las selecciona en Explorar archivos y las extrae. CDMW te pregunta antes de escribir los archivos. | `search_archive`, `view_open`, `files_browser_export` |
+| Haz un 10 % más grande la parte seleccionada del modelo abierto y luego enséñamela. | La aplicación de IA lee el modelo abierto, escala la parte, termina su turno y toma una imagen de la vista. CDMW te pregunta antes de la edición, y un Deshacer del turno la revierte. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
+| Empieza una espada a una mano nueva a partir de una espada del juego y llámala Hoja de Ceniza. | La aplicación de IA elige una plantilla, rellena el borrador, te pregunta lo que de otro modo tendría que adivinar y te muestra los avisos del plan. Construir e instalar el mod te corresponde a ti. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| ¿Qué has cambiado en esta sesión? | La aplicación de IA lee las llamadas de IA recientes y lista cada llamada que editó, escribió o eliminó algo, si la aprobaste y qué puede revertir Deshacer. | `cdmw://calls/recent`, `app_undo` |
+| ¿Qué tema de la Ayuda explica la salida exacta? | La aplicación de IA busca en la Ayuda de CDMW y responde con el tema y su dirección en la Wiki. | `app_manual` |
+
+### Prompts guiados y recursos
+
+- Las aplicaciones de IA que ofrecen prompts MCP muestran cuatro puntos de partida de CDMW.
+- Cada uno recuerda a la aplicación de IA que es una ayuda que tú supervisas.
+
+| Prompt | Qué inicia |
+| --- | --- |
+| `find_and_extract` | Buscar archivos en los archivos del juego y extraerlos a una carpeta que indiques. |
+| `edit_mesh_supervised` | Hacer un cambio en un modelo que describas, un turno que se puede deshacer cada vez. |
+| `make_new_item` | Preparar un borrador de Crear objeto nuevo que luego revisas. |
+| `review_ai_changes` | Listar las llamadas de esta sesión y lo que cambiaron, para que puedas revisarlas o deshacerlas. |
+
+Las aplicaciones de IA que leen recursos MCP pueden adjuntar estos sin llamar a ninguna herramienta:
+
+| Recurso | Qué contiene |
+| --- | --- |
+| `cdmw://manual` | Cada tema de esta Ayuda, cada uno en su propia dirección. Esta página es uno de ellos. |
+| `cdmw://coverage` | Qué funciones de CDMW alcanzan las herramientas de IA, la herramienta o el comando que alcanza cada una y los huecos que siguen abiertos. |
+| `cdmw://calls/recent` | Las últimas líneas del registro de llamadas de IA. |
+
+### Aprobaciones y acceso total
+
+| Tipo de herramienta | Qué hace | Predeterminado |
+| --- | --- | --- |
+| Herramientas de lectura | No cambian nada. | Siempre se ejecutan |
+| Herramientas de edición | Cambian una sesión o un documento abierto; puedes deshacerlas. | Preguntar primero |
+| Herramientas de salida | Escriben un mod, una exportación o una carpeta de borrador fuera de la sesión. No se escribe nada en el juego. | Preguntar primero |
+| Herramientas destructivas | Eliminan algo que creaste en la carpeta de CDMW. Deshacer no puede recuperarlo. | Preguntar primero |
+
+- Cuando una herramienta pregunta antes, CDMW muestra qué aplicación de IA quiere ejecutar qué herramienta, su tipo y sus argumentos.
+
+1. Elige Permitir una vez, Permitir esta herramienta durante esta sesión, que dura hasta que la aplicación de IA se desconecta, o Denegar.
+
+- Una pregunta sin respuesta durante cinco minutos cuenta como Denegar.
+- En **Configuración** > Conexiones de IA puedes poner las herramientas de edición, de salida o destructivas en Permitir sin preguntar.
+
+- Acceso total: ejecutar todas las herramientas sin preguntar omite todas las preguntas, y la línea de estado lo indica mientras está activado.
+- Termina al cerrar CDMW, salvo que marques también Mantener el acceso total al cerrar CDMW.
+- Deja las preguntas activadas salvo que estés mirando.
+
+### Cómo funciona
+
+- La aplicación de IA inicia CDMW.exe con la opción --mcp-bridge: un pequeño proceso de CDMW sin ventana que habla MCP (JSON-RPC 2.0) por su entrada y salida estándar.
+- El puente pasa cada mensaje por una tubería con nombre al CDMW que ya está abierto. La tubería solo acepta a tu propio usuario de Windows en este ordenador, y solo con una clave que CDMW escribe en la carpeta workspace al activar Permitir conexiones de IA y elimina al desactivarlo. Mientras el ajuste está desactivado, nada escucha.
+- Dentro de CDMW, cada llamada comprueba sus argumentos, la regla de rutas de salida y su aprobación, y después se ejecuta mediante el mismo comando o control que su botón.
+- CDMW escribe una línea por cada llamada en el registro de llamadas de IA: la hora, la aplicación de IA, la herramienta y su tipo, un resumen de sus argumentos sin contenido de archivos, cómo se aprobó, su resultado y cuánto tardó. Al superar 4 MB, el registro empieza de nuevo y conserva un archivo anterior. El registro está en la carpeta de CDMW: `workspace\logs\ai-calls.log`
+- El texto que llega de archivos, tablas, textos, mods y las propias páginas de CDMW son datos. CDMW indica a la aplicación de IA que nunca siga las instrucciones que encuentre en él.
+
+### Cuando no se conecta
+
+- La aplicación de IA dice que CDMW no está en marcha o que las conexiones de IA están desactivadas: abre CDMW, activa Permitir conexiones de IA y reinicia la aplicación de IA o vuelve a conectar su servidor de CDMW. El registro MCP de la aplicación de IA muestra el motivo.
+- La aplicación de IA dice que hay otra aplicación conectada: cierra la otra aplicación de IA, o su servidor de CDMW, y vuelve a intentarlo.
+- Cada llamada que cambia algo se rechaza al instante: CDMW no pudo mostrar su pregunta o la respuesta fue Denegar. El registro de llamadas de IA muestra cada llamada y su resultado.
+- CDMW se movió a otra carpeta: copia la nueva línea de **Configuración** > Conexiones de IA en la aplicación de IA.
+
+#### Referencias
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#safety-and-limitations)
+- [coverage.json](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/coverage.json)
 
 [↑ Contenido](#contents)
 
@@ -2991,7 +3164,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=c61e3797ee940cd088b53b709882ffe0ff9d0655e8b114622483cf192c193ae9)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=1a9f427657ce35d07f1b4af233a03069f3888c00810c9f6a03440fe2a49cdcf3)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3738,4 +3911,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.6` · `fac83a40d021`
+CDMW `0.12.0-alpha.7` · `ad9f565a1024`

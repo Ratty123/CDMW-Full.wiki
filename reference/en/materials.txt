@@ -942,4 +942,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.6
+CDMW 0.12.0-alpha.7

@@ -1452,4 +1452,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
 
-CDMW 0.12.0-alpha.6
+CDMW 0.12.0-alpha.7

@@ -1426,4 +1426,4 @@
 
 - `DDS streaming changed mip {}`
 
-CDMW 0.12.0-alpha.6
+CDMW 0.12.0-alpha.7

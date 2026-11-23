@@ -38,6 +38,7 @@
 **Help**
 
 - [Profile & Settings](#guide-settings-and-profiles)
+- [AI Connections (MCP)](#guide-ai-connections)
 - [Troubleshooting & Limits](#guide-troubleshooting-and-reporting)
 - [Error Code Library](#guide-error-code-library)
 - [Contributing](#guide-contributing)
@@ -283,7 +284,7 @@ Upscale models and correction modes can shift luma, contrast, alpha, or detail. 
 
 ##### Can an AI app make mods for me?
 
-AI connections are experimental, and an AI app can misread CDMW's controls or choose the wrong part or value. Watch its work, review every change before building, and test the mod in game yourself.
+An AI app can work in CDMW's tools while you watch, but it is a helper, not a mod maker: review every change before building, and test the mod in game yourself. See [AI Connections (MCP)](#ai_connections).
 
 ##### Can the app patch archives directly?
 
@@ -444,7 +445,7 @@ If a DDS preview shows raw bytes, open Details and include the file path and the
 - When DMM 5 mounts mods through `bin64\dmm\manifest.tsv`, Browse Archives, previews, Mesh Editor, Texture Editor, and Extract open DMM's mounted files in place of the game's own while keeping game tables vanilla.
 - Previews show a DMM mod badge and Details notes the active mod; CDMW never changes DMM's files.
 
-Click **DMM Mods** on the Browse Archives toolbar or choose **Actions > DMM Mounted Mods...** to see every mounted file (both replaced game files and mod-added files), filter by mod or type, toggle DMM vs. vanilla with instant preview refresh, filter Browse Archives, or open mounted meshes and DDS textures directly.
+Click **DMM Mods** on the Browse Archives toolbar to jump to **Mod Management > Mounted in DMM**, inspect every mounted file and any overlaps across enabled mods, toggle DMM vs. vanilla with instant preview refresh, filter Browse Archives, or open mounted or overridden meshes and DDS textures directly.
 
 #### Skinned decal sequences
 
@@ -1685,7 +1686,7 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 > **⚠️ Warning**
 >
-> Hair and motion have not been tested in game and may not work correctly.
+> Hair, additive tables, custom icons and motion have not been tested in game and may not work correctly.
 
 - **Edit** lists every hairstyle in the character's game table.
 - One marked "not offered by the barber" is in the game but hidden from its barber; a mod built from it is offered, with a borrowed icon.
@@ -1697,14 +1698,21 @@ Replacement supports one eligible PAC, PAM or PAMLOD at a time.
 
 Retry loading choices asks the archive catalogue again.
 
-- **Draw** offers **Freehand**, **Straight**, **Arc** and **Circle**.
+- In **Create**, enable Choose donor material & textures... to pick which donor supplies the material, textures and strand strips, and Keep donor scalp cap to keep the donor's fitted scalp base as a rigid layer.
 
-1. Use **Stroke smoothing**, **Bend**, **Follow scalp** and **Move reach** to control the shape.
+1. Under Setup, use Starter shapes to create a Cropped, Bob, Long or Ponytail starting style, or **Import** custom hair mesh... to replace the hairstyle with a GLB, FBX or OBJ mesh.
 
-- Ctrl temporarily draws away from the scalp while collision stays active.
+- **Draw** works in both **Create** and **Edit** hairstyles and offers **Freehand**, **Straight**, **Arc** and **Circle**.
+
+1. Use **Stroke smoothing**, **Bend**, **Follow scalp**, **Move reach**, Target section and Strand card to control the shape and UV strip; Ctrl temporarily draws away from the scalp while collision stays active.
+
+- In Appearance, **Apply** hair color updates both the preview and exported DDS textures, and Selected strand card changes the UV strip of selected generated locks.
 
 - After **Prepare existing hair sections**, motion can play when some sections have no guides.
 - Those sections follow the head; set their roots to make them swing.
+
+- After **Finish Edit Mesh**, **Build Mod** offers Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) and Add New Barber Hairstyle (Full Tables Archive).
+- You can also customize the asset stem, pick a PNG, JPG, WEBP, BMP or DDS barber icon, and enable Send directly to DMM.
 
 </details>
 
@@ -2605,10 +2613,14 @@ In practice, use workflow profiles for the user-facing batch behavior and use pl
 
 ### Mod Management
 
-- DMM (Definitive Mod Manager) loads CDMW's items into the game.
-- Mod Management keeps a list of .cdmw item packages and sends them to DMM as one mod.
+Mod Management has two tabs: **Item Packages** sends CDMW item packages to DMM, and **Mounted in DMM** inspects what DMM currently mounts for the game.
 
-1. On Mods, choose **Add item packages** and select the .cdmw files.
+#### Item Packages
+
+- DMM (Definitive Mod Manager) loads CDMW's items into the game.
+- Item Packages keeps a list of .cdmw item packages and sends them to DMM as one mod.
+
+1. On Item Packages, choose **Add item packages** and select the .cdmw files.
 1. Select the packages to send, or select none to send them all, and choose **Send to DMM**. The first time, choose DMM's folder, the one that contains DMM.exe, if CDMW does not find it.
 1. In DMM, enable the mod named CDMW items, click Mount and start the game from DMM.
 
@@ -2630,6 +2642,16 @@ After a game update, send the items again.
 > A package that refuses with an incompatible game dependency needs updating in Create New Item first.
 
 A DMM mod that replaces the item or shop tables may hide CDMW's items.
+
+#### Mounted in DMM (experimental)
+
+> [!NOTE]
+> **Mounted in DMM** reads DMM's mount list and checks enabled mods in DMM read-only to show which mods replace or add each file and where multiple enabled mods touch the same path.
+
+- Pick a mod on the left to see both its active files and any files overridden by a higher-priority mod, or stay on All mounted mods for one active row per path.
+- Overlaps use amber status text and a bottom detail bar showing the active winner and overridden mods; files merged by DMM stay marked as merged.
+- Notice banners warn when DMM's mount is outdated or out of sync with enabled mods.
+- Open mounted or overridden meshes and DDS textures safely in the editors, filter Browse Archives, open a mod's folder, or choose Copy Overlap Report.
 
 <a id="mod_package_retrofit"></a>
 
@@ -2832,7 +2854,7 @@ Asset Research studies the textures in the current Archive Browser view: how the
 - **Settings / Performance** controls workload presets, archive-list batching/native helper use, optional DDS related-file indexing, preview caches, and Preview package caching.
 - **Settings / Appearance** controls the shared theme, pane-size memory, all 14 built-in app languages plus imported custom language files, fonts, density, log colors, preview colors, and 3D graphics defaults. Interface, list and log fonts accept 6 to 16 pt. **Preview Settings...** opens the existing full preview-settings window and reuses the same live controls and stored values.
 - **Settings / Shortcuts** lists the keys of every command in every tool, the Mesh Editor's and the Texture Editor's included, in a table with the command, its keys, where it works and what it clashes with. Group it by area, sort by any column, search, or show only conflicts or changed keys. Double-click a key and press the new one to change it in place; Change... also sets a second key. **Reset** to default restores one command and **Restore** all defaults restores every command. Keys set in the Mesh Editor or Texture Editor shortcut windows also appear here.
-- **Settings / AI connections** lets AI apps on this computer, such as Claude Desktop, Claude Code and Codex CLI, see and do in CDMW what you can while CDMW is open: search the archives and read files, edit by numbers in every tool on the rail, as you would by hand (the Mesh Editor, the Texture Editor, Create New Item, Placement & Animations, **Edit** Translations and the rest), undo an AI's whole turn at once, press the buttons and fill the fields of any page, and take pictures of the windows and 3D views. Browse Archives' editors have tools of their own too (game tables, skinned decals, sound banks, action charts, HKX physics, Add **Bones** and the Prefab Inspector), as do Init Workspace and language files, and an app that reads MCP resources can attach this Help and a map of what the AI tools reach. This is experimental. An AI app works through CDMW's controls one step at a time; it can misread a page or a model, pick the wrong part or value, and cannot tell whether a mod looks right or works in game. Watch what it does, review every change before you build, and test the result in game. Turn on Allow AI connections, add CDMW to the app with a line this page shows, then restart the app. Tools that only read always run. Tools that change something, write a file or delete something ask you in CDMW first, unless you set that kind to allow or turn on Full access. No tool writes into the game, changes these settings or the game folder, or answers its own question, and CDMW logs every call.
+- **Settings / AI connections** lets AI apps on this computer, such as Claude Code, Claude Desktop and Codex CLI, use CDMW's tools while CDMW is open. It is experimental and off by default. [AI Connections (MCP)](#ai_connections) explains what works, how to connect an AI app and what it may do without asking.
 
 - Language export writes a JSON file with English keys and translated values.
 
@@ -2879,6 +2901,157 @@ The app stores its local settings and archive cache beside the executable or loc
 - [chaiNNer download page](https://chainner.app/download/)
 - [Real-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
 - [Crimson Desert Unpacker](https://www.nexusmods.com/crimsondesert/mods/62)
+
+[↑ Contents](#contents)
+
+---
+
+<a id="guide-ai-connections"></a>
+
+## AI Connections (MCP)
+
+<a id="ai_connections"></a>
+
+- AI connections let an AI app on this computer use CDMW through MCP (Model Context Protocol), the common way for AI apps to call the tools of another program.
+- The AI app can search the game's archives, read files and work in CDMW's tools by numbers, as you would by hand, and CDMW asks you before anything changes.
+- AI connections arrived in 0.12.0-alpha.6.
+
+> [!WARNING]
+> They are experimental and off by default.
+
+> [!WARNING]
+> - **Experimental:** an AI app is a helper you supervise, not a mod maker.
+> - It sees CDMW one step at a time through its controls and numbers, so it can misread a page or a model and pick the wrong part or value, and it cannot tell whether a mod looks right or works in game.
+> - Watch what it does, review every change before you build, and test the result in game.
+
+- Everything a tool returns, such as file contents, names and pictures of CDMW's windows, goes to the AI app and from there to the AI service it uses.
+- CDMW itself connects to no AI service.
+
+### What works
+
+| Part of CDMW | What an AI app can do | Tools |
+| --- | --- | --- |
+| Reading and searching | Search the archives, items, characters, NPCs, file text, the Model Library and **Drafts & Mods**. Ask what a file is, read its bytes or parsed content, what it refers to and what uses it. Read game table rows and game strings. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
+| Any page | See what CDMW shows, list the controls of a page or dialog, press, fill, tick or pick any control, open right-click and drop-down menus, run any command by its id, and take pictures of windows and 3D views. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
+| Mesh Editor | Select by numbers, move, rotate and scale, change topology, weights, morphs, refit, cloth, layers and hair, set the camera and view, finish, export and build the mod. | `mesh_*` |
+| Textures | Strokes, adjustments, layers, selections and fills in the Texture Editor, reading and writing pixels by region, generated maps, and Textures > Replace, Recolor and Upscale. | `textures_*` |
+| Create New Item | Every step's fields, the model and its placement, effects and perks, the advanced editors, the plan, Build, **Send to DMM** and drafts. | `new_item_*` |
+| Placement & Animations, Speed & Prefabs | Sockets, keys and clips, constraints, rig settings, playback and Save **Mod**; speeds, prefab values and their mods. | `placement_*`, `speed_*` |
+| Browse Archives' editors | Extract and export, game tables, skinned decals, sound banks, action charts, HKX physics, Add **Bones** and the Prefab Inspector. | `files_*`, `tables_*` |
+| Everything else | **Drafts & Mods**, Mod Management, **Edit** Translations, Model Library, Item Icons, Research, settings and shortcuts, what DMM has mounted, Diagnostics and Help. | `saved_*`, `mods_*`, `translation_*`, `models_*`, `item_icons_*`, `research_*`, `app_settings_set`, `app_dmm_mounted_mods`, `app_diagnostics`, `app_manual` |
+| Undo a whole turn | End the AI app's turn, then undo or redo every editor step of that turn at once, with the editors' own Undo and Redo. The answer lists what Undo cannot take back, such as exports and deleted files. | `app_turn_end`, `app_undo`, `app_redo` |
+
+- The AI app lists every tool with its description, more than 200 in all.
+- Each edit takes the same route as its button, so every rule of the page still applies, the edit shows in the tool as it happens and it is one Undo step.
+
+### What is experimental or limited
+
+- Tried against the installed game for 0.12.0-alpha.6: an AI app opened a mesh in the Mesh Editor, edited it by numbers, undid and redid the edits, finished it and built it into a mod; the Texture Editor and Create New Item were tried the same way. The other tools are covered by CDMW's tests only.
+- Some editor buttons have no tool of their own yet, such as swapping collision in the HKX Physics Editor or adding sounds to a random container. An AI app reaches them one control at a time through the generic tools.
+- **Brush** strokes, such as sculpt brushes and the Hair Tools brushes, need a hand on the pointer and have no tool. An AI app uses the selection, move and numeric tools instead.
+- The Mesh Editor's own panels are drawn by its helper, so the list of controls leaves them out; the Mesh Editor's state and command tools cover them.
+- One AI app at a time: a second one is refused until the first closes its connection.
+- Windows only. CDMW must already be open; the AI app never starts it.
+- Long work, such as a build or an upscale run, becomes a job that the AI app follows until it is done.
+
+### What no tool does
+
+- No tool writes into the game folder, a DLC folder of the game or any other Crimson Desert installation. Every output path is checked first: it must be absolute, its folder must exist, and an output never replaces an existing file or folder.
+- No tool changes **Settings** > AI connections, the approvals, Full access or the game folder, imports a profile, or runs **Restore** Backup... or Remove What an Older CDMW Installed....
+- No tool enables mods or changes their load order in DMM. DMM owns those controls.
+- No tool answers its own approval question.
+
+### Connect an AI app
+
+1. Open CDMW and choose **Settings** > AI connections.
+1. Turn on Allow AI connections. The status line says that CDMW is waiting for an AI app to connect.
+1. Copy the line for your AI app from the box below the approvals. It already holds the path of your CDMW.
+1. Add the line to the AI app, as the examples below show, then restart the AI app.
+1. Ask the AI app what CDMW shows now. The status line in CDMW then says that an AI app is connected.
+
+- Copy your own line from **Settings**, because the path differs on every computer.
+- In the examples below, the folder that holds CDMW.exe is written as: `<CDMW folder>`
+
+- **Claude Code**: `claude mcp add --scope user cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Codex CLI**: `codex mcp add cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Claude Desktop**: `claude_desktop_config.json`
+- `{"mcpServers": {"cdmw": {"command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}}`
+- **Other MCP apps**: `{"cdmw": {"type": "stdio", "command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}`
+
+- The Claude Code line adds CDMW for every folder Claude Code starts in.
+- A path with spaces is quoted in the line CDMW shows.
+- CDMW run from source starts the Python interpreter with cdmw_app.py and the same switch.
+- If you move the CDMW folder, copy the new line into the AI app again.
+
+### Examples of what to ask
+
+| You ask | What happens | Tools |
+| --- | --- | --- |
+| Find Kliff's hair meshes and extract them to a folder I name. | The AI app searches the archives, shows you the paths and asks which ones you want, selects them in Browse Archives and extracts them. CDMW asks you before it writes the files. | `search_archive`, `view_open`, `files_browser_export` |
+| Make the selected part of the open model 10% larger, then show me. | The AI app reads the open model, scales the part, ends its turn and takes a picture of the view. CDMW asks you before the edit, and one Undo of the turn takes it back. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
+| Start a new one-handed sword from a game sword and call it Ashen Blade. | The AI app picks a template, fills the draft, asks you what it would otherwise have to guess, and shows you the plan's warnings. Building and installing the mod is yours to do. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| What did you change in this session? | The AI app reads the recent AI calls and lists each call that edited, wrote or deleted something, whether you approved it, and what Undo can take back. | `cdmw://calls/recent`, `app_undo` |
+| Which Help topic explains Exact output? | The AI app searches CDMW's Help and answers with the topic and its Wiki address. | `app_manual` |
+
+### Guided prompts and resources
+
+- AI apps that offer MCP prompts show four starting points from CDMW.
+- Each one reminds the AI app that it is a helper you supervise.
+
+| Prompt | What it starts |
+| --- | --- |
+| `find_and_extract` | Find files in the game's archives and extract them to a folder you name. |
+| `edit_mesh_supervised` | Make a model change you describe, one undoable turn at a time. |
+| `make_new_item` | Prepare a Create New Item draft that you then review. |
+| `review_ai_changes` | List this session's calls and what they changed, so you can check or undo them. |
+
+AI apps that read MCP resources can attach these without a tool call:
+
+| Resource | What it holds |
+| --- | --- |
+| `cdmw://manual` | Every topic of this Help, each at its own address. This page is one of them. |
+| `cdmw://coverage` | Which CDMW features AI tools reach, the tool or command that reaches each, and the gaps still open. |
+| `cdmw://calls/recent` | The last lines of the AI call log. |
+
+### Approvals and Full access
+
+| Kind of tool | What it does | Default |
+| --- | --- | --- |
+| Read tools | Change nothing. | Always run |
+| **Edit** tools | Change an open session or document; you can undo them. | Ask first |
+| **Output** tools | Write a mod, an export or a draft folder outside the session. Nothing is written into the game. | Ask first |
+| Destructive tools | Delete something you made in the CDMW folder. Undo cannot bring it back. | Ask first |
+
+- When a tool asks first, CDMW shows which AI app wants to run which tool, its kind and its arguments.
+
+1. Choose Allow once, Allow this tool for this session, which lasts until the AI app disconnects, or Deny.
+
+- A question left unanswered for five minutes counts as Deny.
+- In **Settings** > AI connections you can set **Edit**, **Output** or Destructive tools to Allow without asking.
+
+- Full access: run every tool without asking skips every question, and the status line says so while it is on.
+- It ends when CDMW closes unless you also tick Keep Full access after CDMW closes.
+- Leave the questions on unless you are watching.
+
+### How it works
+
+- The AI app starts CDMW.exe with the --mcp-bridge switch: a small CDMW process without a window that speaks MCP (JSON-RPC 2.0) on its standard input and output.
+- The bridge passes every message over a named pipe to the CDMW that is already open. The pipe accepts only your own Windows user on this computer, and only with a key that CDMW writes to the workspace folder when you turn on Allow AI connections and deletes when you turn it off. While the setting is off, nothing listens.
+- Inside CDMW, each call checks its arguments, the output path rule and its approval, and then runs through the same command or control as its button.
+- CDMW writes one line for every call to the AI call log: the time, the AI app, the tool and its kind, a summary of its arguments without file contents, how it was approved, its result and how long it took. Past 4 MB the log starts again and keeps one older file. The log is in the CDMW folder: `workspace\logs\ai-calls.log`
+- Text that comes back from archives, files, tables, strings, mods and CDMW's own pages is data. CDMW tells the AI app never to follow instructions found in it.
+
+### When it does not connect
+
+- The AI app says that CDMW is not running or AI connections are off: open CDMW, turn on Allow AI connections, then restart the AI app or reconnect its CDMW server. The AI app's MCP log shows the reason.
+- The AI app says that another app is connected: close the other AI app, or its CDMW server, and try again.
+- Every call that changes something is declined at once: CDMW could not show its question, or the answer was Deny. The AI call log shows each call and its result.
+- CDMW was moved to another folder: copy the new line from **Settings** > AI connections into the AI app.
+
+#### References
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#safety-and-limitations)
+- [coverage.json](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/coverage.json)
 
 [↑ Contents](#contents)
 
@@ -2995,7 +3168,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=cb7aabc3e46103bc41b8d0e3e915c98d79ffe013a43bcc5b7f6796bfec16007e)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=d4588ea339f816fefcd16370742f7aec804f8c2016bd8d641357d85049e092ce)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3742,4 +3915,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.6` · `fac83a40d021`
+CDMW `0.12.0-alpha.7` · `ad9f565a1024`

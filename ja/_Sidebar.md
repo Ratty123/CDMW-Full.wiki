@@ -36,6 +36,7 @@
 **ヘルプ**
 
 - [プロフィールと設定](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-settings-and-profiles)
+- [AI 接続 (MCP)](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-ai-connections)
 - [トラブルシューティングと制限事項](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-troubleshooting-and-reporting)
 - [エラーコードライブラリ](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-error-code-library)
 - [開発への参加](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E#guide-contributing)

@@ -226,6 +226,11 @@ Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip
 
 - `The Mesh Editor is unavailable.`
 
+[`cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py)
+
+- `The Mesh Editor is unavailable.`
+- `The Texture Editor is unavailable.`
+
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
 - `Archive export is unavailable until the v2 session is ready.`
@@ -3184,6 +3189,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `DMM no longer serves {row.game_path}. Press Find again.`
 - `ignore`
 
+[`cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py)
+
+- `Could not apply the DMM filter to Browse Archives.`
+- `DMM no longer serves {row.game_path}. Refresh from DMM first.`
+
 [`cdmw/ui/archive_browser/edit_in_place.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/edit_in_place.py)
 
 - `The edit could not move to the Mesh Editor tab now.`
@@ -3629,4 +3639,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.6
+CDMW 0.12.0-alpha.7

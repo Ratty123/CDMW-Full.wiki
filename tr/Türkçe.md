@@ -38,6 +38,7 @@
 **Yardım**
 
 - [Profil ve Ayarlar](#guide-settings-and-profiles)
+- [Yapay Zekâ Bağlantıları (MCP)](#guide-ai-connections)
 - [Sorun Giderme ve Sınırlamalar](#guide-troubleshooting-and-reporting)
 - [Hata Kodu Kitaplığı](#guide-error-code-library)
 - [Katkıda bulunma](#guide-contributing)
@@ -283,7 +284,7 @@ Yükseltilmiş modeller ve düzeltme modları luma, kontrast, alfa veya ayrınt�
 
 ##### Bir yapay zekâ uygulaması benim için mod yapabilir mi?
 
-Yapay zekâ bağlantıları deneyseldir. Bir yapay zekâ uygulaması CDMW denetimlerini yanlış anlayabilir veya yanlış parça ya da değer seçebilir. Ne yaptığını izleyin, derlemeden önce her değişikliği inceleyin ve modu kendiniz oyunda deneyin.
+Bir yapay zekâ uygulaması siz izlerken CDMW'nin araçlarında çalışabilir, ancak bir mod yapıcı değil, bir yardımcıdır: derlemeden önce her değişikliği inceleyin ve modu kendiniz oyunda deneyin. Bkz. [Yapay Zekâ Bağlantıları (MCP)](#ai_connections).
 
 ##### Uygulama yaması doğrudan arşivlenebilir mi?
 
@@ -444,7 +445,7 @@ DDS önizlemesinde ham baytlar görünüyorsa Ayrıntılar bölümünü açın v
 - DMM 5 modları şu yolla bağladığında `bin64\dmm\manifest.tsv`, Arşivlere Göz At, önizlemeler, Mesh Düzenleyici, Doku Düzenleyici ve Çıkart oyun tablolarını orijinal bırakarak oyunun kendi dosyaları yerine DMM'nin bağladığı dosyaları açar.
 - Önizlemelerde bir DMM mod rozeti gösterilir ve Ayrıntılar etkin modu belirtir; CDMW asla DMM'nin dosyalarını değiştirmez.
 
-Tıklayın **DMM Modları** düğmesine Arşivlere Göz At araç çubuğunda tıklayın veya şunu seçin **Eylemler > DMM Bağlı Modları...** bağlı her dosyayı (hem değiştirilen oyun dosyalarını hem de modla eklenen dosyaları) görmek, moda veya türe göre filtrelemek, anında önizleme yenilemesiyle DMM ve orijinal arasında geçiş yapmak, Arşivlere Göz At'ı filtrelemek ya da bağlı mesh ve DDS dokularını doğrudan açmak için kullanın.
+Tıklayın **DMM Modları** düğmesine tıklayarak doğrudan **Mod yönetimi > DMM'ye Bağlı**, bağlı tüm dosyaları ve etkin modlar arasındaki çakışmaları inceleyin, DMM ile orijinal önizleme arasında anında geçiş yapın, Arşivlere Göz At'ı filtreleyin veya bağlı ya da üzerine yazılmış mesh ve DDS dokularını doğrudan açın.
 
 #### İskelete bağlı çıkartma dizileri
 
@@ -1668,13 +1669,13 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 > **⚠️ Uyarı**
 >
-> Kliff, Damiane ve Oongka için saç araçları deneyseldir.
+> Saç Araçları, Kliff, Damiane ve Oongka için deneyseldir.
 
-**Oluştur**, boş bir referans saç derisiyle başlar; **Düzenle**, mevcut bir saç stilini yükler.
+**Oluştur** boş bir uyarlama kafa derisinde başlar; **Düzenle** mevcut bir saç stilini yükler.
 
 > **⚠️ Uyarı**
 >
-> Saç ve hareket oyun içinde test edilmemiştir ve doğru çalışmayabilir.
+> Saçlar, eklemeli tablolar, özel simgeler ve hareket oyunda test edilmemiştir ve düzgün çalışmayabilir.
 
 - **Düzenle**, karakterin oyun tablosundaki tüm saç modellerini listeler.
 - "not offered by the barber" olarak işaretlenen model oyunda vardır ancak berber tarafından sunulmaz; ondan oluşturulan mod, ödünç alınmış bir simgeyle sunulur.
@@ -1686,15 +1687,22 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 Seçenekleri yeniden yükle, arşiv kataloğunu yeniden sorgular.
 
-- **Draw**; **Freehand**, **Straight**, **Arc** ve **Circle** seçeneklerini sunar.
+- **Oluştur** modunda malzeme, doku ve tutam şeritlerini sağlayacak donörü seçmek için Donör materyali ve dokuları seç... seçeneğini, donörün uyarlanmış kafa derisi tabanını sert katman olarak tutmak için ise Donör kafa derisi başlığını koru seçeneğini etkinleştirin.
 
-1. Şekli kontrol etmek için **Stroke smoothing**, **Bend**, **Follow scalp** ve **Move reach** kullanın.
+1. Kurulum altında Kısa kesim, Küt kesim, Uzun veya At kuyruğu başlangıç stili için Başlangıç şekilleri aracını, saç stilini bir GLB, FBX veya OBJ mesh ile değiştirmek için ise Özel saç mesh'i içe aktar... aracını kullanın.
 
-- Ctrl, çarpışma etkin kalırken geçici olarak saç derisinden uzakta çizim yapmanızı sağlar.
+- **Çizim** hem Saç modeli oluştur hem Saç modelini düzenle içinde çalışır; **Serbest El**, **Düz**, **Yay** ve **Daire** sunar.
+
+1. Şekli ve UV şeridini kontrol etmek için **Vuruş yumuşatma**, **Bükme**, **Kafa derisini takip edin**, **Taşıma erişimi**, Hedef bölüm ve Tutam kartı seçeneklerini kullanın; Ctrl çarpışma etkin kalırken geçici olarak kafa derisinden uzağa çizer.
+
+- Görünüm altında Saç rengini uygula hem önizlemeyi hem dışa aktarılan DDS dokularını günceller, Seçili tutam kartı ise seçilen üretilmiş tutamların UV şeridini değiştirir.
 
 - Sonra **Mevcut saç bölümlerini hazırlayın**bazı bölümlerde kılavuz olmasa bile hareket oynatılabilir.
 - Bu bölümler başı takip eder.
 - Salınmaları için köklerini ayarlayın.
+
+- **Mesh Düzenlemeyi Bitir** sonrasında **Mod Oluştur**; Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) ve Add New Barber Hairstyle (Full Tables Archive) seçeneklerini sunar.
+- Ayrıca varlık kök adını özelleştirebilir, PNG, JPG, WEBP, BMP veya DDS berber simgesi seçebilir ve Doğrudan DMM mod klasörüne gönder seçeneğini etkinleştirebilirsiniz.
 
 </details>
 
@@ -2597,10 +2605,14 @@ Uygulamada, kullanıcıya yönelik toplu davranış için iş akışı profiller
 
 ### Mod yönetimi
 
-- DMM (Definitive Mod Manager), CDMW'nin öğelerini oyuna yükler.
-- Mod yönetimi .cdmw öğe paketlerinin bir listesini tutar ve bunları tek bir mod olarak DMM'ye gönderir.
+Mod yönetiminde iki sekme vardır: **Öğe Paketleri** CDMW öğe paketlerini DMM'ye gönderir, **DMM'ye Bağlı** ise DMM'nin oyun için şu anda bağladıklarını inceler.
 
-1. Modlar'da Öğe paketleri ekle'yi seçin ve .cdmw dosyalarını seçin.
+#### Öğe Paketleri
+
+- DMM (Definitive Mod Manager), CDMW'nin öğelerini oyuna yükler.
+- Öğe Paketleri, .cdmw öğe paketlerinin bir listesini tutar ve bunları tek bir mod olarak DMM'ye gönderir.
+
+1. Öğe Paketleri sekmesinde Öğe paketleri ekle'yi seçin ve .cdmw dosyalarını seçin.
 1. Gönderilecek paketleri seçin ya da tümünü göndermek için hiçbirini seçmeyin ve **DMM'ye gönder**'i seçin. İlk seferde, CDMW bulamazsa DMM'nin klasörünü, yani DMM.exe'nin bulunduğu klasörü seçin.
 1. DMM'de CDMW items adlı modu etkinleştirin, Mount'a tıklayın ve oyunu DMM'den başlatın.
 
@@ -2622,6 +2634,16 @@ Bir oyun güncellemesinden sonra öğeleri yeniden gönderin.
 > Uyumsuz bir oyun bağımlılığı nedeniyle reddedilen bir paketin önce Yeni öğe oluştur'da güncellenmesi gerekir.
 
 Öğe veya mağaza tablolarını değiştiren bir DMM modu CDMW'nin öğelerini gizleyebilir.
+
+#### DMM'ye Bağlı (deneysel)
+
+> [!NOTE]
+> **DMM'ye Bağlı** DMM'nin bağlama listesini okur ve DMM'de etkinleştirilmiş modları salt okunur olarak denetleyerek hangi modların hangi dosyayı değiştirdiğini veya eklediğini ve birden çok etkin modun aynı yola dokunduğu yerleri gösterir.
+
+- Soldan bir mod seçerek hem etkin dosyalarını hem de daha yüksek öncelikli bir modun üzerine yazdığı dosyaları görün veya yol başına tek etkin satır için Tüm bağlı modlar'da kalın.
+- Çakışmalar kehribar durum metni ve altta etkin kazanan ile üzerine yazılan modları gösteren ayrıntı çubuğu kullanır; DMM tarafından birleştirilen dosyalar birleştirilmiş olarak işaretli kalır.
+- DMM bağlaması güncel olmadığında veya etkin modlarla uyumsuz olduğunda uyarı şeritleri görünür.
+- Bağlı veya üzerine yazılmış mesh ve DDS dokularını düzenleyicilerde güvenle açın, Arşivlere Göz At'ı filtreleyin, mod klasörünü açın veya Çakışma Raporunu Kopyala'yı seçin.
 
 <a id="mod_package_retrofit"></a>
 
@@ -2824,7 +2846,7 @@ Ayarların sol listesinde şu sayfalar vardır: **Kurulum**, **Genel**, **Yollar
 - **Ayarlar / Performans** iş yükü ön ayarlarını, arşiv listesi toplu işlemlerini/yerel yardımcı kullanımını, isteğe bağlı DDS ile ilgili dosya indekslemeyi, önizleme önbelleklerini ve Önizleme paketini önbelleğe almayı kontrol eder.
 - **Ayarlar / Görünüm** paylaşılan temayı, bölme boyutlarının hatırlanmasını, 14 yerleşik uygulama dilinin tümünü ve içe aktarılan özel dil dosyalarını, yazı tiplerini, yoğunluğu, günlük ve önizleme renklerini ve 3B grafik varsayılanlarını yönetir. Arayüz, liste ve günlük yazı boyutları 6 ile 16 punto arasındadır. **Önizleme Ayarları...** mevcut tam önizleme ayarları penceresini açar ve aynı canlı denetimleri ve kayıtlı değerleri yeniden kullanır.
 - **Ayarlar / Kısayollar** Mesh Düzenleyici ve Doku Düzenleyici dahil her araçtaki tüm komutların tuşlarını; komut, tuşları, nerede çalıştığı ve neyle çakıştığı sütunlarının bulunduğu bir tabloda listeler. Alana göre gruplayın, herhangi bir sütuna göre sıralayın, arayın veya yalnızca çakışmaları ya da değişen tuşları gösterin. Yerinde değiştirmek için bir tuşa çift tıklayıp yenisine basın; Değiştir... ikinci bir tuş da atar. Varsayılana sıfırla bir komutu, Tüm varsayılanları geri yükle ise tüm komutları geri yükler. Mesh Düzenleyici veya Doku Düzenleyici kısayol pencerelerinde ayarlanan tuşlar burada da görünür.
-- **Ayarlar / Yapay zekâ bağlantıları** CDMW açıkken bu bilgisayardaki Claude Desktop, Claude Code ve Codex CLI gibi yapay zekâ uygulamalarının CDMW'de sizin yapabildiklerinizi görmesine ve yapmasına izin verir: arşivlerde arama yapmak ve dosyaları okumak, kenar çubuğundaki her araçta (Mesh Düzenleyici, Doku Düzenleyici, Yeni Öğe Oluştur, Yerleştirme ve Animasyonlar, Çevirileri **Düzenle** ve diğerleri) elle yaptığınız gibi sayısal değerlerle düzenleme yapmak, yapay zekânın bir turda yaptığı tüm değişiklikleri tek seferde geri almak, herhangi bir sayfanın düğmelerine basıp alanlarını doldurmak ve pencerelerin ve 3B görünümlerin resimlerini almak. Arşivlere Göz At'ın düzenleyicilerinin de kendi araçları vardır (oyun tabloları, deri çıkartmaları, ses bankaları, eylem grafikleri, HKX fiziği, Kemik Ekle ve Prefab Denetçisi); Init Workspace ve dil dosyaları da öyle; MCP kaynaklarını okuyan bir uygulama bu Yardım'ı ve yapay zekâ araçlarının neye ulaştığını gösteren bir haritayı ekleyebilir. Bu özellik deneyseldir. Bir yapay zekâ uygulaması CDMW'nin denetimlerini adım adım kullanır. Sayfayı ya da modeli yanlış anlayabilir, yanlış parçayı ya da değeri seçebilir ve bir modun doğru görünüp görünmediğini veya oyunda çalışıp çalışmadığını değerlendiremez. Yaptıklarını izleyin, derlemeden önce her değişikliği inceleyin ve sonucu oyunda deneyin. "Yapay zekâ bağlantılarına izin ver"i açın, CDMW'yi bu sayfada gösterilen satırlardan biriyle uygulamaya ekleyin, ardından uygulamayı yeniden başlatın. Yalnızca okuyan araçlar her zaman çalışır. Bir şeyi değiştiren, dosya yazan veya bir şeyi silen araçlar, o türe izin vermediyseniz veya tam erişimi açmadıysanız önce CDMW'de size sorar. Hiçbir araç oyuna yazmaz, bu ayarları veya oyun klasörünü değiştirmez ya da kendi sorusunu yanıtlamaz ve CDMW her çağrıyı kaydeder.
+- **Ayarlar / Yapay zekâ bağlantıları** Claude Code, Claude Desktop ve Codex CLI gibi bu bilgisayardaki yapay zekâ uygulamalarının, CDMW açıkken CDMW'nin araçlarını kullanmasına izin verir. Deneyseldir ve varsayılan olarak kapalıdır. [Yapay Zekâ Bağlantıları (MCP)](#ai_connections) neyin çalıştığını, bir yapay zekâ uygulamasının nasıl bağlanacağını ve sormadan ne yapabileceğini açıklar.
 
 - Dil dışa aktarma, İngilizce anahtarlar ve çevrilmiş değerler içeren bir JSON dosyası yazar.
 
@@ -2871,6 +2893,157 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 - [chaiNNer indirme sayfası](https://chainner.app/download/)
 - [Gerçek-ESRGAN NCNN Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan)
 - [Kızıl Çöl Paket Açıcı](https://www.nexusmods.com/crimsondesert/mods/62)
+
+[↑ İçerik](#contents)
+
+---
+
+<a id="guide-ai-connections"></a>
+
+## Yapay Zekâ Bağlantıları (MCP)
+
+<a id="ai_connections"></a>
+
+- Yapay zekâ bağlantıları, bu bilgisayardaki bir yapay zekâ uygulamasının CDMW'yi MCP (Model Context Protocol) üzerinden kullanmasını sağlar; MCP, yapay zekâ uygulamalarının başka bir programın araçlarını çağırmasının yaygın yoludur.
+- Yapay zekâ uygulaması oyunun arşivlerinde arama yapabilir, dosyaları okuyabilir ve CDMW'nin araçlarında elle yapacağınız gibi sayılarla çalışabilir; CDMW de bir şey değişmeden önce size sorar.
+- Yapay zekâ bağlantıları 0.12.0-alpha.6 ile geldi.
+
+> [!WARNING]
+> Deneyseldir ve varsayılan olarak kapalıdır.
+
+> [!WARNING]
+> - **Deneysel:** bir yapay zekâ uygulaması bir mod yapıcı değil, sizin denetlediğiniz bir yardımcıdır.
+> - CDMW'yi denetimleri ve sayıları üzerinden adım adım görür; bu yüzden bir sayfayı veya modeli yanlış okuyup yanlış parçayı veya değeri seçebilir ve bir modun doğru görünüp görünmediğini veya oyunda çalışıp çalışmadığını anlayamaz.
+> - Ne yaptığını izleyin, derlemeden önce her değişikliği inceleyin ve sonucu oyunda deneyin.
+
+- Bir aracın döndürdüğü her şey, örneğin dosya içerikleri, adlar ve CDMW pencerelerinin resimleri, yapay zekâ uygulamasına, oradan da onun kullandığı yapay zekâ hizmetine gider.
+- CDMW'nin kendisi hiçbir yapay zekâ hizmetine bağlanmaz.
+
+### Çalışanlar
+
+| CDMW'nin bölümü | Bir yapay zekâ uygulamasının yapabilecekleri | Araçlar |
+| --- | --- | --- |
+| Okuma ve arama | Arşivlerde, öğelerde, karakterlerde, NPC'lerde, dosya metninde, Model Kitaplığı'nda ve **Taslaklar ve Modlar**'da arama yapmak. Bir dosyanın ne olduğunu sormak, baytlarını veya ayrıştırılmış içeriğini, neye başvurduğunu ve onu neyin kullandığını okumak. Oyun tablosu satırlarını ve oyun metinlerini okumak. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
+| Herhangi bir sayfa | CDMW'nin ne gösterdiğini görmek, bir sayfanın veya iletişim kutusunun denetimlerini listelemek, herhangi bir denetime basmak, doldurmak, işaretlemek veya seçmek, sağ tıklama ve açılır menüleri açmak, herhangi bir komutu kimliğiyle çalıştırmak ve pencerelerin ve 3B görünümlerin resimlerini almak. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
+| Mesh Düzenleyici | Numaralarla seçmek, taşımak, döndürmek ve ölçeklemek, topolojiyi, ağırlıkları, morph'ları, yeniden uydurmayı, kumaşı, katmanları ve saçı değiştirmek, kamerayı ve görünümü ayarlamak, bitirmek, dışa aktarmak ve modu oluşturmak. | `mesh_*` |
+| Dokular | Doku Düzenleyici'de darbeler, ayarlamalar, katmanlar, seçimler ve dolgular, bölgeye göre piksel okuma ve yazma, üretilen haritalar ve Dokular > Değiştir, Yeniden renklendir ve Çözünürlüğü artır. | `textures_*` |
+| Yeni Öğe Oluştur | Her adımın alanları, model ve yerleşimi, efektler ve avantajlar, gelişmiş düzenleyiciler, plan, Oluştur, **DMM'ye gönder** ve taslaklar. | `new_item_*` |
+| Yerleştirme ve Animasyonlar, Hız ve Prefab'lar | Soketler, anahtarlar ve klipler, kısıtlamalar, rig ayarları, oynatma ve modu kaydetme; hızlar, prefab değerleri ve bunların modları. | `placement_*`, `speed_*` |
+| Arşivlere Göz At düzenleyicileri | Ayıklama ve dışa aktarma, oyun tabloları, skinned çıkartmalar, ses bankaları, action chart'lar, HKX fiziği, Kemik Ekle ve Prefab Denetçisi. | `files_*`, `tables_*` |
+| Diğer her şey | **Taslaklar ve Modlar**, Mod yönetimi, Çevirileri **Düzenle**, Model Kitaplığı, Öğe Simgeleri, Araştırma, ayarlar ve kısayollar, DMM'nin bağladıkları, Tanılama ve Yardım. | `saved_*`, `mods_*`, `translation_*`, `models_*`, `item_icons_*`, `research_*`, `app_settings_set`, `app_dmm_mounted_mods`, `app_diagnostics`, `app_manual` |
+| Bütün bir turu geri alma | Yapay zekâ uygulamasının turunu bitirmek, sonra o turun tüm düzenleyici adımlarını düzenleyicilerin kendi Geri al ve Yinele komutlarıyla tek seferde geri almak veya yinelemek. Yanıt, dışa aktarmalar ve silinen dosyalar gibi Geri al'ın geri getiremediklerini listeler. | `app_turn_end`, `app_undo`, `app_redo` |
+
+- Yapay zekâ uygulaması her aracı açıklamasıyla listeler, toplamda 200'den fazla.
+- Her düzenleme düğmesiyle aynı yoldan geçer; bu yüzden sayfanın her kuralı geçerli kalır, düzenleme olduğu anda araçta görünür ve tek bir Geri al adımıdır.
+
+### Deneysel veya sınırlı olanlar
+
+- 0.12.0-alpha.6 için kurulu oyunla denendi: bir yapay zekâ uygulaması Mesh Düzenleyici'de bir mesh açtı, onu sayılarla düzenledi, düzenlemeleri geri aldı ve yineledi, bitirdi ve ondan bir mod oluşturdu; Doku Düzenleyici ve Yeni Öğe Oluştur da aynı şekilde denendi. Diğer araçlar yalnızca CDMW'nin testleriyle kapsanır.
+- Bazı düzenleyici düğmelerinin henüz kendi aracı yoktur; örneğin HKX Fizik Düzenleyicisi'nde çarpışmayı değiştirmek veya rastgele bir kapsayıcıya ses eklemek. Yapay zekâ uygulaması bunlara genel araçlarla, her seferinde bir denetimle ulaşır.
+- Heykel fırçaları ve Saç Araçları fırçaları gibi fırça darbeleri işaretçide bir el gerektirir ve aracı yoktur. Yapay zekâ uygulaması bunların yerine seçim, taşıma ve sayısal araçları kullanır.
+- Mesh Düzenleyici'nin kendi panellerini yardımcı programı çizer, bu yüzden denetim listesi onları içermez; Mesh Düzenleyici'nin durum ve komut araçları onları kapsar.
+- Bir seferde bir yapay zekâ uygulaması: ilki bağlantısını kapatana kadar ikincisi reddedilir.
+- Yalnızca Windows. CDMW zaten açık olmalıdır; yapay zekâ uygulaması onu asla başlatmaz.
+- Bir derleme veya çözünürlük artırma çalıştırması gibi uzun işler, yapay zekâ uygulamasının bitene kadar izlediği bir iş olur.
+
+### Hiçbir aracın yapmadıkları
+
+- Hiçbir araç oyun klasörüne, oyunun bir DLC klasörüne veya başka bir Crimson Desert kurulumuna yazmaz. Her çıktı yolu önce denetlenir: mutlak olmalı, klasörü var olmalı ve bir çıktı asla var olan bir dosyanın veya klasörün yerini almaz.
+- Hiçbir araç **Ayarlar** > Yapay zekâ bağlantıları'nı, onayları, tam erişimi veya oyun klasörünü değiştirmez, profil içe aktarmaz, Yedeği Geri Yükle... ya da Eski Bir CDMW'nin Kurduklarını Kaldır... komutunu çalıştırmaz.
+- Hiçbir araç DMM'de mod etkinleştirmez veya yükleme sıralarını değiştirmez. Bu denetimler DMM'ye aittir.
+- Hiçbir araç kendi onay sorusunu yanıtlamaz.
+
+### Bir yapay zekâ uygulaması bağlayın
+
+1. CDMW'yi açın ve **Ayarlar** > Yapay zekâ bağlantıları'nı seçin.
+1. Yapay zekâ bağlantılarına izin ver'i açın. Durum satırı, CDMW'nin bir yapay zekâ uygulamasının bağlanmasını beklediğini söyler.
+1. Yapay zekâ uygulamanızın satırını onayların altındaki kutudan kopyalayın. Satırda CDMW'nizin yolu zaten vardır.
+1. Satırı aşağıdaki örneklerde gösterildiği gibi yapay zekâ uygulamasına ekleyin, sonra yapay zekâ uygulamasını yeniden başlatın.
+1. Yapay zekâ uygulamasına CDMW'nin şu anda ne gösterdiğini sorun. CDMW'deki durum satırı bunun ardından bir yapay zekâ uygulamasının bağlı olduğunu söyler.
+
+- Kendi satırınızı **Ayarlar**'dan kopyalayın, çünkü yol her bilgisayarda farklıdır.
+- Aşağıdaki örneklerde CDMW.exe'nin bulunduğu klasör şöyle yazılır: `<CDMW folder>`
+
+- **Claude Code**: `claude mcp add --scope user cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Codex CLI**: `codex mcp add cdmw -- "<CDMW folder>\CDMW.exe" --mcp-bridge`
+- **Claude Desktop**: `claude_desktop_config.json`
+- `{"mcpServers": {"cdmw": {"command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}}`
+- **Diğer MCP uygulamaları**: `{"cdmw": {"type": "stdio", "command": "<CDMW folder>\\CDMW.exe", "args": ["--mcp-bridge"]}}`
+
+- Claude Code satırı, Claude Code'un başladığı her klasör için CDMW'yi ekler.
+- Boşluk içeren bir yol, CDMW'nin gösterdiği satırda tırnak içindedir.
+- Kaynaktan çalışan CDMW, Python yorumlayıcısını cdmw_app.py ve aynı anahtarla başlatır.
+- CDMW klasörünü taşırsanız yeni satırı yapay zekâ uygulamasına yeniden kopyalayın.
+
+### İstek örnekleri
+
+| Siz sorarsınız | Ne olur | Araçlar |
+| --- | --- | --- |
+| Kliff'in saç mesh'lerini bul ve söyleyeceğim bir klasöre ayıkla. | Yapay zekâ uygulaması arşivlerde arama yapar, size yolları gösterir ve hangilerini istediğinizi sorar, onları Arşivlere Göz At'ta seçer ve ayıklar. CDMW dosyaları yazmadan önce size sorar. | `search_archive`, `view_open`, `files_browser_export` |
+| Açık modelin seçili parçasını %10 büyüt, sonra bana göster. | Yapay zekâ uygulaması açık modeli okur, parçayı ölçekler, turunu bitirir ve görünümün resmini alır. CDMW düzenlemeden önce size sorar ve turun tek bir Geri al'ı onu geri alır. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
+| Oyundaki bir kılıçtan yeni bir tek elli kılıç başlat ve adını Kül Kılıcı koy. | Yapay zekâ uygulaması bir şablon seçer, taslağı doldurur, aksi hâlde tahmin etmesi gerekecek şeyleri size sorar ve planın uyarılarını gösterir. Modu oluşturmak ve kurmak size kalır. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| Bu oturumda neyi değiştirdin? | Yapay zekâ uygulaması son yapay zekâ çağrılarını okur ve bir şeyi düzenleyen, yazan veya silen her çağrıyı, onu onaylayıp onaylamadığınızı ve Geri al'ın neyi geri alabileceğini listeler. | `cdmw://calls/recent`, `app_undo` |
+| Hangi Yardım konusu tam çıktıyı açıklar? | Yapay zekâ uygulaması CDMW'nin Yardım'ında arama yapar ve konuyla ve onun Wiki adresiyle yanıt verir. | `app_manual` |
+
+### Rehberli istemler ve kaynaklar
+
+- MCP istemlerini sunan yapay zekâ uygulamaları CDMW'den dört başlangıç noktası gösterir.
+- Her biri yapay zekâ uygulamasına, sizin denetlediğiniz bir yardımcı olduğunu hatırlatır.
+
+| İstem | Neyi başlatır |
+| --- | --- |
+| `find_and_extract` | Oyunun arşivlerinde dosya bulmak ve belirttiğiniz bir klasöre ayıklamak. |
+| `edit_mesh_supervised` | Tarif ettiğiniz bir model değişikliğini, her seferinde geri alınabilir bir tur olarak yapmak. |
+| `make_new_item` | Daha sonra inceleyeceğiniz bir Yeni Öğe Oluştur taslağı hazırlamak. |
+| `review_ai_changes` | Bu oturumun çağrılarını ve neyi değiştirdiklerini listelemek, böylece onları denetleyebilir veya geri alabilirsiniz. |
+
+MCP kaynaklarını okuyan yapay zekâ uygulamaları bunları araç çağırmadan ekleyebilir:
+
+| Kaynak | Ne içerir |
+| --- | --- |
+| `cdmw://manual` | Bu Yardım'ın her konusu, her biri kendi adresinde. Bu sayfa da onlardan biridir. |
+| `cdmw://coverage` | CDMW'nin hangi özelliklerine yapay zekâ araçlarının ulaştığı, her birine ulaşan araç veya komut ve hâlâ açık kalan boşluklar. |
+| `cdmw://calls/recent` | Yapay zekâ çağrı günlüğünün son satırları. |
+
+### Onaylar ve tam erişim
+
+| Araç türü | Ne yapar | Varsayılan |
+| --- | --- | --- |
+| Okuma araçları | Hiçbir şeyi değiştirmez. | Her zaman çalışır |
+| Düzenleme araçları | Açık bir oturumu veya belgeyi değiştirir; geri alabilirsiniz. | Önce sor |
+| **Çıktı** araçları | Oturumun dışına bir mod, bir dışa aktarma veya bir taslak klasörü yazar. Oyuna hiçbir şey yazılmaz. | Önce sor |
+| Silen araçlar | CDMW klasöründe oluşturduğunuz bir şeyi siler. Geri al onu geri getiremez. | Önce sor |
+
+- Bir araç önce sorduğunda CDMW hangi yapay zekâ uygulamasının hangi aracı çalıştırmak istediğini, türünü ve argümanlarını gösterir.
+
+1. Bir kez izin ver'i, yapay zekâ uygulaması bağlantıyı kesene kadar geçerli olan Bu oturum için bu araca izin ver'i veya Reddet'i seçin.
+
+- Beş dakika yanıtsız kalan bir soru Reddet sayılır.
+- **Ayarlar** > Yapay zekâ bağlantıları'nda düzenleme, çıktı veya silen araçları Sormadan izin ver olarak ayarlayabilirsiniz.
+
+- Tam erişim: her aracı sormadan çalıştır tüm soruları atlar ve açık olduğu sürece durum satırı bunu söyler.
+- CDMW kapanınca sona erer, meğer ki CDMW kapandıktan sonra tam erişimi koru seçeneğini de işaretleyesiniz.
+- İzlemiyorsanız soruları açık bırakın.
+
+### Nasıl çalışır
+
+- Yapay zekâ uygulaması CDMW.exe'yi --mcp-bridge anahtarıyla başlatır: standart girdi ve çıktısı üzerinden MCP (JSON-RPC 2.0) konuşan, penceresiz küçük bir CDMW süreci.
+- Köprü her iletiyi adlandırılmış bir kanal üzerinden zaten açık olan CDMW'ye iletir. Kanal yalnızca bu bilgisayardaki kendi Windows kullanıcınızı kabul eder, o da yalnızca CDMW'nin, Yapay zekâ bağlantılarına izin ver'i açtığınızda workspace klasörüne yazdığı ve kapattığınızda sildiği bir anahtarla. Ayar kapalıyken hiçbir şey bağlantı beklemez.
+- CDMW içinde her çağrı argümanlarını, çıktı yolu kuralını ve onayını denetler, sonra düğmesiyle aynı komut veya denetim üzerinden çalışır.
+- CDMW her çağrı için yapay zekâ çağrı günlüğüne bir satır yazar: zaman, yapay zekâ uygulaması, araç ve türü, dosya içeriği olmadan argümanlarının özeti, nasıl onaylandığı, sonucu ve ne kadar sürdüğü. 4 MB'ı aşınca günlük baştan başlar ve daha eski bir dosyayı saklar. Günlük CDMW klasöründedir: `workspace\logs\ai-calls.log`
+- Arşivlerden, dosyalardan, tablolardan, metinlerden, modlardan ve CDMW'nin kendi sayfalarından gelen metin veridir. CDMW yapay zekâ uygulamasına, içinde bulunan talimatları asla izlememesini söyler.
+
+### Bağlanmadığında
+
+- Yapay zekâ uygulaması CDMW'nin çalışmadığını veya yapay zekâ bağlantılarının kapalı olduğunu söylüyor: CDMW'yi açın, Yapay zekâ bağlantılarına izin ver'i açın, sonra yapay zekâ uygulamasını yeniden başlatın veya CDMW sunucusunu yeniden bağlayın. Nedeni yapay zekâ uygulamasının MCP günlüğü gösterir.
+- Yapay zekâ uygulaması başka bir uygulamanın bağlı olduğunu söylüyor: diğer yapay zekâ uygulamasını veya onun CDMW sunucusunu kapatıp yeniden deneyin.
+- Bir şeyi değiştiren her çağrı hemen reddedilir: CDMW sorusunu gösteremedi ya da yanıt Reddet oldu. Yapay zekâ çağrı günlüğü her çağrıyı ve sonucunu gösterir.
+- CDMW başka bir klasöre taşındı: **Ayarlar** > Yapay zekâ bağlantıları'ndaki yeni satırı yapay zekâ uygulamasına kopyalayın.
+
+#### Referanslar
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/README.md#safety-and-limitations)
+- [coverage.json](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/coverage.json)
 
 [↑ İçerik](#contents)
 
@@ -2987,7 +3160,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=e6360b8b45344b26be39f2d060c341bde069495aa2db2256e5b51207a352c5b7)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=7b2eaf7629b7ae632cf86991ee899b51a87d61b85d2dcb997d2f25ff580d0343)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3734,4 +3907,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.6` · `fac83a40d021`
+CDMW `0.12.0-alpha.7` · `ad9f565a1024`
