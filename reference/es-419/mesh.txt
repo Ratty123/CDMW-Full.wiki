@@ -261,9 +261,11 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 [`cdmw/services/mesh_hair_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_hair_output.py)
 
+- `Custom barber icon not found: {icon_source}`
 - `Experimental replacement is missing its neutral coordinate transform.`
 - `Missing or oversized hair dependency: {path}`
 - `Missing required hair texture: {path}`
+- `Missing template archive metadata for {item.path}`
 - `Required textured Hair material and game physics profile are unavailable.`
 - `The donor game Hair physics profile is missing.`
 - `The donor hair prefab registration is missing.`
@@ -781,7 +783,6 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
 
 - `Authoring is unavailable under the current output policy`
-- `Material Colour is deliberately unavailable in the Mesh Editor product contract`
 - `Replacement is unavailable`
 - `This model's own materials or textures are missing, so only Keep Original Materials is available. The game's textures will be drawn on this model's UVs and will look mixed up unless its UVs match the original layout. Put the model's MTL and textures next to it, then import again.`
 - `Translucency is unavailable for this mesh.`
@@ -1670,6 +1671,7 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 [`cdmw/services/mesh_hair_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_hair_output.py)
 
 - `Hair package payload failed reparsing: {item.path}`
+- `The native DDS decoder could not read the custom barber icon DDS.`
 
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
 
@@ -2114,6 +2116,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid guide or scalp attachment.`
 - `Invalid guide scalp attachment.`
 - `Invalid hair collision geometry.`
+- `Invalid hair lock UV strip region.`
 - `Invalid hair lock geometry ownership.`
 - `Invalid hair lock identity or material assignment.`
 - `Invalid hair locks or hairstyle name.`
@@ -2422,6 +2425,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `submesh {submesh_index} name mismatch: base {_submesh_identity(base_submesh)}, target {_submesh_identity(target_submesh)}`
 - `submesh {submesh_index} vertex count mismatch: base {len(base_vertices)}, target {len(target_vertices)}`
 
+[`cdmw/modding/mesh_native_attr_tokens.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_attr_tokens.py)
+
+- `The mesh helper returned an unknown {name} reference; the Part's materials cannot be restored.`
+
 [`cdmw/modding/mesh_native_binary_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_binary_io.py)
 
 - `native edge sidecar requires 32-bit array('i')`
@@ -2694,6 +2701,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Hair materials must not contain XML entities.`
 - `Hair output must be a new folder outside the installed game.`
 - `Hair requires the template's DDS texture bindings.`
+- `Invalid custom icon DDS: {src_info.reason or source.name}`
 - `The donor must be a current barber choice for this character.`
 - `The loaded hair is not a current barber choice for this character.`
 - `The required hair material was not captured; reopen with its archive dependencies.`
@@ -3315,7 +3323,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Export Mesh File cannot contain texture or material authoring changes`
 - `Export PAC As requires a PAC mesh and a .pac destination.`
 - `FBX sidecar is required for editable mesh package import.`
-- `Hairstyles require Build Mod → DMM Archive Group to add the complete barber choice.`
+- `Hairstyles require Build Mod → DMM Archive Group or DMM Loose Mod.`
+- `Hairstyles require an output folder.`
 - `Mesh-only outputs cannot contain texture or material authoring changes`
 - `PAC export requires a validated mesh snapshot.`
 - `This edit requires companion files. Use Build Mod to export the complete result.`
@@ -3714,6 +3723,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Correct the selected sections before changing their width`
 - `Existing hair sections are too wide for stable motion. Assign roots to smaller selections, or mark scalp sections rigid.`
 - `Requires declared base-color slots and all material DDS files. Unknown slots can be edited in Texture Editor.`
+- `Select generated hair locks before changing their strand card UV.`
 - `Select hair locks before changing thickness or density`
 - `Select hair locks before deleting them`
 - `Select the scalp sections to attach rigidly`
@@ -3970,6 +3980,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`tools/rust_mesh_lab/crates/cdmw_mesh/src/hair_locks.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair_locks.rs)
 
+- `invalid lock texture atlas region`
 - `invalid lock width`
 
 [`tools/rust_mesh_lab/crates/cdmw_mesh/src/jiggle.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/jiggle.rs)
@@ -5519,6 +5530,7 @@ Los bytes, la huella, la firma o la identidad de origen no coinciden con la entr
 - `Cut and deleted existing hair require exact original vertex provenance.`
 - `Hair geometry and original vertex provenance were not published together.`
 - `Hair transaction changed its reference or donor provenance.`
+- `Hybrid existing hair requires valid original vertex provenance for non-generated vertices.`
 
 [`cdmw/services/mesh_rust_preview_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_files.py)
 
@@ -6769,8 +6781,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/mesh_hair_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_hair_output.py)
 
+- `Additive DMM registration produced no partprefabtable operations.`
 - `Apply DDS edits through Hair Appearance so every material reference is retained.`
+- `Choose a PNG, JPG, WEBP, BMP, or DDS file for the custom barber icon.`
+- `Choose an existing image or DDS file smaller than 64 MiB for the barber icon.`
 - `Create and bind hair guides before building a hairstyle.`
+- `Custom barber icon DDS format does not match this character's barber icons.`
+- `Encoded custom barber icon does not match the donor icon layout.`
 - `Generated texture registry failed reparsing.`
 - `Hair export contains an unregistered companion dependency.`
 - `Hair export lost an affected LOD.`
@@ -6780,9 +6797,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Hair part {part + 1} needs complete guide binding before export.`
 - `Hair physics paint lost its output vertex mapping.`
 - `No authored hair section is included in the hairstyle.`
+- `The donor barber icon DDS format could not be inspected.`
 - `The game mount catalogue contains an unsafe directory.`
 - `The game registries changed while building hair.`
 - `The mounted donor changed since this hair draft was created.`
+- `The native DDS encoder could not encode the custom barber icon.`
 - `The texture registry does not round-trip exactly.`
 
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
@@ -6952,6 +6971,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Turn outfit corrections back on before editing or finishing.`
 - `Undo replacement operations before adding geometry layers.`
 - `Use Hair grooming, or explicitly convert guides before editing ordinary mesh geometry.`
+- `item_set_primary_preview_core_binding_failed path=%s`
 - `material luminance image changed while it was read`
 - `shadow-session cleanup is pending: {type(exc).__name__}: {exc}`
 
@@ -6987,6 +7007,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Change fitting references through the host-owned reference picker.`
 - `Choose Create Hair or Edit Hair.`
 - `Choose a complete DDS file smaller than 128 MiB.`
+- `Choose a custom hair mesh file to import.`
 - `Choose a registered hairstyle for this character at LOD0.`
 - `Choose a texture declared by this hairstyle's material.`
 - `Choose the reference head through the archive picker.`
@@ -7006,6 +7027,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Keep the template DDS dimensions, format and mip count when editing hair textures.`
 - `Reload the hairstyle to recover its original color textures.`
 - `Restore editable guides through Undo.`
+- `Start Hair Tools before importing a custom hair mesh.`
 - `Start Hair authoring before changing its color.`
 - `Start Hair authoring before editing its textures.`
 - `Start hair authoring before submitting guides.`
@@ -7364,6 +7386,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Finish is not available while the editor is starting, restarting or parked. Show its tab and try again when the editor is ready, or choose Discard.`
 
+[`cdmw/ui/mesh_editor/mod_export_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/mod_export_dialog.py)
+
+- `Choose an existing image or DDS file for the custom barber icon.`
+
 [`cdmw/ui/mesh_editor/refit_reference_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_reference_preparation.py)
 
 - `the archive worker could not list the authored bodies ({error})`
@@ -7634,6 +7660,8 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The resolved Archive Browser material model belongs to a different archive entry.`
 - `The resolved Archive Browser texture package belongs to a different archive entry.`
 - `The resolved Archive Browser texture package could not be leased.`
+- `mesh_editor_own_preview_core_graph_unusable path=%s reason=%s`
+- `mesh_editor_own_preview_core_job_failed path=%s`
 
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
@@ -7644,6 +7672,8 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Choose an edited GLB, FBX, or OBJ mesh.`
 - `DMM Mesh Editor output needs a package folder`
 - `Edited textures are written only by Build Mod.`
+- `Hair companion has no captured baseline: {file.path}`
+- `Hairstyles currently support only DMM output.`
 - `Layers underneath apply only to Build Mod outputs.`
 - `Loose Mesh Editor output needs a package folder`
 - `Mesh archive-group packages are supported only for the DMM manager profile`
@@ -7915,12 +7945,17 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Hair preparation stopped before completing`
 - `Preparing hair sections`
+- `Strand card UV strips apply only to generated hair locks.`
 - `{} could not be saved: {error}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_geometry.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_geometry.rs)
+
+- `Presets create new hair. Use Create hairstyle to start from a preset.`
+- `The head has no upper scalp surface. Change the head reference.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs)
 
 - `Click the scalp to place the root`
-- `Draw is available in Create hairstyle. Existing hair can be reshaped, cut or deleted.`
 - `Group sections from one material at a time, then set their shared root`
 - `Start the stroke on the scalp`
 - `mouse sample density changed smoothing by {error}`

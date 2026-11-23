@@ -96,6 +96,7 @@
 
 - `OBJ retains source coordinates because the PAC bone palette is unresolved; neutral appearance is unavailable.`
 - `Textures not included: {len(missing)} (the model shows untextured where they apply)`
+- `This model has no rig: no skeleton holds all of the bones it is skinned to. The closest, {name}, lacks {missing} of its {closest.palette_size} bone{'s' if closest.palette_size != 1 else ''}. It can be exported only without a skeleton, so it will have no skin weights.`
 
 [`cdmw/core/archive_mesh_import_build_stages.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_build_stages.py)
 
@@ -225,11 +226,6 @@
 [`cdmw/ui/archive_browser/dmm_added_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_added_files.py)
 
 - `The Mesh Editor is unavailable.`
-
-[`cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py)
-
-- `The Mesh Editor is unavailable.`
-- `The Texture Editor is unavailable.`
 
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
@@ -3188,11 +3184,6 @@
 - `DMM has nothing mounted at run time.`
 - `DMM no longer serves {row.game_path}. Press Find again.`
 - `ignore`
-
-[`cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/dmm_mounted_mods_dialog.py)
-
-- `Could not apply the DMM filter to Browse Archives.`
-- `DMM no longer serves {row.game_path}. Refresh from DMM first.`
 
 [`cdmw/ui/archive_browser/edit_in_place.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/edit_in_place.py)
 

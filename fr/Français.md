@@ -399,6 +399,24 @@ Une table d’extensions PAMT compacte peut omettre son dernier octet nul si sa 
 - Choisissez **Ouvrir les parties cochées dans l'éditeur de maillage** pour ouvrir dans une seule session tous les fichiers ayant une pièce cochée.
 - Les pièces non cochées restent masquées.
 
+- **Ajouter à la scène** rassemble des modèles de différents objets ou dossiers dans un même aperçu.
+- Faites un clic droit sur un modèle dans la liste des fichiers et choisissez cette commande : le modèle s'affiche avec les modèles déjà présents dans l'aperçu.
+- Choisie sur le modèle affiché, la commande commence une scène avec ce modèle.
+- Cherchez le modèle suivant et ajoutez-le aussi ; la scène est conservée pendant que vous cherchez, et Effacer le périmètre y met fin.
+
+- **Retirer de la scène** dans le menu contextuel du panneau Scène retire un fichier de la scène.
+- Quand il ne reste qu'un modèle, l'aperçu l'affiche seul.
+- **Ouvrir les parties cochées dans l'éditeur de maillage** ouvre les modèles de la scène en une seule session, et **Créer un mod** écrit chaque fichier modifié dans un seul mod.
+
+- Une scène contient jusqu'à 33 modèles, et seuls les modèles .pac peuvent être ajoutés.
+- Chaque modèle est dessiné dans son propre espace de modèle : une armure s'aligne sur le corps, tandis qu'une arme ou un accessoire reste à sa propre origine.
+
+> [!NOTE]
+> Ajouter à la scène ne déplace rien.
+
+- Un modèle que vous ajoutez s'affiche dans sa variante de matériau par défaut ; les pièces de l'ensemble d'un objet gardent les couleurs de l'objet.
+- Choisissez Afficher uniquement ce fichier en aperçu sur un modèle de la scène pour en commencer une nouvelle.
+
 - Parcourir les archives affiche le panneau pour tous les modèles.
 - Bibliothèque de modèles, Créer un nouvel objet, la recherche de personnages et l’aperçu de référence l’affichent pour les modèles en plusieurs pièces.
 
@@ -472,7 +490,7 @@ Cliquez **Mods DMM** dans la barre d’outils Parcourir les archives pour accéd
 - OBJ ne contient que la géométrie.
 
 - Pour les armures et vêtements de PNJ sous `character/model/3_npc/`, **GLB** et **FBX** les exports utilisent le squelette de joueur correspondant au peuple et au corps du PNJ.
-- Pour quelques pièces, vous devez encore choisir un squelette.
+- Quelques pièces n'ont pas d'armature : aucun squelette du jeu ne contient tous leurs os, elles ne peuvent donc être exportées que sans squelette ni poids.
 
 L’export OBJ accepte les caractères chinois et les autres caractères non anglais dans les noms des dossiers et fichiers de sortie, quelle que soit la langue de l’interface.
 
@@ -1346,13 +1364,14 @@ Quand cela fonctionne, créez un nouveau paquet avec votre propre modèle, afin 
 - [Terminer l'édition du maillage](#mesh_editor-11)
 - [Plusieurs maillages à la fois](#mesh_editor-12)
 - [Modifier les textures](#mesh_editor-13)
-- [Brouillons enregistrés et mods créés](#mesh_editor-14)
-- [Exporter le fichier de maillage](#mesh_editor-15)
-- [Exporter le PAC sous…](#mesh_editor-16)
-- [Créer un mod](#mesh_editor-17)
-- [Raccourcis clavier](#mesh_editor-18)
-- [Aller-retour avec Blender](#mesh_editor-19)
-- [Exemples concrets](#mesh_editor-20)
+- [Couleurs du matériau](#mesh_editor-14)
+- [Brouillons enregistrés et mods créés](#mesh_editor-15)
+- [Exporter le fichier de maillage](#mesh_editor-16)
+- [Exporter le PAC sous…](#mesh_editor-17)
+- [Créer un mod](#mesh_editor-18)
+- [Raccourcis clavier](#mesh_editor-19)
+- [Aller-retour avec Blender](#mesh_editor-20)
+- [Exemples concrets](#mesh_editor-21)
 
 </details>
 
@@ -1863,7 +1882,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 - Survolez une pièce ou une texture pour mettre la pièce en évidence sans la sélectionner.
 
 - Double-cliquez sur une texture pour l’ouvrir ou remplacer celle qui est ouverte dans le panneau **Éditeur de textures** sous la liste.
-- Les outils et leurs options sont en deux colonnes au-dessus de Calques, Ajustements et Historique.
+- Les outils et leurs options sont en deux colonnes au-dessus de Sélection, Calques, Ajustements et Historique.
 - La texture s’adapte au canevas, et le panneau reprend la taille de texte et les paramètres de l’Éditeur de maillage.
 
 - Les deux panneaux peuvent être ancrés de chaque côté, détachés et redimensionnés.
@@ -1880,6 +1899,18 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 
 - Avant de peindre, survolez l’avertissement à côté du nom du fichier pour voir les pièces qui partagent cette texture.
 - La ligne d’état indique si les modifications sont conservées et liste les autres fichiers du jeu trouvés en arrière-plan par CDMW, comme avec **Trouver les références**.
+
+- Pour peindre une seule pièce, sélectionnez ses faces sur le modèle, ou sa pièce dans la liste des pièces.
+- Ouvrez ensuite la section Sélection du panneau Éditeur de textures et choisissez **Sélectionner depuis la sélection du maillage**.
+- Les pixels que couvrent ces faces deviennent la sélection, combinés à la sélection existante selon le Mode de la section.
+- C’est une seule étape d’annulation.
+
+> [!NOTE]
+> Les faces sélectionnées qui n’utilisent pas la texture ouverte sont ignorées, et les textures de détail sont refusées.
+
+- Les UV hors de 0-1 sont ramenés dans 0-1, car le modèle répète la texture, même si la page UV n’affiche que 0-1.
+- Quand des UV en miroir ou superposés placent d’autres faces sur les mêmes pixels, le panneau le signale, car peindre modifie aussi ces faces.
+- Agrandissez la sélection d’un ou deux pixels pour couvrir les coutures de texture.
 
 - Les modifications du maillage et de la texture partagent un historique.
 - **Annuler** et **Refaire** et leurs raccourcis s’appliquent aux deux types de modification, y compris depuis le panneau de l’Éditeur de textures.
@@ -1899,6 +1930,25 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 - Les modifications de texture dans l’Éditeur de maillage n’ont pas encore été testées en jeu.
 
 <a id="mesh_editor-14"></a>
+
+### Couleurs du matériau
+
+La plupart des armures tirent leur couleur de teintes de leur fichier de matériau, qu’applique leur masque de couleur, et non d’une texture de couleur de base.
+
+> [!NOTE]
+> Peindre une texture ne change pas ces pièces ; Couleurs du matériau, si.
+
+- Sélectionnez des pièces qui partagent un même matériau, puis développez **Couleurs du matériau** dans l’inspecteur.
+- Choisissez une nouvelle couleur pour une ligne telle que **Teinte (masque rouge)**, puis choisissez **Appliquer les couleurs**. Toutes les pièces qui utilisent le matériau changent avec lui.
+- Chaque couleur conserve sa force (alpha). Seules les couleurs que le matériau possède déjà sont listées ; aucune n’est ajoutée.
+- **Restaurer les couleurs d’origine**, **Origine** ou **Annuler** rétablissent les couleurs source. **Créer un mod** écrit les couleurs dans le fichier de matériau du mod.
+
+> [!NOTE]
+> Les matériaux importés et les matériaux que les expériences de shaders réécrivent avec leurs propres lignes ne peuvent pas utiliser ces couleurs.
+
+L’aperçu approche le masque de couleur du jeu ; les nouvelles couleurs n’ont pas été vérifiées en jeu.
+
+<a id="mesh_editor-15"></a>
 
 ### Brouillons enregistrés et mods créés
 
@@ -1941,7 +1991,7 @@ Les mods combinés n’ont pas encore été testés en jeu.
 - Les modifications non terminées reviennent dans l'éditeur en une seule étape : Modifications récupérées.
 - Un maillage ouvert depuis le disque n'a pas de brouillon et ne garde son historique que tant qu'il est ouvert.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Exporter le fichier de maillage
 
@@ -1962,7 +2012,7 @@ Les mods combinés n’ont pas encore été testés en jeu.
 - Dans Blender, conservez les attributs _CDMW_VERTEX_ID pour GLB ou la couche UV CDMW_VERTEX_ID pour FBX, exportez les maillages et l'armature prévus et incluez toutes les influences des os.
 - Aller-retour avec Blender, à la fin de ce sujet, donne les étapes et les réglages d'export de Blender.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Exporter le PAC sous…
 
@@ -1976,7 +2026,7 @@ Si la modification nécessite des fichiers associés ou plusieurs maillages, uti
 > - La source d'origine ne peut pas être écrasée.
 > - Renommer le PAC ne modifie pas les références dans les autres fichiers du jeu.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Créer un mod
 
@@ -2023,7 +2073,7 @@ Si le vêtement ne rogne aucune des couches choisies, la construction omet les r
 > [!NOTE]
 > La disponibilité des outils dépend toujours du format source, du LOD sélectionné et de la méthode de sortie.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Raccourcis clavier
 
@@ -2044,7 +2094,7 @@ Si le vêtement ne rogne aucune des couches choisies, la construction omet les r
 - Les pages, les autres formes de sélection, les choix d’Opération et les outils de coiffure commencent sans touche.
 - Les modifications sont conservées pour les sessions suivantes.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Aller-retour avec Blender
 
@@ -2069,7 +2119,7 @@ Ces étapes renvoient dans le même fichier du jeu un maillage du jeu que vous a
 
 Pour ajouter ou retirer de la géométrie, ou utiliser un autre modèle, utilisez plutôt Importer un remplacement…, comme dans le deuxième exemple ci-dessous.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Exemples concrets
 
@@ -2933,7 +2983,7 @@ L'application stocke ses paramètres locaux et son cache d'archives à côté du
 | Lecture et recherche | Rechercher dans les archives, les objets, les personnages, les PNJ, le texte des fichiers, la Bibliothèque de modèles et **Brouillons et mods**. Demander ce qu’est un fichier, lire ses octets ou son contenu analysé, ce à quoi il renvoie et ce qui l’utilise. Lire des lignes de tables du jeu et des textes du jeu. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | N’importe quelle page | Voir ce que CDMW affiche, lister les contrôles d’une page ou d’une boîte de dialogue, appuyer sur un contrôle, le remplir, le cocher ou le choisir, ouvrir les menus contextuels et déroulants, exécuter n’importe quelle commande par son identifiant et prendre des images des fenêtres et des vues 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Éditeur de maillage | Sélectionner par numéros, déplacer, pivoter et mettre à l’échelle, modifier la topologie, les poids, les morphs, le réajustement, le tissu, les calques et les cheveux, régler la caméra et la vue, terminer, exporter et construire le mod. | `mesh_*` |
-| Textures | Traits, réglages, calques, sélections et remplissages dans l’Éditeur de textures, lecture et écriture de pixels par zone, maps générées, ainsi que Textures > Remplacer, Recolorer et Agrandir. | `textures_*` |
+| Textures | Traits, réglages, calques, sélections et remplissages dans l’Éditeur de textures, sélections à partir des faces sélectionnées dans l’Éditeur de maillage et faces sous un pixel, lecture et écriture de pixels par zone, maps générées, ainsi que Textures > Remplacer, Recolorer et Agrandir. | `textures_*` |
 | Créer un nouvel objet | Les champs de chaque étape, le modèle et son placement, les effets et les atouts, les éditeurs avancés, le plan, Construire, **Envoyer vers DMM** et les brouillons. | `new_item_*` |
 | Placement et animations, Vitesse et prefabs | Points d’attache, clés et clips, contraintes, réglages du rig, lecture et enregistrement du mod ; vitesses, valeurs de prefab et leurs mods. | `placement_*`, `speed_*` |
 | Éditeurs de Parcourir les archives | Extraire et exporter, tables du jeu, décalques skinnés, banques de sons, action charts, physique HKX, Ajouter des os et l’Inspecteur de prefab. | `files_*`, `tables_*` |
@@ -3166,7 +3216,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=a8af9d5fad79ccae193b49a8f59eed06f210e73a452571b65d0cc287ec2d280a)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=a4e361027dab9214588be5436de53a88af7ce6c4aa4a9db330a757d985038b39)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3913,4 +3963,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`

@@ -127,6 +127,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `Native DirectXTex DDS encode failed for {missing.input_path.name}.`
 
+[`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
+
+- `The matching PAC XML is missing. Open this item from the archive to change its colours.`
+
 [`cdmw/services/preview_material_status.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/preview_material_status.py)
 
 - `Missing material textures: {detail}`
@@ -151,6 +155,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`native/cdmw_preview_core/src/owners/material_resolution.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_resolution.cpp)
 
 - `DDS candidate skipped:missing header:`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_material_colours.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_material_colours.rs)
+
+- `Material colours are unavailable.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/preview_core_material.rs)
 
@@ -248,6 +256,10 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 
 - `Native DirectXTex DDS decode failed for {channel}.`
 
+[`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
+
+- `Item set piece %s has an incomplete Preview Core material graph %s; its materials are prepared without it.`
+
 [`cdmw/ui/archive_browser/material_sidecar_editor_helpers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/material_sidecar_editor_helpers.py)
 
 - `Could not read material sidecar: {error}`
@@ -310,6 +322,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
 
 - `Surface overrides must belong to selected translucent materials.`
+
+[`cdmw/domain/mesh/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/material_colours.py)
+
+- `Material colours must map colour rows to #RRGGBB values.`
 
 [`cdmw/domain/textures/material_authority_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/material_authority_state.py)
 
@@ -374,6 +390,14 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Generated DDS has the wrong preview dimensions: expected {expected_width}x{expected_height}, got {info.width}x{info.height}`
 - `Source {channel} DDS failed readback: {source_info.reason or 'invalid DDS metadata'}`
 
+[`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
+
+- `Invalid material colour reset request.`
+- `Material colours require a PAC and its material sidecar.`
+- `Select at least one material part for material colours.`
+- `The selected material has no colour row named {detail}.`
+- `{name}: parts that share a material must use the same material colours.`
+
 [`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
 
 - `Item set dependencies do not match the selected mesh`
@@ -428,6 +452,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 ### Límites de recursos y formatos
 
 La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce la selección afectada o exporta en partes compatibles. Un límite del formato puede exigir otro flujo de trabajo; no elimines la protección ni fuerces un resultado truncado.
+
+[`cdmw/core/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_colours.py)
+
+- `Material sidecar exceeds the supported size limit.`
 
 [`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
 
@@ -507,6 +535,10 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 [`cdmw/core/item_dye_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/item_dye_material.py)
 
 - `Duplicate material binding in a model property`
+
+[`cdmw/core/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_colours.py)
+
+- `Ambiguous duplicate material parameter: {name}`
 
 [`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
 
@@ -594,6 +626,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `Refusing to publish material sidecar package outside the export root: {package_root}`
 
+[`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
+
+- `{name}: Shader experiments rewrite this material with its own rows. Turn off the rewrite or restore shader controls before changing material colours.`
+
 [`cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py)
 
 - `compile failed for a publication that is no longer current`
@@ -680,6 +716,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Visible base-color output is very dark for {target_path} (luma mean {luma_mean}); no Material Authority brightness/tone adjustment was recorded.`
 - `Visible-color channel visualization does not match DDS channel order for {target_path}.`
 
+[`cdmw/core/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_colours.py)
+
+- `Ambiguous material binding: {wrapper.submesh_name}`
+- `Material colours name the part {name} twice.`
+- `The material sidecar has no wrapper for: {detail}`
+- `{key}: the material has no colour row named {detail}.`
+
 [`cdmw/core/material_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/material_shader_controls.py)
 
 - `Ambiguous material binding: {name}`
@@ -699,6 +742,15 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `no material wrappers were found in the sidecar`
 - `translucency needs thickness and extinction in 0..1`
 - `{wrapper.submesh_name}: this material has no base colour texture. Convert it to Plain PBR before using translucency.`
+
+[`cdmw/domain/mesh/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/material_colours.py)
+
+- `A part can change at most {MAX_MATERIAL_COLOURS} material colours.`
+- `Choose at least one material colour, or restore the original colours.`
+- `Material colour rows are named by their parameter, such as _tintColorR.`
+- `{name} is listed twice.`
+- `{name} is set by Glow or Hair Tools, not by Material colours.`
+- `{name}: enter the colour as #RRGGBB.`
 
 [`cdmw/domain/textures/material_authority_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/material_authority_state.py)
 
@@ -861,6 +913,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `ignore`
 
+[`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
+
+- `Material colour sources are ambiguous.`
+- `{name}: a colour is set both in Shader experiments and in Material colours.`
+- `{name}: an imported material does not use the original material colours. Keep Original Materials to change them.`
+
 [`cdmw/services/mesh_material_publication.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_publication.py)
 
 - `failed`
@@ -868,6 +926,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
 
 - `The resolved Archive Browser texture package could not be leased.`
+- `item_set_preview_core_graph_unusable path=%s reason=%s`
 
 [`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
 

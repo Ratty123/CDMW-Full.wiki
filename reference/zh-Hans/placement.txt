@@ -523,6 +523,7 @@
 - `Invalid replacement draft resource path or size.`
 - `Invalid replacement import placement data.`
 - `Invalid replacement output intent.`
+- `Material colours require replacement draft version 18.`
 - `Non-finite replacement import normals.`
 - `Non-finite replacement import placement.`
 - `Painted cloth guide pins require replacement draft version 17.`
@@ -1365,6 +1366,7 @@
 
 - `Collision and pin draft has no collision edits or painted pins.`
 - `Island draft has no excluded faces.`
+- `Material colour draft has no colour edits.`
 - `Physics profile assignment is ambiguous or does not match the PAC.`
 - `Saved import normals do not match the replacement geometry.`
 - `Shader draft has no experimental controls.`

@@ -400,6 +400,24 @@ A compact PAMT extension table may omit its final zero byte if its declared size
 
 1. Choose **Open ticked parts in Mesh Editor** to open all files with a ticked part in one session, with unticked parts hidden.
 
+- **Add to scene** collects models from different items or folders into one preview.
+- Right-click a model in the file list and choose it: the model is shown with the models already in the preview.
+- Choosing it on the model shown starts a scene with that model.
+- Search for the next model and add it too; the scene is kept while you search, and Clear Scope ends it.
+
+- **Remove from scene** in the Scene panel's right-click menu takes a file out of the scene.
+- When one model is left, the preview shows it on its own.
+- **Open ticked parts in Mesh Editor** opens the scene's models as one session, and **Build Mod** writes every changed file into one mod.
+
+- A scene holds up to 33 models, and only .pac models can be added.
+- Each model is drawn in its own model space: armour lines up on the body, while a weapon or prop sits at its own origin.
+
+> [!NOTE]
+> Add to scene does not move anything into place.
+
+- A model you add draws in its default material variant; the pieces of an item's set keep the item's colours.
+- Preview only this file, on a model of the scene, starts a new one.
+
 - Browse Archives shows the panel for every model.
 - Model Library, Create New Item, Character Finder and the reference preview show it for models with several parts.
 
@@ -473,7 +491,7 @@ Click **DMM Mods** on the Browse Archives toolbar to jump to **Mod Management > 
 - OBJ is geometry-only.
 
 - For NPC armour and clothing under `character/model/3_npc/`, **GLB** and **FBX** exports use the player skeleton for the NPC's race and body.
-- A few pieces still ask you to choose a skeleton.
+- A few pieces have no rig: no skeleton in the game holds all of their bones, so they can be exported only without a skeleton or weights.
 
 OBJ export supports Chinese and other non-English characters in output folder and file names, regardless of the interface language.
 
@@ -1351,13 +1369,14 @@ When this works, make a new package with your own model, so that a later problem
 - [Finish Edit Mesh](#mesh_editor-11)
 - [Several meshes at once](#mesh_editor-12)
 - [Editing textures](#mesh_editor-13)
-- [Saved drafts and built mods](#mesh_editor-14)
-- [Export Mesh File](#mesh_editor-15)
-- [Export PAC As…](#mesh_editor-16)
-- [Build Mod](#mesh_editor-17)
-- [Keyboard shortcuts](#mesh_editor-18)
-- [Blender round trip](#mesh_editor-19)
-- [Worked examples](#mesh_editor-20)
+- [Material colours](#mesh_editor-14)
+- [Saved drafts and built mods](#mesh_editor-15)
+- [Export Mesh File](#mesh_editor-16)
+- [Export PAC As…](#mesh_editor-17)
+- [Build Mod](#mesh_editor-18)
+- [Keyboard shortcuts](#mesh_editor-19)
+- [Blender round trip](#mesh_editor-20)
+- [Worked examples](#mesh_editor-21)
 
 </details>
 
@@ -1864,7 +1883,7 @@ Incompatible shapes may still need manual mesh edits.
 - Hover a part or texture to highlight that part without selecting it.
 
 - Double-click a texture to open or replace the one in the **Texture Editor** panel below the list.
-- Tools and their options sit in two columns above Layers, Adjustments and History.
+- Tools and their options sit in two columns above Selection, Layers, Adjustments and History.
 - The texture fits the canvas, and the panel follows the Mesh Editor's text size and **Settings**.
 
 - Both panels dock on either side, float, resize and remember their positions.
@@ -1880,6 +1899,18 @@ Incompatible shapes may still need manual mesh edits.
 
 - Before painting, point at the warning by the filename to see which parts share the texture.
 - The status line shows whether edits are kept and reports other game files CDMW finds in the background, as with **Find References**.
+
+- To paint one piece, select its faces on the model, or its part in the **Parts** list.
+- Then open the Selection section in the Texture Editor panel and choose **Select From Mesh Selection**.
+- The pixels those faces cover become the selection, combined with it by the section's Mode.
+- It is one Undo step.
+
+> [!NOTE]
+> Selected faces that do not use the open texture are left out, and detail textures are refused.
+
+- UVs outside 0-1 wrap, as the model repeats the texture, although the UV page shows only 0-1.
+- When mirrored or overlapping UVs put other faces on the same pixels, the panel says so, because painting changes those faces too.
+- Grow the selection by a pixel or two to cover texture seams.
 
 - Mesh and texture edits share one history.
 - **Undo** and **Redo** and their keys work on both, including from the Texture Editor panel.
@@ -1899,6 +1930,25 @@ Incompatible shapes may still need manual mesh edits.
 - Mesh Editor texture edits have not been checked in game.
 
 <a id="mesh_editor-14"></a>
+
+### Material colours
+
+Most armour takes its colour from tints in its material file, which its colour mask applies, not from a base colour texture.
+
+> [!NOTE]
+> Painting a texture does not change those parts; Material colours does.
+
+- Select parts that share one material, then expand **Material colours** in the Inspector.
+- Pick a new colour for a row such as **Tint (red mask)**, then choose **Apply colours**. Every part that uses the material changes with it.
+- Each colour keeps its strength (alpha). Only colours the material already has are listed; none is added.
+- **Restore original colours**, **Original** or **Undo** bring the source colours back. **Build Mod** writes the colours into the mod's material file.
+
+> [!NOTE]
+> Imported materials and materials that **Shader experiments** rewrite with their own rows cannot use these colours.
+
+The preview approximates the game's colour mask; new colours have not been checked in game.
+
+<a id="mesh_editor-15"></a>
 
 ### Saved drafts and built mods
 
@@ -1943,7 +1993,7 @@ A draft keeps its Undo history after CDMW closes, up to 64 steps and 256 MiB a d
 - Edits that were not finished come back in the editor as one step, Recovered edits.
 - A mesh opened from disk has no draft and keeps its history only while it is open.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Export Mesh File
 
@@ -1964,7 +2014,7 @@ A draft keeps its Undo history after CDMW closes, up to 64 steps and 256 MiB a d
 - In Blender, preserve _CDMW_VERTEX_ID attributes for GLB or the CDMW_VERTEX_ID UV layer for FBX, export the intended meshes and armature, and include all bone influences.
 - Blender round trip, at the end of this topic, lists the Blender steps and export settings.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Export PAC As…
 
@@ -1978,7 +2028,7 @@ If the edit needs companion files or multiple meshes, use **Build Mod**.
 > - The original source cannot be overwritten.
 > - Renaming the PAC does not change references in other game files.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Build Mod
 
@@ -2025,7 +2075,7 @@ Mesh Editor follows the selected interface language.
 > [!NOTE]
 > Tool availability still depends on the source format, selected LOD and output route.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Keyboard shortcuts
 
@@ -2046,7 +2096,7 @@ Mesh Editor follows the selected interface language.
 - Pages, the other selection shapes, Operation choices and hair tools start without keys.
 - Changes are kept for later sessions.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Blender round trip
 
@@ -2071,7 +2121,7 @@ These steps bring a game mesh that you moved, sculpted or reshaped in Blender ba
 
 To add or remove geometry, or to use a different model, use **Import Replacement...** instead, as in the second example below.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Worked examples
 
@@ -2934,7 +2984,7 @@ The app stores its local settings and archive cache beside the executable or loc
 | Reading and searching | Search the archives, items, characters, NPCs, file text, the Model Library and **Drafts & Mods**. Ask what a file is, read its bytes or parsed content, what it refers to and what uses it. Read game table rows and game strings. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Any page | See what CDMW shows, list the controls of a page or dialog, press, fill, tick or pick any control, open right-click and drop-down menus, run any command by its id, and take pictures of windows and 3D views. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Mesh Editor | Select by numbers, move, rotate and scale, change topology, weights, morphs, refit, cloth, layers and hair, set the camera and view, finish, export and build the mod. | `mesh_*` |
-| Textures | Strokes, adjustments, layers, selections and fills in the Texture Editor, reading and writing pixels by region, generated maps, and Textures > Replace, Recolor and Upscale. | `textures_*` |
+| Textures | Strokes, adjustments, layers, selections and fills in the Texture Editor, selections from the Mesh Editor's selected faces and the faces under a pixel, reading and writing pixels by region, generated maps, and Textures > Replace, Recolor and Upscale. | `textures_*` |
 | Create New Item | Every step's fields, the model and its placement, effects and perks, the advanced editors, the plan, Build, **Send to DMM** and drafts. | `new_item_*` |
 | Placement & Animations, Speed & Prefabs | Sockets, keys and clips, constraints, rig settings, playback and Save **Mod**; speeds, prefab values and their mods. | `placement_*`, `speed_*` |
 | Browse Archives' editors | Extract and export, game tables, skinned decals, sound banks, action charts, HKX physics, Add **Bones** and the Prefab Inspector. | `files_*`, `tables_*` |
@@ -3168,7 +3218,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=d4588ea339f816fefcd16370742f7aec804f8c2016bd8d641357d85049e092ce)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=5c46334fe1bec89ffc680b34d8249ff3efb605baf68f0ad8c41364c7c216a273)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3915,4 +3965,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`

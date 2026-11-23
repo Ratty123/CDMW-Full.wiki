@@ -175,6 +175,7 @@ Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et re
 
 [`cdmw/ui/texture_workflow/workflow_profiles_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workflow_profiles_panel.py)
 
+- `Matched files preview unavailable: {error}`
 - `Matched files preview unavailable: {exc}`
 
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)

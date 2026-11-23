@@ -400,6 +400,24 @@ Kompaktowa tabela rozszerzeń PAMT może nie zawierać końcowego bajtu zerowego
 - Wybierz **Otwórz zaznaczone części w Edytorze siatki** aby w jednej sesji otworzyć wszystkie pliki z co najmniej jedną zaznaczoną częścią.
 - Niezaznaczone części są ukryte.
 
+- **Dodaj do sceny** zbiera modele z różnych przedmiotów lub folderów w jednym podglądzie.
+- Kliknij model na liście plików prawym przyciskiem myszy i wybierz tę pozycję: model pojawi się razem z modelami, które są już w podglądzie.
+- Wybrana na pokazanym modelu, pozycja zaczyna scenę od tego modelu.
+- Wyszukaj kolejny model i dodaj go tak samo; scena zostaje, gdy szukasz, a Wyczyść zakres ją kończy.
+
+- **Usuń ze sceny** w menu kontekstowym panelu Scena wyjmuje plik ze sceny.
+- Gdy zostanie jeden model, podgląd pokazuje go samego.
+- **Otwórz zaznaczone części w Edytorze siatki** otwiera modele sceny jako jedną sesję, a **Zbuduj mod** zapisuje każdy zmieniony plik w jednym modzie.
+
+- Scena mieści do 33 modeli i można do niej dodawać tylko modele .pac.
+- Każdy model jest rysowany we własnej przestrzeni modelu: zbroja układa się na ciele, a broń lub rekwizyt zostaje we własnym punkcie początkowym.
+
+> [!NOTE]
+> Dodaj do sceny niczego nie przesuwa na miejsce.
+
+- Dodany przez ciebie model jest rysowany w domyślnym wariancie materiału; części zestawu przedmiotu zachowują jego kolory.
+- Wybierz Podgląd tylko tego pliku na modelu sceny, aby zacząć nową.
+
 - Przeglądaj archiwa pokazuje panel dla każdego modelu.
 - Biblioteka modeli, Utwórz nowy przedmiot, wyszukiwarka postaci i podgląd odniesienia pokazują go dla modeli z wielu części.
 
@@ -473,7 +491,7 @@ Kliknij **Mody DMM** na pasku narzędzi Przeglądaj archiwa, aby przejść do **
 - OBJ zawiera tylko geometrię.
 
 - Dla pancerzy i ubrań NPC z katalogu `character/model/3_npc/`, **GLB** i **FBX** eksporty używają szkieletu gracza dla rasy i budowy ciała NPC.
-- Kilka części nadal wymaga wskazania szkieletu.
+- Kilka części nie ma szkieletu: żaden szkielet w grze nie zawiera wszystkich ich kości, więc można je eksportować tylko bez szkieletu i wag.
 
 Eksport OBJ obsługuje chińskie i inne znaki spoza alfabetu angielskiego w nazwach folderów i plików wyjściowych, niezależnie od języka interfejsu.
 
@@ -1331,13 +1349,14 @@ Gdy to działa, utwórz nowy pakiet z własnym modelem, aby późniejszy problem
 - [Zakończ edycję siatki](#mesh_editor-11)
 - [Kilka siatek naraz](#mesh_editor-12)
 - [Edycja tekstur](#mesh_editor-13)
-- [Zapisane szkice i zbudowane mody](#mesh_editor-14)
-- [Eksportuj plik siatki](#mesh_editor-15)
-- [Eksportuj PAC jako…](#mesh_editor-16)
-- [Zbuduj mod](#mesh_editor-17)
-- [Skróty klawiszowe](#mesh_editor-18)
-- [Tam i z powrotem przez Blendera](#mesh_editor-19)
-- [Przykłady krok po kroku](#mesh_editor-20)
+- [Kolory materiału](#mesh_editor-14)
+- [Zapisane szkice i zbudowane mody](#mesh_editor-15)
+- [Eksportuj plik siatki](#mesh_editor-16)
+- [Eksportuj PAC jako…](#mesh_editor-17)
+- [Zbuduj mod](#mesh_editor-18)
+- [Skróty klawiszowe](#mesh_editor-19)
+- [Tam i z powrotem przez Blendera](#mesh_editor-20)
+- [Przykłady krok po kroku](#mesh_editor-21)
 
 </details>
 
@@ -1828,7 +1847,7 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 - Najedź na część lub teksturę, aby wyróżnić część bez zaznaczania.
 
 - Kliknij dwukrotnie teksturę, aby ją otworzyć lub zastąpić tę już otwartą w panelu **Edytor tekstur** pod listą.
-- Narzędzia i opcje są w dwóch kolumnach nad Warstwami, Korektami i Historią.
+- Narzędzia i opcje są w dwóch kolumnach nad Wyborem, Warstwami, Korektami i Historią.
 - Tekstura mieści się na płótnie, a panel używa rozmiaru tekstu i ustawień Edytora siatki.
 
 - Oba panele można zadokować po dowolnej stronie, odłączyć i zmienić ich rozmiar.
@@ -1845,6 +1864,18 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 
 - Przed malowaniem najedź na ostrzeżenie obok nazwy pliku, aby zobaczyć części korzystające z tej samej tekstury.
 - Wiersz stanu mówi, czy zmiany są zachowywane, i pokazuje inne pliki gry znalezione w tle przez CDMW, podobnie jak **Znajdź odniesienia**.
+
+- Aby pomalować jeden element, zaznacz jego ściany na modelu albo jego część na liście części.
+- Potem otwórz sekcję Wybór w panelu Edytora tekstur i wybierz **Zaznacz z zaznaczenia siatki**.
+- Piksele pokryte przez te ściany stają się zaznaczeniem i łączą się z nim według Trybu sekcji.
+- To jeden krok Cofnij.
+
+> [!NOTE]
+> Zaznaczone ściany, które nie używają otwartej tekstury, są pomijane, a tekstury detali są odrzucane.
+
+- UV poza 0-1 są zawijane do 0-1, bo model powtarza teksturę, choć strona UV pokazuje tylko 0-1.
+- Gdy odbite lub nakładające się UV kładą inne ściany na tych samych pikselach, panel to zgłasza, bo malowanie zmienia też te ściany.
+- Powiększ zaznaczenie o piksel lub dwa, aby pokryć szwy tekstury.
 
 - Edycje siatki i tekstury mają wspólną historię.
 - **Cofnij** i **Powtórz** i przypisane do nich skróty działają na obu rodzajach edycji, także z panelu Edytora tekstur.
@@ -1864,6 +1895,25 @@ Niedopasowane kształty mogą nadal wymagać ręcznej edycji siatki.
 - Edycji tekstur w Edytorze siatki jeszcze nie sprawdzono w grze.
 
 <a id="mesh_editor-14"></a>
+
+### Kolory materiału
+
+Większość pancerzy bierze kolor z odcieni w pliku materiału, które nakłada maska kolorów, a nie z tekstury koloru bazowego.
+
+> [!NOTE]
+> Malowanie tekstury nie zmienia tych części; Kolory materiału tak.
+
+- Zaznacz części, które współdzielą jeden materiał, a potem rozwiń **Kolory materiału** w inspektorze.
+- Wybierz nowy kolor dla wiersza takiego jak **Odcień (maska czerwona)**, a następnie wybierz **Zastosuj kolory**. Każda część używająca tego materiału zmienia się razem z nim.
+- Każdy kolor zachowuje swoją siłę (alfa). Wyświetlane są tylko kolory, które materiał już ma; żaden nie jest dodawany.
+- **Przywróć oryginalne kolory**, **Oryginał** lub **Cofnij** przywracają kolory źródłowe. **Zbuduj mod** zapisuje kolory w pliku materiału moda.
+
+> [!NOTE]
+> Zaimportowane materiały oraz materiały, które eksperymenty z modułem cieniującym zapisują na nowo z własnymi wierszami, nie mogą używać tych kolorów.
+
+Podgląd tylko przybliża maskę kolorów gry; nowe kolory nie zostały sprawdzone w grze.
+
+<a id="mesh_editor-15"></a>
 
 ### Zapisane szkice i zbudowane mody
 
@@ -1906,7 +1956,7 @@ Połączone mody nie zostały jeszcze sprawdzone w grze.
 - Niezakończone edycje wracają w edytorze jako jeden krok: Odzyskane edycje.
 - Siatka otwarta z dysku nie ma szkicu i zachowuje historię tylko wtedy, gdy jest otwarta.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Eksportuj plik siatki
 
@@ -1927,7 +1977,7 @@ Połączone mody nie zostały jeszcze sprawdzone w grze.
 - W Blenderze zachowaj atrybuty _CDMW_VERTEX_ID dla GLB lub warstwę UV CDMW_VERTEX_ID dla FBX, eksportuj właściwe siatki i armaturę oraz uwzględnij wszystkie wpływy kości.
 - Kroki i ustawienia eksportu w Blenderze opisuje sekcja Tam i z powrotem przez Blendera na końcu tego tematu.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Eksportuj PAC jako…
 
@@ -1941,7 +1991,7 @@ Jeśli edycja wymaga plików towarzyszących lub wielu siatek, użyj **Zbuduj mo
 > - Nie można nadpisać oryginalnego pliku źródłowego.
 > - Zmiana nazwy PAC nie zmienia odwołań w innych plikach gry.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Zbuduj mod
 
@@ -1985,7 +2035,7 @@ Edytor siatki używa wybranego języka interfejsu.
 > [!NOTE]
 > Dostępność narzędzi nadal zależy od formatu źródłowego, wybranego LOD i ścieżki wyjściowej.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Skróty klawiszowe
 
@@ -2006,7 +2056,7 @@ Edytor siatki używa wybranego języka interfejsu.
 - Strony, pozostałe kształty zaznaczania, opcje Operacji i narzędzia do włosów początkowo nie mają klawiszy.
 - Zmiany są zachowywane na kolejne sesje.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Tam i z powrotem przez Blendera
 
@@ -2031,7 +2081,7 @@ Te kroki zwracają do tego samego pliku gry siatkę z gry, którą przesunięto,
 
 Aby dodać lub usunąć geometrię albo użyć innego modelu, użyj zamiast tego Importuj zamiennik…, jak w drugim przykładzie poniżej.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Przykłady krok po kroku
 
@@ -2894,7 +2944,7 @@ Aplikacja przechowuje swoje ustawienia lokalne i pamięć podręczną archiwum o
 | Czytanie i wyszukiwanie | Przeszukiwać archiwa, przedmioty, postacie, NPC, tekst plików, Bibliotekę modeli oraz **Szkice i mody**. Pytać, czym jest plik, czytać jego bajty lub przetworzoną zawartość, do czego się odwołuje i co go używa. Czytać wiersze tabel gry i teksty gry. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Dowolna strona | Widzieć, co pokazuje CDMW, wypisywać elementy sterujące strony lub okna dialogowego, naciskać, wypełniać, zaznaczać lub wybierać dowolny element, otwierać menu kontekstowe i rozwijane, uruchamiać dowolne polecenie po jego identyfikatorze oraz robić obrazy okien i widoków 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Edytor siatki | Zaznaczać według numerów, przesuwać, obracać i skalować, zmieniać topologię, wagi, morphy, dopasowanie, tkaninę, warstwy i włosy, ustawiać kamerę i widok, kończyć, eksportować i budować mod. | `mesh_*` |
-| Tekstury | Pociągnięcia, korekty, warstwy, zaznaczenia i wypełnienia w Edytorze tekstur, odczyt i zapis pikseli według obszaru, generowane mapy oraz Tekstury > Wymień, Pokoloruj ponownie i Zwiększ rozdzielczość. | `textures_*` |
+| Tekstury | Pociągnięcia, korekty, warstwy, zaznaczenia i wypełnienia w Edytorze tekstur, zaznaczenia ze ścian zaznaczonych w Edytorze siatki i ściany pod pikselem, odczyt i zapis pikseli według obszaru, generowane mapy oraz Tekstury > Wymień, Pokoloruj ponownie i Zwiększ rozdzielczość. | `textures_*` |
 | Utwórz nowy przedmiot | Pola każdego kroku, model i jego rozmieszczenie, efekty i atuty, zaawansowane edytory, plan, Buduj, **Wyślij do DMM** i szkice. | `new_item_*` |
 | Rozmieszczanie i animacje, Tempo i prefabrykaty | Gniazda, klucze i klipy, ograniczenia, ustawienia riga, odtwarzanie i zapis moda; tempo, wartości prefabrykatów i ich mody. | `placement_*`, `speed_*` |
 | Edytory w Przeglądaj archiwa | Wypakowywanie i eksport, tabele gry, naklejki ze skinningiem, banki dźwięków, action charts, fizyka HKX, Dodaj kości i Inspektor prefabrykatów. | `files_*`, `tables_*` |
@@ -3127,7 +3177,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=bd2ba9f2d75c4b74c99fef1185cfe2ea8e6a0e60a792df55dd1a419b007317d8)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=51589ec1aaa3ca613afad09846d31860bd8db7bce6c684af4b2e67c170b585c1)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3874,4 +3924,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`

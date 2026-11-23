@@ -127,6 +127,8 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
+- `Could not locate closing boundary for hair slot XML patch.`
+- `Original hair slot is missing required Index or UIKey attributes.`
 - `The template hair choice does not exist.`
 
 [`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
@@ -322,6 +324,11 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `<h3>{escape(title)}</h3><p>Unavailable.</p>`
 
+[`cdmw/ui/tools/dmm_mounted_mods_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/dmm_mounted_mods_page.py)
+
+- `The Mesh Editor is unavailable.`
+- `The Texture Editor is unavailable.`
+
 [`cdmw/workers/character_context_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_context_workers.py)
 
 - `Character Context presentation deformation was unavailable for {component.entry.path}: {exc}`
@@ -359,6 +366,18 @@ Falta un programa auxiliar, una biblioteca o un entorno requerido, está bloquea
 [`cdmw/workers/character_finder_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_finder_workers.py)
 
 - `The Rust preview helper is unavailable. Rebuild the helper or use a current CDMW build.`
+
+<a id="errors-other-permission"></a>
+
+### Acceso denegado
+
+El sistema operativo denegó el acceso al archivo. Revisa los permisos de la carpeta y la protección del archivo.
+
+[`cdmw/core/file_permissions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/file_permissions.py)
+
+- `Could not give %s the permissions of its folder (error %s); other programs may not be able to open it.`
+- `Could not prepare permissions for %s (error %s).`
+- `Permission lists are read on Windows only.`
 
 <a id="errors-other-locked"></a>
 
@@ -642,6 +661,10 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 [`cdmw/core/upscale_postprocess.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_postprocess.py)
 
 - `Unsupported post-upscale correction mode: {mode}`
+
+[`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
+
+- `Unsupported hair XML patch operation: <{op.tag}>.`
 
 [`cdmw/domain/pac_xml_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/pac_xml_editor.py)
 
@@ -1145,13 +1168,13 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 - `Cannot decode the source texture for transparency painting.`
 - `Invalid cutout mip payload size.`
 
-[`cdmw/ui/character_finder/dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/dialog.py)
-
-- `The hairstyle's material dependencies are incomplete.`
-
 [`cdmw/ui/recolor_variants_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/recolor_variants_tab.py)
 
 - `Recolor preview images could not be decoded.`
+
+[`cdmw/ui/tools/dmm_mounted_mods_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/dmm_mounted_mods_page.py)
+
+- `Could not read overridden file {row.source} for {row.game_path}.`
 
 [`cdmw/workers/attachment_io_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/attachment_io_workers.py)
 
@@ -1569,7 +1592,14 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
 - `Expected a MeshParam customization document.`
+- `Hair XML patch <insert> must contain at least one element.`
+- `Hair XML patch <insert> requires an 'into' element name.`
+- `Hair XML patch requires an updated file with exactly one appended choice.`
+- `Hair choice patch expected 1 matching <{into_tag}> slot; found {len(offsets)}.`
 - `Hair prefab names must be lowercase ASCII file stems (at most 127 characters).`
+- `Hairstyle names must contain ASCII letters or digits to generate a prefab stem.`
+- `Invalid hair XML patch bytes.`
+- `Invalid hair XML patch: {exc}`
 - `Invalid hair option XML: {exc}`
 - `That hair prefab is already selectable.`
 - `The document must have exactly one hairstyle slot at Index 2.`
@@ -2207,6 +2237,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Select a loose root folder before searching loose files.`
 
+[`cdmw/ui/tools/dmm_mounted_mods_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/dmm_mounted_mods_page.py)
+
+- `{row.game_path} is not a path inside the folder.`
+
 [`cdmw/ui/window_interaction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/window_interaction.py)
 
 - `A QApplication is required for window interaction tracking`
@@ -2560,6 +2594,10 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 [`cdmw/core/storeinfo_table.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/storeinfo_table.py)
 
 - `stock condition data must be empty (legacy) or eight bytes (current)`
+
+[`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
+
+- `Expected a non-empty <xml-patch> document.`
 
 [`cdmw/domain/library/item_icons.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/library/item_icons.py)
 
@@ -3885,6 +3923,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Appending a hairstyle changed an existing choice.`
 - `Could not determine the hair slot insertion boundary.`
 - `No hairstyle in the barber list has an icon to copy for the new one.`
+- `Replaying hair XML patch did not reproduce the added hair choice.`
 - `The barber list has no hairstyles.`
 - `The barber list's default hairstyle is not in the list.`
 
@@ -4864,6 +4903,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/text_search/export_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/text_search/export_actions.py)
 
 - `ERROR: {message}`
+
+[`cdmw/ui/tools/dmm_mounted_mods_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/dmm_mounted_mods_page.py)
+
+- `Could not apply the DMM filter to Browse Archives.`
+- `DMM no longer serves {row.game_path}. Refresh from DMM first.`
 
 [`cdmw/workers/appearance_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/appearance_workers.py)
 

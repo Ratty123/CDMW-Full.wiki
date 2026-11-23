@@ -400,6 +400,24 @@ Una tabla de extensiones PAMT compacta puede omitir el byte cero final si su tam
 
 1. Elige **Abrir las partes marcadas en el Editor de mallas** para abrir en una sesión todos los archivos que tengan una pieza marcada, con las demás piezas ocultas.
 
+- **Añadir a la escena** reúne modelos de distintos objetos o carpetas en una sola vista previa.
+- Haga clic derecho en un modelo de la lista de archivos y elija esta opción: el modelo se muestra con los modelos que ya están en la vista previa.
+- Elegida sobre el modelo que se muestra, la opción empieza una escena con ese modelo.
+- Busque el siguiente modelo y añádalo también; la escena se conserva mientras busca, y Limpiar ámbito la termina.
+
+- **Quitar de la escena** en el menú contextual del panel Escena quita un archivo de la escena.
+- Cuando queda un solo modelo, la vista previa lo muestra solo.
+- **Abrir las partes marcadas en el Editor de mallas** abre los modelos de la escena como una sola sesión, y **Construir mod** escribe cada archivo modificado en un solo mod.
+
+- Una escena admite hasta 33 modelos, y solo se pueden añadir modelos .pac.
+- Cada modelo se dibuja en su propio espacio de modelo: la armadura queda alineada sobre el cuerpo, mientras que un arma o un accesorio queda en su propio origen.
+
+> [!NOTE]
+> Añadir a la escena no mueve nada a su sitio.
+
+- Un modelo que añada se dibuja con su variante de material predeterminada; las piezas del conjunto de un objeto conservan los colores del objeto.
+- Elija Previsualizar solo este archivo en un modelo de la escena para empezar una nueva.
+
 - Explorar archivos muestra el panel para todos los modelos.
 - Biblioteca de modelos, Crear objeto nuevo, el buscador de personajes y la vista de referencia lo muestran para modelos de varias piezas.
 
@@ -473,7 +491,7 @@ Clic **Mods de DMM** en la barra de herramientas de Explorar archivos para ir di
 - OBJ solo contiene geometría.
 
 - Para las armaduras y prendas de PNJ en `character/model/3_npc/`, **GLB** y **FBX** la exportación usa el esqueleto de jugador de la raza y el cuerpo del PNJ.
-- Algunas piezas todavía requieren que elijas un esqueleto.
+- Algunas piezas no tienen esqueleto: ningún esqueleto del juego contiene todos sus huesos, así que solo se pueden exportar sin esqueleto ni pesos.
 
 La exportación OBJ admite caracteres chinos y otros caracteres no ingleses en los nombres de las carpetas y los archivos de salida, independientemente del idioma de la interfaz.
 
@@ -1347,13 +1365,14 @@ Cuando esto funcione, crea un paquete nuevo con tu propio modelo, para que un pr
 - [Finalizar edición de malla](#mesh_editor-11)
 - [Varias mallas a la vez](#mesh_editor-12)
 - [Editar texturas](#mesh_editor-13)
-- [Borradores guardados y mods construidos](#mesh_editor-14)
-- [Exportar archivo de malla](#mesh_editor-15)
-- [Exportar PAC como…](#mesh_editor-16)
-- [Construir mod](#mesh_editor-17)
-- [Atajos de teclado](#mesh_editor-18)
-- [Ida y vuelta con Blender](#mesh_editor-19)
-- [Ejemplos prácticos](#mesh_editor-20)
+- [Colores del material](#mesh_editor-14)
+- [Borradores guardados y mods construidos](#mesh_editor-15)
+- [Exportar archivo de malla](#mesh_editor-16)
+- [Exportar PAC como…](#mesh_editor-17)
+- [Construir mod](#mesh_editor-18)
+- [Atajos de teclado](#mesh_editor-19)
+- [Ida y vuelta con Blender](#mesh_editor-20)
+- [Ejemplos prácticos](#mesh_editor-21)
 
 </details>
 
@@ -1861,7 +1880,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 - Pasa el cursor sobre una pieza o textura para resaltar la pieza sin seleccionarla.
 
 - Haz doble clic en una textura para abrirla o sustituir la que esté abierta en el **Editor de texturas** debajo de la lista.
-- Las herramientas y sus opciones están en dos columnas sobre Capas, Ajustes e Historial.
+- Las herramientas y sus opciones están en dos columnas sobre Selección, Capas, Ajustes e Historial.
 - La textura se ajusta al lienzo y el panel respeta el tamaño de texto y la configuración del Editor de mallas.
 
 - Ambos paneles pueden acoplarse a cualquier lado, flotar, cambiar de tamaño y recordar su posición.
@@ -1877,6 +1896,18 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 - Antes de pintar, coloca el cursor sobre el aviso junto al nombre de archivo para ver qué piezas comparten la textura.
 - La línea de estado indica si se guardan los cambios e informa de otros archivos del juego que CDMW encuentra en segundo plano, como con **Buscar referencias**.
+
+- Para pintar una sola pieza, selecciona sus caras en el modelo o su parte en la lista de **Partes**.
+- Luego abre la sección Selección en el panel del Editor de texturas y elige **Seleccionar desde la selección de malla**.
+- Los píxeles que cubren esas caras se convierten en la selección y se combinan con ella según el Modo de la sección.
+- Es un solo paso de Deshacer.
+
+> [!NOTE]
+> Las caras seleccionadas que no usan la textura abierta se omiten, y las texturas de detalle se rechazan.
+
+- Los UV fuera de 0-1 se llevan al rango 0-1, porque el modelo repite la textura, aunque la página UV solo muestra 0-1.
+- Cuando UV reflejados o superpuestos ponen otras caras sobre los mismos píxeles, el panel lo indica, porque pintar también cambia esas caras.
+- Amplía la selección uno o dos píxeles para cubrir las costuras de la textura.
 
 - Las ediciones de malla y textura comparten historial.
 - **Deshacer** y **Rehacer** y sus atajos funcionan con ambas clases de edición, incluso desde el panel Editor de texturas.
@@ -1896,6 +1927,25 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 - Los cambios de textura del Editor de mallas aún no se han probado en el juego.
 
 <a id="mesh_editor-14"></a>
+
+### Colores del material
+
+La mayoría de las armaduras toman su color de tintes de su archivo de material, que aplica su máscara de color, no de una textura de color base.
+
+> [!NOTE]
+> Pintar una textura no cambia esas partes; Colores del material sí.
+
+- Selecciona partes que compartan un material y luego expande **Colores del material** en el inspector.
+- Elige un color nuevo para una fila como **Tinte (máscara roja)**, luego elige **Aplicar colores**. Todas las partes que usan el material cambian con él.
+- Cada color conserva su fuerza (alfa). Solo se listan los colores que el material ya tiene; no se añade ninguno.
+- **Restaurar colores originales**, **Originales** o **Deshacer** devuelven los colores de origen. **Construir mod** escribe los colores en el archivo de material del mod.
+
+> [!NOTE]
+> Los materiales importados y los materiales que los experimentos de sombreado reescriben con sus propias filas no pueden usar estos colores.
+
+La vista previa aproxima la máscara de color del juego; los colores nuevos no se han comprobado en el juego.
+
+<a id="mesh_editor-15"></a>
 
 ### Borradores guardados y mods construidos
 
@@ -1938,7 +1988,7 @@ Los mods combinados aún no se han probado en el juego.
 - Las ediciones sin terminar vuelven en el editor como un solo paso: Ediciones recuperadas.
 - Una malla abierta desde el disco no tiene borrador y conserva su historial solo mientras está abierta.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Exportar archivo de malla
 
@@ -1959,7 +2009,7 @@ Los mods combinados aún no se han probado en el juego.
 - En Blender, conserva los atributos _CDMW_VERTEX_ID para GLB o la capa UV CDMW_VERTEX_ID para FBX, exporta las mallas y el esqueleto deseados e incluye todas las influencias de huesos.
 - Ida y vuelta con Blender, al final de este tema, indica los pasos y los ajustes de exportación de Blender.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Exportar PAC como…
 
@@ -1973,7 +2023,7 @@ Si la edición necesita archivos complementarios o varias mallas, usa **Construi
 > - No se puede sobrescribir el archivo de origen.
 > - Cambiar el nombre del PAC no modifica las referencias de otros archivos del juego.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Construir mod
 
@@ -2020,7 +2070,7 @@ El Editor de mallas sigue el idioma seleccionado para la interfaz.
 > [!NOTE]
 > Las herramientas disponibles siguen dependiendo del formato de origen, el LOD seleccionado y la ruta de salida.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Atajos de teclado
 
@@ -2041,7 +2091,7 @@ El Editor de mallas sigue el idioma seleccionado para la interfaz.
 - Las páginas, las demás formas de selección, las opciones de Operación y las herramientas de cabello empiezan sin teclas.
 - Los cambios se conservan para sesiones posteriores.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Ida y vuelta con Blender
 
@@ -2066,7 +2116,7 @@ Estos pasos devuelven al mismo archivo del juego una malla del juego que moviste
 
 Para añadir o quitar geometría, o para usar otro modelo, usa Importar reemplazo… en su lugar, como en el segundo ejemplo de abajo.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Ejemplos prácticos
 
@@ -2930,7 +2980,7 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 | Lectura y búsqueda | Buscar en los archivos, objetos, personajes, PNJ, texto de archivos, la Biblioteca de modelos y **Borradores y mods**. Preguntar qué es un archivo, leer sus bytes o su contenido analizado, a qué hace referencia y qué lo usa. Leer filas de tablas del juego y textos del juego. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Cualquier página | Ver lo que muestra CDMW, listar los controles de una página o un diálogo, pulsar, rellenar, marcar o elegir cualquier control, abrir menús contextuales y desplegables, ejecutar cualquier comando por su id y tomar imágenes de ventanas y vistas 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Editor de mallas | Seleccionar por números, mover, girar y escalar, cambiar topología, pesos, morphs, reajuste, tela, capas y pelo, ajustar la cámara y la vista, finalizar, exportar y construir el mod. | `mesh_*` |
-| Texturas | Trazos, ajustes, capas, selecciones y rellenos en el Editor de texturas, lectura y escritura de píxeles por región, mapas generados y Texturas > Reemplazar, Recolorear y Ampliar resolución. | `textures_*` |
+| Texturas | Trazos, ajustes, capas, selecciones y rellenos en el Editor de texturas, selecciones a partir de las caras seleccionadas en el Editor de mallas y las caras bajo un píxel, lectura y escritura de píxeles por región, mapas generados y Texturas > Reemplazar, Recolorear y Ampliar resolución. | `textures_*` |
 | Crear objeto nuevo | Los campos de cada paso, el modelo y su colocación, efectos y ventajas, los editores avanzados, el plan, Construir, **Enviar a DMM** y los borradores. | `new_item_*` |
 | Colocación y animaciones, Velocidad y prefabs | Sockets, claves y clips, restricciones, ajustes del rig, reproducción y Guardar mod; velocidades, valores de prefab y sus mods. | `placement_*`, `speed_*` |
 | Editores de Explorar archivos | Extraer y exportar, tablas del juego, calcomanías con skinning, bancos de sonido, action charts, física HKX, Añadir **huesos** y el Inspector de prefabs. | `files_*`, `tables_*` |
@@ -3164,7 +3214,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=1a9f427657ce35d07f1b4af233a03069f3888c00810c9f6a03440fe2a49cdcf3)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=1f23193f28e962afc11b567182fde1af2435790cda971cce4dba59b78fe07372)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3911,4 +3961,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`

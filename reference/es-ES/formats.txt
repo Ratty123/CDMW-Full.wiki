@@ -1408,7 +1408,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/ui/archive_browser/prefab_inspector_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/prefab_inspector_dialog.py)
 
-- `Could not check what else uses {path}: {exc}`
+- `Could not check what else uses {path}: {exc_text}`
 - `This file could not be read as a prefab: {self._error}`
 
 [`cdmw/ui/speed_prefabs/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/speed_prefabs/workspace.py)

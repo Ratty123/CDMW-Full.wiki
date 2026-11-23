@@ -400,6 +400,24 @@ Kompakt PAMT uzantı tablosunun bildirilen boyutu tam olarak eşleşiyorsa sonda
 - Seçin **İşaretli parçaları Mesh Düzenleyici'de aç** ile işaretli bir parçası olan tüm dosyaları tek oturumda açın.
 - İşaretlenmemiş parçalar gizlenir.
 
+- **Sahneye ekle** farklı öğelerden veya klasörlerden modelleri tek bir önizlemede toplar.
+- Dosya listesinde bir modele sağ tıklayıp bu öğeyi seçin: model, önizlemede zaten bulunan modellerle birlikte gösterilir.
+- Gösterilen modelde seçildiğinde o modelle bir sahne başlatır.
+- Sonraki modeli arayın ve onu da ekleyin; siz ararken sahne korunur, Kapsamı Temizle ise sahneyi bitirir.
+
+- **Sahneden kaldır** Sahne panelinin sağ tık menüsünde bir dosyayı sahneden çıkarır.
+- Tek bir model kaldığında önizleme onu tek başına gösterir.
+- **İşaretli parçaları Mesh Düzenleyici'de aç** sahnenin modellerini tek bir oturum olarak açar ve **Mod Oluştur** değişen her dosyayı tek bir moda yazar.
+
+- Bir sahne en fazla 33 model alır ve yalnızca .pac modeller eklenebilir.
+- Her model kendi model uzayında çizilir: zırh gövdeye oturur, silah veya dekor ise kendi orijininde durur.
+
+> [!NOTE]
+> Sahneye ekle hiçbir şeyi yerine taşımaz.
+
+- Eklediğiniz bir model varsayılan malzeme varyantıyla çizilir; bir öğe setinin parçaları öğenin renklerini korur.
+- Yeni bir sahne başlatmak için sahnedeki bir modelde Yalnızca bu dosyayı önizle'yi seçin.
+
 - Arşivlere Göz At her modelde paneli gösterir.
 - Model Kitaplığı, Yeni Öğe Oluştur, Karakter Bulucu ve referans önizlemesi paneli birden fazla parçalı modellerde gösterir.
 
@@ -473,7 +491,7 @@ Tıklayın **DMM Modları** düğmesine tıklayarak doğrudan **Mod yönetimi > 
 - OBJ yalnızca geometri içerir.
 
 - Şu klasördeki NPC zırh ve giysileri: `character/model/3_npc/`, **GLB** ve **FBX** olarak dışa aktarılırken NPC'nin ırkı ve vücut tipine uygun oyuncu iskeleti kullanılır.
-- Az sayıda parça için hâlâ iskelet seçmeniz gerekir.
+- Az sayıda parçanın rig'i yoktur: oyundaki hiçbir iskelet tüm kemiklerini içermez, bu yüzden yalnızca iskelet ve ağırlıklar olmadan dışa aktarılabilirler.
 
 OBJ dışa aktarımı, arayüz dilinden bağımsız olarak çıktı klasörü ve dosya adlarında Çince ve İngilizce dışındaki diğer karakterleri destekler.
 
@@ -1341,13 +1359,14 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - [Mesh Düzenlemeyi Bitir](#mesh_editor-11)
 - [Aynı anda birden fazla mesh](#mesh_editor-12)
 - [Dokuları düzenleme](#mesh_editor-13)
-- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-14)
-- [Mesh dosyasını dışa aktar](#mesh_editor-15)
-- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-16)
-- [Mod Oluştur](#mesh_editor-17)
-- [Klavye kısayolları](#mesh_editor-18)
-- [Blender ile gidiş dönüş](#mesh_editor-19)
-- [Uygulamalı örnekler](#mesh_editor-20)
+- [Malzeme renkleri](#mesh_editor-14)
+- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-15)
+- [Mesh dosyasını dışa aktar](#mesh_editor-16)
+- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-17)
+- [Mod Oluştur](#mesh_editor-18)
+- [Klavye kısayolları](#mesh_editor-19)
+- [Blender ile gidiş dönüş](#mesh_editor-20)
+- [Uygulamalı örnekler](#mesh_editor-21)
 
 </details>
 
@@ -1854,7 +1873,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Parçayı seçmeden vurgulamak için parçanın veya dokusunun üzerine gelin.
 
 - Bir dokuya çift tıklayarak şu panelde açın veya orada açık olan dokunun yerine koyun: **Doku Düzenleyici** paneli listenin altındadır.
-- Araçlar ve seçenekleri Katmanlar, Ayarlamalar ve Geçmişin üzerinde iki sütundadır.
+- Araçlar ve seçenekleri Seçim, Katmanlar, Ayarlamalar ve Geçmişin üzerinde iki sütundadır.
 - Doku tuvale sığdırılır.
 - Panel, Mesh Düzenleyicinin yazı boyutunu ve Ayarları izler.
 
@@ -1872,6 +1891,18 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Boyamadan önce dosya adının yanındaki uyarının üzerine gelerek dokuyu paylaşan parçaları görün.
 - Durum satırı düzenlemelerin saklanıp saklanmadığını ve CDMW'nin arka planda bulduğu diğer oyun dosyalarını gösterir.
 - Arama şu işlevdeki gibi yapılır: **Referansları Bul**.
+
+- Tek bir parçayı boyamak için modelde yüzlerini veya **Parçalar** listesinde parçasını seçin.
+- Ardından Doku Düzenleyici panelinde Seçim bölümünü açın ve şunu seçin: **Mesh Seçiminden Seç**.
+- Bu yüzlerin kapladığı pikseller seçim olur ve bölümün Moduna göre mevcut seçimle birleştirilir.
+- Bu tek bir Geri al adımıdır.
+
+> [!NOTE]
+> Açık dokuyu kullanmayan seçili yüzler dışarıda bırakılır ve ayrıntı dokuları reddedilir.
+
+- 0-1 dışındaki UV'ler, model dokuyu tekrarladığı için 0-1 içine sarılır; UV sayfası ise yalnızca 0-1 aralığını gösterir.
+- Aynalanmış veya üst üste binen UV'ler başka yüzleri aynı piksellere koyduğunda panel bunu bildirir, çünkü boyama bu yüzleri de değiştirir.
+- Doku dikişlerini kapatmak için seçimi bir iki piksel büyütün.
 
 - Mesh ve doku düzenlemeleri aynı geçmişi kullanır.
 - **Geri al** ve **Yinele** ve kısayolları her iki düzenleme türünde, Doku Düzenleyici panelinde de çalışır.
@@ -1893,6 +1924,25 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Mesh Düzenleyicideki doku düzenlemeleri henüz oyunda denenmedi.
 
 <a id="mesh_editor-14"></a>
+
+### Malzeme renkleri
+
+Zırhların çoğu rengini temel renk dokusundan değil, malzeme dosyasındaki ve renk maskesinin uyguladığı tonlardan alır.
+
+> [!NOTE]
+> Doku boyamak bu parçaları değiştirmez; Malzeme renkleri değiştirir.
+
+- Tek bir malzemeyi paylaşan parçaları seçin, ardından Denetleyici içinde **Malzeme renkleri** bölümünü genişletin.
+- Şunun gibi bir satır için yeni bir renk seçin: **Ton (kırmızı maske)**, ardından **Renkleri uygula**seçeneğini seçin. Malzemeyi kullanan her parça onunla birlikte değişir.
+- Her renk gücünü (alfa) korur. Yalnızca malzemede zaten bulunan renkler listelenir; hiçbiri eklenmez.
+- **Orijinal renkleri geri yükle**, **Orijinal** veya **Geri al** kaynak renkleri geri getirir. **Mod Oluştur** renkleri modun malzeme dosyasına yazar.
+
+> [!NOTE]
+> İçe aktarılan malzemeler ve **Gölgelendirici deneyleri** tarafından kendi satırlarıyla yeniden yazılan malzemeler bu renkleri kullanamaz.
+
+Önizleme oyunun renk maskesine yalnızca yaklaşır; yeni renkler oyunda denetlenmemiştir.
+
+<a id="mesh_editor-15"></a>
 
 ### Kayıtlı taslaklar ve oluşturulan modlar
 
@@ -1935,7 +1985,7 @@ Birleştirilen modlar henüz oyunda denenmedi.
 - Bitirilmemiş düzenlemeler düzenleyicide tek bir adım olarak geri gelir: Kurtarılan düzenlemeler.
 - Diskten açılan bir mesh'in taslağı yoktur ve geçmişini yalnızca açık olduğu sürece korur.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Mesh dosyasını dışa aktar
 
@@ -1956,7 +2006,7 @@ Birleştirilen modlar henüz oyunda denenmedi.
 - Blender'da GLB için _CDMW_VERTEX_ID özniteliklerini veya FBX için CDMW_VERTEX_ID UV katmanını koruyun, amaçlanan meshleri ve iskelet sistemini dışa aktarın ve tüm kemik etkilerini dahil edin.
 - Bu konunun sonundaki Blender ile gidiş dönüş bölümü, Blender adımlarını ve dışa aktarma ayarlarını listeler.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### PAC'ı Farklı Dışa Aktar…
 
@@ -1970,7 +2020,7 @@ Düzenleme eşlik eden dosyalar veya birden çok mesh gerektiriyorsa **Mod Oluş
 > - Özgün kaynak dosyanın üzerine yazılamaz.
 > - PAC'ı yeniden adlandırmak diğer oyun dosyalarındaki başvuruları değiştirmez.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Mod Oluştur
 
@@ -2017,7 +2067,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 > [!NOTE]
 > Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Klavye kısayolları
 
@@ -2038,7 +2088,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 - Sayfalar, diğer seçim şekilleri, İşlem seçenekleri ve saç araçları tuşsuz başlar.
 - Değişiklikler sonraki oturumlar için saklanır.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Blender ile gidiş dönüş
 
@@ -2063,7 +2113,7 @@ Bu adımlar, Blender'da taşıdığınız, şekillendirdiğiniz veya yeniden bi�
 
 Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun yerine Değiştirme Modelini İçe Aktar… kullanın; aşağıdaki ikinci örnekte olduğu gibi.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Uygulamalı örnekler
 
@@ -2926,7 +2976,7 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 | Okuma ve arama | Arşivlerde, öğelerde, karakterlerde, NPC'lerde, dosya metninde, Model Kitaplığı'nda ve **Taslaklar ve Modlar**'da arama yapmak. Bir dosyanın ne olduğunu sormak, baytlarını veya ayrıştırılmış içeriğini, neye başvurduğunu ve onu neyin kullandığını okumak. Oyun tablosu satırlarını ve oyun metinlerini okumak. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Herhangi bir sayfa | CDMW'nin ne gösterdiğini görmek, bir sayfanın veya iletişim kutusunun denetimlerini listelemek, herhangi bir denetime basmak, doldurmak, işaretlemek veya seçmek, sağ tıklama ve açılır menüleri açmak, herhangi bir komutu kimliğiyle çalıştırmak ve pencerelerin ve 3B görünümlerin resimlerini almak. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Mesh Düzenleyici | Numaralarla seçmek, taşımak, döndürmek ve ölçeklemek, topolojiyi, ağırlıkları, morph'ları, yeniden uydurmayı, kumaşı, katmanları ve saçı değiştirmek, kamerayı ve görünümü ayarlamak, bitirmek, dışa aktarmak ve modu oluşturmak. | `mesh_*` |
-| Dokular | Doku Düzenleyici'de darbeler, ayarlamalar, katmanlar, seçimler ve dolgular, bölgeye göre piksel okuma ve yazma, üretilen haritalar ve Dokular > Değiştir, Yeniden renklendir ve Çözünürlüğü artır. | `textures_*` |
+| Dokular | Doku Düzenleyici'de darbeler, ayarlamalar, katmanlar, seçimler ve dolgular, Mesh Düzenleyici'de seçili yüzlerden seçimler ve bir pikselin altındaki yüzler, bölgeye göre piksel okuma ve yazma, üretilen haritalar ve Dokular > Değiştir, Yeniden renklendir ve Çözünürlüğü artır. | `textures_*` |
 | Yeni Öğe Oluştur | Her adımın alanları, model ve yerleşimi, efektler ve avantajlar, gelişmiş düzenleyiciler, plan, Oluştur, **DMM'ye gönder** ve taslaklar. | `new_item_*` |
 | Yerleştirme ve Animasyonlar, Hız ve Prefab'lar | Soketler, anahtarlar ve klipler, kısıtlamalar, rig ayarları, oynatma ve modu kaydetme; hızlar, prefab değerleri ve bunların modları. | `placement_*`, `speed_*` |
 | Arşivlere Göz At düzenleyicileri | Ayıklama ve dışa aktarma, oyun tabloları, skinned çıkartmalar, ses bankaları, action chart'lar, HKX fiziği, Kemik Ekle ve Prefab Denetçisi. | `files_*`, `tables_*` |
@@ -3160,7 +3210,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=7b2eaf7629b7ae632cf86991ee899b51a87d61b85d2dcb997d2f25ff580d0343)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=f4eaa0807adf914086ec1f7f91b505c291d47262f69ae79a4b2bc9d9cc5c3e6c)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3907,4 +3957,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`

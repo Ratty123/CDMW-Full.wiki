@@ -399,6 +399,24 @@ Bei einer kompakten PAMT-Erweiterungstabelle darf das abschließende Nullbyte fe
 - Wählen Sie **Angehakte Teile im Mesh-Editor öffnen** um alle Dateien mit mindestens einem angehakten Teil in einer Sitzung zu öffnen.
 - Nicht angehakte Teile bleiben ausgeblendet.
 
+- **Zur Szene hinzufügen** sammelt Modelle aus verschiedenen Gegenständen oder Ordnern in einer Vorschau.
+- Klicken Sie in der Dateiliste mit der rechten Maustaste auf ein Modell und wählen Sie den Eintrag: Das Modell wird mit den Modellen angezeigt, die bereits in der Vorschau sind.
+- Auf dem angezeigten Modell gewählt, beginnt der Eintrag eine Szene mit diesem Modell.
+- Suchen Sie das nächste Modell und fügen Sie es ebenfalls hinzu; die Szene bleibt erhalten, während Sie suchen, und Bereich leeren beendet sie.
+
+- **Aus Szene entfernen** im Kontextmenü des Szene-Bereichs nimmt eine Datei aus der Szene.
+- Bleibt ein Modell übrig, zeigt die Vorschau es allein.
+- **Angehakte Teile im Mesh-Editor öffnen** öffnet die Modelle der Szene als eine Sitzung, und **Mod erstellen** schreibt jede geänderte Datei in einen Mod.
+
+- Eine Szene enthält bis zu 33 Modelle, und nur .pac-Modelle können hinzugefügt werden.
+- Jedes Modell wird in seinem eigenen Modellraum gezeichnet: Rüstung sitzt passend am Körper, eine Waffe oder Requisite dagegen an ihrem eigenen Ursprung.
+
+> [!NOTE]
+> Zur Szene hinzufügen verschiebt nichts an seinen Platz.
+
+- Ein von Ihnen hinzugefügtes Modell wird in seiner Standard-Materialvariante gezeichnet; die Teile eines Gegenstandssets behalten die Farben des Gegenstands.
+- Wählen Sie Nur diese Datei in der Vorschau anzeigen auf einem Modell der Szene, um eine neue zu beginnen.
+
 - Archive durchsuchen zeigt den Bereich für jedes Modell.
 - Modellbibliothek, Neuen Gegenstand erstellen, Charakterfinder und die Referenzvorschau zeigen ihn bei mehrteiligen Modellen.
 
@@ -468,7 +486,7 @@ Klick **DMM-Mods** in der Symbolleiste von „Archive durchsuchen“, um direkt 
 - OBJ enthält nur Geometrie.
 
 - Für Rüstungen und Kleidung von NSCs unter `character/model/3_npc/`, **GLB** und **FBX** verwenden Exporte das Spielerskelett für Volk und Körper des NSCs.
-- Bei einigen wenigen Teilen müssen Sie das Skelett noch selbst wählen.
+- Einige wenige Teile haben kein Rig: Kein Skelett im Spiel enthält alle ihre Knochen, daher lassen sie sich nur ohne Skelett und Gewichte exportieren.
 
 Der OBJ-Export unterstützt chinesische und andere nicht englische Zeichen in Ausgabeordnern und Dateinamen, unabhängig von der Sprache der Benutzeroberfläche.
 
@@ -1331,13 +1349,14 @@ Wenn das funktioniert, erstellen Sie ein neues Paket mit Ihrem eigenen Modell, d
 - [Mesh-Bearbeitung abschließen](#mesh_editor-11)
 - [Mehrere Meshes gleichzeitig](#mesh_editor-12)
 - [Texturen bearbeiten](#mesh_editor-13)
-- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-14)
-- [Mesh-Datei exportieren](#mesh_editor-15)
-- [PAC exportieren als…](#mesh_editor-16)
-- [Mod erstellen](#mesh_editor-17)
-- [Tastenkürzel](#mesh_editor-18)
-- [Hin und zurück mit Blender](#mesh_editor-19)
-- [Beispiele aus der Praxis](#mesh_editor-20)
+- [Materialfarben](#mesh_editor-14)
+- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-15)
+- [Mesh-Datei exportieren](#mesh_editor-16)
+- [PAC exportieren als…](#mesh_editor-17)
+- [Mod erstellen](#mesh_editor-18)
+- [Tastenkürzel](#mesh_editor-19)
+- [Hin und zurück mit Blender](#mesh_editor-20)
+- [Beispiele aus der Praxis](#mesh_editor-21)
 
 </details>
 
@@ -1822,7 +1841,7 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 - Zeigen Sie auf einen Teil oder eine Textur, um den Teil hervorzuheben, ohne ihn auszuwählen.
 
 - Doppelklicken Sie auf eine Textur, um sie zu öffnen oder die bereits geöffnete Textur auszutauschen, im Bereich **Textur-Editor** unter der Liste.
-- Werkzeuge mit ihren Optionen stehen in zwei Spalten über Ebenen, Anpassungen und Verlauf.
+- Werkzeuge mit ihren Optionen stehen in zwei Spalten über Auswahl, Ebenen, Anpassungen und Verlauf.
 - Die Textur passt sich der Arbeitsfläche an.
 - Der Bereich folgt der Schriftgröße und den **Einstellungen** des Mesh-Editors.
 
@@ -1841,6 +1860,18 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 - Zeigen Sie vor dem Malen auf die Warnung am Dateinamen.
 - Sie sehen, welche Teile sich die Textur teilen.
 - Die Statuszeile zeigt, ob Änderungen gespeichert sind, und listet weitere Spieldateien auf, die CDMW im Hintergrund findet, wie bei **Referenzen finden**.
+
+- Um ein einzelnes Stück zu bemalen, wählen Sie seine Flächen am Modell oder sein Teil in der Teileliste aus.
+- Öffnen Sie dann im Textur-Editor-Panel den Abschnitt Auswahl und wählen Sie **Aus Mesh-Auswahl auswählen**.
+- Die Pixel, die diese Flächen bedecken, werden zur Auswahl und nach dem Modus des Abschnitts mit ihr kombiniert.
+- Das ist ein Rückgängig-Schritt.
+
+> [!NOTE]
+> Ausgewählte Flächen, die die geöffnete Textur nicht verwenden, werden ausgelassen, und Detailtexturen werden abgelehnt.
+
+- UVs außerhalb von 0-1 werden in den Bereich 0-1 zurückgerechnet, da das Modell die Textur wiederholt, obwohl die UV-Seite nur 0-1 zeigt.
+- Wenn gespiegelte oder überlappende UVs andere Flächen auf dieselben Pixel legen, meldet das Panel dies, denn Malen verändert auch diese Flächen.
+- Vergrößern Sie die Auswahl um ein oder zwei Pixel, um Texturnähte abzudecken.
 
 - Mesh- und Texturänderungen teilen sich einen Verlauf.
 - **Rückgängig** und **Wiederholen** und ihre Tastenkürzel gelten für beide, auch im Textur-Editor-Bereich.
@@ -1861,6 +1892,25 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 - Texturänderungen im Mesh-Editor wurden noch nicht im Spiel geprüft.
 
 <a id="mesh_editor-14"></a>
+
+### Materialfarben
+
+Die meiste Rüstung bezieht ihre Farbe aus Tönungen in ihrer Materialdatei, die ihre Farbmaske anwendet, nicht aus einer Basisfarbtextur.
+
+> [!NOTE]
+> Das Malen einer Textur ändert diese Teile nicht; Materialfarben schon.
+
+- Wählen Sie Teile mit demselben Material aus und klappen Sie dann **Materialfarben** im Inspektor auf.
+- Wählen Sie eine neue Farbe für eine Zeile wie **Tönung (Rotmaske)**, und wählen Sie dann **Farben anwenden**. Jedes Teil, das das Material verwendet, ändert sich mit.
+- Jede Farbe behält ihre Stärke (Alpha). Es werden nur Farben aufgeführt, die das Material bereits hat; es wird keine hinzugefügt.
+- **Originalfarben wiederherstellen**, **Original** oder **Rückgängig** stellen die Quellfarben wieder her. **Mod erstellen** schreibt die Farben in die Materialdatei des Mods.
+
+> [!NOTE]
+> Importierte Materialien und Materialien, die **Shader-Experimente** mit eigenen Zeilen neu schreiben, können diese Farben nicht verwenden.
+
+Die Vorschau nähert die Farbmaske des Spiels nur an; neue Farben wurden im Spiel nicht geprüft.
+
+<a id="mesh_editor-15"></a>
 
 ### Gespeicherte Entwürfe und erstellte Mods
 
@@ -1903,7 +1953,7 @@ Kombinierte Mods wurden noch nicht im Spiel geprüft.
 - Nicht abgeschlossene Bearbeitungen kehren im Editor als ein Schritt zurück: Wiederhergestellte Bearbeitungen.
 - Ein von der Festplatte geöffnetes Mesh hat keinen Entwurf und behält seinen Verlauf nur, solange es geöffnet ist.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Mesh-Datei exportieren
 
@@ -1924,7 +1974,7 @@ Kombinierte Mods wurden noch nicht im Spiel geprüft.
 - Erhalten Sie in Blender die _CDMW_VERTEX_ID-Attribute für GLB oder die CDMW_VERTEX_ID-UV-Ebene für FBX, exportieren Sie die vorgesehenen Meshes und die Armature und schließen Sie alle Knocheneinflüsse ein.
 - Hin und zurück mit Blender, am Ende dieses Themas, beschreibt die Schritte und Exporteinstellungen in Blender.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### PAC exportieren als…
 
@@ -1938,7 +1988,7 @@ Wenn die Bearbeitung Begleitdateien oder mehrere Meshes benötigt, verwenden Sie
 > - Die Originalquelle kann nicht überschrieben werden.
 > - Das Umbenennen der PAC ändert keine Verweise in anderen Spieldateien.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Mod erstellen
 
@@ -1986,7 +2036,7 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 > [!NOTE]
 > Die verfügbaren Werkzeuge hängen weiterhin vom Quellformat, der gewählten LOD und dem Ausgabeweg ab.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Tastenkürzel
 
@@ -2007,7 +2057,7 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 - Seiten, die übrigen Auswahlformen, die Vorgangsoptionen und die Haarwerkzeuge haben anfangs keine Tasten.
 - Änderungen bleiben für spätere Sitzungen erhalten.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Hin und zurück mit Blender
 
@@ -2032,7 +2082,7 @@ Mit diesen Schritten bringen Sie ein Spiel-Mesh, das Sie in Blender verschoben, 
 
 Um Geometrie hinzuzufügen oder zu entfernen oder ein anderes Modell zu verwenden, nutzen Sie stattdessen Ersatz importieren…, wie im zweiten Beispiel unten.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Beispiele aus der Praxis
 
@@ -2896,7 +2946,7 @@ Die App speichert ihre lokalen Einstellungen und den Archivcache neben dem Ausch
 | Lesen und Suchen | Die Archive, Gegenstände, Charaktere, NPCs, Dateitext, die Modellbibliothek und **Entwürfe & Mods** durchsuchen. Fragen, was eine Datei ist, ihre Bytes oder ihren geparsten Inhalt lesen, worauf sie verweist und was sie nutzt. Zeilen von Spieltabellen und Spieltexte lesen. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Jede Seite | Sehen, was CDMW zeigt, die Bedienelemente einer Seite oder eines Dialogs auflisten, jedes Bedienelement drücken, ausfüllen, anhaken oder auswählen, Rechtsklick- und Dropdown-Menüs öffnen, jeden Befehl über seine ID ausführen und Bilder von Fenstern und 3D-Ansichten aufnehmen. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Mesh-Editor | Per Zahlen auswählen, verschieben, drehen und skalieren, Topologie, Gewichte, Morphs, Refit, Stoff, Ebenen und Haare ändern, Kamera und Ansicht einstellen, abschließen, exportieren und den Mod erstellen. | `mesh_*` |
-| Texturen | Striche, Anpassungen, Ebenen, Auswahlen und Füllungen im Textur-Editor, Pixel nach Bereich lesen und schreiben, erzeugte Maps sowie Texturen > Ersetzen, Umfärben und Hochskalieren. | `textures_*` |
+| Texturen | Striche, Anpassungen, Ebenen, Auswahlen und Füllungen im Textur-Editor, Auswahlen aus den im Mesh-Editor ausgewählten Flächen und die Flächen unter einem Pixel, Pixel nach Bereich lesen und schreiben, erzeugte Maps sowie Texturen > Ersetzen, Umfärben und Hochskalieren. | `textures_*` |
 | Neuen Gegenstand erstellen | Die Felder jedes Schritts, das Modell und seine Platzierung, Effekte und Perks, die erweiterten Editoren, der Plan, Erstellen, **An DMM senden** und Entwürfe. | `new_item_*` |
 | Platzierung & Animationen, Tempo & Prefabs | Sockel, Keys und Clips, Constraints, Rig-Einstellungen, Wiedergabe und **Mod** speichern; Tempo, Prefab-Werte und ihre Mods. | `placement_*`, `speed_*` |
 | Editoren von Archive durchsuchen | Extrahieren und exportieren, Spieltabellen, Skinned Decals, Soundbanks, Action Charts, HKX-Physik, **Knochen** hinzufügen und der Prefab-Inspektor. | `files_*`, `tables_*` |
@@ -3129,7 +3179,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=25507f1e0ae6d3525595581e9ec7050564cd845e6d5ecd7d2c1453055d848926)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=9c3786360f8d78dc85e9351b0b34e34ede72e2af311febeba87f1182c9b51065)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3876,4 +3926,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`

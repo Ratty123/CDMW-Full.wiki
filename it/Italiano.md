@@ -399,6 +399,24 @@ Una tabella delle estensioni PAMT compatta può omettere il byte zero finale se 
 - Scegli **Apri le parti spuntate nell'Editor di mesh** per aprire in una sola sessione tutti i file con una parte spuntata.
 - Le parti non spuntate restano nascoste.
 
+- **Aggiungi alla scena** raccoglie modelli di oggetti o cartelle diversi in un'unica anteprima.
+- Fai clic destro su un modello nell'elenco dei file e scegli la voce: il modello viene mostrato con i modelli già presenti nell'anteprima.
+- Scelta sul modello mostrato, la voce inizia una scena con quel modello.
+- Cerca il modello successivo e aggiungi anche quello; la scena resta mentre cerchi, e Cancella ambito la chiude.
+
+- **Rimuovi dalla scena** nel menu contestuale del pannello Scena toglie un file dalla scena.
+- Quando resta un solo modello, l'anteprima lo mostra da solo.
+- **Apri le parti spuntate nell'Editor di mesh** apre i modelli della scena come un'unica sessione, e **Costruisci mod** scrive ogni file modificato in un'unica mod.
+
+- Una scena contiene fino a 33 modelli, e si possono aggiungere solo modelli .pac.
+- Ogni modello viene disegnato nel proprio spazio modello: l'armatura si allinea sul corpo, mentre un'arma o un oggetto di scena resta nella propria origine.
+
+> [!NOTE]
+> Aggiungi alla scena non sposta nulla al suo posto.
+
+- Un modello che aggiungi viene disegnato nella sua variante di materiale predefinita; i pezzi del set di un oggetto mantengono i colori dell'oggetto.
+- Scegli Anteprima solo di questo file su un modello della scena per iniziarne una nuova.
+
 - Sfoglia archivi mostra il pannello per tutti i modelli.
 - Libreria di modelli, Crea nuovo oggetto, la ricerca personaggi e l’anteprima di riferimento lo mostrano per i modelli con più parti.
 
@@ -472,7 +490,7 @@ Fare clic **Mod DMM** nella barra degli strumenti di Sfoglia archivi per passare
 - OBJ contiene solo geometria.
 
 - Per armature e vestiario dei PNG in `character/model/3_npc/`, **GLB** e **FBX** le esportazioni usano lo scheletro del giocatore della razza e del corpo del PNG.
-- Per poche parti occorre ancora scegliere uno scheletro.
+- Alcune parti non hanno un rig: nessuno scheletro del gioco contiene tutte le loro ossa, quindi si possono esportare solo senza scheletro né pesi.
 
 L’esportazione OBJ supporta caratteri cinesi e altri caratteri non inglesi nei nomi delle cartelle e dei file di destinazione, indipendentemente dalla lingua dell’interfaccia.
 
@@ -1345,13 +1363,14 @@ Quando funziona, crea un nuovo pacchetto con il tuo modello, così un problema s
 - [Termina la modifica della mesh](#mesh_editor-11)
 - [Più mesh contemporaneamente](#mesh_editor-12)
 - [Modificare le texture](#mesh_editor-13)
-- [Bozze salvate e mod costruite](#mesh_editor-14)
-- [Esporta file mesh](#mesh_editor-15)
-- [Esporta PAC come…](#mesh_editor-16)
-- [Costruisci mod](#mesh_editor-17)
-- [Scorciatoie da tastiera](#mesh_editor-18)
-- [Andata e ritorno con Blender](#mesh_editor-19)
-- [Esempi pratici](#mesh_editor-20)
+- [Colori del materiale](#mesh_editor-14)
+- [Bozze salvate e mod costruite](#mesh_editor-15)
+- [Esporta file mesh](#mesh_editor-16)
+- [Esporta PAC come…](#mesh_editor-17)
+- [Costruisci mod](#mesh_editor-18)
+- [Scorciatoie da tastiera](#mesh_editor-19)
+- [Andata e ritorno con Blender](#mesh_editor-20)
+- [Esempi pratici](#mesh_editor-21)
 
 </details>
 
@@ -1860,7 +1879,7 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 - Passa sopra una parte o una texture per evidenziare la parte senza selezionarla.
 
 - Fai doppio clic su una texture per aprirla o sostituire quella attiva nel pannello **Editor di texture** sotto l’elenco.
-- Gli strumenti e le loro opzioni si trovano su due colonne sopra Livelli, Aggiustamenti e Cronologia.
+- Gli strumenti e le loro opzioni si trovano su due colonne sopra Selezione, Livelli, Aggiustamenti e Cronologia.
 - La texture si adatta alla tela e il pannello segue le dimensioni del testo e le impostazioni dell’Editor di mesh.
 
 - Entrambi i pannelli si agganciano su un lato o sull’altro, si staccano, si ridimensionano e ricordano la posizione.
@@ -1876,6 +1895,18 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 
 - Prima di dipingere, passa sul simbolo di avviso accanto al nome del file per vedere quali parti condividono la texture.
 - La riga di stato indica se le modifiche sono conservate e segnala altri file di gioco che CDMW trova in background, come con **Trova riferimenti**.
+
+- Per dipingere un solo pezzo, seleziona le sue facce sul modello o la sua parte nell’elenco delle parti.
+- Poi apri la sezione Selezione nel pannello Editor di texture e scegli **Seleziona dalla selezione della mesh**.
+- I pixel coperti da quelle facce diventano la selezione, combinati con quella esistente secondo la Modalità della sezione.
+- È un solo passaggio di Annulla.
+
+> [!NOTE]
+> Le facce selezionate che non usano la texture aperta vengono escluse e le texture di dettaglio vengono rifiutate.
+
+- Gli UV fuori da 0-1 vengono riportati in 0-1, perché il modello ripete la texture, anche se la pagina UV mostra solo 0-1.
+- Quando UV specchiati o sovrapposti mettono altre facce sugli stessi pixel, il pannello lo segnala, perché dipingere modifica anche quelle facce.
+- Espandi la selezione di uno o due pixel per coprire le cuciture della texture.
 
 - Le modifiche a mesh e texture condividono una cronologia.
 - **Annulla** e **Ripeti** e le loro scorciatoie valgono per entrambe, anche dal pannello Editor di texture.
@@ -1895,6 +1926,25 @@ Le forme incompatibili possono ancora richiedere modifiche manuali alla mesh.
 - Le modifiche alle texture dell’Editor di mesh non sono ancora state provate nel gioco.
 
 <a id="mesh_editor-14"></a>
+
+### Colori del materiale
+
+La maggior parte delle armature ricava il colore da tinte nel file del materiale, che la sua maschera di colore applica, e non da una texture del colore base.
+
+> [!NOTE]
+> Dipingere una texture non cambia quelle parti; Colori del materiale sì.
+
+- Seleziona parti che condividono un materiale, poi espandi **Colori del materiale** nell’ispettore.
+- Scegli un nuovo colore per una riga come **Tinta (maschera rossa)**, poi scegli **Applica colori**. Ogni parte che usa il materiale cambia con esso.
+- Ogni colore mantiene la sua intensità (alfa). Sono elencati solo i colori che il materiale ha già; nessuno viene aggiunto.
+- **Ripristina i colori originali**, **Originale** o **Annulla** riportano i colori di origine. **Costruisci mod** scrive i colori nel file del materiale della mod.
+
+> [!NOTE]
+> I materiali importati e i materiali che gli esperimenti sugli shader riscrivono con righe proprie non possono usare questi colori.
+
+L’anteprima approssima la maschera di colore del gioco; i nuovi colori non sono stati verificati nel gioco.
+
+<a id="mesh_editor-15"></a>
 
 ### Bozze salvate e mod costruite
 
@@ -1937,7 +1987,7 @@ Le mod combinate non sono ancora state provate nel gioco.
 - Le modifiche non terminate tornano nell'editor come un unico passaggio: Modifiche recuperate.
 - Una mesh aperta dal disco non ha una bozza e conserva la cronologia solo finché resta aperta.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Esporta file mesh
 
@@ -1958,7 +2008,7 @@ Le mod combinate non sono ancora state provate nel gioco.
 - In Blender, conserva gli attributi _CDMW_VERTEX_ID per GLB o il livello UV CDMW_VERTEX_ID per FBX, esporta le mesh e l'armatura desiderate e includi tutte le influenze delle ossa.
 - Andata e ritorno con Blender, alla fine di questo argomento, elenca i passaggi e le impostazioni di esportazione di Blender.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Esporta PAC come…
 
@@ -1972,7 +2022,7 @@ Se la modifica richiede file associati o più mesh, usa **Costruisci mod**.
 > - La sorgente originale non può essere sovrascritta.
 > - Rinominare il PAC non modifica i riferimenti negli altri file di gioco.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Costruisci mod
 
@@ -2019,7 +2069,7 @@ Editor di mesh segue la lingua selezionata per l'interfaccia.
 > [!NOTE]
 > La disponibilità degli strumenti dipende comunque dal formato di origine, dal LOD selezionato e dal percorso di output.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Scorciatoie da tastiera
 
@@ -2040,7 +2090,7 @@ Editor di mesh segue la lingua selezionata per l'interfaccia.
 - Le pagine, le altre forme di selezione, le scelte di Operazione e gli strumenti per capelli iniziano senza tasti.
 - Le modifiche restano per le sessioni successive.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Andata e ritorno con Blender
 
@@ -2065,7 +2115,7 @@ Questi passaggi riportano nello stesso file del gioco una mesh del gioco che hai
 
 Per aggiungere o togliere geometria, o per usare un altro modello, usa invece Importa sostituzione…, come nel secondo esempio qui sotto.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Esempi pratici
 
@@ -2928,7 +2978,7 @@ L'app memorizza le impostazioni locali e la cache di archivio accanto all'esegui
 | Lettura e ricerca | Cercare negli archivi, oggetti, personaggi, PNG, testo dei file, la Libreria di modelli e **Bozze e mod**. Chiedere cos’è un file, leggerne i byte o il contenuto analizzato, a cosa fa riferimento e cosa lo usa. Leggere righe delle tabelle di gioco e testi del gioco. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Qualsiasi pagina | Vedere cosa mostra CDMW, elencare i controlli di una pagina o di una finestra di dialogo, premere, compilare, spuntare o scegliere qualsiasi controllo, aprire menu contestuali e a discesa, eseguire qualsiasi comando tramite il suo id e catturare immagini di finestre e viste 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
 | Editor di mesh | Selezionare per numeri, spostare, ruotare e scalare, cambiare topologia, pesi, morph, riadattamento, tessuto, livelli e capelli, impostare la camera e la vista, terminare, esportare e costruire la mod. | `mesh_*` |
-| Texture | Tratti, regolazioni, livelli, selezioni e riempimenti nell’Editor di texture, lettura e scrittura di pixel per area, mappe generate e Texture > Sostituisci, Ricolorare e Aumenta risoluzione. | `textures_*` |
+| Texture | Tratti, regolazioni, livelli, selezioni e riempimenti nell’Editor di texture, selezioni dalle facce selezionate nell’Editor di mesh e facce sotto un pixel, lettura e scrittura di pixel per area, mappe generate e Texture > Sostituisci, Ricolorare e Aumenta risoluzione. | `textures_*` |
 | Crea nuovo oggetto | I campi di ogni passaggio, il modello e il suo posizionamento, effetti e vantaggi, gli editor avanzati, il piano, Costruisci, **Invia a DMM** e le bozze. | `new_item_*` |
 | Posizionamento e animazioni, Velocità e prefab | Socket, chiavi e clip, vincoli, impostazioni del rig, riproduzione e salvataggio della mod; velocità, valori dei prefab e le loro mod. | `placement_*`, `speed_*` |
 | Editor di Sfoglia archivi | Estrarre ed esportare, tabelle di gioco, decalcomanie skinned, banchi audio, action chart, fisica HKX, Aggiungi ossa e l’Ispettore prefab. | `files_*`, `tables_*` |
@@ -3162,7 +3212,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=67cd01831c6f468862eabe220473d556675b468e30da2ee9fa982b78bbe8f327)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=ea3424abd9f46d817d3a19116da65056ecb34dcf13c7020c9ccf225d79ae0fd0)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3909,4 +3959,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.7` · `ad9f565a1024`
+CDMW `0.12.0-alpha.7` · `1b82000f994f`
