@@ -1623,6 +1623,8 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 [`cdmw/ui/mesh_editor/replacement_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replacement_flow.py)
 
+- `An FBX asks for Blender with a second chooser; give an OBJ, DAE, glTF or GLB file.`
+- `Give the full path of an existing OBJ, DAE, glTF or GLB file.`
 - `Open an archive mesh before importing a replacement.`
 
 [`cdmw/ui/mesh_editor/static_replacement_adapter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/static_replacement_adapter.py)

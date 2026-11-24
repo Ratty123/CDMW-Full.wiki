@@ -522,6 +522,10 @@ Arka uç işlemi süre sınırını aştı. Son aşamayı inceleyip neden gideri
 
 - `Archive selection cancelled; loaded meshes are unchanged`
 
+[`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
+
+- `Preparing the archive file was cancelled.`
+
 [`cdmw/ui/mesh_editor/replace_from_archive_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_flow.py)
 
 - `Replace from Archive cancelled.`
@@ -1656,6 +1660,10 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `The archive catalogue changed while selecting a Refit mesh`
 - `The loaded archive mesh changed during selection`
 
+[`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
+
+- `The current target cannot also be the Refit source.`
+
 [`cdmw/ui/mesh_editor/replace_from_archive_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_dialog.py)
 
 - `The current target cannot also be the replacement source.`
@@ -1902,6 +1910,10 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `limit must be between 1 and 512.`
 
+[`cdmw/mcp/mesh_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_archive_choice.py)
+
+- `Preparing {path} from the archives took too long.`
+
 [`cdmw/services/archive_overlay_manager.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_overlay_manager.py)
 
 - `Overlay journal metadata is too large.`
@@ -1935,6 +1947,11 @@ Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi k
 
 - `The archive dependency set exceeded the 4,096-entry safety bound.`
 - `The merged archive dependency set exceeded the 8,192-entry safety bound.`
+
+[`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
+
+- `The selected archive input changed or exceeds the preview size limit.`
+- `The selected archive input exceeds the preview size limit.`
 
 [`cdmw/ui/replace_assistant/archive_picker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/replace_assistant/archive_picker.py)
 
@@ -2984,6 +3001,13 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `The family is being prepared. Retry after its preview is ready.`
 - `Wait for the current Browse Archives operation to finish.`
 
+[`cdmw/mcp/mesh_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_archive_choice.py)
+
+- `'role' is {' or '.join(roles)}.`
+- `An AI connection is not shown the archive picker: give 'archive_path', the file's path in the game archives (search_archive finds it).`
+- `The Mesh Editor closed while the archive file was prepared.`
+- `Unknown argument {extra[0]} for this command.`
+
 [`cdmw/services/archive_catalogue_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_catalogue_service.py)
 
 - `Archive catalogue is shutting down.`
@@ -3394,6 +3418,19 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Choose a body or armor archive mesh`
 - `Load the game archive catalogue before choosing a Refit mesh`
 - `The edit session closed while the archive picker was open`
+
+[`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
+
+- `A Refit body or armor is a .pac, .pam or .pamlod file.`
+- `A body or head collision input is a .pabv file.`
+- `A weapon collision input is a .pac file.`
+- `Load the game archives in Browse Archives first.`
+- `The archive file could not be prepared.`
+- `The archive file was chosen for {self.role}, not {role}.`
+- `The archive file's dependencies could not be prepared.`
+- `The game archives changed after the archive file was chosen; choose it again.`
+- `The loaded archive mesh changed after the archive file was chosen.`
+- `The loaded archives have no file {path}.`
 
 [`cdmw/ui/mesh_editor/replace_from_archive_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_dialog.py)
 

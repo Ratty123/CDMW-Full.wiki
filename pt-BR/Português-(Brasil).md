@@ -3007,7 +3007,7 @@ O aplicativo armazena suas configurações locais e cache de arquivo ao lado do 
 | --- | --- | --- |
 | Leitura e pesquisa | Pesquisar os arquivos, itens, personagens, NPCs, texto de arquivos, a Biblioteca de modelos e **Rascunhos e mods**. Perguntar o que um arquivo é, ler os bytes ou o conteúdo interpretado, ao que ele se refere e o que o usa. Ler linhas de tabelas do jogo e textos do jogo. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Qualquer página | Ver o que o CDMW mostra, listar os controles de uma página ou caixa de diálogo, pressionar, preencher, marcar ou escolher qualquer controle, abrir menus de clique direito e suspensos, rodar qualquer comando pelo id e tirar imagens de janelas e vistas 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Editor de malha | Selecionar por números, mover, girar e escalar, alterar topologia, pesos, morphs, reajuste, tecido, camadas e cabelo, ajustar a câmera e a vista, concluir, exportar e criar o mod. | `mesh_*` |
+| Editor de malha | Selecionar por números, mover, girar e escalar, encontrar regiões do corpo pelos ossos e esculpi-las com os pincéis, ler e editar valores de vértices, alterar topologia, pesos, morphs, reajuste, tecido e camadas, iniciar as Ferramentas de cabelo e usar seu painel e sua prévia de movimento, selecionar, ocultar e isolar ilhas de malha, abrir um arquivo ou uma única peça de um conjunto, fechar e trocar documentos, saltar no histórico, ativar e desativar sobreposições da vista, ajustar a câmera e a vista, concluir, exportar e criar o mod. | `mesh_*` |
 | Texturas | Traços, ajustes, camadas, seleções e preenchimentos no Editor de texturas, seleções a partir das faces selecionadas no Editor de malha e as faces sob um pixel, leitura e gravação de pixels por região, mapas gerados e Texturas > Substituir, Recolorir e Aumentar resolução. | `textures_*` |
 | Criar novo item | Os campos de cada etapa, o modelo e seu posicionamento, efeitos e vantagens, os editores avançados, o plano, Criar, **Enviar para o DMM** e os rascunhos. | `new_item_*` |
 | Posicionamento e animações, Velocidade e prefabs | Sockets, chaves e clipes, restrições, ajustes do rig, reprodução e Salvar mod; velocidades, valores de prefab e seus mods. | `placement_*`, `speed_*` |
@@ -3022,8 +3022,9 @@ O aplicativo armazena suas configurações locais e cache de arquivo ao lado do 
 
 - Testado com o jogo instalado na 0.12.0-alpha.6: um aplicativo de IA abriu uma malha no Editor de malha, editou com valores numéricos, desfez e refez as edições, concluiu e criou um mod com ela; o Editor de texturas e o Criar novo item foram testados do mesmo jeito. As outras ferramentas só são cobertas pelos testes do CDMW.
 - Alguns botões de editor ainda não têm ferramenta própria, como trocar a colisão no Editor de física HKX ou adicionar sons a um contêiner aleatório. Um aplicativo de IA chega até eles pelas ferramentas genéricas, um controle de cada vez.
-- Pinceladas, como os pincéis de escultura e os pincéis das Ferramentas de cabelo, precisam de uma mão no ponteiro e não têm ferramenta. Um aplicativo de IA usa as ferramentas de seleção, movimento e valores numéricos no lugar delas.
+- Os pincéis das Ferramentas de cabelo precisam de uma mão no ponteiro e não têm ferramenta; um aplicativo de IA usa as ferramentas de seleção, movimento e valores numéricos no lugar deles. Os pincéis de escultura do Editor de malha têm uma ferramenta própria, que traça uma pincelada na vista.
 - Os painéis próprios do Editor de malha são desenhados pelo programa auxiliar dele, por isso a lista de controles não os inclui; as ferramentas de estado e de comandos do Editor de malha cobrem esses painéis.
+- Carregar corpo e Carregar armadura do reajuste e as entradas de colisão do tecido a partir dos arquivos do jogo usam o arquivo que o aplicativo de IA indica, então nenhum seletor é aberto; sem arquivo, a ferramenta recusa.
 - Um aplicativo de IA por vez: um segundo é recusado até o primeiro fechar a conexão.
 - Só Windows. O CDMW precisa já estar aberto; o aplicativo de IA nunca o inicia.
 - Trabalhos longos, como uma compilação ou um aumento de resolução, viram uma tarefa que o aplicativo de IA acompanha até terminar.
@@ -3243,7 +3244,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=430a6e4fa8ba51601a1c5243f42c09aa179cb2248cfc6e2a646e84bacc2ecde1)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=dea09c9cd728f7ac24faba7e01627703c3422ec350608381d74f18e3dbdb2d0f)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -3990,4 +3991,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

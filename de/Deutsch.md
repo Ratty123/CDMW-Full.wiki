@@ -2973,7 +2973,7 @@ Die App speichert ihre lokalen Einstellungen und den Archivcache neben dem Ausch
 | --- | --- | --- |
 | Lesen und Suchen | Die Archive, Gegenstände, Charaktere, NPCs, Dateitext, die Modellbibliothek und **Entwürfe & Mods** durchsuchen. Fragen, was eine Datei ist, ihre Bytes oder ihren geparsten Inhalt lesen, worauf sie verweist und was sie nutzt. Zeilen von Spieltabellen und Spieltexte lesen. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Jede Seite | Sehen, was CDMW zeigt, die Bedienelemente einer Seite oder eines Dialogs auflisten, jedes Bedienelement drücken, ausfüllen, anhaken oder auswählen, Rechtsklick- und Dropdown-Menüs öffnen, jeden Befehl über seine ID ausführen und Bilder von Fenstern und 3D-Ansichten aufnehmen. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Mesh-Editor | Per Zahlen auswählen, verschieben, drehen und skalieren, Topologie, Gewichte, Morphs, Refit, Stoff, Ebenen und Haare ändern, Kamera und Ansicht einstellen, abschließen, exportieren und den Mod erstellen. | `mesh_*` |
+| Mesh-Editor | Per Zahlen auswählen, verschieben, drehen und skalieren, Körperbereiche über ihre Knochen finden und mit den Pinseln formen, Vertexwerte lesen und bearbeiten, Topologie, Gewichte, Morphs, Refit, Stoff und Ebenen ändern, die Haarwerkzeuge starten und ihr Panel und ihre Bewegungsvorschau nutzen, Mesh-Inseln auswählen, ausblenden und isolieren, eine Datei oder ein einzelnes Teil eines Sets öffnen, Dokumente schließen und wechseln, im Verlauf springen, Ansichtsüberlagerungen ein- und ausschalten, Kamera und Ansicht einstellen, abschließen, exportieren und den Mod erstellen. | `mesh_*` |
 | Texturen | Striche, Anpassungen, Ebenen, Auswahlen und Füllungen im Textur-Editor, Auswahlen aus den im Mesh-Editor ausgewählten Flächen und die Flächen unter einem Pixel, Pixel nach Bereich lesen und schreiben, erzeugte Maps sowie Texturen > Ersetzen, Umfärben und Hochskalieren. | `textures_*` |
 | Neuen Gegenstand erstellen | Die Felder jedes Schritts, das Modell und seine Platzierung, Effekte und Perks, die erweiterten Editoren, der Plan, Erstellen, **An DMM senden** und Entwürfe. | `new_item_*` |
 | Platzierung & Animationen, Tempo & Prefabs | Sockel, Keys und Clips, Constraints, Rig-Einstellungen, Wiedergabe und **Mod** speichern; Tempo, Prefab-Werte und ihre Mods. | `placement_*`, `speed_*` |
@@ -2988,8 +2988,9 @@ Die App speichert ihre lokalen Einstellungen und den Archivcache neben dem Ausch
 
 - Für 0.12.0-alpha.6 am installierten Spiel ausprobiert: Eine KI-App öffnete ein Mesh im Mesh-Editor, bearbeitete es per Zahlen, machte die Bearbeitungen rückgängig und wiederholte sie, schloss es ab und erstellte daraus einen Mod; der Textur-Editor und Neuen Gegenstand erstellen wurden genauso ausprobiert. Die anderen Werkzeuge sind nur durch die Tests von CDMW abgedeckt.
 - Manche Editor-Schaltflächen haben noch kein eigenes Werkzeug, etwa das Tauschen der Kollision im HKX-Physik-Editor oder das Hinzufügen von Sounds zu einem Zufallscontainer. Eine KI-App erreicht sie über die allgemeinen Werkzeuge, ein Bedienelement nach dem anderen.
-- Pinselstriche, etwa Sculpt-**Pinsel** und die Pinsel der Haarwerkzeuge, brauchen eine Hand am Zeiger und haben kein Werkzeug. Eine KI-App nutzt stattdessen die Auswahl-, Verschiebe- und Zahlenwerkzeuge.
+- Die Pinsel der Haarwerkzeuge brauchen eine Hand am Zeiger und haben kein Werkzeug; eine KI-App nutzt stattdessen die Auswahl-, Verschiebe- und Zahlenwerkzeuge. Die Modellier-Pinsel des Mesh-Editors haben ein eigenes Werkzeug, das einen Strich durch die Ansicht zieht.
 - Die eigenen Panels des Mesh-Editors zeichnet sein Hilfsprogramm, daher fehlen sie in der Liste der Bedienelemente; die Zustands- und Befehlswerkzeuge des Mesh-Editors decken sie ab.
+- „Körper laden“ und „Rüstung laden“ von Refit sowie die Kollisionseingaben von Stoff aus den Spielarchiven nehmen die Archivdatei, die die KI-App nennt, sodass sich keine Auswahl öffnet; ohne Datei lehnt das Werkzeug ab.
 - Eine KI-App auf einmal: Eine zweite wird abgewiesen, bis die erste ihre Verbindung schließt.
 - Nur Windows. CDMW muss bereits geöffnet sein; die KI-App startet es nie.
 - Lange Arbeit, etwa ein Build oder ein Hochskalierungslauf, wird zu einem Auftrag, den die KI-App verfolgt, bis er fertig ist.
@@ -3208,7 +3209,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=edeef1cae847f546c98465302230e039a5b47a30d12cc8267714d7a97dca490f)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=76003d3a3fb67c7ff8cede025f25df17986da72794f22772e8978d9154e1d2ba)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3955,4 +3956,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

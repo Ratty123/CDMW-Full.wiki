@@ -2971,7 +2971,7 @@ Aplikacja przechowuje swoje ustawienia lokalne i pamięć podręczną archiwum o
 | --- | --- | --- |
 | Czytanie i wyszukiwanie | Przeszukiwać archiwa, przedmioty, postacie, NPC, tekst plików, Bibliotekę modeli oraz **Szkice i mody**. Pytać, czym jest plik, czytać jego bajty lub przetworzoną zawartość, do czego się odwołuje i co go używa. Czytać wiersze tabel gry i teksty gry. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Dowolna strona | Widzieć, co pokazuje CDMW, wypisywać elementy sterujące strony lub okna dialogowego, naciskać, wypełniać, zaznaczać lub wybierać dowolny element, otwierać menu kontekstowe i rozwijane, uruchamiać dowolne polecenie po jego identyfikatorze oraz robić obrazy okien i widoków 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Edytor siatki | Zaznaczać według numerów, przesuwać, obracać i skalować, zmieniać topologię, wagi, morphy, dopasowanie, tkaninę, warstwy i włosy, ustawiać kamerę i widok, kończyć, eksportować i budować mod. | `mesh_*` |
+| Edytor siatki | Zaznaczać według numerów, przesuwać, obracać i skalować, znajdować obszary ciała po ich kościach i rzeźbić je pędzlami, odczytywać i edytować wartości wierzchołków, zmieniać topologię, wagi, morphy, dopasowanie, tkaninę i warstwy, uruchamiać Narzędzia do włosów i używać ich panelu oraz podglądu ruchu, zaznaczać, ukrywać i izolować wyspy siatkowe, otwierać plik lub jeden element zestawu, zamykać i przełączać dokumenty, przeskakiwać w historii, włączać i wyłączać nakładki widoku, ustawiać kamerę i widok, kończyć, eksportować i budować mod. | `mesh_*` |
 | Tekstury | Pociągnięcia, korekty, warstwy, zaznaczenia i wypełnienia w Edytorze tekstur, zaznaczenia ze ścian zaznaczonych w Edytorze siatki i ściany pod pikselem, odczyt i zapis pikseli według obszaru, generowane mapy oraz Tekstury > Wymień, Pokoloruj ponownie i Zwiększ rozdzielczość. | `textures_*` |
 | Utwórz nowy przedmiot | Pola każdego kroku, model i jego rozmieszczenie, efekty i atuty, zaawansowane edytory, plan, Buduj, **Wyślij do DMM** i szkice. | `new_item_*` |
 | Rozmieszczanie i animacje, Tempo i prefabrykaty | Gniazda, klucze i klipy, ograniczenia, ustawienia riga, odtwarzanie i zapis moda; tempo, wartości prefabrykatów i ich mody. | `placement_*`, `speed_*` |
@@ -2986,8 +2986,9 @@ Aplikacja przechowuje swoje ustawienia lokalne i pamięć podręczną archiwum o
 
 - Wypróbowane na zainstalowanej grze dla wersji 0.12.0-alpha.6: aplikacja AI otworzyła siatkę w Edytorze siatki, edytowała ją za pomocą liczb, cofnęła i powtórzyła edycje, zakończyła ją i zbudowała z niej mod; Edytor tekstur i Utwórz nowy przedmiot wypróbowano w ten sam sposób. Pozostałe narzędzia są objęte tylko testami CDMW.
 - Niektóre przyciski edytorów nie mają jeszcze własnego narzędzia, na przykład zamiana kolizji w Edytorze fizyki HKX lub dodawanie dźwięków do losowego kontenera. Aplikacja AI dociera do nich przez narzędzia ogólne, po jednym elemencie sterującym.
-- Pociągnięcia pędzla, takie jak pędzle rzeźbienia i pędzle Narzędzi do włosów, wymagają ręki na wskaźniku i nie mają narzędzia. Aplikacja AI używa zamiast nich narzędzi zaznaczania, przesuwania i wartości liczbowych.
+- Pędzle Narzędzi do włosów wymagają ręki na wskaźniku i nie mają narzędzia; aplikacja AI używa zamiast nich narzędzi zaznaczania, przesuwania i wartości liczbowych. Pędzle rzeźbienia Edytora siatki mają własne narzędzie, które rysuje pociągnięcie w widoku.
 - Własne panele Edytora siatki rysuje jego program pomocniczy, dlatego lista elementów sterujących ich nie zawiera; obejmują je narzędzia stanu i poleceń Edytora siatki.
+- Wczytaj ciało i Wczytaj pancerz z dopasowania oraz wejścia kolizji tkaniny z archiwów gry biorą plik archiwum wskazany przez aplikację AI, więc żadne okno wyboru się nie otwiera; bez pliku narzędzie odmawia.
 - Jedna aplikacja AI naraz: druga jest odrzucana, dopóki pierwsza nie zamknie połączenia.
 - Tylko Windows. CDMW musi już być otwarty; aplikacja AI nigdy go nie uruchamia.
 - Długa praca, taka jak kompilacja lub zwiększanie rozdzielczości, staje się zadaniem, które aplikacja AI śledzi do końca.
@@ -3206,7 +3207,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=95afea3513815aee4edcace3bd9fe94a186ec6e086c97749b13d05dadfd62fcd)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=ab14c2b2cc5b937d6b3485c9581fd775c89176a5e5698952be12bdfcd862a4d9)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3953,4 +3954,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

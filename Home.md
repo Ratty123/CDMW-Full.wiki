@@ -3011,7 +3011,7 @@ The app stores its local settings and archive cache beside the executable or loc
 | --- | --- | --- |
 | Reading and searching | Search the archives, items, characters, NPCs, file text, the Model Library and **Drafts & Mods**. Ask what a file is, read its bytes or parsed content, what it refers to and what uses it. Read game table rows and game strings. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Any page | See what CDMW shows, list the controls of a page or dialog, press, fill, tick or pick any control, open right-click and drop-down menus, run any command by its id, and take pictures of windows and 3D views. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Mesh Editor | Select by numbers, move, rotate and scale, change topology, weights, morphs, refit, cloth, layers and hair, set the camera and view, finish, export and build the mod. | `mesh_*` |
+| Mesh Editor | Select by numbers, move, rotate and scale, find body regions by their bones and sculpt them with the brushes, change topology, read and edit vertex values, weights, morphs, refit, cloth and layers, start Hair Tools and use its panel and motion preview, select, hide and isolate mesh islands, open a file or one piece of a set, close and switch documents, jump the history, turn view overlays on and off, set the camera and view, finish, export and build the mod. | `mesh_*` |
 | Textures | Strokes, adjustments, layers, selections and fills in the Texture Editor, selections from the Mesh Editor's selected faces and the faces under a pixel, reading and writing pixels by region, generated maps, and Textures > Replace, Recolor and Upscale. | `textures_*` |
 | Create New Item | Every step's fields, the model and its placement, effects and perks, the advanced editors, the plan, Build, **Send to DMM** and drafts. | `new_item_*` |
 | Placement & Animations, Speed & Prefabs | Sockets, keys and clips, constraints, rig settings, playback and Save **Mod**; speeds, prefab values and their mods. | `placement_*`, `speed_*` |
@@ -3026,8 +3026,9 @@ The app stores its local settings and archive cache beside the executable or loc
 
 - Tried against the installed game for 0.12.0-alpha.6: an AI app opened a mesh in the Mesh Editor, edited it by numbers, undid and redid the edits, finished it and built it into a mod; the Texture Editor and Create New Item were tried the same way. The other tools are covered by CDMW's tests only.
 - Some editor buttons have no tool of their own yet, such as swapping collision in the HKX Physics Editor or adding sounds to a random container. An AI app reaches them one control at a time through the generic tools.
-- **Brush** strokes, such as sculpt brushes and the Hair Tools brushes, need a hand on the pointer and have no tool. An AI app uses the selection, move and numeric tools instead.
+- The Hair Tools brushes need a hand on the pointer and have no tool; an AI app uses the selection, move and numeric tools instead. The Mesh Editor's sculpt brushes have a tool of their own, which draws a stroke through the view.
 - The Mesh Editor's own panels are drawn by its helper, so the list of controls leaves them out; the Mesh Editor's state and command tools cover them.
+- Refit's Load Body and Load Armor and Cloth's collision inputs from the game archives take the archive file the AI app names, so no picker opens; without a file the tool refuses.
 - One AI app at a time: a second one is refused until the first closes its connection.
 - Windows only. CDMW must already be open; the AI app never starts it.
 - Long work, such as a build or an upscale run, becomes a job that the AI app follows until it is done.
@@ -3247,7 +3248,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=87d39eb30da696940226fbf30cf5591989ed27fe93f286a4756106f99ead81c0)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=8dcbb4febb487f32e7987a6a5ae2a7c4e4c8bb8622d943112f9d9676abc7eccf)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3994,4 +3995,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

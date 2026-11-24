@@ -3003,7 +3003,7 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 | --- | --- | --- |
 | Okuma ve arama | Arşivlerde, öğelerde, karakterlerde, NPC'lerde, dosya metninde, Model Kitaplığı'nda ve **Taslaklar ve Modlar**'da arama yapmak. Bir dosyanın ne olduğunu sormak, baytlarını veya ayrıştırılmış içeriğini, neye başvurduğunu ve onu neyin kullandığını okumak. Oyun tablosu satırlarını ve oyun metinlerini okumak. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Herhangi bir sayfa | CDMW'nin ne gösterdiğini görmek, bir sayfanın veya iletişim kutusunun denetimlerini listelemek, herhangi bir denetime basmak, doldurmak, işaretlemek veya seçmek, sağ tıklama ve açılır menüleri açmak, herhangi bir komutu kimliğiyle çalıştırmak ve pencerelerin ve 3B görünümlerin resimlerini almak. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Mesh Düzenleyici | Numaralarla seçmek, taşımak, döndürmek ve ölçeklemek, topolojiyi, ağırlıkları, morph'ları, yeniden uydurmayı, kumaşı, katmanları ve saçı değiştirmek, kamerayı ve görünümü ayarlamak, bitirmek, dışa aktarmak ve modu oluşturmak. | `mesh_*` |
+| Mesh Düzenleyici | Numaralarla seçmek, taşımak, döndürmek ve ölçeklemek, vücut bölgelerini kemiklerinden bulup fırçalarla şekillendirmek, köşe noktası değerlerini okuyup düzenlemek, topolojiyi, ağırlıkları, morph'ları, yeniden uydurmayı, kumaşı ve katmanları değiştirmek, Saç Araçları'nı başlatıp panelini ve hareket önizlemesini kullanmak, mesh adalarını seçmek, gizlemek ve yalıtmak, bir dosyayı veya bir setin tek parçasını açmak, belgeleri kapatmak ve değiştirmek, geçmişte atlamak, görünüm katmanlarını açıp kapatmak, kamerayı ve görünümü ayarlamak, bitirmek, dışa aktarmak ve modu oluşturmak. | `mesh_*` |
 | Dokular | Doku Düzenleyici'de darbeler, ayarlamalar, katmanlar, seçimler ve dolgular, Mesh Düzenleyici'de seçili yüzlerden seçimler ve bir pikselin altındaki yüzler, bölgeye göre piksel okuma ve yazma, üretilen haritalar ve Dokular > Değiştir, Yeniden renklendir ve Çözünürlüğü artır. | `textures_*` |
 | Yeni Öğe Oluştur | Her adımın alanları, model ve yerleşimi, efektler ve avantajlar, gelişmiş düzenleyiciler, plan, Oluştur, **DMM'ye gönder** ve taslaklar. | `new_item_*` |
 | Yerleştirme ve Animasyonlar, Hız ve Prefab'lar | Soketler, anahtarlar ve klipler, kısıtlamalar, rig ayarları, oynatma ve modu kaydetme; hızlar, prefab değerleri ve bunların modları. | `placement_*`, `speed_*` |
@@ -3018,8 +3018,9 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 
 - 0.12.0-alpha.6 için kurulu oyunla denendi: bir yapay zekâ uygulaması Mesh Düzenleyici'de bir mesh açtı, onu sayılarla düzenledi, düzenlemeleri geri aldı ve yineledi, bitirdi ve ondan bir mod oluşturdu; Doku Düzenleyici ve Yeni Öğe Oluştur da aynı şekilde denendi. Diğer araçlar yalnızca CDMW'nin testleriyle kapsanır.
 - Bazı düzenleyici düğmelerinin henüz kendi aracı yoktur; örneğin HKX Fizik Düzenleyicisi'nde çarpışmayı değiştirmek veya rastgele bir kapsayıcıya ses eklemek. Yapay zekâ uygulaması bunlara genel araçlarla, her seferinde bir denetimle ulaşır.
-- Heykel fırçaları ve Saç Araçları fırçaları gibi fırça darbeleri işaretçide bir el gerektirir ve aracı yoktur. Yapay zekâ uygulaması bunların yerine seçim, taşıma ve sayısal araçları kullanır.
+- Saç Araçları fırçaları işaretçide bir el gerektirir ve aracı yoktur; yapay zekâ uygulaması bunların yerine seçim, taşıma ve sayısal araçları kullanır. Mesh Düzenleyici'nin şekillendirme fırçalarının kendi aracı vardır ve görünümde bir fırça darbesi çizer.
 - Mesh Düzenleyici'nin kendi panellerini yardımcı programı çizer, bu yüzden denetim listesi onları içermez; Mesh Düzenleyici'nin durum ve komut araçları onları kapsar.
+- Yeniden uydurmanın Vücut yükle ve Zırh yükle komutları ile kumaşın oyun arşivlerinden çarpışma girdileri, yapay zekâ uygulamasının belirttiği arşiv dosyasını kullanır; bu yüzden seçici açılmaz. Dosya verilmezse araç reddeder.
 - Bir seferde bir yapay zekâ uygulaması: ilki bağlantısını kapatana kadar ikincisi reddedilir.
 - Yalnızca Windows. CDMW zaten açık olmalıdır; yapay zekâ uygulaması onu asla başlatmaz.
 - Bir derleme veya çözünürlük artırma çalıştırması gibi uzun işler, yapay zekâ uygulamasının bitene kadar izlediği bir iş olur.
@@ -3239,7 +3240,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=0e21f0520666b6873b5d9d57b911ba523820d1366b670bf0a3a8a6d7473032f2)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=a00aef80e3ebb2c6ea3600acc706752c51c5e8878d6bd85565fdcffa57a782c5)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3986,4 +3987,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

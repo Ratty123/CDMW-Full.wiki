@@ -3007,7 +3007,7 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 | --- | --- | --- |
 | Lectura y búsqueda | Buscar en los archivos, objetos, personajes, PNJ, texto de archivos, la Biblioteca de modelos y **Borradores y mods**. Preguntar qué es un archivo, leer sus bytes o su contenido analizado, a qué hace referencia y qué lo usa. Leer filas de tablas del juego y textos del juego. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Cualquier página | Ver lo que muestra CDMW, listar los controles de una página o un diálogo, pulsar, rellenar, marcar o elegir cualquier control, abrir menús contextuales y desplegables, ejecutar cualquier comando por su id y tomar imágenes de ventanas y vistas 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Editor de mallas | Seleccionar por números, mover, girar y escalar, cambiar topología, pesos, morphs, reajuste, tela, capas y pelo, ajustar la cámara y la vista, finalizar, exportar y construir el mod. | `mesh_*` |
+| Editor de mallas | Seleccionar por números, mover, girar y escalar, encontrar zonas del cuerpo por sus huesos y esculpirlas con los pinceles, leer y editar valores de vértices, cambiar topología, pesos, morphs, reajuste, tela y capas, iniciar las Herramientas de cabello y usar su panel y su vista previa de movimiento, seleccionar, ocultar y aislar islas de malla, abrir un archivo o una sola pieza de un conjunto, cerrar y cambiar documentos, saltar en el historial, activar y desactivar superposiciones de la vista, ajustar la cámara y la vista, finalizar, exportar y construir el mod. | `mesh_*` |
 | Texturas | Trazos, ajustes, capas, selecciones y rellenos en el Editor de texturas, selecciones a partir de las caras seleccionadas en el Editor de mallas y las caras bajo un píxel, lectura y escritura de píxeles por región, mapas generados y Texturas > Reemplazar, Recolorear y Ampliar resolución. | `textures_*` |
 | Crear objeto nuevo | Los campos de cada paso, el modelo y su colocación, efectos y ventajas, los editores avanzados, el plan, Construir, **Enviar a DMM** y los borradores. | `new_item_*` |
 | Colocación y animaciones, Velocidad y prefabs | Sockets, claves y clips, restricciones, ajustes del rig, reproducción y Guardar mod; velocidades, valores de prefab y sus mods. | `placement_*`, `speed_*` |
@@ -3022,8 +3022,9 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 
 - Probado con el juego instalado para la 0.12.0-alpha.6: una aplicación de IA abrió una malla en el Editor de mallas, la editó con valores numéricos, deshizo y rehízo las ediciones, la finalizó y la convirtió en un mod; el Editor de texturas y Crear objeto nuevo se probaron de la misma manera. Las demás herramientas solo están cubiertas por las pruebas de CDMW.
 - Algunos botones de los editores aún no tienen herramienta propia, como cambiar la colisión en el Editor de física HKX o añadir sonidos a un contenedor aleatorio. Una aplicación de IA llega a ellos con las herramientas genéricas, un control cada vez.
-- Los trazos de pincel, como los pinceles de esculpido y los de Herramientas de cabello, necesitan una mano en el puntero y no tienen herramienta. Una aplicación de IA usa en su lugar las herramientas de selección, movimiento y valores numéricos.
+- Los pinceles de Herramientas de cabello necesitan una mano en el puntero y no tienen herramienta; una aplicación de IA usa en su lugar las herramientas de selección, movimiento y valores numéricos. Los pinceles de esculpido del Editor de mallas tienen una herramienta propia, que traza un trazo en la vista.
 - Los paneles propios del Editor de mallas los dibuja su programa auxiliar, así que la lista de controles no los incluye; las herramientas de estado y de comandos del Editor de mallas los cubren.
+- Cargar cuerpo y Cargar armadura de Reajuste y las entradas de colisión de Tela desde los archivos del juego toman el archivo que nombra la aplicación de IA, así que no se abre ningún selector; sin archivo, la herramienta lo rechaza.
 - Una aplicación de IA cada vez: se rechaza una segunda hasta que la primera cierra su conexión.
 - Solo Windows. CDMW debe estar ya abierto; la aplicación de IA nunca lo inicia.
 - El trabajo largo, como una compilación o un aumento de resolución, se convierte en una tarea que la aplicación de IA sigue hasta que termina.
@@ -3243,7 +3244,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=f0b7879e4a8ba6e6079a7ec4fddf3d73a784df34c572caa54939193559daf29e)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=928f1bee0b17a0a9ad435de1082f12393c4c00e91af0a1d4bf3f3d23eae9ee76)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3990,4 +3991,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

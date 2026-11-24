@@ -1287,6 +1287,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `No texture is open in the Texture Editor: open one from the Mesh Editor's Textures panel (textures_list, then textures_open).`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
 - `Open a texture in the rail's Textures tool first.`
+- `The Mesh Editor's Texture Editor panel is not open.`
 - `The Texture Editor did not add the adjustment.`
 - `The Texture Editor has no such history entry.`
 - `The Texture Editor has no tool {tool}.`

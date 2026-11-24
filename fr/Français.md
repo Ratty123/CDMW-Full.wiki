@@ -3010,7 +3010,7 @@ L'application stocke ses paramètres locaux et son cache d'archives à côté du
 | --- | --- | --- |
 | Lecture et recherche | Rechercher dans les archives, les objets, les personnages, les PNJ, le texte des fichiers, la Bibliothèque de modèles et **Brouillons et mods**. Demander ce qu’est un fichier, lire ses octets ou son contenu analysé, ce à quoi il renvoie et ce qui l’utilise. Lire des lignes de tables du jeu et des textes du jeu. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | N’importe quelle page | Voir ce que CDMW affiche, lister les contrôles d’une page ou d’une boîte de dialogue, appuyer sur un contrôle, le remplir, le cocher ou le choisir, ouvrir les menus contextuels et déroulants, exécuter n’importe quelle commande par son identifiant et prendre des images des fenêtres et des vues 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Éditeur de maillage | Sélectionner par numéros, déplacer, pivoter et mettre à l’échelle, modifier la topologie, les poids, les morphs, le réajustement, le tissu, les calques et les cheveux, régler la caméra et la vue, terminer, exporter et construire le mod. | `mesh_*` |
+| Éditeur de maillage | Sélectionner par numéros, déplacer, pivoter et mettre à l’échelle, trouver des zones du corps par leurs os et les sculpter avec les pinceaux, lire et modifier les valeurs des sommets, modifier la topologie, les poids, les morphs, le réajustement, le tissu et les calques, lancer les Outils de coiffure et utiliser leur panneau et leur aperçu du mouvement, sélectionner, masquer et isoler des îlots de maillage, ouvrir un fichier ou une seule pièce d’un ensemble, fermer et changer de document, sauter dans l’historique, activer et désactiver les surcouches de la vue, régler la caméra et la vue, terminer, exporter et construire le mod. | `mesh_*` |
 | Textures | Traits, réglages, calques, sélections et remplissages dans l’Éditeur de textures, sélections à partir des faces sélectionnées dans l’Éditeur de maillage et faces sous un pixel, lecture et écriture de pixels par zone, maps générées, ainsi que Textures > Remplacer, Recolorer et Agrandir. | `textures_*` |
 | Créer un nouvel objet | Les champs de chaque étape, le modèle et son placement, les effets et les atouts, les éditeurs avancés, le plan, Construire, **Envoyer vers DMM** et les brouillons. | `new_item_*` |
 | Placement et animations, Vitesse et prefabs | Points d’attache, clés et clips, contraintes, réglages du rig, lecture et enregistrement du mod ; vitesses, valeurs de prefab et leurs mods. | `placement_*`, `speed_*` |
@@ -3025,8 +3025,9 @@ L'application stocke ses paramètres locaux et son cache d'archives à côté du
 
 - Essayé sur le jeu installé pour la 0.12.0-alpha.6 : une application d’IA a ouvert un maillage dans l’Éditeur de maillage, l’a modifié par valeurs chiffrées, a annulé puis refait les modifications, l’a terminé et en a construit un mod ; l’Éditeur de textures et Créer un nouvel objet ont été essayés de la même façon. Les autres outils ne sont couverts que par les tests de CDMW.
 - Certains boutons d’éditeur n’ont pas encore d’outil dédié, comme l’échange de la collision dans l’Éditeur de physique HKX ou l’ajout de sons à un conteneur aléatoire. Une application d’IA les atteint par les outils génériques, un contrôle à la fois.
-- Les coups de pinceau, comme les pinceaux de sculpture et ceux des Outils de coiffure, demandent une main sur le pointeur et n’ont pas d’outil. Une application d’IA utilise à la place les outils de sélection, de déplacement et de valeurs chiffrées.
+- Les pinceaux des Outils de coiffure demandent une main sur le pointeur et n’ont pas d’outil ; une application d’IA utilise à la place les outils de sélection, de déplacement et de valeurs chiffrées. Les pinceaux de sculpture de l’Éditeur de maillage ont un outil à eux, qui trace un coup de pinceau dans la vue.
 - Les panneaux propres à l’Éditeur de maillage sont dessinés par son programme d’aide, la liste des contrôles ne les contient donc pas ; les outils d’état et de commandes de l’Éditeur de maillage les couvrent.
+- Charger un corps et Charger une armure du réajustement ainsi que les entrées de collision du tissu depuis les archives du jeu prennent le fichier d’archive que nomme l’application d’IA, si bien qu’aucun sélecteur ne s’ouvre ; sans fichier, l’outil refuse.
 - Une seule application d’IA à la fois : une deuxième est refusée jusqu’à ce que la première ferme sa connexion.
 - Windows uniquement. CDMW doit déjà être ouvert ; l’application d’IA ne le lance jamais.
 - Un long travail, comme une construction ou un agrandissement, devient une tâche que l’application d’IA suit jusqu’à la fin.
@@ -3245,7 +3246,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=d3ddb637df65996d06af868c049508ed4c730f39cfab5a61994bae36c98cf3f0)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=d8c500f415dc36eb6c8b3e5f575ae0e0c69a399f92f4127357d387bbf61a3a79)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3992,4 +3993,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.7` · `c884274f2795`
+CDMW `0.12.0-alpha.7` · `3493a3deeb33`

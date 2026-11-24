@@ -3248,10 +3248,10 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 [`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
 
-- `An FBX asks for Blender with a second chooser; give an OBJ, DAE, glTF or GLB file.`
+- `An FBX is read with Blender, and no Blender is chosen yet. Choose blender.exe once (Import Replacement asks for it with an FBX, as does Create New Item's Model step), or give an OBJ, DAE, glTF or GLB file.`
 - `Choose how to handle the imported weights. {skin.summary}`
 - `Export an OBJ or GLB file (FBX needs Blender).`
-- `Give the full path of an existing OBJ, DAE, glTF or GLB file.`
+- `Give the full path of an existing OBJ, DAE, glTF, GLB or FBX file.`
 - `Give the full path of an existing picture.`
 - `Name at least one file to look up.`
 - `New painting is not open; open it first.`
@@ -4010,6 +4010,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `Some paths are not in the Files DMM adds list. Use app_dmm_added_files find first.`
 - `{path} is not in the Files DMM adds list. Use action 'find' first.`
 
+[`cdmw/mcp/editor_control.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/editor_control.py)
+
+- `The Mesh Editor did not answer in time. It may still have done it: check mesh_state's history and view_capture before trying again.`
+- `The Mesh Editor did not take the message.`
+
 [`cdmw/mcp/errors.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/errors.py)
 
 - `Unknown tool error code {code}`
@@ -4255,6 +4260,7 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `Name an action (show_all, isolate), a part or a file.`
 - `Name the file: path, or several with paths.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `The Mesh Editor wrote its picture outside its session folder.`
 - `The Mesh Editor's view can only be copied from the screen while CDMW is the window in front: click CDMW's window, then ask again.`
 - `The Mesh Editor's view is not on screen: show the Mesh Editor (app_open_tool mesh_editor) with CDMW's window visible.`
 - `The Scene panel has no file {a['file']}.`

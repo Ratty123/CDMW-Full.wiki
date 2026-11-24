@@ -471,6 +471,10 @@ Dane przekraczają limit rozmiaru, liczby, indeksu lub zasobów. Zmniejsz zaznac
 
 - `Cannot atlas/bake {target_name}: atlas size {atlas_width}x{atlas_height} exceeds 4096.`
 
+[`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
+
+- `The set's material preview metadata exceeds the 16 MiB session limit`
+
 [`cdmw/services/mesh_preview_material_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_preview_material_source.py)
 
 - `Preview Core manifest exceeds the 16 MiB limit`

@@ -91,10 +91,18 @@
 - `Mesh Editor is recovering renderer synchronization. Editing is temporarily unavailable.`
 - `Mesh Editor is synchronizing with the renderer. Editing is temporarily unavailable.`
 
+[`cdmw/mcp/mesh_hair_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_hair_tools.py)
+
+- `Action {action} needs {', '.join(missing)}.`
+
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Mesh Editor unavailable: {reason}`
 - `The archives have no file {missing[0]}.`
+
+[`cdmw/mcp/mesh_viewport_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_viewport_tools.py)
+
+- `Action {action} needs {', '.join(missing)}.`
 
 [`cdmw/mcp/skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py)
 
@@ -741,6 +749,10 @@
 
 - `Missing hair material part`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs)
+
+- `This hairstyle has no lock {missing}; the hair state lists its locks.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs)
 
 - `Missing hair material`
@@ -1064,7 +1076,6 @@
 
 [`cdmw/ui/mesh_editor/tab_rust_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_process.py)
 
-- `DDS selection cancelled.`
 - `Mesh Editor Finish was cancelled before commit; authoritative geometry is unchanged.`
 - `Mesh Editor cancelled; CDMW mesh unchanged.`
 
@@ -1571,6 +1582,11 @@
 - `Topology {label} {parsed} is negative.`
 - `Vertex blend factor {parsed_factor} must lie strictly between 0 and 1.`
 
+[`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
+
+- `Part {index} has no UV set beyond UV0: a game file's UV1 is not decoded here, and an imported model carries extra sets only when its file has them.`
+- `The Mesh Editor shows LOD {shown}; a {fmt.upper() or 'mesh'} file's other LODs are not decoded here. Only a PAMLOD's stored levels can be read.`
+
 [`cdmw/modding/mesh_exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_exporter.py)
 
 - `invalid native FBX array payload size`
@@ -1819,6 +1835,10 @@
 
 - `This choice has incomplete or ambiguous dependencies.`
 - `This hairstyle has incomplete or ambiguous dependencies.`
+
+[`cdmw/ui/mesh_editor/hair_reference_resolution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_reference_resolution.py)
+
+- `{self._path} has incomplete or ambiguous dependencies.`
 
 [`cdmw/ui/mesh_editor/item_set_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/item_set_preparation.py)
 
@@ -2333,13 +2353,23 @@
 
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
+- `That is too much for one Mesh Editor command ({size // 1024} KiB; at most {MAX_COMMAND_BYTES // 1024} KiB, about 30,000 vertex numbers). Select whole parts, a smaller region, or in several steps with operation 'add'.`
 - `colours.{name} must be #RRGGBB.`
 - `{what}: '{key}' is not a part number.`
+
+[`cdmw/mcp/mesh_hair_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_hair_tools.py)
+
+- `dds_path must be the full path of an existing .dds, .png, .jpg, .jpeg, .webp or .bmp file; an image is re-encoded to the template's DDS layout.`
+
+[`cdmw/mcp/mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py)
+
+- `box min must not be above box max on any axis.`
 
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Select a mesh in Browse Archives first, or give its path.`
 - `The Mesh Editor did not take the selection.`
+- `The selection is on the shown LOD; leave out 'lod'.`
 - `This Mesh Editor cannot light a part up.`
 
 [`cdmw/mcp/model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py)
@@ -2856,10 +2886,12 @@
 - `The CDMW Morph & Refit state changed while Edit Mesh was open; Finish was rejected.`
 - `The CDMW geometry layers changed while Edit Mesh was open; Finish was rejected.`
 - `The CDMW mesh changed while Edit Mesh was open; Finish was rejected.`
+- `The Mesh Editor cannot open with this slider profile library ({source}): it allows {PROFILE_MAX_ENTRIES} files, each up to {PROFILE_MAX_FILE_BYTES // (1024 * 1024)} MiB and {PROFILE_MAX_TOTAL_BYTES // (1024 * 1024 * 1024)} GiB in total. Move some profiles out of that folder.`
 - `The selected editable package does not contain a GLB, FBX, or OBJ mesh.`
 - `The selected skeleton bone is not present in the PAC bone palette.`
 - `Unexpected Mesh session entry: {name}`
 - `Unexpected live texture edit entry: {item.name}`
+- `Unexpected view capture entry: {item.name}`
 - `Vertex inspection requires arguments.`
 - `canonical material compiler returned an invalid generated-channel list`
 - `canonical material compiler returned an invalid submesh list`
@@ -3176,6 +3208,12 @@
 [`cdmw/ui/mesh_editor/hair_icon_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_icon_preparation.py)
 
 - `Hair icons must be resolved one page at a time.`
+
+[`cdmw/ui/mesh_editor/hair_reference_resolution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_reference_resolution.py)
+
+- `{path} is not in {profile.name}'s body family, so it cannot be a hair reference.`
+- `{path} is not one resolved model, so it cannot be a hair reference.`
+- `{self._path} is not one resolved model, so it cannot be a hair reference.`
 
 [`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
 
@@ -3741,6 +3779,13 @@
 
 - `Select hair sections, then click their shared scalp root`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_host_controls.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_host_controls.rs)
+
+- `not a PNG`
+- `{key} must be a number from {low} to {high}`
+- `{key} must be true or false`
+- `{key} must list whole numbers`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle.rs)
 
 - `Blocked by Morph & Refit`
@@ -3761,6 +3806,11 @@
 
 - `Drag the weapon gizmo to test cloth contact. Weapon collisions must be enabled; preview placement is not exported.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_overlays_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_overlays_host.rs)
+
+- `Frame bone needs a labelled bone (select one on the Rig page).`
+- `inspection needs hide_selection, light, light_strength or veil_screen.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
 - `Emission animation requires four numbers`
@@ -3772,6 +3822,16 @@
 - `binary descriptor is not a regular file`
 - `capture yaw and pitch must both be finite and pitch must be within -89..89 degrees`
 - `vertex update contains a non-finite position`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs)
+
+- `Point {index}: the brush cannot be placed there ({error}).`
+- `each point must be [x, y, z]`
+- `each point must be [x, y, z] with finite numbers`
+- `falloff must be smooth, linear or constant`
+- `points must list 1 to {SCULPT_MAX_POINTS} positions`
+- `symmetry must be off, x, y or z`
+- `tool must be grab, smooth, inflate or pinch`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
@@ -3794,6 +3854,7 @@
 - `binary mesh path must be one owned document filename`
 - `binary mesh reference type, count, or size is invalid`
 - `cdmw_command arguments must be an object`
+- `editor_control arguments must be an object`
 - `effect texture directory must not be a link`
 - `file must stay inside the session folder`
 - `file reference type or count is invalid`
@@ -4311,7 +4372,9 @@
 - `Mesh material synthesis contains too many entries`
 - `Mesh material synthesis exceeds the 768 MiB aggregate limit`
 - `Mesh material synthesis exceeds the directory-depth limit`
+- `Mesh morph profiles contain too many entries`
 - `Mesh morph profiles exceed the directory-depth limit`
+- `Mesh morph profiles exceed the size the Mesh Editor accepts`
 - `Mesh payload exceeds the 512 MiB session limit`
 - `Mesh session contains too many owned entries`
 - `Mesh session exceeds the 768 MiB aggregate limit`
@@ -4325,6 +4388,8 @@
 - `Resolved Archive Browser material context exceeds the safe snapshot limit.`
 - `Resolved Archive Browser material context has too many material sources.`
 - `Skin-weight edit would exceed the exact PAC contract: cloth vertices support only four skeletal influences. Remove an existing influence before adding another.`
+- `View capture is too large: {item.name}`
+- `View captures contain too many entries`
 - `canonical material compiler exceeded the generated-channel limit`
 - `guarded material image is outside the 64 MiB limit`
 - `material luminance image dimensions are outside the limit`
@@ -4873,6 +4938,10 @@
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_cloth.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_cloth.rs)
 
 - `No supported weapon collision geometry.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs)
+
+- `select_locks needs lock_ids (an empty list clears the selection).`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
 
@@ -5658,6 +5727,10 @@
 
 - `requires retained loader materials and a DX12 GPU; writes temporary evidence`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_host_controls.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_host_controls.rs)
+
+- `The 3D view has no renderer (its GPU is not available).`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
 - `material shader family is missing or invalid`
@@ -5736,6 +5809,10 @@
 [`cdmw/domain/mesh/physics_profile.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/physics_profile.py)
 
 - `Invalid physics profile settings.`
+
+[`cdmw/mcp/mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py)
+
+- `Load the game archives first: open Browse Archives with the game folder set in Settings > Paths.`
 
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
@@ -5874,6 +5951,10 @@
 
 - `extended path leaked into protocol`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs)
+
+- `settings needs width or density.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle/native.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle/native.rs)
 
 - `Invalid decoded jiggle settings or frame time.`
@@ -5936,6 +6017,11 @@
 - `Export PAC As writes a .pac file.`
 - `Export rig GLB writes into 'folder', an existing folder outside the game.`
 - `Free Edit writes an editable package: give 'destination', an existing folder outside the game.`
+
+[`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
+
+- `The export did not write {path}.`
+- `The export did not write {path}. {status}`
 
 [`cdmw/modding/mesh_exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_exporter.py)
 
@@ -6385,6 +6471,21 @@
 
 - `"{source.label}" lists {item.path} twice.`
 
+[`cdmw/mcp/mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py)
+
+- `Give piece and visible together, or neither to read the pieces.`
+- `Give the full path of an existing .pac, .pam, .pamlod, .obj, .glb or .fbx file.`
+- `Open the Mesh Editor first (mesh_open, or its rail page).`
+- `Piece 0 ({names[0]}) is the one being edited; switch to 1 to {len(contexts) - 1}.`
+- `The Mesh Editor did not open the file.`
+- `The Mesh Editor has {len(documents)} open documents.`
+- `The Mesh Editor is working on the last request; try again in a moment.`
+- `The shown document has an unfinished edit and no other document can be opened; finish or close one first.`
+- `The shown document is not one piece of a set; Switch editable piece is offered for a set opened with its reference pieces.`
+- `{label} has an unfinished edit: finish it (mesh_finish), or close with discard_edit true to drop its steps.`
+- `{label} was not closed; mesh_state says why.`
+- `{label}'s edit could not be closed now (it may be finishing); try again in a moment.`
+
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
 - `A part can be in show_parts or hide_parts, not both.`
@@ -6399,6 +6500,7 @@
 - `The Mesh Editor did not take the camera.`
 - `The Mesh Editor did not take the command.`
 - `The Mesh Editor is working on the last request; try again in a moment.`
+- `The Mesh Editor stopped: {stopped} Retry on its page (app_ui_act) reopens it; check the result there before trying again.`
 - `The mesh has parts 0 to {len(parts) - 1}.`
 - `The {family} commands are: {', '.join(PANEL_COMMANDS[family])}.`
 - `There is no package at {path}.`
@@ -6408,6 +6510,24 @@
 - `This Mesh Editor helper does not take its panels' commands from CDMW; it is older than this app (host_panel_commands_v1).`
 - `{what}: the mesh has parts 0 to {len(parts) - 1}.`
 
+[`cdmw/mcp/mesh_hair_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_hair_tools.py)
+
+- `Action {action} takes {', '.join(ACTION_ARGUMENTS[action]) or 'nothing more'}; not {extra[0]}.`
+- `CDMW did not find the head and body in time.`
+- `Give 'donor', the hairstyle's archive path (.pac), to edit.`
+- `Give 'donor', the hairstyle's archive path (.pac), to take its material and textures.`
+- `Hair Tools did not start in time, so its setup was closed. It said: {text}`
+- `Open a hairstyle with Hair Tools first (mesh_hair_setup).`
+- `Open the Mesh Editor first (mesh_open, or its rail page).`
+- `The characters are {', '.join(names.values())}.`
+- `The shown document has an unfinished edit and no other can be opened; finish or close it first.`
+- `This Mesh Editor helper does not take its hair control from CDMW; it is older than this app (host_editor_controls_v1).`
+- `This Mesh Editor helper does not take its panels' commands from CDMW; it is older than this app (host_panel_commands_v1).`
+
+[`cdmw/mcp/mesh_panel_schemas.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_panel_schemas.py)
+
+- `{where} {name} takes {allowed}, not {extra[0]}.`
+
 [`cdmw/mcp/mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py)
 
 - `Give the draft's name.`
@@ -6415,6 +6535,16 @@
 - `That button is not shown: finish the edit first (mesh_finish), and Return to Create New Item only shows for a Create New Item model.`
 - `There is no project {project}; make it in Drafts & Mods first.`
 - `This mesh has no draft to name: open it from Browse Archives first.`
+
+[`cdmw/mcp/mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py)
+
+- `Give a sphere, a box or bones (any of them narrow each other).`
+- `No vertex is in that region; mesh_landmarks gives the bones and bounds.`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `The mesh has parts 0 to {len(parts) - 1}.`
+- `The region holds {total} vertices; narrow it below {_MAX_REGION_VERTICES}.`
+- `The skeleton has no bone {unknown[0]}; mesh_landmarks lists them.`
+- `These parts' bone slots are not resolved to bones (PAC files with an attached skeleton only).`
 
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
@@ -6428,6 +6558,9 @@
 - `Load the archives in Browse Archives first.`
 - `Offered for a model that is part of a worn set opened from Item Finder.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `Part {index} has extra UV sets {listed}.`
+- `Part {index} has no morph targets.`
+- `Part {index} has the morphs {sorted(part.morph_targets)}; give 'morph'.`
 - `The Mesh Editor did not open this set; app_state shows why.`
 - `The Mesh Editor did not take the command.`
 - `The Mesh Editor did not take the export.`
@@ -6436,10 +6569,17 @@
 - `The Mesh Editor is not asking whether to continue a draft.`
 - `The Mesh Editor is still preparing this mesh; mesh_state says when it is ready.`
 - `The Mesh Editor is working on the last request; try again in a moment.`
+- `The Mesh Editor stopped: {stopped} Retry on its page (app_ui_act) reopens it.`
 - `The Scene panel has no ticked parts of a set to open.`
 - `The mesh has parts 0 to {len(parts) - 1}.`
 - `The set names a file twice.`
 - `This Mesh Editor helper does not take commands from CDMW; it is older than this app.`
+- `This file has LODs 0 to {max(0, len(levels) - 1)}.`
+
+[`cdmw/mcp/mesh_viewport_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_viewport_tools.py)
+
+- `Action {action} needs one of {', '.join(wanted)}.`
+- `Action {action} takes {', '.join(wanted) or 'nothing more'}; not {extra[0]}.`
 
 [`cdmw/mcp/model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py)
 
@@ -7374,8 +7514,10 @@
 
 [`cdmw/ui/mesh_editor/hair_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_flow.py)
 
+- `Choose an existing image or DDS file smaller than 128 MiB.`
 - `Open a registered hairstyle before changing references.`
 - `Open a registered hairstyle before entering Hair.`
+- `The head and body found for this change are no longer waiting; ask for them again.`
 
 [`cdmw/ui/mesh_editor/hair_reference_picker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_reference_picker.py)
 
@@ -7384,6 +7526,11 @@
 - `The archive catalogue changed. Open Hair again after loading completes.`
 - `The registered hairstyle needs one unambiguous mounted prefab.`
 - `Unknown Hair reference role`
+
+[`cdmw/ui/mesh_editor/hair_reference_resolution.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_reference_resolution.py)
+
+- `A hair reference is a head or a body.`
+- `Load the archive catalogue first.`
 
 [`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
 
@@ -7953,6 +8100,12 @@
 
 - `Weapon reference contacts do not match the preview snapshot.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_document_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_document_host.rs)
+
+- `The History has {entries} entries; cursor is 0 to {entries}.`
+- `The History list is not ready: wait for the current edit, and use the Edit comparison view.`
+- `The document has no action {action}; its actions are {}.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair.rs)
 
 - `Hair preparation stopped before completing`
@@ -7964,6 +8117,20 @@
 
 - `Presets create new hair. Use Create hairstyle to start from a preset.`
 - `The head has no upper scalp surface. Change the head reference.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs)
+
+- `Converted to ordinary mesh. Undo restores Hair editing.`
+- `Hair Tools did not take it.`
+- `Hair has no action {action}.`
+- `Hair has no action {action}; its actions are {}.`
+- `Open a hairstyle with Hair Tools first.`
+- `Prepare existing hair sections is offered for a hairstyle with original sections.`
+- `Rebind to changed head is offered after the head reference changed.`
+- `Starter shapes create new hair in Create hairstyle.`
+- `lock_uv needs uv_rect: [u, v, width, height] from 0 to 1, or null for the donor strip.`
+- `name needs style_name, 1 to 64 characters.`
+- `uv_rect takes four numbers from 0 to 1`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_input.rs)
 
@@ -7981,6 +8148,22 @@
 
 - `Your latest changes could not be saved to the draft.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_host_controls.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_host_controls.rs)
+
+- `Could not make the capture folder: {error}`
+- `The 3D view could not be drawn to a picture: {error}`
+- `The 3D view has no size to draw.`
+- `{} is outside the session`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_islands_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_islands_host.rs)
+
+- `Island colors are offered once the mesh's islands are known.`
+- `Island {island} of part {part} has no faces.`
+- `Mesh islands are edited in the Edit comparison view only.`
+- `The Mesh Editor is working on the last request; try again in a moment.`
+- `The islands have no action {action}.`
+- `The islands have no action {action}; their actions are {}.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle.rs)
 
 - `Ambiguous jiggle vertex ownership.`
@@ -7993,6 +8176,12 @@
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle/native.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_jiggle/native.rs)
 
 - `Jiggle snapshot does not match a bounded visible mesh.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_overlays_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_overlays_host.rs)
+
+- `The overlays have no action {action}; their actions are {}.`
+- `This bone has no resolved influence on visible Parts.`
+- `Weight colours need a bone with resolved influence (Rig page).`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
@@ -8013,6 +8202,17 @@
 
 - `Cloth paint display failed: {error}`
 - `Weight display failed: {error}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs)
+
+- `A drag is in progress in the 3D view; try again when it ends.`
+- `At this camera distance the radius is {brush_pixels:.1} pixels; move the camera (mesh_camera distance) so it is 2 to 4096 pixels.`
+- `Grab moves the surface from the first point to the last: give at least two points`
+- `No mesh is open.`
+- `Point {index}: in this view the brush reaches the surface around [{:.3}, {:.3}, {:.3}], {distance:.3} from the point; the camera looks at another side of the model. Turn mesh_camera to face the point (mesh_landmarks says which yaw shows the front).`
+- `Point {index}: the brush reaches no surface there in this view; give a point on the model and aim mesh_camera at it.`
+- `The 3D view is not ready.`
+- `points × dabs is {}; one stroke takes at most {SCULPT_MAX_APPLICATIONS}`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
@@ -8038,6 +8238,7 @@
 - `cdmw_command names no command CDMW may send`
 - `colours as an object`
 - `document has no source LOD {lod_index}`
+- `editor_control names no control CDMW may use`
 - `effect sprite path escaped the package texture directory`
 - `effect sprite reference does not match its DDS contract`
 - `effect texture directory does not conserve declared resources`
