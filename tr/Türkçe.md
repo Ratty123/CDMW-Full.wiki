@@ -2922,7 +2922,7 @@ Ayarların sol listesinde şu sayfalar vardır: **Kurulum**, **Genel**, **Yollar
 - **Ayarlar / Genel** arşivleri otomatik yükleme, önbellek tercihi, son sekmeyi geri yükleme, temizleme onayları, tanılama bağlamı, ayrıntılı Arşiv Tarayıcısı günlükleri ve doğrudan profil içe veya dışa aktarmayı birleştirir. Arşiv filtreleri uygulama açıldığında kısıtlamasız başlar.
 - **Ayarlar / Yollar** iş akışı köklerini, arşiv konumlarını, oyun veya paket köklerini, çıkarma köklerini ve DMM'de bağlı modlar (deneysel) seçeneğini içerir.
 - **Ayarlar / Performans** iş yükü ön ayarlarını, arşiv listesi toplu işlemlerini/yerel yardımcı kullanımını, isteğe bağlı DDS ile ilgili dosya indekslemeyi, önizleme önbelleklerini ve Önizleme paketini önbelleğe almayı kontrol eder.
-- **Ayarlar / Görünüm** paylaşılan temayı, bölme boyutlarının hatırlanmasını, 14 yerleşik uygulama dilinin tümünü ve içe aktarılan özel dil dosyalarını, yazı tiplerini, yoğunluğu, günlük ve önizleme renklerini ve 3B grafik varsayılanlarını yönetir. Arayüz, liste ve günlük yazı boyutları 6 ile 16 punto arasındadır. **Önizleme Ayarları...** mevcut tam önizleme ayarları penceresini açar ve aynı canlı denetimleri ve kayıtlı değerleri yeniden kullanır.
+- **Ayarlar / Görünüm** ortak temayı, bölme boyutu hafızasını, 13 yerleşik uygulama dilinin tümünü ve içe aktarılan özel dil dosyalarını, yazı tiplerini, yoğunluğu, günlük renklerini, önizleme renklerini ve 3D grafik varsayılanlarını denetler. Arayüz, liste ve günlük yazı tipleri 6 ile 16 pt arasını kabul eder. **Önizleme Ayarları...** mevcut tam önizleme ayarları penceresini açar ve aynı canlı denetimleri ve kayıtlı değerleri yeniden kullanır.
 - **Ayarlar / Kısayollar** Mesh Düzenleyici ve Doku Düzenleyici dahil her araçtaki tüm komutların tuşlarını; komut, tuşları, nerede çalıştığı ve neyle çakıştığı sütunlarının bulunduğu bir tabloda listeler. Alana göre gruplayın, herhangi bir sütuna göre sıralayın, arayın veya yalnızca çakışmaları ya da değişen tuşları gösterin. Yerinde değiştirmek için bir tuşa çift tıklayıp yenisine basın; Değiştir... ikinci bir tuş da atar. Varsayılana sıfırla bir komutu, Tüm varsayılanları geri yükle ise tüm komutları geri yükler. Mesh Düzenleyici veya Doku Düzenleyici kısayol pencerelerinde ayarlanan tuşlar burada da görünür.
 - **Ayarlar / Yapay zekâ bağlantıları** Claude Code, Claude Desktop ve Codex CLI gibi bu bilgisayardaki yapay zekâ uygulamalarının, CDMW açıkken CDMW'nin araçlarını kullanmasına izin verir. Deneyseldir ve varsayılan olarak kapalıdır. [Yapay Zekâ Bağlantıları (MCP)](#ai_connections) neyin çalıştığını, bir yapay zekâ uygulamasının nasıl bağlanacağını ve sormadan ne yapabileceğini açıklar.
 
@@ -3240,7 +3240,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=a00aef80e3ebb2c6ea3600acc706752c51c5e8878d6bd85565fdcffa57a782c5)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=770bd7cdf191fec0242fbe860ce9b053788fb417ca59d3d88c221e5f59493949)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3965,11 +3965,11 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - Kaynak, paketlenmiş uygulama, önizleme ve oyun kontrollerini ayrı bildirin.
 
-1. Yardım veya GitHub Wiki her düzenlendiğinde ikisini de 14 dilin tamamında uyumlu tutun.
+1. Yardım ile GitHub Wiki'yi, ikisinden biri düzenlendiğinde 13 dilin tamamında uyumlu tutun.
 
-- Dışa aktarmadan önce en son yayımlanan Wiki ile ortak belge kaynağını karşılaştırın ve yalnızca GitHub’da yapılan düzeltmeleri Yardım’a ve çevirilerine aktarın.
-- Tüm kılavuzları ve tanılama başvurularını yeniden oluşturup denetleyin; izin verilen bir güncellemeden sonra yayımlanan Wiki’yi doğrulayın.
-- Mevcut çalıştırılabilir dosyalar, yeniden derlenene kadar derlendikleri sırada içerdikleri Yardım’ı korur.
+- Dışa aktarmadan önce yayımlanmış en son Wiki'yi ortak belge kaynağıyla karşılaştırın ve yalnızca GitHub'da yapılmış düzeltmeleri Yardım'a ve çevirilerine geri taşıyın.
+- Her kılavuzu ve tanı başvurusunu yeniden oluşturup denetleyin, ardından yetkili bir güncellemeden sonra yayımlanmış Wiki'yi doğrulayın.
+- Mevcut çalıştırılabilir dosyalar, yeniden derlenene kadar derlendikleri Yardım'ı korur.
 
 1. Ayrıntılı biçim bulgularını genel araştırma başvurusunda, kesin sözleşmeleri ilgili özelliğin belgelerinde tutun.
 
@@ -3987,4 +3987,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

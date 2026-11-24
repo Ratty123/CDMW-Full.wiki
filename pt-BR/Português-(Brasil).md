@@ -2926,7 +2926,7 @@ As **Configurações** têm estas páginas na lista à esquerda: **Configuraçã
 - **Configurações / Geral** reúne o carregamento automático de arquivos, a preferência de cache, a restauração da última aba, as confirmações de limpeza, o contexto de diagnóstico, os registros detalhados do Navegador de arquivos e a importação ou exportação direta de perfis. Os filtros de arquivo começam sem restrições após a inicialização.
 - **Configurações / Caminhos** reúne as pastas raiz dos fluxos de trabalho, os locais dos arquivos, as pastas raiz do jogo ou dos pacotes, as pastas de extração e a opção Mods montados no DMM (experimental).
 - **Configurações / Desempenho** controla predefinições de carga de trabalho, lote de lista de arquivos/uso de auxiliar nativo, indexação opcional de arquivos relacionados ao DDS, caches de visualização e cache de pacote de visualização.
-- **Configurações / Aparência** controla o tema compartilhado, a memória do tamanho dos painéis, todos os 14 idiomas integrados do aplicativo e os arquivos de idioma personalizados importados, as fontes, a densidade, as cores do registro e da visualização e os padrões de gráficos 3D. As fontes da interface, das listas e do log aceitam tamanhos de 6 a 16 pt. **Configurações de visualização...** abre a janela completa existente de configurações de visualização e reutiliza os mesmos controles ativos e valores salvos.
+- **Configurações / Aparência** controla o tema compartilhado, a memória do tamanho dos painéis, os 13 idiomas integrados do aplicativo mais os arquivos de idioma personalizados importados, as fontes, a densidade, as cores do registro, as cores da pré-visualização e os padrões de gráficos 3D. As fontes da interface, das listas e do registro aceitam de 6 a 16 pt. **Configurações de visualização...** abre a janela completa existente de configurações de visualização e reutiliza os mesmos controles ativos e valores salvos.
 - **Configurações / Atalhos** lista as teclas de todos os comandos de todas as ferramentas, incluindo o Editor de malha e o Editor de texturas, em uma tabela com o comando, suas teclas, onde funciona e com o que conflita. Agrupe por área, ordene por qualquer coluna, pesquise ou mostre só os conflitos ou as teclas alteradas. Clique duas vezes em uma tecla e pressione a nova para alterá-la ali mesmo; Alterar... também define uma segunda tecla. **Redefinir** para o padrão restaura um comando e Restaurar todos os padrões restaura todos. Os atalhos definidos nas janelas do Editor de malha ou do Editor de texturas também aparecem aqui.
 - **Configurações / Conexões de IA** permite que aplicativos de IA neste computador, como Claude Code, Claude Desktop e Codex CLI, usem as ferramentas do CDMW enquanto o CDMW está aberto. É experimental e fica desligado por padrão. [Conexões de IA (MCP)](#ai_connections) explica o que funciona, como conectar um aplicativo de IA e o que ele pode fazer sem perguntar.
 
@@ -3244,7 +3244,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=dea09c9cd728f7ac24faba7e01627703c3422ec350608381d74f18e3dbdb2d0f)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=f18da4e4de096031f59fd68e7d9efa44c9bde5f1da083c0c139f3787724e0e15)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -3969,11 +3969,11 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 - Diferencie verificações de código-fonte, pacote, visualização e jogo.
 
-1. Mantenha a Ajuda e a Wiki do GitHub alinhadas nos 14 idiomas sempre que uma delas for editada.
+1. Mantenha a Ajuda e a Wiki do GitHub alinhadas nos 13 idiomas sempre que uma das duas for editada.
 
-- Antes de exportar, compare a última Wiki publicada com a fonte compartilhada da documentação e incorpore à Ajuda e às traduções as correções feitas somente no GitHub.
-- Gere novamente e confira todos os guias e referências de diagnóstico; depois de uma atualização autorizada, verifique a Wiki publicada.
-- Os executáveis existentes mantêm a Ajuda incluída na compilação até serem compilados novamente.
+- Antes de exportar, compare a última Wiki publicada com a fonte de documentação compartilhada e traga para a Ajuda e suas traduções qualquer correção feita apenas no GitHub.
+- Gere novamente e verifique cada guia e referência de diagnóstico, e depois confira a Wiki publicada após uma atualização autorizada.
+- Os executáveis existentes mantêm a Ajuda com a qual foram compilados até serem recompilados.
 
 1. Mantenha descobertas detalhadas sobre formatos na referência pública de pesquisa e os contratos exatos na documentação da funcionalidade responsável.
 
@@ -3991,4 +3991,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

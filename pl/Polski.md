@@ -2890,7 +2890,7 @@ Badanie zasobów analizuje tekstury z bieżącego widoku Przeglądarki archiwów
 - **Ustawienia / Ogólne** łączy automatyczne ładowanie archiwów, preferencje pamięci podręcznej, przywracanie ostatniej karty, potwierdzenia czyszczenia, kontekst diagnostyczny, szczegółowe dzienniki narzędzia Przeglądarka archiwów oraz bezpośredni import i eksport profili. Po uruchomieniu filtry archiwum są neutralne.
 - **Ustawienia / Ścieżki** zawiera foldery główne przepływów pracy, lokalizacje archiwów, foldery główne gry lub pakietów, foldery wyodrębniania oraz opcję Mody zamontowane w DMM (eksperymentalne).
 - **Ustawienia / Wydajność** kontroluje wstępne ustawienia obciążenia, grupowanie list archiwów/natywne użycie pomocy, opcjonalne indeksowanie plików powiązanych DDS, buforowanie podglądu i buforowanie pakietów podglądu.
-- **Ustawienia / Wygląd** steruje wspólnym motywem, zapamiętywaniem rozmiarów paneli, wszystkimi 14 wbudowanymi językami aplikacji i importowanymi plikami językowymi, czcionkami, gęstością, kolorami dziennika i podglądu oraz domyślnymi ustawieniami grafiki 3D. Rozmiar czcionki interfejsu, list i dziennika można ustawić od 6 do 16 pkt. **Ustawienia podglądu...** otwiera istniejące pełne okno ustawień podglądu i używa tych samych aktywnych elementów sterujących oraz zapisanych wartości.
+- **Ustawienia / Wygląd** kontroluje wspólny motyw, zapamiętywanie rozmiarów paneli, wszystkie 13 wbudowanych języków aplikacji oraz zaimportowane własne pliki językowe, czcionki, gęstość, kolory logu, kolory podglądu i domyślne ustawienia grafiki 3D. Czcionki interfejsu, list i logu przyjmują od 6 do 16 pt. **Ustawienia podglądu...** otwiera istniejące pełne okno ustawień podglądu i używa tych samych aktywnych elementów sterujących oraz zapisanych wartości.
 - **Ustawienia / Skróty** pokazuje klawisze wszystkich poleceń we wszystkich narzędziach, także w Edytorze siatki i Edytorze tekstur, w tabeli z poleceniem, jego klawiszami, miejscem działania i tym, z czym koliduje. Grupuj według obszaru, sortuj według dowolnej kolumny, wyszukuj albo pokazuj tylko konflikty lub zmienione klawisze. Kliknij dwukrotnie klawisz i naciśnij nowy, aby od razu go zmienić; Zmień... ustawia też drugi klawisz. Przywróć domyślne przywraca jedno polecenie, a Przywróć wszystkie domyślne przywraca wszystkie. Tutaj pojawiają się także klawisze ustawione w oknach skrótów Edytora siatki lub Edytora tekstur.
 - **Ustawienia / Połączenia AI** pozwala aplikacjom AI na tym komputerze, takim jak Claude Code, Claude Desktop i Codex CLI, korzystać z narzędzi CDMW, gdy CDMW jest otwarty. Funkcja jest eksperymentalna i domyślnie wyłączona. [Połączenia AI (MCP)](#ai_connections) wyjaśnia, co działa, jak połączyć aplikację AI i co może ona robić bez pytania.
 
@@ -3207,7 +3207,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=ab14c2b2cc5b937d6b3485c9581fd775c89176a5e5698952be12bdfcd862a4d9)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=43b350beee1cf71ed487e64f03b81a23c3f47de054365d11b9233d4e9626f547)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3932,11 +3932,11 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - Osobno raportuj kontrole źródeł, pakietu, podglądu i gry.
 
-1. Utrzymuj zgodność Pomocy i Wiki na GitHubie we wszystkich 14 językach po każdej zmianie którejkolwiek z nich.
+1. Przy każdej edycji Pomocy lub Wiki na GitHubie utrzymuj obie wersje spójne we wszystkich 13 językach.
 
-- Przed eksportem porównaj najnowszą opublikowaną Wiki ze wspólnym źródłem dokumentacji i przenieś poprawki dostępne tylko na GitHubie do Pomocy oraz jej tłumaczeń.
-- Wygeneruj ponownie i sprawdź wszystkie poradniki oraz materiały diagnostyczne, a po autoryzowanej aktualizacji zweryfikuj opublikowaną Wiki.
-- Istniejące pliki wykonywalne zachowują Pomoc dołączoną podczas kompilacji aż do ponownego skompilowania.
+- Przed eksportem porównaj najnowszą opublikowaną Wiki ze wspólnym źródłem dokumentacji i wprowadź poprawki dokonane tylko na GitHubie z powrotem do Pomocy i jej tłumaczeń.
+- Wygeneruj ponownie i sprawdź każdy przewodnik oraz opis diagnostyczny, a po autoryzowanej aktualizacji zweryfikuj opublikowaną Wiki.
+- Istniejące pliki wykonywalne zachowują Pomoc, z którą zostały zbudowane, do czasu ponownej kompilacji.
 
 1. Szczegółowe ustalenia dotyczące formatów przechowuj w publicznym dokumencie badawczym, a dokładne kontrakty w dokumentacji odpowiedzialnej funkcji.
 
@@ -3954,4 +3954,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

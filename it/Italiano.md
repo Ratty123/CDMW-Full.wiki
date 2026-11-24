@@ -2924,7 +2924,7 @@ Ricerca risorse studia le texture nella vista attuale di Esplora archivi: come s
 - **Impostazioni / Generali** riunisce il caricamento automatico degli archivi, la preferenza della cache, il ripristino dell’ultima scheda, le conferme di pulizia, il contesto diagnostico, la registrazione dettagliata di Esplora archivi e l’importazione o esportazione diretta dei profili. I filtri dell’archivio partono senza restrizioni dopo l’avvio.
 - **Impostazioni / Percorsi** contiene le cartelle radice dei flussi di lavoro, le posizioni degli archivi, le cartelle radice del gioco o dei pacchetti, le cartelle di estrazione e l'opzione Mod montate in DMM (sperimentale).
 - **Impostazioni / Prestazioni** controlla le preimpostazioni del carico di lavoro, l'utilizzo del batch di elenchi di archivi/dell'helper nativo, l'indicizzazione opzionale dei file correlati DDS, le cache di anteprima e la memorizzazione nella cache dei pacchetti di anteprima.
-- **Impostazioni / Aspetto** controlla il tema condiviso, la memoria delle dimensioni dei pannelli, tutte le 14 lingue integrate dell’app e i file di lingua personalizzati importati, i caratteri, la densità, i colori del registro e dell’anteprima e le impostazioni grafiche 3D predefinite. I font dell’interfaccia, degli elenchi e del log accettano dimensioni da 6 a 16 pt. **Impostazioni di anteprima...** apre la finestra completa esistente delle impostazioni di anteprima e riutilizza gli stessi controlli attivi e valori memorizzati.
+- **Impostazioni / Aspetto** controlla il tema condiviso, la memoria delle dimensioni dei pannelli, tutte le 13 lingue integrate dell'app più i file di lingua personalizzati importati, i caratteri, la densità, i colori del log, i colori dell'anteprima e le impostazioni grafiche 3D predefinite. I caratteri di interfaccia, elenchi e log accettano da 6 a 16 pt. **Impostazioni di anteprima...** apre la finestra completa esistente delle impostazioni di anteprima e riutilizza gli stessi controlli attivi e valori memorizzati.
 - **Impostazioni / Scorciatoie** elenca i tasti di tutti i comandi di ogni strumento, compresi l'Editor di mesh e l'Editor di texture, in una tabella con il comando, i suoi tasti, dove funziona e con cosa è in conflitto. Raggruppa per area, ordina per qualsiasi colonna, cerca o mostra solo i conflitti o i tasti modificati. Fai doppio clic su un tasto e premi quello nuovo per cambiarlo sul posto; Cambia... imposta anche un secondo tasto. **Ripristina** predefinito ripristina un comando e Ripristina tutti i predefiniti li ripristina tutti. Anche le scorciatoie configurate nelle finestre dell’Editor di mesh o dell’Editor di texture appaiono qui.
 - **Impostazioni / Connessioni IA** permette alle app IA di questo computer, come Claude Code, Claude Desktop e Codex CLI, di usare gli strumenti di CDMW mentre CDMW è aperto. È sperimentale e disattivato per impostazione predefinita. [Connessioni IA (MCP)](#ai_connections) spiega cosa funziona, come collegare un’app IA e cosa può fare senza chiedere.
 
@@ -3242,7 +3242,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=e73087124c3399588dfe698f460d7ebcfb6d7baa9baeeb8d6dc81a3ba96ae2de)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=0dfdb6e3f062171d3af7bbfa3592da53d8557484dd59ad2a90e25945624f3156)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3967,11 +3967,11 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - Distingui i controlli su sorgenti, pacchetto, anteprima e gioco.
 
-1. Mantieni la Guida e il Wiki di GitHub allineati in tutte le 14 lingue ogni volta che viene modificato uno dei due.
+1. Mantieni allineati la Guida e il wiki di GitHub in tutte le 13 lingue ogni volta che uno dei due viene modificato.
 
-- Prima di esportare, confronta l’ultima versione pubblicata del Wiki con la fonte condivisa della documentazione e riporta nella Guida e nelle sue traduzioni le correzioni presenti solo su GitHub.
-- Rigenera e verifica ogni guida e riferimento diagnostico, quindi controlla il Wiki pubblicato dopo un aggiornamento autorizzato.
-- Gli eseguibili esistenti mantengono la Guida inclusa al momento della compilazione finché non vengono ricompilati.
+- Prima dell'esportazione, confronta l'ultimo wiki pubblicato con la sorgente di documentazione condivisa e riporta nella Guida e nelle sue traduzioni le correzioni fatte solo su GitHub.
+- Rigenera e controlla ogni guida e ogni riferimento diagnostico, poi verifica il wiki pubblicato dopo un aggiornamento autorizzato.
+- Gli eseguibili esistenti mantengono la Guida con cui sono stati compilati finché non vengono ricompilati.
 
 1. Conserva i risultati dettagliati sui formati nel riferimento pubblico di ricerca e i contratti esatti nella documentazione della funzionalità responsabile.
 
@@ -3989,4 +3989,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

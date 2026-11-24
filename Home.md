@@ -2930,7 +2930,7 @@ Asset Research studies the textures in the current Archive Browser view: how the
 - **Settings / General** combines archive auto-load, cache preference, last-tab restore, cleanup confirmations, diagnostic context, verbose Archive Browser logging, and direct profile import/export. Archive filters start neutral after launch.
 - **Settings / Paths** holds workflow roots, archive locations, game/package roots, extraction roots, and the Mods mounted in DMM (experimental) option.
 - **Settings / Performance** controls workload presets, archive-list batching/native helper use, optional DDS related-file indexing, preview caches, and Preview package caching.
-- **Settings / Appearance** controls the shared theme, pane-size memory, all 14 built-in app languages plus imported custom language files, fonts, density, log colors, preview colors, and 3D graphics defaults. Interface, list and log fonts accept 6 to 16 pt. **Preview Settings...** opens the existing full preview-settings window and reuses the same live controls and stored values.
+- **Settings / Appearance** controls the shared theme, pane-size memory, all 13 built-in app languages plus imported custom language files, fonts, density, log colors, preview colors, and 3D graphics defaults. Interface, list and log fonts accept 6 to 16 pt. **Preview Settings...** opens the existing full preview-settings window and reuses the same live controls and stored values.
 - **Settings / Shortcuts** lists the keys of every command in every tool, the Mesh Editor's and the Texture Editor's included, in a table with the command, its keys, where it works and what it clashes with. Group it by area, sort by any column, search, or show only conflicts or changed keys. Double-click a key and press the new one to change it in place; Change... also sets a second key. **Reset** to default restores one command and **Restore** all defaults restores every command. Keys set in the Mesh Editor or Texture Editor shortcut windows also appear here.
 - **Settings / AI connections** lets AI apps on this computer, such as Claude Code, Claude Desktop and Codex CLI, use CDMW's tools while CDMW is open. It is experimental and off by default. [AI Connections (MCP)](#ai_connections) explains what works, how to connect an AI app and what it may do without asking.
 
@@ -3248,7 +3248,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=8dcbb4febb487f32e7987a6a5ae2a7c4e4c8bb8622d943112f9d9676abc7eccf)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=bc2fa2e24b03425d94fb3933b4b74d37c4a30035bcd46fd5811031a1e49ed5f3)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3973,7 +3973,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - Report source, packaged, preview and game checks separately.
 
-1. Keep Help and the GitHub Wiki aligned in all 14 languages whenever either is edited.
+1. Keep Help and the GitHub Wiki aligned in all 13 languages whenever either is edited.
 
 - Before exporting, compare the latest published Wiki with the shared documentation source and bring any GitHub-only corrections back into Help and its translations.
 - Regenerate and check every guide and diagnostic reference, then verify the published Wiki after an authorized update.
@@ -3995,4 +3995,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

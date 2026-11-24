@@ -2892,7 +2892,7 @@ Die **Einstellungen** enthalten in der linken Liste diese Seiten: **Einrichtung*
 - **Einstellungen / Allgemein** bündelt automatisches Laden von Archiven, Cache-Voreinstellung, Wiederherstellung des letzten Tabs, Bereinigungsbestätigungen, Diagnosekontext, ausführliche Archiv-Browser-Protokollierung und direkten Profilimport/-export. Archivfilter starten nach dem Programmstart neutral.
 - **Einstellungen / Pfade** enthält Stammverzeichnisse für Arbeitsabläufe, Archivspeicherorte, Spiel-/Paketverzeichnisse, Extraktionsverzeichnisse sowie die Option „In DMM eingebundene Mods (experimentell)“.
 - **Einstellungen / Leistung** Steuert Workload-Voreinstellungen, Archivlisten-Batching/Nutzung nativer Hilfsprogramme, optionale DDS-bezogene Indizierung, Vorschau-Caches und Vorschau-Paket-Caching.
-- **Einstellungen / Darstellung** steuert das gemeinsame Design, Speicherung der Bereichsgrößen, alle 14 integrierten Anwendungssprachen sowie importierte benutzerdefinierte Sprachdateien, Schriftarten, Dichte, Protokollfarben, Vorschaufarben und 3D-Grafikvorgaben. Schriftgrößen für Oberfläche, Listen und Protokoll reichen von 6 bis 16 pt. **Vorschaueinstellungen...** öffnet das vorhandene vollständige Fenster mit den Vorschaueinstellungen und verwendet dieselben aktiven Steuerelemente und gespeicherten Werte.
+- **Einstellungen / Darstellung** steuert das gemeinsame Design, das Merken der Bereichsgrößen, alle 13 integrierten App-Sprachen plus importierte eigene Sprachdateien, Schriften, Dichte, Protokollfarben, Vorschaufarben und 3D-Grafikstandards. Schriften für Oberfläche, Listen und Protokoll akzeptieren 6 bis 16 pt. **Vorschaueinstellungen...** öffnet das vorhandene vollständige Fenster mit den Vorschaueinstellungen und verwendet dieselben aktiven Steuerelemente und gespeicherten Werte.
 - **Einstellungen / Tastenkürzel** listet die Tasten aller Befehle in allen Werkzeugen auf, einschließlich Mesh-Editor und Textur-Editor, in einer Tabelle mit dem Befehl, seinen Tasten, wo er gilt und womit er kollidiert. Gruppieren Sie nach Bereich, sortieren Sie nach jeder Spalte, suchen Sie oder zeigen Sie nur Konflikte oder geänderte Tasten. Doppelklicken Sie auf eine Taste und drücken Sie die neue, um sie direkt zu ändern; Ändern... legt auch eine zweite Taste fest. Auf Standard zurücksetzen stellt einen Befehl wieder her, Alle Standardwerte wiederherstellen stellt alle Befehle wieder her. Tastenkürzel aus den Dialogen des Mesh-Editors und des Textur-Editors erscheinen ebenfalls hier.
 - **Einstellungen / KI-Verbindungen** lässt KI-Apps auf diesem Computer, etwa Claude Code, Claude Desktop und Codex CLI, die Werkzeuge von CDMW nutzen, während CDMW geöffnet ist. Es ist experimentell und standardmäßig aus. [KI-Verbindungen (MCP)](#ai_connections) erklärt, was funktioniert, wie man eine KI-App verbindet und was sie ohne Nachfrage tun darf.
 
@@ -3209,7 +3209,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=76003d3a3fb67c7ff8cede025f25df17986da72794f22772e8978d9154e1d2ba)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=81afd40f25a6714c4081aa4f0eab0898410a437271cf283b5bbac2982e1daebc)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3934,11 +3934,11 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - Berichten Sie Quellcode-, Paket-, Vorschau- und Spielprüfungen getrennt.
 
-1. Halten Sie die Hilfe und das GitHub-Wiki in allen 14 Sprachen auf demselben Stand, sobald eine der beiden Seiten bearbeitet wird.
+1. Halten Sie die Hilfe und das GitHub-Wiki in allen 13 Sprachen aufeinander abgestimmt, sobald eines von beiden bearbeitet wird.
 
-- Vergleichen Sie vor dem Export das aktuell veröffentlichte Wiki mit der gemeinsamen Dokumentationsquelle und übernehmen Sie Korrekturen, die nur auf GitHub stehen, in die Hilfe und ihre Übersetzungen.
-- Erzeugen und prüfen Sie alle Anleitungen und Diagnosereferenzen erneut und kontrollieren Sie nach einer genehmigten Aktualisierung das veröffentlichte Wiki.
-- Vorhandene Programmdateien behalten die bei ihrer Erstellung gebündelte Hilfe, bis sie neu gebaut werden.
+- Vergleichen Sie vor dem Export das zuletzt veröffentlichte Wiki mit der gemeinsamen Dokumentationsquelle und übernehmen Sie reine GitHub-Korrekturen in die Hilfe und ihre Übersetzungen.
+- Erzeugen und prüfen Sie jede Anleitung und jede Diagnosereferenz neu und kontrollieren Sie nach einer autorisierten Aktualisierung das veröffentlichte Wiki.
+- Bereits erstellte Programmdateien behalten die Hilfe, mit der sie gebaut wurden, bis sie neu erstellt werden.
 
 1. Bewahre detaillierte Formatbefunde in der öffentlichen Forschungsreferenz und genaue Verträge in der Dokumentation der zuständigen Funktion auf.
 
@@ -3956,4 +3956,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

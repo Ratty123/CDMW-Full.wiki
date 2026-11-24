@@ -2929,7 +2929,7 @@ Les paramètres comportent ces pages dans la liste de gauche : **Configuration**
 - **Paramètres / Général** regroupe le chargement automatique des archives, la préférence de cache, la restauration du dernier onglet, les confirmations de nettoyage, le contexte de diagnostic, la journalisation détaillée du Navigateur d’archives et l’importation ou l’exportation directe des profils. Les filtres d’archives sont neutres au démarrage.
 - **Paramètres / Chemins** regroupe les dossiers racines des flux de travail, les emplacements d’archives, les dossiers racines du jeu ou des paquets, les dossiers d’extraction et l’option Mods montés dans DMM (expérimental).
 - **Paramètres / Performances** contrôle les préréglages de charge de travail, le traitement par lots de listes d'archives/l'utilisation de l'aide native, l'indexation facultative des fichiers associés au DDS, les caches d'aperçu et la mise en cache du paquet d'aperçu.
-- **Paramètres / Apparence** contrôle le thème partagé, la mémorisation de la taille des panneaux, les 14 langues intégrées de l’application ainsi que les fichiers de langue personnalisés importés, les polices, la densité, les couleurs du journal et de l’aperçu, et les réglages graphiques 3D par défaut. Les tailles du texte de l’interface, des listes et du journal vont de 6 à 16 pt. **Paramètres d’aperçu...** ouvre la fenêtre complète existante des paramètres d’aperçu et réutilise les mêmes commandes actives et valeurs enregistrées.
+- **Paramètres / Apparence** contrôle le thème partagé, la mémorisation de la taille des volets, les 13 langues intégrées de l'application plus les fichiers de langue personnalisés importés, les polices, la densité, les couleurs du journal, les couleurs d'aperçu et les réglages graphiques 3D par défaut. Les polices de l'interface, des listes et du journal acceptent de 6 à 16 pt. **Paramètres d’aperçu...** ouvre la fenêtre complète existante des paramètres d’aperçu et réutilise les mêmes commandes actives et valeurs enregistrées.
 - **Paramètres / Raccourcis** liste les touches de toutes les commandes de chaque outil, y compris l'Éditeur de maillage et l'Éditeur de textures, dans un tableau avec la commande, ses touches, l'endroit où elle s'applique et ce avec quoi elle entre en conflit. Groupez par zone, triez sur n'importe quelle colonne, recherchez, ou n'affichez que les conflits ou les touches modifiées. Double-cliquez sur une touche et appuyez sur la nouvelle pour la changer sur place ; Modifier... définit aussi une seconde touche. Rétablir la valeur par défaut rétablit une commande et Rétablir toutes les valeurs par défaut les rétablit toutes. Les raccourcis réglés dans les fenêtres de l’Éditeur de maillage ou de l’Éditeur de textures apparaissent aussi ici.
 - **Paramètres / Connexions IA** permet aux applications d’IA de cet ordinateur, comme Claude Code, Claude Desktop et Codex CLI, d’utiliser les outils de CDMW pendant que CDMW est ouvert. C’est expérimental et désactivé par défaut. [Connexions IA (MCP)](#ai_connections) explique ce qui fonctionne, comment connecter une application d’IA et ce qu’elle peut faire sans demander.
 
@@ -3246,7 +3246,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=d8c500f415dc36eb6c8b3e5f575ae0e0c69a399f92f4127357d387bbf61a3a79)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=6071e6813ffcfb682decbf85eea678bc5272d96320cdbb4e8029d6febfe79b03)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3971,11 +3971,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - Distinguez vérifications du code source, du paquet, de l'aperçu et du jeu.
 
-1. Gardez l’aide et le Wiki GitHub alignés dans les 14 langues dès que l’un des deux est modifié.
+1. Gardez l'aide et le wiki GitHub alignés dans les 13 langues chaque fois que l'un des deux est modifié.
 
-- Avant l’export, comparez le dernier Wiki publié avec la source commune de documentation et reportez dans l’aide et ses traductions les corrections présentes uniquement sur GitHub.
-- Régénérez et vérifiez tous les guides et références de diagnostic, puis contrôlez le Wiki publié après une mise à jour autorisée.
-- Les exécutables existants conservent l’aide intégrée lors de leur compilation jusqu’à leur recompilation.
+- Avant l'export, comparez le dernier wiki publié avec la source de documentation partagée et reportez les corrections faites uniquement sur GitHub dans l'aide et ses traductions.
+- Régénérez et vérifiez chaque guide et chaque référence de diagnostic, puis contrôlez le wiki publié après une mise à jour autorisée.
+- Les exécutables existants conservent l'aide avec laquelle ils ont été construits jusqu'à leur reconstruction.
 
 1. Conservez les résultats détaillés sur les formats dans la référence publique de recherche et les contrats exacts dans la documentation du composant responsable.
 
@@ -3993,4 +3993,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`

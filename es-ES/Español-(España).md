@@ -2926,7 +2926,7 @@ Investigación de recursos estudia las texturas de la vista actual del Explorado
 - **Configuración / General** reúne la carga automática de archivos, la preferencia de caché, la restauración de la última pestaña, las confirmaciones de limpieza, el contexto de diagnóstico, el registro detallado del Explorador de archivos y la importación o exportación directa de perfiles. Los filtros de archivo se inician sin restricciones al abrir la aplicación.
 - **Configuración / Rutas** contiene las carpetas raíz de los flujos de trabajo, las ubicaciones de archivos, las carpetas raíz del juego o los paquetes, las carpetas de extracción y la opción Mods montados en DMM (experimental).
 - **Configuración / Rendimiento** controla los ajustes preestablecidos de carga de trabajo, el procesamiento por lotes de listas de archivos/el uso de ayuda nativa, la indexación opcional de archivos relacionados con DDS, las cachés de vista previa y el almacenamiento en caché de vista previa de paquetes.
-- **Configuración / Apariencia** controla el tema compartido, la memoria del tamaño de los paneles, los 14 idiomas integrados de la aplicación y los archivos de idioma personalizados importados, las fuentes, la densidad, los colores del registro y de la vista previa y los valores predeterminados de gráficos 3D. Las fuentes de la interfaz, listas y registro admiten de 6 a 16 pt. **Configuración de vista previa...** abre la ventana completa existente de configuración de vista previa y reutiliza los mismos controles activos y valores guardados.
+- **Configuración / Apariencia** controla el tema compartido, la memoria del tamaño de los paneles, los 13 idiomas integrados de la aplicación más los archivos de idioma personalizados importados, las fuentes, la densidad, los colores del registro, los colores de la vista previa y los valores predeterminados de los gráficos 3D. Las fuentes de la interfaz, las listas y el registro admiten de 6 a 16 pt. **Configuración de vista previa...** abre la ventana completa existente de configuración de vista previa y reutiliza los mismos controles activos y valores guardados.
 - **Configuración / Atajos** muestra las teclas de todos los comandos de todas las herramientas, incluidos el Editor de mallas y el Editor de texturas, en una tabla con el comando, sus teclas, dónde funciona y con qué choca. Agrúpala por área, ordénala por cualquier columna, busca o muestra solo los conflictos o las teclas cambiadas. Haz doble clic en una tecla y pulsa la nueva para cambiarla allí mismo; Cambiar... también asigna una segunda tecla. **Restablecer** el valor predeterminado restaura un comando y Restaurar todos los valores predeterminados los restaura todos. Los atajos configurados en las ventanas del Editor de mallas o del Editor de texturas también aparecen aquí.
 - **Configuración / Conexiones de IA** permite que las aplicaciones de IA de este ordenador, como Claude Code, Claude Desktop y Codex CLI, usen las herramientas de CDMW mientras CDMW está abierto. Es experimental y está desactivado de forma predeterminada. [Conexiones de IA (MCP)](#ai_connections) explica qué funciona, cómo conectar una aplicación de IA y qué puede hacer sin preguntar.
 
@@ -3244,7 +3244,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=928f1bee0b17a0a9ad435de1082f12393c4c00e91af0a1d4bf3f3d23eae9ee76)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=7e52952a8f8ab9d38db1e87ebfac2fd736e0e6845817d053cce8cbd5620fba9d)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3969,11 +3969,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - Distingue las comprobaciones del código fuente, paquete, vista previa y juego.
 
-1. Mantenga la Ayuda y el Wiki de GitHub sincronizados en los 14 idiomas siempre que se edite cualquiera de ellos.
+1. Mantén la Ayuda y la Wiki de GitHub alineadas en los 13 idiomas siempre que se edite una de las dos.
 
-- Antes de exportar, compare el último Wiki publicado con la fuente compartida de documentación e incorpore a la Ayuda y sus traducciones las correcciones que solo estén en GitHub.
-- Regenere y compruebe todas las guías y referencias de diagnóstico; después de una actualización autorizada, verifique el Wiki publicado.
-- Los ejecutables existentes conservan la Ayuda incluida al compilarlos hasta que se vuelvan a compilar.
+- Antes de exportar, compara la última Wiki publicada con la fuente de documentación compartida y trae a la Ayuda y sus traducciones cualquier corrección hecha solo en GitHub.
+- Regenera y revisa cada guía y referencia de diagnóstico, y después verifica la Wiki publicada tras una actualización autorizada.
+- Los ejecutables existentes conservan la Ayuda con la que se compilaron hasta que se vuelvan a compilar.
 
 1. Conserva los hallazgos detallados sobre formatos en la referencia pública de investigación y los contratos exactos en la documentación de la función responsable.
 
@@ -3991,4 +3991,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.7` · `3493a3deeb33`
+CDMW `0.12.0-alpha.7` · `644d25f27a7f`
