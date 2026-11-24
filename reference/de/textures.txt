@@ -634,6 +634,11 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Add Textures requires existing files in paths.`
 - `The destination must end in {suffix}.`
 
+[`cdmw/mcp/texture_mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_mesh_tools.py)
+
+- `Give both x and y, or neither to read the texture selection.`
+- `The texture has no selection: give x and y, or select pixels first.`
+
 [`cdmw/mcp/texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py)
 
 - `Commit or cancel the floating selection first.`
@@ -675,6 +680,13 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 
 - `The edit of {edit.game_path} is not an RGBA image.`
 
+[`cdmw/services/mesh_texture_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_texture_selection.py)
+
+- `Nothing is selected in the 3D view. Select faces (or vertices) on the model, or a part in the Parts list, then try again.`
+- `The selected faces do not use {texture}: they are on {by_name.names(ignored)}. {texture} is used by: {by_name.names(using)}.`
+- `The selected faces have no UVs on {snapshot.texture}.`
+- `The selection holds no whole face: select faces, or every corner of the faces you want.`
+
 [`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
 
 - `The edited texture is not an RGBA image.`
@@ -691,6 +703,11 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 
 - `resident texture update rect is invalid`
 - `resident texture update requires session and resource ids`
+
+[`cdmw/ui/mesh_editor/texture_mesh_selection_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/texture_mesh_selection_flow.py)
+
+- `Another texture opened while the selection was made: try again.`
+- `Select From Mesh Selection failed: {exc}`
 
 [`cdmw/ui/mesh_editor/texture_tools_dock.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/texture_tools_dock.py)
 
@@ -1179,6 +1196,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `{resolved_format} is not valid for {preset.label}.`
 - `{resolved_mip_mode} mips are not valid for {preset.label}.`
 
+[`cdmw/domain/textures/editor_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/editor_selection.py)
+
+- `The mask is not the texture's size.`
+
 [`cdmw/domain/textures/original_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/original_output.py)
 
 - `An edited texture needs a positive size.`
@@ -1195,6 +1216,12 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
 
 - `Texture rule line {line_number} has an unknown key: {key}`
+
+[`cdmw/domain/textures/uv_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/uv_selection.py)
+
+- `Give a mask or a pixel.`
+- `The mask is not the texture's size.`
+- `The pixel lies outside the texture ({width} x {height}).`
 
 [`cdmw/mcp/texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py)
 
@@ -1217,6 +1244,10 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `The loaded archive index has no such texture.`
 - `The rail Texture Editor did not finish opening.`
 - `There is no file {wanted}.`
+
+[`cdmw/mcp/texture_mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_mesh_tools.py)
+
+- `The pixel lies outside the texture ({width} x {height}).`
 
 [`cdmw/mcp/texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py)
 
@@ -1308,6 +1339,15 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Some texture edits could not be kept in the draft: {detail}`
 
+[`cdmw/services/mesh_texture_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_texture_selection.py)
+
+- `No part of this mesh draws {texture} in LOD {lod_index}.`
+- `Open the mesh in the Mesh Editor first.`
+- `The Mesh Editor session is closing.`
+- `The mesh has parts 0 to {len(submeshes) - 1}.`
+- `{by_name.names(wanted)} do not use {texture}. It is used by: {by_name.names(using)}.`
+- `{texture} is a detail texture: the 3D view repeats it over the surface at its own scale, so its pixels have no one place on the model. Open the part's base colour, normal or mask texture instead.`
+
 [`cdmw/services/model_textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/model_textures.py)
 
 - `Make unique needs at least one part.`
@@ -1349,6 +1389,11 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `resident texture current RGBA dimensions changed`
 - `resident texture update batch has no region`
 - `resident texture update was retired`
+
+[`cdmw/ui/mesh_editor/texture_mesh_selection_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/texture_mesh_selection_flow.py)
+
+- `Open a texture from the Textures panel first.`
+- `Open the mesh in the Mesh Editor first.`
 
 [`cdmw/ui/preview/texture_view.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/preview/texture_view.py)
 

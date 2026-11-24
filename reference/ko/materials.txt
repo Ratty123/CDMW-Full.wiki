@@ -130,6 +130,7 @@
 [`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
 
 - `The matching PAC XML is missing. Open this item from the archive to change its colours.`
+- `{asset.entry.basename}: its material file was not found in the archive. Reopen the set from Browse Archives to change its colours.`
 
 [`cdmw/services/preview_material_status.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/preview_material_status.py)
 
@@ -916,6 +917,8 @@
 [`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
 
 - `Material colour sources are ambiguous.`
+- `The set changed while its material file was read. Try again.`
+- `{asset.entry.basename}: its material file was not captured. Reopen the set from Browse Archives to change its colours.`
 - `{name}: a colour is set both in Shader experiments and in Material colours.`
 - `{name}: an imported material does not use the original material colours. Keep Original Materials to change them.`
 

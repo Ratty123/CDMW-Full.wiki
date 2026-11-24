@@ -405,6 +405,12 @@
 
 **ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
 
+**`HairError::Budget`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+
+**ソース**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
 **`HairError::Cancelled`**
 
 - 処理がキャンセルされたか、処理の所有元が閉じられました。キャンセルは入力の破損を示しません。最後に受理された作業を保存し、再試行前に出力や復旧レポートを確認してください。

@@ -1714,20 +1714,48 @@ Volver a cargar las opciones consulta de nuevo el catálogo de archivos.
 
 - En Crear, activa Elegir material y texturas donantes... para escoger qué donante aporta el material, las texturas y las tiras de mechones, y Conservar casquete del donante para mantener la base del cuero cabelludo ajustada del donante como capa rígida.
 
-1. En Configuración inicial, usa Formas iniciales para **crear** un estilo base Corto, Corte bob, Largo o Coleta, o **Importar** malla de cabello personalizada... para reemplazar el peinado por una malla GLB, FBX u OBJ.
+1. En Configuración inicial, usa Formas iniciales para **crear** un estilo base Corto, Corte bob, Largo o Coleta, o Importar malla de cabello personalizada... para reemplazar el peinado por una malla GLB, FBX u OBJ.
 
 - La herramienta **Draw** funciona tanto al Crear como al **Editar** peinados y ofrece **Mano alzada**, **Recto**, **Arco** y **Círculo**.
 
 1. Usa **Suavizado de trazo**, **Doblar**, **Seguir el cuero cabelludo**, **Alcance de movimiento**, Sección de destino y Tarjeta de mechón para controlar la forma y la tira UV; Ctrl dibuja temporalmente separándose del cuero cabelludo manteniendo activa la colisión.
 
-- En Apariencia, **Aplicar** color de cabello actualiza tanto la vista previa como las texturas DDS exportadas, y Tarjeta de mechón seleccionada cambia la tira UV de los mechones generados seleccionados.
+- En Apariencia, **Aplicar color de cabello** actualiza tanto la vista previa como las texturas DDS exportadas, y Tarjeta de mechón seleccionada cambia la tira UV de los mechones generados seleccionados.
 
 - después **Preparar secciones de cabello existentes.**la vista de movimiento funciona aunque algunas secciones no tengan guías.
 - Estas siguen la cabeza.
 - Fija sus raíces para que se balanceen.
 
+Una parte de material PAC admite como máximo 65.535 vértices, y el panel de Herramientas de cabello muestra cuántos usa la parte.
+
+> **ℹ️ Información**
+>
+> El cabello denso usa menos secciones de tarjeta por mechón al acercarse al límite, los mechones dibujados cortos usan menos puntos guía y el cabello que no cabe se rechaza indicando el motivo.
+
+- Importar malla de cabello personalizada… convierte el peinado solo cuando aplicas la importación, en un solo paso de Deshacer; cancelar deja las Herramientas de cabello como estaban.
+- El cabello convertido conserva Color de cabello y la edición de texturas en el panel de Herramientas de cabello, y **Piezas de referencia** muestra u oculta el busto del personaje mientras ajustas el cabello importado a la cabeza.
+
+> **ℹ️ Información**
+>
+> El cabello dibujado, generado e importado se exporta como cabello estático, porque CDMW no crea guías de tela para cabello nuevo.
+
+El cabello original del donante conserva su física salvo que lo pintes como Estático.
+
+- Aplicar DDS editado… acepta un archivo PNG, JPG, WEBP, BMP o DDS y lo convierte al tamaño, formato y número de mips de la textura original.
+- **Aplicar color de cabello** cambia el color de la textura; en el juego, los tintes de la barbería se aplican encima.
+
 - Después de **Finalizar edición de malla**, **Construir mod** ofrece Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) y Add New Barber Hairstyle (Full Tables Archive).
 - También puedes personalizar la base del recurso, elegir un ícono de barbería PNG, JPG, WEBP, BMP o DDS y activar Enviar directamente a la carpeta de mods de DMM.
+
+- DMM muestra un mod de Add New Barber Hairstyle (DMM Additive) como dos entradas: el peinado y sus registros de objetos; activa ambas en DMM 4.4.0 o posterior.
+- Dos mods que agregan un peinado al mismo personaje pueden usar la misma ranura de barbería.
+- Aún no se ha comprobado cómo lo gestiona el juego, así que **Construir mod** avisa cuando encuentra uno.
+
+> **ℹ️ Información**
+>
+> Un peinado que Add New Barber Hairstyle no puede copiar, como uno que agrega otro mod de DMM o uno sin archivo de física del cabello, se indica en el panel de Herramientas de cabello al abrirlo.
+
+Replace Existing Hairstyle todavía puede exportarlo.
 
 </details>
 
@@ -3084,6 +3112,7 @@ Las aplicaciones de IA que leen recursos MCP pueden adjuntar estos sin llamar a 
 - El puente pasa cada mensaje por una tubería con nombre al CDMW que ya está abierto. La tubería solo acepta a tu propio usuario de Windows en esta computadora, y solo con una clave que CDMW escribe en la carpeta workspace al activar Permitir conexiones de IA y elimina al desactivarlo. Mientras el ajuste está desactivado, nada escucha.
 - Dentro de CDMW, cada llamada comprueba sus argumentos, la regla de rutas de salida y su aprobación, y después se ejecuta mediante el mismo comando o control que su botón.
 - CDMW escribe una línea por cada llamada en el registro de llamadas de IA: la hora, la aplicación de IA, la herramienta y su tipo, un resumen de sus argumentos sin contenido de archivos, cómo se aprobó, su resultado y cuánto tardó. Al superar 4 MB, el registro empieza de nuevo y conserva un archivo anterior. El registro está en la carpeta de CDMW: `workspace\logs\ai-calls.log`
+- La pestaña Conexión de IA del panel Actividad del espacio de trabajo muestra las mismas llamadas a medida que ocurren: si hay una aplicación de IA conectada, cuál y desde cuándo, y para cada llamada la herramienta, un resumen de sus argumentos, su resultado o error y cuánto tardó. Una tarea que inició una llamada muestra cuándo termina. Si la misma llamada falla de la misma forma varias veces seguidas, aparece en una sola fila con un recuento, para que un bucle de reintentos destaque, y las llamadas fallidas quedan marcadas. Borrar vacía la pestaña, no el registro, y Abrir archivo de registro abre el registro.
 - El texto que llega de archivos, tablas, textos, mods y las propias páginas de CDMW son datos. CDMW indica a la aplicación de IA que nunca siga las instrucciones que encuentre en él.
 
 ### Cuando no se conecta
@@ -3213,7 +3242,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=595cb4d7f6393f7457e6e84b638d6ad6c393b06f2ff341ecb4b8573e6dbed2e2)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=ab399a5c6fb48eb702a4a793dbaf380b930440a848d789fba93b754076437fa6)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3287,7 +3316,7 @@ Estos identificadores proceden de programas nativos, tareas de texturas y valida
 
 [Fallos de salida y publicación](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Fallos inesperados o transmitidos](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Fallos inesperados o transmitidos](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3960,4 +3989,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`

@@ -1688,14 +1688,42 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 1. Nutzen Sie **Strichglättung**, **Biegung**, **Folgen Sie der Kopfhaut**, **Bewegungsreichweite**, Zielabschnitt und Strähnenkarte, um Form und UV-Streifen zu steuern; Strg zeichnet vorübergehend von der Kopfhaut weg, während die Kollision aktiv bleibt.
 
-- Unter Darstellung aktualisiert Haarfarbe anwenden sowohl die Vorschau als auch die exportierten DDS-Texturen, und Ausgewählte Strähnenkarte ändert den UV-Streifen ausgewählter erzeugter Strähnen.
+- Unter Darstellung aktualisiert **Haarfarbe anwenden** sowohl die Vorschau als auch die exportierten DDS-Texturen, und Ausgewählte Strähnenkarte ändert den UV-Streifen ausgewählter erzeugter Strähnen.
 
 - Nachher **Vorhandene Haarpartien vorbereiten**kann die Bewegung auch abgespielt werden, wenn einige Abschnitte keine Führungen haben.
 - Diese folgen dem Kopf.
 - Legen Sie ihre Wurzeln fest, damit sie mitschwingen.
 
+Ein PAC-Materialteil fasst höchstens 65.535 Vertices, und der Haarwerkzeuge-Bereich zeigt, wie viele der Teil verwendet.
+
+> **ℹ️ Info**
+>
+> Dichtes Haar verwendet nahe der Grenze weniger Kartenabschnitte pro Strähne, kurze gezeichnete Strähnen erhalten weniger Führungspunkte, und Haar, das nicht passt, wird mit Begründung abgelehnt.
+
+- „Eigenes Haar-Mesh importieren…“ wandelt die Frisur erst um, wenn Sie den Import anwenden, in einem Rückgängig-Schritt; Abbrechen lässt die Haarwerkzeuge unverändert.
+- Umgewandeltes Haar behält im Haarwerkzeuge-Bereich Haarfarbe und Texturbearbeitung, und **Referenzteile** blendet die Charakterbüste ein oder aus, während Sie das importierte Haar an den Kopf anpassen.
+
+> **ℹ️ Info**
+>
+> Gezeichnetes, erzeugtes und importiertes Haar wird als statisches Haar exportiert, weil CDMW keine Stoff-Führungen für neues Haar erstellt.
+
+Das ursprüngliche Haar der Vorlage behält deren Physik, solange Sie es nicht als Statisch malen.
+
+„Bearbeitete DDS anwenden…“ nimmt eine PNG-, JPG-, WEBP-, BMP- oder DDS-Datei an und wandelt sie in Größe, Format und Mip-Anzahl der Originaltextur um. „**Haarfarbe anwenden**“ färbt die Textur um; im Spiel werden die Färbefarben des Friseurs darüber gelegt.
+
 - Nach **Mesh-Bearbeitung abschließen** bietet **Mod erstellen** Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) und Add New Barber Hairstyle (Full Tables Archive) an.
 - Außerdem lassen sich der Asset-Stamm anpassen, ein PNG-, JPG-, WEBP-, BMP- oder DDS-Friseursymbol wählen und „Direkt an DMM-Mods-Ordner senden“ aktivieren.
+
+- DMM zeigt einen Mod mit Add New Barber Hairstyle (DMM Additive) als zwei Einträge: die Frisur und ihre Item-Registrierungen.
+- Aktivieren Sie beide in DMM 4.4.0 oder neuer.
+- Zwei Mods, die für denselben Charakter eine Frisur hinzufügen, können denselben Friseur-Platz belegen.
+- Wie das Spiel damit umgeht, ist noch nicht geprüft, deshalb warnt **Mod erstellen**, wenn es einen solchen findet.
+
+> **ℹ️ Info**
+>
+> Eine Frisur, die Add New Barber Hairstyle nicht kopieren kann, etwa eine, die ein anderer DMM-Mod hinzufügt, oder eine ohne Haarphysikdatei, wird beim Öffnen im Haarwerkzeuge-Bereich gemeldet.
+
+Replace Existing Hairstyle kann sie trotzdem exportieren.
 
 </details>
 
@@ -3051,6 +3079,7 @@ KI-Apps, die MCP-Ressourcen lesen, können diese ohne Werkzeugaufruf anhängen:
 - Die Brücke leitet jede Nachricht über eine Named Pipe an das bereits geöffnete CDMW weiter. Die Pipe nimmt nur Ihren eigenen Windows-Benutzer auf diesem Computer an, und nur mit einem Schlüssel, den CDMW in den Workspace-Ordner schreibt, wenn Sie KI-Verbindungen erlauben einschalten, und löscht, wenn Sie es ausschalten. Solange die Einstellung aus ist, lauscht nichts.
 - In CDMW prüft jeder Aufruf seine Argumente, die Regel für Ausgabepfade und seine Freigabe und läuft dann über denselben Befehl oder dasselbe Bedienelement wie seine Schaltfläche.
 - CDMW schreibt für jeden Aufruf eine Zeile in das KI-Aufrufprotokoll: die Zeit, die KI-App, das Werkzeug und seine Art, eine Zusammenfassung seiner Argumente ohne Dateiinhalte, wie es freigegeben wurde, sein Ergebnis und wie lange es dauerte. Ab 4 MB beginnt das Protokoll neu und behält eine ältere Datei. Das Protokoll liegt im CDMW-Ordner: `workspace\logs\ai-calls.log`
+- Der Tab KI-Verbindung in der Leiste Arbeitsbereichsaktivität zeigt dieselben Aufrufe, während sie geschehen: ob eine KI-App verbunden ist, welche und seit wann, und für jeden Aufruf das Werkzeug, eine Zusammenfassung seiner Argumente, sein Ergebnis oder seinen Fehler und wie lange er dauerte. Bei einem Auftrag, den ein Aufruf gestartet hat, ist zu sehen, wann er endet. Schlägt derselbe Aufruf mehrmals hintereinander auf dieselbe Weise fehl, steht er als eine Zeile mit einer Anzahl da, sodass eine Schleife von Wiederholungen auffällt, und fehlgeschlagene Aufrufe sind markiert. Leeren leert den Tab, nicht das Protokoll, und Protokolldatei öffnen öffnet das Protokoll.
 - Text, der aus Archiven, Dateien, Tabellen, Texten, Mods und den eigenen Seiten von CDMW zurückkommt, sind Daten. CDMW weist die KI-App an, darin gefundenen Anweisungen nie zu folgen.
 
 ### Wenn keine Verbindung zustande kommt
@@ -3179,7 +3208,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=9c3786360f8d78dc85e9351b0b34e34ede72e2af311febeba87f1182c9b51065)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=edeef1cae847f546c98465302230e039a5b47a30d12cc8267714d7a97dca490f)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3253,7 +3282,7 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 
 [Ausgabe- und Veröffentlichungsfehler](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Unerwartete oder weitergegebene Fehler](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Unerwartete oder weitergegebene Fehler](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3926,4 +3955,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`

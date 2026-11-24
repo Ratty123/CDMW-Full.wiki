@@ -1715,20 +1715,48 @@ Recarregar opções consulta o catálogo de arquivos novamente.
 
 - Em **Criar**, ative Escolher material e texturas doadores... para escolher qual doador fornece o material, as texturas e as faixas de mechas, e Manter calota do couro cabeludo do doador para manter a base ajustada do couro cabeludo do doador como camada rígida.
 
-1. Em Configuração inicial, use Formatos iniciais para criar um estilo base Curto, Corte chanel, Longo ou Rabo de cavalo, ou **Importar** malha de cabelo personalizada... para substituir o penteado por uma malha GLB, FBX ou OBJ.
+1. Em Configuração inicial, use Formatos iniciais para criar um estilo base Curto, Corte chanel, Longo ou Rabo de cavalo, ou Importar malha de cabelo personalizada... para substituir o penteado por uma malha GLB, FBX ou OBJ.
 
 - **Desenhar** funciona tanto em **Criar** quanto em **Editar** penteado e oferece **À mão livre**, **Reto**, **Arco** e **Círculo**.
 
 1. Use **Suavização de traçado**, **Dobrar**, **Siga o couro cabeludo**, **Alcance do movimento**, Seção de destino e Cartão de mecha para controlar o formato e a faixa UV; Ctrl desenha temporariamente afastado do couro cabeludo mantendo a colisão ativa.
 
-- Em Aparência, **Aplicar** cor do cabelo atualiza tanto a pré-visualização quanto as texturas DDS exportadas, e Cartão de mecha selecionado altera a faixa UV das mechas geradas selecionadas.
+- Em Aparência, **Aplicar cor do cabelo** atualiza tanto a pré-visualização quanto as texturas DDS exportadas, e Cartão de mecha selecionado altera a faixa UV das mechas geradas selecionadas.
 
 - Depois **Preparar seções de cabelo existentes**a prévia de movimento pode ser reproduzida mesmo que algumas seções não tenham guias.
 - Essas seções seguem a cabeça.
 - Defina as raízes para fazê-las balançar.
 
+Uma parte de material PAC comporta no máximo 65.535 vértices, e o painel Ferramentas de cabelo mostra quantos a parte usa.
+
+> **ℹ️ Informações**
+>
+> Cabelos densos usam menos seções de card por mecha perto do limite, mechas desenhadas curtas usam menos pontos guia e o cabelo que não cabe é recusado com o motivo.
+
+- Importar malha de cabelo personalizada… converte o penteado apenas quando você aplica a importação, em uma única etapa de Desfazer; cancelar deixa as Ferramentas de cabelo como estavam.
+- O cabelo convertido mantém Cor do cabelo e a edição de texturas no painel Ferramentas de cabelo, e **Peças de referência** mostra ou oculta o busto do personagem enquanto você ajusta o cabelo importado à cabeça.
+
+> **ℹ️ Informações**
+>
+> Cabelo desenhado, gerado e importado é exportado como cabelo estático, porque o CDMW não cria guias de tecido para cabelo novo.
+
+O cabelo original do doador mantém a física dele, a menos que você o pinte como Estática.
+
+- Aplicar DDS editado… aceita um arquivo PNG, JPG, WEBP, BMP ou DDS e o converte para o tamanho, formato e número de mips da textura original.
+- **Aplicar cor do cabelo** recolore a textura; no jogo, as tinturas da barbearia são aplicadas por cima.
+
 - Após **Concluir edição de malha**, **Criar mod** oferece Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) e Add New Barber Hairstyle (Full Tables Archive).
 - Você também pode personalizar a base do ativo, escolher um ícone de barbearia PNG, JPG, WEBP, BMP ou DDS e ativar Enviar diretamente para a pasta de mods do DMM.
+
+- O DMM mostra um mod Add New Barber Hairstyle (DMM Additive) como duas entradas, o penteado e seus registros de itens; ative as duas no DMM 4.4.0 ou mais recente.
+- Dois mods que adicionam um penteado para o mesmo personagem podem usar o mesmo espaço da barbearia.
+- Como o jogo lida com isso ainda não foi verificado, por isso **Criar mod** avisa quando encontra um.
+
+> **ℹ️ Informações**
+>
+> Um penteado que o Add New Barber Hairstyle não consegue copiar, como um adicionado por outro mod do DMM ou um sem arquivo de física do cabelo, é indicado no painel Ferramentas de cabelo ao abrir.
+
+O Replace Existing Hairstyle ainda pode exportá-lo.
 
 </details>
 
@@ -3085,6 +3113,7 @@ Os aplicativos de IA que leem recursos MCP podem anexar estes sem chamar uma fer
 - A ponte passa cada mensagem por um pipe nomeado para o CDMW que já está aberto. O pipe só aceita o seu próprio usuário do Windows neste computador, e só com uma chave que o CDMW grava na pasta workspace quando você liga Permitir conexões de IA e apaga quando você desliga. Enquanto a opção estiver desligada, nada fica escutando.
 - Dentro do CDMW, cada chamada verifica os argumentos, a regra de caminhos de saída e a aprovação, e então passa pelo mesmo comando ou controle que o botão dela.
 - O CDMW grava uma linha para cada chamada no registro de chamadas de IA: a hora, o aplicativo de IA, a ferramenta e o tipo dela, um resumo dos argumentos sem conteúdo de arquivos, como foi aprovada, o resultado e quanto tempo levou. Acima de 4 MB, o registro recomeça e mantém um arquivo anterior. O registro fica na pasta do CDMW: `workspace\logs\ai-calls.log`
+- A guia Conexão de IA do painel Atividade do espaço de trabalho mostra as mesmas chamadas enquanto acontecem: se há um aplicativo de IA conectado, qual e desde quando, e para cada chamada a ferramenta, um resumo dos argumentos, o resultado ou erro e quanto tempo levou. Uma tarefa iniciada por uma chamada mostra quando termina. A mesma chamada falhando do mesmo jeito várias vezes seguidas vira uma só linha com uma contagem, para que um ciclo de novas tentativas se destaque, e as chamadas com falha ficam marcadas. Limpar esvazia a guia, não o registro, e Abrir arquivo de registro abre o registro.
 - O texto que volta de arquivos, tabelas, textos, mods e das próprias páginas do CDMW é dado. O CDMW diz ao aplicativo de IA para nunca seguir instruções encontradas nele.
 
 ### Quando não conecta
@@ -3214,7 +3243,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=70a7dfff2858d3cb973e08d0d0e40b42f959166d3c789a26a9556401c356e219)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=430a6e4fa8ba51601a1c5243f42c09aa179cb2248cfc6e2a646e84bacc2ecde1)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -3288,7 +3317,7 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 [Falhas de saída e publicação](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Falhas inesperadas ou repassadas](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Falhas inesperadas ou repassadas](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3961,4 +3990,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`

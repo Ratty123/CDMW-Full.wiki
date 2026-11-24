@@ -405,6 +405,12 @@
 
 **소스**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
 
+**`HairError::Budget`**
+
+- 구성 요소가 중단되었거나 정확한 원인이 상세 내용에 있는 오류를 전달했습니다. 작업, 전체 메시지, 앱/도우미 버전과 재현 가능한 입력을 기록하세요. 마지막으로 승인된 작업을 다시 열고, 강행하는 대신 반복 오류를 신고하세요.
+
+**소스**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
 **`HairError::Cancelled`**
 
 - 작업이 취소되었거나 작업 소유자가 닫혔습니다. 취소가 입력 손상을 뜻하지는 않습니다. 마지막으로 승인된 작업을 보관하고 새 시도 전에 출력이나 복구 보고서를 확인하세요.

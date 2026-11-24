@@ -1719,19 +1719,47 @@ Retry loading choices asks the archive catalogue again.
 
 - In **Create**, enable Choose donor material & textures... to pick which donor supplies the material, textures and strand strips, and Keep donor scalp cap to keep the donor's fitted scalp base as a rigid layer.
 
-1. Under Setup, use Starter shapes to create a Cropped, Bob, Long or Ponytail starting style, or **Import** custom hair mesh... to replace the hairstyle with a GLB, FBX or OBJ mesh.
+1. Under Setup, use Starter shapes to create a Cropped, Bob, Long or Ponytail starting style, or **Import custom hair mesh...** to replace the hairstyle with a GLB, FBX or OBJ mesh.
 
 - **Draw** works in both **Create** and **Edit** hairstyles and offers **Freehand**, **Straight**, **Arc** and **Circle**.
 
 1. Use **Stroke smoothing**, **Bend**, **Follow scalp**, **Move reach**, Target section and Strand card to control the shape and UV strip; Ctrl temporarily draws away from the scalp while collision stays active.
 
-- In Appearance, **Apply** hair color updates both the preview and exported DDS textures, and Selected strand card changes the UV strip of selected generated locks.
+- In Appearance, **Apply hair color** updates both the preview and exported DDS textures, and Selected strand card changes the UV strip of selected generated locks.
 
 - After **Prepare existing hair sections**, motion can play when some sections have no guides.
 - Those sections follow the head; set their roots to make them swing.
 
+One PAC material part holds at most 65,535 vertices, and the Hair panel shows how many the part uses.
+
+> **ℹ️ Info**
+>
+> Dense hair uses fewer card sections per lock as it nears the limit, short drawn locks take fewer guide points, and hair that cannot fit is refused with the reason.
+
+- The **Import custom hair mesh...** button converts the hairstyle only when you apply the import, in one Undo step; cancelling leaves Hair Tools as it was.
+- Converted hair keeps Hair color and texture editing in the Hair panel, and **Reference pieces** shows or hides the character bust while you fit the imported hair to the head.
+
+> **ℹ️ Info**
+>
+> Drawn, generated and imported hair is exported as static hair, because CDMW does not author cloth guides for new hair.
+
+Original donor hair keeps the donor's physics unless you paint it Static.
+
+- The **Apply edited DDS...** button accepts a PNG, JPG, WEBP, BMP or DDS file and converts it to the original texture's size, format and mip count.
+- The **Apply hair color** button recolours the texture; in game the barber's dye colours are applied on top of it.
+
 - After **Finish Edit Mesh**, **Build Mod** offers Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) and Add New Barber Hairstyle (Full Tables Archive).
 - You can also customize the asset stem, pick a PNG, JPG, WEBP, BMP or DDS barber icon, and enable Send directly to DMM.
+
+- DMM shows an Add New Barber Hairstyle (DMM Additive) mod as two entries, the hairstyle and its item registrations; enable both in DMM 4.4.0 or newer.
+- Two mods that add a hairstyle for the same character can use the same barber slot.
+- How the game handles that is not checked yet, so **Build Mod** warns when it finds one.
+
+> **ℹ️ Info**
+>
+> A hairstyle that Add New Barber Hairstyle cannot copy, such as one another DMM mod adds or one without a hair physics file, is reported in the Hair panel when it opens.
+
+Replace Existing Hairstyle can still export it.
 
 </details>
 
@@ -3089,6 +3117,7 @@ AI apps that read MCP resources can attach these without a tool call:
 - The bridge passes every message over a named pipe to the CDMW that is already open. The pipe accepts only your own Windows user on this computer, and only with a key that CDMW writes to the workspace folder when you turn on Allow AI connections and deletes when you turn it off. While the setting is off, nothing listens.
 - Inside CDMW, each call checks its arguments, the output path rule and its approval, and then runs through the same command or control as its button.
 - CDMW writes one line for every call to the AI call log: the time, the AI app, the tool and its kind, a summary of its arguments without file contents, how it was approved, its result and how long it took. Past 4 MB the log starts again and keeps one older file. The log is in the CDMW folder: `workspace\logs\ai-calls.log`
+- The AI Connection tab of the Workspace Activity drawer shows the same calls as they happen: whether an AI app is connected, which one and since when, and for each call the tool, a summary of its arguments, its result or error and how long it took. A job that a call started shows when it ends. The same call failing the same way several times in a row is one row with a count, so a loop of retries stands out, and failed calls are marked. Clear empties the tab, not the log, and Open Log File opens the log.
 - Text that comes back from archives, files, tables, strings, mods and CDMW's own pages is data. CDMW tells the AI app never to follow instructions found in it.
 
 ### When it does not connect
@@ -3218,7 +3247,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=5c46334fe1bec89ffc680b34d8249ff3efb605baf68f0ad8c41364c7c216a273)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=87d39eb30da696940226fbf30cf5591989ed27fe93f286a4756106f99ead81c0)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3292,7 +3321,7 @@ These identifiers come from native helpers, texture jobs and feature-tool valida
 
 [Output and publication failures](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Unexpected or forwarded failures](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Unexpected or forwarded failures](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3965,4 +3994,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`

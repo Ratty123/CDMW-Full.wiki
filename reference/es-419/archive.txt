@@ -161,6 +161,7 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Archive Refit asset identities are unavailable`
 - `Archive Refit draft material is missing: {source.name}. Reopen its source mesh to reload textures.`
 - `Archive Refit draft source is unavailable or outside the project`
+- `Item set draft material file is unavailable or outside the project`
 - `Some Archive Refit material files are missing ({names}). Reopen the source meshes to reload textures.`
 
 [`cdmw/services/mesh_archive_results.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_archive_results.py)
@@ -1471,6 +1472,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Archive Refit requires the original mesh topology; undo topology changes before loading`
 - `Archive Refit role must be body or armor`
 - `Invalid Archive Refit draft material descriptor`
+- `Item set draft has invalid material files`
 - `Item set draft has invalid source rig metadata`
 - `This archive mesh is already loaded; select its Parts instead`
 
@@ -2264,6 +2266,7 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 
 - `Archive sources contain conflicting versions of the same dependency.`
 - `Edited assets contain conflicting companion files.`
+- `Edited assets contain conflicting companion files: {candidate.path}`
 
 [`cdmw/ui/archive_browser/attachment_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/attachment_plan.py)
 
@@ -2426,6 +2429,7 @@ Los bytes, la huella, la firma o la identidad de origen no coinciden con la entr
 
 - `Archive Refit draft material checksum failed`
 - `Archive Refit draft source checksum failed`
+- `Item set draft material file checksum failed`
 
 [`native/cdmw_archive_accelerator/src/main.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_archive_accelerator/src/main.cpp)
 

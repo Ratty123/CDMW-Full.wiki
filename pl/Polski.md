@@ -1687,20 +1687,48 @@ Wczytaj opcje ponownie jeszcze raz odpytuje katalog archiwów.
 
 - W trybie **Utwórz** włącz opcję Wybierz materiał i tekstury dawcy..., aby wskazać dawcę materiału, tekstur i pasków pasm, oraz Zachowaj czepek skóry głowy dawcy, aby zachować dopasowaną bazę skóry głowy dawcy jako sztywną warstwę.
 
-1. W sekcji Konfiguracja użyj opcji Kształty startowe, aby utworzyć bazową fryzurę Krótko ścięte, Fryzura bob, Długie lub Kucyk, albo **Importuj** własną siatkę włosów..., aby zastąpić fryzurę siatką GLB, FBX lub OBJ.
+1. W sekcji Konfiguracja użyj opcji Kształty startowe, aby utworzyć bazową fryzurę Krótko ścięte, Fryzura bob, Długie lub Kucyk, albo Importuj własną siatkę włosów..., aby zastąpić fryzurę siatką GLB, FBX lub OBJ.
 
 - Narzędzie **Rysuj** działa zarówno w trybie **Utwórz**, jak i **Edytuj** fryzurę, oferując tryby **Odręczne**, **Proste**, **Łuk** i **Okrąg**.
 
 1. Użyj opcji **Wygładzanie pociągnięć**, **Zginanie**, **Podążaj za skórą głowy**, **Zasięg przesunięcia**, Sekcja docelowa i Karta pasma, aby kontrolować kształt i pasek UV; przytrzymanie Ctrl tymczasowo odsuwa rysowanie od skóry głowy przy aktywnej kolizji.
 
-- W zakładce Wygląd opcja **Zastosuj** kolor włosów aktualizuje zarówno podgląd, jak i eksportowane tekstury DDS, a Wybrana karta pasma zmienia pasek UV zaznaczonych wygenerowanych pasm.
+- W zakładce Wygląd opcja **Zastosuj kolor włosów** aktualizuje zarówno podgląd, jak i eksportowane tekstury DDS, a Wybrana karta pasma zmienia pasek UV zaznaczonych wygenerowanych pasm.
 
 - po **Przygotuj istniejące sekcje włosów**można odtwarzać ruch, nawet jeśli niektóre sekcje nie mają prowadnic.
 - Te sekcje poruszają się razem z głową.
 - Ustaw ich nasady, aby się kołysały.
 
+Część materiału PAC mieści najwyżej 65 535 wierzchołków, a panel Narzędzia do włosów pokazuje, ile z nich używa część.
+
+> **ℹ️ Informacje**
+>
+> Gęste włosy przy limicie używają mniej sekcji kart na pasmo, krótkie narysowane pasma dostają mniej punktów prowadzących, a włosy, które się nie mieszczą, są odrzucane z podaniem przyczyny.
+
+- Importuj własną siatkę włosów… konwertuje fryzurę dopiero po zastosowaniu importu, w jednym kroku Cofnij; anulowanie zostawia Narzędzia do włosów bez zmian.
+- Przekształcone włosy zachowują Kolor włosów i edycję tekstur w panelu Narzędzia do włosów, a **Elementy referencyjne** pokazuje lub ukrywa popiersie postaci podczas dopasowywania zaimportowanych włosów do głowy.
+
+> **ℹ️ Informacje**
+>
+> Narysowane, wygenerowane i zaimportowane włosy są eksportowane jako statyczne, ponieważ CDMW nie tworzy prowadnic tkaniny dla nowych włosów.
+
+Oryginalne włosy dawcy zachowują jego fizykę, chyba że pomalujesz je jako Statyczne.
+
+- Zastosuj edytowany DDS… przyjmuje plik PNG, JPG, WEBP, BMP lub DDS i konwertuje go do rozmiaru, formatu i liczby mipmap oryginalnej tekstury.
+- **Zastosuj kolor włosów** przebarwia teksturę; w grze farby fryzjera są nakładane na nią.
+
 - Po kliknięciu **Zakończ edycję siatki**, opcja **Zbuduj mod** udostępnia tryby Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) oraz Add New Barber Hairstyle (Full Tables Archive).
 - Możesz też dostosować rdzeń nazwy zasobu, wybrać ikonę fryzjera PNG, JPG, WEBP, BMP lub DDS oraz włączyć Wyślij bezpośrednio do folderu modów DMM.
+
+- DMM pokazuje mod Add New Barber Hairstyle (DMM Additive) jako dwa wpisy, fryzurę i jej rejestracje przedmiotów; włącz oba w DMM 4.4.0 lub nowszym.
+- Dwa mody dodające fryzurę tej samej postaci mogą użyć tego samego miejsca u fryzjera.
+- Jak gra sobie z tym radzi, nie zostało jeszcze sprawdzone, dlatego **Zbuduj mod** ostrzega, gdy taki znajdzie.
+
+> **ℹ️ Informacje**
+>
+> Fryzura, której Add New Barber Hairstyle nie może skopiować, na przykład dodana przez inny mod DMM lub bez pliku fizyki włosów, jest zgłaszana w panelu Narzędzia do włosów przy otwarciu.
+
+Replace Existing Hairstyle nadal może ją wyeksportować.
 
 </details>
 
@@ -3049,6 +3077,7 @@ Aplikacje AI, które czytają zasoby MCP, mogą dołączyć te zasoby bez wywoł
 - Most przekazuje każdą wiadomość przez nazwany potok do już otwartego CDMW. Potok przyjmuje tylko twojego użytkownika Windows na tym komputerze i tylko z kluczem, który CDMW zapisuje w folderze workspace po włączeniu Zezwalaj na połączenia AI i usuwa po wyłączeniu. Gdy ustawienie jest wyłączone, nic nie nasłuchuje.
 - W CDMW każde wywołanie sprawdza swoje argumenty, regułę ścieżek wyjściowych i zgodę, a potem działa przez to samo polecenie lub element sterujący co jego przycisk.
 - CDMW zapisuje jeden wiersz dla każdego wywołania w dzienniku wywołań AI: czas, aplikację AI, narzędzie i jego rodzaj, podsumowanie argumentów bez zawartości plików, sposób zatwierdzenia, wynik i czas trwania. Po przekroczeniu 4 MB dziennik zaczyna się od nowa i zachowuje jeden starszy plik. Dziennik znajduje się w folderze CDMW: `workspace\logs\ai-calls.log`
+- Karta Połączenie AI w panelu Aktywność obszaru roboczego pokazuje te same wywołania na bieżąco: czy aplikacja AI jest połączona, która i od kiedy, a dla każdego wywołania narzędzie, podsumowanie argumentów, wynik lub błąd oraz czas trwania. Zadanie uruchomione przez wywołanie pokazuje, kiedy się kończy. To samo wywołanie, które kilka razy z rzędu kończy się tym samym błędem, zajmuje jeden wiersz z licznikiem, dzięki czemu pętla ponowień rzuca się w oczy, a nieudane wywołania są oznaczone. Wyczyść opróżnia kartę, a nie dziennik, a Otwórz plik dziennika otwiera dziennik.
 - Tekst, który wraca z archiwów, plików, tabel, tekstów, modów i własnych stron CDMW, to dane. CDMW każe aplikacji AI nigdy nie wykonywać znalezionych w nim instrukcji.
 
 ### Gdy połączenie się nie udaje
@@ -3177,7 +3206,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=51589ec1aaa3ca613afad09846d31860bd8db7bce6c684af4b2e67c170b585c1)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=95afea3513815aee4edcace3bd9fe94a186ec6e086c97749b13d05dadfd62fcd)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3251,7 +3280,7 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 
 [Błędy zapisu i publikacji wyników](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Nieoczekiwane lub przekazane błędy](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Nieoczekiwane lub przekazane błędy](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3924,4 +3953,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`

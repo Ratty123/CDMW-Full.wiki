@@ -405,6 +405,12 @@ Te identyfikatory pochodzą z programów natywnych, zadań tekstur i walidacji n
 
 **Źródło**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
 
+**`HairError::Budget`**
+
+- Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna jest w szczegółach. Zapisz działanie, pełny komunikat, wersję aplikacji/programu pomocniczego i dane pozwalające odtworzyć problem. Otwórz ostatnią zaakceptowaną pracę; zgłaszaj powtarzające się błędy zamiast wymuszać operację.
+
+**Źródło**: [`hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
+
 **`HairError::Cancelled`**
 
 - Operację anulowano lub zamknięto jej właściciela. Anulowanie nie dowodzi uszkodzenia danych. Zachowaj ostatnią zaakceptowaną pracę i sprawdź wynik lub raport odzyskiwania przed kolejną próbą.

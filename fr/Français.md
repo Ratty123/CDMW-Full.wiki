@@ -1717,20 +1717,48 @@ Recharger les choix interroge de nouveau le catalogue d’archives.
 
 - Dans **Créer**, activez Choisir le matériau et les textures donneurs... pour choisir le donneur fournissant le matériau, les textures et les bandes de mèches, et Conserver la calotte du cuir chevelu donneur pour garder la base ajustée du donneur comme couche rigide.
 
-1. Sous Configuration, utilisez Formes de départ pour créer une coupe Courte, Carré, Longue ou Queue de cheval, ou **Importer** un maillage de coiffure personnalisé... pour remplacer la coiffure par un maillage GLB, FBX ou OBJ.
+1. Sous Configuration, utilisez Formes de départ pour créer une coupe Courte, Carré, Longue ou Queue de cheval, ou Importer un maillage de coiffure personnalisé... pour remplacer la coiffure par un maillage GLB, FBX ou OBJ.
 
 - L’outil **Draw** fonctionne aussi bien pour **Créer** que pour **Modifier** une coiffure et propose **À main levée**, **Droit**, **Arc** et **Cercle**.
 
 1. Utilisez **Lissage du tracé**, **Plier**, **Suivi du cuir chevelu**, **Portée de déplacement**, Section cible et Carte de mèche pour contrôler la forme et la bande UV ; Ctrl trace temporairement en s’écartant du cuir chevelu tout en gardant la collision active.
 
-- Dans Apparence, **Appliquer** la couleur des cheveux met à jour l’aperçu et les textures DDS exportées, et Carte de mèche sélectionnée modifie la bande UV des mèches générées sélectionnées.
+- Dans Apparence, **Appliquer la couleur des cheveux** met à jour l’aperçu et les textures DDS exportées, et Carte de mèche sélectionnée modifie la bande UV des mèches générées sélectionnées.
 
 - Après **Préparer les sections de cheveux existantes**l’aperçu du mouvement peut jouer même si certaines sections sont dépourvues de guides.
 - Ces sections suivent la tête.
 - Définissez leur racine pour les faire osciller.
 
+Une partie de matériau PAC contient au plus 65 535 sommets, et le panneau Outils de coiffure indique combien la partie en utilise.
+
+> **ℹ️ Informations**
+>
+> Une coiffure dense utilise moins de sections de carte par mèche à l'approche de la limite, les mèches dessinées courtes prennent moins de points de guide, et les cheveux qui ne tiennent pas sont refusés avec la raison.
+
+- Importer un maillage de coiffure personnalisé… ne convertit la coiffure que lorsque vous appliquez l'import, en une seule étape d'annulation ; annuler laisse les Outils de coiffure tels quels.
+- Les cheveux convertis gardent Couleur des cheveux et l'édition des textures dans le panneau Outils de coiffure, et **Pièces de référence** affiche ou masque le buste du personnage pendant que vous ajustez les cheveux importés à la tête.
+
+> **ℹ️ Informations**
+>
+> Les cheveux dessinés, générés et importés sont exportés comme cheveux statiques, car CDMW ne crée pas de guides de tissu pour les nouveaux cheveux.
+
+Les cheveux d'origine du donneur gardent sa physique, sauf si vous les peignez en Statique.
+
+- Appliquer le DDS édité… accepte un fichier PNG, JPG, WEBP, BMP ou DDS et le convertit à la taille, au format et au nombre de mips de la texture d'origine.
+- **Appliquer la couleur des cheveux** recolore la texture ; en jeu, les teintures du coiffeur s'appliquent par-dessus.
+
 - Après **Terminer l'édition du maillage**, **Créer un mod** propose Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) et Add New Barber Hairstyle (Full Tables Archive).
 - Vous pouvez aussi personnaliser la racine d’actif, choisir une icône de coiffeur PNG, JPG, WEBP, BMP ou DDS et activer Envoyer directement vers le dossier mods de DMM.
+
+- DMM affiche un mod Add New Barber Hairstyle (DMM Additive) sous forme de deux entrées, la coiffure et ses enregistrements d'objets ; activez les deux dans DMM 4.4.0 ou plus récent.
+- Deux mods qui ajoutent une coiffure au même personnage peuvent utiliser le même emplacement chez le coiffeur.
+- La façon dont le jeu gère ce cas n'est pas encore vérifiée, c'est pourquoi **Créer un mod** avertit quand il en trouve un.
+
+> **ℹ️ Informations**
+>
+> Une coiffure qu'Add New Barber Hairstyle ne peut pas copier, par exemple ajoutée par un autre mod DMM ou sans fichier de physique des cheveux, est signalée dans le panneau Outils de coiffure à son ouverture.
+
+Replace Existing Hairstyle peut toujours l'exporter.
 
 </details>
 
@@ -3088,6 +3116,7 @@ Les applications d’IA qui lisent les ressources MCP peuvent joindre celles-ci 
 - Le pont transmet chaque message par un canal nommé au CDMW déjà ouvert. Le canal n’accepte que votre propre utilisateur Windows sur cet ordinateur, et seulement avec une clé que CDMW écrit dans le dossier workspace quand vous activez Autoriser les connexions IA et supprime quand vous le désactivez. Tant que le réglage est désactivé, rien n’écoute.
 - Dans CDMW, chaque appel vérifie ses arguments, la règle des chemins de sortie et son autorisation, puis passe par la même commande ou le même contrôle que son bouton.
 - CDMW écrit une ligne pour chaque appel dans le journal des appels IA : l’heure, l’application d’IA, l’outil et son type, un résumé de ses arguments sans contenu de fichier, la façon dont il a été autorisé, son résultat et sa durée. Au-delà de 4 Mo, le journal recommence et garde un fichier plus ancien. Le journal se trouve dans le dossier de CDMW : `workspace\logs\ai-calls.log`
+- L’onglet Connexion IA du panneau Activité de l'espace de travail affiche les mêmes appels au moment où ils se produisent : si une application d’IA est connectée, laquelle et depuis quand, et pour chaque appel l’outil, un résumé de ses arguments, son résultat ou son erreur et sa durée. Une tâche lancée par un appel indique quand elle se termine. Le même appel qui échoue de la même façon plusieurs fois de suite occupe une seule ligne avec un compteur, si bien qu’une boucle de nouvelles tentatives se remarque, et les appels en échec sont signalés. Effacer vide l’onglet, pas le journal, et Ouvrir le fichier journal ouvre le journal.
 - Le texte qui revient des archives, des fichiers, des tables, des textes, des mods et des propres pages de CDMW est une donnée. CDMW indique à l’application d’IA de ne jamais suivre les instructions qui s’y trouvent.
 
 ### Quand la connexion échoue
@@ -3216,7 +3245,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=a4e361027dab9214588be5436de53a88af7ce6c4aa4a9db330a757d985038b39)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=d3ddb637df65996d06af868c049508ed4c730f39cfab5a61994bae36c98cf3f0)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3290,7 +3319,7 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 [Échecs de sortie et de publication](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Échecs inattendus ou transmis](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Échecs inattendus ou transmis](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3963,4 +3992,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`

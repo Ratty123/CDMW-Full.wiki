@@ -1714,14 +1714,42 @@ Seçenekleri yeniden yükle, arşiv kataloğunu yeniden sorgular.
 
 1. Şekli ve UV şeridini kontrol etmek için **Vuruş yumuşatma**, **Bükme**, **Kafa derisini takip edin**, **Taşıma erişimi**, Hedef bölüm ve Tutam kartı seçeneklerini kullanın; Ctrl çarpışma etkin kalırken geçici olarak kafa derisinden uzağa çizer.
 
-- Görünüm altında Saç rengini uygula hem önizlemeyi hem dışa aktarılan DDS dokularını günceller, Seçili tutam kartı ise seçilen üretilmiş tutamların UV şeridini değiştirir.
+- Görünüm altında **Saç rengini uygula** hem önizlemeyi hem dışa aktarılan DDS dokularını günceller, Seçili tutam kartı ise seçilen üretilmiş tutamların UV şeridini değiştirir.
 
 - Sonra **Mevcut saç bölümlerini hazırlayın**bazı bölümlerde kılavuz olmasa bile hareket oynatılabilir.
 - Bu bölümler başı takip eder.
 - Salınmaları için köklerini ayarlayın.
 
+Bir PAC malzeme parçası en fazla 65.535 köşe tutar ve Saç Araçları paneli parçanın kaç tanesini kullandığını gösterir.
+
+> **ℹ️ Bilgi**
+>
+> Yoğun saç sınıra yaklaştıkça tutam başına daha az kart bölümü kullanır, kısa çizilmiş tutamlar daha az kılavuz noktası alır ve sığmayan saç nedeniyle birlikte reddedilir.
+
+- Özel saç mesh'i içe aktar… saç modelini yalnızca içe aktarmayı uyguladığınızda, tek bir Geri al adımında dönüştürür; iptal etmek Saç Araçları'nı olduğu gibi bırakır.
+- Dönüştürülen saç, Saç Araçları panelinde Saç rengi ve doku düzenlemeyi korur; **Referans parçaları** ise içe aktarılan saçı başa sığdırırken karakter büstünü gösterir veya gizler.
+
+> **ℹ️ Bilgi**
+>
+> Çizilen, oluşturulan ve içe aktarılan saç statik saç olarak dışa aktarılır, çünkü CDMW yeni saç için kumaş kılavuzları oluşturmaz.
+
+Donörün özgün saçı, onu Statik olarak boyamadığınız sürece donörün fiziğini korur.
+
+- Düzenlenen DDS'i uygula… bir PNG, JPG, WEBP, BMP veya DDS dosyası kabul eder ve onu özgün dokunun boyutuna, biçimine ve mip sayısına dönüştürür.
+- **Saç rengini uygula** dokuyu yeniden renklendirir; oyunda berberin boya renkleri bunun üzerine uygulanır.
+
 - **Mesh Düzenlemeyi Bitir** sonrasında **Mod Oluştur**; Add New Barber Hairstyle (DMM Additive), Replace Existing Hairstyle (DMM Loose **Mod**) ve Add New Barber Hairstyle (Full Tables Archive) seçeneklerini sunar.
 - Ayrıca varlık kök adını özelleştirebilir, PNG, JPG, WEBP, BMP veya DDS berber simgesi seçebilir ve Doğrudan DMM mod klasörüne gönder seçeneğini etkinleştirebilirsiniz.
+
+- DMM, Add New Barber Hairstyle (DMM Additive) modunu iki giriş olarak gösterir: saç modeli ve öğe kayıtları; ikisini de DMM 4.4.0 veya daha yenisinde etkinleştirin.
+- Aynı karaktere saç modeli ekleyen iki mod aynı berber yuvasını kullanabilir.
+- Oyunun bunu nasıl ele aldığı henüz denetlenmedi, bu yüzden **Mod Oluştur** böyle bir mod bulduğunda uyarır.
+
+> **ℹ️ Bilgi**
+>
+> Add New Barber Hairstyle'ın kopyalayamadığı bir saç modeli, örneğin başka bir DMM modunun eklediği ya da saç fiziği dosyası olmayan bir model, açıldığında Saç Araçları panelinde bildirilir.
+
+Replace Existing Hairstyle onu yine de dışa aktarabilir.
 
 </details>
 
@@ -3081,6 +3109,7 @@ MCP kaynaklarını okuyan yapay zekâ uygulamaları bunları araç çağırmadan
 - Köprü her iletiyi adlandırılmış bir kanal üzerinden zaten açık olan CDMW'ye iletir. Kanal yalnızca bu bilgisayardaki kendi Windows kullanıcınızı kabul eder, o da yalnızca CDMW'nin, Yapay zekâ bağlantılarına izin ver'i açtığınızda workspace klasörüne yazdığı ve kapattığınızda sildiği bir anahtarla. Ayar kapalıyken hiçbir şey bağlantı beklemez.
 - CDMW içinde her çağrı argümanlarını, çıktı yolu kuralını ve onayını denetler, sonra düğmesiyle aynı komut veya denetim üzerinden çalışır.
 - CDMW her çağrı için yapay zekâ çağrı günlüğüne bir satır yazar: zaman, yapay zekâ uygulaması, araç ve türü, dosya içeriği olmadan argümanlarının özeti, nasıl onaylandığı, sonucu ve ne kadar sürdüğü. 4 MB'ı aşınca günlük baştan başlar ve daha eski bir dosyayı saklar. Günlük CDMW klasöründedir: `workspace\logs\ai-calls.log`
+- Çalışma Alanı Etkinliği panelindeki Yapay Zekâ Bağlantısı sekmesi aynı çağrıları gerçekleştikleri anda gösterir: bir yapay zekâ uygulamasının bağlı olup olmadığını, hangisinin ve ne zamandan beri bağlı olduğunu, her çağrı için de aracı, argümanlarının özetini, sonucunu ya da hatasını ve ne kadar sürdüğünü. Bir çağrının başlattığı iş, ne zaman bittiğini gösterir. Aynı çağrı art arda birkaç kez aynı şekilde başarısız olursa sayaçlı tek bir satır olur, böylece bir yeniden deneme döngüsü göze çarpar; başarısız çağrılar da işaretlenir. Temizle sekmeyi boşaltır, günlüğü değil; Günlük Dosyasını Aç ise günlüğü açar.
 - Arşivlerden, dosyalardan, tablolardan, metinlerden, modlardan ve CDMW'nin kendi sayfalarından gelen metin veridir. CDMW yapay zekâ uygulamasına, içinde bulunan talimatları asla izlememesini söyler.
 
 ### Bağlanmadığında
@@ -3210,7 +3239,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=f4eaa0807adf914086ec1f7f91b505c291d47262f69ae79a4b2bc9d9cc5c3e6c)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=0e21f0520666b6873b5d9d57b911ba523820d1366b670bf0a3a8a6d7473032f2)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3284,7 +3313,7 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 [Çıktı ve yayımlama hataları](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Beklenmeyen veya iletilen hatalar](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Beklenmeyen veya iletilen hatalar](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3957,4 +3986,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.7` · `1b82000f994f`
+CDMW `0.12.0-alpha.7` · `c884274f2795`
