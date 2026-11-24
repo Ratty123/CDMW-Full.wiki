@@ -8,7 +8,6 @@
 - [Italiano](https://github.com/Ratty123/CDMW-Full/wiki/Italiano)
 - [Português (Brasil)](https://github.com/Ratty123/CDMW-Full/wiki/Portugu%C3%AAs-%28Brasil%29)
 - [Polski](https://github.com/Ratty123/CDMW-Full/wiki/Polski)
-- [Русский](https://github.com/Ratty123/CDMW-Full/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)
 - [Türkçe](https://github.com/Ratty123/CDMW-Full/wiki/T%C3%BCrk%C3%A7e)
 - [日本語](https://github.com/Ratty123/CDMW-Full/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E)
 - [한국어](https://github.com/Ratty123/CDMW-Full/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4)
