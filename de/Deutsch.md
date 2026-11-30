@@ -24,13 +24,17 @@
 **Erstellen**
 
 - [Mesh-Editor](#guide-mesh-editor)
-- [Platzierung & Animationen](#guide-placement-and-animations)
-- [Tempo & Prefabs](#guide-speed-and-prefabs)
+- [Bewegung & Kampf](#guide-placement-and-animations)
+- [Tempo & Prefabs (verschoben)](#guide-speed-and-prefabs)
+- [Audio & Sprachausgabe](#guide-audio-and-voiceover)
+- [Formänderung und Anpassung](#guide-morph-and-refit)
+- [Blender Bridge](#guide-blender-bridge)
 - [Texturen](#guide-textures)
 
 **Werkzeuge**
 
 - [Mod-Verwaltung](#guide-mod-management)
+- [Projekte & Konflikte](#guide-projects-and-conflicts)
 - [Unabhängige Gegenstände](#guide-independent-item-packages)
 - [Übersetzungen / Textsuche](#guide-translations-and-text-search)
 - [Format-Explorer / Recherche](#guide-formats-and-research)
@@ -66,8 +70,8 @@
 | Bereich | Werkzeuge |
 | --- | --- |
 | Vermögenswerte | [Neuen Gegenstand erstellen](#new_item_studio), [Archiv-Browser](#archive_browser), [Modellbibliothek](#model_library), und [Icon-Ersteller](#icon_creator) |
-| Erstellen | [Mesh-Editor](#mesh_editor), [Platzierung & Animationen](#placement_studio), [Tempo & Prefabs](#speed_prefabs), und [Texturen](#workflow_overview) |
-| Werkzeuge | [Mod-Verwaltung](#mod_management), [Format-Explorer](#format_explorer), [Übersetzungen](#translation_studio), [Recherche](#research), und [Textsuche](#text_search) |
+| Erstellen | [Mesh-Editor](#mesh_editor), [Bewegung & Kampf](#placement_studio), [Audio & Sprachausgabe](#audio_studio), [Formänderung und Anpassung](#morph_refit), [Blender Bridge](#blender_bridge), und [Texturen](#workflow_overview) |
+| Werkzeuge | [Mod-Verwaltung](#mod_management), [Projekte & Konflikte](#projects_conflicts), [Format-Explorer](#format_explorer), [Übersetzungen](#translation_studio), [Recherche](#research), und [Textsuche](#text_search) |
 
 - Befolgen Sie beim ersten Ausführen die folgenden Schritte: [Checkliste zum Erststart](#first_run_checklist).
 - Die App startet im kompakten Arbeitsbereich.
@@ -155,8 +159,8 @@ Wenn etwas fehlschlägt, öffnen Sie [Fehlerbehebung und Grenzen](#troubleshooti
 | [Gegenstandssymbole](#guide-item-icons) | Vermögenswerte > Gegenstandssymbole |
 | [Mesh-Editor](#guide-mesh-editor) | Erstellen > Mesh-Editor |
 | [Entwürfe & Mods](#guide-mesh-editor) | Erstellen > **Entwürfe & Mods** |
-| [Platzierung & Animationen](#guide-placement-and-animations) | Erstellen > Platzierung & Animationen |
-| [Tempo & Prefabs](#guide-speed-and-prefabs) | Erstellen > Tempo & Prefabs |
+| [Bewegung & Kampf](#guide-placement-and-animations) | Erstellen > Bewegung & Kampf |
+| [Audio & Sprachausgabe](#guide-audio-and-voiceover) | Erstellen > Audio & Sprachausgabe |
 | [Texturen](#guide-textures) | Erstellen > Texturen |
 | [Mod-Verwaltung](#guide-mod-management) | Werkzeuge > Mod-Verwaltung |
 | [Dateiformate untersuchen](#guide-formats-and-research) | Werkzeuge > Dateiformate untersuchen |
@@ -349,7 +353,7 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 | Einzelheiten | Strukturierte Metadaten und Diagnosen. | Größen, Komprimierung, Paketbeschriftungen, Zeichenfolgen, Importzusammenfassungen, Vorschaudiagnosen und Warnungen prüfen. |
 | Gegenstandsfinder | Visuelle Gegenstandssuche unterstützt durch Gegenstandsinformationen, Lokalisierung, Symbole und Archivbeziehungen. | Suchen Sie nach Gegenstandsname/Kategorie, durchsuchen Sie Symbole, springen Sie zurück zu Archiveinträgen und wählen Sie eine Platzierungsquelle aus den aufgelösten Gegenstandsassets aus. |
 | Mesh-Aktionen | Untersuchung, Export und direkte Mesh-Erstellung. | Öffnen Sie die Datei in Mesh-Editor, exportieren Sie OBJ/FBX und deren Abhängigkeiten, prüfen Sie die Referenzen und halten Sie nicht zugehörige Workflows (HKX/Platzierung) getrennt. |
-| Platzierung & Animationen | Überprüfung der Geräteplatzierung und Animation. | Öffnen Sie den eigenen Arbeitsbereich unter „Erstellen“. HKX-Physikdateien öffnen sich im HKX-Physik-Editor über das Menü „Werkzeuge“ oder das Kontextmenü der Datei. |
+| Bewegung & Kampf | Ausrüstungsplatzierung, Animation und Kampfprüfung. | Öffnen Sie den eigenen Arbeitsbereich unter „Erstellen“. HKX-Physikdateien öffnen sich im HKX-Physik-Editor über das Menü „Werkzeuge“ oder das Kontextmenü der Datei. |
 
 - Paketstämme scannen und den ermittelten Archivindex lokal zwischenspeichern.
 - Filtern Sie nach Pfad, Paket, Ordner, wahrscheinlicher Rolle, Größe und Vorschaufähigkeit und wechseln Sie dann nach Bedarf zwischen flacher und Baumansicht.
@@ -362,7 +366,7 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Verwenden Sie **Körper- und Gesichtssuche** zum Durchsuchen von Charaktermodellen und Aussehensvarianten einschließlich Kreaturen und Reittieren, mit Miniaturen und eigener interaktiver Vorschau.
 - Verwenden Sie **NPC-Finder** , um einen NPC nach Name oder ID zu finden und jedes Teil aufzulisten, das seine Aussehensdatei aufführt: Rüstung, Körper, Kopf und Haare, jeweils mit seiner `.pac` -Datei.
 - Referenzierte Modelltexturen untersuchen, unterstützte Meshes als OBJ/FBX mit Abhängigkeiten exportieren oder eines direkt in Mesh-Editor öffnen. Ersetzen/Import-Vorschau, Austauschen, Materialbearbeitung und Übergabe von Texturwerkzeugen sind keine Mesh-Aktionen der Kategorie Archiv-Browser.
-- Verwenden Sie [Platzierung & Animationen](#placement_studio) um unterstützte Ausrüstungsplatzierung, Anbindungspunkte und Animationsersetzungen zu prüfen.
+- Verwenden Sie [Bewegung & Kampf](#placement_studio) um unterstützte Ausrüstungsplatzierung, Sockel, Animationsersetzungen und die Kampfereignisse einer Bewegung zu prüfen.
 - Verwenden Sie [Prefab-Inspektor](#prefab_inspector) um zu ändern, woraus ein Prefab besteht, und es als Mod zu speichern.
 - DDS-Einträge hier ansehen und extrahieren, ohne sie zu bearbeiten.
 - Sicherung wiederherstellen... stellt die Archivdateien wieder her, die eine ältere CDMW-Version im Spiel geändert hat, aus der Sicherung, die sie damals angelegt hat. Es fragt vor dem Schreiben nach und stellt nur die Dateien wieder her, die diese Sicherung enthält. CDMW selbst ändert die Spielarchive nicht mehr; alles, was es erstellt, ist eine Mod. Es schreibt eine Datei nur innerhalb des Spielordners zurück, auf den CDMW eingestellt ist; eine Sicherung für einen anderen Spielordner wird abgelehnt, bevor etwas geschrieben wird, und die Meldung nennt die Datei.
@@ -542,29 +546,29 @@ Bei der Suche nach Sounds werden zuerst Soundbanks und Textmetadaten geprüft.
 
 #### Ein Aktionsdiagramm bearbeiten
 
-1. Klicke im Archiv-Browser auf **Aktionsdiagramme** und wähle **Aktionsdiagramm nach Charakter finden...**, wähle den Waffenslot eines Charakters und klicke auf **Diagramm bearbeiten**. Du kannst auch mit der rechten Maustaste auf ein Aktionsdiagramm (.paac) klicken und **Aktionsdiagramm bearbeiten...** wählen.
+1. Klicke im Archiv-Browser auf **Aktionsdiagramme** und wähle **Aktionsdiagramm nach Charakter finden...**, wähle den Waffenslot eines Charakters und klicke auf **Diagramm bearbeiten**. Du kannst auch mit der rechten Maustaste auf ein Aktionsdiagramm (.paac) klicken und **Aktionsdiagramm bearbeiten (Experimentell)...** wählen.
 1. Unter jedem Slot listet die Suche die Diagramme auf, die das Diagramm des Slots einbindet. Welches Diagramm abgespielt wird, hängt von den ausgerüsteten Waffen ab; prüfe also den Slot für diese Ausrüstung und die Diagramme, die er einbindet: Kliffs Leerlauf mit zwei Waffen kommt aus dualweapon_upper, das sein SubWeapon-Diagramm einbindet.
 1. Wähle auf dem Tab Animationen eine Animation aus. Ändere ihren Clip oder Blend-Space und klicke auf **Für diese Animation festlegen**; andere Animationen, die denselben Clip abspielen, behalten ihren.
 1. **Clip-Länge übernehmen** setzt das Clip-Ende der Animation auf die Länge des Clips im Feld Clip. **Im Archiv-Browser zeigen** findet diesen Clip, damit du ihn in der Vorschau ansehen kannst, während der Editor geöffnet bleibt.
 1. Klicke auf **Andere Diagramme mit diesem Clip...**, um zu sehen, welche anderen Diagramme den ausgewählten Clip abspielen und welche Charaktere sie nutzen. Das Spiel wählt ein Diagramm nach Charakter und Waffe in der Hand, also markiere jedes Diagramm, das sich ändern soll, und klicke auf **In markierten Diagrammen ändern**; sie erhalten beim Export dieselbe Clip-Änderung im selben Mod.
 1. Gib neue Zeitwerte in der Spalte Neu unter Zeitsteuerung ein. Die Diagramm-Geschwindigkeitsrate über den Tabs skaliert das ganze Diagramm.
 1. Manche Bewegungen wie Ausweichen und Rollen werden eventuell aus dem Unterkörper-Diagramm des Charakters abgespielt (bei Kliff basic_lower). Wenn eine Zeitänderung im Spiel nicht sichtbar ist, prüfe auch dieses Diagramm.
-1. Wähle unter Frame-Ereignisse ein Ereignis aus, um seinen Sockel, sein Ausrüstungsteil, seinen Effekt, sein Prefab oder seinen Sequenzer zu ändern, oder Modus und Überblendzeit eines Sockel-Ereignisses. Wähle Nur diese Animation oder Jede Animation, die dieses Ereignis nutzt, und klicke dann auf **Ereignisfelder festlegen**.
+1. Wähle unter Frame-Ereignisse ein Ereignis aus, um seinen Sockel, das Ausrüstungsteil, den Effekt, das Prefab oder den Sequenzer oder den Modus und die Überblendzeit eines Sockel-Ereignisses zu ändern. Wähle „Nur diese Animation“ oder „Jede Animation, die dieses Ereignis verwendet“ und klicke dann auf „**Ereignisfelder festlegen**“. Kampfereignisse (Angriff, Projektil, Sound, Stimme, Zeitskalierung, Kamerawackeln, Rotation und Illusion) listen außerdem typisierte Zahlen, und Sound-Ereignisse zeigen ihre Wwise-Namen; was eine Zahl im Spiel bewirkt, ist nicht belegt.
 1. Wähle auf dem Tab Namen und Pfade eine Tabelle, wähle einen Eintrag aus und klicke auf **Überall ersetzen**, um jede Verwendung im Diagramm zu ändern.
 1. Klicke auf **Anwenden und neu lesen**. Die Tabellen und die Änderungsliste zeigen jetzt, was das bearbeitete Diagramm enthält.
 1. Klicke auf **DMM-Mod exportieren...**, gib dem Mod einen Namen und klicke auf **An DMM senden**; aktiviere ihn dann in DMM und klicke auf Mount. **Mod-Ordner speichern...** schreibt denselben Mod-Ordner an einen anderen Ort.
 1. Um mehrere Diagramme als einen Mod auszuliefern, exportiere jedes Diagramm unter demselben Mod-Namen und setze den Haken bei Die anderen Diagramme in einem Mod mit diesem Namen behalten. Um einen Mod später fortzusetzen, klicke auf **Aktionsdiagramme**, wähle **Aktionsdiagramm-Mod öffnen...** und wähle seinen Ordner.
 
-Nur die oben genannten Felder lassen sich ändern.
+Nur die oben aufgeführten Felder können hier geändert werden.
 
 > [!NOTE]
-> - Verzweigungen, Bedingungen und andere Inhalte von Frame-Ereignissen bleiben wie ausgeliefert, und die gemeinsamen commonactioninfo-Tabellen können nicht bearbeitet werden.
-> - CDMW warnt, wenn ein Clip, Blend-Space oder Sequenzer nicht in den Archiven des Spiels liegt oder ein Sockel-, Teil- oder Effektname nicht im Diagramm vorkommt; ein Sockel oder Teil, den der Charakter nicht hat, bewirkt nichts.
+> - Verzweigungen, Bedingungen und andere Inhalte von Frame-Ereignissen bleiben wie ausgeliefert, und die gemeinsamen commonactioninfo-Tabellen können nicht bearbeitet werden; Bewegung & Kampf bearbeitet Kampffenster und Werte von Verzweigungsfenstern und fügt Frame-Ereignisse und Fenster hinzu oder entfernt sie.
+> - CDMW warnt, wenn ein Clip, Blend-Space oder Sequenzer nicht in den Archiven des Spiels ist oder wenn ein Sockel-, Teil- oder Effektname nicht im Diagramm vorkommt; ein Sockel oder Teil, den der Charakter nicht hat, bewirkt nichts.
 
-Ist ein neuer Clip länger oder kürzer, passe die Start- und Endzeit der Animation an.
+Ist ein neuer Clip länger oder kürzer, passe die Start- und Endzeiten der Animation an.
 
 > [!WARNING]
-> Clip-Änderungen (sobald jedes Diagramm geändert war, das den Clip abspielt), die Diagramm-Geschwindigkeitsrate und Geschwindigkeitsfenster haben im Spiel funktioniert; andere Zeitwerte und Ereignisänderungen wurden im Spiel noch nicht getestet.
+> Clip-Änderungen (sobald jedes Diagramm, das den Clip abspielt, geändert wurde), die Tempo-Rate des Diagramms und Tempo-Fenster funktionierten im Spiel; andere Timing-Werte und Ereignisänderungen wurden noch nicht im Spiel getestet.
 
 - Die Asset-Familie listet die Ereignismetadaten eines Clips, seinen Distanz-LOD und die Kopien in anderen Sprachausgaben als Pfadstruktur auf.
 - Ein Lippensynchron-Clip und die Sprachzeile mit demselben Namen und derselben Sprache werden als Zeilenname gepaart; keine der Dateien nennt die andere.
@@ -578,29 +582,27 @@ Dateien über 32 MiB werden übersprungen; die Suche läuft in begrenzten Stapel
 > [!NOTE]
 > Prüfe die Anzahl übersprungener, unlesbarer und nicht unterstützter Dateien; keine Treffer bedeutet nicht ungenutzt.
 
-Um zu ändern, wie schnell Bewegungen, Prefab-Effekte oder KI-Bewegung abspielen, nutze [Tempo & Prefabs](#speed_prefabs) unter Erstellen.
-
-> [!WARNING]
-> Klicke auf **Aktionsdiagramme** und wähle Tempo & Prefabs (experimentell)..., oder klicke mit der rechten Maustaste auf ein Aktionsdiagramm (.paac), um es mit dem Satz dieses Diagramms zu öffnen.
+- Um zu ändern, wie schnell Bewegungen abgespielt werden, nutze [Bewegung & Kampf](#placement_studio) unter Erstellen.
+- Klicken Sie auf **Aktionsdiagramme** und wählen Sie „Animationstempo in Bewegung & Kampf (Experimentell)...“, oder klicken Sie rechts auf ein Aktionsdiagramm (.paac), um Bewegungen & Tempo > Tempo für den Satz dieses Diagramms zu öffnen. „In Bewegung & Kampf öffnen“ zeigt Kampfereignisse und Combos des Diagramms.
 
 > [!WARNING]
 > Spieltabellenwerte bearbeiten bietet außerdem KI-Bewegungsgeschwindigkeiten und die Tempo-Rate geschobener Objekte an (experimentell, im Spiel nicht getestet).
 
 #### Spieltabellenwerte bearbeiten
 
-1. Klicken Sie im Archiv-Browser mit der rechten Maustaste auf eine Spieldatentabelle (`.staticinfoheader` oder `.staticinfobody`), etwa inventory oder dropsetinfo, und wählen Sie **Spieltabellenwerte bearbeiten...**.
-1. Wählen Sie eine Tabelle, klicken Sie auf **Tabelle laden** und wählen Sie dann eine Zeile aus. Geben Sie einen Teil eines Namens oder einen Schlüssel ein, um die Zeilen zu filtern.
-1. Wählen Sie einen Wert aus, geben Sie den neuen Wert ein und klicken Sie auf **Wert festlegen**. Die Änderungsliste sammelt alle Änderungen dieses Mods über alle Tabellen hinweg.
-1. Geben Sie dem Mod einen Namen und klicken Sie auf **DMM-Mod schreiben…**, aktivieren Sie ihn dann in DMM und klicken Sie auf Mount.
+1. Wählen Sie im Archiv-Browser eine dekodierte Spieldatentabelle (`.staticinfoheader` oder `.staticinfobody`) und klicken Sie auf **Tabelle bearbeiten...**, oder klicken Sie mit der rechten Maustaste darauf und wählen Sie **Spieltabellenwerte bearbeiten...**.
+1. Wählen Sie eine unterstützte Tabelle und klicken Sie auf **Tabelle laden**. Gängige Gameplay-Tabellen öffnen mit kuratierten Bezeichnungen; aktivieren Sie **Alle sicheren Werte (Experimentell)** (bei den übrigen dekodierten Tabellen automatisch aktiv), um jede geprüfte Zahl fester Breite oder jeden Schalter zu bearbeiten, während Schlüssel, Anzahlen und Referenz-IDs schreibgeschützt bleiben.
+1. Filtern Sie Zeilen nach lokalisiertem Namen, internem Namen oder Schlüssel (bei Bedarf Mehr anzeigen nutzen), filtern Sie Felder oder aktivieren Sie **Schreibgeschützte Felder anzeigen** zur Orientierung. Bei untypisierten Rohfeldern wechseln Sie zwischen Vorzeichenlose Ganzzahl, Ganzzahl mit Vorzeichen und Gleitkommazahl, um lesbare Zahlen anzuzeigen oder einzugeben.
+1. Wählen Sie einen Wert, geben Sie den neuen Wert ein und klicken Sie auf **Wert festlegen**, oder nutzen Sie Stapelbearbeitung (Festlegen, Multiplizieren oder Addieren mit optionalem Min und Max) und klicken Sie auf **Zum Mod hinzufügen**, um alle passenden Zeilen auf einmal vorzumerken.
+1. Benennen Sie den Mod und klicken Sie auf **DMM-Mod schreiben…**, aktivieren Sie ihn in DMM und klicken Sie auf Mount. Verwenden Sie **Vorhandenen Mod öffnen…**, um einen früher geschriebenen Tabellen-Mod neu zu laden, oder **Lose Dateien exportieren…**, um die bearbeiteten Tabellendateien in einem Ordner zu speichern.
 
-- Angeboten werden Taschengrößen, Drop-Chancen und Mengen in Drop-Sets, die Chance, dass ein NPC seine Ausrüstung fallen lässt, die Erfahrung für jede Stufe, Fertigkeitsstufen und Abklingzeiten, Kopfgelderhöhungen, Söldnerlimits und Gameplay-Schalter.
-- Drop-Chancen werden in Millionsteln angegeben: 1.000.000 bedeutet jedes Mal.
+- **DMM-Mod schreiben…** bettet .cdpatch-Rezepte in das Mod-Manifest ein, damit **Konflikt-Inspektor** und **Patch-Zustand** kompatible Mods zusammenführen und neu anwenden können.
+- Drop-Chancen werden in Millionsteln angegeben: 1.000.000 entspricht immer.
 
 > [!NOTE]
-> - Zeilen, die der DLC ändert, behalten die übrigen Werte des DLC, und Zeilen, die nur im DLC existieren, können nicht geändert werden, weil DMM die Kopie einer DLC-Tabelle aus einem Mod nicht übernimmt.
-> - Um Tabellenänderungen mit einem neuen Gegenstand auszuliefern, verwenden Sie **Spieltabellenänderungen…** im Schritt Werte von Neuen Gegenstand erstellen; Gegenstandspakete (.cdmw) enthalten sie nicht.
+> Nur Werte fester Breite können geändert werden (keine Textänderungen oder neuen Zeilen); reine DLC-Zeilen sind aus Gründen der DMM-Kompatibilität gesperrt, und keine dieser Änderungen wurde im Spiel getestet.
 
-Keine dieser Änderungen wurde im Spiel getestet.
+Um Tabellenänderungen mit einem neuen Gegenstand auszuliefern, verwenden Sie **Spieltabellenänderungen…** im Werte-Schritt von Neuen Gegenstand erstellen.
 
 #### Sounds ersetzen und Soundbanks bearbeiten
 
@@ -696,7 +698,7 @@ Größe, Kopfskalierung, Farben und Schieberegler werden angezeigt, aber nicht a
 | Suchen Sie ein Charakter- oder Gegenstandsmodell | Suchen Sie nach Dateistamm, Ordner oder Namen im Spiel; Verwenden Sie das **Gegenstandsname** Spalte, wenn verfügbar. | Der Tooltip identifiziert direkte Namen und abgeleitete Navigationsnachweise, ohne eine zweite Tabellenspalte für die Konfidenz aufzuwenden. |
 | Angeben, welches Duplikat aktiv ist | Lesen Sie die **Staat** Spalte. | **Aktive Mod** ist die Ersatznutzlast, die derzeit ein Original übertrifft; **Schattiertes Original** oder **Verdeckte Mod** bedeutet, dass eine andere Zeile mit demselben virtuellen Pfad Priorität hat. |
 | Von einem Modell verwendete Texturen finden | Wählen Sie das Modell aus und klicken Sie auf **Asset-Familie**. | Gelöst bedeutet, dass die App einen Archiveintrag gefunden hat; Teilweise bedeutet, dass Metadaten vorhanden sind, aber einige Texturdecodierungen oder Archivdaten unvollständig sind. |
-| Geräteplatzierung überprüfen | Öffnen **Platzierung & Animationen**. | Bereiten Sie das Ziel und den Ersatz vor, vergleichen Sie deren Platzierung und Animation und überprüfen Sie dann die genauen Dateien vor dem Export. |
+| Geräteplatzierung überprüfen | Öffnen **Bewegung & Kampf**. | Bereiten Sie das Ziel und den Ersatz vor, vergleichen Sie deren Platzierung und Animation und überprüfen Sie dann die genauen Dateien vor dem Export. |
 | Materialwerte finden | Suchen Sie nach `.pac_xml`, `.pam_xml`, `.pamlod_xml`, oder `.pami` Begleitdateien. | Die Begleitdatei und ihre Asset-Familie als schreibgeschützten Kontext prüfen. Mesh-Editor bietet experimentelles **Leuchten**, Transluzenz und **Shader-Experimente** für unterstützte Teile mit erfassten Materialabhängigkeiten. |
 | Eine ausgewählte Datei verstehen | Öffnen **Einzelheiten**. | Zu den Details gehören Paket, Roh-/gespeicherte Größe, Komprimierung, Vorschaudiagnose, lesbare Zeichenfolgen und Importzusammenfassungen. |
 
@@ -814,8 +816,8 @@ Um Bearbeitungen wiederzuverwenden, speichert **Prefab-Bearbeitungs-JSON exporti
 - [Identität](#new_item_studio-3)
 - [Paket fortsetzen](#new_item_studio-4)
 - [Modell und Platzierung](#new_item_studio-5)
-- [Statistiken und Preise](#new_item_studio-6)
-- [Effekte & Vorteile](#new_item_studio-7)
+- [Werte, Vorteile & Preise](#new_item_studio-6)
+- [Visuelle Effekte](#new_item_studio-7)
 - [Verteilung](#new_item_studio-8)
 - [Ausgabe](#new_item_studio-9)
 - [Fehlerbehebung](#new_item_studio-10)
@@ -839,8 +841,8 @@ Um Bearbeitungen wiederzuverwenden, speichert **Prefab-Bearbeitungs-JSON exporti
 1. **Vorlage**: Suchen Sie nach internen Namen, Gegenstandsschlüsseln, Ausrüstungstypen oder einem beliebigen verfügbaren Namen in der Spielsprache. In der Tabelle werden englische Namen angezeigt, sofern verfügbar.
 1. **Identität**Behalten Sie die zugewiesenen IDs bei oder wählen Sie „Manuell“. Englische Namen sind erforderlich; Bei fehlenden Einträgen in der Gegenstandssprache wird auf Englisch zurückgegriffen.
 1. **Modell und Platzierung**: Behalten Sie die Vorlage bei oder importieren Sie glTF, GLB, OBJ, DAE, FBX oder einen ZIP. FBX benötigt den konfigurierten Konverter. Überprüfen Sie Platzierung, Materialien, Varianten, Farbstoffe und das Symbol.
-1. **Statistiken und Preise**: Rohspielwerte mit der Vorlage vergleichen. Erweiterte Statistikänderungen bleiben experimentell.
-1. **Effekte & Vorteile**: Wählen Sie spielrelevante Perks getrennt von visuellen Effekten. Standardmäßig sind höchstens vier Perks erlaubt; fünf bis acht erfordern den experimentellen Modus. Übernehmen Sie die vorbereitete Effektplatzierung, bevor Sie den Plan erstellen.
+1. **Werte, Vorteile & Preise**: Vergleiche rohe Spielwerte mit der Vorlage, wähle Gameplay-Vorteile, Sockel und Boni und prüfe Reparaturen, Gegenstandsregeln und Spieltabellenänderungen in Tabs neben einer Übersichtskarte. Erweiterte Werteänderungen bleiben experimentell.
+1. **Visuelle Effekte**: Wähle einen visuellen Effekt getrennt von Gameplay-Vorteilen, platziere ihn und beurteile ihn auf dem Tab „Bühne“. Wende die vorbereitete Effektplatzierung vor der Planung an.
 1. **Verteilung**: Prüfen Sie Händler, Herstellungsrezepte, unterstützte Belohnungsquellen und Gegenstandsgruppen. Gespeicherte Verteilungswege fließen in den endgültigen Plan ein.
 1. **Ausgabe**: **Plan erstellen** ist schreibgeschützt. Exportieren Sie einen DMM-Mod-Ordner oder ein .cdmw-Gegenstandspaket.
 
@@ -913,7 +915,8 @@ Färbungen neuer Modelle benötigen eigene Zeilen für den Modellpfad und unters
 
 ### Gemälde
 
-- **Neues Gemälde...**, neben Suchen auf der Seite **Vorlage**, fügt eigene Bilder als neue Gemälde hinzu.
+> [!WARNING]
+> **Neues Gemälde (Experimentell)...**, neben Suchen auf der Seite **Vorlage**, fügt eigene Bilder als neue Gemälde hinzu.
 
 1. Wählen Sie einen Rahmen (die Rahmen, die die Gemälde des Spiels verwenden, nach Größe aufgelistet), ein PNG- oder JPG-Bild und ob das Bild die Leinwand füllt oder ganz gezeigt wird.
 
@@ -1047,9 +1050,28 @@ Um eine Kreatur, ein Reittier oder ein anderes Modell, das kein Gegenstand ist, 
 - Dabei werden gemeinsame Shrink-Regeln geändert.
 - Erstellen Sie daher eine DMM-Ausgabe statt eines Item-Pakets und testen Sie im Spiel; die Vorschau zeigt es nicht.
 
+- Darstellung fasst **Leuchten**, Transluzenz, Oberfläche und die Shader-Experimente in Karten zusammen.
+- Materialfinish und Maps bietet sechs Finish-Voreinstellungen; **Auf ausgewähltes Teil anwenden** setzt Oberflächenfarbe, Rauheit und Metallic des gewählten Teils als Ausgangspunkt.
+- Außerdem listet es die Texturmaps des Vorlagenmodells mit Vorschaubildern auf.
+- **Ersetzen…** tauscht nur für den DMM-Export eine Map aus und **Zurücksetzen** setzt die Quelle zurück; die Vorschau zeigt weiterhin die Quelltextur.
+- Farbmaps akzeptieren ein Bild, andere Maps benötigen eine DDS. „**Plan erstellen**“ hält an und nennt den Grund bei einem Gegenstandspaket, einem Gegenstand mit Varianten oder einem Ersatz, der nicht mehr auf diesem PC gespeichert ist.
+
+- **PBR / Masken in 3D malen…** öffnet das Modell im Mesh-Editor, wo du 3D PBR Paint wählst.
+- **In Blender bearbeiten…** sendet das Modell sofort an Blender, wenn es bereits im Mesh-Editor geöffnet ist, und öffnet es sonst zuerst dort.
+
+Farbstoffe enthält Testfarbstoffe (nur Viewport).
+
+> [!NOTE]
+> Setze einen Haken bei **Testfarbstoffe am Modell in der Vorschau zeigen**, wähle einen Slot unter **Anwenden auf:** und ein Farbfeld aus **Farbpalette:**, das die Farbstoffgruppen des Spiels auflistet oder, wenn der Spielordner nicht gelesen werden kann, eine als solche gekennzeichnete kuratierte Auswahl.
+
+- **Eigene Farbe…** wählt eine beliebige Farbe.
+- **Maskenkanäle** hebt die R-, G- und B-Bereiche hervor und schaltet die Vorschau auf die Ansicht „Ebenenmaske“ um.
+- **Farbstoffmaske in 3D malen…** öffnet den Mesh-Editor.
+- Testfarbstoffe gelangen nie in den Entwurf oder einen Export, und kein Farbstoff wurde im Spiel mit den Palettenfarben verglichen.
+
 <a id="new_item_studio-6"></a>
 
-### Statistiken und Preise
+### Werte, Vorteile & Preise
 
 1. Vergleiche Rohwerte vor einer Änderung mit der Vorlage.
 
@@ -1057,6 +1079,14 @@ Um eine Kreatur, ein Reittier oder ein anderes Modell, das kein Gegenstand ist, 
 
 > [!WARNING]
 > Erweiterte Werte, zusätzliche Stufen und Boni sind experimentell; ein vom Editor akzeptierter Wert beweist nicht, dass das Spiel ihn wie beabsichtigt auswertet.
+
+> [!NOTE]
+> Fünf Tabs stehen neben einer Live-Übersicht der Rohwerte des Gegenstands; sie bewertet nicht das Balancing.
+
+- **Kampfwerte & Preise**: Bearbeite die Verbesserungsleiter und die Preise. Wähle eine Wertespalte, wähle eine **Leiterkurve** (Linear, Sanfter Übergang, Exponentiell oder × Faktor) und wähle **Auf ausgewählte Wertespalte anwenden** um ihre Stufen neu zu schreiben.
+- **Vorteile, Sockel & Boni**: Wähle Vorteile aus durchsuchbaren Listen, eingegrenzt durch die **Alle**, **Stat-Edelsteine** und **Abyss-Fertigkeiten** Chips. Vier Vorteile sind die Standardgrenze; fünf bis acht erfordern den experimentellen Modus. Sockelfreischaltungskosten haben eine Materialauswahl, und angeborene Boni lassen sich über Verbesserungsstufen innerhalb des mitgelieferten Bereichs skalieren.
+- **Herstellung, Reparaturen & Extraktion** und **Gegenstandsregeln & Erweitert**: die Seiten von „Gegenstandseinstellungen“ weiter unten. Verbesserungs- und Herstellungsrezepte bleiben unter „**Verteilung**“.
+- **Spieltabellen / .cdpatch**: ändere Werte in anderen Spieltabellen oder wähle **.cdpatch-Rezept anhängen…** um begleitende Tabellenregeln hinzuzufügen. Beide erreichen nur DMM-Mod-Ordner. „**Plan erstellen**“ hält an und nennt den Grund bei einem Gegenstandspaket, einer Tabelle, die „Neuen Gegenstand erstellen“ nicht schreibt, einer Tabelle, die dem Spiel fehlt, oder einem abgelehnten oder widersprüchlichen Rezept.
 
 - Stufe, Erforderliches Level und Maximale Haltbarkeit übernehmen die Vorlage, bis sie geändert werden.
 - **Zurücksetzen** stellt die Übernahme wieder her.
@@ -1152,24 +1182,21 @@ Undurchsichtige Hilfsdaten und Laufzeitsuchen bleiben Quellabhängigkeiten.
 
 <a id="new_item_studio-7"></a>
 
-### Effekte & Vorteile
+### Visuelle Effekte
 
-1. Durchsuchen Sie die Effekte, filtern Sie nach Kategorie oder zeitlichem Verhalten und prüfen Sie den gewählten Effekt in der platzierten Vorschau.
-1. Prüfen Sie Ebenen, Emitter und Anbringung und übernehmen Sie vorgemerkte Änderungen vor der Planung.
+1. Effekte durchsuchen, nach Kategorie oder Timing filtern und den ausgewählten Effekt in der platzierten Vorschau prüfen.
+1. Ebenen, Emitter und Anbringungsplatzierung prüfen und vorbereitete Änderungen vor der Planung anwenden.
 
-- Visuelle Effekte und spielerische Vorteile sind getrennt.
+- Visuelle Effekte und Gameplay-Vorteile sind getrennt; Vorteile wählen Sie unter Werte, Vorteile & Preise.
 
-> [!WARNING]
-> Behalten Sie die Standardgrenze von vier Vorteilen bei, sofern Sie nicht ausdrücklich die experimentelle höhere Grenze testen.
+- Der Tab „Bühne“ ändert nur das Aussehen der Vorschau und nie das, was exportiert wird.
+- **Hintergrund** bietet Studio, Dunkle Arena, Dämmerung und Nachtfackel (und dämpft das Umgebungslicht entsprechend).
+- **Gegenstand durch den Effekt beleuchten** fügt bis zu vier geclusterte Punktlichter aus leuchtenden Partikeln und Blitzen auf Gegenstand und Boden hinzu.
+- **Bewegung** (Statisch, Leichtes Schwanken, Waffenschwung, Kreisbahn) bewegt das Bühnenobjekt, damit nicht-lokale Partikel und Bänder Spuren im Weltraum ziehen, und **Bühnenboden anzeigen** schaltet die Bodenebene um.
+- Deaktivieren Sie einen Emitter zum Stummschalten, wählen Sie **Nur Auswahl** um einen zu isolieren, oder wählen Sie **Alle anzeigen** um alle wiederherzustellen.
 
-> [!NOTE]
-> Sprite-Partikel ignorieren ungenutzte Mesh-Verweise, damit fehlende Mesh-Dateien sie nicht ausblenden.
-
-- Mesh-Partikel behalten ihre Geometrie.
-- Bandspuren und bewegte Emitterpfade werden nicht vollständig simuliert.
-- Vom Träger erzeugte Partikel bleiben aus, wenn dessen Spawn-Anzahl null ist.
-- Partikel mit unendlicher Lebensdauer, etwa die Flamme in Torch 4, bleiben in der Vorschau dort, wo ihre festgelegte Lebensdauer endet, und spielen ihre Animation weiter ab; wie das Spiel sie danach bewegt, ist nicht entschlüsselt.
-- Schleife, standardmäßig aktiv, spielt einmalige Effekte erneut ab.
+- Der HDR-Durchlauf summiert additives Glühen ohne Abschneiden pro Partikel und rendert Szenenkopie-Brechung, 2D-RG-Verzerrung, getrennte Masken-/Basis-/Normaltexturen, vorzeichenbehaftete Fresnel-Kanten, beleuchteten Alpha-Rauch, GPU-instanziierte Meshes, kubische B-Spline-Bänder, gekreuzte Strahlen, 3D-Vektorfelder, 128-Sample-Spline-Pfade sowie Eltern-Kind-Sub-Emitter-Träger.
+- Dies sind an Shader-Disassemblierung und Originaldateien kalibrierte Offline-Näherungen und kein Live-Beweis im Spiel; exportierte Effekte stets im Spiel prüfen.
 
 <a id="new_item_studio-8"></a>
 
@@ -1349,14 +1376,15 @@ Wenn das funktioniert, erstellen Sie ein neues Paket mit Ihrem eigenen Modell, d
 - [Mesh-Bearbeitung abschließen](#mesh_editor-11)
 - [Mehrere Meshes gleichzeitig](#mesh_editor-12)
 - [Texturen bearbeiten](#mesh_editor-13)
-- [Materialfarben](#mesh_editor-14)
-- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-15)
-- [Mesh-Datei exportieren](#mesh_editor-16)
-- [PAC exportieren als…](#mesh_editor-17)
-- [Mod erstellen](#mesh_editor-18)
-- [Tastenkürzel](#mesh_editor-19)
-- [Hin und zurück mit Blender](#mesh_editor-20)
-- [Beispiele aus der Praxis](#mesh_editor-21)
+- [3D PBR Paint (experimentell)](#mesh_editor-14)
+- [Materialfarben](#mesh_editor-15)
+- [Gespeicherte Entwürfe und erstellte Mods](#mesh_editor-16)
+- [Mesh-Datei exportieren](#mesh_editor-17)
+- [PAC exportieren als…](#mesh_editor-18)
+- [Mod erstellen](#mesh_editor-19)
+- [Tastenkürzel](#mesh_editor-20)
+- [Hin und zurück mit Blender](#mesh_editor-21)
+- [Beispiele aus der Praxis](#mesh_editor-22)
 
 </details>
 
@@ -1375,7 +1403,9 @@ Wenn das funktioniert, erstellen Sie ein neues Paket mit Ihrem eigenen Modell, d
 
 ### Mesh öffnen und bearbeiten
 
-- Wählen Sie „**Im Mesh-Editor öffnen**“ für ein unterstütztes PAC, PAM oder PAMLOD. Die importierte Geometrie verwendet die verfügbare Route **Free Edit**.
+- Wählen Sie **Im Mesh-Editor öffnen** für eine unterstützte PAC-, PAM- oder PAMLOD-Datei im Archivbrowser, oder klicken Sie auf **Lokales Mesh öffnen...** (oder drücken Sie `Ctrl+Shift+P`), um ein loses oder nicht-originales PAC, PAM oder PAMLOD direkt von der Festplatte zu öffnen, ohne es in ein Archiv zu packen oder Spielarchive zu laden.
+- Sie können unterstützte Dateien auch direkt in den Mesh-Editor (einschließlich der 3D-Ansicht) ziehen: `.pac`, `.pam`, `.pamlod`, Mod-Ordner, bearbeitbare Roundtrip-Pakete oder `.glb`/`.gltf`/`.fbx`/`.obj`/`.dae` Ersetzungen, `.paa` -Posenclips oder Bild-/DDS-Texturen (werden in Texturen > **Bearbeiten** geöffnet).
+- Bei einem lokalen Mesh lädt CDMW benachbarte Material-Sidecar-Dateien, `.dds` -Texturen und `.pab` -Skelette zuerst aus dem Ordner der Datei und nutzt geladene Spielarchive für verbleibende Originalreferenzen. Eine reine Datei ohne spielrelativen Ordnerpfad kann nach GLB/FBX/OBJ exportiert oder gespeichert werden mit **PAC exportieren als…** (das ein Überschreiben der Quelldatei verweigert), während **Mod erstellen** einen spielrelativen Ordnerpfad erfordert.
 - Nutzen Sie Auswahl, Transformationen, Pinsel, Topologie, Bereinigung, Normalen, UVs, Ebenen und Morph & Refit, soweit aktiviert. Jedes deaktivierte Bedienelement erklärt seine Einschränkung.
 - **Exact Game Asset** behält geschützte Quelldatensätze bei. **Free Edit** ermöglicht unterstützte Geometrieänderungen für eine neue validierte Ausgabe.
 - Geometrieebenen funktionieren auch mit „Exakt“ für PAC-Dateien: Auswahl kopieren und Neue Ebene einfügen; beim **Abschließen** wird jede Kopie in das Spielteil geschrieben, aus dem sie stammt, nur in der höchsten Detailstufe. Eine Kopie muss innerhalb der Grenzen dieses Teils bleiben; PAM, PAMLOD und Archive Refit benötigen für neue Geometrie „**Freie Bearbeitung**“.
@@ -1399,8 +1429,9 @@ Wenn das funktioniert, erstellen Sie ein neues Paket mit Ihrem eigenen Modell, d
 - Die Lichter bleiben beim Drehen der Ansicht an Ort und Stelle und sind auf die Gegenstandssymbole des Spiels abgestimmt.
 - Die Vorschau hat ihre eigene Beleuchtung und Nachbearbeitung.
 
-1. Unter Studio (feste Lichter) ändern die Regler Nässe, Belichtung und Lichtdrehung im **Ansicht**-Bereich nur, wie die 3D-Ansicht aussieht, nicht das Mesh oder seine Dateien.
-1. **Zurücksetzen** stellt sie wieder her.
+1. Unter Studio (feste Lichter) bieten die Leiste und das Einblendmenü Ansichtsfenster-Schattierung oben rechts in der 3D-**Ansicht** (sowie der Ansicht-Bereich im Mesh-Editor) sechs integrierte Lichtumgebungen (Studio, Pywel-Tageslicht, Pywel-Sonnenuntergang, Bedeckter Wald, Mondnacht und Fackelbeleuchteter Innenraum), optionales Laden eigener .hdr-HDRIs sowie die Regler Lichtdrehung, Belichtung, Welt-Deckkraft, Unschärfe und Nässe.
+
+- Sie ändern nur das Aussehen der 3D-Ansicht, nicht das Mesh oder seine Dateien; **Zurücksetzen** stellt den Ausgangszustand wieder her.
 
 - Ansichtsmodus, Hintergrundfarbe, Beleuchtung und Boden sind im Mesh-Editor und in allen 3D-Vorschauen gleich eingestellt.
 - Neuen Gegenstand erstellen kann seinen eigenen Modus verwenden: **Dunkelmodus** oder **Globale Einstellungen verwenden**.
@@ -1736,11 +1767,37 @@ Replace Existing Hairstyle kann sie trotzdem exportieren.
 
 - Dafür wird das Skelett des Modells benötigt, das „Archiv-Browser“ automatisch zuordnet.
 
-1. Wählen Sie unter „**Aktiver Knochen**“ den Knochen aus; mit „**Knochen durchsuchen**“ finden Sie ihn anhand seines Namens. „**Gewichtsfarben**“ zeigt seinen Einfluss von Blau (0%) bis Gold (100%).
+1. Wähle den „Aktiven Knochen“; „**Knochen durchsuchen**“ findet ihn über den Namen, und mit „Knochen im Viewport wählen“ klickst du stattdessen einen Knochenpunkt an. „**Gewichtsfarben**“ zeigt seinen Einfluss von Blau (0%) bis Gold (100%).
 1. Wählen Sie Vertices aus und verwenden Sie dann „**Gewicht +**“ oder „**Gewicht –**“ mit „**Gewichtsschritt**“, „**Gewichte normalisieren**“ oder „**Übertragung vom Original**“.
 1. Damit ein starres Teil wie ein Horn einem einzelnen Knochen folgt, wählen Sie das Teil und diesen Knochen aus und erhöhen Sie sein Gewicht mit „**Gewicht +**“, bis es 100% erreicht.
 
-Ein Spielvertex speichert sechs Knochen, bei Stoff vier. „**Knochen einpassen**“ und „**Einflussbereich einpassen**“ bewegen nur die Kamera. „**Rig und Gewichte**“ verändert weder die Pose des Rigs noch erlaubt es das Malen mit einem Pinsel.
+- Die Knochenliste folgt dem Skelett und beginnt bei „Bearbeitbar (In PAC-Palette)“: den Knochen, für die diese Datei Gewichte speichert, den einzigen, die gewichtet werden können. „Alle .pab-Knochen“ fügt die übrigen hinzu, jeweils mit dem Grund, warum sie nicht gewichtet werden können, und „Nur gewichtete“ zeigt die Knochen, die dieses Mesh bewegen.
+- Bei einem getragenen Satz ist ein **Knochen** bearbeitbar, wenn ihn irgendein Teil speichert.
+
+**Gewichte prüfen und korrigieren**
+
+- **Gewichtsdiagnose** wählt jeden Scheitelpunkt der Kategorien Ohne Gewicht, Nicht normalisiert, Über Limit oder Stoff 4-Slot mit einem Klick aus.
+- **Gewichte des gewählten Scheitelpunkts** listet jeden ausgewählten Scheitelpunkt mit seinem Limit von 6 Knochen (4 bei Stoff). Tippe ein Gewicht, um es zu setzen; die anderen Knochen des Scheitelpunkts teilen sich den Rest.
+- **Nachbearbeitung und Bereinigung** hat die Pinsel Gewicht hinzufügen, Gewicht abziehen, Gewicht setzen und Gewichte glätten: Wähle einen und ziehe über das Modell. Jeder Strich ist ein Rückgängig-Schritt. Auto-Normalisieren behält den Wert des aktiven Knochens und verteilt den Rest, und L ↔ R-Symmetrie malt auch die gespiegelte Seite.
+- **Auswahl glätten**, **Setzen / Füllen**, **Winziges entfernen**, **L → R spiegeln** und **R → L spiegeln** bereinigen die ausgewählten Scheitelpunkte. Wähle für eine Spiegelung die empfangende Seite.
+- **Von Referenz übertragen** kopiert Gewichte von der nächstgelegenen Oberfläche eines anderen geöffneten Teils, gewählt unter Referenzteil. **Donor-PAC aus Spielarchiven...** und **Donor-PAC-Datei...** tun dasselbe mit einer PAC, die für dasselbe Skelett gemacht ist. Knochen werden über den Namen zugeordnet, und **Knochen**, die der Palette dieser Datei fehlen, werden verworfen.
+- **Gewichte in Blender malen (Experimentell)...** öffnet das Mesh in Blender im Weight Paint auf dem aktiven Knochen. Gib es mit „Prüfen und anwenden“ in **Blender Bridge** zurück; dann laufen die Prüfungen von Palette und 6 / 4 Knochen erneut.
+
+**Gewichte in einer Pose testen**
+
+- **Posenvorschau** biegt das Mesh, damit du die Gewichte prüfen kannst. Nutze X drehen, Y drehen und Z drehen am aktiven Knochen oder eine Schaltfläche unter Testposen (dieselben Posen wie bei **Blender Bridge**, hier als eingebaute Drehungen). „Knochen zurücksetzen“ und „Alle Posen zurücksetzen“ machen es rückgängig.
+- **.paa-Clip laden...** spielt eine extrahierte Animation ab, und **Aus Spielarchiven...** wählt eine aus den geladenen Spielarchiven. Nutze Abspielen, Pause und Scrubben; „Clip entfernen“ entfernt ihn.
+- **Posentest in Rig**, in den Cross-Body-Port-Optionen von Morph & Refit, öffnet diese Seite mit eingeschalteter Posenvorschau.
+
+- Ein Spiel-Scheitelpunkt hält sechs Knochen, bei Stoff vier.
+- **Knochen einpassen** und **Einflussbereich einpassen** bewegen nur die Kamera.
+
+> **⚠️ Warnung**
+>
+> - **Nur Vorschau:** eine Pose wird nur auf dem Bildschirm gezeigt und nie gespeichert. „**Abschließen**“, Exporte, Entwürfe und **Blender Bridge** behalten die Bindepose.
+> - Es ist das eigene Skinning von CDMW, nicht die Animation des Spiels, daher zeigt es nicht, wie sich der Gegenstand im Spiel verformt.
+> - Eine Übertragung wird abgelehnt, wenn die Auswahl weit von ihrem Donor entfernt ist, und ein Donor muss das Skelett dieses Meshes verwenden.
+> - Die Posenvorschau zeigt jeweils eine Datei: Öffne bei einem getragenen Satz ein Teil.
 
 </details>
 
@@ -1921,6 +1978,41 @@ Unpassende Formen müssen unter Umständen weiterhin manuell am Mesh bearbeitet 
 
 <a id="mesh_editor-14"></a>
 
+### 3D PBR Paint (experimentell)
+
+Malen Sie Farbe, Rauheit, Metallizität, Normale, Höhe, Emissiv und Deckkraft direkt auf das Modell, in Ebenen, die bearbeitbar bleiben.
+
+> [!WARNING]
+> Aufklappen **3D PBR Paint (experimentell)** wählen Sie im rechten Bedienfeld das Teil und einen Modus und dann **3D-Malen starten**.
+
+Die linke Maustaste malt, die rechte Maustaste dreht die Ansicht.
+
+- **Full PBR (Ebenen backen)** malt die Farb-, Material- und Normalmaps des Teils. Die Maskenmodi malen einen Kanal einer Detail-, Färbe-, Cutout-Alpha- oder EyeCover-Maske und lassen ihre anderen Kanäle unverändert.
+- **Ebenen & Smart-Masken** fügt Mal- und Füllebenen hinzu. **Mesh-Maps backen** backt Umgebungsokklusion, Krümmung, Welt-Normalen und Positionen, die **+ Kantenabnutzung**, **+ Hohlraum-Schmutz** und **+ Staub oben** als Masken verwenden.
+- **Höhe zu Normale** wandelt gemalte Höhe in Normalendetail um, Grün nach unten, wie das Spiel es liest. Texel, die Sie nicht gemalt haben, behalten die eigenen Normalen des Teils.
+- **Stiftdruck** lässt den Druck eines Grafiktablett-Stifts jeden Stempel formen. Eine Maus malt immer mit vollem Druck.
+- **PNG laden...** unter Abziehbild / Stencil lädt ein Bild zum Stempeln. Ein Abziehbild malt seine Farben; ein Stencil verwendet es als Maske. Es landet nur auf Vorderseiten, die die Kamera sieht.
+
+- Überlappende oder gespiegelte UVs legen mehrere Flächen auf dieselben Texel, sodass ein Strich dort alle davon malt.
+- Das Bedienfeld warnt vor dem ersten Strich.
+- **UV-Überlappung anzeigen** markiert diese Texel auf dem Modell und **Überlappung in 2D-Leinwand** markiert sie auf der UV-Leinwand.
+- CDMW sagt außerdem, welche anderen Spieldateien die von Ihnen gemalten Texturen verwenden.
+
+- **Auf Mesh anwenden** legt das Ergebnis in einem einzigen Rückgängig-Schritt auf das Modell und **Anwenden & DMM-Mod erstellen...** geht weiter zu **Mod erstellen**.
+- Ein Layered-Full-PBR-Teil wird als Plain-PBR-Material mit eigenen Texturen geschrieben.
+
+- Die Ebenen werden beim Malen mitgesichert.
+- **Abschließen** sichert sie im Entwurf; das Textur-Editor-Bedienfeld meldet, wenn sie noch nicht gesichert sind, und beim Schließen wird zuerst nachgefragt.
+- Setzen Sie den Entwurf fort und starten Sie 3D PBR Paint auf demselben Teil, um die Ebenen zurückzubekommen.
+- Die gebackenen Mesh-Maps sind ein lokaler Cache im Entwurf: Sie gehören nicht zum portablen Inhalt des Entwurfs und werden bei Bedarf neu gebacken.
+- **Malerei zurücksetzen** verwirft die gesicherten Ebenen des Teils.
+- Nachdem eine Textur eines Teils mit Full PBR ersetzt wurde, kommen die Ebenen mit einer Warnung zurück; auf einer Maske, die sich seit dem Malen anderweitig geändert hat, werden sie nicht zurückgelegt.
+
+- 3D PBR Paint wurde nur in CDMW geprüft.
+- Plain-PBR-Materialien sowie gemalte Cutout-Alpha- und EyeCover-Masken wurden im Spiel nicht geprüft.
+
+<a id="mesh_editor-15"></a>
+
 ### Materialfarben
 
 Die meiste Rüstung bezieht ihre Farbe aus Tönungen in ihrer Materialdatei, die ihre Farbmaske anwendet, nicht aus einer Basisfarbtextur.
@@ -1938,7 +2030,7 @@ Die meiste Rüstung bezieht ihre Farbe aus Tönungen in ihrer Materialdatei, die
 
 Die Vorschau nähert die Farbmaske des Spiels nur an; neue Farben wurden im Spiel nicht geprüft.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Gespeicherte Entwürfe und erstellte Mods
 
@@ -1956,7 +2048,7 @@ Beim nächsten Start nach einem unerwarteten Schließen listet CDMW die während
 - Wählen Sie **Neues Projekt...**, um zusammengehörige Arbeiten zu gruppieren, und dann **In Projekt verschieben...**, um die ausgewählten Entwürfe und Mods hineinzulegen. Wenn Sie ein Projekt löschen, bleiben seine Entwürfe und Mods erhalten.
 - Wählen Sie **Duplizieren...**, um einen Entwurf zu kopieren und eine Variante auszuprobieren, ohne das Original zu ändern.
 - Wählen Sie **Löschen...**, um einen Entwurf zu entfernen. Bei einer erstellten Mod behält **Aus Liste entfernen...** den Mod-Ordner; mit **Ordner öffnen** können Sie ihre Dateien selbst löschen.
-- Wählen Sie **Mod-Ordner hinzufügen...** für eine Mod, die mit einer früheren Version oder von jemand anderem erstellt wurde. **Weiter bearbeiten** öffnet ihr fertiges Mesh als neuen Bearbeitungsdurchgang, mit den Materialien, dem Skelett und den Texturen des Spiels.
+- Wählen Sie **Mod-Ordner hinzufügen...** für einen Mod aus einer früheren Version oder von jemand anderem, einschließlich benutzerdefinierter loser Meshes außerhalb des Basisspiels (angezeigt als Benutzerdefinierte Datei (nicht im Basisspiel)). Bearbeitung fortsetzen öffnet das fertige Mesh als neuen Durchgang mit lokalen oder Spielmaterialien, Skelett und Texturen.
 - **Mod-Ordner hinzufügen...** öffnet auch Mods, die nur pac_xml-Materialdateien enthalten. Nutzen Sie in einem großen entpackten Ordner die Namens- und Shaderfilter der Modellauswahl.
 - Wählen Sie zwei oder mehr erstellte Mods aus, die verschiedene Spieldateien ändern, etwa zwei Teile einer Rüstung, und wählen Sie Zu einer **Mod** kombinieren..., um sie in eine neue Mod zu schreiben. CDMW listet zuerst jede Datei auf, die die neue Mod enthalten wird, und ob sie eine lose Mod oder eine DMM-Archivgruppe wird; ändern zwei Builds dieselbe Spieldatei, nennt CDMW die Datei und beide Builds und schreibt nichts. Geben Sie einen Titel und einen neuen oder leeren Ordner außerhalb des Spielordners an und wählen Sie dann Kombinieren. Die ausgewählten Mods bleiben unverändert, und die neue Mod erscheint daneben in der Liste. Abbrechen hält an jeder Stelle an und hinterlässt keinen Ordner.
 - Neuen Gegenstand erstellen führt jedes .cdmw-Gegenstandspaket, das es schreibt, mit den Einstellungen auf, mit denen es geschrieben wurde. Wählen Sie das Paket aus und dann **Weiter bearbeiten**, um es in Neuen Gegenstand erstellen zu öffnen.
@@ -1981,7 +2073,7 @@ Kombinierte Mods wurden noch nicht im Spiel geprüft.
 - Nicht abgeschlossene Bearbeitungen kehren im Editor als ein Schritt zurück: Wiederhergestellte Bearbeitungen.
 - Ein von der Festplatte geöffnetes Mesh hat keinen Entwurf und behält seinen Verlauf nur, solange es geöffnet ist.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Mesh-Datei exportieren
 
@@ -2002,7 +2094,7 @@ Kombinierte Mods wurden noch nicht im Spiel geprüft.
 - Erhalten Sie in Blender die _CDMW_VERTEX_ID-Attribute für GLB oder die CDMW_VERTEX_ID-UV-Ebene für FBX, exportieren Sie die vorgesehenen Meshes und die Armature und schließen Sie alle Knocheneinflüsse ein.
 - Hin und zurück mit Blender, am Ende dieses Themas, beschreibt die Schritte und Exporteinstellungen in Blender.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### PAC exportieren als…
 
@@ -2016,7 +2108,7 @@ Wenn die Bearbeitung Begleitdateien oder mehrere Meshes benötigt, verwenden Sie
 > - Die Originalquelle kann nicht überschrieben werden.
 > - Das Umbenennen der PAC ändert keine Verweise in anderen Spieldateien.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Mod erstellen
 
@@ -2036,9 +2128,9 @@ Wenn die Bearbeitung Begleitdateien oder mehrere Meshes benötigt, verwenden Sie
 - Um auch deine Änderungen am Körper mitzuliefern, aktiviere **Körper einschließen** im Build-Mod-Fenster.
 
 > [!WARNING]
-> „**Schichten darunter erhalten (experimentell)**“ im Fenster „**Mod erstellen**“ verhindert, dass ein bearbeitetes Kleidungsstück die angehakten Kleidungsschichten schneidet, etwa Lowerbody für die Hose unter einem gekürzten Mantel.
+> „**Schichten darunter erhalten (experimentell)**“ im Fenster „**Mod erstellen**“ verhindert, dass ein bearbeitetes Kleidungsstück die angehakten Schichten schneidet, etwa Lowerbody für die Hose unter einem gekürzten Mantel oder Nude für die Haut, die ein gekürztes Kleidungsstück jetzt freilässt.
 
-- Das Ausblenden ganzer Teile bleibt unverändert.
+- Das Ausblenden ganzer Teile bleibt unverändert, daher kann andere Ausrüstung diese Schichten weiterhin ausblenden.
 - Der Mod liefert partshrinkdesc.xml mit und steht daher mit anderen Mods in Konflikt, die diese Datei mitliefern.
 
 > [!NOTE]
@@ -2056,15 +2148,15 @@ Schneidet das Kleidungsstück keine der gewählten Schichten weg, lässt der Bui
 - PAC exportieren als… schreibt nur die fertige PAC in den gewählten Pfad.
 - DMM-Archivgruppe schreibt das Mesh als Archivgruppe in einen Paketordner, den DMM über den Pfad bereitstellt; im Spiel wird nichts installiert. Frisuren werden immer so erstellt, zusammen mit ihrer Friseurauswahl.
 
-1. Texturen zum Bearbeiten von Texturen verwenden; Haaraussehen hat außerdem eine eigene Übergabe zur DDS-Bearbeitung.
-1. Neuen Gegenstand erstellen für eine neue Ausrüstungsidentität und Platzierung & Animationen für die Ausrüstungsplatzierung verwenden.
+1. Verwende Texturen für die Texturbearbeitung; Haaraussehen hat außerdem eine eigene Übergabe für die DDS-Bearbeitung.
+1. Verwende Neuen Gegenstand erstellen für eine neue Ausrüstungsidentität und Bewegung & Kampf für die Ausrüstungsplatzierung.
 
 Mesh-Editor folgt der gewählten Oberflächensprache.
 
 > [!NOTE]
 > Die verfügbaren Werkzeuge hängen weiterhin vom Quellformat, der gewählten LOD und dem Ausgabeweg ab.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Tastenkürzel
 
@@ -2085,7 +2177,7 @@ Mesh-Editor folgt der gewählten Oberflächensprache.
 - Seiten, die übrigen Auswahlformen, die Vorgangsoptionen und die Haarwerkzeuge haben anfangs keine Tasten.
 - Änderungen bleiben für spätere Sitzungen erhalten.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Hin und zurück mit Blender
 
@@ -2110,7 +2202,7 @@ Mit diesen Schritten bringen Sie ein Spiel-Mesh, das Sie in Blender verschoben, 
 
 Um Geometrie hinzuzufügen oder zu entfernen oder ein anderes Modell zu verwenden, nutzen Sie stattdessen Ersatz importieren…, wie im zweiten Beispiel unten.
 
-<a id="mesh_editor-21"></a>
+<a id="mesh_editor-22"></a>
 
 ### Beispiele aus der Praxis
 
@@ -2150,36 +2242,30 @@ Der Import behält die Größe und Position, mit der er exportiert wurde; **An O
 
 <a id="guide-placement-and-animations"></a>
 
-## Platzierung & Animationen
+## Bewegung & Kampf
 
 <a id="placement_studio"></a>
 
-- **Platzierung & Animationen** ändert, wo ein Charakter eine Waffe trägt und welche Animationen dazugehören, und speichert das Ergebnis als Mod für DMM.
+- **Bewegung & Kampf** (Authoring; früher Platzierung & Animationen) ändert, wo ein Charakter eine Waffe trägt, welche Animationen dazugehören, wie seine Aktionen kämpfen und ablaufen, und erstellt oder bearbeitet sogar `.paa` Clips, und speichert dann alles als einen Mod für DMM.
 
-1. Wählen Sie oben **Charakter**, **Waffe** und **Steckplatz** aus.
+1. Wählen Sie das **Charakter**, **Waffe** und **Steckplatz** oben, wenn Ausrüstung getragen wird; unter **Bewegungen & Animation** zeigt die obere Leiste die aktive Aktion sowie kontextabhängiges **Rückgängig / Wiederholen** (`Ctrl+Z` / `Ctrl+Y`), mit **Ansichtsfenster / Combo-Diagramm / Geteilt** oberhalb der 3D-Ansicht und der Wiedergabesteuerung darunter.
 
-- Die 3D-Ansicht liegt in der Mitte, die Registerkarten rechts: **Tragen**, **Animationen**, **Bearbeiten**, **Rüstung**, **Ihr Mod** und **Erweitert**.
-- Die Schaltfläche **?** neben den Registerkarten öffnet diese Seite.
+- Der rechte Bereich enthält vier Reiter: **Tragen & Passform**, **Bewegungen & Animation**, **Ihr Mod** und **Rig und Diagramme**.
+- Die Dateien des Spiels werden nur gelesen.
 
 **Eine Waffe an eine andere Körperstelle verschieben**
 
-1. Öffnen **Tragen**. **Wo es hängt** zeigt, wo die Waffe hängt und welche Hand sie hält. Fehlende Punkte werden erklärt, etwa ein Punkt für die Muskete der weiblichen Kliff-Figur, den ein anderer Mod hinzufügt. CDMW kann nur Punkte in den Spieldateien verschieben.
+1. Öffnen **Tragen & Passform > Tragen**. **Wo es hängt** zeigt, wo die Waffe hängt und welche Hand sie hält. Fehlende Punkte werden erklärt, etwa ein Punkt für die Muskete der weiblichen Kliff-Figur, den ein anderer Mod hinzufügt. CDMW kann nur Punkte in den Spieldateien verschieben.
 1. Wählen Sie eine Stelle unter **Verschieben nach**. Die Fußzeile sagt, was die Verschiebung bewirkt; fahren Sie mit der Maus darüber, um jede Zeile und Datei zu sehen, die sie ändert.
 1. Lassen Sie **Auf die andere Seite spiegeln** für einen Körper aktiviert, der die Waffe in der linken Hand hält, etwa Damiane oder einen weiblichen Kliff. Ein neuer Befestigungspunkt hängt die Waffe dann an die gespiegelte Stelle.
 1. Drücken Sie **Umhängen**. Waffe und Hülle bewegen sich gemeinsam, und nichts anderes, das an dieser Stelle hängt, bewegt sich mit.
-1. Optional: Öffnen Sie **Passform prüfen** und drücken Sie **Clipping prüfen**, oder probieren Sie Rüstung auf der Registerkarte **Rüstung** aus.
-
-**Zeilen für Waffe und Hülle…** listet die Zeilen im Deskriptor dieses Körpers auf, die bestimmen, wo Waffe und Hülle hängen.
+1. Optional: Clipping prüfen unter **Passform prüfen**, oder probieren Sie Rüstung an unter **Tragen & Passform > Rüstung**.
 
 **Position oder Winkel fein abstimmen**
 
-- Unter **Tragen > Feinabstimmung**, wählen Sie unter **Anpassen** ob Sie den Punkt des Gegenstands oder den Körperpunkt verschieben. Ein gemeinsam genutzter Körperpunkt verschiebt alle im Hinweis genannten Gegenstände. Die Änderung lässt sich speichern.
-- **Über die andere Schulter** spiegelt einen Rückenpunkt ohne linkes oder rechtes Gegenstück in jeder Datei des Körpers. Für Hüftpunkte verwenden Sie **Auf die andere Seite spiegeln** unter **Wo es hängt**.
-- **Hängen wie…** kopiert den Punkt eines anderen Gegenstands in die Datei des gewählten Gegenstands. Das ändert alle Modelle, die sich die Datei teilen, etwa alle Modelle eines Schildtyps.
-- **Auf dem Rücken** verschiebt eine Gegenstandsart an einem gemeinsamen Körperpunkt. Wählen Sie eine Richtung oder Drehung und ändern Sie sie mit − oder +. **Mit den gleich hängenden Dateien** verschiebt auch die anderen zugehörigen Dateien, etwa beide Scheiden. Einmal Rückgängig stellt alle wieder her.
-- Tragen Sie Werte ein für **Lage** oder **Winkel**, verwenden Sie die **Versetzen** und **Drehen** Pfeile mit ihrer Schrittweite, oder wählen Sie **Verschieben**, **Drehen** oder **Neigung** über der Ansicht und ziehen Sie den Gegenstand.
-- Um die Ansicht zu drehen, ohne den Gegenstand zu bewegen, halten Sie beim Ziehen Alt gedrückt oder ziehen Sie mit der rechten Maustaste.
-- Schalten Sie über der Ansicht zwischen **In der Hand** und **Weglegen** um. Das Menü **Zeigen** unter der Ansicht blendet Skelett, Beschriftungen, ungenutzte Punkte, Meshes und den massiven Körper ein oder aus.
+- Unter **Tragen > Feinabstimmung**, wählen Sie unter **Anpassen** , ob der Gegenstandspunkt oder der Körperpunkt verschoben wird. Ein gemeinsamer Körperpunkt verschiebt jeden im Hinweis genannten Gegenstand und kann gespeichert werden.
+- **Über die andere Schulter** spiegelt einen Rückenpunkt ohne Gegenstück in jeder Körperdatei; **Hängen wie…** kopiert den Punkt eines anderen Gegenstands in die Datei des gewählten Gegenstands; **Auf dem Rücken** versetzt eine Gegenstandsart über einen gemeinsamen Rückenpunkt samt ihren Dateien gleichmäßig.
+- Tragen Sie Werte ein für **Lage** oder **Winkel**, verwenden Sie **Versetzen** und **Drehen**, oder wählen Sie **Verschieben**, **Drehen** oder **Neigung** über der Ansicht und ziehen Sie den Gegenstand. Rechtsklick-Ziehen oder Alt+Ziehen dreht die Ansicht; wechseln Sie **In der Hand** / **Weglegen** über der Ansicht und verwenden Sie **Zeigen** darunter für Skelett, Beschriftungen und Meshes.
 
 > [!NOTE]
 > Eine manuelle Änderung an einem Gegenstandspunkt, den sich mehrere Plätze in derselben Datei teilen, lässt sich nicht speichern.
@@ -2188,57 +2274,52 @@ Der Import behält die Größe und Position, mit der er exportiert wurde; **An O
 
 - Die neuen Trageanpassungen wurden noch nicht im Spiel geprüft.
 
-**Zieh-Animationen zuweisen, die die neue Stelle erreichen**
+**Zieh-Animationen ersetzen & Übergabe-Timing korrigieren**
 
-1. Öffnen **Animationen** und wählen Sie **Zieh-Animationen ersetzen**.
-1. Drücken Sie **Passende Zieh-Animationen finden** für eine Übersicht, welche Zieh-Animationen welche Stelle erreichen, oder **Animationen einer anderen Waffe verwenden…** zum Übernehmen der Zieh- und Wegsteck-Animationen einer anderen Waffe. Sie sehen jede Datei, die geändert würde, und können sich das Ergebnis ansehen, bevor sich etwas ändert.
+1. Öffnen **Tragen & Passform > Ziehen ersetzen** , drücken Sie **Passende Zieh-Animationen finden** oder **Animationen einer anderen Waffe verwenden…** bevor sich etwas ändert.
+1. Öffnen **Tragen & Passform > Zeitsteuerung** und drücken Sie **Messen** , um jedes Ziehen und Wegstecken zu prüfen; wählen Sie Zeilen und drücken Sie **Auswahl verschieben** oder **Alle auf Kontakt verschieben**. Beinahe-Treffer werden nur verschoben, wenn sie ausgewählt sind.
 
-**Festlegen, wann die Hand die Waffe greift**
+**Bewegungen, Aktionsdiagramme und Animationen durchsuchen**
 
-1. Öffnen **Animationen > Zeitsteuerung** und drücken Sie **Messen**. Jede Zieh- und Wegsteck-Animation wird abgespielt, um den Moment zu finden, in dem die Hand die Waffe erreicht.
-1. Die Liste zeigt **Zu verschieben** standardmäßig an; wählen Sie **Alle** für alle Zeilen. Wählen Sie eine Zeile aus, um ihren Abstand unter der Ansicht zu sehen.
-1. Drücken Sie **Alle auf Kontakt verschieben** zum Verschieben aller sicheren Übergaben, oder wählen Sie Zeilen aus und drücken Sie **Auswahl verschieben**. Beinahe-Treffer werden nur verschoben, wenn Sie sie auswählen.
+1. Öffnen **Bewegungen & Animation > Bewegungen**.
 
-- **Durchsuchen** findet jede Animation im Spiel und spielt sie ab.
-- Tippen Sie in die Suchzeile, grenzen Sie nach Rig und Art ein und drücken Sie **Abspielen**.
+- Die Schaltfläche **Wird bearbeitet** Leiste über den Unter-Tabs zeigt immer die geladene Bewegung, das Diagramm, den Animationsindex, die Länge und eventuelle ungespeicherte Clip-Bearbeitungen:
 
-**Eine Animation ändern oder neu erstellen**
+- **Spielbare Sätze**: einen Satz wählen und eine Bewegung anklicken, um ihre Zeitleiste zu laden und sie sofort in 3D abzuspielen.
+- **Alle 558 Diagramme**: jedes Aktionsdiagramm einschließlich Bossen und NPCs; Kliffs und Damianes Diagramme behalten **Tragen & Passform**, während fremde Rigs nur als Skelett abgespielt werden – mit einem Klick auf die Schaltfläche **Zurück zum Charakter** Schaltfläche.
+- **Rohe .paa-Clips**: jeden Animationsclip in den Archiven nach Rig, Typ oder Name filtern und direkt abspielen.
 
-1. Spielen Sie eine Animation ab, öffnen Sie **Bearbeiten** und wählen Sie **Laufende Animation**. **Diese Pose** beginnt stattdessen eine neue Animation aus der Pose auf dem Bildschirm.
-1. Unter **Knochen posieren**, wählen Sie einen Knochen oder klicken Sie auf sein Gelenk in der Ansicht, bewegen Sie den Abspielkopf auf der Zeitleiste unter der Ansicht und drehen oder verschieben Sie den Knochen. Jede Änderung setzt dort einen Keyframe; zwischen Keyframes geht der Knochen sanft vom einen zum nächsten über. Ziehen Sie einen Keyframe, um ihn zu verschieben, oder klicken Sie mit der rechten Maustaste darauf, um ihn zu entfernen.
-1. Unter **Mit Hand oder Fuß ein Ziel erreichen**, bewegen Sie eine Hand oder einen Fuß, und Arm oder Bein beugen sich, um sie dorthin zu bringen. **Hier fixieren** hält sie an Ort und Stelle, etwa einen Fuß auf dem Boden, bis **Hier lösen**.
-1. Unter **Zeitsteuerung und Spiegelung**, ändern Sie die Geschwindigkeit, den verwendeten Teil, das Halten am Ende und die zurückgelegte Strecke, spielen Sie sie rückwärts ab oder spiegeln Sie links und rechts.
-1. Unter **Körperteile übernehmen**, übernehmen Sie einen Körperteil wie die Arme aus der ausgewählten Animation der Registerkarte **Animationen**. **Weitere Animation anhängen** spielt die gewählte Animation direkt nach dieser ab und blendet beide während der Überblendung ineinander über.
-1. Zum Animieren in Blender wählen Sie **Exportieren…**, animieren Sie die Gelenke in Blender, exportieren Sie glTF 2.0 mit der Animation und wählen Sie **Importieren…**. **Knochen** werden anhand ihres Namens zugeordnet.
-1. Prüfen **Ersetzt**, wo die ersetzte Spielanimation steht, und wählen Sie dann **Zu „Ihr Mod“ hinzufügen**. Entfernungskopien (LOD) werden nicht bearbeitet.
+**Ändern, wie schnell Bewegungen abgespielt werden**
 
-**Mod speichern**
+1. Öffnen **Bewegungen & Animation > Tempo festlegen** und setzen Sie Faktoren von 0,1× bis 5× für einen ganzen Satz, eine Bewegungsart, **Benannte Bewegungen** oder eine Bewegung; wählen Sie **Alle aufgelisteten Sätze** oder **Ausgehend von…** Voreinstellungen für die Stapelskalierung oder öffnen Sie einen früheren Tempo-Mod.
+1. Lassen Sie **Verknüpfte Diagramme auch ändern** aktiviert, damit gemeinsame Bewegungen zusammen skaliert werden, und drücken Sie dann **Zu „Ihr Mod“ hinzufügen**.
 
-1. Öffnen **Ihr Mod**. Jede Änderung wird in einfachen Worten aufgeführt; entfernen Sie das Häkchen bei allem, was wegbleiben soll, oder wählen Sie es aus und drücken Sie **Entfernen**.
-1. Geben Sie dem Mod einen Namen, wählen Sie **Mod-Ordner von DMM** oder **Ein Ordner meiner Wahl**, und drücken Sie **Als DMM-Mod speichern**.
-1. Setzen Sie in DMM das Häkchen beim Mod und drücken Sie Mount. Die README.txt des Mods nennt die Prüfungen im Spiel.
+**Sequenzer-Zeitleiste und Ereignisinspektor**
 
-Änderungen an den Ansatzpunkten eines Gegenstands werden meist gespeichert als `.sockets.xml.patch`.
+1. Wann **Bewegungen & Animation** geöffnet ist, spannt sich der **Sequenzer** über die gesamte Breite am unteren Rand des Fensters. Spuren sind gruppiert in einklappbare **Kampf**, **Audio & Effekte** und **Weitere Ereignisse** Bereiche mit einer eigenen **Klänge** Spur, **Alle Spuren anzeigen** Umschalter, **Sekunden / Bilder** Umschalter und Zoom-Steuerung.
+1. Klicken Sie auf leeren Spurplatz zum Springen, ziehen Sie einen Balkenrand zum Umterminieren, ziehen Sie den Balken zum Verschieben, doppelklicken Sie einen Soundbalken für Wwise-Audio oder klicken Sie auf **+ Am Abspielkopf hinzufügen** , um ein sicheres Diagrammereignis oder Zeitfenster einzufügen.
+1. Ein Klick auf einen Balken wechselt zu **Bewegungen & Animation > Ereignis**, mit übersichtlichen Steuerelementen (Wwise-Soundauswahl mit Vorschau, Diagramm-Referenzauswahl, Regler/Hinweise), **Nur diese Bewegung** / **Auf alle anwenden** Bereich, **Duplizieren** / **Löschen** und eine ausklappbare **Erweitert / Rohfelder** Schublade.
+1. In der Mittelansicht **Ansichtsfenster / Combo-Diagramm / Geteilt** öffnet die Knoten und lokalen Verzweigungen des Diagramms; Verweise auf externe Diagramme und gemeinsame Sätze werden neben dem Graphen gezählt.
 
 > [!NOTE]
-> Ein neuer Punkt kann die ganze Datei erfordern.
+> Feldbedeutungen über gespeicherte Typen/Offsets hinaus sind im Spiel nicht bewiesen, und Verzweigungen können nicht hinzugefügt, entfernt oder dupliziert werden.
 
-Wenn ein anderer Mod die ganze Datei mitliefert, kann er Ihre Patchdatei überschreiben.
+**Animationen erstellen oder erfassen (Motion-Capture & Animieren)**
+
+1. Öffnen **Bewegungen & Animation > Animieren**. Sowohl die Kampfspuren als auch die Mehrknochen-Keyframe-Spuren erscheinen gemeinsam im unteren Sequenzer. Unter **Erstellen & Aufnehmen**:  Drücken Sie **Live-Webcam-Steuerung** um Ihre Webcam direkt mit 30 FPS an den 3D-Charakter zu koppeln, sodass Sie den geskinnten Charakter, den aktiven Waffen-Befestigungspunkt (verstaut vs. in der Hand) und die Sockets schon vor der Aufnahme live mitverfolgen können. Kalibrieren Sie Ihre Blickrichtung mit **Neutral kalibrieren**, passen Sie Glättung/Oberkörper/Waffengriff/Spiegelung live an, nehmen Sie mit Countdown auf, schneiden Sie per Schieberegler direkt am 3D-Rig (**Anfang setzen** / **Ende setzen**), und klicken Sie auf **Auf Zeitleiste anwenden**. Drücken Sie **Video verfolgen / Studio…** , um humanoide Bewegungen aus einem `.mp4`/`.mov` -Video (mit In/Out-Schnitt) oder eine Live-Webcam mit CPU-ONNX-Pose-Modellen zu verfolgen, die bei der ersten Nutzung heruntergeladen werden (**Schnell / Webcam BlazePose 3D** oder **Hohe Genauigkeit / Video RTMW3D-L Körper + Hände**, oder wählen Sie ein lokales `.onnx` Datei). Die automatische Erfassung richtet sich an standardmäßige humanoide `Bip01` -Skelette ab und belässt Unterschenkel in neutraler Haltung, wenn nur der Oberkörper im Bild ist; Monster-/Boss-Kreatur-Rigs werden sauber abgelehnt. Drücken Sie **Mocap importieren…** für das Retargeting von `.bvh`, Mixamo/SMPL/Rokoko/Rigify/CMU `.glb`/`.gltf`, oder `.fbx` (über Blender) auf `Bip01`, mit einer bearbeitbaren Knochen-Zuordnungstabelle für benutzerdefinierte Rigs. Drücken Sie **In Blender bearbeiten** für den glTF-2.0-Austausch mit **Blender Bridge**, oder öffnen Sie **+ Mehr…** für **Leere Animation (Bindepose)**, **Aktuelle Pose halten** oder **Laufende Animation kopieren**.
+1. Unter **Bewegung anpassen**, live anpassen **Mocap-Bereinigung** Filter (**Glättung**, **An Ort und Stelle fixieren**, **Nur Oberkörper** über die Spielbeine, **Waffengriff beibehalten** , um Schwert-/Fingergriff zu bewahren, **Füße am Boden fixieren** IK und **Schleifen-Überblendung**) sowie **Speed**, Schneiden, Halten, Distanz, Gieren und L↔R-Spiegelung. Weicht die Cliplänge von der geöffneten Diagrammbewegung ab, bietet das Banner über der Zeitleiste **Bewegungs-Endzeit aktualisieren** oder **Ereignisse & Fenster skalieren**.
+1. Öffnen Sie die eingeklappte **Erweitert / Manuelle Bearbeitung** Schublade nur, wenn Sie rohes Clip-Durchsuchen, manuelle 3D-Knochen-**Drehen**/**Verschieben**-Gizmo-Keyframes, Pose kopieren/einfügen/spiegeln, Ziel erreichen/Fixieren-IK, **Körperteile übernehmen** oder **Weitere Animation anhängen**.
+1. Erfasste/importierte Clips verwenden standardmäßig **Nur diese Bewegung (benutzerdefiniertes .paa — experimentell)** , wenn eine Diagrammbewegung geöffnet ist (oder **Originale .paa-Datei überall ersetzen**), dann drücken Sie **Zu „Ihr Mod“ hinzufügen** oder **.paa exportieren…**. Einzelkamera-Tracking kann bei Drehungen/Verdeckungen Tiefenschwankungen zeigen, und neue/erfasste Clips bleiben bis zur Prüfung im Spiel reine Vorschau.
+
+**Blend-Spaces, Rig und Diagramme sowie Ihr Mod**
+
+1. **Rig und Diagramme** enthält **Befestigungspunkte**, **Angetriebene Knochen**, **Rig-Verhalten**, **Aktionsdiagramme**, **Dateiänderungen** und **Blend-Spaces**.
+1. Öffnen **Ihr Mod** , um jede Trage-, Clip-, Diagramm-, Tempo- und Blend-Änderung im Klartext zu prüfen, abzuwählen oder **Entfernen** Gegenstände und drücken Sie **Als DMM-Mod speichern**. In DMM einbinden und die erzeugte README-Checkliste im Spiel prüfen.
 
 > [!WARNING]
-> **Erweitert** bietet eine Auswahlliste mit Seiten: die vollständige Liste der Befestigungspunkte mit ihren Auswirkungen, neue Befestigungspunkte, Angetriebene Knochen (experimentell: das Spiel liest diese Dateien möglicherweise nicht), Rig-Verhalten, Neuausrichtung von Aktionsdiagrammen und die genauen Dateiänderungen.
-
-**Rückgängig** und **Wiederholen** gelten auch für Änderungen in **Beschränkungen** und **Rig-Verhalten**und stehen auch im Animationseditor zur Verfügung.
-
-> [!WARNING]
-> - **Experimentell:** Bearbeitete und neue Animationen, Ziel erreichen, Fixieren, Verbindungen und Timing-Anpassungen sowie Mods, die aus **Ihr Mod** gespeichert werden, wurden noch nicht im Spiel getestet.
-> - Prüfen Sie das Ergebnis im Spiel, bevor Sie sich darauf verlassen.
-
-Bei jedem Öffnen prüft das Werkzeug seine Kopien der Spieldateien gegen das installierte Spiel und aktualisiert sie nach einem Update.
-
-> [!NOTE]
-> - Änderungen, die vor einem Update vorgenommen wurden, können nicht gespeichert werden.
-> - Vorschauen und Prüfungen in diesem Werkzeug beweisen nicht das Verhalten im Spiel; testen Sie den Mod im Spiel.
+> - **Experimentell:** bearbeitete und neue `.paa` Animationen, benutzerdefinierte Clip-Verweise pro Bewegung, Ziel erreichen, Fixieren, Übergänge, Knochen-Gizmo-Posen, Kampfereignis-/Fenster-/Wert-/Struktur-/Blend-Bearbeitungen, Trage-Bearbeitungen und Mods, die aus **Ihr Mod** wurden im Spiel nicht getestet, sofern sie nicht über Live **Edit** geprüft wurden.
+> - Diagramm-Tempofenster und Diagramm-Temporate funktionierten im Spiel über Crimson Live **Edit**.
+> - Vorschauen in CDMW beweisen niemals das Verhalten im Spiel; testen Sie Mods im Spiel.
 
 [↑ Inhalt](#contents)
 
@@ -2246,54 +2327,188 @@ Bei jedem Öffnen prüft das Werkzeug seine Kopien der Spieldateien gegen das in
 
 <a id="guide-speed-and-prefabs"></a>
 
-## Tempo & Prefabs
+## Tempo & Prefabs (verschoben)
 
 <a id="speed_prefabs"></a>
 
-- **Tempo & Prefabs** (Erstellen) legt fest, wie schnell Dinge abspielen.
-- Es hat drei Seiten: **Animationstempo**, **Prefabs** und **Spieltabellen**.
+**Tempo & Prefabs** ist kein eigener Tab mehr:
+
+- **Animationstempo** wurden verschoben nach **Bewegungen & Tempo > Tempo** in [Bewegung & Kampf](#placement_studio).
+- **Spieltabellen** (KI-Bewegungsgeschwindigkeiten und geschobene Objekte) lassen sich bearbeiten über **Spieltabellenwerte bearbeiten...** in [Archiv-Browser](#archive_browser).
+- Für einzelne `.prefab` Dateien klicken Sie rechts auf eine `.prefab` in [Archiv-Browser](#archive_browser) und wählen Sie **Prefab-Inspektor öffnen (Schnelldialog)...**.
+
+Die Schritte für jede Seite befinden sich in ihrem neuen Abschnitt.
 
 > [!WARNING]
-> Alles hier ist experimentell, und die Spieldateien werden nur gelesen.
+> KI-Apps erreichen Tempo & Prefabs weiterhin über die experimentellen Tempo-Werkzeuge.
 
-**Animationstempo**
+[↑ Inhalt](#contents)
 
-1. Wähle einen Charakter und einen Satz. Ein Satz ist ein Aktionsdiagramm, etwa Zweihandschwert oder Basis (Beine). Beim ersten Besuch werden die Aktionsdiagramme des Spiels gelesen, was einige Sekunden dauert.
-1. Setze einen Faktor von 0.1x bis 5x: für den ganzen Satz, für eine Bewegungsart (Angriffe, Sprünge, Blocken und Parieren, Ausweichen, Ziehen und Wegstecken, Fortbewegung, Leerlauf), für Moves named oder für eine einzelne Bewegung. 2x spielt doppelt so schnell. Moves named nimmt Teile von Clipnamen, etwa finish, takedown, und gibt seinen Faktor jeder Bewegung, deren Clipname einen davon enthält. Der eigene Faktor einer Bewegung schlägt Moves named, und dieser schlägt den ihrer Art; der Faktor des ganzen Satzes skaliert zusätzlich die Rate des Diagramms.
-1. Lass Verknüpfte Diagramme auch ändern angehakt: Eine Bewegung kann aus einem anderen Diagramm abgespielt werden, daher zeigt eine Änderung an nur einem Diagramm im Spiel womöglich nichts.
-1. Prüfe die Übersicht, klicke auf **DMM-Mod exportieren...**, benenne den Mod und klicke auf **An DMM senden**, aktiviere ihn dann in DMM und klicke auf Mount. Sätze, die unter einem Modnamen exportiert werden, landen in einem Mod; ein Satz, der wieder auf 1x steht, verlässt ihn.
+---
+
+<a id="guide-audio-and-voiceover"></a>
+
+## Audio & Sprachausgabe
+
+<a id="audio_studio"></a>
+
+- **Audio & Sprachausgabe** (Erstellen) zeigt das Wwise-Audio des Spiels mit lesbaren Namen und macht aus Klangänderungen DMM-Mods.
+- Die Spielarchive werden nur gelesen; die Seiten schreiben ausschließlich über den Export als lose Mod.
+
+**HIRC & Ereignisse**
+
+1. Wählen Sie eine Soundbank nach Namen. Die Namen stammen aus den eigenen Soundnamen-Dateien des Spiels, sodass ein Ereignis seinen Namen zeigt und nicht nur eine Nummer.
+1. Öffnen Sie ein Ereignis, um seine Aktionen, Container, Sounds und Medien zu sehen. Wählen Sie einen Sound, um ihn vorzuhören: Die Wellenform zeigt Schleifenpunkte und Cue-Marker, und Abspielen und Stopp steuern die Wiedergabe.
+
+**Bus-Mixer**
+
+- Bus-Mixer listet die Busse der Laufzeit-Soundbank des Spiels auf.
+- Ändern Sie die eigene Verstärkung eines Busses (BusVolume) oder die Lautstärke der Sounds, die direkt zu ihm geleitet werden (Lautstärke), und klicken Sie dann auf **Lose Mod schreiben...**. Neu laden liest die Soundbank erneut.
+
+**Sprachausgabe & Skript**
+
+1. Filtern Sie Sprachzeilen nach Sprecher, Sprache und Basisspiel oder DLC; Nur benannte Zeilen blendet nummerierte Sounds aus. Der Dateiname jeder benannten Zeile besteht aus dem Sprecher, einem Unterstrich und dem Schlüssel ihres Untertitels, sodass der Untertitel daneben angezeigt wird.
+1. Abspielen lässt Sie eine Zeile anhören. **Untertitel in Übersetzungen bearbeiten** öffnet ihren Text. **WAV + Skript exportieren...** speichert WAV-Dateien und ein Skriptblatt; **Export abbrechen** stoppt den Vorgang.
+1. **Zu Stapelersatz hinzufügen** sendet eine Zeile an die nächste Seite.
+
+**Stapel & Konfigurationen**
+
+1. Unter Stapelersatz werden die Sprachzeilen aufgelistet, die Sie mit **Zu Stapelersatz hinzufügen** gesendet haben. Wählen Sie für jede **Ersatz wählen...** oder verwenden Sie **Dateien aus Ordner zuordnen...**, um Dateien nach Namen zuzuordnen; Entfernen nimmt eine Zeile heraus.
+1. Ein Ersatz kann eine selbst erstellte .wem sein oder eine WAV-Datei, die CDMW als 16-Bit-PCM schreibt. Sprachzeilen spielt das Spiel als Wwise Vorbis ab; eine Sprachzeile, die durch etwas anderes als eine .wem ersetzt wird, braucht daher Ihre eigene Wwise-Installation: Legen Sie den Pfad zu deren WwiseConsole.exe fest oder klicken Sie auf Erkennen und haken Sie die Vorbis-Option an, wenn Soundeffekte und Musik ebenfalls als Vorbis kodiert werden sollen. Ohne sie wird ein solcher Ersatz abgelehnt.
+1. **Stapel prüfen** listet auf, was jedes Element bewirkt und welche Probleme es gibt; danach erzeugt **Lose Mod schreiben...** die DMM-Mod.
+1. Sound-Konfigurationen zeigt die Sound-Konfigurationsdateien des Spiels nur zum Lesen.
 
 > [!NOTE]
-> **Ungenutzte anzeigen** über den Bewegungskategorien zeigt Kategorien an, die das ausgewählte Set nicht verwendet.
-
-- Um eine ganze Figur auf einmal zu ändern, wähle **Alle aufgelisteten Sätze** neben **Anwenden** auf.
-- Die Faktoren gelten dann für jeden Satz, den die Liste zeigt (tippe in Sätze suchen, um sie einzugrenzen), und Exportieren prüft alle, sagt dir, wie viele Sätze sich ändern und welche ausgelassen werden, und schreibt einen Mod.
-- Der Faktor für den ganzen Satz funktioniert nur mit einem Satz auf einmal.
-
-- **Ausgehen von…** füllt einen Ausgangspunkt ein, etwa Faster attacks (1.25x) oder Slow-motion finishers (0.5x); die Zahlen sind eine erste Schätzung, die du im Spiel anpasst.
-- **Ein Tempo-Mod von dir…** öffnet den Ordner eines Tempo-Mods, den CDMW geschrieben hat: Seine Sätze werden fett angezeigt und öffnen sich mit den Faktoren des Mods, und der nächste Export aktualisiert diesen Mod.
-
-- **Prefabs**: Wähle eine Kategorie und klicke auf Suchen, um Prefabs mit Tempowerten aufzulisten (Szenenkameras, drehende und windgetriebene Objekte, Wolkendrift).
-- Die erste Suche liest jedes Prefab und zeigt ihren Fortschritt; spätere Suchen sind schnell.
-
-> [!NOTE]
-> Wähle ein Prefab, dann öffnet sich der Prefab-Inspektor neben der Liste mit angehaktem Tempowerte.
-
-- Wähle Zeilen aus, klicke auf Mit Faktor skalieren..., dann auf **Änderungen speichern...** und wähle, wie das Prefab gespeichert wird.
-
-1. Die Spalte Tempowerte zeigt, wie viele Werte jedes Prefab enthält und welche; Prefabs ohne Werte oder nur teilweise gelesene sind ausgegraut und können nicht skaliert werden.
-
-- Um viele auf einmal zu ändern, gib neben Aufgelistete Prefabs skalieren mit einen Faktor ein und klicke auf Aufgelistete Prefabs skalieren…: CDMW sagt dir, wie viele Werte sich ändern und welche Prefabs ausgelassen werden, und speichert dann ein Gegenstandspaket (höchstens 128 Prefabs), das du auf der Seite Mods hinzufügst.
-
-- **Spieltabellen**: Wähle KI-Bewegungsgeschwindigkeiten oder Geschobene Objekte.
-- Die Tabelle lädt direkt hier; wähle eine Zeile und einen Wert, gib den neuen Wert ein und klicke auf **Wert festlegen**, benenne dann den Mod und klicke auf **DMM-Mod schreiben…**.
-- Um viele Zeilen auf einmal zu ändern, gib einen Teil ihres Namens in die Suche ein, wähle das Tempo neben Multiplizieren, gib einen Faktor ein und klicke auf Passende Zeilen hinzufügen; der Spielwert jeder Zeile wird multipliziert, und die Änderungen kommen zu Änderungen in diesem Mod.
+> CDMW bündelt keinen Wwise-Encoder und ändert die Einstellungen von DMM nicht.
 
 > [!WARNING]
-> - **Experimentell:** Tempofenster und die Diagrammrate funktionierten im Spiel, als sie über Crimson Live **Edit** geändert wurden.
-> - Tempoänderungen an Prefabs und Spieltabellen wurden im Spiel noch nicht getestet, und Effekt-Tempos (Emitter) in Prefabs lassen sich noch nicht bearbeiten, weil CDMW diese Prefabs nicht so tief lesen kann.
-> - Um Tempos im laufenden Spiel ohne Mod auszuprobieren, nutze Crimson Live **Edit**.
-> - KI-Apps erreichen all das über die experimentellen Tempo-Werkzeuge.
+> - **Experimentell:** Audio-Mods aus diesem Werkzeug wurden im Spiel nicht getestet, abgesehen von früheren Prüfungen, dass sich Lautstärken von Soundbanks und die Bus-Verstärkung der Init-Soundbank auswirken.
+> - CDMW hat geprüft, dass es jede Sound-Namensdatei liest und jeden Namen von Soundbanks und Ereignissen auflöst und dass es 72.601 von 74.966 englischen Sprachzeilen einem Untertitelschlüssel zuordnet; nicht geprüft wurde, wie eine ersetzte Sprachzeile, ein WwiseConsole-Stream oder eine Mixer-Änderung im laufenden Spiel abgespielt wird.
+> - Namensdateien sind nur lesbar, weil das Spiel keine geänderten Namen daraus liest.
+> - KI-Apps können Namen, Ereignisse, Soundbanks, Busse und Sprachzeilen über die experimentellen Audio-Werkzeuge lesen.
+
+#### Referenzen
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/README.md)
+
+[↑ Inhalt](#contents)
+
+---
+
+<a id="guide-morph-and-refit"></a>
+
+## Formänderung und Anpassung
+
+<a id="morph_refit"></a>
+
+- Diese Schritte ergänzen die Schritte für Morph & Refit in [Mesh-Editor](#mesh_editor).
+- Die Dateien des Spiels werden nur gelesen.
+
+**Anderen Körper verwenden**
+
+1. „Körper laden...“ öffnet die Archivauswahl. Öffnen Sie neben „Körper laden“ den Eintrag „**Andere Körperquelle**“ und wählen Sie **DMM-Körper-Mod...** oder **Lokale .pac-Datei...**.
+1. Wählen Sie den Körper im Fenster „Körper laden“. Legen Sie das Rig fest, wenn eine Datei keinen Charakterpfad hat, und klicken Sie dann auf „Körper laden“. Der Körper steuert nur die Anpassung: „**Körper einschließen**“ bleibt aus, damit die Mod ihn nie mitliefert.
+
+**Ein Outfit auf ein anderes Rig portieren**
+
+1. „Körperübergreifend / Outfit portieren“ öffnet sich, wenn Körper und Outfit zu verschiedenen Rigs gehören. Es zählt die passenden Knochen und zeigt, wie sich die Proportionen unterscheiden.
+1. „Skin-Gewichte“ bietet „**Hybrides intelligentes Retargeting (Gewichte des Outfits behalten)**“ oder „Vollständige Gewichtsübertragung des Zielkörpers (hauteng)“.
+1. „**Outfit portieren**“ startet die Portierung. „**Knochen ablehnen, die das Skelett des Körpers nicht hat (empfohlen)**“ bleibt markiert; „**Anpassen ohne Portierung**“ überspringt die Portierung.
+1. Passen Sie das Outfit an, dann „**Backen**“, „**Mesh-Bearbeitung abschließen**“ und „**Mod erstellen**“. Markieren Sie »Öffnen Sie das Outfit dann in „Neuen Gegenstand erstellen“, tragbar von Damiane« (oder dem Namen des Ziels) für einen separaten Gegenstand. Ohne diese Option ersetzt „**Mod erstellen**“ die eigene Datei des Outfits.
+
+Hybrides intelligentes Retargeting verschiebt jede Skin-Zeile auf Knochen, die das Zielskelett hat, bis zu 6 pro Eckpunkt (4 bei Stoff), und fügt dem Outfit keine Knochen hinzu.
+
+> [!NOTE]
+> Ein Knochen, den der Körper nicht hat, lehnt den Build ab, außer Sie entfernen die Markierung der Prüfung; die ungenutzten Plätze werden dann benannt und sind ungetestet.
+
+**Das Wackeln des Körpers kopieren und ändern, was das Outfit ausblendet**
+
+1. „**Wackeln des Körpers auf das Outfit übertragen**“ unter „**Körper-Wackeln übertragen (Experimentell)**“ in „**Mod erstellen**“ hebt das Wackeln des Outfits dort, wo es auf der Haut liegt, an das des Körpers an und senkt es nie. „Stärke“, „**Max. Oberflächenabstand**“ und „Region“ legen fest, wie weit. „**Ursprüngliches Wackeln wiederherstellen**“ macht es rückgängig.
+1. „**Ein anderes mitgeliefertes Schrumpfetikett für dieses Outfit verwenden**“ unter „**Körper ausblenden (Schrumpfetikett, experimentell)**“ nennt die Schichten, die das gewählte Etikett ausblendet. „**Eigene Regel (Erweitert)**“ liefert die gemeinsame partshrinkdesc.xml mit und kann mit anderen Mods kollidieren; sie lässt sich nicht mit „Schichten darunter erhalten“ kombinieren.
+
+**Viele Outfits neu anpassen**
+
+1. Unter „**Optionen zum Portieren & Erstellen (Experimentell)**“ auf dem Tab **Anpassung** befindet sich die **Stapelwarteschlange**. Klicken Sie für jede Outfit-PAC auf „**Outfit hinzufügen…**“.
+1. „**In einem DMM-Paket bündeln**“ sammelt die Outfits, die bestanden haben. Klicken Sie auf „**Stapel starten**“, um jedes mit der gespeicherten Portierung, Wackelübertragung und Körperausblendung anzupassen; „**Stapel abbrechen**“ stoppt ihn.
+
+- Bestanden: Kein geprüfter Punkt liegt hinter der Haut, und es gibt keine Skin-Warnung.
+- Bestanden mit Warnungen: Skin-Hinweise oder ein Abstand unter dem gewünschten Freiraum.
+- Manuelle Nachbearbeitung nötig: Die Prüfung war nicht verfügbar oder ein Punkt lag mehr als 2 mm hinter der Haut. „In »Durchsuchen« anzeigen“ wählt ihn aus.
+- Fehlgeschlagen: Das Outfit konnte nicht angepasst oder erstellt werden. Die anderen laufen weiter.
+
+> [!WARNING]
+> - **Experimentell:** Portierungen, Wackelübertragung, Körperausblendung und Stapelergebnisse wurden an Testdateien und durch Lesen der Spieldateien geprüft, nicht im Spiel.
+> - Das Skinning eines portierten Outfits, bewegtes Wackeln, was ein Schrumpfetikett ausblendet, und die Anpassung an einen DMM-Körper sind unbekannt. „Bestanden“ ist eine Stichprobenprüfung, kein Kollisionstest.
+> - Ein getragenes Set nimmt „Körper laden“ und die Portierung an, aber nicht „Optionen zum Portieren & Erstellen“.
+
+#### Referenzen
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/README.md)
+
+[↑ Inhalt](#contents)
+
+---
+
+<a id="guide-blender-bridge"></a>
+
+## Blender Bridge
+
+<a id="blender_bridge"></a>
+
+- **Blender Bridge** (Mesh-Editor, **Ausgabe**) verbindet das geöffnete Mesh über das mitgelieferte **CDMW Bridge** Add-on.
+- Sie bearbeiten in Blender und senden das Ergebnis zurück, und CDMW prüft es, bevor es das Mesh anrührt.
+- Blender schreibt nie Spieldateien.
+
+**Ein Mesh in Blender bearbeiten**
+
+1. Klicken Sie einmal im Schritt „Modell“ von „Neuen Gegenstand erstellen“ auf „**blender.exe wählen...**“. Die Bridge verwendet dieses gespeicherte Blender.
+1. Öffnen Sie **Blender Bridge** im Bereich **Ausgabe** und klicken Sie auf „**Bridge in Blender installieren / aktualisieren**“. Dadurch wird die Erweiterung in Ihrem Blender installiert, sonst ändert sich dort nichts.
+1. Klicken Sie auf „**In Blender bearbeiten**“. CDMW startet Blender oder sendet das Mesh an das bereits verknüpfte Blender.
+1. Öffnen Sie in Blender in der Seitenleiste den Tab CDMW (CDMW Bridge). **Verschieben**, modellieren oder gewichten Sie neu, und behalten Sie die Eckpunkte und Flächen jedes Teils bei. Klicken Sie auf „Prüfen“, um Probleme zu sehen, und auf „Auto-Korrektur“, um eines in einem Rückgängig-Schritt zu beheben.
+1. Klicken Sie auf „An CDMW senden“. „Als Ersatz senden“ ist für eine geänderte Form gedacht.
+1. Klicken Sie zurück in CDMW auf „**Rückgabe von Blender prüfen**“. Es listet pro Teil die verschobenen Eckpunkte, Normalen, UV0 und Gewichte sowie alle Warnungen auf.
+1. Klicken Sie auf „**Anwenden**“. Die Änderung ist ein einziger Rückgängig-Schritt. „**Verwerfen**“ wirft sie weg.
+
+- Haben sich beide Seiten geändert, wählen Sie „**Blender-Version anwenden**“ oder „**Stattdessen Blender aktualisieren**“.
+- Eine geänderte Form wird in „**Ersatz importieren**“ fortgesetzt.
+
+**Schnell anwenden, Sets und Texturen**
+
+- Markieren Sie „**Schnell anwenden (saubere Änderungen)**“, um die Überprüfung bei sauberen Änderungen mit gleicher Topologie zu überspringen. Ein Konflikt, eine geänderte Form, eine aktive **Anpassung**, eine lange Stoffbewegung, zurückgegebene Texturen oder eine Archivanpassung öffnen die Überprüfung trotzdem.
+- Ein getragenes Set wird als ein Paket geöffnet, und nur die Teile, die Sie geändert haben, werden angewendet.
+- Die Schaltflächen „Testpose“ in Blender zeigen Leerlauf, Arme hoch, Hocke, Gehschritt und Waffenschwung in der Vorschau. Manche stammen aus Spiel-Clips, manche sind eingebaute Drehungen. Beim Senden wird immer die Pose Ruhe verwendet.
+- „Mit geänderten Texturen an CDMW senden“ sendet geänderte Texturen. Sie landen im Bereich „Angedockte Texturen“ mit eigenem Rückgängig und benötigen eine passende, im Textur-Editor geöffnete Textur. Eine glTF-Metallic-Roughness-Map wird nicht eingefügt. Änderungen aus dem Textur-Editor am verknüpften Mesh werden nach Blender übertragen.
+- Um in Blender zu starten, verbinden Sie sich automatisch mit dem offenen CDMW Hub (oder klicken Sie auf CDMW starten) und durchsuchen Sie geladene Archive über Durchsuchen & **Importieren** oder Datei > **Importieren** > Crimson Desert (CDMW)...: Meshes, Vollständige Charaktere (.app_xml auf einem zusammengeführten Rig), Animationen (.paa auf dem gewählten Rig oder einem passenden Rig) oder Referenz-Rigs.
+- Wenn mehrere geladene Assets in Blender geöffnet sind, wählen Sie vor dem Prüfen oder Senden das Sendeziel; CDMW öffnet für zurückgesendete Arbeit automatisch den Mesh-Editor, Neuen Gegenstand erstellen oder Bewegung & Kampf > Clip-Editor.
+- Allein aus Blender heraus kann das installierte Add-on v3.0.0 bei geschlossenem CDMW eine stille Headless-Engine (--bridge-daemon) starten, ordnet Werkzeuge in drei Bereiche (**Import**, Rig & Gewichte, Export & **Mod**) plus Add-on-Einstellungen, ergänzt Kategorie-Chips, Favoriten, LOD-Filter sowie lokalen .pac/.pam/.pamlod/.paa/.cdmw-Dateiimport und bietet unter Rig & Gewichte Auto-Bind, Gewichte übertragen, Bereinigen & Begrenzen (6/4 Knochen) und Spiegeln L/R.
+- Direktes DMM-Mod erstellen... und Spieldatei exportieren... schreiben saubere Mod-Ordner oder .pac/.pam/.pamlod/.paa-Dateien über den CDMW-Exporter, ohne .paz/.pamt-Spielarchive zu verändern, neben In CDMW öffnen.
+
+**Stoff**
+
+Eine Änderung mit gleicher Topologie behält die Stoffbindung eines Teils, und ein solches Teil hat höchstens 4 Gewichte pro Eckpunkt.
+
+> [!NOTE]
+> Eine geänderte Form kann sie nicht behalten: Der Ersatz verwirft die Bindung, binden Sie Stoff daher erneut unter „Stoff / Führungen“.
+
+- Solange eine Archivanpassung geöffnet ist, ist „**In Blender bearbeiten**“ deaktiviert: Schließen Sie zuerst die Anpassung ab und bearbeiten Sie das Ergebnis dann in Blender.
+- Getragene Sets werden nicht blockiert.
+
+KI-Verbindungen können die Verbindung lesen und dieselben Befehle senden; jede Änderung fragt zuerst nach.
+
+> [!NOTE]
+> Das Add-on können sie nicht installieren.
+
+> [!WARNING]
+> - **Experimentell:** Blender 5.1.1 ist die einzige nachgewiesene Version.
+> - Die Prüfungen liefen mit den eigenen Testdateien von CDMW, eine davon in einem sichtbaren Fenster, und das Add-on meldet bei jedem anderen Blender „untested version“.
+> - Dass Stoff erhalten bleibt, Testposen und Textur-Rundläufe wurden offline und in Blender geprüft, nicht im Spiel.
+> - Wackeln und echte Spielcharaktere wurden nicht getestet.
+> - Testen Sie jede Mod im Spiel.
+
+#### Referenzen
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/README.md)
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/README.md)
 
 [↑ Inhalt](#contents)
 
@@ -2652,7 +2867,7 @@ In der Praxis verwenden Sie Workflow-Profile für das benutzerorientierte Stapel
 
 ### Mod-Verwaltung
 
-Die Mod-Verwaltung hat zwei Registerkarten: **Gegenstandspakete** sendet CDMW-Gegenstandspakete an DMM, und **In DMM eingebunden** prüft, was DMM derzeit für das Spiel einbindet.
+Die Mod-Verwaltung hat vier Tabs: **Gegenstandspakete** sendet CDMW-Gegenstandspakete an DMM, **In DMM eingebunden** untersucht, was DMM derzeit für das Spiel einbindet, und **Konflikt-Inspektor** und **Patch-Zustand** prüft das gesamte Loadout (siehe [Projekte & Konflikte](#projects_conflicts)).
 
 #### Gegenstandspakete
 
@@ -2719,6 +2934,53 @@ Empfohlene Vorgehensweise: in einen Überprüfungsordner einbauen, in Compare od
 #### Referenzen
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md#output-review-and-mod-management)
+
+[↑ Inhalt](#contents)
+
+---
+
+<a id="guide-projects-and-conflicts"></a>
+
+## Projekte & Konflikte
+
+<a id="projects_conflicts"></a>
+
+- **Entwürfe & Mods** (Erstellen) enthält Projektarbeitsbereiche und **Mod-Verwaltung** (Werkzeuge) enthält die Tabs **Konflikt-Inspektor** und **Patch-Zustand**.
+- Ein Projekt (.cdmwproj) sammelt Änderungen aus mehreren Werkzeugen und erstellt daraus eine DMM-Mod.
+- Die Dateien des Spiels und die Einstellungen von DMM werden nur gelesen.
+
+**Ein Projekt erstellen**
+
+1. Klicken Sie unter „**Projektarbeitsbereich (.cdmwproj, experimentell)**“ auf „Neu...“ und wählen Sie einen leeren Ordner. Um später zu einem Projekt zurückzukehren, wählen Sie es im Projektfeld.
+1. Klicken Sie auf „**Rezept hinzufügen...**“ oder „**Mod-Ordner hinzufügen...**“, um Dateien einzubringen. Wählen Sie Entwürfe, erstellte Mods oder Gegenstandspakete in der Liste aus und klicken Sie auf „**Ausgewählte Arbeit verknüpfen**“ (sie bleiben, wo sie sind) oder „**Ausgewählte Arbeit übernehmen**“ (ihre Dateien werden ins Projekt kopiert).
+1. „**Zum aktiven Projekt hinzufügen (.cdmwproj, experimentell)**“ in Bus-Mixer und Stapelersatz fügt deren Bearbeitungen als eine Komponente hinzu. Das aktive Projekt ist das hier zuletzt geöffnete; erneutes Hinzufügen unter demselben Namen ersetzt es.
+1. Entfernen Sie die Markierung einer Komponente in der Spalte „Enthalten“, um sie auszulassen, verschieben Sie sie mit „Früher“ oder „Später“ und behalten Sie ein Set mit **Voreinstellung speichern...**
+1. Klicken Sie auf „**Build prüfen**“. Es schreibt nichts. Tabellen und Textdateien, die zwei Komponenten ändern, werden Datensatz für Datensatz zusammengeführt; jede andere Datei, die sie unterschiedlich schreiben, blockiert den Build, entfernen Sie daher bei einer der beiden die Markierung.
+1. Klicken Sie auf „**Gesamt-Mod erstellen...**“ und wählen Sie einen Ordner, oder markieren Sie zuerst „**An DMM senden**“. Aktivieren Sie die Mod in DMM und klicken Sie auf Mount. „**Als .cdmwproj.zip exportieren...**“ gibt das Projekt ohne Spieldateien und ohne die Pfade Ihres PCs weiter; „**Aus .cdmwproj.zip importieren...**“ liest eines ein.
+
+**Sehen, wer sich bei jeder Datei durchsetzt**
+
+1. Öffnen Sie Mod-Verwaltung > **Konflikt-Inspektor** und klicken Sie auf „**Loadout scannen**“.
+1. Jede Zeile ist eine Datei, die zwei oder mehr Mods schreiben: Spieldatei, Konfliktergebnis (Beschattet, Identische Kopien, Von DMM zusammengeführt, Fehler bei Schwesterdateien), Bereitstellende Mod und Entschieden durch. „Manifest von DMM“ bedeutet, dass der Mount den Gewinner nennt; „Aus der Reihenfolge von DMM vorhergesagt“ bedeutet, dass die spätere Mod gewinnt.
+1. Aktiviere **Deaktivierte Mods einbeziehen** oder Tiefenscan für alle für mehr Details. Wähle eine Zeile für Einzelheiten; Öffnen übergibt einen Fund an Kombinieren, den Mesh-Editor oder eine Zusammenführung von Tabellenrezepten in einen neuen Mod.
+1. Klicken Sie in „**Entwürfe & Mods**“ auf „**Probelauf im Konflikt-Inspektor**“, um die geplante Mod eines Projekts vor dem Senden als letzte Mod hinzuzufügen. „**DMM-Schritte kopieren**“ listet auf, was in DMM zu ändern ist; „**Bericht exportieren...**“ speichert einen Bericht mit ersetzten Pfaden.
+
+**Mods gegen den Spiel-Build prüfen**
+
+1. Öffnen Sie Mod-Verwaltung > **Patch-Zustand** und klicken Sie auf „**Loadout prüfen**“. Jedes Projekt und jede DMM-Mod erhält eine Stufe: Geprüft fehlerfrei, Automatisch umbasierbar, Veraltet / Prüfung nötig, Inkompatibel oder Ungeprüft (Drittanbieter).
+1. Eine Mod, die CDMW nicht geschrieben hat, ist immer „Ungeprüft (Drittanbieter)“. Sie zeigt als Heuristik gekennzeichnete Hinweise, kann nicht markiert werden und wird nie verändert.
+1. Markieren Sie von CDMW geschriebene, automatisch umbasierbare Einträge und klicken Sie auf „**Umbasierung in Vorschau zeigen**“, um die Dateien aufzulisten, die sich ändern würden. Klicken Sie auf „**Umbasierung anwenden**“, um sie zu schreiben; hat sich das Spiel inzwischen geändert, zeigen Sie die Vorschau erneut.
+
+> [!WARNING]
+> - **Experimentell:** Projekte, der **Konflikt-Inspektor** und der **Patch-Zustand** wurden nur offline geprüft, an Testdateien und erfundenen DMM-Ordnern.
+> - Nicht getestet: ob DMM eine Gesamt-Mod einbindet, ob das Spiel die losen Tabellen und anderen darin enthaltenen Dateien liest, welche Mod im laufenden Spiel gewinnt (der Gewinner wird aus den Dateien von DMM gelesen oder aus dessen Reihenfolge vorhergesagt) und was ein echtes Spiel-Update mit einer Mod macht.
+> - Ein Projekt kann über die Oberfläche noch keinen Vorrang-Gewinner benennen.
+> - KI-Apps können alle drei über experimentelle Werkzeuge lesen, die nichts ändern.
+
+#### Referenzen
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/saved_work/README.md)
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/README.md)
 
 [↑ Inhalt](#contents)
 
@@ -2973,10 +3235,10 @@ Die App speichert ihre lokalen Einstellungen und den Archivcache neben dem Ausch
 | --- | --- | --- |
 | Lesen und Suchen | Die Archive, Gegenstände, Charaktere, NPCs, Dateitext, die Modellbibliothek und **Entwürfe & Mods** durchsuchen. Fragen, was eine Datei ist, ihre Bytes oder ihren geparsten Inhalt lesen, worauf sie verweist und was sie nutzt. Zeilen von Spieltabellen und Spieltexte lesen. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Jede Seite | Sehen, was CDMW zeigt, die Bedienelemente einer Seite oder eines Dialogs auflisten, jedes Bedienelement drücken, ausfüllen, anhaken oder auswählen, Rechtsklick- und Dropdown-Menüs öffnen, jeden Befehl über seine ID ausführen und Bilder von Fenstern und 3D-Ansichten aufnehmen. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Mesh-Editor | Per Zahlen auswählen, verschieben, drehen und skalieren, Körperbereiche über ihre Knochen finden und mit den Pinseln formen, Vertexwerte lesen und bearbeiten, Topologie, Gewichte, Morphs, Refit, Stoff und Ebenen ändern, die Haarwerkzeuge starten und ihr Panel und ihre Bewegungsvorschau nutzen, Mesh-Inseln auswählen, ausblenden und isolieren, eine Datei oder ein einzelnes Teil eines Sets öffnen, Dokumente schließen und wechseln, im Verlauf springen, Ansichtsüberlagerungen ein- und ausschalten, Kamera und Ansicht einstellen, abschließen, exportieren und den Mod erstellen. | `mesh_*` |
+| Mesh-Editor | Nach Zahlen auswählen, verschieben, drehen und skalieren, Körperregionen anhand ihrer Knochen finden und mit den Pinseln formen, Topologie ändern, Scheitelpunktwerte lesen und bearbeiten, Gewichte (setzen, malen, glätten, entfernen, spiegeln, übertragen und ein reiner Vorschau-Posentest), Formänderungen, Anpassung, Stoff und Ebenen, die Haarwerkzeuge starten und deren Bereich und Bewegungsvorschau nutzen, Mesh-Inseln auswählen, ausblenden und isolieren, eine Datei oder ein Teil eines Satzes öffnen, Dokumente schließen und wechseln, im Verlauf springen, Ansichtsüberlagerungen ein- und ausschalten, Kamera und Ansicht einstellen, abschließen, exportieren und den Mod erstellen. | `mesh_*` |
 | Texturen | Striche, Anpassungen, Ebenen, Auswahlen und Füllungen im Textur-Editor, Auswahlen aus den im Mesh-Editor ausgewählten Flächen und die Flächen unter einem Pixel, Pixel nach Bereich lesen und schreiben, erzeugte Maps sowie Texturen > Ersetzen, Umfärben und Hochskalieren. | `textures_*` |
-| Neuen Gegenstand erstellen | Die Felder jedes Schritts, das Modell und seine Platzierung, Effekte und Perks, die erweiterten Editoren, der Plan, Erstellen, **An DMM senden** und Entwürfe. | `new_item_*` |
-| Platzierung & Animationen, Tempo & Prefabs | Sockel, Keys und Clips, Constraints, Rig-Einstellungen, Wiedergabe und **Mod** speichern; Tempo, Prefab-Werte und ihre Mods. | `placement_*`, `speed_*` |
+| Neuen Gegenstand erstellen | Die Felder jedes Schritts, das Modell und seine Platzierung, Effekte und Vorteile, der Tab „Bühne“, Testfarbstoffe, Finish-Voreinstellungen, die Tabs von Schritt 4, Kurven und .cdpatch-Begleitdateien, die erweiterten Editoren, der Plan, Erstellen, **An DMM senden** und Entwürfe. | `new_item_*` |
+| Bewegung & Kampf | Sockel, Keyframes und Clips, Constraints, Rig-Einstellungen, Wiedergabe und **Mod** speichern; Bewegungstempi, Prefab-Werte und Tempo-Tabellen mit ihren Mods; die Kampfdiagramme, Zeitleistenspuren und Änderungen einer Bewegung. | `placement_*`, `speed_*`, `combat_*` |
 | Editoren von Archive durchsuchen | Extrahieren und exportieren, Spieltabellen, Skinned Decals, Soundbanks, Action Charts, HKX-Physik, **Knochen** hinzufügen und der Prefab-Inspektor. | `files_*`, `tables_*` |
 | Alles andere | **Entwürfe & Mods**, Mod-Verwaltung, Übersetzungen bearbeiten, Modellbibliothek, Gegenstandssymbole, Recherche, Einstellungen und Tastenkürzel, was DMM eingebunden hat, Diagnose und Hilfe. | `saved_*`, `mods_*`, `translation_*`, `models_*`, `item_icons_*`, `research_*`, `app_settings_set`, `app_dmm_mounted_mods`, `app_diagnostics`, `app_manual` |
 | Einen ganzen Zug rückgängig machen | Den Zug der KI-App beenden und dann alle Editorschritte dieses Zugs auf einmal rückgängig machen oder wiederholen, mit Rückgängig und Wiederholen der Editoren selbst. Die Antwort nennt, was Rückgängig nicht zurücknehmen kann, etwa Exporte und gelöschte Dateien. | `app_turn_end`, `app_undo`, `app_redo` |
@@ -3161,13 +3423,11 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 ### Problem melden
 
-- Nach einem Absturz im nativen Code enthält der Ordner `logs` des Profils einen kleinen Speicherabzug und einen passenden Textbericht.
-- Wenn ein Archivprozess abstürzt, **Fehlerbericht kopieren** enthält den Exitcode des Prozesses und erklärt häufige Windows-Absturzcodes.
+- Wenn ein Fehler oder Absturz auftritt, erfasst CDMW automatisch die Version, das aktive Werkzeug, die bearbeitete Datei, die Fehlercode-Hilfe und die letzten Benutzerschritte im Dialog **Fehlerbericht** (**Hilfe > Fehlerbericht anzeigen...** oder die untere **Fehler** -Schaltfläche).
+- Aus einem Fenster können Sie **Fehler kopieren** für Discord kopieren, ein geschwärztes **Bericht speichern (.zip)...**, oder einen vorausgefüllten **Bericht senden...** Entwurf öffnen.
 
-- **Problem melden** befindet sich unter Unterstützen Sie mich in der Seitenleiste und auch unter Hilfe.
-- Nenne installierte Version, genaue Aktion, Schritte zur Wiederholung, erwartetes und tatsächliches Ergebnis sowie relevante Spiel- oder Managereinstellungen.
-- Bereite Diagnoseentwurf und Screenshots vor und prüfe sie vor dem Senden.
-- Berichte gehen in einen separaten privaten Posteingang; halte Beweislinks privat.
+- Nach einem Absturz im nativen Code enthält der Ordner `logs` -Ordner außerdem ein kleines Speicherabbild und einen passenden Textbericht auf.
+- Prüfen Sie alle Berichtsnachweise vor dem Teilen; private Berichts-Uploads gehen an ein separates Postfach.
 
 #### Referenzen
 
@@ -3209,7 +3469,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=81afd40f25a6714c4081aa4f0eab0898410a437271cf283b5bbac2982e1daebc)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=8dd3e7fff46661aa31ab6ff63a39944743f0fdecc8acba6ed92196983bede1b3)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3251,39 +3511,39 @@ Manche Fehler enthalten nur eine zur Laufzeit übergebene Ausnahme, Betriebssyst
 
 Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funktionsprüfungen. Ein Enum-Name oder numerischer nativer Status benennt die meldende Komponente; er ist keine Windows-Fehlernummer. Lesen Sie die zugehörige Meldung und den passenden Meldungsabschnitt zu Ursachen und Abhilfe. Prüfen Sie bei fehlenden Berichten oder fehlgeschlagener Veröffentlichung Hilfsprogrammausgabe und endgültiges Ziel vor einem erneuten Versuch.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-native_tools.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-native_tools.txt)
 
-[Fehlende Dateien oder Ressourcen](#errors-recovery-missing): `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`, `EmbeddedWindowError::WindowHandleUnavailable`, `ReplayError::InvalidOrdinal`, `TextureError::Truncated`, `missing`, `missing_input`, `missing_job_results`, `missing_report`, `missing_report_items`, `placement_missing`
+[Fehlende Dateien oder Ressourcen](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`, `EmbeddedWindowError::WindowHandleUnavailable`, `PersistError::MissingTile`, `ReplayError::InvalidOrdinal`, `TexelError::MissingChannel`, `TextureError::Truncated`, `missing`, `missing_input`, `missing_job_results`, `missing_report`, `missing_report_items`, `placement_missing`
 
-[Fehlende oder inkompatible Hilfsprogramme](#errors-recovery-helper): `native_helper_missing`
+[Fehlende oder inkompatible Hilfsprogramme](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `native_helper_missing`
 
-[Zugriff verweigert](#errors-recovery-permission): `access_denied`
+[Zugriff verweigert](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `access_denied`
 
-[Dateien in Verwendung](#errors-recovery-locked): `CDMW_MESH_INTERACTION_BUSY`, `InteractionError::Busy`, `LoaderError::Busy`
+[Dateien in Verwendung](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `CDMW_MESH_INTERACTION_BUSY`, `InteractionError::Busy`, `LoaderError::Busy`
 
-[Abgebrochene Vorgänge](#errors-recovery-cancelled): `ArchiveError::Cancelled`, `HairError::Cancelled`, `OracleError::Cancelled`
+[Abgebrochene Vorgänge](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::Cancelled`, `HairError::Cancelled`, `OracleError::Cancelled`
 
-[Nicht unterstützte Vorgänge](#errors-recovery-unsupported): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
+[Nicht unterstützte Vorgänge](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
 
-[Ungültige oder unvollständige Dateidaten](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
+[Ungültige oder unvollständige Dateidaten](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Ungültige Werte oder Auswahl](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Ungültige Werte oder Auswahl](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `BakeError::InvalidDimensions`, `BakeError::InvalidMesh`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `PaintError::InvalidLayer`, `PersistError::BakedCache`, `PersistError::Invalid`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TexelError::BufferLengthMismatch`, `TexelError::InvalidDimensions`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
-[Ressourcen- und Formatgrenzen](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
+[Ressourcen- und Formatgrenzen](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
-[Keine verarbeitbaren Inhalte](#errors-recovery-empty): `ArchiveError::EmptyPath`, `EvidenceError::InvalidDestination`, `FormatError::EmptyGeometry`, `RenderError::SurfaceFormat`
+[Keine verarbeitbaren Inhalte](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::EmptyPath`, `EvidenceError::InvalidDestination`, `FormatError::EmptyGeometry`, `PaintError::NothingToRedo`, `PaintError::NothingToUndo`, `RenderError::SurfaceFormat`
 
-[Vorhandene oder widersprüchliche Ausgabe](#errors-recovery-conflict): `EvidenceError::DestinationExists`, `OracleError::DestinationExists`, `overwrite_rejected`
+[Vorhandene oder widersprüchliche Ausgabe](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `EvidenceError::DestinationExists`, `OracleError::DestinationExists`, `overwrite_rejected`
 
-[Geänderter oder veralteter Zustand](#errors-recovery-stale): `ArchiveError::SourceChanged`, `CDMW_MESH_INTERACTION_REVISION_MISMATCH`, `InteractionError::StaleSnapshot`, `MeshError::StaleHandle`, `preparation_source_changed`
+[Geänderter oder veralteter Zustand](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::SourceChanged`, `CDMW_MESH_INTERACTION_REVISION_MISMATCH`, `InteractionError::StaleSnapshot`, `MeshError::StaleHandle`, `preparation_source_changed`
 
-[Grafik- und Renderingfehler](#errors-recovery-gpu): `RenderError::Device`, `RenderError::GpuFault`, `RenderError::NoAdapter`, `RenderError::ResourceLimit`, `RenderError::Surface`, `RenderError::SurfaceFrame`, `TextureError::UnsupportedUpload`
+[Grafik- und Renderingfehler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `RenderError::Device`, `RenderError::GpuFault`, `RenderError::NoAdapter`, `RenderError::ResourceLimit`, `RenderError::Surface`, `RenderError::SurfaceFrame`, `TextureError::UnsupportedUpload`
 
-[Einstellungen, Schemata und Versionen](#errors-recovery-configuration): `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`, `SessionError::Protocol`
+[Einstellungen, Schemata und Versionen](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`, `PaintError::InvalidBrush`, `PersistError::Schema`, `SessionError::Protocol`
 
-[Ausgabe- und Veröffentlichungsfehler](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
+[Ausgabe- und Veröffentlichungsfehler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Unerwartete oder weitergegebene Fehler](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Unerwartete oder weitergegebene Fehler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `BakeError::Texel`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `PaintError::Bake`, `PaintError::Texel`, `PersistError::DamagedTile`, `PersistError::Dimensions`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `protected_path`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3294,71 +3554,9 @@ Diese Kennungen stammen aus nativen Hilfsprogrammen, Texturaufträgen und Funkti
 
 Diese Codes stammen vom Archivprozess, seiner Verbindung zu CDMW oder der Katalogwiederherstellung. Der betroffene Lese-, Such- oder Exportvorgang stoppt; ein Fehler allein bedeutet kein beschädigtes Archiv. Prüfen Sie den gemeldeten Pfad und die Phase. Beenden Sie konkurrierende Dateivorgänge, prüfen Sie Zugriff und freien Speicher und versuchen Sie es erneut. Scannen Sie nach Spiel- oder Mod-Updates die aktuellen Quellen erneut. Verwenden Sie bei fehlenden oder inkompatiblen Hilfsprogrammen eine vollständige, zusammenpassende CDMW-Ausgabe. Wiederholte Abstürze, Protokollfehler oder Zeitüberschreitungen benötigen den kopierten Fehlerbericht.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-archive.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-archive.txt)
 
-**`backend_incompatible`**
-
-Das Archivhilfsprogramm oder seine Bibliothek passt nicht zu dieser Version oder Architektur. Verwenden Sie zusammenpassende Komponenten.
-
-**`dispatch_failed`**
-
-CDMW konnte die Archivanfrage nicht senden. Prüfen Sie die zugehörige Ausnahme und versuchen Sie es nach Wiederherstellung der Verbindung erneut.
-
-**`export_destination_protected`**
-
-CDMW schreibt nicht in den Spielordner oder den Archiv-Cache. Das Exportziel liegt in einem davon, enthält einen davon oder führt über eine Verknüpfung hinein; wählen Sie einen Ordner außerhalb beider, ohne Junction oder symbolische Verknüpfung im Pfad, und exportieren Sie erneut.
-
-**`file_sharing`**
-
-Ein anderer Prozess hält eine widersprüchliche Dateisperre. Beenden Sie den konkurrierenden Vorgang und versuchen Sie es erneut.
-
-**`invalid_archive`**
-
-Der native Leser hat das Archivformat abgelehnt. Prüfen Sie, ob Index- und Datendateien zusammengehören; dieser Code allein beweist keine Beschädigung.
-
-**`invalid_data`**
-
-Der Hintergrundprozess hat Daten mit unerwarteter Struktur gefunden. Bewahren Sie die Eingabe auf und fügen Sie die Details einem Bericht bei.
-
-**`item_names_unavailable`**
-
-Der Gegenstandsnamenskatalog konnte nicht vorbereitet werden. Prüfen Sie die gemeldete Quelle oder Indexierungswarnung und scannen Sie erneut.
-
-**`operation_timeout`**
-
-Der Backend-Vorgang hat sein Zeitlimit überschritten. Prüfen Sie die letzte Phase und versuchen Sie es nach Beseitigung der Ursache erneut.
-
-**`permission_denied`**
-
-Das Betriebssystem hat den Dateizugriff verweigert. Prüfen Sie Ordnerberechtigungen und Dateischutz.
-
-**`protocol_failure`**
-
-Die Kommunikation mit dem Archivprozess war ungültig oder unvollständig. Starten Sie mit zusammenpassenden Komponenten neu und melden Sie wiederholte Fehler.
-
-**`source_missing`**
-
-Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
-
-**`startup_timeout`**
-
-Das Archivhilfsprogramm war innerhalb der Startfrist nicht bereit. Prüfen Sie fehlende Dateien, Sicherheitsblockierungen und das Ende des Diagnoseprotokolls.
-
-**`unknown_error`**
-
-Die fehlgeschlagene Komponente lieferte keinen bekannten Code. Bewahren Sie die vollständige Meldung und den Diagnosebericht auf.
-
-**`unsupported_operation`**
-
-Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwenden Sie einen unterstützten Weg.
-
-**`worker_failure`**
-
-Im Hintergrundprozess ist eine nicht klassifizierte Ausnahme aufgetreten. Zur Diagnose werden die vollständigen Ausnahmedetails benötigt.
-
-**`worker_missing`**
-
-Die ausführbare Archivdatei oder eine erforderliche Bibliothek fehlt. Stellen Sie eine vollständige, zusammenpassende CDMW-Installation wieder her.
+In der verlinkten Datei erklärte Codes: `backend_incompatible`, `dispatch_failed`, `export_destination_protected`, `file_sharing`, `invalid_archive`, `invalid_data`, `item_names_unavailable`, `operation_timeout`, `permission_denied`, `protocol_failure`, `source_missing`, `startup_timeout`, `unknown_error`, `unsupported_operation`, `worker_failure`, `worker_missing`
 
 Codes, für die die obigen Hinweise gelten: `backend_unavailable`, `client_shutdown`, `duplicate_request`, `invalid_result`, `invalid_stream_payload`, `process_start_failed`, `protocol_mismatch`, `query_recovery_failed`, `recovery_fingerprint_changed`, `recovery_open_failed`, `recovery_session_missing`, `request_stalled`, `stale_generation`, `stale_response`, `unsupported_ignored_folders`, `worker_crashed`, `write_failed`
 
@@ -3371,95 +3569,9 @@ Codes, für die die obigen Hinweise gelten: `backend_unavailable`, `client_shutd
 
 Diese stabilen Codes kennzeichnen Materialübertragung, Ansichtsänderungen, Bearbeitungssitzungen, Zurückschreiben und Paketveröffentlichung. Lösen Sie bei fehlenden Texturen die Importabhängigkeiten auf. Bewahren Sie bei Rendererfehlern einen abgeschlossenen Entwurf auf und öffnen Sie den Editor erneut. Warten Sie auf ausstehende Änderungen; machen Sie abgelehnte Änderungen rückgängig oder kehren Sie zum zuletzt übernommenen Netz zurück. Prüfen Sie die Ausgabe vor einem erneuten Erstellversuch. Codes für veraltete Generationen verwerfen normalerweise überholte Antworten und erfordern nur dann Maßnahmen, wenn auch der aktuelle Vorgang hängt.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-mesh_runtime.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-mesh_runtime.txt)
 
-**`EDIT_FINISH_PENDING_COMMANDS`**
-
-Der Abschluss wartet auf ausstehende Bearbeitungsbefehle. Lassen Sie diese vor dem Abschließen fertig werden.
-
-**`EDIT_REQUEST_STALE`**
-
-Die Bearbeitungsantwort gehört zu einer älteren Anfrage und kann das aktuelle Netz nicht verändern.
-
-**`EDIT_SELECTION_GENERATION_MISMATCH`**
-
-Die Auswahl gehört zu einer anderen Netzgeneration. Wählen Sie die gewünschte Geometrie erneut aus.
-
-**`EDIT_SESSION_RECOVERY_REQUIRED`**
-
-Die Bearbeitungssitzung kann nicht sicher fortgesetzt werden. Kehren Sie zum zuletzt übernommenen Netz oder gespeicherten Entwurf zurück.
-
-**`MAT_COMPILE_FAILED`**
-
-Die Materialkompilierung ist fehlgeschlagen. Prüfen Sie die Compilerdetails und versuchen Sie es für das betroffene Material erneut.
-
-**`MAT_IMPORT_MANIFEST_MISSING`**
-
-Die Metadaten der importierten Texturen fehlen. Lösen Sie die Texturen auf oder importieren Sie sie mit ihrem Manifest erneut.
-
-**`MAT_NO_TEXTURE_RESOURCES`**
-
-Es wurden keine verwendbaren Texturressourcen aufgelöst. Prüfen Sie den Import und die Texturpfade.
-
-**`MAT_PUBLICATION_SEND_FAILED`**
-
-Die Materialaktualisierung konnte den Renderer nicht erreichen. Öffnen Sie den Editor erneut und wiederholen Sie den Vorgang.
-
-**`MAT_PUBLICATION_STALE`**
-
-Ein neueres Materialergebnis hat dieses ersetzt; das veraltete Ergebnis wird ignoriert.
-
-**`MAT_REQUIRED_TEXTURE_MISSING`**
-
-Eine erforderliche Textur fehlt. Stellen Sie die Datei wieder her oder lösen Sie die Abhängigkeit erneut auf.
-
-**`MAT_ROLE_ACK_TIMEOUT`**
-
-Der Renderer hat die Materialaktualisierung nicht rechtzeitig bestätigt. Wiederholen Sie sie für dieses Material und melden Sie wiederholte Zeitüberschreitungen.
-
-**`MAT_ROLE_UPDATE_REJECTED`**
-
-Der Renderer hat eine Materialaktualisierung abgelehnt. Prüfen Sie vor einem erneuten Versuch die Ablehnungsdetails.
-
-**`PACKAGE_ATOMIC_COMMIT_FAILED`**
-
-Das vorbereitete Paket konnte nicht veröffentlicht werden. Prüfen Sie Ziel, Berechtigungen und vollständigen Fehler vor einem erneuten Versuch.
-
-**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
-
-Ein Paket verweist auf eine fehlende Ressource. Stellen Sie die Abhängigkeit vor dem erneuten Erstellen wieder her.
-
-**`RENDERER_GENERATION_RETIRED`**
-
-Die Antwort stammt von einer außer Betrieb genommenen Rendererinstanz und wird ignoriert.
-
-**`RENDERER_PROCESS_UNAVAILABLE`**
-
-Der Renderer läuft nicht oder ist nicht erreichbar. Bewahren Sie übernommene Arbeit auf und öffnen Sie den Editor erneut.
-
-**`VIEW_MODE_SEND_FAILED`**
-
-Die Anfrage zum Ansichtsmodus konnte den Renderer nicht erreichen. Öffnen Sie den Editor erneut.
-
-**`VIEW_MODE_STALE_UPDATE`**
-
-Eine Antwort zum Ansichtsmodus gehört zu einem älteren Zustand und wird ignoriert.
-
-**`WRITEBACK_EXACT_WRITER_REQUIRED`**
-
-Der für diese Änderung erforderliche exakte Ausgabeschreiber ist nicht verfügbar. Verwenden Sie einen unterstützten Ausgabeweg und erzwingen Sie kein Zurückschreiben.
-
-**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
-
-Die neu erstellte Ausgabe entspricht nicht der erwarteten Formatsignatur. Brechen Sie ab und melden Sie die fehlgeschlagene Ausgabeprüfung.
-
-**`WRITEBACK_PROVENANCE_MISSING`**
-
-Das Zurückschreiben kann die Herkunft der bearbeiteten Geometrie nicht nachweisen. Kehren Sie zum übernommenen Netz und passenden Bearbeitungspaket zurück.
-
-**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
-
-Die Topologieänderung kann über diesen Ausgabeweg nicht sicher geschrieben werden. Machen Sie sie rückgängig oder verwenden Sie Free Edit.
+In der verlinkten Datei erklärte Codes: `EDIT_FINISH_PENDING_COMMANDS`, `EDIT_REQUEST_STALE`, `EDIT_SELECTION_GENERATION_MISMATCH`, `EDIT_SESSION_RECOVERY_REQUIRED`, `MAT_COMPILE_FAILED`, `MAT_IMPORT_MANIFEST_MISSING`, `MAT_NO_TEXTURE_RESOURCES`, `MAT_PUBLICATION_SEND_FAILED`, `MAT_PUBLICATION_STALE`, `MAT_REQUIRED_TEXTURE_MISSING`, `MAT_ROLE_ACK_TIMEOUT`, `MAT_ROLE_UPDATE_REJECTED`, `PACKAGE_ATOMIC_COMMIT_FAILED`, `PACKAGE_RESOURCE_REFERENCE_MISSING`, `RENDERER_GENERATION_RETIRED`, `RENDERER_PROCESS_UNAVAILABLE`, `VIEW_MODE_SEND_FAILED`, `VIEW_MODE_STALE_UPDATE`, `WRITEBACK_EXACT_WRITER_REQUIRED`, `WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`, `WRITEBACK_PROVENANCE_MISSING`, `WRITEBACK_TOPOLOGY_UNSUPPORTED`
 
 </details>
 
@@ -3470,51 +3582,11 @@ Die Topologieänderung kann über diesen Ausgabeweg nicht sicher geschrieben wer
 
 Die exakte Neuerstellung benötigt eine nachgewiesene Beziehung zwischen bearbeiteter Geometrie und Originalnetz. Diese Blockierungen verweigern die Ausgabe, wenn diese Beziehung, die unterstützte Struktur oder die Prüfung erhaltener Bytes fehlschlägt. Machen Sie die nicht unterstützte Änderung rückgängig oder öffnen Sie das ursprüngliche Bearbeitungspaket; verwenden Sie Free Edit für ein externes Bearbeitungspaket, wenn eine exakte Spielausgabe nicht möglich ist. Erfinden Sie keine Scheitelpunktidentitäten und entfernen Sie keine Herkunftsprüfungen. Ein PAC-Abschnitt ist auf 65.535 Scheitelpunkte und eine unterstützte Skinning-Zeile auf sechs positive Einflüsse begrenzt.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-topology.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-topology.txt)
 
-**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+In der verlinkten Datei erklärte Codes: `TOPOLOGY_BOUNDS_EXCEED_SOURCE`, `TOPOLOGY_CONTRACT_UNSUPPORTED`, `TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`, `TOPOLOGY_FACE_ORIGIN_INVALID`, `TOPOLOGY_OPERATION_NOT_REBUILDABLE`, `TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`, `TOPOLOGY_PROTECTED_BYTES_DIVERGE`, `TOPOLOGY_PROVENANCE_REQUIRED`, `TOPOLOGY_REVISION_DISCONTINUOUS`, `TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`, `TOPOLOGY_VERTEX_ORIGIN_INVALID`
 
-Die neu erstellte Geometrie überschreitet die unterstützten Grenzen der Quellstruktur.
-
-**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
-
-Version oder Struktur des Topologievertrags wird nicht unterstützt.
-
-**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
-
-Die Änderung würde ein Teilnetz leeren; dieser Neuerstellungsweg kann das nicht schreiben.
-
-**`TOPOLOGY_FACE_ORIGIN_INVALID`**
-
-Einer Ausgabefläche fehlt eine gültige Zuordnung zur ursprünglichen Fläche.
-
-**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
-
-Diese Topologieoperation gehört nicht zu den vom exakten Schreiber unterstützten Operationen.
-
-**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
-
-Der Abschnitt überschreitet die PAC-Kapazität für Scheitelpunkte oder Indizes.
-
-**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
-
-Bytes, die der exakte Schreibvorgang erhalten muss, wurden unerwartet verändert.
-
-**`TOPOLOGY_PROVENANCE_REQUIRED`**
-
-Der Änderung fehlt eine verwendbare Herkunftszuordnung zur Originalgeometrie.
-
-**`TOPOLOGY_REVISION_DISCONTINUOUS`**
-
-Verkettete Topologieänderungen bilden keinen durchgängigen Revisionsverlauf.
-
-**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
-
-Ein abgeleiteter Scheitelpunkt benötigt mehr Knocheneinflüsse, als die unterstützte Zeile speichern kann.
-
-**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
-
-Ein Ausgabescheitelpunkt hat ungültige Quellindizes oder Mischgewichte.
+Codes, für die die obigen Hinweise gelten: `TOPOLOGY_CHANGED`
 
 </details>
 
@@ -3525,9 +3597,9 @@ Ein Ausgabescheitelpunkt hat ungültige Quellindizes oder Mischgewichte.
 
 Diese Befunde stammen aus Netzlesen, Importprüfung, Operationsvalidierung und Exportprüfungen. Eine Blockierung verhindert die betroffene Neuerstellung; Warnungen und Unterschiede müssen geprüft werden. Korrigieren Sie das genannte Teil, die Fläche, den Scheitelpunkt, das Material oder die Begleitdatei und validieren Sie erneut. Bewahren Sie passende Originale und Identitätsdaten auf. Stellen Sie entfernte Begleitdateien wieder her oder verwenden Sie eine unterstützte Änderung statt eines erzwungenen inkompatiblen Ersatzes. Melden Sie auch, wenn unveränderte gültige Eingaben fehlschlagen.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-mesh_validation.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-mesh_validation.txt)
 
-Codes, für die die obigen Hinweise gelten: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Codes, für die die obigen Hinweise gelten: `ARCHIVE_REFIT`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PAC_SKIN_GATE_DISABLED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_ROLE`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3538,7 +3610,7 @@ Codes, für die die obigen Hinweise gelten: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASS
 
 Diese Codes bedeuten, dass ein Bereich keine aktuelle Übersicht oder Validierung liefern kann. Er darf keinen alten Python-Schnappschuss als aktuelles natives Netz anzeigen. Warten Sie auf das Ende aktiver Bearbeitungen, wählen Sie das Netz erneut und aktualisieren Sie den Bericht. Bleibt der Fehler bestehen, öffnen Sie den zuletzt übernommenen Entwurf und melden Sie ihn. Eine fehlende Übersicht ist keine erfolgreiche Validierung.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-panels.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-panels.txt)
 
 Codes, für die die obigen Hinweise gelten: `mesh_editor_ui_state_invariant_failed`, `native_compare_snapshot_unavailable`, `native_skeleton_snapshot_unavailable`, `native_uv_snapshot_unavailable`, `native_workspace_snapshot_unavailable`, `rebuild_cancelled`, `rebuild_worker_failed`, `unexpected_{panel_name.value}_summary_failure`, `validation_worker_failed`, `{panel_name.value}_provider_unavailable`
 
@@ -3551,9 +3623,9 @@ Codes, für die die obigen Hinweise gelten: `mesh_editor_ui_state_invariant_fail
 
 Diese Codes stammen aus der Gegenstandsspezifikation und den Bearbeitungsregeln. Das genannte Feld oder der Schritt zeigt, was zu korrigieren ist; Fehler blockieren Planung oder Ausgabe, Warnungen beschreiben experimentelle oder ungewöhnliche Optionen. Korrigieren Sie Bereiche, Kennungen und erforderliche Namen, laden Sie passende Gegenstandsreferenzen, wählen Sie kompatible Datensätze und übernehmen Sie vorgemerkte Platzierungen oder Effekte vor der erneuten Planung. Eine fehlende Referenz kann auf geänderte Vorlagen oder Spieldaten hinweisen. Verwenden Sie keine geratenen Roh-IDs.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-new_item.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-new_item.txt)
 
-Codes, für die die obigen Hinweise gelten: `authoring.invalid`, `body_visibility.invalid`, `bonuses.levels`, `bonuses.range`, `buy_price.duplicate`, `buy_price.level`, `buy_price.not_in_template`, `buy_price.range`, `desc_key.needed`, `desc_key.same_as_name`, `effect.emitters.invalid`, `effect.layer.invalid`, `effect.layers.limit`, `effect.look.color`, `effect.look.unproven`, `effect.look.{name}`, `effect.offset`, `effect.rotation`, `effect.scale`, `effect.shape`, `effect.unknown`, `effect.unproven`, `enhancement.own_unproven`, `enhancement.shared`, `glow.invalid`, `icon.generated_for_template_model`, `internal_name.empty`, `internal_name.same_as_template`, `internal_name.shape`, `internal_name.taken`, `item_behavior.invalid`, `item_definition.invalid`, `item_groups.ignored`, `item_groups.unknown`, `item_inventory.invalid`, `item_key.range`, `item_key.taken`, `item_property.range`, `item_settings.invalid`, `item_settings.use_model`, `item_stats.invalid`, `max_stack.range`, `model_placement_not_applied`, `names.empty`, `names.english_missing`, `names.language_unknown`, `placement.insert_unsupported`, `placement.none`, `placement.old_item_missing`, `placement.old_item_not_in_store`, `placement.price`, `placement.price_ignored`, `placement.price_missing`, `placement.stock_count`, `placement.store_missing`, `placement.store_unknown`, `placement.swap_not_for_dmm`, `price.duplicate`, `price.not_in_template`, `price.range`, `recipes.inputs`, `recipes.keys`, `recipes.outputs`, `rewards.route`, `shader_controls.invalid`, `slots.capacity`, `slots.experimental`, `slots.no_stat_block`, `slots.range`, `slots.too_many`, `slots.unknown_material`, `sockets.no_stat_block`, `sockets.not_gear`, `sockets.range`, `sockets.too_many`, `sockets.unknown_item`, `sockets.unproven`, `stat.duplicate`, `stat.level`, `stat.not_in_template`, `stat.range`, `stat.unknown_status`, `stem.same_as_template`, `stem.shape`, `stem.taken`, `stem.unused`, `surface_settings.invalid`, `template.mismatch`, `template.missing`, `template.no_owned_stems`, `template.no_stat_block`, `template.not_equipment`, `template.placement`, `template.unknown`, `translucency.invalid`, `variant.dye`, `variant.glow`, `variant.material`, `variant.placement`, `variant.translucency`, `variant_placement_not_applied`, `{field_name}.shape`, `{field_name}.taken`, `{field_name}.unconventional`
+Codes, für die die obigen Hinweise gelten: `authoring.invalid`, `body_visibility.invalid`, `bonuses.levels`, `bonuses.range`, `buy_price.duplicate`, `buy_price.level`, `buy_price.not_in_template`, `buy_price.range`, `desc_key.needed`, `desc_key.same_as_name`, `effect.emitters.invalid`, `effect.layer.invalid`, `effect.layers.limit`, `effect.look.color`, `effect.look.unproven`, `effect.look.{name}`, `effect.offset`, `effect.rotation`, `effect.scale`, `effect.shape`, `effect.unknown`, `effect.unproven`, `enhancement.own_unproven`, `enhancement.shared`, `glow.invalid`, `icon.generated_for_template_model`, `internal_name.empty`, `internal_name.same_as_template`, `internal_name.shape`, `internal_name.taken`, `item_behavior.invalid`, `item_definition.invalid`, `item_groups.ignored`, `item_groups.unknown`, `item_inventory.invalid`, `item_key.range`, `item_key.taken`, `item_property.range`, `item_settings.invalid`, `item_settings.use_model`, `item_stats.invalid`, `max_stack.range`, `model_placement_not_applied`, `names.empty`, `names.english_missing`, `names.language_unknown`, `placement.insert_unsupported`, `placement.none`, `placement.old_item_missing`, `placement.old_item_not_in_store`, `placement.price`, `placement.price_ignored`, `placement.price_missing`, `placement.stock_count`, `placement.store_missing`, `placement.store_unknown`, `placement.swap_not_for_dmm`, `price.duplicate`, `price.not_in_template`, `price.range`, `recipes.inputs`, `recipes.keys`, `recipes.outputs`, `rewards.route`, `shader_controls.invalid`, `slots.capacity`, `slots.experimental`, `slots.no_stat_block`, `slots.range`, `slots.too_many`, `slots.unknown_material`, `sockets.no_stat_block`, `sockets.not_gear`, `sockets.range`, `sockets.too_many`, `sockets.unknown_item`, `sockets.unproven`, `stat.duplicate`, `stat.level`, `stat.not_in_template`, `stat.range`, `stat.unknown_status`, `stem.same_as_template`, `stem.shape`, `stem.taken`, `stem.unused`, `surface_settings.invalid`, `template.mismatch`, `template.missing`, `template.no_owned_stems`, `template.no_stat_block`, `template.not_equipment`, `template.placement`, `template.unknown`, `translucency.invalid`, `variant.dye`, `variant.glow`, `variant.material`, `variant.placement`, `variant.shader_controls`, `variant.translucency`, `variant_placement_not_applied`, `{field_name}.shape`, `{field_name}.taken`, `{field_name}.unconventional`
 
 </details>
 
@@ -3564,7 +3636,7 @@ Codes, für die die obigen Hinweise gelten: `authoring.invalid`, `body_visibilit
 
 Diese Befunde prüfen DDS-Header, Format, Abmessungen, Mipmaps und Nutzdaten vor Verwendung oder Export. Fatale Befunde verweigern unsichere Daten. Exportieren Sie erneut aus der Originaltextur mit unterstütztem Format und vollständiger Mipmap-Kette; prüfen Sie abgeschnittene Dateien und freien Speicher. Erhalten Sie technische Maps. Informationen wie gültige Nutzdaten oder eine erforderliche PATHC-Registrierung beschreiben das Format und melden keine Beschädigung.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-dds.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-dds.txt)
 
 Codes, für die die obigen Hinweise gelten: `bad_dimensions`, `bad_header_size`, `bad_magic`, `bad_pixel_format_size`, `depth_zero`, `dx10_header_too_short`, `effective_last4`, `header_too_short`, `last4_mismatch`, `mip_count_zero`, `missing_mips`, `non_power_of_two_dims`, `overlay_patched`, `payload_size_valid`, `payload_truncated`, `requires_pathc`, `unknown_alpha_layout`, `unknown_dxgi_format`, `unknown_fourcc`, `unknown_luminance_layout`, `unknown_pixel_format_flags`, `unknown_rgb_layout`
 
@@ -3577,7 +3649,7 @@ Codes, für die die obigen Hinweise gelten: `bad_dimensions`, `bad_header_size`,
 
 Diese Diagnosen stammen aus der Prüfung importierter Materialien, der Vorschausynthese und Paketmaterialprüfungen. Ursachen können fehlende Dateien, falsche Texturrollen, nicht unterstützte Shaderfunktionen oder geänderte Begleitdateien sein. Verbinden Sie die richtigen Quelltexturen und prüfen Sie Alpha, Farbraum, Normalen-Maps und gepackte Kanäle. Informationen über Synthese oder Ersatzverfahren beschreiben Vorschauentscheidungen und beweisen keinen defekten Spiel-Mod. Prüfen Sie Material und exportierte Abhängigkeiten; eine funktionierende Vorschau belegt keine Spielkompatibilität.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-materials.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-materials.txt)
 
 Codes, für die die obigen Hinweise gelten: `base_texture_used_as_emissive`, `compiler_failed`, `compiler_fallback`, `compiler_manifest_invalid`, `compiler_owner_conservation_failed`, `generated_base_luminance_capped`, `generated_channel_encode_failed`, `generated_channel_missing`, `generated_channel_outside_owned_root`, `inspection_failed`, `material_synthesis_budget_exceeded`, `material_synthesis_fallback`, `missing_payload`, `multi_role_texture_binding`, `neutral_metal_base_synthesized`, `no_reliable_full_base_albedo`, `normal_format_not_bc5`, `normal_srgb_format`, `normal_y_policy`, `normal_y_policy_unconfirmed`, `source_alpha_from_texture_channel`, `source_alpha_intent_without_opacity_evidence`, `source_alpha_without_opacity_texture`, `source_base_texture_bound_as_emissive`, `source_base_texture_bound_as_normal`, `source_emissive_scalar_no_texture`, `source_legacy_fixed_function_workflow`, `source_material_response_texture_bound_as_base`, `source_missing_base_color`, `source_missing_emissive`, `source_missing_metalness`, `source_missing_roughness`, `source_missing_roughness_metalness`, `source_missing_{channel}`, `source_packed_a_channel_technical`, `source_spec_gloss_derived_material_channels`, `source_spec_gloss_texture_as_base_color`, `source_spec_gloss_texture_bound_as_base`, `source_vertex_alpha_opacity`, `source_vertex_color_present`, `technical_slot_srgb_format`, `texture_bound_to_visible_and_technical_roles`, `texturelayer_kept_masked`, `uncompressed_channel_order`, `visible_color_linear_format_review`, `visible_color_technical_format`
 
@@ -3590,7 +3662,7 @@ Codes, für die die obigen Hinweise gelten: `base_texture_used_as_emissive`, `co
 
 Dies sind Isolations- und Nachweisdiagnosen für experimentelle unabhängige Gegenstände. Sie beschreiben gemeinsame Dateien, Abhängigkeiten oder veränderte und unvollständige Sitzungsnachweise; sie belegen keine Spielstandsicherheit. Stellen Sie eine konsistente Paketauswahl und den passenden Beleg wieder her, behalten Sie geprüfte Sicherungen und verwenden Sie den dokumentierten Wiederherstellungsweg. Ändern Sie keinen Beleg, um eine Abweichung zu verbergen, und entfernen Sie keinen Gegenstand allein aufgrund eines Informationscodes aus einem Spielstand.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-independent.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-independent.txt)
 
 Codes, für die die obigen Hinweise gelten: `borrowed-contribution-resources`, `existing-content-edits`, `no-new-item`, `package-dependency`, `shared-file-composition`, `shared-integration`, `unverified-resource-assessment`, `unverified-resource-boundaries`
 
@@ -3603,7 +3675,7 @@ Codes, für die die obigen Hinweise gelten: `borrowed-contribution-resources`, `
 
 Diese Kennungen stammen aus Aufnahme- und Vergleichswerkzeugen. Manche melden erfolgreiche Aktionen; andere eine fehlende oder abweichende Fensteraufnahme oder einen nicht verfügbaren Vergleich. Prüfen Sie Zielfenster, Fokus, Aufnahmeberechtigungen und übereinstimmende Referenzbedingungen. Farb- und Helligkeitsunterschiede sind Prüfhinweise, keine automatischen Korrekturen oder Belege für Spieltreue. Bewahren Sie Originalbild und Diagnosedetails auf.
 
-[Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-capture.txt)
+[Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-capture.txt)
 
 </details>
 
@@ -3710,209 +3782,7 @@ Wenn kein Code oder hilfreiches Detail erscheint, verwenden Sie Problem melden u
 <details>
 <summary><strong>Hinweise zur Fehlerbehebung</strong></summary>
 
-<a id="errors-recovery-preview"></a>
-
-#### Ersatzvorschau mit Rohbytes
-
-Öffnen Sie Einzelheiten und kopieren Sie die vollständige Zeile Decoded preview failed sowie den ausgewählten Archivpfad und das Paket. Geben Sie die CDMW-Version und die ausgeführte Aktion im Bericht an. Zeichenfolgen aus den gespeicherten Bytes nennen weder die Ursache noch beweisen sie eine Dateibeschädigung. Die Grenze von 128 KB gilt für die Textsuche, nicht für die Datei. Richten Sie eine mögliche Lösung nach dem zugrunde liegenden Fehler aus.
-
-</details>
-
-<a id="errors-recovery-missing"></a>
-
-<details>
-<summary><strong>Fehlende Dateien oder Ressourcen</strong></summary>
-
-Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den eingestellten Pfad und scannen Sie erneut.
-
-</details>
-
-<a id="errors-recovery-helper"></a>
-
-<details>
-<summary><strong>Fehlende oder inkompatible Hilfsprogramme</strong></summary>
-
-Ein Hilfsprogramm, eine Bibliothek oder eine erforderliche Laufzeit fehlt, ist blockiert oder stammt aus einem anderen Build. Verwenden Sie eine vollständige, passende CDMW-Distribution und prüfen Sie den gemeldeten Programmpfad. Bewahren Sie die Fehlerausgabe auf; laden Sie keine einzelnen DLLs von fremden Seiten herunter.
-
-</details>
-
-<a id="errors-recovery-permission"></a>
-
-<details>
-<summary><strong>Zugriff verweigert</strong></summary>
-
-Das Betriebssystem hat den Dateizugriff verweigert. Prüfen Sie Ordnerberechtigungen und Dateischutz.
-
-</details>
-
-<a id="errors-recovery-locked"></a>
-
-<details>
-<summary><strong>Dateien in Verwendung</strong></summary>
-
-Ein anderer Prozess hält eine widersprüchliche Dateisperre. Beenden Sie den konkurrierenden Vorgang und versuchen Sie es erneut.
-
-</details>
-
-<a id="errors-recovery-space"></a>
-
-<details>
-<summary><strong>Datenträgerspeicher und Arbeitsspeicher</strong></summary>
-
-Der Vorgang konnte nicht genügend Datenträger- oder Arbeitsspeicher erhalten. Prüfen Sie Ausgabe- und temporäre Laufwerke, schließen Sie unnötige Aufgaben und verkleinern Sie die Eingabe. Bewahren Sie Wiederherstellungsdateien auf; das Erhöhen einer Sicherheitsgrenze behebt die Ursache nicht.
-
-</details>
-
-<a id="errors-recovery-timeout"></a>
-
-<details>
-<summary><strong>Zeitüberschreitungen</strong></summary>
-
-Der Backend-Vorgang hat sein Zeitlimit überschritten. Prüfen Sie die letzte Phase und versuchen Sie es nach Beseitigung der Ursache erneut.
-
-</details>
-
-<a id="errors-recovery-cancelled"></a>
-
-<details>
-<summary><strong>Abgebrochene Vorgänge</strong></summary>
-
-Der Vorgang wurde abgebrochen oder sein Besitzer geschlossen. Ein Abbruch belegt keine beschädigte Eingabe. Bewahren Sie den letzten angenommenen Arbeitsstand auf und prüfen Sie Ausgabe oder Wiederherstellungsbericht vor einem neuen Versuch.
-
-</details>
-
-<a id="errors-recovery-unsupported"></a>
-
-<details>
-<summary><strong>Nicht unterstützte Vorgänge</strong></summary>
-
-Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwenden Sie einen unterstützten Weg.
-
-</details>
-
-<a id="errors-recovery-format"></a>
-
-<details>
-<summary><strong>Ungültige oder unvollständige Dateidaten</strong></summary>
-
-Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvollständige Nutzdaten gefunden. Prüfen Sie Dateityp und passende Begleitdateien. Versuchen Sie ein unverändertes Original oder exportieren Sie mit unterstützten Einstellungen neu. Ein Lesefehler allein belegt keine beschädigte Spielinstallation.
-
-</details>
-
-<a id="errors-recovery-input"></a>
-
-<details>
-<summary><strong>Ungültige Werte oder Auswahl</strong></summary>
-
-Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln des Werkzeugs nicht. Korrigieren Sie das genannte Feld, den Bereich, den Gegenstand oder die Abhängigkeit und erstellen Sie den Plan oder Prüfbericht erneut. Übernehmen Sie Kennungen aus den passenden Quelldaten, statt Ersatzwerte zu erraten.
-
-</details>
-
-<a id="errors-recovery-limits"></a>
-
-<details>
-<summary><strong>Ressourcen- und Formatgrenzen</strong></summary>
-
-Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze. Verkleinern Sie die betroffene Auswahl oder exportieren Sie unterstützte Teilmengen. Eine Formatgrenze kann einen anderen Ablauf erfordern; entfernen Sie nicht die Schutzprüfung und erzwingen Sie kein abgeschnittenes Ergebnis.
-
-</details>
-
-<a id="errors-recovery-empty"></a>
-
-<details>
-<summary><strong>Keine verarbeitbaren Inhalte</strong></summary>
-
-Dem Vorgang fehlen verwendbare Eingaben, eine Auswahl, passende Ergebnisse oder ausstehende Änderungen. Prüfen Sie Filter und Pfade, laden Sie die benötigten Daten und wählen Sie die gewünschten Inhalte. Eine leere Ausgabe belegt keinen erfolgreichen Export oder eine erfolgreiche Installation.
-
-</details>
-
-<a id="errors-recovery-conflict"></a>
-
-<details>
-<summary><strong>Vorhandene oder widersprüchliche Ausgabe</strong></summary>
-
-Das Ziel existiert bereits oder kollidiert mit einem anderen Paket oder Vorgang. Prüfen Sie es und wählen Sie einen getrennten Ausgabenamen oder den vorgesehenen Ersetzungsablauf. Löschen Sie keine unbekannten Dateien und kombinieren Sie keine überlappenden Mods, um die Warnung zu unterdrücken.
-
-</details>
-
-<a id="errors-recovery-stale"></a>
-
-<details>
-<summary><strong>Geänderter oder veralteter Zustand</strong></summary>
-
-Quelle, Auswahl, Revision oder Ergebnis passen nicht mehr zum aktiven Vorgang. Aktualisieren Sie aus der aktuellen Quelle und wiederholen Sie Auswahl oder Prüfung. Bewahren Sie angenommene Arbeit auf; alte Antworten werden gegebenenfalls bewusst ignoriert, statt neuere Änderungen zu überschreiben.
-
-</details>
-
-<a id="errors-recovery-integrity"></a>
-
-<details>
-<summary><strong>Integritäts- und Identitätsprüfungen</strong></summary>
-
-Bytes, Hash, Signatur oder Quellidentität stimmen nicht mit der erwarteten Ein- oder Ausgabe überein. Bewahren Sie Originale und Fehlerbericht auf, stellen Sie passende Begleitdateien wieder her und stoppen Sie wiederholte Schreibversuche. Ändern Sie kein Manifest oder Protokoll, um die Abweichung zu verbergen.
-
-</details>
-
-<a id="errors-recovery-recovery"></a>
-
-<details>
-<summary><strong>Sicherheits- und Wiederherstellungsverweigerungen</strong></summary>
-
-Der Vorgang kann die Sicherheit eines Schreib-, Rollback- oder Wiederherstellungsschritts nicht bestätigen. Bewahren Sie Sicherungen und Protokolle auf, prüfen Sie den Wiederherstellungsbericht und folgen Sie dem dokumentierten Ablauf für genau dieses Ziel. Umgehen Sie keine Bestätigung und entfernen Sie keine Wiederherstellungsdaten.
-
-</details>
-
-<a id="errors-recovery-gpu"></a>
-
-<details>
-<summary><strong>Grafik- und Renderingfehler</strong></summary>
-
-Der Renderer konnte ein Gerät, eine Oberfläche, einen Shader oder eine Texturressource nicht erstellen oder verwenden. Bewahren Sie angenommene Arbeit auf, prüfen Sie Grafikbackend und unterstützten Treiber und öffnen Sie die Vorschau erneut. Melden Sie wiederholte Geräteverluste oder Abstürze mit dem nativen Protokoll; eine leere Vorschau belegt kein leeres Asset.
-
-</details>
-
-<a id="errors-recovery-network"></a>
-
-<details>
-<summary><strong>Netzwerk- und Anbieterfehler</strong></summary>
-
-Ein externer Dienst war nicht erreichbar oder antwortete mit einem Fehler. Prüfen Sie Verbindung, konfigurierten Dienst und dessen Status. Beachten Sie eine angegebene Wartezeit vor dem nächsten Versuch. Bewahren Sie HTTP-Status und Antwortdetails auf, entfernen Sie aber Zugangsdaten vor dem Teilen.
-
-</details>
-
-<a id="errors-recovery-authentication"></a>
-
-<details>
-<summary><strong>Zugangsdaten, Berechtigungen und Kontingente</strong></summary>
-
-Der externe Dienst hat Zugangsdaten, Zugriff oder Nutzungslimits abgelehnt. Prüfen Sie Anbieter, Kontoberechtigung und verfügbares Kontingent. Nehmen Sie niemals API-Schlüssel, Autorisierungsheader oder private Tokens in einen Bericht auf.
-
-</details>
-
-<a id="errors-recovery-configuration"></a>
-
-<details>
-<summary><strong>Einstellungen, Schemata und Versionen</strong></summary>
-
-Einstellungen, Dokumentschema oder Protokoll passen nicht zu diesem Build. Verwenden Sie zueinander passende Anwendungs- und Hilfsprogrammversionen, prüfen Sie die genannte Einstellung und öffnen oder exportieren Sie im unterstützten Format neu. Bewahren Sie die ursprüngliche Konfiguration vor Änderungen auf.
-
-</details>
-
-<a id="errors-recovery-write"></a>
-
-<details>
-<summary><strong>Ausgabe- und Veröffentlichungsfehler</strong></summary>
-
-Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen Sie Ziel, freien Speicherplatz, Berechtigungen und vollständigen Bericht. Eine vorbereitete Datei ist noch keine fertige Ausgabe; prüfen Sie den endgültigen Pfad vor Wiederholung, Ersetzung oder Installation.
-
-</details>
-
-<a id="errors-recovery-internal"></a>
-
-<details>
-<summary><strong>Unerwartete oder weitergegebene Fehler</strong></summary>
-
-Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
+[Schritte zur Fehlerbehebung für diese Meldungen öffnen](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/recovery.txt)
 
 </details>
 
@@ -3956,4 +3826,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 ---
 
-CDMW `0.12.0-alpha.7` · `644d25f27a7f`
+CDMW `0.12.0-alpha.8` · `fbcb740cdec9`

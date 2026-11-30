@@ -375,6 +375,7 @@
 **`recipes.keys`**
 
 - `Choose each valid source recipe once.`
+- `Recipe {extra_name} must be a 32-bit unsigned integer.`
 
 **來源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
@@ -600,6 +601,12 @@
 
 **來源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
+**`variant.shader_controls`**
+
+- 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
+
+**來源**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
 **`variant.translucency`**
 
 - 隨附詳細資料會指出出錯的值或相依關係。請按本節的復原指引操作。
@@ -630,4 +637,4 @@
 
 **來源**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

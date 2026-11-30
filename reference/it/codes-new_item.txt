@@ -375,6 +375,7 @@ Questi codici provengono dalla specifica dell'oggetto e dalle regole di modifica
 **`recipes.keys`**
 
 - `Choose each valid source recipe once.`
+- `Recipe {extra_name} must be a 32-bit unsigned integer.`
 
 **Fonte**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
@@ -600,6 +601,12 @@ Questi codici provengono dalla specifica dell'oggetto e dalle regole di modifica
 
 **Fonte**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
+**`variant.shader_controls`**
+
+- Il dettaglio allegato identifica il valore o la dipendenza in errore. Segui le indicazioni di ripristino di questa sezione.
+
+**Fonte**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
 **`variant.translucency`**
 
 - Il dettaglio allegato identifica il valore o la dipendenza in errore. Segui le indicazioni di ripristino di questa sezione.
@@ -630,4 +637,4 @@ Questi codici provengono dalla specifica dell'oggetto e dalle regole di modifica
 
 **Fonte**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

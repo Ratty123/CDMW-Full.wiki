@@ -194,6 +194,8 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 - `Invalid item package title.`
 - `Invalid package resource path.`
 - `Invalid prepared model.`
+- `Invalid prepared palette extension.`
+- `Invalid prepared palette extension: {exc}`
 - `Invalid prepared skeleton edit path.`
 - `Invalid prepared skeleton edit: {exc}`
 - `Invalid prepared variant binding.`
@@ -526,4 +528,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Could not look up the files: {message}`
 - `Could not look up {display_path}: {message}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

@@ -194,6 +194,8 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Invalid item package title.`
 - `Invalid package resource path.`
 - `Invalid prepared model.`
+- `Invalid prepared palette extension.`
+- `Invalid prepared palette extension: {exc}`
 - `Invalid prepared skeleton edit path.`
 - `Invalid prepared skeleton edit: {exc}`
 - `Invalid prepared variant binding.`
@@ -526,4 +528,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Could not look up the files: {message}`
 - `Could not look up {display_path}: {message}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

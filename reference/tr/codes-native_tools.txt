@@ -153,6 +153,27 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 **Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
+**`BakeError::InvalidDimensions`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `invalid bake dimensions: {width}x{height}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::InvalidMesh`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `invalid mesh geometry: {0}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::Texel`**
+
+- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+- `texel error: {0}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi küçültün veya desteklenen parçalar halinde dışa aktarın. Biçim sınırı farklı bir iş akışı gerektirebilir; korumayı kaldırmayın veya kesilmiş sonucu zorlamayın.
@@ -579,6 +600,90 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 **Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
 
+**`PaintError::Bake`**
+
+- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+- `bake error: {0}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidBrush`**
+
+- Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve yardımcıların eşleşen sürümlerini kullanın, belirtilen ayarı kontrol edin ve desteklenen biçimle yeniden açın veya dışa aktarın. Değiştirmeden önce özgün yapılandırmayı saklayın.
+- `invalid brush configuration: {0}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidLayer`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `invalid layer: {0}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToRedo`**
+
+- İşlemde kullanılabilir girdi, seçim, eşleşen sonuç veya bekleyen değişiklik yok. Filtreleri ve yolları kontrol edin, gereken verileri yükleyip istediğiniz içeriği seçin. Boş çıktı, dışa aktarma veya kurulumun başarılı olduğunu kanıtlamaz.
+- `nothing to redo`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToUndo`**
+
+- İşlemde kullanılabilir girdi, seçim, eşleşen sonuç veya bekleyen değişiklik yok. Filtreleri ve yolları kontrol edin, gereken verileri yükleyip istediğiniz içeriği seçin. Boş çıktı, dışa aktarma veya kurulumun başarılı olduğunu kanıtlamaz.
+- `nothing to undo`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::Texel`**
+
+- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+- `texel error: {0}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PersistError::BakedCache`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `baked map cache is invalid: {0}`
+
+**Kaynak**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::DamagedTile`**
+
+- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+- `kept tile {sha} is damaged: {reason}`
+
+**Kaynak**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Dimensions`**
+
+- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+- `kept layers are {kept_w}x{kept_h}, the session is {width}x{height}`
+
+**Kaynak**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Invalid`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `kept layer stack is invalid: {0}`
+
+**Kaynak**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::MissingTile`**
+
+- Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip yeniden tarayın.
+- `kept tile {0} is missing`
+
+**Kaynak**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Schema`**
+
+- Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve yardımcıların eşleşen sürümlerini kullanın, belirtilen ayarı kontrol edin ve desteklenen biçimle yeniden açın veya dışa aktarın. Değiştirmeden önce özgün yapılandırmayı saklayın.
+- `unsupported kept layer stack schema {0:?}`
+
+**Kaynak**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
 **`RenderError::Device`**
 
 - İşleyici aygıt, yüzey, gölgelendirici veya doku kaynağını oluşturamadı ya da kullanamadı. Kabul edilen çalışmayı saklayın, bildirilen grafik arka ucunu ve desteklenen sürücüyü kontrol edip önizlemeyi yeniden açın. Tekrarlanan aygıt kayıplarını veya çökmeleri yerel günlükle bildirin; boş önizleme varlığın boş olduğunu kanıtlamaz.
@@ -705,6 +810,27 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 **Kaynak**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+**`TexelError::BufferLengthMismatch`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `buffer length mismatch: expected {expected}, got {actual}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::InvalidDimensions`**
+
+- Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+- `invalid texel dimensions: {width}x{height}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::MissingChannel`**
+
+- Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip yeniden tarayın.
+- `missing channel {0:?}`
+
+**Kaynak**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
 **`TextureError::InvalidDimensions`**
 
 - Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
@@ -777,7 +903,7 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 - Çıktıyı yazma, doğrulama veya yayımlama başarısız oldu. Hedefi, boş alanı, izinleri ve tam raporu kontrol edin. Hazırlanmış dosya mutlaka tamamlanmış çıktı değildir; yeniden denemeden, değiştirmeden veya kurmadan önce son yolu doğrulayın.
 - `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(owner_families))})`
 
 **Kaynak**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1040,6 +1166,12 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 **Kaynak**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
+**`protected_path`**
+
+- Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+
+**Kaynak**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
 **`shared_socket_modified`**
 
 - Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
@@ -1075,4 +1207,4 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 **Kaynak**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

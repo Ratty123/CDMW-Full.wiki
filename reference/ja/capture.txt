@@ -44,10 +44,20 @@
 
 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
 
+[`cdmw/services/error_capture_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/error_capture_service.py)
+
+- `Previous session closed unexpectedly`
+
 [`cdmw/workers/research_analysis_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/research_analysis_workers.py)
 
 - `Mip detail requires an output root.`
 - `Research analysis snapshots require dataclass rows.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs)
+
+- `package_capture_request background_color must be #RRGGBB`
+- `package_capture_request {key} must be a number`
+- `package_capture_request {key} must be finite`
 
 <a id="errors-capture-empty"></a>
 
@@ -85,10 +95,14 @@
 - `The preview process could not capture the thumbnail.`
 - `The preview process did not answer the thumbnail capture in time.`
 
+[`cdmw/services/error_capture_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/error_capture_service.py)
+
+- `replace`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs)
 
 - `the capture queue is full`
 - `the capture thread could not start: {error}`
 - `the capture thread stopped`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

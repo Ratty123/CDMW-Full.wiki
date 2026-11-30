@@ -390,6 +390,7 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 - `No decoded value sits at 0x{at}`
 - `Prefab did not decode completely, so edits would be unsafe: unknown`
 - `Prefab did not decode completely, so edits would be unsafe: {document.walk_note}`
+- `The renamed prefab does not decode like the original.`
 
 [`cdmw/core/prefab_component_graft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_component_graft.py)
 
@@ -558,6 +559,19 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Prefab replacement for {old_text} must be exactly {reference.field.length} byte(s); {new_text} is {len(encoded)} byte(s).`
 - `Prefab string field {field.index} replacement must be exactly {field.length} byte(s); {replacement} is {len(encoded)} byte(s).`
 
+[`cdmw/core/environment_prefab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/environment_prefab.py)
+
+- `This CDMW cannot add or remove preset values (Override / Inherited).`
+- `This preset cannot be changed: {preset.state}.`
+- `{item.key} reads back as {now.value}, not {expected}.`
+- `{key} is not a texture this preset links.`
+- `{key} is not a value this preset has.`
+- `{path} is not a texture path (a game path ending in .dds).`
+- `{path} is not a texture path the game can use.`
+- `{what} cannot be edited here.`
+- `{what} must be a finite number.`
+- `{what} needs {count} finite numbers.`
+
 [`cdmw/core/papr_block.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/papr_block.py)
 
 - `expected a zero byte after {what}`
@@ -648,6 +662,27 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Prefab edit JSON source byte length does not match the selected prefab.`
 - `Prefab edit JSON source path does not match the selected prefab.`
 - `Prefab placement replacement must be ASCII in V1.`
+
+[`cdmw/core/prefab_presence_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_presence_edit.py)
+
+- `A pointer lies inside the bytes being removed; refusing to splice.`
+- `No shipped preset stores {field.member}, so adding this colour is refused.`
+- `Refusing to add or remove a value here: {exc}`
+- `The omitted {member} still has bytes in the file; refusing.`
+- `The pointee at 0x{site + 4} straddles the change; refusing to splice.`
+- `The pointee's mask does not precede its members; refusing to splice.`
+- `The pointee's mask is not where the walk read it; refusing.`
+- `The walk recorded {span.name} where {member} was expected; refusing.`
+- `This preset cannot be changed: {before.state}.`
+- `This preset's layout cannot be decided from the file; nothing is added to it.`
+- `{key} cannot be added or removed (only {', '.join(sorted(PRESENCE_TYPES))}).`
+- `{key} is not a value this preset's types declare.`
+- `{member} does not hold {spec.value_size} bytes here; refusing.`
+- `{member} is not a fixed-width value, so it is not added or removed here.`
+
+[`cdmw/domain/archives/prefab_values.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/prefab_values.py)
+
+- `{value} is not a #RRGGBBAA colour`
 
 [`cdmw/mcp/hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py)
 
@@ -805,6 +840,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 
 - `Prefab layout span points outside the payload.`
 
+[`cdmw/core/environment_prefab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/environment_prefab.py)
+
+- `{key}: the value is too large for this field.`
+
 [`cdmw/core/paloc_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/paloc_format.py)
 
 - `PALOC container uncompressed size is out of bounds`
@@ -938,6 +977,7 @@ The destination already exists or conflicts with another package or operation. I
 
 [`cdmw/core/prefab_component_graft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_component_graft.py)
 
+- `conflicting donor pointee length field at 0x{field}`
 - `the donor element carries no 40-byte _offsetTransform to overwrite`
 
 [`cdmw/core/prefab_json_apply.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_apply.py)
@@ -1182,6 +1222,23 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Prefab string length prefix changed before rebuilding.`
 - `ignore`
 
+[`cdmw/core/environment_prefab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/environment_prefab.py)
+
+- `A byte outside the edited values changed.`
+- `The edited preset does not read back with the same fields.`
+- `The edited preset does not read back: {exc}`
+- `The edited preset no longer reads cleanly: {after.state}.`
+- `The edited preset's texture paths do not read back as asked.`
+- `The preset could not be read: {exc}`
+- `The texture paths could not be changed: {exc}`
+- `{item.key} should read back as {state}.`
+- `{key} is not set in this preset (it is inherited); turn on Override to add it.`
+- `{key} would change size.`
+- `{what} is a colour: four whole numbers from 0 to 255, or #RRGGBBAA.`
+- `{what} is a whole number.`
+- `{what} is yes or no (true/false).`
+- `{what} needs {count} numbers.`
+
 [`cdmw/core/hkx_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/hkx_native.py)
 
 - `replace`
@@ -1275,6 +1332,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `Bytes at 0x{text_at} are not what was read there`
 - `No string sits at 0x{edit.offset}`
+- `The prefab has no child prefab {old}.`
 - `The rewritten prefab declares {stated} bytes but is {len(rebuilt)}`
 - `The rewritten prefab does not read back: {exc}`
 - `The rewritten prefab is not the size the edits imply`
@@ -1283,6 +1341,8 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `This prefab is only partly readable, so a replacement has to be the same length: {edit.old_text} is {len(old_bytes)} bytes and {edit.new_text} is {len(new_bytes)}.`
 - `Value at 0x{at} is {len(current)} byte(s); replacement is {len(new_raw)}`
 - `no pointee length field after 0x{target}`
+- `{actual} is not stored where its typedef says.`
+- `{old_text} -> {new_text} changes the type name's length.`
 - `{text} -> {replacement} changes the byte length, and this prefab only takes same-length replacements because {reason}`
 - `{text} -> {replacement} changes the byte length, and this prefab only takes same-length replacements because {reason} ({document.walk_note})`
 
@@ -1295,14 +1355,19 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `the donor element does not hold {old_raw} at 0x{d_start + at}`
 - `the donor element names type index {old_index}, which the target does not declare`
 - `the donor has {len(candidates)} {component_type} element(s) in {collection_member}, none at index {donor_index}`
-- `the grafted element's string {text} did not read back`
+- `the grafted element's strings did not read back in order`
 - `the grafted object does not read back with the donor element's members and resources`
 - `the grafted prefab declares the wrong file size`
 - `the grafted prefab declares the wrong number of types`
 - `the grafted prefab does not read back: {exc}`
+- `the grafted prefab dropped out of group-lists reading`
+- `the grafted prefab has the wrong number of pointee length fields`
 - `the grafted prefab has the wrong number of pointers`
 - `the grafted prefab no longer reads all the way through: {after.walk_note}`
+- `the grafted prefab reads back with fewer collections`
 - `the grafted prefab's blob is not the size the graft implies`
+- `the grafted prefab's target collection did not grow cleanly`
+- `the grafted prefab's walk is no longer determined`
 - `the target has {len(targets)} {collection_member} collection(s), none at index {target_collection}`
 - `the target's own strings did not survive the graft in order`
 
@@ -1317,8 +1382,33 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Prefab edit JSON offset candidate row index does not match its position.`
 - `Prefab edit JSON placement row index does not match its position.`
 
+[`cdmw/core/prefab_presence_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_presence_edit.py)
+
+- `Give {key} a value to add it.`
+- `Removing the value did not shorten the preset.`
+- `The added value does not read back as given.`
+- `The edit changed how many pointees the preset holds.`
+- `The edit changed how many pointers the preset holds.`
+- `The edited preset declares {stated} bytes but is {len(result)}.`
+- `The edited preset does not read back: {exc}`
+- `The edited preset no longer reads all the way through.`
+- `The edited preset's layout is no longer determined.`
+- `The preset could not be read: {exc}`
+- `The removed value still reads back.`
+- `This preset declares no {type_name}.`
+- `This preset holds no {type_name}.`
+- `This preset is only partly read, so nothing in it is added or removed.`
+- `This preset was read by an older set of rules; values are not added to it.`
+- `{key} still carries a stored check flag.`
+- `{member} has no bit in this pointee's mask.`
+- `{member} stores {spec.value_size} bytes, not {len(raw)}.`
+- `{type_name} has no member {member}.`
+
 [`cdmw/domain/archives/prefab_values.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/prefab_values.py)
 
+- `a Color is 4 bytes, not {len(data)}`
+- `a colour needs exactly 4 channels (red, green, blue, alpha)`
+- `colour channels are whole numbers from 0 to 255`
 - `{kind} needs exactly {count} numbers`
 - `{name or 'value'} is not editable`
 
@@ -1452,4 +1542,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

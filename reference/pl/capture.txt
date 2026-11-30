@@ -44,10 +44,20 @@ Moduł wykonawczy nie obsługuje żądanej operacji lub danych. Użyj obsługiwa
 
 Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popraw wskazane pole, zakres, przedmiot lub zależność i ponownie utwórz plan albo raport walidacji. Używaj identyfikatorów z odpowiednich danych źródłowych zamiast zgadywać zamienniki.
 
+[`cdmw/services/error_capture_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/error_capture_service.py)
+
+- `Previous session closed unexpectedly`
+
 [`cdmw/workers/research_analysis_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/research_analysis_workers.py)
 
 - `Mip detail requires an output root.`
 - `Research analysis snapshots require dataclass rows.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs)
+
+- `package_capture_request background_color must be #RRGGBB`
+- `package_capture_request {key} must be a number`
+- `package_capture_request {key} must be finite`
 
 <a id="errors-capture-empty"></a>
 
@@ -85,10 +95,14 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `The preview process could not capture the thumbnail.`
 - `The preview process did not answer the thumbnail capture in time.`
 
+[`cdmw/services/error_capture_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/error_capture_service.py)
+
+- `replace`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/package_capture.rs)
 
 - `the capture queue is full`
 - `the capture thread could not start: {error}`
 - `the capture thread stopped`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

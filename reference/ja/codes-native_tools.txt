@@ -153,6 +153,27 @@
 
 **ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
+**`BakeError::InvalidDimensions`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `invalid bake dimensions: {width}x{height}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::InvalidMesh`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `invalid mesh geometry: {0}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::Texel`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+- `texel error: {0}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - 入力がサイズ、個数、インデックス、リソースの上限を超えています。対象の選択を減らすか、対応する単位に分けて出力してください。形式の上限には別の作業手順が必要な場合があります。保護チェックを外したり、切り詰めた結果を強行したりしないでください。
@@ -579,6 +600,90 @@
 
 **ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
 
+**`PaintError::Bake`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+- `bake error: {0}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidBrush`**
+
+- 設定、文書スキーマ、プロトコルがこのビルドの想定と一致していません。アプリとヘルパーのバージョンを揃え、指定の設定を確認し、対応形式で開き直すか再出力してください。変更前に元の設定を保存してください。
+- `invalid brush configuration: {0}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidLayer`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `invalid layer: {0}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToRedo`**
+
+- 利用できる入力、選択、一致する結果、保留中の変更がありません。フィルターとパスを確認し、必要なデータを読み込んで対象を選択してください。出力が空でも、エクスポートやインストールの成功を意味しません。
+- `nothing to redo`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToUndo`**
+
+- 利用できる入力、選択、一致する結果、保留中の変更がありません。フィルターとパスを確認し、必要なデータを読み込んで対象を選択してください。出力が空でも、エクスポートやインストールの成功を意味しません。
+- `nothing to undo`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::Texel`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+- `texel error: {0}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PersistError::BakedCache`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `baked map cache is invalid: {0}`
+
+**ソース**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::DamagedTile`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+- `kept tile {sha} is damaged: {reason}`
+
+**ソース**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Dimensions`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+- `kept layers are {kept_w}x{kept_h}, the session is {width}x{height}`
+
+**ソース**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Invalid`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `kept layer stack is invalid: {0}`
+
+**ソース**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::MissingTile`**
+
+- ソースファイルまたはフォルダーが存在しません。設定されたパスを確認して再スキャンしてください。
+- `kept tile {0} is missing`
+
+**ソース**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Schema`**
+
+- 設定、文書スキーマ、プロトコルがこのビルドの想定と一致していません。アプリとヘルパーのバージョンを揃え、指定の設定を確認し、対応形式で開き直すか再出力してください。変更前に元の設定を保存してください。
+- `unsupported kept layer stack schema {0:?}`
+
+**ソース**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
 **`RenderError::Device`**
 
 - レンダラーがデバイス、サーフェス、シェーダー、テクスチャを作成または利用できませんでした。受理済みの作業を保存し、報告された描画バックエンドと対応ドライバーを確認してプレビューを開き直してください。デバイス喪失やクラッシュが繰り返す場合はネイティブログとともに報告してください。空のプレビューはアセットが空である証拠ではありません。
@@ -705,6 +810,27 @@
 
 **ソース**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+**`TexelError::BufferLengthMismatch`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `buffer length mismatch: expected {expected}, got {actual}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::InvalidDimensions`**
+
+- 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
+- `invalid texel dimensions: {width}x{height}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::MissingChannel`**
+
+- ソースファイルまたはフォルダーが存在しません。設定されたパスを確認して再スキャンしてください。
+- `missing channel {0:?}`
+
+**ソース**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
 **`TextureError::InvalidDimensions`**
 
 - 必要な値、選択、または関係がツールの規則を満たしていません。指定されたフィールド、範囲、アイテム、依存関係を修正し、計画または検証レポートを再作成してください。識別子を推測せず、対応する元データの値を使用してください。
@@ -777,7 +903,7 @@
 
 - 出力の書き込み、検証、公開に失敗しました。出力先、空き容量、権限、レポート全文を確認してください。準備されたファイルは完成した出力とは限りません。再試行、置き換え、インストールの前に最終パスを確認してください。
 - `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(owner_families))})`
 
 **ソース**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1040,6 +1166,12 @@
 
 **ソース**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
+**`protected_path`**
+
+- コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
+
+**ソース**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
 **`shared_socket_modified`**
 
 - コンポーネントが停止したか、詳細に原因が記載されたエラーを転送しました。操作、メッセージ全文、アプリ／ヘルパーのバージョン、再現できる入力を記録してください。最後に受理された作業を開き直し、処理を強行せず再発する障害を報告してください。
@@ -1075,4 +1207,4 @@
 
 **ソース**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

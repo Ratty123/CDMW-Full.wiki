@@ -1,0 +1,95 @@
+Guida alla risoluzione dei messaggi
+
+### Anteprima alternativa con byte grezzi
+
+Apri Dettagli e copia l’intera riga Decoded preview failed, il percorso dell’archivio selezionato e il pacchetto. Includi nella segnalazione la versione di CDMW e l’azione eseguita. Le stringhe ricavate dai byte memorizzati non identificano la causa né dimostrano che il file sia danneggiato. Il limite di 128 KB riguarda la ricerca di testo, non il file. Consulta l’errore sottostante prima di scegliere una soluzione.
+
+### File o risorse mancanti
+
+Un file o una cartella di origine non esiste più. Controlla il percorso configurato e ripeti la scansione.
+
+### Programmi ausiliari mancanti o incompatibili
+
+Un programma ausiliario, una libreria o un ambiente necessario manca, è bloccato o appartiene a un'altra compilazione. Usa una distribuzione CDMW completa e corrispondente e controlla il percorso dell'eseguibile indicato. Conserva l'output di errore; non scaricare singole DLL da siti estranei.
+
+### Accesso negato
+
+Il sistema operativo ha negato l'accesso al file. Controlla autorizzazioni della cartella e protezione del file.
+
+### File in uso
+
+Un altro processo blocca il file in modo incompatibile. Chiudi l'operazione concorrente e riprova.
+
+### Spazio su disco e memoria
+
+L'operazione non ha ottenuto spazio su disco o memoria sufficienti. Controlla unità di uscita e temporanee, chiudi attività non necessarie e riduci l'ingresso. Conserva i file di ripristino; aumentare un limite di sicurezza non risolve la causa.
+
+### Timeout
+
+L'operazione del motore ha superato il limite di tempo. Esamina l'ultima fase e riprova dopo aver risolto la causa.
+
+### Operazioni annullate
+
+L'operazione è stata annullata o il suo proprietario è stato chiuso. L'annullamento non dimostra che l'ingresso sia corrotto. Conserva l'ultimo lavoro accettato e controlla qualsiasi output o rapporto di ripristino prima di riprovare.
+
+### Operazioni non supportate
+
+Il motore non supporta l'operazione o l'input richiesto. Usa un percorso supportato.
+
+### Dati del file non validi o incompleti
+
+Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati incompleti. Conferma tipo di file e file associati corrispondenti, poi prova un originale invariato o riesporta con impostazioni supportate. Un errore di analisi non dimostra da solo che l'installazione del gioco sia corrotta.
+
+### Valori o selezioni non validi
+
+Un valore, una selezione o una relazione richiesta non rispetta le regole dello strumento. Correggi campo, intervallo, oggetto o dipendenza indicati e rigenera il piano o il rapporto di convalida. Usa gli identificatori dei dati sorgente corrispondenti senza inventarne altri.
+
+### Limiti di risorse e formati
+
+L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci la selezione interessata o esporta in parti supportate. Un limite del formato può richiedere un altro flusso di lavoro; non rimuovere la protezione né forzare un risultato troncato.
+
+### Nessun elemento da elaborare
+
+L'operazione non dispone di ingressi, selezioni, risultati corrispondenti o modifiche in attesa utilizzabili. Controlla filtri e percorsi, carica i dati richiesti e seleziona il contenuto voluto. Un output vuoto non dimostra che esportazione o installazione siano riuscite.
+
+### Output esistente o in conflitto
+
+La destinazione esiste già o è in conflitto con un altro pacchetto o un'altra operazione. Esaminala e scegli un nome di uscita separato o il percorso esplicito di sostituzione dello strumento. Non eliminare file sconosciuti né combinare mod sovrapposte per nascondere l'avviso.
+
+### Stato modificato o non aggiornato
+
+Sorgente, selezione, revisione o risultato non corrispondono più all'operazione attiva. Aggiorna dalla sorgente corrente e ripeti selezione o convalida. Conserva il lavoro accettato; una risposta vecchia può essere ignorata intenzionalmente per proteggere modifiche più recenti.
+
+### Controlli di integrità e identità
+
+Byte, hash, firma o identità della sorgente non corrispondono all'ingresso o all'uscita attesi. Conserva originali e rapporto dell'errore, ripristina i file associati corrispondenti e interrompi le scritture ripetute. Non modificare manifesti o ricevute per nascondere la discrepanza.
+
+### Rifiuti di sicurezza e ripristino
+
+L'operazione non può dimostrare la sicurezza di una scrittura, annullamento o ripristino. Conserva backup e ricevute, esamina il rapporto di recupero e segui la procedura documentata per quella destinazione esatta. Non aggirare la conferma né rimuovere i dati di ripristino.
+
+### Errori grafici e di rendering
+
+Il renderer non ha potuto creare o usare un dispositivo, superficie, shader o texture. Conserva il lavoro accettato, verifica il motore grafico indicato e il driver supportato, poi riapri l'anteprima. Segnala perdite del dispositivo o arresti ripetuti con il registro nativo; un'anteprima vuota non dimostra che la risorsa sia vuota.
+
+### Errori di rete e dei fornitori
+
+Un servizio remoto non è raggiungibile o ha risposto con un errore. Verifica connessione, servizio configurato e relativo stato, poi rispetta l'eventuale attesa indicata prima di riprovare. Conserva stato HTTP e dettagli della risposta, rimuovendo le credenziali prima di condividerli.
+
+### Credenziali, autorizzazioni e quote
+
+Il servizio esterno ha rifiutato credenziali, accesso o limiti di utilizzo. Controlla fornitore scelto, autorizzazioni dell'account e quota disponibile. Non includere mai chiavi API, intestazioni di autorizzazione o token privati nei rapporti.
+
+### Impostazioni, schemi e versioni
+
+Impostazioni, schema del documento o protocollo non corrispondono a questa compilazione. Usa versioni corrispondenti di applicazione e ausiliari, controlla l'impostazione indicata e riapri o riesporta nel formato supportato. Conserva la configurazione originale prima di modificarla.
+
+### Errori di output e pubblicazione
+
+Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destinazione, spazio libero, autorizzazioni e rapporto completo. Un file preparato non è necessariamente un risultato completo; verifica il percorso finale prima di riprovare, sostituire o installare.
+
+### Errori inattesi o inoltrati
+
+Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei dettagli allegati. Registra azione, messaggio completo, versione dell'applicazione/ausiliario e ingresso riproducibile. Riapri l'ultimo lavoro accettato; segnala errori ripetuti invece di forzare l'operazione.
+
+CDMW 0.12.0-alpha.8

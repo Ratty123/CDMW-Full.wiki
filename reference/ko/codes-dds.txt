@@ -138,4 +138,4 @@ DDS 텍스처 검사
 
 **소스**: [`inspection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_pipeline/inspection.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

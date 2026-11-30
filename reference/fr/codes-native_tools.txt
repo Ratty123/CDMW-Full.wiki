@@ -153,6 +153,27 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 **Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
+**`BakeError::InvalidDimensions`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `invalid bake dimensions: {width}x{height}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::InvalidMesh`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `invalid mesh geometry: {0}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::Texel`**
+
+- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+- `texel error: {0}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. Réduisez la sélection concernée ou exportez en parties prises en charge. Une limite du format peut imposer un autre flux de travail ; ne retirez pas la protection et ne forcez pas un résultat tronqué.
@@ -579,6 +600,90 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 **Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
 
+**`PaintError::Bake`**
+
+- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+- `bake error: {0}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidBrush`**
+
+- Les réglages, le schéma du document ou le protocole ne correspondent pas à cette compilation. Utilisez des versions correspondantes de l'application et des utilitaires, vérifiez le réglage indiqué et rouvrez ou réexportez au format pris en charge. Conservez la configuration d'origine avant de la modifier.
+- `invalid brush configuration: {0}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidLayer`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `invalid layer: {0}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToRedo`**
+
+- L'opération ne dispose d'aucune entrée, sélection, correspondance ou modification en attente exploitable. Vérifiez filtres et chemins, chargez les données requises et sélectionnez le contenu voulu. Une sortie vide ne prouve pas la réussite d'un export ou d'une installation.
+- `nothing to redo`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToUndo`**
+
+- L'opération ne dispose d'aucune entrée, sélection, correspondance ou modification en attente exploitable. Vérifiez filtres et chemins, chargez les données requises et sélectionnez le contenu voulu. Une sortie vide ne prouve pas la réussite d'un export ou d'une installation.
+- `nothing to undo`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::Texel`**
+
+- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+- `texel error: {0}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PersistError::BakedCache`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `baked map cache is invalid: {0}`
+
+**Source**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::DamagedTile`**
+
+- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+- `kept tile {sha} is damaged: {reason}`
+
+**Source**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Dimensions`**
+
+- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+- `kept layers are {kept_w}x{kept_h}, the session is {width}x{height}`
+
+**Source**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Invalid`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `kept layer stack is invalid: {0}`
+
+**Source**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::MissingTile`**
+
+- Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et relancez l'analyse.
+- `kept tile {0} is missing`
+
+**Source**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Schema`**
+
+- Les réglages, le schéma du document ou le protocole ne correspondent pas à cette compilation. Utilisez des versions correspondantes de l'application et des utilitaires, vérifiez le réglage indiqué et rouvrez ou réexportez au format pris en charge. Conservez la configuration d'origine avant de la modifier.
+- `unsupported kept layer stack schema {0:?}`
+
+**Source**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
 **`RenderError::Device`**
 
 - Le moteur de rendu n'a pas pu créer ou utiliser un périphérique, une surface, un shader ou une texture. Conservez le travail accepté, vérifiez le moteur graphique indiqué et le pilote pris en charge, puis rouvrez l'aperçu. Signalez les pertes de périphérique ou plantages répétés avec le journal natif ; un aperçu vide ne prouve pas que la ressource est vide.
@@ -705,6 +810,27 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 **Source**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+**`TexelError::BufferLengthMismatch`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `buffer length mismatch: expected {expected}, got {actual}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::InvalidDimensions`**
+
+- Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+- `invalid texel dimensions: {width}x{height}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::MissingChannel`**
+
+- Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et relancez l'analyse.
+- `missing channel {0:?}`
+
+**Source**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
 **`TextureError::InvalidDimensions`**
 
 - Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
@@ -777,7 +903,7 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 - L'écriture, la validation ou la publication de la sortie a échoué. Vérifiez destination, espace libre, autorisations et rapport complet. Un fichier préparé n'est pas forcément une sortie terminée ; vérifiez le chemin final avant de réessayer, remplacer ou installer quoi que ce soit.
 - `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(owner_families))})`
 
 **Source**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1040,6 +1166,12 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 **Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
+**`protected_path`**
+
+- Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+
+**Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
 **`shared_socket_modified`**
 
 - Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
@@ -1075,4 +1207,4 @@ Ces identifiants proviennent des utilitaires natifs, des tâches de texture et d
 
 **Source**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

@@ -194,6 +194,8 @@ Um valor, seleção ou relação obrigatória não atende às regras da ferramen
 - `Invalid item package title.`
 - `Invalid package resource path.`
 - `Invalid prepared model.`
+- `Invalid prepared palette extension.`
+- `Invalid prepared palette extension: {exc}`
 - `Invalid prepared skeleton edit path.`
 - `Invalid prepared skeleton edit: {exc}`
 - `Invalid prepared variant binding.`
@@ -526,4 +528,4 @@ O componente parou ou repassou um erro cuja causa exata está nos detalhes anexo
 - `Could not look up the files: {message}`
 - `Could not look up {display_path}: {message}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

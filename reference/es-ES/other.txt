@@ -14,10 +14,24 @@ Algunos fallos solo contienen una excepción, un mensaje del sistema, una respue
 
 Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y vuelve a analizar.
 
+[`cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
+
+- `Accessor {index} does not exist.`
+- `Accessor {index} names a missing buffer view.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/mailbox.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/mailbox.py)
+
+- `Message {expected} is missing from {self.inbox}; found {seq}.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `Payload {ref['path']} does not exist.`
+
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
 - `animation {animation} does not exist`
 - `animation {edit.animation} does not exist`
+- `animation {index} does not exist`
 - `string table {table} does not exist`
 
 [`cdmw/core/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/appearance_composite.py)
@@ -104,6 +118,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Skipped missing material sidecar payload: {sidecar_path}`
 - `Skipped missing texture payload: {target.game_path}`
 
+[`cdmw/core/ship_gimmick_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ship_gimmick_graph.py)
+
+- `The item does not bind gimmick {missing}.`
+
 [`cdmw/core/source_mix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/source_mix.py)
 
 - `Loose source folder does not exist: {resolved_root}`
@@ -121,9 +139,17 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Missing archive entry for export.`
 - `Missing loose file path for export.`
 
+[`cdmw/core/uibinary_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/uibinary_codec.py)
+
+- `a {self.name} is missing {key}`
+
 [`cdmw/core/upscale_postprocess.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_postprocess.py)
 
 - `PNG file does not exist: {path}`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `missing key(s) {', '.join(map(repr, missing))}.`
 
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
@@ -164,6 +190,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/mcp/game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py)
 
 - `Browse Archives is unavailable.`
+
+[`cdmw/mcp/project_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/project_tools.py)
+
+- `Drafts & Mods is unavailable.`
 
 [`cdmw/mcp/protocol_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/protocol_surface.py)
 
@@ -226,6 +256,37 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `{missing + partial} part(s) have missing or partial tangent data.`
 - `{missing_normals} part(s) have missing or partial normals.`
 
+[`cdmw/services/blender_bridge/catalog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/catalog.py)
+
+- `{path} was not found in the loaded archives.`
+
+[`cdmw/services/blender_bridge/exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/exporter.py)
+
+- `Missing skeleton or original .paa template for animation export.`
+
+[`cdmw/services/blender_bridge/hub.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/hub.py)
+
+- `Bridge catalog is unavailable.`
+- `Live preview renderer is unavailable.`
+- `Original source bytes for {source_path} are unavailable.`
+- `Preview renderer is unavailable.`
+
+[`cdmw/services/blender_bridge/launcher.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/launcher.py)
+
+- `Bundled CDMW Bridge add-on files were not found under {source}.`
+- `The saved Blender program does not exist. Choose it again.`
+
+[`cdmw/services/cdmwproj_build.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_build.py)
+
+- `{component.title}: its layer folder is missing.`
+- `{component.title}: missing {', '.join(loaded.missing)}.`
+- `{component.title}: {item.source} is missing from the project.`
+- `{component.title}: {swap.source} is missing from the project.`
+
+[`cdmw/services/cdmwproj_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_service.py)
+
+- `The files of {row.display_name} are missing.`
+
 [`cdmw/services/character_context_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/character_context_service.py)
 
 - `Archive catalogue is unavailable for Character Context discovery.`
@@ -259,6 +320,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Emitter editing needs the missing dependency {path}.`
 - `Emitter slot {edit.index + 1} does not exist.`
 
+[`cdmw/services/effect_vector_field.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_vector_field.py)
+
+- `vector-field DDS is missing the DDS magic bytes`
+
 [`cdmw/services/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hair_registration.py)
 
 - `Missing hair registration dependency: {path}`
@@ -287,6 +352,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 - `Transparency mask materials were not found: {detail}`
 - `{part.name}: the preview texture is unavailable for the painted transparency mask.`
 - `{wrapper.submesh_name}: the base colour texture is unavailable for transparency painting.`
+
+[`cdmw/services/voiceover_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/voiceover_service.py)
+
+- `WwiseConsole.exe was not found. {detail}`
 
 [`cdmw/ui/character_context_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_context_panel.py)
 
@@ -323,6 +392,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/ui/replace_assistant/review_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/replace_assistant/review_dialog.py)
 
 - `<h3>{escape(title)}</h3><p>Unavailable.</p>`
+
+[`cdmw/ui/saved_work/project_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/saved_work/project_panel.py)
+
+- `DMM was not found. Choose DMM's folder in Mod Management first.`
 
 [`cdmw/ui/tools/dmm_mounted_mods_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/dmm_mounted_mods_page.py)
 
@@ -377,6 +450,8 @@ El sistema operativo denegó el acceso al archivo. Revisa los permisos de la car
 
 - `Could not give %s the permissions of its folder (error %s); other programs may not be able to open it.`
 - `Could not prepare permissions for %s (error %s).`
+- `Could not retain user permissions on %s after clearing inherited protection (error %s).`
+- `Parent folder permissions for %s did not grant current-user access; retained explicit user access alongside inheritance.`
 - `Permission lists are read on Windows only.`
 
 <a id="errors-other-locked"></a>
@@ -415,6 +490,10 @@ La operación del motor superó el tiempo límite. Revisa la última etapa y rei
 
 - `External helper timed out: %s`
 
+[`cdmw/domain/error_reporting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/error_reporting.py)
+
+- `The operation exceeded its time limit. Check whether a helper process stalled and retry.`
+
 [`cdmw/services/fbx_blender_conversion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/fbx_blender_conversion.py)
 
 - `Blender did not finish converting {path.name} within {timeout_seconds}s.`
@@ -445,6 +524,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Cancelled.`
 
+[`cdmw/mcp/sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py)
+
+- `Listing voice lines was cancelled.`
+
 [`cdmw/services/application_shutdown_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/application_shutdown_service.py)
 
 - `Archive write cancelled because CDMW is closing.`
@@ -461,9 +544,29 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Game executable check cancelled.`
 
+[`cdmw/services/mocap_tracker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_tracker.py)
+
+- `Video tracking cancelled.`
+
 [`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
 - `Cancelled before anything was changed; the backup is kept.`
+
+[`cdmw/services/ui_hud_dmm_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_dmm_merge.py)
+
+- `Reading DMM's mods was cancelled.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `The export was cancelled.`
+
+[`cdmw/services/ui_hud_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_index.py)
+
+- `Reading the game's UI files was cancelled.`
+
+[`cdmw/services/ui_hud_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_layout.py)
+
+- `cancelled`
 
 [`cdmw/ui/ai_connections/catalogue_calls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/catalogue_calls.py)
 
@@ -473,6 +576,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`cdmw/ui/ai_connections/context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/context.py)
 
 - `Cancelled.`
+
+[`cdmw/ui/audio_studio/voiceover_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/voiceover_page.py)
+
+- `Export cancelled; nothing was written.`
 
 [`cdmw/ui/character_finder/creator_look.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/creator_look.py)
 
@@ -486,6 +593,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Texture import cancelled. The previous batch is unchanged.`
 
+[`cdmw/ui/saved_work/project_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/saved_work/project_panel.py)
+
+- `Cancelled.`
+
 [`cdmw/ui/shell/path_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/path_controller.py)
 
 - `Archive package root auto-detect cancelled.`
@@ -493,6 +604,14 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`cdmw/ui/shell/problem_report_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/problem_report_dialog.py)
 
 - `Browser check cancelled. Your draft is kept.`
+
+[`cdmw/ui/tools/conflict_inspector_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/conflict_inspector_page.py)
+
+- `Cancelled.`
+
+[`cdmw/ui/tools/patch_health_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/patch_health_page.py)
+
+- `Cancelled.`
 
 [`cdmw/workers/character_finder_export_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_finder_export_worker.py)
 
@@ -542,7 +661,10 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 
 [`cdmw/core/dmm_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dmm_item_fields.py)
 
+- `DMM V3: equipment passive buffs are unsupported.`
 - `DMM V3: unsupported default sub-item variant.`
+- `DMM V3: unsupported inline condition payload.`
+- `DMM V3: unsupported inline condition value.`
 - `DMM V3: unsupported shop stock value ({exc}).`
 
 [`cdmw/core/effect_writer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/effect_writer.py)
@@ -658,9 +780,19 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 
 - `unsupported StoreInfo layout {layout}`
 
+[`cdmw/core/structured_binary_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/structured_binary_editor.py)
+
+- `Unsupported directory count width: {count_width}`
+
 [`cdmw/core/upscale_postprocess.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/upscale_postprocess.py)
 
 - `Unsupported post-upscale correction mode: {mode}`
+
+[`cdmw/domain/game_tables/value_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/value_codec.py)
+
+- `Mode {mode} is not supported for {width}-byte values.`
+- `Unsupported bulk operation: {op}.`
+- `Unsupported scalar width: {width} bytes.`
 
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
@@ -723,6 +855,16 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 
 - `unsupported package type: {package_path.suffix or package_path}`
 
+[`cdmw/services/blender_bridge/catalog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/catalog.py)
+
+- `Unsupported local file format: {ext or target.name}.`
+
+[`cdmw/services/blender_bridge/exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/exporter.py)
+
+- `Unsupported direct mesh export route: {effective_route}`
+- `Unsupported game output file extension: {target.suffix or '<none>'}`
+- `Unsupported mesh format for direct export: {ext}`
+
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
 - `Linked files in character mods are not supported.`
@@ -741,11 +883,23 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `DMM V3: unsupported refinement recipe changes.`
 - `DMM V3: unsupported reward policy changes.`
 - `DMM V3: unsupported shop policy changes.`
+- `DMM V3: unsupported store row layout.`
 - `DMM V3: unsupported table {family}.`
 
 [`cdmw/services/effect_library_store.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_library_store.py)
 
 - `Unsupported effect recipe; expected up to 16 layers.`
+
+[`cdmw/services/effect_vector_field.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_vector_field.py)
+
+- `unsupported 3D DDS arraySize={array_size}`
+- `unsupported 3D vector-field DXGI format {dxgi_format}`
+- `unsupported FourCC 3D vector-field format {fourcc}`
+- `unsupported legacy vector-field bit depth {bpp}`
+
+[`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
+
+- `Table {table} in the mod is not supported by this build.`
 
 [`cdmw/services/iteminfo_dependency_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/iteminfo_dependency_graph.py)
 
@@ -788,14 +942,35 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 
 El lector encontró una cabecera, codificación o estructura inesperada, o datos incompletos. Confirma el tipo de archivo y sus complementos correspondientes; prueba después con un original sin cambios o vuelve a exportar con ajustes compatibles. Un error de análisis por sí solo no demuestra que la instalación del juego esté dañada.
 
+[`cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
+
+- `A GLB chunk header is cut short.`
+- `Accessor {index} is sparse; the bridge exports dense accessors.`
+- `The GLB header says {length} bytes; the file has {len(data)}.`
+- `The GLB is shorter than its header.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `A payload file reference is an object.`
+- `Payload path {value} is absolute.`
+- `Payload path {value} is not a plain relative path.`
+- `Payload path {value} leaves the link folder.`
+- `Payload {ref['path']} escapes the link folder.`
+- `Payload {ref['path']} is a link.`
+- `Payload {ref['path']} is not a file.`
+- `Payload {ref['path']} is {size} bytes; the message said {ref['size']}.`
+
 [`cdmw/core/acquisition_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/acquisition_compact.py)
 
+- `Invalid 3840 reward condition or enchantment payload`
 - `Item reward reference or range is not decoded`
 - `Non-item reward result type {kind} is not decoded`
 
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
 - `ShareValue sections {share_counts} are not decoded (every shipped chart has none)`
+- `animation {animation.index}: {array.name} header slot does not match its records`
+- `{event.kind_name} event at {event.offset} has header flags 0x{event.flags}, which no shipped event carries; its fields are not edited`
 
 [`cdmw/core/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/appearance_composite.py)
 
@@ -991,6 +1166,22 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `Warning: could not read {entry.path}: {exc}`
 - `Warning: could not read {path}: {exc}`
 
+[`cdmw/core/ui_css_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ui_css_patch.py)
+
+- `the stylesheet is not UTF-8 ({exc.reason} at byte {exc.start})`
+
+[`cdmw/core/uibinary_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/uibinary_codec.py)
+
+- `the string at byte {start - 4} is not UTF-8`
+
+[`cdmw/domain/error_reporting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/error_reporting.py)
+
+- `<earlier lines truncated> {detail}`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `A recipe must be UTF-8 text ({exc}).`
+
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
 - `Hair option documents must be UTF-8 XML without DTDs or entities.`
@@ -1001,14 +1192,25 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 - `Edited PAC XML cannot be encoded as {source_format.encoding}: {exc}`
 - `PAC XML is not valid {encoding} text: {exc}`
 
+[`cdmw/domain/ui_hud/css_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/css_document.py)
+
+- `the parser did not keep the text exactly`
+
 [`cdmw/mcp/game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py)
 
+- `CDMW does not decode {table}.`
 - `Give the table, or the archive path of a .staticinfobody or .staticinfoheader file.`
+- `{loaded.table} row {key} is there, but CDMW cannot decode the copy the game reads.`
 
 [`cdmw/mcp/read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py)
 
 - `CDMW does not decode {table}. It decodes: {', '.join(sorted(DECODED_TABLES))}`
 - `{table} row {key} is in {stem}, but CDMW cannot decode it: {reason}`
+
+[`cdmw/mcp/sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py)
+
+- `The archives hold no .pasound that decodes.`
+- `The archives hold no .pasound that decodes: {error}`
 
 [`cdmw/modding/collision_volume_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/collision_volume_edit.py)
 
@@ -1127,6 +1329,15 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `{sidecar_path}: sidecar decode failed: {exc}`
 
+[`cdmw/services/blender_bridge/catalog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/catalog.py)
+
+- `Could not read any character components from {entry.path}.`
+- `Could not read {target.name}: {exc}`
+
+[`cdmw/services/blender_bridge/hub.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/hub.py)
+
+- `Could not read original animation bytes for {source_path}.`
+
 [`cdmw/services/diagnostics_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostics_service.py)
 
 - `{detail}...<truncated>`
@@ -1139,6 +1350,17 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 [`cdmw/services/effect_catalogue_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_catalogue_process.py)
 
 - `Staged effect payload is incomplete.`
+
+[`cdmw/services/effect_vector_field.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_vector_field.py)
+
+- `truncated 3D vector-field pixel payload`
+- `truncated DX10 DDS header`
+- `unexpected DDS header size {size}`
+- `vector-field DDS is shorter than the 128-byte header`
+
+[`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
+
+- `Could not read {manifest_path.name}: {exc}`
 
 [`cdmw/services/iteminfo_dependency_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/iteminfo_dependency_graph.py)
 
@@ -1155,6 +1377,10 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `A mod archive payload is outside its package.`
 
+[`cdmw/services/motion_worker_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_worker_process.py)
+
+- `Motion worker returned an invalid result payload.`
+
 [`cdmw/services/problem_report_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_service.py)
 
 - `<TRUNCATED>`
@@ -1167,6 +1393,10 @@ El lector encontró una cabecera, codificación o estructura inesperada, o datos
 
 - `Cannot decode the source texture for transparency painting.`
 - `Invalid cutout mip payload size.`
+
+[`cdmw/services/voiceover_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/voiceover_service.py)
+
+- `ffmpeg could not read {source.name}: {(stderr or '').strip()[-300:]}`
 
 [`cdmw/ui/recolor_variants_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/recolor_variants_tab.py)
 
@@ -1211,6 +1441,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
 
 - `The scope is entire, or selected with the part ids.`
+- `texts must map language codes to {name, description}.`
+- `texts[{language}] must be an object with name/description.`
 
 [`cdmw/automation/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/bridge.py)
 
@@ -1229,6 +1461,58 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `{source} is not a file.`
 
+[`cdmw/blender_addon/cdmw_blender_bridge/blender_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/blender_io.py)
+
+- `Blender's glTF importer refused {Path(path).name}.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py)
+
+- `{name}: a position, normal or weight is NaN or infinite.`
+- `{name}: the _CDMW_VERTEX_ID attribute is gone, so CDMW cannot match vertices. Send as Replacement instead.`
+- `{name}: {len(hard)} vertices have corners more than {SPLIT_MERGE_MAX_DEGREES} degrees apart, a hard edge the game mesh cannot hold.`
+- `{name}: {len(invalid)} vertices carry an id outside this Part.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
+
+- `Accessor {index} has an invalid type.`
+- `Mesh {name} has a non-finite position.`
+- `Mesh {name} has a non-finite {attribute}.`
+- `Mesh {name} has {mesh['vertices']} vertices; {expected['vertices']} were sent.`
+- `The GLB JSON chunk is invalid: {exc}`
+- `The GLB requires extensions: {detail}`
+- `The file is not a GLB.`
+- `Two GLB meshes share a name, so Parts cannot be told apart.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `A local import request requires a file path.`
+- `A preview request requires an archive path.`
+- `An asset pull request requires an archive path.`
+- `An export request must include an asset file.`
+- `Cannot build a link id from {asset_stem}.`
+- `Expected message {expected_seq}, got {seq}.`
+- `Export result must indicate ok status.`
+- `Invalid {key}.`
+- `Preview result must indicate ok status.`
+- `Preview size must be between 64 and 512.`
+- `Search results must be a list.`
+- `non-finite number {name}`
+- `{key} must be between {lo} and {hi}.`
+- `{message_type} is not a {direction} message.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/registry.py)
+
+- `Invalid link id {link_id}`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py)
+
+- `Select a mesh to transfer weights onto.`
+- `Select at least one mesh object first.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/session.py)
+
+- `Invalid link id {link_id}`
+
 [`cdmw/core/acquisition_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/acquisition_compact.py)
 
 - `Blocked recipe`
@@ -1241,11 +1525,17 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `animation count {animation_count} cannot fit in {len(data)} bytes`
 - `socket blend time must be between 0 and 60 seconds`
 - `socket mode must be 0 (In), 1 (Out) or 2 (explicit sockets)`
+- `the chart's {name} is not a whole number of {width}-byte records`
 - `{edit.field} is not an editable chart field`
 - `{edit.field} must be -1 (instant) or between 0 and 3600 seconds`
 - `{edit.field} must be above 0 and at most 100`
 - `{edit.field} must be between 0 and 3600 seconds`
 - `{edit.field} must be finite`
+- `{edit.field} must fit a 32-bit float`
+- `{name} is not a window array; windows are {', '.join(STRUCTURAL_WINDOW_ARRAYS)}`
+- `{name} must be between {earliest} and 3600 seconds`
+- `{name} must be between {earliest} and 3600 seconds or -1 (instant)`
+- `{name} takes a finite number`
 - `{source.kind_name} events have no known size, so one cannot be copied`
 
 [`cdmw/core/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/appearance_composite.py)
@@ -1282,7 +1572,9 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/core/dmm_item_fields.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/dmm_item_fields.py)
 
+- `DMM V3 cannot represent cleared ItemInfo field {field}.`
 - `DMM V3 cannot represent the changed ItemInfo field {field}. Use the existing export.`
+- `DMM V3: invalid inline condition hex ({exc}).`
 - `DMM V3: shop stock requires a present item value.`
 
 [`cdmw/core/effect_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/effect_binary.py)
@@ -1312,6 +1604,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Cannot locate an equipment visibility XML element.`
 - `Expected one Shrink section in the equipment descriptor.`
 - `Invalid generated visibility identifier: {value}`
+- `Shrink receivers must be distinct layer names.`
+- `Shrink tags must be identifiers.`
 
 [`cdmw/core/eye_cover_overlap.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/eye_cover_overlap.py)
 
@@ -1518,11 +1812,37 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Selected target is locked for safe recolor variants.`
 - `Template import must contain a JSON array or a templates array.`
 
+[`cdmw/core/reflect_xml_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/reflect_xml_edit.py)
+
+- `This value cannot be edited.`
+- `This value must be a finite number.`
+- `This value needs {count} finite numbers.`
+- `{item.key} reads back as {now.text if now else None}, not {expected}.`
+- `{key} cannot be edited.`
+- `{key} is not a value this XML preset has.`
+- `{key}: the value holds a character an attribute cannot.`
+- `{value} is not a texture path (a game path ending in .dds).`
+- `{value} is not a texture path the game can use.`
+
 [`cdmw/core/replace_assistant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/replace_assistant.py)
 
 - `Could not infer a package-prefixed loose DDS path from the selected original. Choose a file inside Original DDS root or with a path like 0009/character/texture/...`
 - `Edited file preview from: {resolved_source} This file type cannot be previewed as an image.`
 - `NCNN upscaling was requested, but no model name is selected.`
+
+[`cdmw/core/ship_gimmick_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ship_gimmick_graph.py)
+
+- `The gimmick row cannot be read: {exc}`
+- `The item row cannot be read: {exc}`
+- `The item's prefab list cannot be read: {exc}`
+- `{value} is not a prefab path.`
+
+[`cdmw/core/ship_part_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ship_part_records.py)
+
+- `Item {donor_key} cannot be cloned: {exc}`
+- `The gimmick row cannot be read: {exc}`
+- `The new prefab path must keep the donor path's leading slash.`
+- `{name} is not a key in this row.`
 
 [`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
 
@@ -1546,6 +1866,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `{kind} row {key} has {len(found)} values at {target}; exactly one is required.`
 - `{kind} {member.owner}.{member.name} is not an editable field.`
 - `{kind}.{field} is not an editable field.`
+- `{kind}.{name} identifies the row and cannot be edited.`
 - `{value} is not an integer.`
 
 [`cdmw/core/storeinfo_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/storeinfo_compact.py)
@@ -1567,6 +1888,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/core/structured_binary_editor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/structured_binary_editor.py)
 
+- `Expected {len(rows)} string_keys for appended indexed rows, got {len(names)}.`
 - `Invalid compact table row name boundary.`
 - `Key {key_bytes.hex()} matches {len(matches)} directory row(s); expected exactly one.`
 - `PABGH 5-byte row id must fit in u8: {row_id}.`
@@ -1578,9 +1900,49 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid search pattern: {exc}`
 - `Loose file has an invalid path: {relative_path}`
 
+[`cdmw/core/uibinary_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/uibinary_codec.py)
+
+- `a {self.name} must be a mapping`
+- `expected exactly {self.count} items`
+- `expected {self.size} raw bytes`
+- `not a .uibinary this CDMW can read ({detail})`
+- `{value} is not a byte`
+- `{value} is not a list`
+- `{value} is not a name/value pair`
+- `{value} is not a u32`
+- `{value} is not an i32`
+
 [`cdmw/core/weapon_swap_templates.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/weapon_swap_templates.py)
 
 - `2H horse PAAC socket replacement must be same length.`
+
+[`cdmw/domain/audio/audio_batch_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_batch_plan.py)
+
+- `The loudness target must be between {low} and {high} LUFS.`
+- `The peak target must be between {low} and {high} dBFS.`
+- `The true peak must be -9..0 dBTP and the loudness range 1..20 LU.`
+- `{name} is not a plain file name.`
+
+[`cdmw/domain/audio/audio_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_edit.py)
+
+- `This is not an audio_edit component.`
+- `{asset} is not a .wem; the project keeps the finished replacement.`
+- `{label} is not a Wwise object id: {value}.`
+- `{label} is not a finite number: {value}.`
+- `{label} is not a number: {value}.`
+- `{target} cannot be added or removed; only property: and range: targets can.`
+- `{text} is not a game {suffix} path under sound/ or soundcommon/.`
+- `{text} is not a sound bank value target.`
+- `{value} is not a {what} inside the project.`
+
+[`cdmw/domain/audio/bus_mixer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/bus_mixer.py)
+
+- `{prop} of {row.label} must be between {low} and {high} dB.`
+- `{row.label} cannot take {prop}.`
+
+[`cdmw/domain/audio/voiceover_matching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/voiceover_matching.py)
+
+- `DMM's selected language could not be read. DMM mounts voice files only for the language it is set to; check it before testing in game.`
 
 [`cdmw/domain/character_creator.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/character_creator.py)
 
@@ -1588,6 +1950,56 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `profile.txt line {number}: {' '.join(tokens)} is not a mesh or decoration row.`
 - `{name} line {number}: {token} is not a scale.`
 - `{name} line {number}: {token} is not a whole number.`
+
+[`cdmw/domain/game_tables/cdpatch_compiler.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_compiler.py)
+
+- `row {selector.key} is now {row.string_key}, not {selector.string_key}.`
+- `{_label(rule.target)} is an experimental value; the recipe must set experimental_scalars to change it.`
+- `{_label(rule.target)} is not an editable value of {view.table}.`
+- `{float(value)} is not a whole number; choose a rounding.`
+- `{len(named)} rows are named {selector.string_key}; the key no longer decides.`
+- `{target} is not a whole number.`
+- `{view.table} has no row {selector.key}.`
+
+[`cdmw/domain/game_tables/cdpatch_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_merge.py)
+
+- `The priority must list every recipe being combined exactly once.`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `A recipe must be JSON ({exc}).`
+- `a factor cannot be negative.`
+- `a row rule pins one value or a list, not an object.`
+- `an index must be 0-65535.`
+- `format must be {FORMAT}.`
+- `must be 1-64 characters: {rule_text}.`
+- `must be [low, high].`
+- `must be a field name or a path of 2-12 segments.`
+- `must be a field name such as '_maxStackCount'.`
+- `must be a finite number.`
+- `must be a list of 1-{MAX_IN_VALUES} values.`
+- `must be a list of at most {MAX_PREDICATES} predicates.`
+- `must be a list.`
+- `must be a number.`
+- `must be a table name such as 'iteminfo'.`
+- `must be a whole row key.`
+- `must be an object whose kind is one of {', '.join(SELECTOR_KINDS)}.`
+- `must be an object.`
+- `must be at most {magnitude} in size.`
+- `must be one of {', '.join(LAYERS)}.`
+- `must be one of {', '.join(ROUNDING)}.`
+- `must be one of {', '.join(VANILLA_POLICIES)}.`
+- `must be text of at most {MAX_TEXT} characters.`
+- `must be true or false.`
+- `must hold only numbers or only text.`
+- `unknown operation {op}; use one of {', '.join(OPERATION_OPS)}. A recipe cannot run code.`
+- `{name} is not a number a recipe may use.`
+
+[`cdmw/domain/game_tables/value_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/value_codec.py)
+
+- `a finite 32-bit float`
+- `a finite 64-bit float`
+- `a finite float`
 
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
@@ -1617,11 +2029,87 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Invalid color value: {value or original}`
 - `Invalid numeric value: {value}`
+- `Non-finite numeric value: {value}`
 - `{field.parameter_name} requires 0/1 or false/true.`
 - `{field.parameter_name} requires a category value.`
 - `{field.parameter_name} requires {expected} numeric value(s).`
 - `{label} must be between {minimum} and {maximum}.`
 - `{label} requires an integer value.`
+
+[`cdmw/domain/projects/project_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/projects/project_composition.py)
+
+- `{label}: the changes of {_label(owners, titles)} cannot be merged. {why} Disable one component or choose a priority winner.`
+- `{path} is not a shipped game file, so the changes cannot be merged.`
+
+[`cdmw/domain/projects/project_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/projects/project_schema.py)
+
+- `A component is not a JSON object.`
+- `A preset is not a JSON object.`
+- `The project's build witness is not a JSON object.`
+- `The project's components are not a list CDMW reads.`
+- `The project's presets are not a list CDMW reads.`
+- `The project's priority winners are not a JSON object.`
+- `This is not a {PROJECT_FORMAT} project.`
+- `{component_id} is not a component id.`
+- `{component_id}: enabled must be true or false.`
+- `{component_id}: its document is not a JSON object.`
+- `{component_id}: its order is not a whole number.`
+- `{component_id}: {kind} is not a component kind.`
+- `{kind} is not a component source.`
+- `{text} is not a game file path.`
+- `{type(value).__name__} cannot be stored in a project.`
+- `{value} is not a path inside the project.`
+
+[`cdmw/domain/ship_parts/allocation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ship_parts/allocation.py)
+
+- `No free item or gimmick key is left in CDMW's range.`
+
+[`cdmw/domain/ship_parts/recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ship_parts/recipe.py)
+
+- `A clone must be an object.`
+- `A part edit must be an object.`
+- `An override must name the shipped part's item key.`
+- `This is not a ship recipe.`
+- `{parameter}: a texture must be a .dds archive path.`
+- `{parameter}: colour channels must be between 0 and 16.`
+- `{parameter}: needs a finite number.`
+- `{target}: the replacement must be the same kind of mesh file.`
+- `{what} must be a whole number.`
+- `{what} must be between {low} and {high}.`
+
+[`cdmw/domain/ui_hud/css_delta.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/css_delta.py)
+
+- `a CSS edit needs a selector`
+- `a CSS edit's occurrences must match its selector path`
+- `a CSS edit's selector is a list of strings`
+- `{edit.describe()}: a value cannot contain braces, ';' or comments`
+
+[`cdmw/domain/ui_hud/css_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/css_document.py)
+
+- `a block needs a selector`
+- `not a property name: {name}`
+- `not a property value: {value}`
+- `not a selector: {prelude}`
+
+[`cdmw/domain/ui_hud/layout_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/layout_edits.py)
+
+- `{file} is not a compiled game layout (ui/bin__/*.uibinary)`
+- `{name} is not a class name (letters, digits, '-', '_', an optional leading '!')`
+- `{self.key} is not an attribute name`
+- `{self.value} is not an element id (letters, digits and '_')`
+- `{what} holds a $...$ expression, which CDMW cannot compile`
+- `{what} must be text`
+
+[`cdmw/domain/ui_hud/quick_tweaks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/quick_tweaks.py)
+
+- `{colour_to} is not a #rrggbb colour`
+
+[`cdmw/domain/ui_hud/recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/recipe.py)
+
+- `this is not a CDMW UI & HUD recipe`
+- `{target} is not a game font or cursor CDMW can replace`
+- `{target} is not a replaceable game cursor`
+- `{target} is not a replaceable game font`
 
 [`cdmw/mcp/action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py)
 
@@ -1634,13 +2122,19 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `CDMW cannot ask you now, so the call was declined.`
 
+[`cdmw/mcp/combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py)
+
+- `{path} is not an editable action chart.`
+
 [`cdmw/mcp/decal_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/decal_tools.py)
 
 - `Select a .paseq file in Browse Archives first (view_open selects one).`
 
 [`cdmw/mcp/game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py)
 
+- `The path must be absolute.`
 - `This row exists only in the DLC copy; a DMM mod cannot change it.`
+- `{language} is not a language folder name such as eng or kor.`
 
 [`cdmw/mcp/item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py)
 
@@ -2013,6 +2507,96 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `OpenImageIO numeric arguments must be finite non-negative numbers.`
 - `OpenImageIO {name} must be a finite non-negative number.`
 
+[`cdmw/services/atmosphere_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/atmosphere_service.py)
+
+- `The atmosphere edits are not a JSON object.`
+- `The atmosphere edits' files are not a JSON object.`
+- `The atmosphere edits' texture files are not a JSON object.`
+- `The edits of {path} are not a JSON object.`
+- `The recipe is not a JSON object.`
+- `This file is not an Atmosphere & Weather recipe.`
+- `{Path(folder).name} is not an atmosphere mod CDMW wrote.`
+- `{item.path} cannot be changed: {item.state}.`
+- `{path}: presence of {key} must be true or false.`
+- `{path}: texture {key} must be a path.`
+- `{path}: {part} is not a JSON object.`
+- `{texture} is not a linked sky or climate texture.`
+- `{text} is not a number.`
+
+[`cdmw/services/audio_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/audio_edit_service.py)
+
+- `{root} is not a project folder.`
+
+[`cdmw/services/blender_bridge/bodies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/bodies.py)
+
+- `{Path(path).name}: its bone palette does not match the rig, so it cannot be sent with it.`
+
+[`cdmw/services/blender_bridge/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/controller.py)
+
+- `Blender cannot start in {start_in}.`
+- `Select at least one piece to send to Blender.`
+- `The bone to paint must be a bone name.`
+- `{bone} is not a bone of this mesh's rig.`
+
+[`cdmw/services/blender_bridge/daemon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/daemon.py)
+
+- `Headless bridge daemon cannot apply Blender edits; open CDMW Desktop to accept returned changes.`
+
+[`cdmw/services/blender_bridge/hub.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/hub.py)
+
+- `Live Edit preview requires CDMW running with Live Link connected.`
+
+[`cdmw/services/blender_bridge/launcher.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/launcher.py)
+
+- `Blender refused the CDMW Bridge extension: {log.strip()[-600:]}`
+
+[`cdmw/services/blender_bridge/poses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/poses.py)
+
+- `A bone matrix cannot be inverted.`
+
+[`cdmw/services/blender_bridge/returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
+- `{ref['path']} is not a role-mapped PNG.`
+
+[`cdmw/services/cdmwproj_build.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_build.py)
+
+- `The project cannot be built: {detail}`
+
+[`cdmw/services/cdmwproj_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_service.py)
+
+- `A shared project cannot hold linked components.`
+- `The archive holds {name}, which is not a path inside a project.`
+- `The archive's {PROJECT_FILE} cannot be read: {exc}`
+- `The project cannot adopt a folder that holds the project itself.`
+- `{PROJECT_FILE} cannot be read: {exc}`
+- `{component.title}: {relative} names a path on this PC ({leaked[0][:80]}); it cannot be shared as it is.`
+- `{component_id} is not a linked component.`
+- `{kind} is not a component made of mod files.`
+- `{row.display_name} cannot be added to a project.`
+- `{source} is not a folder.`
+- `{source} is not a plain file.`
+
+[`cdmw/services/cdpatch_integration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_integration.py)
+
+- `The component is not a {PATCH_RECIPE}.`
+- `The mod manifest cannot be read: {exc}`
+- `The mod manifest is not a JSON object.`
+- `{health} is not a recipe health.`
+- `{root} is not a project folder.`
+- `{text} is not a path inside the project.`
+- `{text} is not a {RECIPE_SUFFIX} file.`
+
+[`cdmw/services/cdpatch_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_service.py)
+
+- `The manifest's {MANIFEST_RECIPES_KEY} is not a list.`
+- `The mod manifest cannot be read: {exc}`
+- `The mod manifest is not a JSON object.`
+- `The recipes cannot be combined: {detail}`
+- `The recipes cannot be exported: {detail}`
+- `{path.name} cannot be read: {exc}`
+- `{path.name} is not a recipe file.`
+- `{path} is not a mod manifest CDMW can read.`
+
 [`cdmw/services/character_context_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/character_context_service.py)
 
 - `Archive catalogue rows cannot be prepared.`
@@ -2027,6 +2611,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/services/dmm_dlc_tables.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_dlc_tables.py)
 
 - `{row.name} gains items that are not this mod's own; DMM cannot take that.`
+
+[`cdmw/services/dmm_inventory_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_inventory_service.py)
+
+- `{path.name} is unexpectedly large.`
 
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
@@ -2086,6 +2674,14 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `spawn surface has invalid positions`
 - `spawn surface has invalid triangle indices`
 
+[`cdmw/services/effect_vector_field.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_vector_field.py)
+
+- `expected 3D DDS volume, got resourceDimension={resource_dim}`
+- `invalid 3D vector-field dimensions {(width, height, depth)}`
+- `non-finite f16 vector-field sample`
+- `non-finite f32 vector-field sample`
+- `unexpected DDS pixel-format size {pf_size}`
+
 [`cdmw/services/game_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_records.py)
 
 - `CDMW's copy of the item identities ({kept}) cannot be read: {error}`
@@ -2094,6 +2690,13 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
 
+- `Invalid field target {raw_target} in table_edits.`
+- `Invalid field value {value} in table_edits.`
+- `Invalid row key {key} in table_edits.`
+- `Refusing unsafe loose output path: {game_path}.`
+- `The mod manifest contains an invalid table_edits entry.`
+- `The mod manifest is not a JSON object.`
+- `Written loose file {target.name} did not read back as expected.`
 - `{edit.table} is not an editable table name.`
 
 [`cdmw/services/game_table_speed.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_speed.py)
@@ -2114,6 +2717,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `{package_path.name} cannot be read: {exc}`
 - `{package_path.name} was not written by Create New Item ({extra}), so it cannot be continued there. Edit it with the tool that made it.`
 
+[`cdmw/services/mocap_tracker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_tracker.py)
+
+- `No human pose could be detected in the selected video range.`
+
 [`cdmw/services/mod_merge_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_merge_service.py)
 
 - `Choose an output folder separate from the game and all selected mods.`
@@ -2126,7 +2733,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Select at least two different mod folders.`
 - `Select individual mod folders, not the game folder or its parent.`
 - `Selected mod folders must not contain one another.`
-- `The shop and group operations of {Path(folder).name} cannot be read: {exc}`
+- `The shop and group operations of {folder_path.name} cannot be read: {exc}`
 
 [`cdmw/services/mod_update_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_update_service.py)
 
@@ -2134,6 +2741,17 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid New Item metadata.`
 - `Invalid legacy source record.`
 - `Invalid mod metadata.`
+
+[`cdmw/services/motion_mod_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_mod_draft.py)
+
+- `A blend edit's value must be a number or true/false.`
+- `A combat draft entry's edits must be a list.`
+- `A combat edit's value must be a number or a name.`
+- `A speed draft entry's linked charts must be a list.`
+
+[`cdmw/services/motionblending_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motionblending_edit_service.py)
+
+- `{path or 'This file'} is not a .motionblending blend space.`
 
 [`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
@@ -2149,11 +2767,25 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Screenshots must be PNG, JPEG or WebP images.`
 - `The report service returned an invalid receipt.`
 
+[`cdmw/services/ship_parts_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ship_parts_service.py)
+
+- `Item {edit.item_key} is not a ship part of this game.`
+- `Item {item_key} is not a ship part of this game.`
+- `{label}: the replacement mesh cannot be read: {exc}`
+- `{label}: the replacement sail cannot be checked against the shipped cloth ({exc}).`
+- `{label}: the shop {name} cannot be read.`
+- `{root.name} is not a ship-part mod CDMW wrote.`
+
 [`cdmw/services/structured_sidecar_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/structured_sidecar_edit_service.py)
 
 - `PABGH replacement offset is required.`
 - `Selected PABGH row is no longer available.`
 - `Selected structured string field is no longer available.`
+
+[`cdmw/services/studio_project_components.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/studio_project_components.py)
+
+- `{item.target}: {source.name} cannot be read ({exc}).`
+- `{swap.target}: {source.name} cannot be read ({exc}).`
 
 [`cdmw/services/translucency_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/translucency_surface.py)
 
@@ -2164,6 +2796,40 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Mask images must be at most 64 MiB.`
 - `Select a valid mask image channel.`
 - `Select an explicit R, G, B or A channel for a colour image.`
+
+[`cdmw/services/ui_hud_dmm_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_dmm_merge.py)
+
+- `{mods_folder} is not a folder.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `Layout edit refused: {path} is not in the game archives.`
+- `Layout edit refused: {path}: {exc}`
+- `{item.target}: {source.name} is not a valid {item.kind} ({exc}).`
+- `{item.target}: {source} cannot be read ({exc}).`
+
+[`cdmw/services/ui_hud_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_layout.py)
+
+- `CDMW cannot reproduce this layout byte for byte, so it will not edit it`
+
+[`cdmw/services/ui_hud_resources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_resources.py)
+
+- `not a font this game can load: {exc}`
+
+[`cdmw/services/voiceover_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/voiceover_service.py)
+
+- `{len(plan.refused)} item(s) are refused; remove them first. {plan.refused[0].refusal}`
+- `{source.name} is {have_channels} channel(s), {8 * width}-bit, {rate} Hz; without ffmpeg it must already be {channels} channel(s), 16-bit, {sample_rate} Hz.`
+
+[`cdmw/ui/audio_studio/batch_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/batch_page.py)
+
+- `Remove or fix the refused rows first.`
+- `{len(result.writable)} ready, {warned} with warnings, {refused} refused.`
+
+[`cdmw/ui/audio_studio/mixer_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/mixer_page.py)
+
+- `Invalid input: {invalid_text}`
+- `{prop} of {bus.label} is not a number: {text}`
 
 [`cdmw/ui/character_finder/creator_look.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/creator_look.py)
 
@@ -2207,6 +2873,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/ui/safe_upscale_wizard.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/safe_upscale_wizard.py)
 
 - `Even with a good preset, the selected model can still shift brightness or contrast. Use Compare on a small sample before running a large batch.`
+
+[`cdmw/ui/saved_work/project_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/saved_work/project_panel.py)
+
+- `The build is blocked: {count} problem(s). Disable a component or choose a priority winner.`
 
 [`cdmw/ui/shell/compact/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/compact/registry.py)
 
@@ -2273,6 +2943,30 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 ### Límites de recursos y formatos
 
 La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce la selección afectada o exporta en partes compatibles. Un límite del formato puede exigir otro flujo de trabajo; no elimines la protección ni fuerces un resultado truncado.
+
+[`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
+
+- `Painting index {select_idx} is out of range.`
+- `Painting remove index {raw_remove} is out of range.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
+
+- `Mesh {name} uses {influences} bone influences; the limit is {limit}.`
+- `The GLB exceeds 1 GiB.`
+- `The GLB has no mesh {name} to hold to its influence limit.`
+- `{path.name} exceeds 1 GiB.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/mailbox.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/mailbox.py)
+
+- `{path.name} exceeds {MAX_MESSAGE_BYTES} bytes.`
+- `{path.name} exceeds {limit} bytes.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `A message of {len(data)} bytes exceeds {MAX_MESSAGE_BYTES}.`
+- `A {message.get('type')} message is {len(data)} bytes; the limit is {MAX_MESSAGE_BYTES}.`
+- `Search limit must be between 1 and 500.`
+- `{path.name} exceeds {limit} bytes.`
 
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
@@ -2353,6 +3047,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `{source_path.name}: index buffer exceeds file size`
 - `{source_path.name}: vertex buffer exceeds file size`
 
+[`cdmw/core/ship_gimmick_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ship_gimmick_graph.py)
+
+- `A new gimmick key is out of range.`
+
 [`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
 
 - `Sequence collection exceeds its limit.`
@@ -2381,6 +3079,27 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `Edited PABGH table would exceed the original payload size.`
 - `PABGH row {row.index} points outside the payload.`
 - `String field is outside the binary payload.`
+
+[`cdmw/domain/audio/audio_batch_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_batch_plan.py)
+
+- `WwiseConsole cannot be given {text}: it has non-ASCII characters or is too long, and Windows offers no short name for it. Choose a work folder with a short, plain path.`
+
+[`cdmw/domain/game_tables/cdpatch_compiler.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_compiler.py)
+
+- `{target} is outside the safe range {rule.minimum} to {rule.maximum}.`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `A recipe is limited to {MAX_BYTES // (1024 * 1024)} MiB.`
+- `is too long.`
+- `low must not exceed high.`
+- `min must not exceed max.`
+- `pins too many rows.`
+- `pins too many values.`
+
+[`cdmw/domain/game_tables/value_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/value_codec.py)
+
+- `Min cannot exceed Max.`
 
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
@@ -2443,6 +3162,10 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 - `Jiggle skinning index refers outside its supplied runtime buffer.`
 
+[`cdmw/modding/pac_jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_jiggle_transfer.py)
+
+- `A blended jiggle weight names a slot outside the PAC palette range.`
+
 [`cdmw/modding/pac_palette_extension.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_palette_extension.py)
 
 - `PAC influences exceed the counted palette.`
@@ -2483,6 +3206,17 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 - `{source_path.suffix.upper().lstrip('.')} source has non-finite or out-of-range {channel} in part {submesh.name}. Fix the source model and import again.`
 
+[`cdmw/services/blender_bridge/catalog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/catalog.py)
+
+- `Zip member exceeds size limit: {member}`
+
+[`cdmw/services/cdmwproj_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_service.py)
+
+- `The project archive holds too many files.`
+- `The project archive is too large.`
+- `{name} is too large.`
+- `{path.name} is too large.`
+
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
 - `Path-mismatch validation is limited until Original DDS root and PNG root are configured. DDS staging validation is also limited until DDS staging root is configured when staging is enabled.`
@@ -2502,6 +3236,15 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 [`cdmw/services/effect_reference.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_reference.py)
 
 - `Effect registry exceeds 8 MB: {path}`
+
+[`cdmw/services/effect_vector_field.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_vector_field.py)
+
+- `vector-field payload exceeds decode safety budget`
+
+[`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
+
+- `Skipping embedded .cdpatch recipe: {len(edit_list)} changes exceed {MAX_RULES} rules.`
+- `{manifest_path.name} is too large to read.`
 
 [`cdmw/services/installation_lane.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/installation_lane.py)
 
@@ -2528,6 +3271,14 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 - `Report exceeds 8 MB. Remove a screenshot and collect it again.`
 - `The saved draft exceeds 8 MB.`
 
+[`cdmw/services/ui_hud_dmm_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_dmm_merge.py)
+
+- `{mod.name}: {game_path} is too large to be a stylesheet.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `{item.target}: the replacement file {source} is missing or too large.`
+
 [`cdmw/workers/attachment_io_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/attachment_io_workers.py)
 
 - `Attachment payload exceeds the {limit}-byte safety limit: {entry.path}`
@@ -2542,6 +3293,15 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 ### No hay contenido para procesar
 
 La operación no tiene una entrada, selección, coincidencia o cambio pendiente utilizable. Comprueba filtros y rutas, carga los datos necesarios y selecciona el contenido deseado. Una salida vacía no demuestra que la exportación o instalación haya funcionado.
+
+[`cdmw/automation/authoring_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/automation/authoring_commands.py)
+
+- `mod_name cannot be empty.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `A payload path is a non-empty relative string.`
+- `Payload {ref.get('path')} has no valid size.`
 
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
@@ -2595,6 +3355,14 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 
 - `stock condition data must be empty (legacy) or eight bytes (current)`
 
+[`cdmw/core/uibinary_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/uibinary_codec.py)
+
+- `the file is empty`
+
+[`cdmw/domain/audio/audio_batch_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_batch_plan.py)
+
+- `Nothing to convert.`
+
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
 - `Expected a non-empty <xml-patch> document.`
@@ -2644,6 +3412,17 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 - `{name}, LOD {lod}: {len(invalid)} vertices have no valid bone influence. New cloth bindings require valid existing bone influences at every LOD.`
 - `{name}, LOD {rule.source_lod}: all {len(source.faces)} triangles collapse when the guide source is welded, so there is nothing to build guides from. Choose another source LOD or leave this part out.`
 
+[`cdmw/services/blender_bridge/catalog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/catalog.py)
+
+- `No matching .pab skeleton was found for {entry.path}.`
+- `No matching .pab skeleton was found for {target.name}. Open a Reference Rig or load archives.`
+- `{entry.path} is empty or could not be read.`
+
+[`cdmw/services/cdmwproj_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_service.py)
+
+- `{root} is not empty; choose an empty folder for the new project.`
+- `{target} is not empty; choose an empty folder to import into.`
+
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
 - `No supported female armor replacements were found.`
@@ -2660,6 +3439,20 @@ La operación no tiene una entrada, selección, coincidencia o cambio pendiente 
 [`cdmw/services/mod_update_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_update_service.py)
 
 - `Choose a new or empty output folder. The original mod is preserved.`
+
+[`cdmw/services/motion_mod_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_mod_draft.py)
+
+- `A resource edit's clip cannot be empty.`
+
+[`cdmw/services/ship_parts_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ship_parts_service.py)
+
+- `The {language} item texts are empty.`
+- `{label}: the replacement mesh is empty.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `Nothing to export.`
+- `Nothing to export: every edit leaves the game's files as shipped.`
 
 [`cdmw/ui/character_finder/dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/dialog.py)
 
@@ -2768,8 +3561,17 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 
 - `A folder named {folder.name} already exists and CDMW did not write it. Choose another mod name.`
 
+[`cdmw/services/atmosphere_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/atmosphere_service.py)
+
+- `A folder named {folder.name} already exists and is not an atmosphere mod CDMW wrote. Choose another mod name.`
+
+[`cdmw/services/cdmwproj_build.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_build.py)
+
+- `{folder.name} already exists and CDMW did not write it. Choose another folder or rename the mod.`
+
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
+- `DMM V3: conflicting layer edits for {family} record {key}.`
 - `DMM V3: conflicting retained clone identities.`
 - `DMM V3: existing localization changed or has duplicate keys.`
 - `DMM V3: invalid or overlapping clone identity.`
@@ -2790,6 +3592,20 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 
 - `A new hair asset would overwrite an existing path: {addition.path}`
 - `The new hair name already exists in the prefab table.`
+
+[`cdmw/services/patch_health_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/patch_health_service.py)
+
+- `{target.name} already exists and CDMW did not write it; nothing was written.`
+
+[`cdmw/services/ship_parts_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ship_parts_service.py)
+
+- `A folder named {folder.name} already exists and is not a ship-part mod CDMW wrote. Choose another mod name.`
+- `{label}: {new_path} already exists; a clone must not overwrite it.`
+- `{label}: {new} already exists; a clone must not overwrite it.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `A folder named {folder.name} already exists and the UI & HUD Editor did not write it. Choose another mod name.`
 
 [`cdmw/workers/character_context_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/character_context_workers.py)
 
@@ -2849,6 +3665,10 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 - `Semantic export source index changed: {row['path']}.`
 - `Source changed during the game build check: {path}`
 
+[`cdmw/core/reflect_xml_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/reflect_xml_edit.py)
+
+- `The XML preset closes {tag} out of order.`
+
 [`cdmw/domain/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_registration.py)
 
 - `Hairstyle {len(result) + 1} in the barber list is out of order: its MeshSet indexes must be unique and contiguous from zero.`
@@ -2870,6 +3690,10 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 
 - `{missing_uv} part(s) need complete UVs before tangent generation.`
 
+[`cdmw/services/blender_bridge/returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
+- `This return was made from package {generation}; CDMW has since sent package {package.get('generation')}.`
+
 [`cdmw/services/hair_registration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hair_registration.py)
 
 - `Hair registration source changed: {path}`
@@ -2883,6 +3707,19 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 - `Source changed: {path}. Check compatibility again.`
 - `The source mod changed. Check compatibility again.`
 
+[`cdmw/services/ship_parts_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ship_parts_service.py)
+
+- `{label}: {Path(swap.source).name} has changed since it was chosen. Choose it again.`
+
+[`cdmw/services/studio_project_components.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/studio_project_components.py)
+
+- `{item.target}: {source.name} changed since it was added. Add it again.`
+- `{swap.target}: {source.name} changed since it was chosen. Choose it again.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `{item.target}: {source.name} changed since it was added. Add it again.`
+
 <a id="errors-other-integrity"></a>
 
 ### Comprobaciones de integridad e identidad
@@ -2893,6 +3730,15 @@ Los bytes, la huella, la firma o la identidad de origen no coinciden con la entr
 
 - `No CrimsonDesert.exe hash is recorded yet (start once with the game connected).`
 - `No CrimsonDesert.exe hash is recorded yet.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `Payload {ref.get('path')} has no SHA-256 digest.`
+- `Payload {ref['path']} does not match its SHA-256 digest.`
+
+[`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
+
+- `Combo branches cannot be inserted, deleted or duplicated: the game matches a branch's target and shared branch sets by hash against the charts it loads together, so such an edit cannot be proven safe from this chart alone.`
 
 [`cdmw/core/character_appearance_bundle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/character_appearance_bundle.py)
 
@@ -2934,6 +3780,18 @@ Los bytes, la huella, la firma o la identidad de origen no coinciden con la entr
 - `row {row.index} {text} is not keyed by its own hash{where}`
 - `{text} and {queued} both hash to 0x{key}`
 - `{text} hashes to 0x{key}, which already names {held}`
+
+[`cdmw/domain/audio/audio_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_edit.py)
+
+- `{label} is not a SHA-256: {value}.`
+
+[`cdmw/domain/projects/project_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/projects/project_schema.py)
+
+- `The witness for {path} is not a SHA-256.`
+
+[`cdmw/domain/ui_hud/recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/recipe.py)
+
+- `a recipe's base is a map of game path to SHA-256`
 
 [`cdmw/modding/pabv_parser.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pabv_parser.py)
 
@@ -2986,6 +3844,11 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 
 - `The shared Preview settings are not available.`
 
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `Invalid configuration string for {key}.`
+- `Unsupported protocol {message.get('protocol')}; this side speaks 1.`
+
 [`cdmw/core/common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/common.py)
 
 - `helper protocol line exceeds {limit} characters`
@@ -2996,6 +3859,7 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 
 [`cdmw/core/posemodifier_xml.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/posemodifier_xml.py)
 
+- `{setting.label or 'element'} value cannot be empty`
 - `{setting.label} is not numeric: {setting.value}`
 
 [`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
@@ -3009,9 +3873,26 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 - `{kind} has no closed record schema.`
 - `{stem} has no closed record schema.`
 
+[`cdmw/domain/audio/audio_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_edit.py)
+
+- `audio_edit schema {document.get('schema')} is not one this CDMW reads.`
+
+[`cdmw/domain/game_tables/cdpatch_compiler.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_compiler.py)
+
+- `row {selector.key} could not be read with the closed schema.`
+- `{len(view.refused)} rows of {view.table} could not be read with the closed schema; a query would miss them.`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `{table} is not a table CDMW has a closed schema for.`
+
 [`cdmw/mcp/approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py)
 
 - `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool.`
+
+[`cdmw/mcp/combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py)
+
+- `No game folder is set: the user sets it in Settings > Paths.`
 
 [`cdmw/mcp/control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py)
 
@@ -3065,9 +3946,21 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 
 - `Jiggle settings refer to an invalid PAC part.`
 
+[`cdmw/services/audio_studio_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/audio_studio_service.py)
+
+- `Set your Crimson Desert game folder in Browse Archives or Settings first.`
+
+[`cdmw/services/cdpatch_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_service.py)
+
+- `{table} has no closed record schema.`
+
 [`cdmw/services/dmm_character_mods.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_mods.py)
 
 - `This DMM configuration format is not supported.`
+
+[`cdmw/services/game_table_relation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_relation_service.py)
+
+- `{table} has no closed record schema.`
 
 [`cdmw/services/skinned_decal_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/skinned_decal_service.py)
 
@@ -3080,6 +3973,10 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 [`cdmw/ui/commands/registry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/commands/registry.py)
 
 - `A command id names its area and action, such as shell.settings: {self.id}`
+
+[`tools/diff_static_schemas.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/diff_static_schemas.py)
+
+- `No closed schema for: {', '.join(unknown)}`
 
 <a id="errors-other-write"></a>
 
@@ -3127,10 +4024,26 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `CDMW does not write into the game folder ({root}); it refused {path}.`
 - `{holder} may not write into the game folder.`
 
+[`cdmw/core/uibinary_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/uibinary_codec.py)
+
+- `the layout nests too deeply to write`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `a part registration has the shape CDMW's DMM export writes.`
+
 [`cdmw/domain/output_paths.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/output_paths.py)
 
 - `CDMW does not write into the game folder. Choose a folder outside it; a mod manager installs the mod.`
 - `CDMW does not write into {what} ({holder}). Choose a folder outside it; a mod manager installs the mod.`
+
+[`cdmw/domain/projects/project_composition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/projects/project_composition.py)
+
+- `{label}: {_label(owners, titles)} write different bytes to this file. Disable one component or choose a priority winner.`
+
+[`cdmw/domain/projects/project_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/projects/project_schema.py)
+
+- `The project's build witness is not one CDMW writes.`
 
 [`cdmw/mcp/game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py)
 
@@ -3157,6 +4070,15 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `glTF UV bake publication received an invalid RGBA raster.`
 - `glTF UV bake publication requires an RGBA raster.`
 - `glTF UV bake refuses to publish unsafe PNG dimensions.`
+
+[`cdmw/services/atmosphere_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/atmosphere_service.py)
+
+- `The edits change nothing; there is no mod to write.`
+
+[`cdmw/services/cdpatch_integration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_integration.py)
+
+- `CDMW did not write {plan.mod.name}, so it is only read; name another mod.`
+- `CDMW did not write {plan.mod.name}; name the new mod its rebuild goes into.`
 
 [`cdmw/services/dmm_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_mod_base.py)
 
@@ -3191,13 +4113,33 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `Resolve the compatibility conflicts before writing an updated mod.`
 
+[`cdmw/services/motion_mod_compose.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_mod_compose.py)
+
+- `Two changes write {key} in manifest.json differently.`
+
 [`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
 - `The game's mount list ({MOUNT_LIST}) still names {', '.join(mount_entries)}, and CDMW cannot rewrite the mount list of the current game version. Use Steam's Verify integrity of game files first, then check again.`
 
+[`cdmw/services/patch_health_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/patch_health_service.py)
+
+- `CDMW did not write {folder.name}; it is never replaced.`
+
 [`cdmw/services/problem_report_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_service.py)
 
 - `Recent changes: mention updates or changes since it worked, or write Not sure yet.`
+
+[`cdmw/services/ship_parts_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ship_parts_service.py)
+
+- `The recipe changes nothing; there is no mod to write.`
+
+[`cdmw/services/voiceover_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/voiceover_service.py)
+
+- `WwiseConsole did not write {output_name}.`
+
+[`cdmw/ui/audio_studio/batch_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/batch_page.py)
+
+- `{len(result.writable)} ready, {warned} with warnings, {refused} refused. Remove or fix the refused rows to write.`
 
 [`cdmw/ui/character_finder/dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/dialog.py)
 
@@ -3314,6 +4256,91 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `A combined mod is written inside the run's own profile folder only.`
 - `Drafts & Mods is not available.`
 
+[`cdmw/blender_addon/cdmw_blender_bridge/autofix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/autofix.py)
+
+- `Unknown Auto-Fixer {fixer}`
+- `{fixer} deletes geometry or modifiers; confirm it first.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/blender_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/blender_io.py)
+
+- `Blender's glTF animation exporter did not finish.`
+- `Blender's glTF exporter did not finish.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py)
+
+- `{label}: tagged for a Part the package does not have.`
+- `{label}: the Part was deleted or lost its CDMW tag.`
+- `{label}: {len(rows)} objects carry this Part's tag.`
+- `{name}: authored normals changed.`
+- `{name}: deforming modifiers are not sent unless applied: {detail}`
+- `{name}: generating modifiers are on: {detail}`
+- `{name}: only the Basis shape is sent; active keys: {detail}`
+- `{name}: the object or armature transform is not applied.`
+- `{name}: these channels stay in Blender: {detail}`
+- `{name}: untagged objects are not sent.`
+- `{name}: vertices or faces were added, deleted or reconnected. Send as Replacement or to Create New Item.`
+- `{name}: weights reference bones outside this Part's palette: {detail}`
+- `{name}: {len(loose)} vertices belong to no face; Blender's glTF exporter drops them.`
+- `{name}: {len(over)} vertices use more bone influences than this Part holds ({reason}).`
+- `{name}: {len(seams)} vertices were split across UV islands.`
+- `{name}: {len(zero)} skinned vertices have no weight.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
+
+- `A GLB accessor reads an external buffer.`
+- `A GLB chunk overruns the file or is not 4-byte aligned.`
+- `Accessor {index} reads past its buffer view.`
+- `GLB version {version} is not 2.`
+- `Mesh {name} attribute {attribute} has {len(rows)} rows, not {count}.`
+- `Mesh {name} has a primitive without positions.`
+- `Mesh {name} has an index past its vertices.`
+- `Mesh {name} is not made of triangles.`
+- `Mesh {name} lost its {VERTEX_ID_ATTRIBUTE} attribute.`
+- `The GLB buffer is longer than its BIN chunk.`
+- `The GLB does not declare glTF 2.0.`
+- `The GLB has no JSON document.`
+- `The GLB has no mesh {name}.`
+- `The first GLB chunk is not JSON.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/mailbox.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/mailbox.py)
+
+- `A mailbox sends one direction and receives the other.`
+- `{path.name} holds a {message['type']} message.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
+
+- `A link token is eight hexadecimal digits.`
+- `A message body is a JSON object.`
+- `A message for {message.get('direction')} arrived in {direction}.`
+- `A message is a JSON object.`
+- `A message is not valid JSON: {exc}`
+- `A message names a different link.`
+- `A return names the GLB it carries.`
+- `A search query is a short string.`
+- `Unknown browse category {category}.`
+- `Unknown browse kind {kind}.`
+- `Unknown export mode {mode}.`
+- `Unknown export route {route}.`
+- `Unknown preview kind {kind}.`
+- `Unknown return outcome {body.get('outcome')}.`
+- `Unknown return route {route}.`
+- `Unknown texture role {role}.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/poses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/poses.py)
+
+- `CDMW sent no {name} pose.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py)
+
+- `No Crimson Desert Armature found in the scene. Pull or import a Reference Rig first.`
+- `No donor mesh or reference body found in the scene.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/session.py)
+
+- `Custom models export as DMM mods via Open in CDMW (Create New Item).`
+- `Modified Blender textures are not included in geometry-only direct export; use Send with Include textures to update textures.`
+- `No animation armature found for this CDMW link.`
+
 [`cdmw/core/acquisition_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/acquisition_compact.py)
 
 - `Compact recipes carry one elemental status reference without a label.`
@@ -3324,35 +4351,58 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
 - `a string table holds at most 65,535 strings`
+- `an animation holds at most {MAX_ARRAY_RECORDS} {array_name} records`
+- `an animation holds at most {MAX_FRAME_EVENTS} frame events`
 - `an animation needs a clip`
+- `animation {animation.index}: frame event sequences are not their indices`
+- `animation {animation.index}: frame events are not in begin order`
+- `animation {animation} has no frame event {item}`
+- `animation {animation} has no {array_name} record {item}`
 - `animation {edit.animation} has no frame event {edit.event}`
 - `animation {edit.animation} has no frame event {edit.item}`
 - `animation {edit.animation} has no {record} entry {edit.item}`
 - `animation {index}: frame event {sequence} carries sequence {ref.sequence}`
+- `animation {source_animation} has no frame event {source_item}`
+- `animation {source_animation} has no {array_name} record {source_item}`
+- `branch record {index} names branch set {target} of {len(sets)}`
+- `branch record {index} names branch {target} of {len(branches)}`
+- `branch set {index} names records {first}..{first + count} of {len(rows)}`
 - `byte {index} changed outside the edited fields`
 - `bytes outside the string table changed`
 - `chart strings hold at most {MAX_STRING_BYTES} characters: {value}`
 - `copying the event changed other bytes`
 - `event at {event.offset} is {event.kind_name}, not ModelAttachmentSocket`
+- `events at dwords {sorted(starts - refs)[:5]} are not used by any instance`
 - `frame event at {base} would end before it begins`
 - `frame event kind {kind} at buffer offset {at} has no known size`
 - `frame events run {at - buffer.size} bytes past their buffer`
+- `instances point inside events at dwords {sorted(refs - starts)[:5]}`
 - `node {index} names animations {first}..{first + count} of {animation_count}`
+- `node {node.index} names branch records {first}..{first + count} of {len(rows)}`
 - `only standard action charts can be edited, not the commonactioninfo tables`
+- `only standard charts have a structure to check`
+- `only standard charts have branches`
 - `package {item} names sub-packages {first}..{first + count} of {sub_count}`
 - `string table {table} ({chart.tables[table].role}) has no entry {old}`
 - `string table {table} has no entry {index}`
 - `string table {table} is full`
+- `the chart has no readable {record}`
+- `the chart has no {record} entry {edit.item}`
 - `the chart's sections changed after a field edit`
 - `the chart's sections changed after a value edit`
 - `the chart's sections changed shape after the edit`
+- `the new frame event would end before it begins`
+- `the new window would end before it starts`
 - `the rebuilt string table does not read back`
 - `this chart has no frame event buffer`
 - `{edit.field} takes a name`
 - `{event.kind_name} events have no editable field {edit.field}`
+- `{event.kind_name} events have no known size`
+- `{event.kind_name} events have no typed fields`
 - `{len(data) - stream.pos} bytes follow the last chart section`
 - `{len(data) - stream.pos} bytes follow the last commonactioninfo section`
 - `{len(stream.data) - stream.pos} bytes follow the descriptor`
+- `{name} takes a whole number from 0 to 4294967295`
 - `{name}: string at offset {self.pos - length} is not NUL-terminated`
 - `{name}: {size} bytes at offset {self.pos} run past the end ({len(self.data)} bytes)`
 - `{record} at {base} would end before it starts`
@@ -3458,6 +4508,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/core/equipment_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/equipment_visibility.py)
 
 - `Output prefab {output_stem} still matches an existing postfix rule.`
+- `The custom shrink rule did not read back as authored.`
+- `The descriptor has no {source_tag} shrink rule.`
+- `Unknown layers: {', '.join(sorted(set(add) - known_layers))}.`
+- `{source_tag} already cuts {', '.join(sorted(set(add) & receivers))}.`
+- `{source_tag} does not cut {', '.join(sorted(set(remove) - receivers))}.`
 
 [`cdmw/core/final_package_binding_contract.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/final_package_binding_contract.py)
 
@@ -3509,6 +4564,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `DDS encoder did not produce {produced.name}`
 - `Generated icon dimensions {produced_info.width}x{produced_info.height} did not match target {target_width}x{target_height}.`
 - `Generated icon format {produced_info.dds_format} did not match target {target_format}.`
+- `Generated icon mip count {produced_info.mip_count} did not match target {target_mip_count}.`
 - `Native DDS encode failed while generating the custom item icon.`
 - `Target icon DDS format could not be determined: {target_path}`
 - `Target underlay could not be loaded; using transparent canvas: {exc}`
@@ -3690,6 +4746,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The frame's canvas covers too few texels to hold a picture.`
 - `The frame's picture texture has no size.`
 - `The frame's picture texture is {width} x {height}; BC1 needs sides that are multiples of 4.`
+- `The picture has no pixels.`
 - `Unknown picture fit {fit}.`
 - `{source.name} could not be read as a picture: {exc}`
 - `{source.name} has no pixels.`
@@ -3706,7 +4763,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `HousingObjectInfo {source_key} does not name gimmick {source_gimmick}.`
 - `Item {source_key} does not name gimmick {source_gimmick}.`
 - `ItemInfo row {source_key} carries another key.`
-- `Material {wanted} has {len(found)} base colour textures, not one.`
+- `Material {wanted} has {len(matches)} base colour textures, not one.`
 - `No free {what} key is left.`
 - `The source painting's prefab or material path has no folder.`
 - `The {layout.kind} clone could not be written: {exc}`
@@ -3786,6 +4843,15 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Zip member scan failed: {exc}`
 - `replace`
 
+[`cdmw/core/reflect_xml_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/reflect_xml_edit.py)
+
+- `A yes/no value needs true or false.`
+- `The XML preset does not end where its root element does.`
+- `The XML preset holds markup this editor does not read.`
+- `The XML preset is not well-formed: {exc}`
+- `The edited XML preset does not read back with the same values.`
+- `This value is a whole number.`
+
 [`cdmw/core/replace_assistant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/replace_assistant.py)
 
 - `Choose a valid original DDS file.`
@@ -3805,6 +4871,27 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `That preset is no longer saved.`
 - `There are no values to save as a preset.`
 - `This shader already has 48 saved presets. Delete one first.`
+
+[`cdmw/core/ship_gimmick_graph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ship_gimmick_graph.py)
+
+- `Rebinding gimmicks changed {name}.`
+- `The docking list could not be extended: {exc}`
+- `The extended docking list does not read back.`
+- `The gimmick names no prefab.`
+- `The hull list could not be written: {exc}`
+- `The item has {len(worn)} worn prefab entries, not one.`
+- `The part has no docking list to extend.`
+- `{name}[{index}] has a gimmick key of {g1 - g0} bytes.`
+- `{name}[{index}] has no gimmick key.`
+
+[`cdmw/core/ship_part_records.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ship_part_records.py)
+
+- `GimmickInfo row {source_key} carries another key.`
+- `GimmickInfo {source_key} has no name of the shipped ship-gimmick shape.`
+- `GimmickInfo {source_key} names no prefab.`
+- `Item {donor_key}: {exc}`
+- `ItemInfo row {donor_key} carries another key.`
+- `The gimmick clone could not be written: {exc}`
 
 [`cdmw/core/skinned_decal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/skinned_decal.py)
 
@@ -3828,6 +4915,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{kind} {member.owner}.{member.name} does not have the proven {rule.width}-byte width.`
 - `{kind}.{field} does not have the proven {rule.width}-byte width in row {key}.`
 - `{number} is outside {rule.minimum}-{rule.maximum}.`
+- `{value} does not fit in {rule.width} bytes.`
 - `{value} is outside {int(rule.minimum)}-{int(rule.maximum)}.`
 
 [`cdmw/core/storeinfo_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/storeinfo_compact.py)
@@ -3883,6 +4971,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Key is {len(key_bytes)} byte(s); this table's keys are {key_width}.`
 - `PABGH table is too short to contain a row count.`
 - `Replacement is {len(replacement)} byte(s), but the fixed-size field allows {original_length}.`
+- `Row is too short ({len(raw)} byte(s)) to hold a {key_width}-byte key and 4-byte index.`
 - `Row {index} is {len(row_bytes)} byte(s), shorter than the {key_width}-byte key.`
 - `Row {index} repeats key {key.hex()} which the table already holds.`
 - `Table row is shorter than its key.`
@@ -3895,10 +4984,57 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `[{index}/{len(results)}] FAIL {result.relative_path} -> {exc}`
 - `replace`
 
+[`cdmw/core/ui_css_patch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/ui_css_patch.py)
+
+- `apply_css_edits patches one file at a time`
+- `apply_css_text_edits patches one file at a time`
+- `the stylesheet is larger than {MAX_CSS_BYTES // (1024 * 1024)} MiB`
+- `{edit.describe()}: the patched file lost the rule`
+- `{edit.describe()}: the patched file reads back {found}`
+- `{edit.describe()}: the property is still set after the patch`
+- `{name} changes {path}, which the game does not ship`
+
+[`cdmw/core/uibinary_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/uibinary_codec.py)
+
+- `a .uibinary is bytes`
+- `a list at byte {at} claims {count} items, more than the file holds`
+- `a string at byte {r.pos - 4} runs past the end of the file`
+- `presence flag {flag} at byte {at} is neither 0 nor 1`
+- `the file ends early at byte {self.pos}`
+- `the layout nests deeper than {MAX_DEPTH} levels`
+- `the layout nests too deeply to read`
+- `unknown override dialect {document.dialect}`
+- `unknown {self.what} {value}`
+- `unknown {self.what} {value} at byte {at}`
+- `{len(data) - reader.pos} unread bytes after the layout at byte {reader.pos}`
+- `{value} is not text`
+
 [`cdmw/core/weapon_swap_templates.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/weapon_swap_templates.py)
 
 - `SocketBoneData XML does not contain a SocketList.`
 - `Unknown weapon swap template: {template_id}`
+
+[`cdmw/domain/audio/audio_batch_plan.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_batch_plan.py)
+
+- `Unknown normalization {self.mode}.`
+
+[`cdmw/domain/audio/audio_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/audio_edit.py)
+
+- `A bank plan is an object.`
+- `A variation weight is a whole number: {weight}.`
+- `An audio_edit component needs an id.`
+- `{path} has two plans in one component; merge them into one.`
+- `{target} is replaced twice in one component.`
+- `{target} takes [min, max].`
+
+[`cdmw/domain/audio/bus_mixer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/bus_mixer.py)
+
+- `Bus {object_id} is not in the init bank.`
+- `The mixer changes only {', '.join(MIXER_PROPERTIES)}, not {prop}.`
+
+[`cdmw/domain/audio/voiceover_matching.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/audio/voiceover_matching.py)
+
+- `A script sheet is CSV or TSV.`
 
 [`cdmw/domain/character_creator.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/character_creator.py)
 
@@ -3913,6 +5049,75 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/domain/character_finder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/character_finder.py)
 
 - `More than one authored appearance descriptor was resolved for {component.name}.`
+
+[`cdmw/domain/conflicts/dmm_conflict_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/conflicts/dmm_conflict_rules.py)
+
+- `Their names say to pick one, but several are enabled.`
+- `Variants of one package replace the same files differently; they are probably alternatives.`
+- `error`
+
+[`cdmw/domain/error_reporting.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/error_reporting.py)
+
+- `2. Perform the action that triggered the error.`
+- `3. Observe the error popup.`
+- `=== CDMW Error Report ({incident.incident_id}) ===`
+- `Error Code: {incident.error_code}`
+- `Error Message: {_bounded_tail(red(incident.message), MAX_COPYABLE_MESSAGE_CHARS)}`
+- `Error code: {incident.error_code}`
+- `Error: {red(incident.message)}`
+- `No recent user steps recorded before this error.`
+- `Steps Taken Before Error:`
+- `replace`
+
+[`cdmw/domain/game_tables/cdpatch_compiler.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_compiler.py)
+
+- `_stringKey compares with text.`
+- `a switch is 0 or 1.`
+- `row {row.key} exists only in the DLC copy of {view.table}, and DMM does not take a mod's copy of a DLC table.`
+- `row {row.key} has no value at {_label(rule.target)}.`
+- `this value only takes Set: its number type is unknown or it is a switch.`
+- `unknown predicate {op}.`
+- `{_label(predicate.field)} is a number; compare it with numbers.`
+- `{value} does not fit a float32 value.`
+
+[`cdmw/domain/game_tables/cdpatch_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_merge.py)
+
+- `Two recipes share an id; give each recipe its own id before combining them.`
+
+[`cdmw/domain/game_tables/cdpatch_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/cdpatch_schema.py)
+
+- `A recipe holds at most {MAX_APPENDS} DMM appends.`
+- `A recipe holds at most {MAX_RULES} rules.`
+- `A recipe needs at least one rule or DMM append.`
+- `DMM appends go to {', '.join(DMM_APPEND_FILES)} only.`
+- `The id {append.id} is used twice.`
+- `The key {name} appears twice in one object.`
+- `The rule id {rule.id} is used twice.`
+- `a path ends with a member name such as '_percent'.`
+- `a path segment is a name, an index or '*'.`
+- `a path starts with a field name or an owner class.`
+- `a query rule pins an object of row keys.`
+- `a stock line is an object.`
+- `an item group member is an item key.`
+- `an owner path is exactly [Owner, '*', member].`
+- `clamp needs min, max or both.`
+- `is nested too deeply.`
+- `keys are decimal row keys.`
+- `object keys are short text.`
+- `unknown key(s) {', '.join(map(repr, unknown))}; a recipe holds data, not code.`
+- `unknown predicate {op}; use one of {', '.join(PREDICATE_OPS)}.`
+- `{name} takes op {op} on field {member}.`
+- `{path[-1]} identifies the row; keys are never edited.`
+- `{value} identifies the row; keys are never edited.`
+
+[`cdmw/domain/game_tables/value_codec.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/game_tables/value_codec.py)
+
+- `0 or 1`
+- `0 to {ceiling - 1}`
+- `Boolean fields only support Set.`
+- `Load a table first.`
+- `{lo} to {hi}`
+- `{rule.minimum} to {rule.maximum}`
 
 [`cdmw/domain/hair_characters.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/hair_characters.py)
 
@@ -3937,6 +5142,101 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Unknown PAC XML editor row: {row_id}`
 - `Unterminated XML tag at character {start}.`
 - `strict`
+
+[`cdmw/domain/projects/project_schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/projects/project_schema.py)
+
+- `A component has no source.`
+- `A preset has no name or no component list.`
+- `A project holds at most {MAX_COMPONENTS} components.`
+- `A project holds at most {MAX_PRESETS} presets.`
+- `Name the preset.`
+- `The project already has a component {component.id}.`
+- `The project has no component {component_id}.`
+- `The project has no id.`
+- `The project has no preset {name}.`
+- `Two components share an id.`
+- `Two presets share a name.`
+- `{value} is in {LOCAL_DIRNAME}/, which stays on this PC.`
+
+[`cdmw/domain/ship_parts/allocation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ship_parts/allocation.py)
+
+- `A ship part binds at least one gimmick.`
+- `No free same-length name is left for {name}.`
+- `The clone's gimmick keys do not match the donor family.`
+- `{name} has no four-digit number to make a same-length copy from.`
+- `{path} has no file extension.`
+
+[`cdmw/domain/ship_parts/delivery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ship_parts/delivery.py)
+
+- `A table stem is needed.`
+
+[`cdmw/domain/ship_parts/hulls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ship_parts/hulls.py)
+
+- `Item {part.item_key} has no docking data to extend.`
+- `No shipped {part.slot} part fits the {found.label.lower()}, so there is no proven docking layout to copy. Choose another hull.`
+- `Unknown hull {value}.`
+- `{part.slot} parts dock at one socket, and the shipped part for the {found.label.lower()} ({donor.item_key}) docks at {', '.join(donor.sockets) or 'none'} instead of {', '.join(part.sockets) or 'none'}.`
+
+[`cdmw/domain/ship_parts/recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ship_parts/recipe.py)
+
+- `A material edit needs a parameter name.`
+- `A part edit has an unknown field: {exc}`
+- `A recipe lists one part's override twice; combine the edits.`
+- `A shop line needs the shop's name.`
+- `Item {self.item_key} sets {value.slot[0]} {value.slot[1:]} twice.`
+- `Ship recipe version {version} is not one this CDMW reads (it reads {RECIPE_VERSION}).`
+- `The copy of {self.donor} needs an English name.`
+- `Two clones share one id.`
+- `Unknown hull {value}.`
+- `Unknown material value kind {self.kind}.`
+- `{parameter}: a colour needs three numbers.`
+- `{parameter}: needs a number.`
+- `{self.file}: material edits apply to .pami or .pac_xml files.`
+- `{self.target}: only a .pam, .pamlod or .pac mesh can be replaced.`
+- `{target}: choose the replacement mesh file.`
+
+[`cdmw/domain/ui_hud/css_delta.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/css_delta.py)
+
+- `a CSS edit is an object`
+- `a CSS edit needs a property`
+- `a CSS edit targets a .css or .uibinary#style file, not {self.file}`
+- `a CSS edit's occurrences are whole numbers`
+- `a CSS edit's value is text or null`
+
+[`cdmw/domain/ui_hud/css_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/css_document.py)
+
+- `a block is never closed`
+- `a stylesheet holds no NUL characters`
+- `a stylesheet is text`
+- `block {normalize_prelude(block.prelude)} is never closed`
+- `declaration without a colon: {raw}`
+- `path and occurrences differ in length`
+- `unbalanced '}' at offset {index}`
+- `unbalanced quote in value: {value}`
+- `unterminated comment at offset {index}`
+- `unterminated string at offset {index}`
+
+[`cdmw/domain/ui_hud/layout_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/layout_edits.py)
+
+- `a component path names the component and a child`
+- `a layout edit is an object`
+- `a layout edit's path is a list`
+- `a layout path is a list of child positions`
+- `a layout path starts with 'root' or 'component'`
+- `a text edit names the text entry by its position`
+- `unknown layout edit {self.op}`
+- `{what} holds control characters`
+- `{what} is longer than {MAX_TEXT} characters`
+
+[`cdmw/domain/ui_hud/recipe.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/ui_hud/recipe.py)
+
+- `a HUD recipe is a JSON object`
+- `a recipe's css, replacements and dom are lists`
+- `a recipe's tweaks are a map of target to control values`
+- `a replacement is an object`
+- `recipe version {version} is not one this CDMW reads`
+- `the recipe holds more edits than CDMW reads`
+- `the recipe is not JSON: {exc}`
 
 [`cdmw/domain/xml_text.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/xml_text.py)
 
@@ -3974,6 +5274,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Declined in CDMW.`
 
+[`cdmw/mcp/blender_bridge_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/blender_bridge_tools.py)
+
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+
 [`cdmw/mcp/bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/bridge.py)
 
 - `The connection to CDMW closed.`
@@ -3991,6 +5295,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{button.text()} is not available for this row. {detail}`
 - `{title} did not finish in time. {status}`
 - `{title} did not start.`
+
+[`cdmw/mcp/combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py)
+
+- `Give at least one edit.`
+- `No combat edit of that chart is queued.`
+- `The Motion & Combat draft changed while preparing edits; retry.`
+- `{path} has animations 0 to {len(chart.animations) - 1}.`
+- `{path} is not in the game archives; combat_charts lists them.`
 
 [`cdmw/mcp/control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py)
 
@@ -4022,23 +5334,29 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/mcp/game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py)
 
+- `A dry run takes at most {DRY_RUN_RECIPES} recipes.`
 - `CDMW does not know DMM's folder yet. Give dmm_folder: the folder that contains DMM.exe.`
 - `CDMW has no proven values to edit in the {table} table.`
 - `Edit Game Table Values is not open. Open it with tables_editor_edit action open.`
+- `Give one of recipe, recipes, recipe_path or mod_folders.`
 - `Load a table first.`
-- `Multiplying a value on every matching row is offered on the Game tables page of the Speed & Prefabs tab only; give where speed_prefabs.`
+- `Multiplying a value on every matching row is offered on the Game Tables speed panel only; give where speed_prefabs.`
 - `No row matches that text.`
+- `No {'folder' if folder else 'file'} exists at {path}.`
+- `None of these mods carries recipes.`
+- `Recipe {position} is not valid: {exc}`
 - `Row {key} is not listed in the dialog.`
 - `Row {row.key} has values 0 to {len(row.values) - 1}.`
 - `That value is not listed in the dialog.`
-- `The Speed & Prefabs tab offers these tables: {detail}. Other tables open in the dialog.`
 - `The dialog lists no table {table}.`
 - `The loaded {editor.loaded_table()} table offers: no value to multiply.`
 - `The loaded {editor.loaded_table()} table offers: {detail}.`
 - `The loaded {index.table} table has no row {key}.`
+- `The speed_prefabs route offers these tables: {detail}. Other tables open in the dialog.`
 - `The values could not be multiplied.`
 - `There is no change with that number; tables_editor_state lists them.`
 - `{given} is not DMM's folder (the one that contains DMM.exe).`
+- `{loaded.table} has no row {key}.`
 
 [`cdmw/mcp/item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py)
 
@@ -4081,6 +5399,12 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `That page is gone: it was already read or is more than 15 minutes old. Run the search again.`
 - `That page token belongs to another tool.`
+
+[`cdmw/mcp/project_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/project_tools.py)
+
+- `Name the project with 'folder' or 'project_id'.`
+- `No project workspace has the id {project_id}; use mods.project_list.`
+- `{folder} holds no cdmwproj.json.`
 
 [`cdmw/mcp/protocol_surface.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/protocol_surface.py)
 
@@ -4142,11 +5466,16 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/mcp/sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py)
 
+- `Give ids (Wwise ShortIDs) or names to resolve.`
 - `Give values, add or remove: nothing would change.`
+- `No bank {bank_text} is named in .pasound; audio_banks lists them.`
 - `Object {change['object']} has no added property {target} to remove.`
 - `Object {change['object']} has no value {change['value']}; files_sound_bank_read lists them.`
+- `Scan the game's archives in Browse Archives first; voice lines are listed from it.`
+- `Set the Crimson Desert game folder in Browse Archives first; the audio tools read it.`
 - `There is no audio file {source}.`
 - `This bank stores nothing the editor can change.`
+- `root is sound or soundcommon, not {root}.`
 
 [`cdmw/mcp/speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py)
 
@@ -4364,6 +5693,18 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Jiggle rig hierarchy contains a cycle.`
 - `Neutral appearance does not match the jiggle rig and palette.`
 
+[`cdmw/modding/pac_jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_jiggle_transfer.py)
+
+- `Jiggle transfer changed the PAC size.`
+- `Jiggle transfer touched bytes outside a vertex record.`
+- `Jiggle transfer touched record lane {lane}.`
+- `Jiggle transfer touched the high bits of byte 38.`
+- `The body has no jiggle to transfer (every byte-38 value is off).`
+- `The body has no surface to take jiggle from.`
+- `The body's current shape no longer matches its original vertices.`
+- `The garment's bone palette could not be named, so only jiggle values were moved.`
+- `The garment's shown vertices no longer match its PAC records.`
+
 [`cdmw/modding/pac_palette_extension.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_palette_extension.py)
 
 - `Output palette differs from the exact approved existing-bone extension.`
@@ -4501,6 +5842,183 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Topology changed from original mesh; regenerated tangents should be reviewed.`
 - `{count} {label} detected.`
 
+[`cdmw/services/atmosphere_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/atmosphere_service.py)
+
+- `Choose a preset to start from.`
+- `Choose two presets the studio has read.`
+- `Name the mod (at most 120 characters).`
+- `Replacement DDS files are not exported from Atmosphere & Weather yet: {detail}. Edit the texture in the Texture Editor and export it there, or swap the path to another game texture.`
+- `Set the game folder in Archive Browser before opening Atmosphere & Weather.`
+- `The recipe is not JSON: {exc}`
+- `The written mod archive does not read back as the edited files.`
+- `These atmosphere edits are version {version}; this CDMW reads version 1.`
+- `This file holds no atmosphere edits.`
+- `Type yes or no.`
+- `could not be read: {exc}`
+- `{catalog.preset_label(path)} changed since this recipe was made (a game update); edits that still fit are kept.`
+- `{folder} has no readable manifest.json: {exc}`
+- `{item.path}: XML presets have no Override/Inherited values.`
+- `{path} is not in the game archives this studio read.`
+- `{path} is not in this game's archives; its edits will not apply.`
+- `{path} is not one of the files the Atmosphere & Weather studio edits.`
+
+[`cdmw/services/audio_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/audio_edit_service.py)
+
+- `No loose {source_id}.wem is in the game for a variation to copy.`
+- `{component.title}: the game has no {edit.path}.`
+- `{component.title}: the game has no {item.target} to replace.`
+- `{component.title}: {edit.path} no longer takes this plan. {detail}`
+- `{component.title}: {item.asset} changed since it was added; add it again.`
+- `{relative} goes through a link; a project keeps its own files.`
+- `{relative} is outside the project.`
+
+[`cdmw/services/audio_studio_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/audio_studio_service.py)
+
+- `Media {media.source_id} is neither in this bank nor a loose .wem in the archives.`
+- `The archives hold no {path}.`
+- `The archives hold no {path}; scan the game's archives first.`
+- `replace`
+
+[`cdmw/services/blender_bridge/animation_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/animation_controller.py)
+
+- `Choose Blender's program first.`
+- `No returned animation from Blender is waiting yet.`
+
+[`cdmw/services/blender_bridge/bodies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/bodies.py)
+
+- `The {rig} rig could not be read.`
+
+[`cdmw/services/blender_bridge/catalog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/catalog.py)
+
+- `Load the game archives in CDMW first.`
+- `Unsafe zip member path: {member}`
+- `Zip member escapes extract folder: {member}`
+- `replace`
+
+[`cdmw/services/blender_bridge/controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/controller.py)
+
+- `Blender has not sent anything to discard.`
+- `Blender has not sent anything to review.`
+- `Blender is not connected.`
+- `Blender's return is for {pkg_source}, not the open Mesh Editor target ({orig_source}).`
+- `Both sides changed. Choose Update Blender instead, or Apply Blender's version.`
+- `Both sides changed; choose in the Review.`
+- `Choose Blender's program first (Install / Update Bridge in Blender).`
+- `Choose Blender's program first.`
+- `This replacement review is out of date. Review Blender's return again.`
+- `This review is out of date. Review Blender's return again.`
+- `Topology changed: continue in Import Replacement.`
+- `Unknown Blender Bridge command {command}.`
+- `Unknown texture role {role}.`
+
+[`cdmw/services/blender_bridge/exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/exporter.py)
+
+- `Built topology replacement .pac directly from Blender.`
+- `Direct topology rebuild could not handle this swap ({exc}); click Open in CDMW to finish in Mesh Editor.`
+- `Direct topology replacement supports .pac meshes; open {ext} edits in CDMW Mesh Editor instead.`
+- `Nothing was supplied to package into a DMM mod.`
+- `Saved loose mod files (imported locally without a mounted archive index).`
+- `Topology changed; choose Full Replacement or switch to Replacement mode.`
+
+[`cdmw/services/blender_bridge/handoff.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/handoff.py)
+
+- `Only a replacement return goes to Import Replacement.`
+
+[`cdmw/services/blender_bridge/hub.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/hub.py)
+
+- `CDMW has no reference bodies loaded.`
+- `Could not import local file.`
+- `Could not load that animation.`
+- `Could not load that character.`
+- `Could not load that mesh.`
+- `Load the game archives in CDMW first.`
+- `That body is not available.`
+- `Unknown browse category: {kind}.`
+
+[`cdmw/services/blender_bridge/item_names.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/item_names.py)
+
+- `replace`
+
+[`cdmw/services/blender_bridge/launcher.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/launcher.py)
+
+- `Blender could not build the CDMW Bridge extension: {log.strip()[-600:]}`
+- `Blender could not install the CDMW Bridge extension: {log.strip()[-600:]}`
+
+[`cdmw/services/blender_bridge/returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
+- `CDMW no longer holds the package this edit started from.`
+- `Finish this refit first, then edit the result in Blender.`
+- `Only a same-topology edit of one asset applies here.`
+- `The edit added Parts CDMW did not send: {detail}. Send as Replacement instead.`
+- `The edit does not hold every Part of the set.`
+- `The edit does not match the Parts CDMW sent.`
+- `The edit lost Parts: {detail}`
+- `The return carries no model.`
+- `The return names an asset CDMW did not send.`
+- `{name}: vertices or faces changed. Send it as a Replacement.`
+- `{ref['path']} changed while CDMW copied it.`
+- `{ref['path']} names no Part CDMW sent.`
+- `{row['name']}: the CDMW vertex ids are gone.`
+- `{row['name']}: vertices or faces changed. Send it as a Replacement instead.`
+
+[`cdmw/services/cdmwproj_build.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_build.py)
+
+- `Choose where the unified mod goes.`
+- `This plan left the item packages out; build again to compose them.`
+- `{component.title}: its files are not on this PC.`
+- `{path} did not read back as written.`
+- `{path} is not in the game archives`
+
+[`cdmw/services/cdmwproj_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdmwproj_service.py)
+
+- `That Drafts & Mods project no longer exists.`
+- `The archive holds no {PROJECT_FILE}.`
+- `The archive holds {name} twice.`
+- `The project names a path on this PC ({leaked[0][:80]}).`
+- `The project would record a path on this PC ({leaked[0]}); it was not saved.`
+- `replace`
+- `{LOCAL_DIRNAME} is a link; CDMW keeps it as a plain folder.`
+- `{component.title}: {relative} is a link.`
+- `{mode} is not link or adopt.`
+- `{name} is a link; a project archive holds plain files only.`
+- `{path.name} is a link.`
+- `{relative} is a link; CDMW copies plain files only.`
+- `{relative} is outside the component's folder.`
+- `{root} holds no {PROJECT_FILE}.`
+- `{root} is a file.`
+- `{root} is a link; choose the project folder itself.`
+- `{source} is a link; CDMW copies plain folders only.`
+- `{text} goes through a link; a project keeps its own files.`
+- `{text} is outside the project.`
+
+[`cdmw/services/cdpatch_integration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_integration.py)
+
+- `None of these mods carries recipes.`
+- `There are no recipes to build.`
+- `{Path(recipe_file).name} is not inside the project folder.`
+- `{mod.name} carries no recipes.`
+- `{relative} goes through a link; a project keeps its own files.`
+- `{relative} is outside the project.`
+
+[`cdmw/services/cdpatch_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_service.py)
+
+- `Recipe {index + 1} in the manifest is not valid: {exc}`
+- `The recipe does not compile: {detail}`
+- `The recipes change no value of the current game.`
+- `There are no recipes to build.`
+- `{path.name} is larger than a recipe may be.`
+- `{recipe.id}/{append.id}: the stock line names another shop.`
+
+[`cdmw/services/combat_sound_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/combat_sound_service.py)
+
+- `No .pasound event has the key 0x{event_key}.`
+- `The archives hold no {bank.file_name} for {event.name}.`
+- `The game's sound names (.pasound) are not read yet.`
+- `This sound event names no Wwise event (a voice switch plays per speaker).`
+- `{bank.name} has no event {event.name}.`
+- `{event.name} names no bank the .pasound lists.`
+- `{event.name} reaches no sound CDMW can play.`
+
 [`cdmw/services/diagnostic_bundle_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/diagnostic_bundle_service.py)
 
 - `Could not resolve chain path: {exc}`
@@ -4529,6 +6047,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The shop and item group tables could not all become DMM operations: {detail}.`
 - `{'Shop' if name == 'storeinfo' else 'Item group'} {row.name} exists only in the DLC, and DMM does not take a mod's copy of a DLC table.`
 - `{name} gains or loses rows; DMM operations can only add to existing ones.`
+
+[`cdmw/services/dmm_inventory_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_inventory_service.py)
+
+- `{path.name} is a link.`
 
 [`cdmw/services/dmm_item_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_item_export.py)
 
@@ -4591,6 +6113,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `spawn surface has no triangles`
 
+[`cdmw/services/effect_spline_track.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_spline_track.py)
+
+- `replace`
+
+[`cdmw/services/error_report_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/error_report_package.py)
+
+- `replace`
+
 [`cdmw/services/fbx_blender_conversion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/fbx_blender_conversion.py)
 
 - `Blender could not be run: {exc}`
@@ -4604,13 +6134,22 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/game_table_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_edits.py)
 
+- `Could not compile the mod's recipes: {detail}`
 - `Set the game folder in Archive Browser before editing game tables.`
+- `Set the game folder in Browse Archives before reopening .cdpatch mods.`
 - `The game archives have no {table} table.`
+- `The mod manifest already sets {', '.join(taken)}.`
 - `The written mod archive does not read back as the edited tables.`
 - `There are no edits for {table_label(table)}.`
+- `This folder does not contain game table edits CDMW can reopen.`
+- `{root.name} does not contain a readable manifest.json.`
 - `{table_label(table)} has no editable fields.`
 - `{table_label(table)} needs exactly one base table copy; found {len(base)}.`
 - `{table_label(table)} row {edit.key} exists only in the DLC copy of the table, and DMM does not take a mod's copy of a DLC table.`
+
+[`cdmw/services/game_table_relation_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_relation_service.py)
+
+- `Set the game folder in Browse Archives before opening Game Tables.`
 
 [`cdmw/services/game_table_speed.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/game_table_speed.py)
 
@@ -4645,6 +6184,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `A keymap listener failed after the save: %r`
 
+[`cdmw/services/mocap_tracker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_tracker.py)
+
+- `Could not open video file: {path}`
+- `onnxruntime is not installed: {exc}`
+
 [`cdmw/services/mod_merge_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mod_merge_service.py)
 
 - `Cyclic baseline history for {path}.`
@@ -4658,6 +6202,37 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Choose a mod folder separate from the game installation.`
 - `Choose an output folder separate from the game and the original mod.`
 - `The game build changed. Check compatibility again.`
+
+[`cdmw/services/motion_mod_compose.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_mod_compose.py)
+
+- `Two changes start {path} from different game files.`
+- `Unknown structural edit {op}.`
+- `{path} is not in the game archives.`
+
+[`cdmw/services/motion_mod_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_mod_draft.py)
+
+- `A blend draft entry needs a .motionblending path.`
+- `A blend edit needs owner, member and value.`
+- `A combat draft entry needs a path.`
+- `A combat edit needs a field.`
+- `A combat edit needs a type: value, event, structure or resource.`
+- `A resource edit needs a clip or blend path.`
+- `A speed draft entry needs a path.`
+- `A structural edit's op is one of {', '.join(STRUCTURE_OPS)}.`
+- `Some saved speed changes could not be restored: {detail}`
+- `The saved Motion & Combat draft could not be read: {exc}`
+
+[`cdmw/services/motion_worker_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motion_worker_process.py)
+
+- `Baseline preparation failed.`
+- `Motion worker did not produce a readable result: {exc}`
+- `Motion worker failed ({returncode}).`
+- `Unknown motion worker task: {task}`
+
+[`cdmw/services/motionblending_edit_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/motionblending_edit_service.py)
+
+- `A blend edit needs owner, member and value: {exc}`
+- `No blend space value was changed.`
 
 [`cdmw/services/old_install_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/old_install_removal.py)
 
@@ -4675,6 +6250,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{relative} changed since the check. Check again.`
 - `{relative} passes through a link; it is left alone.`
 - `{relative} resolves outside the game folder; it is left alone.`
+
+[`cdmw/services/patch_health_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/patch_health_service.py)
+
+- `The game changed since the preview. Preview the rebase again.`
+- `{folder.name} changed owner during the rebase; nothing was written.`
 
 [`cdmw/services/problem_report_diagnostics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/problem_report_diagnostics.py)
 
@@ -4710,10 +6290,49 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Model Library service is not configured.`
 - `Package service is not configured.`
 
+[`cdmw/services/ship_parts_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ship_parts_service.py)
+
+- `Give the mod a name.`
+- `No shipped {suffix} file is left to shape {path} on.`
+- `Row {key} is not in {stem}.`
+- `Set the game folder in Archive Browser before opening Ship Parts.`
+- `The game has no file {path}.`
+- `The game has no {stem} table.`
+- `The game has no {stem} table. Check the game folder.`
+- `The game tables have not been read yet. Read the archives first.`
+- `The recipe changes nothing; there is no mod to build.`
+- `The written mod archive does not read back as the planned files.`
+- `There is no ship shop named {name}.`
+- `{label}: gimmick {gimmick.key} has no prefab to copy.`
+- `{label}: the cross-hull unlock ({', '.join(unlock.added)}) is experimental. Scale, clipping and docking on the added hulls are untested in game.`
+- `{label}: the replacement sail's vertices differ from the shipped sail's, and its cloth and collision ({', '.join((PurePosixPath(p).name for p in cloth))}) are built for the shipped topology. Keep the shipped vertex layout (move vertices, do not add or remove them).`
+- `{label}: the sail keeps the shipped cloth and collision; how the reshaped sail moves in game is untested.`
+- `{label}: {Path(swap.source).name} is not the same kind of mesh as {swap.target}.`
+- `{label}: {name} already sells it; no stock line added.`
+- `{label}: {path} could not be copied: {exc}`
+- `{label}: {path} could not take its copied child prefabs: {exc}`
+- `{label}: {path} is also used by {len(others)} other ship part(s), which change with it. Clone the part to change it alone.`
+- `{label}: {swap.target} also has a .pamlod level-of-detail mesh, which still shows the shipped model at a distance.`
+- `{label}: {swap.target} is not one of this part's meshes.`
+- `{part.label}: gimmick {edit.gimmick} is not one of this part's variants.`
+- `{part.label}: no material file has {edit.parameter} on {where} to change. Only values a part ships can be edited.`
+- `{part.label}: {edit.file} is not one of this part's material files.`
+
 [`cdmw/services/skinned_decal_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/skinned_decal_service.py)
 
 - `Choose a PASEQ sequence containing skinned decals.`
 - `Save the decal sequence as a .paseq file.`
+
+[`cdmw/services/studio_project_components.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/studio_project_components.py)
+
+- `No project is open. Open or create one in Drafts & Mods > Project workspace, or choose a project folder.`
+- `Replacement DDS files are not part of a project yet: {detail}. Swap the path to another game texture, or edit the texture in the Texture Editor.`
+- `The UI & HUD recipe has no edits yet.`
+- `The atmosphere edits change nothing yet.`
+- `The ship-part recipe changes nothing yet.`
+- `There is no audio change to add yet.`
+- `{folder.name} holds no cdmwproj.json; create the project in Drafts & Mods.`
+- `{item.path}: a plan that adds variations is written as a loose mod only.`
 
 [`cdmw/services/temp_data_cleanup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/temp_data_cleanup.py)
 
@@ -4735,6 +6354,55 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `This image has no alpha channel.`
 - `Use an 8-bit grayscale, RGB or RGBA PNG for the mask.`
 
+[`cdmw/services/ui_hud_dmm_merge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_dmm_merge.py)
+
+- `Choose at least two mods to merge.`
+
+[`cdmw/services/ui_hud_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_export.py)
+
+- `Name the mod (at most {MAX_TITLE} characters).`
+- `The recipe has no edits yet.`
+- `{Path(folder).name} was not written by the UI & HUD Editor.`
+- `{comp_path}: companion layout skipped ({exc}).`
+- `{folder.name} holds no stylesheet changes CDMW can read.`
+- `{item.target} is not in the game archives.`
+- `{item.target}: the replacement is the shipped file, so it is not exported.`
+- `{norm_src}: HTML <style> sync skipped ({exc}).`
+- `{path} did not read back as written.`
+- `{path} is not in the game archives.`
+- `{path}: the edits leave the shipped file unchanged, so it is not exported.`
+- `{path}: the edits leave the shipped layout unchanged, so it is not exported.`
+
+[`cdmw/services/ui_hud_index.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_index.py)
+
+- `No UI stylesheets were found under {root}. Is this the game folder?`
+- `Set the game folder in Browse Archives first.`
+- `{key} is not in the game archives`
+
+[`cdmw/services/ui_hud_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_layout.py)
+
+- `inline <style>: {exc}`
+- `the edited layout does not encode: {exc}`
+- `this pre-2.06 .uibinary dialect has no inline <style> section`
+- `{edit.describe_target()}: the edit did not read back from the written layout`
+- `{path} is not in the game archives`
+
+[`cdmw/services/ui_hud_resources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/ui_hud_resources.py)
+
+- `The shipped cursor is {old.width}x{old.height}; this one is {new.width}x{new.height}.`
+- `This is a CFF (OpenType) font; the shipped fonts are TrueType, and the game may not load CFF.`
+- `This is a font collection; only its first font would be used, if any.`
+- `the font maps no characters`
+
+[`cdmw/services/voiceover_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/voiceover_service.py)
+
+- `The archives hold no {item.target_path}.`
+- `The archives hold no {target}.`
+- `This batch needs WwiseConsole, which is not configured.`
+- `WwiseConsole {command[1]} failed (exit {code}): {tail}`
+- `not in the archives`
+- `{source.name} needs ffmpeg to be converted; only WAV is read without it.`
+
 [`cdmw/ui/ai_connections/catalogue_calls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/catalogue_calls.py)
 
 - `The archive worker did not answer in time.`
@@ -4751,6 +6419,19 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/ai_connections/executor.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/executor.py)
 
 - `The interface did not answer in time; try again when CDMW is idle.`
+
+[`cdmw/ui/audio_studio/batch_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/batch_page.py)
+
+- `Check the batch first.`
+
+[`cdmw/ui/audio_studio/mixer_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/mixer_page.py)
+
+- `Nothing has been changed yet.`
+- `The archives hold no {INIT_BANK_PATH}; scan the game's archives first.`
+
+[`cdmw/ui/audio_studio/voiceover_page.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/voiceover_page.py)
+
+- `Edit Translations is not available here.`
 
 [`cdmw/ui/character_finder/creator_look.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/creator_look.py)
 
@@ -4838,7 +6519,13 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/shell/app_window.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/app_window.py)
 
 - `AI connections could not start; the app runs without them.`
+- `Blender Bridge Hub could not start; the app runs without it.`
+- `Blender Bridge Hub shutdown failed.`
 - `module {__name__} has no attribute {name}`
+
+[`cdmw/ui/shell/compact/drawer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/compact/drawer.py)
+
+- `Error Report ({total})...`
 
 [`cdmw/ui/shell/dashboard_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/dashboard_controller.py)
 
@@ -4848,6 +6535,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Cache Status: Unknown. The standalone archive worker will validate the cache when Archive Browser opens.`
 - `Could not inspect archive cache: {exc}`
 - `{reason} CDMW will rebuild the archive cache from the current game files now. This can happen after a game update, after adding or removing mod archives, or after repeatedly editing/replacing archive files while testing.`
+
+[`cdmw/ui/shell/error_report_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/error_report_dialog.py)
+
+- `Could not save error report: {message}`
+- `Error report export stopped by user.`
+- `No errors have been captured during this session yet. You can still copy your recent session steps, save a diagnostic report package, or submit a problem report.`
+- `Saved error report: {result.target.name}`
+- `Saving error report package...`
 
 [`cdmw/ui/shell/lazy_tool_tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/lazy_tool_tab.py)
 
@@ -4933,6 +6628,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `The effect catalogue could not be cached: {exc}`
 
+[`cdmw/workers/game_table_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/game_table_workers.py)
+
+- `The task failed.`
+
 [`cdmw/workers/problem_report_network.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/problem_report_network.py)
 
 - `aborted`
@@ -4957,4 +6656,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{extension}: unknown origin {entry['origin']}`
 - `{extension}: unknown priority {entry['priority']}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

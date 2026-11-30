@@ -168,6 +168,10 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 - `Icon Creator library is unavailable.`
 - `Texture Editor export not found: {source_path}`
 
+[`cdmw/ui/texture_workflow/pbr_studio/widget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/widget.py)
+
+- `Mesh Editor shell bridge unavailable`
+
 [`cdmw/ui/texture_workflow/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workers.py)
 
 - `Could not find the archive text entry for {normalized_path}. Refresh archives and try again.`
@@ -309,6 +313,7 @@ Il motore non supporta l'operazione o l'input richiesto. Usa un percorso support
 [`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
 - `unsupported DDS alpha mode: {self.dds_alpha_mode}`
+- `unsupported decode srgb policy: {self.srgb}`
 - `unsupported mip alpha policy: {self.mip_alpha_policy}`
 - `unsupported output pixel type: {output_pixel_type}`
 - `unsupported output pixel type: {self.output_pixel_type}`
@@ -324,7 +329,9 @@ Il motore non supporta l'operazione o l'input richiesto. Usa un percorso support
 - `DDS uses an unsupported alpha-only layout: bits={rgb_bit_count}.`
 - `DDS uses an unsupported luminance layout: bits={rgb_bit_count}.`
 - `DDS uses unsupported pixel format flags: 0x{pf_flags}.`
+- `Unsupported 24-bit RGB mask combination: R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
 - `Unsupported 32-bit RGB mask combination: R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
+- `Unsupported DDPF_BUMPDUDV mask combination: bits={rgb_bit_count} R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
 - `Unsupported DDS pixel format flags: {pf_flags}`
 - `Unsupported DXGI format: {dxgi_format}`
 - `Unsupported alpha-only mask combination: bits={rgb_bit_count} R={r_mask} G={g_mask} B={b_mask} A={a_mask}`
@@ -351,13 +358,24 @@ Il motore non supporta l'operazione o l'input richiesto. Usa un percorso support
 - `Unsupported {label}: {value}`
 - `Workflow profile '{profile.label}' has an unsupported DDS format override: {profile.format_value}`
 
+[`cdmw/domain/textures/texture_set.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/texture_set.py)
+
+- `Unsupported blend mode: {mode}`
+- `Unsupported channel count {channels}`
+- `Unsupported mask dimensions: {arr.shape}`
+
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
 - `The texture codec or mip layout is unsupported.`
 - `The texture registry uses an unsupported mip storage layout: {path}.`
 
+[`cdmw/ui/texture_workflow/pbr_studio/state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/state.py)
+
+- `Unsupported or unreadable DDS file '{src.name}'.`
+
 [`native/cd_texture_dx/src/encode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/encode.cpp)
 
+- `is not supported`
 - `unsupported DDS format`
 - `unsupported dds_alpha_mode`
 - `unsupported mip_alpha_policy`
@@ -366,6 +384,7 @@ Il motore non supporta l'operazione o l'input richiesto. Usa un percorso support
 [`native/cd_texture_dx/src/preview.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/preview.cpp)
 
 - `unsupported output_pixel_type`
+- `unsupported srgb policy`
 
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
@@ -406,6 +425,7 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 
 - `DDS header inspection failed: {exc}`
 - `published DDS header does not match the native encode report`
+- `published DDS payload is incomplete`
 
 [`cdmw/core/texture_native_preview_cache.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native_preview_cache.py)
 
@@ -436,6 +456,10 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 [`cdmw/ui/mesh_editor/resident_texture_update_queue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/resident_texture_update_queue.py)
 
 - `resident texture update BGRA payload size is invalid`
+
+[`cdmw/ui/texture_workflow/pbr_studio/state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/state.py)
+
+- `Failed to decode DDS '{src.name}': {exc}`
 
 [`native/cdmw_full_archive_core/src/partial_dds.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_full_archive_core/src/partial_dds.cpp)
 
@@ -470,6 +494,10 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 ### Valori o selezioni non validi
 
 Un valore, una selezione o una relazione richiesta non rispetta le regole dello strumento. Correggi campo, intervallo, oggetto o dipendenza indicati e rigenera il piano o il rapporto di convalida. Usa gli identificatori dei dati sorgente corrispondenti senza inventarne altri.
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/textures.py)
+
+- `Pixel data is not a whole number of pixels.`
 
 [`cdmw/core/chainner.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/chainner.py)
 
@@ -535,7 +563,7 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `max_dimension cannot be negative`
 - `mip_count cannot be negative`
 - `native DDS dimension mismatch: expected {expected_width}x{expected_height}, got {item.get('width')}x{item.get('height')}`
-- `native DDS format mismatch: expected {request.dds_format}, got {reported_format or 'unknown'}`
+- `native DDS format mismatch: expected {requested_format}, got {reported_format or 'unknown'}`
 - `native DDS mip mismatch: expected {expected_mips}, got {item.get('mip_count')}`
 - `native texture encode requests require input and output paths`
 - `requested_mip cannot be negative`
@@ -617,6 +645,16 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Workflow profiles must be a sequence.`
 - `{field_name} must be 0 or greater.`
 
+[`cdmw/domain/textures/texture_set.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/texture_set.py)
+
+- `Expected ({height}, {width}, 3|4), got {arr.shape}`
+- `Expected spatial shape ({height}, {width}), got {arr.shape}`
+- `Expected {height}x{width}, got {arr.shape}`
+- `Invalid fill tuple length {len(value)} for channel {channel}`
+- `Mask shape mismatch: expected {height}x{width}, got {arr.shape}`
+- `Mask spatial shape mismatch: expected {height}x{width}, got {arr.shape[:2]}`
+- `TextureSetDocument requires positive dimensions, got {w}x{h}`
+
 [`cdmw/domain/textures/transparency_mask.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/transparency_mask.py)
 
 - `Invalid transparency mask compression.`
@@ -624,6 +662,15 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Invalid transparency mask pixels.`
 - `Invalid transparency mask.`
 - `Transparency masks require 8-bit pixels, at most 8192 per side and 16 megapixels.`
+
+[`cdmw/domain/textures/uv_wireframe_and_dilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/uv_wireframe_and_dilation.py)
+
+- `Invalid mask dimensions {w}x{h}`
+- `Invalid wireframe dimensions {w}x{h}`
+- `Mismatched image shape {src.shape} and mask shape {mask.shape}`
+- `indices length must be a multiple of 3, got {idx_arr.size}`
+- `materials must have one entry per triangle ({len(tris)}), got {mats.shape}`
+- `uvs must have shape (N, 2), got {uv_arr.shape}`
 
 [`cdmw/mcp/texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py)
 
@@ -739,6 +786,11 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 - `resident texture composite must be uint8 RGBA`
 
+[`cdmw/ui/texture_workflow/pbr_studio/state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/state.py)
+
+- `Expected (H, W, 4) uint8 array for DDS export, got {arr.shape}`
+- `Select at least one albedo, material, or normal texture map.`
+
 [`cdmw/ui/texture_workflow/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/workers.py)
 
 - `ERROR: Build start was blocked after the pre-run classification check did not fully release its worker state.`
@@ -759,6 +811,10 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `The texture view requires --cdmw-texture-view --embedded-parent-hwnd <decimal>`
 - `invalid parent HWND`
 - `invalid viewport size`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_upload.rs)
+
+- `DDS upload byte budget must be non-zero`
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_view.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/texture_view.rs)
 
@@ -901,6 +957,10 @@ La destinazione esiste già o è in conflitto con un altro pacchetto o un'altra 
 
 - `Workflow profile id '{profile.profile_id}' is duplicated.`
 
+[`cdmw/domain/textures/uv_wireframe_and_dilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/uv_wireframe_and_dilation.py)
+
+- `Invalid overlap dimensions {w}x{h}`
+
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
 - `A duplicate or non-DDS texture target is unsupported: {path}.`
@@ -912,6 +972,10 @@ La destinazione esiste già o è in conflitto con un altro pacchetto o un'altra 
 [`cdmw/services/texture_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/texture_editor_service.py)
 
 - `Texture output already exists: {dds_path}`
+
+[`cdmw/ui/texture_workflow/pbr_studio/widget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/widget.py)
+
+- `Could not count UV overlap: {exc}`
 
 <a id="errors-textures-stale"></a>
 
@@ -1005,6 +1069,8 @@ Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destina
 [`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
 - `published DDS DXGI format mismatch: expected {reported_dxgi}, got {inspected.dxgi_format}`
+- `published DDS format mismatch: expected {requested_format}, got {inspected_name}`
+- `published DDS validation failed: {inspected.reason}`
 
 [`cdmw/domain/textures/original_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/original_output.py)
 
@@ -1028,6 +1094,10 @@ Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destina
 
 - `Native DirectXTex DDS export failed.`
 
+[`cdmw/ui/texture_workflow/pbr_studio/widget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/widget.py)
+
+- `Export failed: {exc}`
+
 [`native/cd_texture_dx/src/encode.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cd_texture_dx/src/encode.cpp)
 
 - `failed to write report`
@@ -1043,6 +1113,14 @@ Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destina
 ### Errori inattesi o inoltrati
 
 Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei dettagli allegati. Registra azione, messaggio completo, versione dell'applicazione/ausiliario e ingresso riproducibile. Riapri l'ultimo lavoro accettato; segnala errori ripetuti invece di forzare l'operazione.
+
+[`cdmw/blender_addon/cdmw_blender_bridge/core/textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/textures.py)
+
+- `Unknown normal-map space {source_space} -> {target_space}.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/textures.py)
+
+- `Image {getattr(image, 'name', '')} has zero size.`
 
 [`cdmw/core/archive_model_texture_base_attach.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_model_texture_base_attach.py)
 
@@ -1204,6 +1282,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `An edited texture needs a positive size.`
 - `This texture is a {kind}. The editor edits one flat image, so it stays as it is.`
+- `This texture is a {layout_kind}. The editor edits one flat image, so it stays as it is.`
 - `This {dds_format} texture can only be kept as it is; CDMW does not rebuild it.`
 
 [`cdmw/domain/textures/policy.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/policy.py)
@@ -1216,6 +1295,10 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/domain/textures/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/rules.py)
 
 - `Texture rule line {line_number} has an unknown key: {key}`
+
+[`cdmw/domain/textures/texture_set.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/texture_set.py)
+
+- `Unknown TextureSetLayer kind: {layer.kind}`
 
 [`cdmw/domain/textures/uv_selection.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/uv_selection.py)
 
@@ -1406,6 +1489,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`cdmw/ui/texture_workflow/asset_authoring_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/asset_authoring_panel.py)
 
+- `Failed`
 - `OpenImageIO {operation_text} failed: {detail}`
 
 [`cdmw/ui/texture_workflow/editor_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/editor_bridge.py)
@@ -1432,6 +1516,19 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Match {asset.label} to its original DDS in Review & Export first.`
 - `Wait for the current background operation before exporting.`
 - `Wait for the texture operation to finish before exporting.`
+
+[`cdmw/ui/texture_workflow/pbr_studio/state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/state.py)
+
+- `Native DirectXTex DDS encode failed for '{key}'.`
+- `No UV faces found in OBJ '{path.name}'.`
+- `No UV triangles found in '{src.name}'.`
+- `ignore`
+
+[`cdmw/ui/texture_workflow/pbr_studio/widget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/pbr_studio/widget.py)
+
+- `Could not load UV mesh: {exc}`
+- `Could not load the {meta[1]} texture: {exc}`
+- `Failed: {exc}`
 
 [`cdmw/ui/texture_workflow/setup_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/texture_workflow/setup_panel.py)
 
@@ -1473,4 +1570,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `DDS streaming changed mip {}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

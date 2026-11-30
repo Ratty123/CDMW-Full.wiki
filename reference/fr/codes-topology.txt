@@ -12,6 +12,14 @@ La reconstruction exacte exige un lien démontré entre géométrie modifiée et
 
 **Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
+**`TOPOLOGY_CHANGED`**
+
+- `{name}: vertices or faces changed. Send it as a Replacement.`
+- `{name}: vertices or faces were added, deleted or reconnected. Send as Replacement or to Create New Item.`
+- `{row['name']}: vertices or faces changed. Send it as a Replacement instead.`
+
+**Source**: [`checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py), [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
 **`TOPOLOGY_CONTRACT_UNSUPPORTED`**
 
 - La version ou la structure du contrat de topologie n'est pas prise en charge.
@@ -95,4 +103,4 @@ La reconstruction exacte exige un lien démontré entre géométrie modifiée et
 
 **Source**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

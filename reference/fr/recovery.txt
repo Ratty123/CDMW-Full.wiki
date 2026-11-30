@@ -1,0 +1,95 @@
+Guide de résolution des messages
+
+### Aperçu de secours en octets bruts
+
+Ouvrez Détails et copiez la ligne complète Decoded preview failed, le chemin d’archive sélectionné et le paquet. Indiquez la version de CDMW et l’action dans votre rapport. Les chaînes extraites des octets stockés n’identifient pas la cause et ne prouvent pas que le fichier est endommagé. La limite de 128 KB s’applique à la recherche de texte, pas au fichier. Consultez l’erreur sous-jacente avant de choisir une solution.
+
+### Fichiers ou ressources manquants
+
+Un fichier ou dossier source n'existe plus. Vérifiez le chemin configuré et relancez l'analyse.
+
+### Utilitaires manquants ou incompatibles
+
+Un utilitaire, une bibliothèque ou un environnement requis manque, est bloqué ou provient d'une autre compilation. Utilisez une distribution CDMW complète et correspondante, puis vérifiez le chemin de l'exécutable indiqué. Conservez sa sortie d'erreur ; ne téléchargez pas de DLL isolées sur des sites sans rapport.
+
+### Accès refusé
+
+Le système d'exploitation a refusé l'accès au fichier. Vérifiez les autorisations du dossier et la protection du fichier.
+
+### Fichiers en cours d'utilisation
+
+Un autre processus verrouille le fichier de manière incompatible. Fermez l'opération concurrente puis réessayez.
+
+### Espace disque et mémoire
+
+L'opération n'a pas pu obtenir assez d'espace disque ou de mémoire. Vérifiez les lecteurs de sortie et temporaires, fermez les tâches inutiles et réduisez la taille de l'entrée. Préservez les fichiers de récupération ; relever une limite de sécurité ne corrige pas la cause.
+
+### Délais dépassés
+
+L'opération du moteur a dépassé son délai. Examinez la dernière étape et réessayez après correction de la cause.
+
+### Opérations annulées
+
+L'opération a été annulée ou son propriétaire fermé. Une annulation ne prouve pas que l'entrée est corrompue. Conservez le dernier travail accepté et examinez la sortie ou le rapport de récupération avant de recommencer.
+
+### Opérations non prises en charge
+
+Le moteur ne prend pas en charge l'opération ou l'entrée demandée. Utilisez une voie compatible.
+
+### Données de fichier invalides ou incomplètes
+
+Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou des données incomplètes. Confirmez le type de fichier et les fichiers associés correspondants, puis essayez un original inchangé ou réexportez avec des réglages pris en charge. Une erreur d'analyse ne prouve pas à elle seule que l'installation du jeu est corrompue.
+
+### Valeurs ou sélections invalides
+
+Une valeur, une sélection ou une relation requise ne respecte pas les règles de l'outil. Corrigez le champ, la plage, l'objet ou la dépendance indiqué, puis recréez le plan ou le rapport de validation. Reprenez les identifiants des données sources correspondantes sans en inventer.
+
+### Limites des ressources et des formats
+
+L'entrée dépasse une limite de taille, de nombre, d'indice ou de ressources. Réduisez la sélection concernée ou exportez en parties prises en charge. Une limite du format peut imposer un autre flux de travail ; ne retirez pas la protection et ne forcez pas un résultat tronqué.
+
+### Aucun élément à traiter
+
+L'opération ne dispose d'aucune entrée, sélection, correspondance ou modification en attente exploitable. Vérifiez filtres et chemins, chargez les données requises et sélectionnez le contenu voulu. Une sortie vide ne prouve pas la réussite d'un export ou d'une installation.
+
+### Sortie existante ou conflictuelle
+
+La destination existe déjà ou entre en conflit avec un autre paquet ou une autre opération. Examinez-la et choisissez un nom de sortie distinct ou le remplacement explicite prévu par l'outil. Ne supprimez pas de fichiers inconnus et ne combinez pas de mods qui se chevauchent pour faire disparaître l'avertissement.
+
+### État modifié ou périmé
+
+La source, la sélection, la révision ou le résultat ne correspond plus à l'opération active. Actualisez depuis la source actuelle et recommencez la sélection ou la validation. Conservez le travail accepté ; une ancienne réponse peut être ignorée volontairement plutôt qu'appliquée à des modifications plus récentes.
+
+### Contrôles d'intégrité et d'identité
+
+Les octets, l'empreinte, la signature ou l'identité de la source ne correspondent pas à l'entrée ou à la sortie attendue. Conservez les originaux et le rapport d'échec, restaurez les fichiers associés correspondants et cessez les écritures répétées. Ne modifiez pas un manifeste ou un reçu pour masquer l'écart.
+
+### Refus de sécurité et de récupération
+
+L'opération ne peut pas établir qu'une écriture, un retour arrière ou une restauration est sûr. Conservez sauvegardes et reçus, examinez le rapport de récupération et suivez la procédure documentée pour cette cible précise. Ne contournez pas la confirmation et ne retirez pas les données de récupération.
+
+### Échecs graphiques et de rendu
+
+Le moteur de rendu n'a pas pu créer ou utiliser un périphérique, une surface, un shader ou une texture. Conservez le travail accepté, vérifiez le moteur graphique indiqué et le pilote pris en charge, puis rouvrez l'aperçu. Signalez les pertes de périphérique ou plantages répétés avec le journal natif ; un aperçu vide ne prouve pas que la ressource est vide.
+
+### Échecs du réseau et des fournisseurs
+
+Un service distant n'a pas pu être joint ou a renvoyé une réponse d'échec. Vérifiez la connexion, le service configuré et son état, puis réessayez après le délai indiqué. Conservez le statut HTTP et les détails de réponse, mais retirez les identifiants avant de partager un rapport.
+
+### Identifiants, autorisations et quotas
+
+Le service externe a refusé les identifiants, l'accès ou les limites d'utilisation. Vérifiez le fournisseur choisi, les droits du compte et le quota disponible. N'incluez jamais de clés API, d'en-têtes d'autorisation ni de jetons privés dans un rapport.
+
+### Réglages, schémas et versions
+
+Les réglages, le schéma du document ou le protocole ne correspondent pas à cette compilation. Utilisez des versions correspondantes de l'application et des utilitaires, vérifiez le réglage indiqué et rouvrez ou réexportez au format pris en charge. Conservez la configuration d'origine avant de la modifier.
+
+### Échecs de sortie et de publication
+
+L'écriture, la validation ou la publication de la sortie a échoué. Vérifiez destination, espace libre, autorisations et rapport complet. Un fichier préparé n'est pas forcément une sortie terminée ; vérifiez le chemin final avant de réessayer, remplacer ou installer quoi que ce soit.
+
+### Échecs inattendus ou transmis
+
+Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure dans les détails joints. Notez l'action, le message complet, la version de l'application/utilitaire et une entrée reproductible. Rouvrez le dernier travail accepté ; signalez les échecs répétés au lieu de forcer l'opération.
+
+CDMW 0.12.0-alpha.8

@@ -375,6 +375,7 @@
 **`recipes.keys`**
 
 - `Choose each valid source recipe once.`
+- `Recipe {extra_name} must be a 32-bit unsigned integer.`
 
 **ソース**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
@@ -600,6 +601,12 @@
 
 **ソース**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
+**`variant.shader_controls`**
+
+- 付属の詳細に、失敗した値や依存関係が示されます。このセクションの復旧手順に従ってください。
+
+**ソース**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
 **`variant.translucency`**
 
 - 付属の詳細に、失敗した値や依存関係が示されます。このセクションの復旧手順に従ってください。
@@ -630,4 +637,4 @@
 
 **ソース**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

@@ -153,6 +153,27 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 **Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
+**`BakeError::InvalidDimensions`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `invalid bake dimensions: {width}x{height}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::InvalidMesh`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `invalid mesh geometry: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::Texel`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `texel error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
@@ -579,6 +600,90 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 **Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
 
+**`PaintError::Bake`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `bake error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidBrush`**
+
+- As configurações, o esquema do documento ou o protocolo não correspondem a esta compilação. Use versões compatíveis do aplicativo e dos auxiliares, confira a configuração indicada e reabra ou exporte no formato aceito. Preserve a configuração original antes de alterá-la.
+- `invalid brush configuration: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidLayer`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `invalid layer: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToRedo`**
+
+- A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+- `nothing to redo`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToUndo`**
+
+- A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+- `nothing to undo`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::Texel`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `texel error: {0}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PersistError::BakedCache`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `baked map cache is invalid: {0}`
+
+**Fonte**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::DamagedTile`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `kept tile {sha} is damaged: {reason}`
+
+**Fonte**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Dimensions`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+- `kept layers are {kept_w}x{kept_h}, the session is {width}x{height}`
+
+**Fonte**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Invalid`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `kept layer stack is invalid: {0}`
+
+**Fonte**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::MissingTile`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `kept tile {0} is missing`
+
+**Fonte**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Schema`**
+
+- As configurações, o esquema do documento ou o protocolo não correspondem a esta compilação. Use versões compatíveis do aplicativo e dos auxiliares, confira a configuração indicada e reabra ou exporte no formato aceito. Preserve a configuração original antes de alterá-la.
+- `unsupported kept layer stack schema {0:?}`
+
+**Fonte**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
 **`RenderError::Device`**
 
 - O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
@@ -705,6 +810,27 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 **Fonte**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+**`TexelError::BufferLengthMismatch`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `buffer length mismatch: expected {expected}, got {actual}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::InvalidDimensions`**
+
+- Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+- `invalid texel dimensions: {width}x{height}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::MissingChannel`**
+
+- Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+- `missing channel {0:?}`
+
+**Fonte**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
 **`TextureError::InvalidDimensions`**
 
 - Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
@@ -777,7 +903,7 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 - A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
 - `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(owner_families))})`
 
 **Fonte**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1040,6 +1166,12 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 **Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
+**`protected_path`**
+
+- O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+**Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
 **`shared_socket_modified`**
 
 - O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
@@ -1075,4 +1207,4 @@ Esses identificadores vêm de auxiliares nativos, tarefas de texturas e validaç
 
 **Fonte**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

@@ -148,6 +148,14 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `unavailable`
 
+[`tools/paa_motion/bvh.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/bvh.py)
+
+- `Missing MOTION section in .bvh file.`
+
+[`tools/paa_motion/retarget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/retarget.py)
+
+- `The loaded rig is not a standard humanoid Bip01 skeleton (missing {', '.join(missing[:4])}). Human motion capture only targets humanoid rigs automatically.`
+
 [`tools/placement_studio/animation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/animation.py)
 
 - `Missing source bytes for {site.game_path}`
@@ -254,6 +262,15 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `The import was cancelled`
 
+[`tools/paa_motion/mocap_cleanup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/mocap_cleanup.py)
+
+- `Cleanup cancelled.`
+
+[`tools/paa_motion/retarget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/retarget.py)
+
+- `Landmark retarget cancelled.`
+- `Mocap retarget cancelled.`
+
 [`tools/placement_studio/attachment_binding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/attachment_binding.py)
 
 - `Attachment inspection cancelled`
@@ -340,9 +357,18 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `Cannot build safely. Open Advanced to review the blocked descriptor patch.`
 - `Source/body location selected, but target prefab cannot be patched safely. Open Advanced for fallback options.`
 
+[`tools/paa_motion/bvh.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/bvh.py)
+
+- `Unsupported BVH channel {c}`
+
 [`tools/paa_motion/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/format.py)
 
 - `unsupported .paa version {version[0]}.{version[1]}{where}`
+
+[`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
+
+- `Unsupported mocap file extension: {src.suffix}`
+- `Unsupported mocap format for direct inspection: {src.suffix}`
 
 [`tools/placement_studio/attachment_binding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/attachment_binding.py)
 
@@ -430,6 +456,12 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 [`cdmw/ui/archive_browser/static_replacement_mesh_edit_stroke_history.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/static_replacement_mesh_edit_stroke_history.py)
 
 - `native mesh edit stroke payload did not include native screen update data; Python inverse transform fallback is disabled`
+
+[`tools/paa_motion/bvh.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/bvh.py)
+
+- `Expected HIERARCHY header at start of .bvh file.`
+- `Malformed CHANNELS line: {line}`
+- `Malformed OFFSET line: {line}`
 
 [`tools/paa_motion/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/format.py)
 
@@ -750,6 +782,11 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `The resident viewport rejected the placement package.`
 
+[`tools/paa_motion/bvh.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/bvh.py)
+
+- `BVH frame expected {expected_channels} channels, got {len(nums)}.`
+- `CHANNELS count mismatch on line: {line}`
+
 [`tools/paa_motion/edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/edit.py)
 
 - `A bone transform cannot be inverted`
@@ -760,7 +797,11 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`tools/paa_motion/encode.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/encode.py)
 
 - `bounds span must be {span} bytes for these flags, got {len(bounds)}`
+- `channel value at frame {frame} cannot be packed ({fmt}): {exc}`
+- `clip duration must be finite, got {clip.duration}`
+- `clip unit_scale must be finite, got {clip.unit_scale}`
 - `table filler must be {expected_filler} bytes for these flags, got {len(filler)}`
+- `{what} key at frame {frame} has non-finite value {value}`
 - `{what} key frames must ascend, got {frame} after {previous}`
 
 [`tools/paa_motion/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/format.py)
@@ -822,6 +863,11 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Installation changed while scanning clips; refresh required`
 
+[`tools/placement_studio/combat_tracks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/combat_tracks.py)
+
+- `{bar.label} cannot be moved here`
+- `{bar.label}: this {edge} cannot be moved here`
+
 [`tools/placement_studio/corpus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/corpus.py)
 
 - `Cannot extend a different baseline directory`
@@ -882,6 +928,11 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid triangle arrays`
 - `Not a complete motion space`
 - `Parameter dimensions or values are invalid`
+- `{edit.owner}.{edit.member} is not an editable motion blending value`
+- `{field.member} cannot be negative`
+- `{field.member} must be above 0`
+- `{field.member} must fit a 32-bit float`
+- `{field.member} takes a finite number`
 - `{name}: expected one value`
 - `{name}: invalid typed array length`
 - `{name}: non-finite value`
@@ -920,6 +971,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Package destination is not a folder: {root}`
 - `Package destination must stay inside the selected folder: {destination}`
 - `Package manager destinations must be unique`
+- `The package's manifest.json is not an object`
 - `Two kinds of change edit the same file, so they cannot share one mod: {detail}`
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
@@ -930,7 +982,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `The operation preparation record is invalid`
 - `The selected operations belong to different characters: {', '.join(sorted(models))}`
 - `{part} changed but is not part of the selected operation (allowed: {', '.join(sorted(allowed_parts)) or 'none'})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(owner_families))})`
 
 [`tools/placement_studio/prepared_move.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/prepared_move.py)
 
@@ -959,6 +1011,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `weights and minimums must describe the same columns`
 
+[`tools/placement_studio/window_blend.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_blend.py)
+
+- `Expected true or false for {row.member}, got {text}`
+
 [`tools/placement_studio/window_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_editing.py)
 
 - `No defined socket matches the {len(chart_socket)} characters of {chart_socket}, so the draw animation cannot be retargeted yet. A socket of exactly that length unblocks it.`
@@ -967,6 +1023,10 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Remove every change you have made here and go back to the game as it is? This cannot be undone.`
 - `Remove “{title}” from your changes? This cannot be undone.`
+
+[`tools/placement_studio/window_speed.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_speed.py)
+
+- `{clip} is not in the clip index, so it cannot be played here.`
 
 [`tools/placement_studio/window_tasks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_tasks.py)
 
@@ -1174,6 +1234,10 @@ El origen, la selección, la revisión o el resultado ya no coincide con la oper
 [`tools/placement_studio/loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/loading.py)
 
 - `Source files changed while preparing geometry; refresh and prepare again`
+
+[`tools/placement_studio/motionblending.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/motionblending.py)
+
+- `Container version {doc.version} revision {doc.revision} is not one the game ships; nothing is written`
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1637,13 +1701,23 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The item's model could not be read for the placement preview.`
 - `The placement preview could not be built: {message}`
 
+[`tools/paa_motion/bvh.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/bvh.py)
+
+- `.bvh file contains no motion frames.`
+- `.bvh hierarchy has zero animated channels.`
+- `No joints found in .bvh HIERARCHY.`
+- `replace`
+
 [`tools/paa_motion/edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/edit.py)
 
+- `Creating a blank animation needs the character's skeleton`
 - `Mirroring needs the character's skeleton`
+- `Pasting a pose needs the character's skeleton`
 - `Reach needs a hand or foot with an arm or leg above it`
 - `Reach needs the character's skeleton`
 - `The render was replaced by a newer edit`
 - `This is a distance (LOD) copy of an animation, stored in a lossy format. Edit the full animation instead; the game builds the distance copy from it.`
+- `This operation needs the character's skeleton`
 
 [`tools/paa_motion/encode.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/encode.py)
 
@@ -1678,6 +1752,15 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The file has no animation in it`
 - `The file has {len(animations)} animation(s)`
 
+[`tools/paa_motion/retarget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/retarget.py)
+
+- `Could not match any BVH joint to this character skeleton.`
+- `No animated node in the file matches a bone of this character.`
+- `No skeleton loaded to retarget onto.`
+- `No tracked pose frames to turn into an animation.`
+- `The file has no animation in it`
+- `The file has {len(animations)} animation(s)`
+
 [`tools/paa_motion/timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/timing.py)
 
 - `Unverified packed animation timing: table lead {lead.hex()}`
@@ -1691,7 +1774,6 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`tools/placement_studio/armour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/armour.py)
 
 - `Installation changed during wearable indexing`
-- `Installation changed while reading wearable index`
 - `archive read returned nothing ({message})`
 - `{piece.path}: archive read returned nothing ({message})`
 - `{piece.path}: no archive entry to read`
@@ -1733,6 +1815,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Installation changed while loading the clip index`
 - `{entry.path} has no source to read from`
 - `{entry.path}: archive read returned nothing ({message})`
+
+[`tools/placement_studio/combat_tracks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/combat_tracks.py)
+
+- `edge is begin or end`
+- `{bar.kind_name or bar.source} has no field {name}`
+- `{bar.label} is an instant event: it has no end to move`
+- `{bar.label} would begin after it ends`
+- `{bar.label} would end before it begins`
 
 [`tools/placement_studio/constraints.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/constraints.py)
 
@@ -1835,6 +1925,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Triangle example index outside array`
 - `Triangle index outside plane point map`
 - `Triangle vertices disagree with example parameters`
+- `byte {index} changed outside the edited values`
+- `the motion space changed shape after a value edit`
+- `{edit.owner} {edit.index} stores no {edit.member}[{edit.element}] in this file; adding a value is a structural edit`
+- `{field.member} takes a whole number from 0 to 65535`
+- `{field.member} takes true or false`
 
 [`tools/placement_studio/move_operation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/move_operation.py)
 
@@ -1860,8 +1955,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`tools/placement_studio/packaging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/packaging.py)
 
+- `The package has no readable manifest.json to record the chart edits in: {exc}`
 - `Unknown manager profile`
 - `Unknown manager profile: {manager}`
+- `manifest.json already has {detail}`
 - `{exc}. DMM merges a full copy of this file with other mods' copies by position, which breaks next to Character Creator, so the mod is not saved this way.`
 
 [`tools/placement_studio/preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
@@ -1899,7 +1996,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`tools/placement_studio/rig_behaviour.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/rig_behaviour.py)
 
-- `{GAME_PATH} is not in the archives`
+- `{COMMON_GAME_PATH} (or {GAME_PATH}) is not in the archives`
 
 [`tools/placement_studio/scene_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/scene_preparation.py)
 
@@ -1936,6 +2033,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Clip preparation failed: {error}`
 
+[`tools/placement_studio/window_combat.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_combat.py)
+
+- `The charts could not be read: {error}`
+- `{entry.skeleton} could not be read: {exc}`
+
 [`tools/placement_studio/window_constraints.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_constraints.py)
 
 - `Could not apply: {error}`
@@ -1949,6 +2051,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Could not apply: {error}`
 - `Could not scale: {error}`
 
+[`tools/placement_studio/window_save.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_save.py)
+
+- `Animation speed and combat changes need CDMW's game archives to be saved.`
+
+[`tools/placement_studio/window_speed.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_speed.py)
+
+- `Animation speed and combat changes need CDMW's game archives to be saved.`
+
 [`tools/placement_studio/window_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/window_timing.py)
 
 - `{part_name} has no descriptor row on this character`
@@ -1960,4 +2070,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

@@ -153,6 +153,27 @@
 
 **來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
+**`BakeError::InvalidDimensions`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `invalid bake dimensions: {width}x{height}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::InvalidMesh`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `invalid mesh geometry: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+**`BakeError::Texel`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `texel error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
 **`CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`**
 
 - 輸入超出大小、數量、索引或資源限制。請縮小相關選取範圍，或依支援的部分分批匯出。格式限制可能需要改用其他流程；不要移除保護檢查或強行產生截斷的結果。
@@ -579,6 +600,90 @@
 
 **來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
 
+**`PaintError::Bake`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `bake error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidBrush`**
+
+- 設定、文件結構描述或通訊協定與此建置的需求不符。請使用相符的應用程式和輔助程式版本，檢查指出的設定，並以支援的格式重新開啟或匯出。修改前先保留原始設定。
+- `invalid brush configuration: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::InvalidLayer`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `invalid layer: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToRedo`**
+
+- 作業沒有可用的輸入、選取項目、相符結果或待處理變更。請檢查篩選條件與路徑，載入所需資料並選取目標內容。輸出為空並不能證明匯出或安裝成功。
+- `nothing to redo`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::NothingToUndo`**
+
+- 作業沒有可用的輸入、選取項目、相符結果或待處理變更。請檢查篩選條件與路徑，載入所需資料並選取目標內容。輸出為空並不能證明匯出或安裝成功。
+- `nothing to undo`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PaintError::Texel`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `texel error: {0}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+**`PersistError::BakedCache`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `baked map cache is invalid: {0}`
+
+**來源**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::DamagedTile`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `kept tile {sha} is damaged: {reason}`
+
+**來源**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Dimensions`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+- `kept layers are {kept_w}x{kept_h}, the session is {width}x{height}`
+
+**來源**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Invalid`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `kept layer stack is invalid: {0}`
+
+**來源**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::MissingTile`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `kept tile {0} is missing`
+
+**來源**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+**`PersistError::Schema`**
+
+- 設定、文件結構描述或通訊協定與此建置的需求不符。請使用相符的應用程式和輔助程式版本，檢查指出的設定，並以支援的格式重新開啟或匯出。修改前先保留原始設定。
+- `unsupported kept layer stack schema {0:?}`
+
+**來源**: [`persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
 **`RenderError::Device`**
 
 - 算繪器無法建立或使用裝置、表面、著色器或紋理資源。請保留已接受的工作，檢查回報的圖形後端和支援的驅動程式，再重新開啟預覽。若裝置遺失或當機反覆發生，請附上原生記錄回報；空白預覽不代表資源為空。
@@ -705,6 +810,27 @@
 
 **來源**: [`cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+**`TexelError::BufferLengthMismatch`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `buffer length mismatch: expected {expected}, got {actual}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::InvalidDimensions`**
+
+- 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
+- `invalid texel dimensions: {width}x{height}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+**`TexelError::MissingChannel`**
+
+- 來源檔案或目錄已不存在。請檢查設定的路徑並重新掃描。
+- `missing channel {0:?}`
+
+**來源**: [`lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
 **`TextureError::InvalidDimensions`**
 
 - 必要的值、選取項目或關係不符合工具規則。請修正指出的欄位、範圍、物品或相依項目，再重新產生計畫或驗證報告。使用對應來源資料中的識別碼，不要猜測替代值。
@@ -777,7 +903,7 @@
 
 - 寫入、驗證或發佈輸出失敗。請檢查目標、可用空間、權限及完整報告。暫存檔案不一定是已完成的輸出；重試、取代或安裝前請核實最終路徑。
 - `{operation.operation_id} would write {command.game_path}, which is in the {family} family — not one of this equipment unit's target families ({', '.join(scope.allowed_animation_families)})`
-- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(allowed_families))})`
+- `{path} belongs to the {family} family, which is not one of the selected equipment unit's target families ({', '.join(sorted(owner_families))})`
 
 **來源**: [`preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/preflight.py)
 
@@ -1040,6 +1166,12 @@
 
 **來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
+**`protected_path`**
+
+- 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+**來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
+
 **`shared_socket_modified`**
 
 - 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
@@ -1075,4 +1207,4 @@
 
 **來源**: [`texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

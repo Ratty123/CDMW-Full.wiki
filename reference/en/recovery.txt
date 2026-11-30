@@ -1,0 +1,95 @@
+Message recovery guidance
+
+### Raw-byte preview fallback
+
+Open Details and copy the complete Decoded preview failed line, selected archive path and package. Include the CDMW version and action in your report. Stored-byte strings do not identify the cause or prove file corruption. The 128 KB limit applies to the text scan, not the file. Follow the underlying error before choosing a fix.
+
+### Missing files or resources
+
+A source file or directory no longer exists. Check the configured path and rescan.
+
+### Missing or incompatible helpers
+
+A helper, library or required runtime is missing, blocked or from a different build. Use a complete matching CDMW distribution and check the reported executable path. Keep the helper's error output; do not download individual DLLs from unrelated sites.
+
+### Access denied
+
+The operating system denied file access. Check folder permissions and file protection.
+
+### Files in use
+
+Another process holds a conflicting file lock. Close the competing operation and retry.
+
+### Disk space and memory
+
+The operation could not obtain enough disk space or memory. Check the output and temporary drives, close unnecessary workloads and reduce the input size. Preserve recovery files; increasing a safety limit is not a fix.
+
+### Timeouts
+
+The backend operation exceeded its time limit. Inspect the last stage and retry once the cause is addressed.
+
+### Cancelled operations
+
+The operation was cancelled or its owner closed. A cancellation is not proof of corrupt input. Keep the last accepted work and inspect any output or recovery report before starting a new attempt.
+
+### Unsupported operations
+
+The backend does not support the requested operation or input. Use a supported route.
+
+### Invalid or incomplete file data
+
+The reader found an unexpected header, encoding, layout or incomplete payload. Confirm the file type and matching companion files, then retry an unchanged original or re-export with supported settings. A parse error alone does not prove the game installation is corrupt.
+
+### Invalid values or selections
+
+A required value, selection or relationship does not satisfy the tool's rules. Correct the named field, range, item or dependency and rebuild the plan or validation report. Keep identifiers from the matching source data instead of guessing replacements.
+
+### Resource and format limits
+
+The input exceeds a size, count, index or resource limit. Reduce the affected selection or export in supported parts. A format limit may require a different workflow; do not remove the guard or force a truncated result.
+
+### Nothing available to process
+
+The operation has no usable input, selection, matching result or pending change. Check filters and paths, load the required data and select the intended content. Empty output is not evidence that an export or installation succeeded.
+
+### Existing or conflicting output
+
+The destination already exists or conflicts with another package or operation. Inspect it and choose a separate output name or use the tool's explicit replacement flow. Do not delete unknown files or combine overlapping mods to suppress the warning.
+
+### Changed or stale state
+
+The source, selection, revision or result no longer matches the active operation. Refresh from the current source and repeat the selection or validation. Preserve accepted work; an old response may be deliberately ignored rather than applied to newer edits.
+
+### Integrity and identity checks
+
+The bytes, hash, signature or source identity do not match the expected input or output. Keep the originals and failed report, restore matching companions and stop repeated writes. Do not edit a manifest or receipt to hide the mismatch.
+
+### Safety and recovery refusals
+
+The operation cannot prove that a write, rollback or restore is safe. Keep backups and receipts, inspect the recovery report and follow the documented restore flow for that exact target. Do not bypass confirmation or remove recovery material.
+
+### Graphics and rendering failures
+
+The renderer could not create or use a device, surface, shader or texture resource. Preserve accepted work, check the reported graphics backend and supported driver, and reopen the preview. Report repeated device loss or crashes with the native log; a blank preview does not prove the asset is empty.
+
+### Network and provider failures
+
+A remote service could not be reached or returned an unsuccessful response. Check connectivity, the configured service and its status, then retry after any stated delay. Keep the HTTP status and response detail, but remove credentials before sharing a report.
+
+### Credentials, permissions and quotas
+
+The external service rejected credentials, access or usage limits. Check the selected provider, account permission and available quota. Never include API keys, authorization headers or private tokens in a report.
+
+### Settings, schemas and versions
+
+The settings, document schema or protocol does not match what this build expects. Use matching application and helper versions, check the named setting and reopen or re-export with the supported format. Preserve the original configuration before changing it.
+
+### Output and publication failures
+
+Writing, validating or publishing the output failed. Inspect the destination, free space, permissions and complete report. A staged file is not necessarily a completed output; verify the final path before retrying, replacing or installing anything.
+
+### Unexpected or forwarded failures
+
+The component stopped or forwarded an error whose exact cause is in the accompanying detail. Record the action, full message, application/helper version and reproducible input. Reopen the last accepted work; report repeated failures instead of forcing the operation.
+
+CDMW 0.12.0-alpha.8

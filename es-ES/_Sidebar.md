@@ -22,13 +22,17 @@
 **Creación**
 
 - [Editor de mallas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mesh-editor)
-- [Colocación y animaciones](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-placement-and-animations)
-- [Velocidad y prefabs](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-speed-and-prefabs)
+- [Movimiento y combate](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-placement-and-animations)
+- [Velocidad y prefabs (trasladado)](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-speed-and-prefabs)
+- [Audio & Locución](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-audio-and-voiceover)
+- [Deformación y ajuste](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-morph-and-refit)
+- [Blender Bridge](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-blender-bridge)
 - [Texturas](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-textures)
 
 **Utilidades**
 
 - [Gestión de mods](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-mod-management)
+- [Proyectos y conflictos](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-projects-and-conflicts)
 - [Objetos independientes](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-independent-item-packages)
 - [Traducciones / Búsqueda de texto](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-translations-and-text-search)
 - [Explorador de formatos / Investigación](https://github.com/Ratty123/CDMW-Full/wiki/Espa%C3%B1ol-%28Espa%C3%B1a%29#guide-formats-and-research)

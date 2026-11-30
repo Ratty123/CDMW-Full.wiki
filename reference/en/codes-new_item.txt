@@ -375,6 +375,7 @@ These codes come from the item specification and authoring rules. The named fiel
 **`recipes.keys`**
 
 - `Choose each valid source recipe once.`
+- `Recipe {extra_name} must be a 32-bit unsigned integer.`
 
 **Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
@@ -600,6 +601,12 @@ These codes come from the item specification and authoring rules. The named fiel
 
 **Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
+**`variant.shader_controls`**
+
+- The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
+
+**Source**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
 **`variant.translucency`**
 
 - The accompanying detail identifies the failing value or dependency. Follow the recovery guidance for this section.
@@ -630,4 +637,4 @@ These codes come from the item specification and authoring rules. The named fiel
 
 **Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

@@ -375,6 +375,7 @@ Diese Codes stammen aus der Gegenstandsspezifikation und den Bearbeitungsregeln.
 **`recipes.keys`**
 
 - `Choose each valid source recipe once.`
+- `Recipe {extra_name} must be a 32-bit unsigned integer.`
 
 **Quelle**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
@@ -600,6 +601,12 @@ Diese Codes stammen aus der Gegenstandsspezifikation und den Bearbeitungsregeln.
 
 **Quelle**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
 
+**`variant.shader_controls`**
+
+- Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
+
+**Quelle**: [`authoring_rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/authoring_rules.py)
+
 **`variant.translucency`**
 
 - Die begleitenden Details nennen den fehlerhaften Wert oder die Abhängigkeit. Befolgen Sie die Wiederherstellungshinweise dieses Abschnitts.
@@ -630,4 +637,4 @@ Diese Codes stammen aus der Gegenstandsspezifikation und den Bearbeitungsregeln.
 
 **Quelle**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

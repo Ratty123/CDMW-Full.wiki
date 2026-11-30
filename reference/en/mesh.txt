@@ -239,6 +239,12 @@ A source file or directory no longer exists. Check the configured path and resca
 - `Native Preview Core: unavailable; Rust Preview package preparation is disabled for this entry.`
 - `native preview-core service stdin is unavailable`
 
+[`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
+
+- `Missing asset path for preview.`
+- `{norm} was not found in the loaded archives.`
+- `{path} was not found in the loaded archives.`
+
 [`cdmw/services/dmm_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_models.py)
 
 - `Missing required texture: {texture}`
@@ -250,6 +256,14 @@ A source file or directory no longer exists. Check the configured path and resca
 [`cdmw/services/effect_preview_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_model.py)
 
 - `{name}: simulation preset {simulation_name} is missing`
+
+[`cdmw/services/local_mesh_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/local_mesh_source.py)
+
+- `Mesh file not found: {raw_path}`
+
+[`cdmw/services/mesh_body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_body_hiding.py)
+
+- `No prefab binds {', '.join((PurePosixPath(p).name for p in missing))}; its body hiding is unchanged.`
 
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
@@ -298,9 +312,17 @@ A source file or directory no longer exists. Check the configured path and resca
 - `preset references a missing procedural definition`
 - `procedural morph definition is missing its rule`
 
+[`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
+
+- `Tile {name[:12]}... of the kept layers is missing.`
+
 [`cdmw/services/mesh_physics_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profiles.py)
 
 - `Exact physics source path is unavailable.`
+
+[`cdmw/services/mesh_refit_body_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_body_sources.py)
+
+- `DMM was not found. Choose the folder containing DMM.exe.`
 
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
@@ -343,6 +365,10 @@ A source file or directory no longer exists. Check the configured path and resca
 - `Preview Core material DDS is missing.`
 - `Preview Core material graph DDS is missing: {archive_path or source_text}`
 
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `Part {part_index} does not exist.`
+
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
 
 - `A saved source file of this draft is missing.`
@@ -380,6 +406,8 @@ A source file or directory no longer exists. Check the configured path and resca
 
 [`cdmw/services/mesh_service_rigging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_rigging.py)
 
+- `Skin rows name a missing part: {submesh_index}`
+- `Skin rows name a missing vertex: part {submesh_index}, vertex {vertex_index}`
 - `native mesh editor skin weight edit unavailable; Python skin weight fallback is disabled`
 
 [`cdmw/services/mesh_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls.py)
@@ -405,6 +433,10 @@ A source file or directory no longer exists. Check the configured path and resca
 
 - `{channel} is missing or invalid in part {part_index}, vertex {vertex}.`
 
+[`cdmw/services/mocap_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_models.py)
+
+- `Selected model file does not exist: {src}`
+
 [`cdmw/services/shader_controls_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/shader_controls_preview.py)
 
 - `Vertex R/G masks are unavailable; this preview leaves the vertices unchanged.`
@@ -415,6 +447,10 @@ A source file or directory no longer exists. Check the configured path and resca
 
 - `Mesh Editor actions missing icon metadata: {missing_icons}`
 - `Mesh Editor actions missing tooltip metadata: {missing_tooltips}`
+
+[`cdmw/ui/mesh_editor/blender_bridge_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/blender_bridge_flow.py)
+
+- `Motion & Combat is unavailable in this window.`
 
 [`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
 
@@ -763,6 +799,14 @@ A source file or directory no longer exists. Check the configured path and resca
 - `Missing or incomplete cloth vertex bytes.`
 - `Missing or incomplete jiggle vertex bytes.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs)
+
+- `Missing or unreadable texture for {} on {part_label}.`
+- `missing CDMW bridge`
+- `missing baked albedo map`
+- `missing baked material map`
+- `missing painted composite`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
 - `Preview renderer is unavailable`
@@ -775,6 +819,7 @@ A source file or directory no longer exists. Check the configured path and resca
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
 
+- `Pose preview is unavailable.`
 - `Weight display is unavailable for this mesh.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
@@ -785,6 +830,7 @@ A source file or directory no longer exists. Check the configured path and resca
 - `host event is missing`
 - `missing hair LOD`
 - `missing previous hair LOD`
+- `pose preview file is unavailable`
 - `surface-profile evidence is missing or invalid`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_shader_controls.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_shader_controls.rs)
@@ -872,9 +918,16 @@ A source file or directory no longer exists. Check the configured path and resca
 - `face {:?} references a missing vertex`
 - `subdivided child edge is missing`
 
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `HDRI header is missing FORMAT=32-bit_rle_rgbe.`
+- `HDRI header is missing the terminating blank line.`
+
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
 - `effect billboard instance is non-finite or names an unavailable texture`
+- `effect texture set names an unavailable companion`
+- `effect texture set names an unavailable sprite`
 - `headless cloth proof is missing`
 - `headless glass proof is missing`
 - `headless layer-mask blue-channel probe is missing`
@@ -889,11 +942,23 @@ A source file or directory no longer exists. Check the configured path and resca
 
 - `replay references an element ordinal that does not exist`
 
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+- `missing channel {0:?}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `kept tile {0} is missing`
+
 <a id="errors-mesh-helper"></a>
 
 ### Missing or incompatible helpers
 
 A helper, library or required runtime is missing, blocked or from a different build. Use a complete matching CDMW distribution and check the reported executable path. Keep the helper's error output; do not download individual DLLs from unrelated sites.
+
+[`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
+
+- `Rust preview helper unavailable: {problem}.`
 
 [`native/cdmw_mesh_core/src/owners/session_morph_snapshot_codec.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/session_morph_snapshot_codec.cpp)
 
@@ -923,9 +988,17 @@ Another process holds a conflicting file lock. Close the competing operation and
 
 - `PAMLOD {filename or '(unnamed)'}: the part descriptors do not account for the stated level blocks with {PAMLOD_VERTEX_STRIDE}-byte vertices.`
 
+[`cdmw/ui/mesh_editor/refit_extensions_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_extensions_flow.py)
+
+- `A batch is already running; cancel it or wait for it to finish.`
+
 [`cdmw/ui/mesh_editor/startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/startup_smoke.py)
 
 - `Mesh Editor startup smoke failed: loaded file validation blocked rebuild.`
+
+[`cdmw/workers/mesh_refit_batch_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_refit_batch_worker.py)
+
+- `A batch is already running; cancel it or wait for it to finish.`
 
 [`native/cdmw_mesh_core/src/mesh_interaction_abi.h`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/mesh_interaction_abi.h)
 
@@ -976,6 +1049,10 @@ The operation was cancelled or its owner closed. A cancellation is not proof of 
 
 - `Model preview preparation cancelled.`
 
+[`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
+
+- `Blender Bridge preview cancelled.`
+
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
 - `Preview-core package decode cancelled.`
@@ -987,6 +1064,12 @@ The operation was cancelled or its owner closed. A cancellation is not proof of 
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
 
 - `Mesh export cancelled.`
+
+[`cdmw/services/mesh_refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_batch.py)
+
+- `Batch cancelled.`
+- `The queue was cancelled first.`
+- `cancelled`
 
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
@@ -1023,6 +1106,10 @@ The operation was cancelled or its owner closed. A cancellation is not proof of 
 
 - `Mesh export cancelled.`
 
+[`cdmw/services/mocap_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_models.py)
+
+- `Model download cancelled.`
+
 [`cdmw/ui/ai_connections/activity_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/ai_connections/activity_model.py)
 
 - `{job}: cancelled after {seconds}`
@@ -1043,6 +1130,14 @@ The operation was cancelled or its owner closed. A cancellation is not proof of 
 
 - `Hair setup cancelled. The current scene is unchanged.`
 - `Reference selection cancelled; the current hairstyle is unchanged.`
+
+[`cdmw/ui/mesh_editor/port_outfit_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/port_outfit_dialog.py)
+
+- `Body selection cancelled; loaded meshes are unchanged`
+
+[`cdmw/ui/mesh_editor/refit_body_source_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_body_source_dialog.py)
+
+- `Body selection cancelled; loaded meshes are unchanged`
 
 [`cdmw/ui/mesh_editor/refit_reference_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_reference_preparation.py)
 
@@ -1102,6 +1197,14 @@ The operation was cancelled or its owner closed. A cancellation is not proof of 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_geometry.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_geometry.rs)
 
 - `Hair preparation cancelled`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs)
+
+- `save cancelled`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `save cancelled`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
@@ -1200,6 +1303,10 @@ The backend does not support the requested operation or input. Use a supported r
 
 - `Edit operation is not supported for safe rebuild: {name}.`
 
+[`cdmw/domain/mesh/refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/refit_batch.py)
+
+- `Unsupported batch recipe format.`
+
 [`cdmw/domain/mesh/shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/shader_controls.py)
 
 - `Unsupported experimental shader family.`
@@ -1295,6 +1402,14 @@ The backend does not support the requested operation or input. Use a supported r
 
 - `{name}: this lightning material variant has unsupported deformation inputs; it is shown as a static mesh. Shader masks and emissive response remain approximate.`
 
+[`cdmw/services/local_mesh_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/local_mesh_source.py)
+
+- `Unsupported local mesh format '{suffix or '(none)'}'. Expected .pac, .pam, or .pamlod.`
+
+[`cdmw/services/mesh_body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_body_hiding.py)
+
+- `{prefab_path}: component {obj.name} has {'no' if not tags else 'several'} _shrinkTag field(s); adding or merging a field is not supported.`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Unsupported Mesh Editor layer project descriptor`
@@ -1311,6 +1426,10 @@ The backend does not support the requested operation or input. Use a supported r
 [`cdmw/services/mesh_physics_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profiles.py)
 
 - `Physics source contains an unsupported XML declaration.`
+
+[`cdmw/services/mesh_refit_body_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_body_sources.py)
+
+- `Linked files are not supported: {path.name}`
 
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
@@ -1346,6 +1465,11 @@ The backend does not support the requested operation or input. Use a supported r
 - `Unsupported preview interaction mode: {mode}`
 - `Unsupported preview interaction profile: {profile}`
 - `Unsupported preview material quality: {quality}`
+
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `Unsupported Rig command: {command}`
+- `Unsupported pose command: {command}`
 
 [`cdmw/services/mesh_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service.py)
 
@@ -1396,6 +1520,10 @@ The backend does not support the requested operation or input. Use a supported r
 
 - `Unsupported Mesh Editor action commands: {invalid_commands}`
 - `Unsupported Mesh Editor action modes: {invalid_modes}`
+
+[`cdmw/ui/mesh_editor/local_mesh_drop.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/local_mesh_drop.py)
+
+- `Unsupported dropped file '{first.name}'. Drop .pac, .pam, .pamlod, .glb, .gltf, .fbx, .obj, .dae, .paa, textures, or a mod folder.`
 
 [`cdmw/ui/mesh_editor/tab_rust_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_process.py)
 
@@ -1503,6 +1631,7 @@ The backend does not support the requested operation or input. Use a supported r
 
 - `Preview Core geometry format is unsupported`
 - `Preview Core geometry is allowed only in read-only preview packages`
+- `effects overlay file is allowed only in read-only preview packages`
 - `host sent unsupported event {event}`
 - `unsupported hair rest-state version`
 
@@ -1523,6 +1652,13 @@ The backend does not support the requested operation or input. Use a supported r
 - `reference triangle count is unsupported`
 - `reference vertex count is unsupported`
 - `unsupported hair state version`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `Unsupported HDRI X orientation '{x_axis}'.`
+- `Unsupported HDRI Y orientation '{y_axis}'.`
+- `Unsupported HDRI format '{fmt}'. Expected 32-bit_rle_rgbe.`
+- `Unsupported HDRI resolution string '{line}'.`
 
 <a id="errors-mesh-format"></a>
 
@@ -1674,9 +1810,18 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 
 - `Static replacement currently supports one selected PAC/PAM mesh payload, not PAMLOD.`
 
+[`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
+
+- `Could not decode preview geometry for {first_path}.`
+
 [`cdmw/services/effect_preview_geometry.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_geometry.py)
 
 - `truncated EffectVertex`
+
+[`cdmw/services/mesh_body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_body_hiding.py)
+
+- `{prefab_path}: the prefab does not decode completely ({doc.walk_note or 'unknown'}).`
+- `{prefab_path}: the retagged prefab did not decode identically.`
 
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
@@ -1698,6 +1843,10 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 - `Exported FBX has an invalid binary header.`
 - `resident texture snapshot is incomplete: {resource.resource_id}`
 
+[`cdmw/services/mesh_item_set_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_editing.py)
+
+- `Archive Refit needs a parsed game asset with original source bytes`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Native Mesh Editor returned malformed snapshot metadata`
@@ -1708,6 +1857,10 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 [`cdmw/services/mesh_morph_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_profiles.py)
 
 - `Sparse field indices and deltas must be arrays`
+
+[`cdmw/services/mesh_pbr_paint_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_output.py)
+
+- `Failed encoding baked PBR DDS map {dds_path.name} ({dds_format}).`
 
 [`cdmw/services/mesh_physics_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profiles.py)
 
@@ -1815,6 +1968,10 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 - `Resident interaction transaction length does not match its header.`
 - `Resident interaction transaction magic is invalid.`
 - `Resident interaction transaction tool does not match its payload kind.`
+
+[`cdmw/services/mesh_shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_shader_controls.py)
+
+- `The chosen texture is not a valid DDS: {info.reason or 'corrupt header'}`
 
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
@@ -1968,6 +2125,11 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 
 - `Decoded bone motion needs a matching fixed-layout PAB skeleton.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `could not read the kept layers: {err}`
+- `could not read {}: {err}`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
 - `binary numeric payload contains a non-finite value`
@@ -2022,9 +2184,20 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 - `OBJ face is malformed`
 - `reparsed OBJ does not match the edited working mesh`
 
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `HDRI header is not valid UTF-8.`
+- `HDRI resolution line is not valid UTF-8.`
+- `HDRI scanline data is truncated.`
+
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
+- `compressed DDS dimensions {}x{} are not aligned to {}x{} blocks`
 - `failed to write headless capture PNG header {}: {error}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `short header`
 
 <a id="errors-mesh-input"></a>
 
@@ -2058,6 +2231,18 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `A derived topology vertex must report no original record offset.`
 - `Each edited index must map back to an original source index.`
 - `Each edited vertex must map back to an original source vertex.`
+
+[`cdmw/domain/mesh/blender_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/blender_bridge.py)
+
+- `A bridge link in {status.state} cannot take {event}.`
+
+[`cdmw/domain/mesh/body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/body_hiding.py)
+
+- `A custom rule must add or remove at least one receiver.`
+- `A custom shrink rule ships the game's shared partshrinkdesc.xml. Any other mod that ships that file replaces this rule, or loses its own; DMM cannot merge them. Prefer a shipped tag.`
+- `A receiver cannot be both added and removed.`
+- `Invalid custom shrink rule switch.`
+- `Shrink receivers must be layer names.`
 
 [`cdmw/domain/mesh/body_region_sliders.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/body_region_sliders.py)
 
@@ -2096,6 +2281,14 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Invalid collision volume edit.`
 - `Invalid collision volume edits.`
 - `Invalid collision volume values.`
+
+[`cdmw/domain/mesh/cross_body.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cross_body.py)
+
+- `Cross-body rigs must be character model folders.`
+- `Invalid cross-body source body.`
+- `Invalid cross-body switches.`
+- `The target-body weight blend must be between 0% and 100%.`
+- `Weight retargeting must be hybrid or full.`
 
 [`cdmw/domain/mesh/editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/editing.py)
 
@@ -2162,6 +2355,16 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Regional jiggle requires a positive skin-weight sum.`
 - `Regional jiggle requires complete valid skin weights.`
 - `Retained jiggle must be between zero and one.`
+
+[`cdmw/domain/mesh/jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/jiggle_transfer.py)
+
+- `A skin record must hold at least one influence.`
+- `Choose at least one Part for a Selected parts jiggle transfer.`
+- `Invalid jiggle transfer Part selection.`
+- `Invalid jiggle transfer switches.`
+- `Jiggle transfer distance must be above 0 and at most 0.5 m.`
+- `Jiggle transfer region must be one of {', '.join(REGIONS)}.`
+- `Jiggle transfer strength must be between 0% and 100%.`
 
 [`cdmw/domain/mesh/morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/morph.py)
 
@@ -2259,6 +2462,11 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 - `Invalid physics profile source identity.`
 
+[`cdmw/domain/mesh/refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/refit_batch.py)
+
+- `Invalid batch fit switches.`
+- `Invalid batch recipe part.`
+
 [`cdmw/domain/mesh/resident_mutation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/resident_mutation.py)
 
 - `Invalid resident interaction transaction descriptor.`
@@ -2267,6 +2475,15 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `resident mutation batch requires an action identity`
 - `resident mutation batch requires positive request_id`
 - `resident mutation batch requires session_id`
+
+[`cdmw/domain/mesh/rig_weight_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/rig_weight_ops.py)
+
+- `A bone weight must be from 0 to 1.`
+- `A vertex record must hold at least one influence.`
+- `A vertex without any bones cannot be pruned.`
+- `Mirror tolerance must be positive.`
+- `Smoothing strength must be above 0 and at most 1.`
+- `The prune threshold must be at least 0 and below 1.`
 
 [`cdmw/domain/mesh/shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/shader_controls.py)
 
@@ -2279,6 +2496,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Shader controls must name unique material parts.`
 - `Surface response painting requires Transparent surface blending.`
 - `World-object shaders require a static object in Mesh Editor; they cannot be applied to New Item equipment.`
+- `non-finite integer token`
 - `{field.label} requires whole numbers.`
 
 [`cdmw/domain/mesh/skeleton.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/skeleton.py)
@@ -2354,12 +2572,17 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/mcp/mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py)
 
 - `That is too much for one Mesh Editor command ({size // 1024} KiB; at most {MAX_COMMAND_BYTES // 1024} KiB, about 30,000 vertex numbers). Select whole parts, a smaller region, or in several steps with operation 'add'.`
+- `This Mesh Editor helper is older than this app's Rig tools (host_rig_tools_v1): it takes only select_bone, adjust_weight, normalize_weights and transfer_weights. Rebuild or update the app.`
 - `colours.{name} must be #RRGGBB.`
 - `{what}: '{key}' is not a part number.`
 
 [`cdmw/mcp/mesh_hair_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_hair_tools.py)
 
 - `dds_path must be the full path of an existing .dds, .png, .jpg, .jpeg, .webp or .bmp file; an image is re-encoded to the template's DDS layout.`
+
+[`cdmw/mcp/mesh_refit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_refit_tools.py)
+
+- `{tag} is not a shipped shrink tag; mesh_refit_shrink_tags lists them.`
 
 [`cdmw/mcp/mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py)
 
@@ -2689,9 +2912,21 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `particle mesh has invalid coordinates`
 - `particle mesh has invalid triangle indices`
 
+[`cdmw/services/local_mesh_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/local_mesh_source.py)
+
+- `Refusing symlinked mesh file: {raw_path.name}`
+
 [`cdmw/services/mesh_asset_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_asset_context.py)
 
 - `Cannot delete every part of a source file: {asset.entry.basename}`
+
+[`cdmw/services/mesh_body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_body_hiding.py)
+
+- `A custom shrink rule ships the game's shared partshrinkdesc.xml. Any other mod that ships that file replaces this rule, or loses its own; DMM cannot merge them. Prefer a shipped tag.`
+- `A prefab mentions this mesh but cannot be read: {exc}`
+- `{choice.tag} is not a shipped shrink tag.`
+- `{prefab_path}: the prefab's walk is not determined, so its pointers cannot be moved.`
+- `{prefab_path}: the shrink tag string is shared with another field; refusing.`
 
 [`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
 
@@ -2736,6 +2971,8 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Hair output must be a new folder outside the installed game.`
 - `Hair requires the template's DDS texture bindings.`
 - `Invalid DDS file: {src_info.reason or source.name}`
+- `Invalid custom barber icon DDS.`
+- `Invalid hair DDS texture: {path}`
 - `The donor must be a current barber choice for this character.`
 - `The required hair material was not captured; reopen with its archive dependencies.`
 
@@ -2747,6 +2984,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
 
 - `Mesh export requires a filename without directory components.`
+- `Select at least one mesh part to export.`
 - `resident texture DDS readback failed for {resource.resource_id}: {info.reason or 'invalid dimensions or mip count'}`
 - `resident texture snapshot has an invalid BGRA8 layout: {resource.resource_id}`
 
@@ -2762,6 +3000,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 [`cdmw/services/mesh_item_set_editing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_editing.py)
 
+- `Archive Refit assets must belong to the same loaded game archive root`
 - `Cannot delete every part of a source file: {asset.entry.basename}`
 - `Cannot finish sculpted normals for source file: {asset.entry.basename}`
 - `Cannot paste geometry between source files; select its original file`
@@ -2775,6 +3014,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 [`cdmw/services/mesh_item_set_weights.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_weights.py)
 
+- `Part {index} is not a piece of this set.`
 - `Select one or more vertices or whole parts before editing skin weights.`
 - `Selected bone does not belong to this source rig: {asset.entry.basename}`
 
@@ -2814,6 +3054,16 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `{label} must be an array of objects`
 - `{label} must be finite`
 
+[`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
+
+- `A kept layer is not an object.`
+- `Not a kept 3D PBR Paint part: {path.name}`
+- `Not a portable component path: {item}`
+- `Unexpected 3D PBR Paint layers entry: {item.name}`
+- `Unexpected {what} entry: {item.name}`
+- `{path.name} is not a kept 3D PBR Paint part this CDMW reads.`
+- `{what} must be a plain folder`
+
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
 - `Physics profiles require their source sidecar and catalogue.`
@@ -2822,6 +3072,17 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/services/mesh_physics_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profiles.py)
 
 - `Physics profile declares an invalid archive path.`
+
+[`cdmw/services/mesh_refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_batch.py)
+
+- `The outfit cannot be written back exactly (not an exact game asset).`
+- `The target body cannot also be an outfit.`
+
+[`cdmw/services/mesh_refit_body_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_body_sources.py)
+
+- `The body's game path must be a character model PAC.`
+- `The chosen PAC has no skin weights, so it cannot drive a fit.`
+- `The chosen file is not a PAC mesh.`
 
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
@@ -2975,6 +3236,8 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/services/mesh_rust_preview_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_files.py)
 
 - `preview JSON resource is not an object`
+- `preview effects_overlay_file reference is invalid`
+- `preview effects_overlay_file requires preview_scene state`
 - `preview resource count is invalid`
 
 [`cdmw/services/mesh_rust_preview_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_package.py)
@@ -2991,6 +3254,38 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Preview Core package contains an invalid batch.`
 - `Preview refused: LOD {lod['level']} part '{part['name']}' has a vertex {channel[:-1]} that is not a finite number, so its geometry was not read correctly.`
 - `preview manifest is not an object`
+
+[`cdmw/services/mesh_rust_refit_extensions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_refit_extensions.py)
+
+- `The Fit body cannot also be a batch outfit.`
+- `{choice.tag} is not a shipped shrink tag.`
+
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `A pose rotation must be within -360 and 360 degrees.`
+- `Edit a vertex that is in the explicit selection.`
+- `Select one or more vertices or whole parts before editing skin weights.`
+- `Select vertices on the {side} side: they receive the mirrored weights.`
+- `The bones of {label} do not match this mesh's rig, so its weights cannot be named. Choose a donor made for the same skeleton.`
+- `This bone is not in the PAC's bone palette, so the PAC cannot store a weight for it.`
+- `This mesh's Parts cannot be matched to the game's coordinates for an outside donor. Transfer from an open Part instead.`
+- `This rig's left and right bones cannot be told apart, so weights cannot be mirrored.`
+- `rig_clip_playback playing must be true or false.`
+- `rig_clip_scrub fraction must be from 0 to 1.`
+- `rig_clip_step seconds must be above 0 and at most 2.`
+- `rig_mirror_weights direction must be l_to_r or r_to_l.`
+- `rig_paint_stroke mode must be one of {', '.join(PAINT_MODES)}.`
+- `rig_pose_preview enabled must be true or false.`
+- `rig_pose_reset scope must be bone or all.`
+- `rig_prune_weights threshold must be from 0 to 0.5.`
+- `rig_set_weight weight must be from 0 to 1.`
+- `rig_transfer_reference_weights received an invalid reference.`
+- `rig_transfer_reference_weights received invalid target positions.`
+- `source must be archive, or name the {what} with {path_key}.`
+- `vertex must be [part, vertex].`
+- `{command} {name} must be true or false.`
+- `{command} {name} must be {'above' if low_open else 'at least'} 0 and at most 1.`
+- `{label} is not a PAC CDMW can read: {exc}`
 
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
 
@@ -3127,6 +3422,8 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 - `Cloth paint must be a number between 0 and 1.`
 - `Cloth pins must be set to true or false.`
+- `Invalid skin row for part {submesh_index}, vertex {vertex_index}`
+- `Invalid skin weight for part {submesh_index}, vertex {vertex_index}`
 - `Target skin-weight vertex {vertex_index} is not finite.`
 - `animation clip must be a MeshAnimationClip`
 
@@ -3174,6 +3471,10 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Vertex edits require the inspected token and channel edits.`
 - `Vertex selection or mesh changed. Inspect the current selection again.`
 
+[`cdmw/services/mocap_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_models.py)
+
+- `Select a valid .onnx pose model file.`
+
 [`cdmw/services/model_library_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/model_library_preview.py)
 
 - `Model preview worker request must be a JSON object.`
@@ -3192,6 +3493,10 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/ui/mesh_editor/actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/actions.py)
 
 - `Mesh Editor action keys must be unique.`
+
+[`cdmw/ui/mesh_editor/body_hiding_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/body_hiding_panel.py)
+
+- `{tag} is not a shipped shrink tag.`
 
 [`cdmw/ui/mesh_editor/cloth_collision_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/cloth_collision_flow.py)
 
@@ -3232,6 +3537,10 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 - `Python preview fallback blocked while native mesh core is available`
 
+[`cdmw/ui/mesh_editor/refit_extensions_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_extensions_flow.py)
+
+- `Refit bundle folder name must stay directly inside the chosen folder.`
+
 [`cdmw/ui/mesh_editor/saved_work_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/saved_work_bridge.py)
 
 - `This item package no longer exists, so it cannot be reopened.`
@@ -3253,8 +3562,10 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 [`cdmw/ui/mesh_editor/tab_direct_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_direct_output.py)
 
+- `Baked PBR material conversion cannot proceed: {detail}`
 - `Mesh output returned an invalid result.`
 - `Some edited textures cannot be written: {detail}`
+- `This loose mesh has no game-relative path, so Build Mod cannot place it in a DMM mod folder. Use {alt_action} to save the edited file, or place the file inside a game-path folder structure.`
 
 [`cdmw/ui/mesh_editor/tab_dotnet_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_commands.py)
 
@@ -3361,15 +3672,18 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `A PAC alone cannot contain these texture or material changes. Use Build Mod to include their companion files.`
+- `Body hiding requires a game archive mesh, not a standalone local file.`
 - `Export Mesh File cannot contain texture or material authoring changes`
 - `Export PAC As requires a PAC mesh and a .pac destination.`
 - `FBX sidecar is required for editable mesh package import.`
 - `Hairstyles require Build Mod → DMM Archive Group or DMM Loose Mod.`
 - `Hairstyles require an output folder.`
+- `Layers underneath require a game archive mesh, not a standalone local file.`
 - `Mesh-only outputs cannot contain texture or material authoring changes`
 - `PAC export requires a validated mesh snapshot.`
 - `This edit requires companion files. Use Build Mod to export the complete result.`
 - `{colour_entry.path} is already part of this mod; its colours cannot change it as well.`
+- `{entry.path} is already part of this mod; Body hiding cannot change it as well.`
 - `{entry.path} is already part of this mod; Layers underneath cannot change it as well.`
 - `{texture.entry.path} is already part of this mod; the edited texture cannot change it as well.`
 
@@ -3811,6 +4125,16 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Frame bone needs a labelled bone (select one on the Rig page).`
 - `inspection needs hide_selection, light, light_strength or veil_screen.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_apply.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_apply.rs)
+
+- `invalid RGBA channel index {channel_index}`
+- `mask buffer length mismatch: orig={} scalar={}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `invalid cache name {name:?}`
+- `invalid part key {:?}`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
 - `Emission animation requires four numbers`
@@ -3822,6 +4146,11 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `binary descriptor is not a regular file`
 - `capture yaw and pitch must both be finite and pitch must be within -89..89 degrees`
 - `vertex update contains a non-finite position`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
+
+- `Every bone of the attached skeleton, with the reason a bone cannot be weighted.`
+- `Paint the mirrored vertices with the mirrored bone too. Refused when the mirrored bone is not in this PAC's palette.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs)
 
@@ -3835,6 +4164,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
+- `3D PBR Paint directory must not be a link`
 - `CDMW sent invalid JSON: {error}`
 - `CDMW session manifest is invalid: {0}`
 - `Invalid RGB glow reveal`
@@ -3856,6 +4186,10 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `cdmw_command arguments must be an object`
 - `editor_control arguments must be an object`
 - `effect texture directory must not be a link`
+- `effects overlay cannot be both inline and external`
+- `effects overlay file reference is invalid`
+- `effects overlay file requires preview_scene state`
+- `effects overlay must be a JSON object`
 - `file must stay inside the session folder`
 - `file reference type or count is invalid`
 - `host message {key} is invalid`
@@ -3868,6 +4202,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `invalid initial hair state reference`
 - `invalid item set reference identity`
 - `invalid item set reference membership`
+- `invalid pose preview reference`
 - `material alpha mode {:?} is invalid`
 - `material normal-Y policy {:?} is invalid`
 - `mesh_slider_profiles contains an unexpected entry at {}`
@@ -3882,6 +4217,8 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `texture path must be one owned DDS filename`
 - `texture reference type or count is invalid`
 - `the manifest must be named manifest.json`
+- `unexpected 3D PBR Paint entry {entry_name}`
+- `unexpected 3D PBR Paint entry {name}`
 - `unexpected effect texture entry {name}`
 - `unexpected session entry {name}`
 - `unexpected texture edit entry {name}`
@@ -3925,6 +4262,11 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `0% protects vertices; 100% follows fully. Rigid components require one influence across each connected piece.`
 - `Region changes require a neutral fit. Other garments keep their bindings.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_refit_extensions.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/morph_refit_extensions.rs)
+
+- `Refuse bones the body's skeleton lacks (recommended)`
+- `When off, unused extra bones from the original outfit stay in the exported mesh instead of being blocked. Untested in game; the export log lists kept bones.`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/refit_diagnostics.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/refit_diagnostics.rs)
 
 - `Fit blocked · preview kept`
@@ -3963,6 +4305,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Could not map mesh action selection: {error}`
 - `Could not map selection: {error}`
 - `Could not map topology selection: {error}`
+- `Diagnostic selection failed: {error}`
 - `Influence selection failed: {error}`
 - `Part selection failed: {error}`
 - `Selection commit failed: {error}`
@@ -3971,7 +4314,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `The skeleton hierarchy contains an invalid bone index`
 - `The skeleton hierarchy contains an invalid parent index`
 - `a CDMW capture package and exactly one of --capture-output or --capture-audit-output must be supplied together`
-- `capture camera and material options require --capture-output`
+- `capture camera, material, and background options require --capture-output`
 - `capture output must have a file name`
 - `capture output paths cannot contain parent traversal: {}`
 - `capture outputs must be outside the CDMW session directory {}`
@@ -3979,6 +4322,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `command arguments must be an object`
 - `could not map the rig-weight selection: {error}`
 - `embedded parent window is invalid: {error}`
+- `invalid --capture-background colour '{raw}'`
 - `invalid --embedded-parent-hwnd value '{value}'`
 - `invalid CDMW LOD{active_lod_index} state`
 - `invalid {option} value '{value}'`
@@ -3989,6 +4333,15 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `{option} requires a non-negative integer`
 - `{option} requires a number`
 - `{option} requires a path`
+
+[`tools/rust_mesh_lab/crates/cdmw_bake/src/bvh.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/bvh.rs)
+
+- `mesh positions, normals, and uvs must have matching lengths`
+
+[`tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+- `invalid bake dimensions: {width}x{height}`
+- `invalid mesh geometry: {0}`
 
 [`tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
 
@@ -4100,11 +4453,37 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 - `OBJ face is not a triangle`
 
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/brush.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/brush.rs)
+
+- `pre-stroke layer is not a paint layer`
+- `target layer is not a paint layer`
+- `uv_radius_px must be positive`
+- `world_radius must be positive`
+
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/decal.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/decal.rs)
+
+- `decal must be 1 to {MAX_DECAL_DIMENSION} pixels a side, got {width}x{height}`
+- `decal pixels: expected {expected} bytes, got {}`
+- `decal size must be positive`
+- `target layer is not a paint layer`
+
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+- `invalid layer: {0}`
+
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/effect_mesh.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/effect_mesh.rs)
 
 - `invalid lightning camera`
 - `invalid lightning mesh or material`
 - `invalid lightning particle`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `File is not a Radiance RGBE (.hdr) image.`
+- `HDRI RLE scanline ended unexpectedly.`
+- `Invalid HDRI height '{y_val}'.`
+- `Invalid HDRI width '{x_val}'.`
+- `Invalid old-style HDRI RLE repeat at start of scanline.`
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
@@ -4141,7 +4520,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `overlay line geometry is invalid: {0}`
 - `scene transform must be finite and invertible`
 - `selected adapter does not support BC texture upload`
-- `selected adapter does not support filterable RGBA32F texture upload`
+- `selected adapter does not support {label} texture upload`
 - `the shared adapter cannot present to this window`
 - `translucency factors must be in 0..=1`
 - `translucent surface factors must be in 0..=1`
@@ -4155,6 +4534,24 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `refit selection cleared`
 - `refit warning did not stay independent of edit selection: {label}, left={left_red}, right={right_red}`
 - `{label} selection pixels were wrong: left red={left_red}, right red={right_red}`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/tile_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/tile_upload.rs)
+
+- `dirty tile byte length mismatch: expected {expected}, got {}`
+- `unexpected dirty-tile upload stats: {delta_stats:?}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/lib.rs)
+
+- `buffer length mismatch: expected {expected}, got {actual}`
+- `invalid texel dimensions: {width}x{height}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `baked map cache is invalid: {0}`
+- `kept layer stack is invalid: {0}`
+- `not a CDMW baked map cache`
+- `not a CDMW tile`
+- `{what} is not a number`
 
 [`tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
 
@@ -4196,6 +4593,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 - `Hair authoring state exceeds the 64 MiB limit.`
 - `Hair state exceeds its group, guide or binding limits.`
 
+[`cdmw/domain/mesh/jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/jiggle_transfer.py)
+
+- `Jiggle weight shares cannot exceed the whole row.`
+
 [`cdmw/domain/mesh/morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/morph.py)
 
 - `Fitting recipe preset value is outside its slider range.`
@@ -4220,6 +4621,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 - `Morph identity submesh is out of range.`
 - `Morph topology references an out-of-range vertex.`
 
+[`cdmw/domain/mesh/rig_weight_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/rig_weight_ops.py)
+
+- `This vertex already holds {int(capacity)} bones, the most its record can store. Remove an influence before adding another.`
+
 [`cdmw/domain/mesh/shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/shader_controls.py)
 
 - `{field.label}: authored value is outside the supported {family.shader} range.`
@@ -4243,6 +4648,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
 - `Static vertex alignment too large ({orig_count}x{new_count}, band={band})`
+
+[`cdmw/modding/mesh_cross_body.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_cross_body.py)
+
+- `A skin row exceeds its record.`
 
 [`cdmw/modding/mesh_glb_interchange.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_glb_interchange.py)
 
@@ -4317,6 +4726,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 
 - `particle mesh exceeds the preview geometry budget`
 
+[`cdmw/services/local_mesh_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/local_mesh_source.py)
+
+- `{path.name} exceeds the {max_bytes // (1024 * 1024)} MiB local file size limit.`
+
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
 - `Preview-core package exceeds the canonical preview vertex limit.`
@@ -4334,6 +4747,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 
 - `Morph preset file is empty or exceeds its size limit`
 - `Preset value is outside the slider range: {key}`
+
+[`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
+
+- `The kept layers of {path.name} are too large.`
 
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
@@ -4413,6 +4830,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 - `Regional edits keep the existing whole-part height limit.`
 - `The selected archive input exceeds the preview size limit.`
 
+[`cdmw/services/mesh_rust_preview_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_files.py)
+
+- `preview effects overlay exceeds its size limit`
+
 [`cdmw/services/mesh_rust_preview_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_package.py)
 
 - `Combined preview exceeds the bounded material graph limit.`
@@ -4423,7 +4844,16 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 - `Preview Core material DDS resources exceed the 512 MiB package limit.`
 - `Preview Core material graph contains too many unique DDS resources.`
 - `Preview Core material-layer graph exceeds the bounded layer limit.`
+- `preview effects overlay exceeds its size limit`
 - `preview manifest exceeds its size limit`
+
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `The selection is too far from {reference.label}: p95 {p95} exceeds the 5% limit {limit}.`
+- `This vertex already holds {capacity} bones, the most its record can store.`
+- `This {extension} file is larger than the {limit // (1024 * 1024)} MiB limit.`
+- `This {what} is larger than the {limit // (1024 * 1024)} MiB limit.`
+- `Too many vertices for one reference transfer; select a smaller area.`
 
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
 
@@ -4600,6 +5030,11 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 
 - `Decoded jiggle positions exceed the renderer's range.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `the kept layer file is not a file or is too large`
+- `the layers hold too many tiles to keep`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
 - `binary descriptor dimensions exceed preview limits`
@@ -4624,6 +5059,7 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 - `binary mesh payload exceeds available memory`
 - `candidate exceeds 512 MiB`
 - `effect sprite textures exceed the aggregate limit`
+- `effects overlay exceeds its size limit`
 - `material presentation LOD index exceeds this platform`
 - `material presentation index exceeds this platform`
 - `material presentation ownership exceeds this platform`
@@ -4674,6 +5110,10 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 - `layer byte budget overflow`
 - `material sources exceed the 512 MiB limit`
 
+[`tools/rust_mesh_lab/crates/cdmw_bake/src/bvh.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/bvh.rs)
+
+- `triangle {tri_idx} references out-of-range vertex`
+
 [`tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_formats/src/lib.rs)
 
 - `bone {index} has out-of-range or self parent {raw_parent}`
@@ -4713,6 +5153,11 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 
 - `resource limit exceeded`
 
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `HDRI data exceeds the {} MiB safety limit.`
+- `HDRI file '{}' exceeds the {} MiB safety limit.`
+
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
 - `DDS dimensions {}x{} exceed the selected device 2D texture limit of {}`
@@ -4726,7 +5171,16 @@ The input exceeds a size, count, index or resource limit. Reduce the affected se
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lighting_depth.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lighting_depth.rs)
 
+- `Custom HDRI requires environment IBL support (texture limit >= 18).`
 - `orthographic depth proof failed: limit={limit}, samples={samples}, mode={mode:?}, changed={changed}`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/tile_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/tile_upload.rs)
+
+- `dirty tile rect ({}, {}, {}x{}) out of bounds for {}x{}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `too many layers`
 
 <a id="errors-mesh-empty"></a>
 
@@ -4816,6 +5270,10 @@ The operation has no usable input, selection, matching result or pending change.
 
 - `No usable relief source is available.`
 
+[`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
+
+- `{entry.path} is empty.`
+
 [`cdmw/services/effect_preview_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_model.py)
 
 - `{name}: spawn type {spawn_volume} requires a target mesh surface. An empty surface produces no particles; the preview requires an item or character surface selected in the Surface control. That preview selection does not verify the game target binding.`
@@ -4823,6 +5281,14 @@ The operation has no usable input, selection, matching result or pending change.
 [`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
 
 - `Choose a new or empty output folder. The selected builds are kept as they are.`
+
+[`cdmw/services/mesh_refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_batch.py)
+
+- `No outfit passed, so there is nothing to bundle.`
+
+[`cdmw/services/mesh_refit_body_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_body_sources.py)
+
+- `A body PAC must be non-empty and no larger than 256 MiB.`
 
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
@@ -4840,6 +5306,11 @@ The operation has no usable input, selection, matching result or pending change.
 [`cdmw/services/mesh_rust_preview_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_package.py)
 
 - `Preview Core binary payload is empty.`
+
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `No selected vertex has a mirrored partner on the other side of this part.`
+- `Unknown test pose: {pose or '(empty)'}`
 
 [`cdmw/services/mesh_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service.py)
 
@@ -4872,6 +5343,10 @@ The operation has no usable input, selection, matching result or pending change.
 
 - `Source skin weights for part {submesh_index}, vertex {vertex_index} are empty after bone mapping.`
 - `Source skin-weight row {mapped} is empty or invalid.`
+
+[`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
+
+- `{pac_file.name} has skeletal weights, but the selected template has no matching game skeleton.`
 
 [`cdmw/ui/mesh_editor/shell_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/shell_bridge.py)
 
@@ -4943,6 +5418,10 @@ The operation has no usable input, selection, matching result or pending change.
 
 - `select_locks needs lock_ids (an empty list clears the selection).`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `nothing to keep`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
 
 - `No matching bones`
@@ -4963,6 +5442,10 @@ The operation has no usable input, selection, matching result or pending change.
 
 - `Solid (Textured) is unavailable because no usable DDS material texture has been uploaded.`
 
+[`tools/rust_mesh_lab/crates/cdmw_bake/src/bvh.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/bvh.rs)
+
+- `mesh indices must be a non-empty multiple of 3`
+
 [`tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
 
 - `destination has no usable file name: {0}`
@@ -4976,9 +5459,23 @@ The operation has no usable input, selection, matching result or pending change.
 
 - `subdivision face has no selected edge`
 
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+- `nothing to redo`
+- `nothing to undo`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `HDRI file is empty.`
+
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
+- `temperature LUT cannot be empty`
 - `window surface has no supported format`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `layer id {:?} is empty or repeated`
 
 <a id="errors-mesh-conflict"></a>
 
@@ -5057,6 +5554,10 @@ The destination already exists or conflicts with another package or operation. I
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
 - `Generated physics profile name or path already exists.`
+
+[`cdmw/services/mesh_refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_batch.py)
+
+- `The bundle folder already exists: {bundle_root}`
 
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
@@ -5200,6 +5701,10 @@ The destination already exists or conflicts with another package or operation. I
 [`tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_oracle/src/lib.rs)
 
 - `output already exists: {0}`
+
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/session.rs)
+
+- `duplicate layer id '{id}'`
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
@@ -5616,6 +6121,10 @@ The bytes, hash, signature or source identity do not match the expected input or
 - `Preview Core batch identity or vertex count is invalid.`
 - `Preview Core material layer identity is invalid.`
 
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `{name} has no animation tracks for this rig's bones ({summary.table_count} tables, {summary.exact_bone_hash_track_count} matched).`
+
 [`cdmw/services/mesh_saved_work_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_saved_work_service.py)
 
 - `A Mesh Editor draft needs the exact SHA-256 of its source mesh.`
@@ -5628,6 +6137,10 @@ The bytes, hash, signature or source identity do not match the expected input or
 
 - `Resident interaction mapping SHA-256 is invalid.`
 - `Resident interaction mapping length or SHA-256 does not match.`
+
+[`cdmw/services/mocap_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_models.py)
+
+- `Downloaded model checksum mismatch for {spec.filename} (expected {spec.sha256[:12]}, got {actual_hash[:12]}).`
 
 [`cdmw/ui/mesh_editor/tab_rust_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_process.py)
 
@@ -5652,6 +6165,11 @@ The bytes, hash, signature or source identity do not match the expected input or
 [`native/cdmw_preview_core/src/owners/geometry_package.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/geometry_package.cpp)
 
 - `presentation geometry submesh identity is invalid or duplicated`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs)
+
+- `Missing source texture hash for Apply to Mesh.`
+- `No editable direct texture hashes found.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
@@ -5731,6 +6249,10 @@ The renderer could not create or use a device, surface, shader or texture resour
 
 - `The 3D view has no renderer (its GPU is not available).`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs)
+
+- `GPU texture sync warning: {err}`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
 - `material shader family is missing or invalid`
@@ -5750,6 +6272,7 @@ The renderer could not create or use a device, surface, shader or texture resour
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
+- `DDS format is not mapped directly to wgpu`
 - `DDS format is not mapped to wgpu`
 - `DDS format {format:?} has no sRGB wgpu sampling variant`
 - `GPU rendering stopped: {0}`
@@ -5767,6 +6290,11 @@ The renderer could not create or use a device, surface, shader or texture resour
 - `wgpu device request failed: {0}`
 - `window surface creation failed: {0}`
 
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/tile_upload.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/tile_upload.rs)
+
+- `dirty-tile GPU upload differed from full-frame upload`
+- `invalid dirty-tile GPU texture dimensions {width}x{height}`
+
 <a id="errors-mesh-network"></a>
 
 ### Network and provider failures
@@ -5783,6 +6311,11 @@ A remote service could not be reached or returned an unsuccessful response. Chec
 
 The settings, document schema or protocol does not match what this build expects. Use matching application and helper versions, check the named setting and reopen or re-export with the supported format. Preserve the original configuration before changing it.
 
+[`cdmw/domain/mesh/body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/body_hiding.py)
+
+- `Unknown body hiding settings.`
+- `Unsupported body hiding settings version.`
+
 [`cdmw/domain/mesh/cloth.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cloth.py)
 
 - `Invalid cloth influence settings.`
@@ -5790,6 +6323,11 @@ The settings, document schema or protocol does not match what this build expects
 [`cdmw/domain/mesh/cloth_guides.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cloth_guides.py)
 
 - `Invalid cloth guide settings.`
+
+[`cdmw/domain/mesh/cross_body.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cross_body.py)
+
+- `Unknown cross-body settings.`
+- `Unsupported cross-body settings version.`
 
 [`cdmw/domain/mesh/emission.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/emission.py)
 
@@ -5802,6 +6340,11 @@ The settings, document schema or protocol does not match what this build expects
 - `Invalid jiggle settings.`
 - `Invalid regional jiggle settings.`
 
+[`cdmw/domain/mesh/jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/jiggle_transfer.py)
+
+- `Unknown jiggle transfer settings.`
+- `Unsupported jiggle transfer settings version.`
+
 [`cdmw/domain/mesh/morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/morph.py)
 
 - `Island fitting requires a boolean enabled value and numeric settings.`
@@ -5809,6 +6352,10 @@ The settings, document schema or protocol does not match what this build expects
 [`cdmw/domain/mesh/physics_profile.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/physics_profile.py)
 
 - `Invalid physics profile settings.`
+
+[`cdmw/domain/mesh/refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/refit_batch.py)
+
+- `Unknown batch recipe settings.`
 
 [`cdmw/mcp/mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py)
 
@@ -5856,9 +6403,18 @@ The settings, document schema or protocol does not match what this build expects
 - `Mesh morph profiles require a settings file path.`
 - `Mesh morph profiles require application settings.`
 
+[`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
+
+- `The layer stack of {path.name} is a {stack.get('schema')}, not {LAYER_STACK_SCHEMA}.`
+
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
 - `Invalid physics profile settings.`
+
+[`cdmw/services/mesh_refit_extensions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_extensions.py)
+
+- `Invalid Morph & Refit draft settings.`
+- `Unknown Morph & Refit setting: {key}`
 
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
@@ -5900,6 +6456,10 @@ The settings, document schema or protocol does not match what this build expects
 [`cdmw/services/mesh_service_morph_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph_authoring.py)
 
 - `Resident refit state omitted a bound garment's settings.`
+
+[`cdmw/services/mesh_service_morph_jiggle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph_jiggle.py)
+
+- `Jiggle transfer needs JiggleTransferSettings.`
 
 [`cdmw/services/mesh_service_resident_transaction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_resident_transaction.py)
 
@@ -6001,6 +6561,15 @@ The settings, document schema or protocol does not match what this build expects
 
 - `Jiggle settings require valid original bone indices and finite nonnegative values.`
 
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+- `invalid brush configuration: {0}`
+
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `baked for another mesh or setting`
+- `unsupported kept layer stack schema {0:?}`
+
 <a id="errors-mesh-write"></a>
 
 ### Output and publication failures
@@ -6061,6 +6630,10 @@ Writing, validating or publishing the output failed. Inspect the destination, fr
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
 
 - `Native DDS export failed for resident texture {resource.resource_id}.`
+
+[`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
+
+- `The kept layers name a tile CDMW does not write: {sha[:80]}`
 
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
@@ -6177,6 +6750,15 @@ Writing, validating or publishing the output failed. Inspect the destination, fr
 
 - `native package writer received no submeshes`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs)
+
+- `Apply publish failed: {err}`
+- `Export failed: {err}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `could not write {}: {err}`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session.rs)
 
 - `hair publication queue is full: {e}`
@@ -6202,6 +6784,10 @@ Writing, validating or publishing the output failed. Inspect the destination, fr
 ### Unexpected or forwarded failures
 
 The component stopped or forwarded an error whose exact cause is in the accompanying detail. Record the action, full message, application/helper version and reproducible input. Reopen the last accepted work; report repeated failures instead of forcing the operation.
+
+[`cdmw/blender_addon/cdmw_blender_bridge/previews.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/previews.py)
+
+- `Preview could not be rendered.`
 
 [`cdmw/core/external_model_audit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/external_model_audit.py)
 
@@ -6307,6 +6893,16 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Unknown binary sections were not preserved.`
 - `Unknown submesh fields were not preserved.`
 
+[`cdmw/domain/mesh/blender_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/blender_bridge.py)
+
+- `Unknown bridge state {self.state}/{self.sync}`
+
+[`cdmw/domain/mesh/body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/body_hiding.py)
+
+- `Adding or removing receivers needs a custom rule (Advanced).`
+- `Choose a shipped shrink tag.`
+- `The shrink rule does not match the chosen tag.`
+
 [`cdmw/domain/mesh/body_region_atlas.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/body_region_atlas.py)
 
 - `No regions resolved. The body needs its matching skeleton, and a PAC also needs its bone palette resolved before slots can be named.`
@@ -6323,6 +6919,10 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Collision volume edits need their source set.`
 - `Collision volume edits outside the model need a game-archive .pabv path.`
 - `Collision volume {name} has the wrong number of values.`
+
+[`cdmw/domain/mesh/cross_body.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/cross_body.py)
+
+- `A cross-body port needs two different rigs.`
 
 [`cdmw/domain/mesh/emission.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/emission.py)
 
@@ -6370,6 +6970,10 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `The reference head changed; explicitly rebind the hair roots.`
 - `Unknown hairstyle preset.`
 
+[`cdmw/domain/mesh/jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/jiggle_transfer.py)
+
+- `A skin row needs a positive weight.`
+
 [`cdmw/domain/mesh/morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/morph.py)
 
 - `Fitting recipe correction references a part outside its garment roles.`
@@ -6413,6 +7017,17 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/domain/mesh/panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/panel_state.py)
 
 - `error`
+
+[`cdmw/domain/mesh/refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/refit_batch.py)
+
+- `A recipe name has at most 120 characters.`
+
+[`cdmw/domain/mesh/rig_weight_ops.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/rig_weight_ops.py)
+
+- `Choose a bone in this PAC's palette first.`
+- `Mirroring needs bones this PAC's palette does not hold: {detail}`
+- `Smoothing runs 1 to 32 passes.`
+- `The edit would leave a vertex without any bones. Keep at least one influence.`
 
 [`cdmw/domain/mesh/shader_controls.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/shader_controls.py)
 
@@ -6528,6 +7143,27 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `{where} {name} takes {allowed}, not {extra[0]}.`
 
+[`cdmw/mcp/mesh_pbr_paint_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_pbr_paint_tools.py)
+
+- `Give a resolution from 16 to 2048.`
+- `No 3D PBR Paint layers are kept for part {int(wanted)}.`
+- `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
+- `The mesh has parts 0 to {len(parts) - 1}.`
+
+[`cdmw/mcp/mesh_refit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_refit_tools.py)
+
+- `Give jiggle_transfer, body_hiding or cross_body (null clears one).`
+- `Give two different rigs.`
+- `Load a body and garments in Morph & Refit first (mesh_panel morph_refit).`
+- `No batch has finished yet.`
+- `No body is loaded in Morph & Refit.`
+- `No skeleton was found in {rig}.`
+- `Rigs are character model folders, such as character/model/1_pc/2_phw.`
+- `That outfit is not flagged in the last batch: nothing was flagged.`
+- `That outfit is not flagged in the last batch: {detail}`
+- `The game archives have no file {path}; search_archive finds paths.`
+- `recipe: {exc}`
+
 [`cdmw/mcp/mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py)
 
 - `Give the draft's name.`
@@ -6602,6 +7238,11 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Static mesh import contains extra unnamed OBJ objects that could not be matched to the original mesh.`
 - `Static mesh import contains more renamed OBJ objects than the original mesh can match.`
 - `Static vertex alignment band did not reach the final state`
+
+[`cdmw/modding/mesh_cross_body.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_cross_body.py)
+
+- `The retarget changed the PAC size.`
+- `The retarget touched a byte outside the skin lanes.`
 
 [`cdmw/modding/mesh_deformer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_deformer.py)
 
@@ -6863,6 +7504,13 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `native preview-core service returned an error`
 - `replace`
 
+[`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
+
+- `Load the game archives in CDMW first.`
+- `No character mesh components were resolved in {entry.path}.`
+- `Offscreen preview capture exited with code {returncode}.`
+- `replace`
+
 [`cdmw/services/dmm_character_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/dmm_character_models.py)
 
 - `Choose a PAC from the installed character-model list.`
@@ -6875,12 +7523,27 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/services/effect_preview_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/effect_preview_model.py)
 
+- `replace`
 - `the archives have no {effect_path}`
+
+[`cdmw/services/local_mesh_source.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/local_mesh_source.py)
+
+- `ignore`
 
 [`cdmw/services/mesh_asset_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_asset_context.py)
 
 - `Item set lost a part's unique source identity`
 - `Part does not belong to its source file: {asset.entry.basename}`
+
+[`cdmw/services/mesh_body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_body_hiding.py)
+
+- `Body hiding needs at least one outfit PAC.`
+- `No prefab uses these meshes, so there is no shrink tag to change.`
+- `No unused custom shrink tag name is available.`
+- `The mounted game has no {SHRINK_PATH}.`
+- `{prefab_path}: component {obj.name} has ambiguous mesh bindings.`
+- `{prefab_path}: no SkinnedMeshComponent binds the outfit mesh.`
+- `{prefab_path}: the prefab has inferred components.`
 
 [`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
 
@@ -6977,6 +7640,8 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Item set needs an original game mesh: {entry.basename}`
 - `No editable item set is open`
 - `Part rig differs from its source file: {asset.entry.basename}`
+- `This archive mesh is already part of the set`
+- `This set already has a body; Clear Refit before loading another`
 
 [`cdmw/services/mesh_item_set_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_output.py)
 
@@ -6988,6 +7653,10 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/services/mesh_item_set_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_references.py)
 
 - `A set preview supports at most 32 additional model files.`
+
+[`cdmw/services/mesh_item_set_weights.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_weights.py)
+
+- `Choose a reference Part other than the Parts receiving the weights.`
 
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
@@ -7033,6 +7702,16 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Preset topology does not match the loaded mesh Parts; load the same meshes in the same order`
 - `preset driver identity does not match the active definition profile`
 
+[`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
+
+- `A kept layer has the unknown kind {kind}.`
+- `The kept layer stack lists no layers.`
+- `The kept layers of {path.name} could not be read: {exc}`
+
+[`cdmw/services/mesh_pbr_paint_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_output.py)
+
+- `Baked PBR plan has no target .pac_xml sidecar.`
+
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
 - `Physics profile assignment is ambiguous or does not match the PAC.`
@@ -7043,6 +7722,41 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Physics profile name is ambiguous or absent from the catalogue.`
 - `Physics source XML has an oversized attribute.`
 - `Physics source path is ambiguous.`
+
+[`cdmw/services/mesh_port_handoff.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_port_handoff.py)
+
+- `A ported outfit can be handed to Create New Item only for a playable character.`
+
+[`cdmw/services/mesh_refit_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_batch.py)
+
+- `A batch holds 1 to {MAX_BATCH_OUTFITS} outfits.`
+- `Build Mod returned nothing.`
+- `The batch lists an outfit twice.`
+- `The fit check was not available for this outfit.`
+- `{name} returned no state.`
+
+[`cdmw/services/mesh_refit_body_sources.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_body_sources.py)
+
+- `Choose an existing .pac body file.`
+- `Choose which character rig this body belongs to before loading it.`
+- `The body's bone palette does not match the skeleton of its rig folder.`
+- `The chosen PAC has no geometry.`
+- `{candidate.file.name} changed while it was being loaded. Try again.`
+- `{path.name} changed after it was listed. Refresh the body list.`
+- `{path.name} changed while it was being read. Try again.`
+- `{path.name} is larger than 256 MiB.`
+
+[`cdmw/services/mesh_refit_cross_body.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_cross_body.py)
+
+- `A cross-body port needs a Morph & Refit body and bound garments.`
+- `A cross-body port needs exactly one target body.`
+- `Cross-body port: {resolved}.`
+- `The archive files the outfit was loaded with are no longer available.`
+- `The cross-body port was not built, so no unverified bone is shipped: {detail}`
+
+[`cdmw/services/mesh_refit_extensions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_extensions.py)
+
+- `Load a body and garments in Morph & Refit first.`
 
 [`cdmw/services/mesh_refit_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_refit_loading.py)
 
@@ -7066,6 +7780,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Edit Mesh can import editable GLB, FBX, or OBJ packages.`
 - `Export presets outside the internal profile and edit-session folders`
 - `Finish or cancel neutral face editing before loading a different source mesh.`
+- `Finish this refit first, then edit the result in Blender.`
 - `Free Edit output parent folder no longer exists: {target.parent}`
 - `Mesh Editor companion parts were skipped`
 - `Mesh authoring session is closed`
@@ -7207,6 +7922,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/services/mesh_rust_preview_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_files.py)
 
+- `preview effects_overlay_file conflicts with inline effects_overlay`
 - `preview resource path is not contained`
 - `preview resource size does not match`
 
@@ -7222,6 +7938,58 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/services/mesh_rust_preview_promotion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_preview_promotion.py)
 
 - `Direct preview does not match the material source.`
+
+[`cdmw/services/mesh_rust_refit_extensions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_refit_extensions.py)
+
+- `A batch holds at most {MAX_BATCH_OUTFITS} outfits.`
+- `A batch refits PAC outfits.`
+- `A worn set opened together has no single Fit body; load a body in Morph & Refit.`
+- `Apply a jiggle transfer before previewing it.`
+- `Bind at least one garment before transferring body jiggle.`
+- `Choose a cross-body port first.`
+- `Choose an outfit in the batch list to remove.`
+- `Cross-Body Port is chosen in CDMW's Port Outfit window.`
+- `Jiggle transfer needs exactly one loaded body for the Fit to follow.`
+- `Jiggle transfer needs the archive files the body was loaded with; reopen the body.`
+- `Jiggle transfer: {resolved}.`
+- `Load a body and garments in Morph & Refit first.`
+- `Outfits are added with CDMW's archive picker.`
+- `The batch queue is run by CDMW; its Morph & Refit page starts it.`
+- `The mounted game has no {SHRINK_PATH}.`
+- `The shipped shrink tags are read from the mounted game, which this outfit is not from.`
+- `Unknown Morph & Refit command {command}.`
+- `Unknown batch action {action}.`
+- `Unknown body hiding action {action}.`
+- `Unknown jiggle transfer action {action}.`
+- `Unknown port action {action}.`
+- `{path} is already in the batch.`
+
+[`cdmw/services/mesh_rust_rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_rig_tools.py)
+
+- `Archive choices come only from the game archive picker (source: archive).`
+- `Attach a rig before posing: no PAB skeleton was found for this mesh.`
+- `Attach a rig before transferring weights: no PAB skeleton was found for this mesh.`
+- `Choose a bone first.`
+- `Choose a bone to turn first.`
+- `Choose a reference Part other than the Parts receiving the weights.`
+- `Choose a reference: an open Part, a donor PAC file or a game archive PAC.`
+- `Choose a {what} file.`
+- `Choose an extracted {extension} file for the {what}.`
+- `Choose one reference: an open Part, a PAC file or a game archive PAC.`
+- `Choose the {what} through the game archive picker.`
+- `Load a .paa clip first.`
+- `Part {index}, vertex {vertex}: the reference weights use only bones this PAC's palette does not hold ({', '.join(sorted(dropped)[:4])}).`
+- `Part {index}, vertex {vertex}: {exc}`
+- `Part {index}: {exc}`
+- `Part {part_index} has no named skin weights to transfer.`
+- `Part {part_index} has no weighted surface to transfer from.`
+- `Symmetry needs {mirrored_bone_name(names.get(slot, '')) or 'the mirrored bone'}, which this PAC's palette does not hold. Turn symmetry off to paint one side.`
+- `The prepared {what} changed; choose it from the archives again.`
+- `The prepared {what} could not be read; choose it from the archives again.`
+- `This rig has no bones the test pose can turn.`
+- `rig_pose_set_rotation needs rotation as [x, y, z] degrees.`
+- `{label} has more than {MAX_REFERENCE_FACES} faces; choose a smaller donor.`
+- `{label} has no weighted surface to transfer from.`
 
 [`cdmw/services/mesh_rust_weapon_collisions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_weapon_collisions.py)
 
@@ -7372,6 +8140,16 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Turn outfit corrections back on before editing or finishing.`
 - `Vertices outside the chosen garments changed. Undo those edits or Cancel this correction.`
 
+[`cdmw/services/mesh_service_morph_jiggle.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph_jiggle.py)
+
+- `Bind at least one garment before transferring body jiggle.`
+- `Jiggle transfer needs a Morph & Refit body and bound garments.`
+- `Jiggle transfer needs exactly one loaded body for the Fit to follow.`
+- `Jiggle transfer needs the archive files the body was loaded with; reopen the body.`
+- `Jiggle transfer: {resolved}.`
+- `The body has no original PAC bytes to read jiggle from.`
+- `The body's bone palette does not resolve against its skeleton.`
+
 [`cdmw/services/mesh_service_morph_layers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph_layers.py)
 
 - `Body controls accept completed slider changes only.`
@@ -7441,6 +8219,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
 - `Choose a verified character body resolved through this target's snapshot.`
+- `Could not resolve a matching game skeleton for {pac_file.name}: {reason} Open the PAC in Mesh Editor to export a rigged GLB, or import again with Transfer from template.`
 - `No game skeleton is attached to this model, so there is no rig to export.`
 - `The skeleton edit is for {skeleton_edit.path}, but this template binds to {resolved}.`
 - `{error} {absent}: added to {elsewhere}, but this model binds to {rig}. Add the same bones to this variant's skeleton with Add bones… in the Rig row.`
@@ -7459,6 +8238,10 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Return to Edit comparison to inspect the current editable vertices.`
 - `The chosen bone has no resolved PAC palette mapping.`
 - `Vertex inspection pages contain at most 128 rows.`
+
+[`cdmw/services/mocap_models.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mocap_models.py)
+
+- `Unknown mocap model tier: {tier_id}`
 
 [`cdmw/services/model_library_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/model_library_preview.py)
 
@@ -7490,6 +8273,15 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/ui/character_finder/preview_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/preview_preparation.py)
 
 - `The model is unresolved or ambiguous. Inspect its files and resolution evidence.`
+
+[`cdmw/ui/mesh_editor/blender_bridge_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/blender_bridge_flow.py)
+
+- `Blender Bridge: could not open that mesh in Mesh Editor.`
+- `The Blender link closed before the replacement started.`
+
+[`cdmw/ui/mesh_editor/body_hiding_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/body_hiding_panel.py)
+
+- `Choose a shipped shrink tag, or turn Body hiding off.`
 
 [`cdmw/ui/mesh_editor/cloth_collision_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/cloth_collision_flow.py)
 
@@ -7545,9 +8337,31 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `Finish is not available while the editor is starting, restarting or parked. Show its tab and try again when the editor is ready, or choose Discard.`
 
+[`cdmw/ui/mesh_editor/local_mesh_open.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/local_mesh_open.py)
+
+- `Could not open local mesh: {message}`
+- `Local mesh preparation failed.`
+
 [`cdmw/ui/mesh_editor/mod_export_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/mod_export_dialog.py)
 
 - `Choose an existing image or DDS file for the custom barber icon.`
+
+[`cdmw/ui/mesh_editor/refit_body_source_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_body_source_dialog.py)
+
+- `Choose the character rig for this body: its bone palette matches {detail}.`
+- `Choose the character rig for this body: no loaded player skeleton matches its bone palette.`
+
+[`cdmw/ui/mesh_editor/refit_extensions_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_extensions_flow.py)
+
+- `Add outfits to the batch first.`
+- `Batch not started: no folder was chosen for the DMM pack.`
+- `Browse Archives could not show that outfit; load the archive catalogue first.`
+- `Load a body and garments in Morph & Refit first.`
+- `Load one body for the Fit to follow.`
+- `Load the outfit before choosing a port.`
+- `That outfit is not flagged in the last batch.`
+- `The body and the outfit use the same rig; no port is needed.`
+- `The body has no PAC bytes to fit to; load it again.`
 
 [`cdmw/ui/mesh_editor/refit_reference_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/refit_reference_preparation.py)
 
@@ -7602,7 +8416,9 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/ui/mesh_editor/tab_direct_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_direct_output.py)
 
 - `Run validation successfully before building a mesh mod.`
+- `Standalone local mesh entries have no game archive descriptor.`
 - `The mod was not built. {message}`
+- `The mounted game has no {SHRINK_PATH}.`
 - `module {__name__} has no attribute {name}`
 
 [`cdmw/ui/mesh_editor/tab_dotnet_commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_commands.py)
@@ -7661,6 +8477,8 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/ui/mesh_editor/tab_reports.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_reports.py)
 
+- `Choose a new filename or folder so the original loose PAC file is not overwritten.`
+- `Choose a new filename or folder so the original loose mesh file is not overwritten.`
 - `Finish Edit Mesh or run Check mesh successfully before exporting the PAC.`
 - `Rebuild report failed.`
 - `The mesh changed while choosing the destination. Finish or check it again before exporting.`
@@ -7689,6 +8507,8 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Mesh Editor request failed`
 - `Mesh Editor wrote non-JSON data to its control stream.`
 - `Rust renderer reported an error`
+- `The 3D view of {name} stopped twice within a minute.`
+- `The 3D view stopped twice within a minute.`
 - `The Mesh Editor executable package changed while its shadow session was being prepared. Open the mesh again to use the newly validated package.`
 - `The pre-started Mesh Editor did not accept its session.`
 - `replace`
@@ -7829,10 +8649,12 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Archive Refit output target no longer matches the loaded source`
 - `Archive mesh path escapes the loose package`
 - `Choose an edited GLB, FBX, or OBJ mesh.`
+- `Choose either Keep layers underneath or Body hiding; both change the same shrink tags.`
 - `DMM Mesh Editor output needs a package folder`
 - `Edited textures are written only by Build Mod.`
 - `Hair companion has no captured baseline: {file.path}`
 - `Hairstyles currently support only DMM output.`
+- `Jiggle transfer and body hiding apply only to Build Mod outputs.`
 - `Layers underneath apply only to Build Mod outputs.`
 - `Loose Mesh Editor output needs a package folder`
 - `Mesh archive-group packages are supported only for the DMM manager profile`
@@ -7840,6 +8662,11 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Replacement output target no longer matches the captured archive identity.`
 - `This edit needs multiple files. Use Build Mod to save the complete result.`
 - `{action} is legacy display-shape cleanup and is not available in active Mesh Editor`
+
+[`cdmw/workers/mesh_refit_batch_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_refit_batch_worker.py)
+
+- `Start the batch with the request id the queue issued.`
+- `The batch queue has shut down.`
 
 [`cdmw/workers/mesh_rust_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_rust_editor_workers.py)
 
@@ -8183,6 +9010,45 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `This bone has no resolved influence on visible Parts.`
 - `Weight colours need a bone with resolved influence (Rig page).`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint.rs)
+
+- `3D Paint error: {err}`
+- `Apply failed: {err}`
+- `Bake failed: {err}`
+- `Bake install failed: {err}`
+- `Could not discard the kept paint layers: {err}`
+- `Could not keep the paint layers: {err}`
+- `Could not load {name}: {err}`
+- `Could not tell CDMW about the kept paint layers: {err}`
+- `Could not tell CDMW about the paint session: {err}`
+- `Decal error: {err}`
+- `Export error: {err}`
+- `Height to Normal failed: {err}`
+- `Kept paint layers for {part_label} could not be read ({err}). They stay kept until you paint here.`
+- `Layer init failed: {err}`
+- `Paint geometry refresh failed: {err}`
+- `PaintSession init failed: {err}`
+- `Stack init failed: {err}`
+- `Warning: 0 UV texels covered on {part_label} (check UVs)`
+- `failed creating {}: {err}`
+- `indexed PNG was not expanded`
+- `{part_label} warning: {err}`
+- `{shared}. A stroke there paints every surface that uses them.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_apply.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_apply.rs)
+
+- `failed creating {}: {err}`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
+
+- `could not create {}: {err}`
+- `could not remove {}: {err}`
+- `could not replace {}: {err}`
+- `the kept layers are a {:?} file for {:?}`
+- `the kept layers could not be read: {err}`
+- `tile name {name:?}`
+- `tile {name} was not written`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_preview.rs)
 
 - `A preview capture is already in progress`
@@ -8201,7 +9067,9 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_rig.rs)
 
 - `Cloth paint display failed: {error}`
+- `Pose preview could not be read: {error}`
 - `Weight display failed: {error}`
+- `Weight editing is not available for this mesh.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_sculpt_control.rs)
 
@@ -8352,7 +9220,6 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `CDMW material audit wrote {} captures to {}`
 - `CDMW material capture failed`
 - `CDMW material capture wrote {} and {}`
-- `CDMW material presentation LOD could not be restored`
 - `CDMW mesh upload failed: {error}`
 - `Could not capture edit; rolled back: {error}`
 - `Could not queue edit transaction: {error}`
@@ -8398,6 +9265,10 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `{label} failed: {error}`
 - `· texture binding warning: {error}`
 - `· texture warning: {warning}`
+
+[`tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_bake/src/lib.rs)
+
+- `texel error: {0}`
 
 [`tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_evidence/src/lib.rs)
 
@@ -8474,9 +9345,29 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `evidence error: {0}`
 - `resource count is not representable`
 
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/lib.rs)
+
+- `bake error: {0}`
+- `texel error: {0}`
+
+[`tools/rust_mesh_lab/crates/cdmw_paint/src/session.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_paint/src/session.rs)
+
+- `cached mesh maps do not match this session's size`
+- `unknown layer '{layer_id}'`
+
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/effect_mesh.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/effect_mesh.rs)
 
+- `unknown effect mesh texture`
 - `unknown lightning mesh`
+
+[`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/hdr_loader.rs)
+
+- `Failed to read HDRI file '{}': {err}`
+- `Failed to read HDRI metadata '{}': {err}`
+- `HDRI RLE literal extends past scanline width.`
+- `HDRI RLE run extends past scanline width.`
+- `HDRI dimensions {width}x{height} are outside supported bounds (1..={MAX_HDR_WIDTH} x 1..={MAX_HDR_HEIGHT}).`
+- `HDRI old-style RLE repeat extends past scanline width.`
 
 [`tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_render_wgpu/src/lib.rs)
 
@@ -8506,7 +9397,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `headless mesh cache did not choose an in-place same-topology refresh`
 - `headless mesh cache did not replace buffers after topology changed`
 - `headless metalness factor did not change any rendered pixel`
-- `headless opacity cutout removed {opacity_cutout_pixels_removed} of {opacity_cutout_pixels_changed} changed pixels`
+- `headless opacity cutout removed {opacity_cutout_pixels_removed} of {opacity_cutout_pixels_changed} changed pixels (added={opacity_cutout_pixels_added}, non_monotone={partial_non_monotone}, non_boundary={partial_non_boundary})`
 - `headless opacity texture changed an explicitly opaque material`
 - `headless readback access failed: {error}`
 - `headless readback callback failed: {error}`
@@ -8527,10 +9418,12 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `material category code is outside the shared CDMW contract`
 - `material factor set contains no sampled value`
 - `material proof panel dimensions do not match the readback dimensions`
+- `material texture format {:?} is not writable RGBA8`
 - `material {material_index} owns no triangles in the capture snapshot`
 - `material {material} has more than one {role:?} texture in LOD {lod_index}`
 - `motion changed topology`
 - `motion frame contains only background`
+- `recreate: {error}`
 - `scene role list has {} entries for {vertex_count} vertices`
 - `scene role list has {} entries for {} positions`
 - `skin detail opacity is outside 0..=1`
@@ -8557,9 +9450,22 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `interaction failed: {0}`
 - `mesh operation failed: {0}`
 
+[`tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_texel/src/persist.rs)
+
+- `contents do not match the name`
+- `kept layers are {kept_w}x{kept_h}, the session is {width}x{height}`
+- `kept tile {sha} is damaged: {reason}`
+- `tile image channel count`
+- `tile size`
+- `tile {},{} is outside the image`
+- `wrong channel count`
+- `wrong coverage length`
+- `wrong pixel count`
+- `wrong tile size`
+
 [`tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_win32_embed/src/lib.rs)
 
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

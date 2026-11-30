@@ -194,6 +194,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Invalid item package title.`
 - `Invalid package resource path.`
 - `Invalid prepared model.`
+- `Invalid prepared palette extension.`
+- `Invalid prepared palette extension: {exc}`
 - `Invalid prepared skeleton edit path.`
 - `Invalid prepared skeleton edit: {exc}`
 - `Invalid prepared variant binding.`
@@ -526,4 +528,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Could not look up the files: {message}`
 - `Could not look up {display_path}: {message}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

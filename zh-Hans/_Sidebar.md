@@ -22,13 +22,17 @@
 **创作**
 
 - [网格编辑器](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-mesh-editor)
-- [放置和动画](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-placement-and-animations)
-- [速度与预制件](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-speed-and-prefabs)
+- [动作与战斗](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-placement-and-animations)
+- [速度与预制件（已移动）](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-speed-and-prefabs)
+- [音频 & 配音](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-audio-and-voiceover)
+- [形变与贴合](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-morph-and-refit)
+- [Blender Bridge](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-blender-bridge)
 - [纹理](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-textures)
 
 **实用工具**
 
 - [模组管理](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-mod-management)
+- [项目与冲突](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-projects-and-conflicts)
 - [独立物品](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-independent-item-packages)
 - [翻译 / 文本搜索](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-translations-and-text-search)
 - [格式浏览器 / 研究](https://github.com/Ratty123/CDMW-Full/wiki/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87#guide-formats-and-research)

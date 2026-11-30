@@ -1,0 +1,95 @@
+Orientações para resolver as mensagens
+
+### Prévia alternativa de bytes brutos
+
+Abra Detalhes e copie a linha completa Decoded preview failed, o caminho do arquivo selecionado e o pacote. Inclua a versão do CDMW e a ação no relato. As sequências dos bytes armazenados não identificam a causa nem comprovam corrupção do arquivo. O limite de 128 KB se aplica à busca de texto, não ao arquivo. Consulte o erro original antes de escolher uma solução.
+
+### Arquivos ou recursos ausentes
+
+Um arquivo ou pasta de origem não existe mais. Confira o caminho configurado e faça uma nova varredura.
+
+### Auxiliares ausentes ou incompatíveis
+
+Um auxiliar, biblioteca ou ambiente obrigatório está ausente, bloqueado ou pertence a outra compilação. Use uma distribuição completa e compatível do CDMW e confira o caminho do executável informado. Preserve a saída de erro; não baixe DLLs avulsas de sites sem relação com o projeto.
+
+### Acesso negado
+
+O sistema operacional negou acesso ao arquivo. Confira as permissões da pasta e a proteção do arquivo.
+
+### Arquivos em uso
+
+Outro processo mantém um bloqueio de arquivo incompatível. Feche a operação concorrente e tente novamente.
+
+### Espaço em disco e memória
+
+A operação não conseguiu espaço em disco ou memória suficiente. Confira as unidades de saída e temporárias, feche tarefas desnecessárias e reduza a entrada. Preserve os arquivos de recuperação; aumentar um limite de segurança não resolve a causa.
+
+### Tempo limite excedido
+
+A operação excedeu o tempo limite. Confira a última etapa e tente novamente após corrigir a causa.
+
+### Operações canceladas
+
+A operação foi cancelada ou seu proprietário foi fechado. Cancelamento não comprova corrupção da entrada. Preserve o último trabalho aceito e confira qualquer saída ou relatório de recuperação antes de tentar novamente.
+
+### Operações não compatíveis
+
+O mecanismo não suporta a operação ou entrada solicitada. Use uma rota compatível.
+
+### Dados de arquivo inválidos ou incompletos
+
+O leitor encontrou cabeçalho, codificação ou estrutura inesperada, ou dados incompletos. Confirme o tipo de arquivo e os complementos correspondentes; teste um original inalterado ou exporte novamente com configurações compatíveis. Uma falha de análise não comprova sozinha corrupção na instalação do jogo.
+
+### Valores ou seleções inválidos
+
+Um valor, seleção ou relação obrigatória não atende às regras da ferramenta. Corrija o campo, intervalo, item ou dependência indicado e gere novamente o plano ou relatório de validação. Use identificadores dos dados de origem correspondentes, sem inventar substitutos.
+
+### Limites de recursos e formatos
+
+A entrada ultrapassa um limite de tamanho, quantidade, índice ou recursos. Reduza a seleção afetada ou exporte em partes compatíveis. Um limite do formato pode exigir outro fluxo; não remova a proteção nem force um resultado truncado.
+
+### Nada disponível para processar
+
+A operação não tem entrada, seleção, resultado correspondente ou alteração pendente utilizável. Confira filtros e caminhos, carregue os dados necessários e selecione o conteúdo desejado. Saída vazia não comprova que a exportação ou instalação funcionou.
+
+### Saída existente ou em conflito
+
+O destino já existe ou conflita com outro pacote ou operação. Examine-o e escolha outro nome de saída ou o procedimento explícito de substituição da ferramenta. Não exclua arquivos desconhecidos nem combine mods sobrepostos para esconder o aviso.
+
+### Estado alterado ou desatualizado
+
+A origem, seleção, revisão ou resultado não corresponde mais à operação ativa. Atualize a partir da origem atual e repita a seleção ou validação. Preserve o trabalho aceito; uma resposta antiga pode ser ignorada de propósito para proteger edições recentes.
+
+### Verificações de integridade e identidade
+
+Os bytes, hash, assinatura ou identidade da origem não correspondem à entrada ou saída esperada. Preserve os originais e o relatório de falha, restaure os arquivos complementares correspondentes e interrompa gravações repetidas. Não edite manifestos ou comprovantes para ocultar a divergência.
+
+### Recusas de segurança e recuperação
+
+A operação não pode comprovar que uma gravação, reversão ou restauração é segura. Preserve backups e comprovantes, confira o relatório de recuperação e siga o procedimento documentado para esse destino exato. Não ignore a confirmação nem remova os dados de recuperação.
+
+### Falhas gráficas e de renderização
+
+O renderizador não conseguiu criar ou usar um dispositivo, superfície, shader ou textura. Preserve o trabalho aceito, confira o mecanismo gráfico e o driver compatível e reabra a prévia. Relate perdas de dispositivo ou falhas recorrentes com o registro nativo; uma prévia vazia não comprova que o recurso esteja vazio.
+
+### Falhas de rede e de provedores
+
+Não foi possível acessar um serviço remoto ou sua resposta indicou falha. Confira a conexão, o serviço configurado e seu estado. Respeite o intervalo indicado antes de tentar novamente. Preserve o status HTTP e os detalhes da resposta, removendo credenciais antes de compartilhar.
+
+### Credenciais, permissões e cotas
+
+O serviço externo rejeitou as credenciais, o acesso ou os limites de uso. Confira o provedor, a permissão da conta e a cota disponível. Nunca inclua chaves de API, cabeçalhos de autorização ou tokens privados em relatórios.
+
+### Configurações, esquemas e versões
+
+As configurações, o esquema do documento ou o protocolo não correspondem a esta compilação. Use versões compatíveis do aplicativo e dos auxiliares, confira a configuração indicada e reabra ou exporte no formato aceito. Preserve a configuração original antes de alterá-la.
+
+### Falhas de saída e publicação
+
+A gravação, validação ou publicação da saída falhou. Confira destino, espaço livre, permissões e relatório completo. Um arquivo preparado não é necessariamente uma saída concluída; verifique o caminho final antes de repetir, substituir ou instalar.
+
+### Falhas inesperadas ou repassadas
+
+O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
+
+CDMW 0.12.0-alpha.8

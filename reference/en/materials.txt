@@ -228,6 +228,14 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 - `{name}: source parameter type does not match the decoded shader.`
 - `{name}: the source texture binding is incomplete.`
 
+[`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
+
+- `The material parameter vector is incomplete.`
+
+[`cdmw/core/pami_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pami_material.py)
+
+- `The material file is not UTF-8 text: {exc}`
+
 [`cdmw/modding/material_profiles.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/material_profiles.py)
 
 - `Complete swap probe variant {variant.name} produced no package payloads.`
@@ -323,6 +331,14 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
 
 - `Surface overrides must belong to selected translucent materials.`
+
+[`cdmw/core/pami_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pami_material.py)
+
+- `This is not a .pac_xml material file (no <ModelPropertyList>).`
+- `This is not a .pami material file (no <StaticMeshInstance>).`
+- `{parameter.name}: needs a finite number.`
+- `{path} is not a .pami or .pac_xml material file.`
+- `{value} cannot be written into a material file.`
 
 [`cdmw/domain/mesh/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/material_colours.py)
 
@@ -549,6 +565,10 @@ The destination already exists or conflicts with another package or operation. I
 
 - `Ambiguous duplicate material parameter: {name}`
 
+[`cdmw/core/pami_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pami_material.py)
+
+- `Two edits overlap in one material file.`
+
 <a id="errors-materials-stale"></a>
 
 ### Changed or stale state
@@ -748,6 +768,12 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `translucency needs thickness and extinction in 0..1`
 - `{wrapper.submesh_name}: this material has no base colour texture. Convert it to Plain PBR before using translucency.`
 
+[`cdmw/core/pami_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pami_material.py)
+
+- `RepresentColor is a .pami colour.`
+- `The material file names no static mesh.`
+- `{value} is not three colour numbers.`
+
 [`cdmw/domain/mesh/material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/material_colours.py)
 
 - `A part can change at most {MAX_MATERIAL_COLOURS} material colours.`
@@ -875,7 +901,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Texture contract warning: generated DDS is not referenced by the patched material sidecar: {texture_path}.`
 - `ignore`
 - `replace`
-- `{source_png.name}: colour texture output uses BC7_UNORM instead of template format {output_format}.`
+- `{source_png.name}: colour texture output uses {fallback_format} instead of template format {output_format}.`
 - `{source_png.name}: normal map output uses BC5_UNORM instead of template format {output_format}.`
 - `{source_png.name}: output DDS size {output_width}x{output_height} is smaller than source {source_width}x{source_height}.`
 - `{texture_set.material_name}: {len(pbr_slots)} standalone PBR source map(s) were detected but not auto-bound because Crimson Desert material sidecars expect packed game mask textures such as _ma/_mg/_sp. {detail}`
@@ -1008,4 +1034,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8

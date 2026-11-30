@@ -1,0 +1,95 @@
+Guía de resolución de mensajes
+
+### Vista previa alternativa de bytes sin procesar
+
+Abre Detalles y copia la línea completa Decoded preview failed, la ruta del archivo seleccionada y el paquete. Incluye la versión de CDMW y la acción en el informe. Las cadenas de los bytes almacenados no identifican la causa ni demuestran que el archivo esté dañado. El límite de 128 KB se aplica a la búsqueda de texto, no al archivo. Consulta el error subyacente antes de elegir una solución.
+
+### Archivos o recursos ausentes
+
+Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y vuelve a analizar.
+
+### Programas auxiliares ausentes o incompatibles
+
+Falta un programa auxiliar, una biblioteca o un entorno requerido, está bloqueado o pertenece a otra compilación. Usa una distribución completa de CDMW que coincida y comprueba la ruta del ejecutable indicada. Conserva su salida de error; no descargues DLL sueltas de sitios ajenos.
+
+### Acceso denegado
+
+El sistema operativo denegó el acceso al archivo. Revisa los permisos de la carpeta y la protección del archivo.
+
+### Archivos en uso
+
+Otro proceso mantiene un bloqueo de archivo incompatible. Cierra la operación que lo utiliza y reintenta.
+
+### Espacio en disco y memoria
+
+La operación no pudo obtener suficiente espacio en disco o memoria. Comprueba las unidades de salida y temporales, cierra tareas innecesarias y reduce la entrada. Conserva los archivos de recuperación; aumentar un límite de seguridad no soluciona la causa.
+
+### Tiempos de espera agotados
+
+La operación del motor superó el tiempo límite. Revisa la última etapa y reintenta tras solucionar la causa.
+
+### Operaciones canceladas
+
+La operación se canceló o se cerró su propietario. Una cancelación no demuestra que la entrada esté dañada. Conserva el último trabajo aceptado y revisa cualquier salida o informe de recuperación antes de otro intento.
+
+### Operaciones no compatibles
+
+El motor no admite la operación o entrada solicitada. Usa una vía compatible.
+
+### Datos de archivo no válidos o incompletos
+
+El lector encontró una cabecera, codificación o estructura inesperada, o datos incompletos. Confirma el tipo de archivo y sus complementos correspondientes; prueba después con un original sin cambios o vuelve a exportar con ajustes compatibles. Un error de análisis por sí solo no demuestra que la instalación del juego esté dañada.
+
+### Valores o selecciones no válidos
+
+Un valor, una selección o una relación necesaria no cumple las reglas de la herramienta. Corrige el campo, intervalo, objeto o dependencia indicado y vuelve a generar el plan o informe de validación. Usa identificadores de los datos de origen correspondientes, sin inventarlos.
+
+### Límites de recursos y formatos
+
+La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce la selección afectada o exporta en partes compatibles. Un límite del formato puede exigir otro flujo de trabajo; no elimines la protección ni fuerces un resultado truncado.
+
+### No hay contenido para procesar
+
+La operación no tiene una entrada, selección, coincidencia o cambio pendiente utilizable. Comprueba filtros y rutas, carga los datos necesarios y selecciona el contenido deseado. Una salida vacía no demuestra que la exportación o instalación haya funcionado.
+
+### Salida existente o en conflicto
+
+El destino ya existe o entra en conflicto con otro paquete u operación. Revísalo y elige un nombre de salida distinto o el procedimiento explícito de sustitución. No borres archivos desconocidos ni combines mods que se solapen para ocultar la advertencia.
+
+### Estado cambiado o desactualizado
+
+El origen, la selección, la revisión o el resultado ya no coincide con la operación activa. Actualiza desde el origen actual y repite la selección o validación. Conserva el trabajo aceptado; una respuesta antigua puede ignorarse deliberadamente para proteger cambios más recientes.
+
+### Comprobaciones de integridad e identidad
+
+Los bytes, la huella, la firma o la identidad de origen no coinciden con la entrada o salida esperada. Conserva los originales y el informe de fallo, restaura los archivos complementarios correspondientes y detén las escrituras repetidas. No modifiques manifiestos ni comprobantes para ocultar la discrepancia.
+
+### Rechazos de seguridad y recuperación
+
+La operación no puede demostrar que una escritura, reversión o restauración sea segura. Conserva copias de seguridad y comprobantes, revisa el informe de recuperación y sigue el procedimiento documentado para ese destino exacto. No omitas la confirmación ni elimines los datos de recuperación.
+
+### Fallos gráficos y de renderizado
+
+El renderizador no pudo crear o usar un dispositivo, superficie, shader o textura. Conserva el trabajo aceptado, comprueba el motor gráfico indicado y el controlador compatible y vuelve a abrir la vista previa. Comunica las pérdidas de dispositivo o cierres repetidos con el registro nativo; una vista vacía no demuestra que el recurso esté vacío.
+
+### Fallos de red y de proveedores
+
+No se pudo contactar con un servicio remoto o este respondió con un error. Comprueba la conexión, el servicio configurado y su estado; respeta cualquier espera indicada antes de reintentar. Conserva el estado HTTP y los detalles de respuesta, pero elimina las credenciales antes de compartirlos.
+
+### Credenciales, permisos y cuotas
+
+El servicio externo rechazó las credenciales, el acceso o los límites de uso. Comprueba el proveedor, los permisos de la cuenta y la cuota disponible. Nunca incluyas claves API, cabeceras de autorización ni tokens privados en un informe.
+
+### Ajustes, esquemas y versiones
+
+Los ajustes, el esquema del documento o el protocolo no corresponden a esta compilación. Usa versiones coincidentes de la aplicación y sus programas auxiliares, revisa el ajuste indicado y abre o exporta de nuevo con el formato compatible. Conserva la configuración original antes de modificarla.
+
+### Fallos de salida y publicación
+
+Falló la escritura, validación o publicación de la salida. Comprueba el destino, el espacio libre, los permisos y el informe completo. Un archivo preparado no es necesariamente una salida terminada; verifica la ruta final antes de reintentar, sustituir o instalar.
+
+### Fallos inesperados o transmitidos
+
+El componente se detuvo o transmitió un error cuya causa exacta está en los detalles adjuntos. Anota la acción, el mensaje completo, la versión de la aplicación o programa auxiliar y una entrada reproducible. Abre el último trabajo aceptado; comunica los fallos repetidos en vez de forzar la operación.
+
+CDMW 0.12.0-alpha.8

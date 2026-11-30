@@ -1,0 +1,95 @@
+İleti çözüm kılavuzu
+
+### Ham baytlarla alternatif önizleme
+
+Ayrıntılar’ı açın ve Decoded preview failed satırının tamamını, seçili arşiv yolunu ve paketi kopyalayın. Raporunuza CDMW sürümünü ve işlemi ekleyin. Depolanan baytlardan alınan diziler nedeni belirlemez veya dosyanın bozuk olduğunu kanıtlamaz. 128 KB sınırı dosyaya değil metin taramasına uygulanır. Bir çözüm seçmeden önce asıl hatayı inceleyin.
+
+### Eksik dosyalar veya kaynaklar
+
+Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip yeniden tarayın.
+
+### Eksik veya uyumsuz yardımcı programlar
+
+Bir yardımcı program, kitaplık veya gerekli çalışma ortamı eksik, engellenmiş ya da başka bir derlemeye ait. Tam ve eşleşen CDMW dağıtımını kullanın, bildirilen yürütülebilir dosya yolunu kontrol edin. Hata çıktısını saklayın; ilgisiz sitelerden tek tek DLL indirmeyin.
+
+### Erişim reddedildi
+
+İşletim sistemi dosya erişimini reddetti. Klasör izinlerini ve dosya korumasını kontrol edin.
+
+### Kullanımdaki dosyalar
+
+Başka bir süreç dosyayı çakışan biçimde kilitliyor. Diğer işlemi kapatıp yeniden deneyin.
+
+### Disk alanı ve bellek
+
+İşlem yeterli disk alanı veya bellek elde edemedi. Çıktı ve geçici sürücüleri kontrol edin, gereksiz işleri kapatıp girdiyi küçültün. Kurtarma dosyalarını koruyun; güvenlik sınırını yükseltmek çözüm değildir.
+
+### Zaman aşımları
+
+Arka uç işlemi süre sınırını aştı. Son aşamayı inceleyip neden giderilince yeniden deneyin.
+
+### İptal edilen işlemler
+
+İşlem iptal edildi veya sahibi kapatıldı. İptal, girdinin bozuk olduğunu kanıtlamaz. Son kabul edilen çalışmayı saklayın ve yeniden denemeden önce çıktı ya da kurtarma raporunu inceleyin.
+
+### Desteklenmeyen işlemler
+
+Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullanın.
+
+### Geçersiz veya eksik dosya verileri
+
+Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya türünü ve eşleşen eşlikçi dosyaları doğrulayın; sonra değişmemiş özgün dosyayı deneyin veya desteklenen ayarlarla yeniden dışa aktarın. Ayrıştırma hatası tek başına oyun kurulumunun bozuk olduğunu kanıtlamaz.
+
+### Geçersiz değerler veya seçimler
+
+Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
+
+### Kaynak ve biçim sınırları
+
+Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi küçültün veya desteklenen parçalar halinde dışa aktarın. Biçim sınırı farklı bir iş akışı gerektirebilir; korumayı kaldırmayın veya kesilmiş sonucu zorlamayın.
+
+### İşlenecek içerik yok
+
+İşlemde kullanılabilir girdi, seçim, eşleşen sonuç veya bekleyen değişiklik yok. Filtreleri ve yolları kontrol edin, gereken verileri yükleyip istediğiniz içeriği seçin. Boş çıktı, dışa aktarma veya kurulumun başarılı olduğunu kanıtlamaz.
+
+### Mevcut veya çakışan çıktı
+
+Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip ayrı bir çıktı adı seçin veya aracın açık değiştirme akışını kullanın. Uyarıyı gizlemek için bilinmeyen dosyaları silmeyin veya çakışan modları birleştirmeyin.
+
+### Değişmiş veya güncelliğini yitirmiş durum
+
+Kaynak, seçim, revizyon veya sonuç artık etkin işlemle eşleşmiyor. Güncel kaynaktan yenileyip seçimi veya doğrulamayı tekrarlayın. Kabul edilen çalışmayı koruyun; eski yanıt yeni düzenlemelere uygulanmak yerine bilerek yok sayılabilir.
+
+### Bütünlük ve kimlik denetimleri
+
+Baytlar, özet, imza veya kaynak kimliği beklenen giriş ya da çıktıyla eşleşmiyor. Özgün dosyaları ve hata raporunu saklayın, eşleşen eşlikçi dosyaları geri yükleyin ve tekrarlanan yazmaları durdurun. Uyuşmazlığı gizlemek için bildirim dosyasını veya işlem kaydını değiştirmeyin.
+
+### Güvenlik ve kurtarma retleri
+
+İşlem yazma, geri alma veya geri yüklemenin güvenli olduğunu doğrulayamıyor. Yedekleri ve işlem kayıtlarını saklayın, kurtarma raporunu inceleyin ve tam olarak o hedef için belgelenen akışı izleyin. Onayı atlamayın veya kurtarma verilerini kaldırmayın.
+
+### Grafik ve işleme hataları
+
+İşleyici aygıt, yüzey, gölgelendirici veya doku kaynağını oluşturamadı ya da kullanamadı. Kabul edilen çalışmayı saklayın, bildirilen grafik arka ucunu ve desteklenen sürücüyü kontrol edip önizlemeyi yeniden açın. Tekrarlanan aygıt kayıplarını veya çökmeleri yerel günlükle bildirin; boş önizleme varlığın boş olduğunu kanıtlamaz.
+
+### Ağ bağlantısı ve sağlayıcı hataları
+
+Uzak hizmete ulaşılamadı veya hizmet başarısız yanıt verdi. Bağlantıyı, yapılandırılan hizmeti ve durumunu kontrol edin; belirtilen bekleme süresinden sonra yeniden deneyin. HTTP durumunu ve yanıt ayrıntılarını saklayın, paylaşmadan önce kimlik bilgilerini çıkarın.
+
+### Kimlik bilgileri, izinler ve kotalar
+
+Dış hizmet kimlik bilgilerini, erişimi veya kullanım sınırlarını reddetti. Seçilen sağlayıcıyı, hesap izinlerini ve kullanılabilir kotayı kontrol edin. Rapora hiçbir zaman API anahtarı, yetkilendirme başlığı veya özel belirteç eklemeyin.
+
+### Ayarlar, şemalar ve sürümler
+
+Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve yardımcıların eşleşen sürümlerini kullanın, belirtilen ayarı kontrol edin ve desteklenen biçimle yeniden açın veya dışa aktarın. Değiştirmeden önce özgün yapılandırmayı saklayın.
+
+### Çıktı ve yayımlama hataları
+
+Çıktıyı yazma, doğrulama veya yayımlama başarısız oldu. Hedefi, boş alanı, izinleri ve tam raporu kontrol edin. Hazırlanmış dosya mutlaka tamamlanmış çıktı değildir; yeniden denemeden, değiştirmeden veya kurmadan önce son yolu doğrulayın.
+
+### Beklenmeyen veya iletilen hatalar
+
+Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+
+CDMW 0.12.0-alpha.8

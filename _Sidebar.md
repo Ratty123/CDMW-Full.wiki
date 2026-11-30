@@ -22,13 +22,17 @@
 **Authoring**
 
 - [Mesh Editor](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mesh-editor)
-- [Placement & Animations](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations)
-- [Speed & Prefabs](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-speed-and-prefabs)
+- [Motion & Combat](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-placement-and-animations)
+- [Speed & Prefabs (moved)](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-speed-and-prefabs)
+- [Audio & Voiceover](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-audio-and-voiceover)
+- [Morph & Refit](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-morph-and-refit)
+- [Blender Bridge](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-blender-bridge)
 - [Textures](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-textures)
 
 **Utilities**
 
 - [Mod Management](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-mod-management)
+- [Projects & Conflicts](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-projects-and-conflicts)
 - [Independent items](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-independent-item-packages)
 - [Translations / Text Search](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-translations-and-text-search)
 - [Format Explorer / Research](https://github.com/Ratty123/CDMW-Full/wiki/Home#guide-formats-and-research)

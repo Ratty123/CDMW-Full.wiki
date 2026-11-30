@@ -24,13 +24,17 @@
 **Oluşturma**
 
 - [Mesh Düzenleyici](#guide-mesh-editor)
-- [Yerleştirme ve Animasyonlar](#guide-placement-and-animations)
-- [Hız ve Prefab'lar](#guide-speed-and-prefabs)
+- [Hareket ve Savaş](#guide-placement-and-animations)
+- [Hız ve Prefab'lar (taşındı)](#guide-speed-and-prefabs)
+- [Ses & Seslendirme](#guide-audio-and-voiceover)
+- [Biçimlendirme ve uyarlama](#guide-morph-and-refit)
+- [Blender Bridge](#guide-blender-bridge)
 - [Dokular](#guide-textures)
 
 **Yardımcı Araçlar**
 
 - [Mod yönetimi](#guide-mod-management)
+- [Projeler ve Çakışmalar](#guide-projects-and-conflicts)
 - [Bağımsız öğeler](#guide-independent-item-packages)
 - [Çeviriler / Metin Arama](#guide-translations-and-text-search)
 - [Format Gezgini / Araştırma](#guide-formats-and-research)
@@ -66,8 +70,8 @@
 | Alan | Araçlar |
 | --- | --- |
 | Varlıklar | [Yeni Öğe Oluştur](#new_item_studio), [Arşiv Tarayıcısı](#archive_browser), [Model Kitaplığı](#model_library), ve [Simge Oluşturucu](#icon_creator) |
-| Oluşturma | [Mesh Düzenleyici](#mesh_editor), [Yerleştirme ve Animasyonlar](#placement_studio), [Hız ve Prefab'lar](#speed_prefabs), ve [Dokular](#workflow_overview) |
-| Yardımcı Araçlar | [Mod yönetimi](#mod_management), [Format Gezgini](#format_explorer), [Çeviriler](#translation_studio), [Araştırma](#research), ve [Metin Arama](#text_search) |
+| Oluşturma | [Mesh Düzenleyici](#mesh_editor), [Hareket ve Savaş](#placement_studio), [Ses & Seslendirme](#audio_studio), [Biçimlendirme ve uyarlama](#morph_refit), [Blender Bridge](#blender_bridge), ve [Dokular](#workflow_overview) |
+| Yardımcı Araçlar | [Mod yönetimi](#mod_management), [Projeler ve Çakışmalar](#projects_conflicts), [Format Gezgini](#format_explorer), [Çeviriler](#translation_studio), [Araştırma](#research), ve [Metin Arama](#text_search) |
 
 - İlk çalıştırmada, [İlk Çalıştırma Kontrol Listesi](#first_run_checklist).
 - Uygulama Kompakt Çalışma Alanı ile açılır.
@@ -155,8 +159,8 @@ Herhangi bir şey başarısız olursa açın [Sorun Giderme ve Sınırlamalar](#
 | [Öğe Simgeleri](#guide-item-icons) | Varlıklar > Öğe Simgeleri |
 | [Mesh Düzenleyici](#guide-mesh-editor) | Oluşturma > Mesh Düzenleyici |
 | [Taslaklar ve Modlar](#guide-mesh-editor) | Oluşturma > **Taslaklar ve Modlar** |
-| [Yerleştirme ve Animasyonlar](#guide-placement-and-animations) | Oluşturma > Yerleştirme ve Animasyonlar |
-| [Hız ve Prefab'lar](#guide-speed-and-prefabs) | Oluşturma > Hız ve Prefab'lar |
+| [Hareket ve Savaş](#guide-placement-and-animations) | Oluşturma > Hareket ve Savaş |
+| [Ses & Seslendirme](#guide-audio-and-voiceover) | Oluşturma > Ses & Seslendirme |
 | [Dokular](#guide-textures) | Oluşturma > Dokular |
 | [Mod yönetimi](#guide-mod-management) | Yardımcı Araçlar > Mod yönetimi |
 | [Dosya Biçimlerini İncele](#guide-formats-and-research) | Yardımcı Araçlar > Dosya Biçimlerini İncele |
@@ -349,7 +353,7 @@ Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ö
 | Ayrıntılar | Yapılandırılmış meta veriler ve tanılama. | Boyutları, sıkıştırmayı, paket etiketlerini, dizeleri, içe aktarma özetlerini, önizleme teşhislerini ve uyarıları kontrol edin. |
 | Öğe Bulucu | Öğe bilgileri, yerelleştirme, simgeler ve arşiv ilişkileriyle desteklenen görsel öğe arama. | Öğe adına/kategorisine göre arama yapın, simgelere göz atın, arşiv girişlerine geri dönün ve çözümlenen öğe varlıklarından bir yerleşim kaynağı seçin. |
 | Mesh Eylemleri | İnceleme, dışa aktarma ve doğrudan mesh oluşturma. | Mesh Düzenleyici'de açın, OBJ/FBX ve bağımlılıklarını dışa aktarın, referansları inceleyin ve ilgisiz HKX/yerleştirme iş akışlarını ayrı tutun. |
-| Yerleştirme ve Animasyonlar | Ekipman yerleştirme ve animasyon incelemesi. | Ayrılmış çalışma alanını Oluşturma bölümünden açın. HKX fizik dosyaları, Araçlar menüsünden veya dosyanın bağlam menüsünden HKX Fizik Düzenleyicisi'nde açılır. |
+| Hareket ve Savaş | Ekipman yerleşimi, animasyon ve savaş incelemesi. | Ayrılmış çalışma alanını Oluşturma bölümünden açın. HKX fizik dosyaları, Araçlar menüsünden veya dosyanın bağlam menüsünden HKX Fizik Düzenleyicisi'nde açılır. |
 
 - Paket köklerini tarayın ve keşfedilen arşiv dizinini yerel olarak önbelleğe alın.
 - Yol, paket, klasör, olası rol, boyut ve önizlenebilirliğe göre filtreleyin, ardından gerektiğinde düz ve ağaç tarama arasında geçiş yapın.
@@ -362,7 +366,7 @@ Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ö
 - Kullanın **Vücut ve Yüz Bulucu** ile yaratıklar ve binekler dahil karakter modellerini ve görünüm çeşitlerini, küçük resimler ve bağımsız etkileşimli önizlemeyle inceleyin.
 - Kullanın **NPC Bulucu** ile bir NPC'yi adına ya da kimliğine göre bulun ve görünüm dosyasının listelediği her parçayı listeleyin: zırh, gövde, baş ve saç, her biri kendi `.pac` dosyasıyla birlikte.
 - Referans verilen model dokularını inceleyin, desteklenen meshleri bağımlılıklarıyla birlikte OBJ/FBX olarak dışa aktarın veya birini doğrudan Mesh Düzenleyici'de açın. Değiştirme/içe aktarma önizlemesi, takas, malzeme düzenleme ve doku aracı aktarımları Arşiv Tarayıcısı mesh eylemleri değildir.
-- Kullanın [Yerleştirme ve Animasyonlar](#placement_studio) desteklenen donanım yerleşimini, soketleri ve animasyon değiştirmelerini incelemek için.
+- Kullanın [Hareket ve Savaş](#placement_studio) desteklenen ekipman yerleşimini, soketleri, animasyon değişikliklerini ve bir hamlenin savaş olaylarını incelemek için.
 - Kullanın [Prefab Denetçisi](#prefab_inspector) ile bir prefab'ın nelerden oluştuğunu değiştirip mod olarak kaydedin.
 - DDS girdilerini burada düzenlemeden inceleyin ve çıkarın.
 - Yedeği Geri Yükle..., eski bir CDMW sürümünün oyunda değiştirdiği arşiv dosyalarını o sırada oluşturduğu yedekten geri yükler. Yazmadan önce sorar ve yalnızca o yedekteki dosyaları geri yükler. CDMW artık oyun arşivlerini kendisi değiştirmez; oluşturduğu her şey bir moddur. Bir dosyayı yalnızca CDMW'de ayarlı oyun klasörünün içine geri yazar; başka bir oyun klasörü için yapılmış bir yedek, hiçbir şey yazılmadan reddedilir ve mesaj dosyanın adını verir.
@@ -546,29 +550,29 @@ Ses aramaları önce bankaları ve metin meta verilerini kontrol eder.
 
 #### Bir eylem grafiğini düzenleme
 
-1. Arşiv Tarayıcısı'nda **Eylem Grafikleri**'ne tıklayın ve **Karaktere Göre Eylem Grafiği Bul...** seçeneğini seçin, bir karakterin silah yuvasını seçin ve **Grafiği Düzenle**'ye tıklayın. Bir eylem grafiğine (.paac) sağ tıklayıp **Eylem Grafiğini Düzenle...** seçeneğini de seçebilirsiniz.
+1. Arşiv Tarayıcısı'nda **Eylem Grafikleri**'ne tıklayın ve **Karaktere Göre Eylem Grafiği Bul...** seçeneğini seçin, bir karakterin silah yuvasını seçin ve **Grafiği Düzenle**'ye tıklayın. Bir eylem grafiğine (.paac) sağ tıklayıp **Eylem Grafiğini Düzenle (Deneysel)...** seçeneğini de seçebilirsiniz.
 1. Bul penceresi her yuvanın altında o yuvanın grafiğinin içerdiği grafikleri listeler. Hangi grafiğin oynatılacağı kuşanılan silahlara bağlıdır; bu yüzden o teçhizatın yuvasını ve içerdiği grafikleri kontrol edin: Kliff'in çift silahlı bekleme duruşu, SubWeapon grafiğinin içerdiği dualweapon_upper'dan gelir.
 1. Animasyonlar sekmesinde bir animasyon seçin. Klibini veya karışım alanını değiştirip **Bu Animasyon İçin Ayarla**'ya tıklayın; aynı klibi oynatan diğer animasyonlar kendininkini korur.
 1. **Klip Uzunluğunu Kullan**, animasyonun Klip bitişini Klip alanındaki klibin uzunluğuna ayarlar. **Arşiv Tarayıcısı'nda Göster** o klibi bulur; böylece düzenleyici açıkken onu önizleyebilirsiniz.
 1. Seçili klibi hangi diğer grafiklerin oynattığını ve onları hangi karakterlerin kullandığını görmek için **Bu Klibi Oynatan Diğer Grafikler...**'e tıklayın. Oyun grafiği karaktere ve eldeki silaha göre seçer; bu yüzden değişmesi gereken her grafiği işaretleyin ve **İşaretli Grafiklerde Değiştir**'e tıklayın. Dışa aktarırken aynı modda aynı klip değişikliğini alırlar.
 1. Zamanlama altındaki Yeni sütununa yeni zamanlama değerleri yazın. Sekmelerin üstündeki grafik hız oranı grafiğin tamamını ölçekler.
 1. Kaçınma ve yuvarlanma gibi bazı hareketler karakterin alt gövde grafiğinden oynatılabilir (Kliff için basic_lower). Bir zamanlama değişikliği oyunda görünmüyorsa o grafiği de kontrol edin.
-1. Kare olayları altında bir olay seçerek soketini, ekipman parçasını, efektini, prefab'ını veya sekanslayıcısını ya da bir soket olayının modunu ve geçiş süresini değiştirin. Yalnızca bu animasyon veya Bu olayı kullanan her animasyon seçeneğini seçin, ardından **Olay Alanlarını Ayarla**'ya tıklayın.
+1. Kare olayları altında, soketini, ekipman parçasını, efektini, prefab'ını veya sequencer'ını ya da bir soket olayının modunu ve karışım süresini değiştirmek için bir olay seçin. Yalnızca bu animasyon veya Bu olayı kullanan her animasyon seçeneğini belirleyin, ardından **Olay Alanlarını Ayarla**'ya tıklayın. Savaş olayları (saldırı, mermi, ses, seslendirme, zaman ölçeği, kamera sarsıntısı, döndürme ve illüzyon) ayrıca tür tanımlı sayıları listeler ve ses olayları Wwise adlarını gösterir; bir sayının oyunda ne yaptığı kanıtlanmamıştır.
 1. Adlar ve Yollar sekmesinde bir tablo seçin, bir girdi seçin ve grafikteki her kullanımını değiştirmek için **Her Yerde Değiştir**'e tıklayın.
 1. **Uygula ve Yeniden Oku**'ya tıklayın. Tablolar ve değişiklik listesi artık düzenlenen grafiğin içeriğini gösterir.
 1. **DMM Modunu Dışa Aktar...**'a tıklayın, moda bir ad verin ve **DMM'ye gönder**'e tıklayın; ardından DMM'de etkinleştirip Mount'a tıklayın. **Mod Klasörünü Kaydet...** aynı mod klasörünü başka bir yere yazar.
 1. Birden çok grafiği tek bir mod olarak yayımlamak için her grafiği, Bu adlı bir modda zaten bulunan diğer grafikleri koru işaretliyken aynı mod adıyla dışa aktarın. Bir moda daha sonra devam etmek için **Eylem Grafikleri**'ne tıklayın, **Eylem Grafiği Modunu Aç...** seçeneğini seçin ve klasörünü seçin.
 
-Yalnızca yukarıda listelenen alanlar değişebilir.
+Burada yalnızca yukarıda listelenen alanlar değiştirilebilir.
 
 > [!NOTE]
-> - Dallar, koşullar ve kare olaylarının diğer içeriği orijinal haliyle kalır; paylaşılan commonactioninfo tabloları düzenlenemez.
-> - CDMW bir klip, karışım alanı veya sekanslayıcı oyunun arşivlerinde yoksa ya da bir soket, parça veya efekt adı grafikte yoksa uyarır; karakterin sahip olmadığı bir soket veya parça hiçbir şey yapmaz.
+> - Dallar, koşullar ve diğer kare olayı içerikleri gönderildiği gibi kalır ve paylaşılan commonactioninfo tabloları düzenlenemez; Hareket ve Savaş savaş pencerelerini ve dal penceresi değerlerini düzenler, kare olayları ve pencereler ekler veya kaldırır.
+> - CDMW, bir klip, karışım alanı veya sequencer oyunun arşivlerinde yoksa ya da bir soket, parça veya efekt adı grafikte yoksa uyarır; karakterde olmayan bir soket veya parça hiçbir şey yapmaz.
 
 Yeni bir klip daha uzun veya kısaysa animasyonun başlangıç ve bitiş zamanlarını ayarlayın.
 
 > [!WARNING]
-> Klip değişiklikleri (klibi oynatan her grafik değiştirildiğinde), grafik hız oranı ve hız pencereleri oyunda çalıştı; diğer zamanlama değerleri ve olay düzenlemeleri oyunda henüz test edilmedi.
+> Klip değişiklikleri (klibi oynatan her grafik değiştirildiğinde), grafik hız oranı ve hız pencereleri oyunda çalıştı; diğer zamanlama değerleri ve olay düzenlemeleri henüz oyunda denenmedi.
 
 - Varlık Ailesi bir klibin olay meta verilerini, mesafe LOD’unu ve diğer seslendirme dillerindeki kopyalarını Yol düzeni olarak listeler.
 - Bir dudak senkronu klibi ile aynı ad ve dildeki seslendirme repliği Replik adı olarak eşleştirilir; iki dosya da birbirini adlandırmaz.
@@ -577,29 +581,31 @@ Yeni bir klip daha uzun veya kısaysa animasyonun başlangıç ve bitiş zamanla
 - Arama salt okunurdur ve iptal edilebilir. 32 MiB üzerindeki dosyalar atlanır; arama, okunan toplam bayt sayısı için sabit bir sınır olmadan, boyutu sınırlı gruplar halinde en fazla 2.000 sonuca kadar sürer.
 - Atlanan, okunamayan ve desteklenmeyen dosya sayılarını kontrol edin; eşleşme bulunmaması varlığın kullanılmadığı anlamına gelmez.
 
-Hareketlerin, prefab efektlerinin veya yapay zekâ hareketinin hızını değiştirmek için şunu kullanın: [Hız ve Prefab'lar](#speed_prefabs) (Oluşturma altında).
+Hamlelerin ne kadar hızlı oynayacağını değiştirmek için şunu kullanın [Hareket ve Savaş](#placement_studio) Oluşturma altında.
 
 > [!WARNING]
-> **Eylem Grafikleri**'ne tıklayıp Hız ve Prefab'lar (deneysel)... seçeneğini seçin ya da bir eylem grafiğine (.paac) sağ tıklayarak onu o grafiğin setiyle açın.
+> **Eylem Grafikleri**'ne tıklayıp Hareket ve Savaş'ta Animasyon Hızı (Deneysel)... seçeneğini seçin veya bir eylem grafiğine (.paac) sağ tıklayın; Hamleler ve Hız > Hız o grafiğin setinde açılır.
+
+Hareket ve Savaş'ta aç, grafiğin savaş olaylarını ve kombolarını gösterir.
 
 > [!WARNING]
 > Oyun Tablosu Değerlerini **Düzenle** ayrıca yapay zekâ hareket hızlarını ve itilen nesne hızını da sunar (deneysel, oyunda test edilmedi).
 
 #### Oyun tablosu değerlerini düzenleme
 
-1. Arşiv Tarayıcısı'nda bir oyun veri tablosuna (`.staticinfoheader` veya `.staticinfobody`), örneğin inventory veya dropsetinfo, sağ tıklayın ve **Oyun Tablosu Değerlerini Düzenle...** seçeneğini seçin.
-1. Bir tablo seçip **Tabloyu yükle**'ye tıklayın, ardından bir satır seçin. Satırları filtrelemek için bir adın veya anahtarın bir kısmını yazın.
-1. Bir değer seçin, yeni değeri yazın ve **Değeri ayarla**'ya tıklayın. Değişiklik listesi bu modun tüm tablolardaki her değişikliğini toplar.
-1. Moda bir ad verin ve **DMM Modu Yaz…**'a tıklayın, ardından modu DMM'de etkinleştirip Mount'a tıklayın.
+1. Arşiv Tarayıcısı'nda kodu çözülmüş bir oyun veri tablosu (`.staticinfoheader` veya `.staticinfobody`) seçip **Tabloyu Düzenle...** düğmesine tıklayın veya sağ tıklayıp **Oyun Tablosu Değerlerini Düzenle...** seçeneğini seçin.
+1. Desteklenen herhangi bir tabloyu seçip **Tabloyu yükle**'ye tıklayın. Yaygın oynanış tabloları küratörlü etiketlerle açılır; anahtarlar, sayımlar ve referans kimlikleri salt okunur kalırken doğrulanmış tüm sabit genişlikli sayıları veya anahtarları düzenlemek için **Tüm güvenli değerler (Deneysel)** (diğer kodu çözülmüş tablolarda otomatik etkindir) kutusunu işaretleyin.
+1. Satırları yerelleştirilmiş ad, dahili ad veya anahtara göre filtreleyin (gerekirse Daha fazla göster kullanın), alanları filtreleyin ya da bağlam için **Salt okunur alanları göster** seçeneğini işaretleyin. Türsüz ham alanlarda okunabilir sayılar görmek veya yazmak için İşaretsiz tamsayı, İşaretli tamsayı ve Ondalıklı arasında geçiş yapın.
+1. Bir değer seçin, yeni değeri yazıp **Değeri ayarla**'ya tıklayın veya Toplu düzenleme (isteğe bağlı Min ve Maks ile Ayarla, Çarp veya Ekle) kullanıp eşleşen satırları tek seferde eklemek için **Moda ekle**'ye tıklayın.
+1. Moda ad verin ve **DMM Modu Yaz…** düğmesine tıklayın, ardından DMM'de etkinleştirip Mount'a tıklayın. Daha önce yazdığınız bir tablo modunu yeniden yüklemek için **Mevcut Modu Aç…**, düzenlenen tablo dosyalarını bir klasöre kaydetmek için **Gevşek Dosyaları Dışa Aktar…** kullanın.
 
-- Sunulan değerler şunlardır: ganimet setlerindeki çanta boyutları, düşme şansları ve adetler, bir NPC'nin ekipmanını düşürme şansı, her seviye için deneyim, yetenek seviyeleri ve bekleme süreleri, kelle ödülü artışları, paralı asker sınırları ve oynanış anahtarları.
-- Düşme şansları milyonda bir birimindedir: 1.000.000 her seferinde demektir.
+- **DMM Modu Yaz…** uyumlu modları **Çakışma Denetçisi** ve **Yama Sağlığı** araçlarının birleştirip yeniden temellendirebilmesi için mod bildirimine .cdpatch tarifleri gömer.
+- Düşme şansları milyonda bir cinsindendir: 1.000.000 her seferde demektir.
 
 > [!NOTE]
-> - DLC'nin değiştirdiği satırlar DLC'nin diğer değerlerini korur; yalnızca DLC'de bulunan satırlar ise değiştirilemez, çünkü DMM bir modun DLC tablosu kopyasını kabul etmez.
-> - Tablo değişikliklerini yeni bir öğeyle birlikte dağıtmak için Yeni öğe oluştur'un İstatistikler adımındaki **Oyun tablosu değişiklikleri…** seçeneğini kullanın; öğe paketleri (.cdmw) bunları içermez.
+> Yalnızca sabit genişlikli değerler değişebilir (metin düzenleme veya satır ekleme yoktur); yalnızca DLC'de bulunan satırlar DMM uyumluluğu nedeniyle değiştirilemez ve bu değişikliklerin hiçbiri oyunda test edilmemiştir.
 
-Bu değişikliklerin hiçbiri oyunda test edilmedi.
+Yeni bir öğeyle tablo değişiklikleri göndermek için Yeni Öğe Oluştur'un İstatistikler adımındaki **Oyun tablosu değişiklikleri…** seçeneğini kullanın.
 
 #### Sesleri değiştirme ve ses bankalarını düzenleme
 
@@ -694,7 +700,7 @@ Boy, baş ölçeği, renkler ve kaydırıcılar bildirilir ancak FBX dosyaların
 | Bir karakter veya öğe modeli bulun | Dosya köküne, klasöre veya oyun içi adına göre arama yapın; **Öğe Adı** mevcut olduğunda sütun. | Araç ipucu, ikinci bir tablo sütununu güvenle harcamadan doğrudan adları ve çıkarımlı gezinme kanıtlarını tanımlar. |
 | Hangi kopyanın etkin olduğunu söyleyin | Salt okunur **Eyalet** sütun. | **Aktif mod** şu anda orijinal üzerinden kazanan yedek veridir; **Gölgeli orijinal** veya **Önceliği bastırılan mod** aynı sanal yola sahip başka bir satırın önceliğe sahip olduğu anlamına gelir. |
 | Bir model tarafından kullanılan dokuları bulun | Modeli seçip tıklayın **Varlık Ailesi**. | Çözüldü, uygulamanın bir arşiv girişi bulduğu anlamına gelir; kısmi, meta verilerin mevcut olduğu ancak bazı doku kod çözme veya arşiv verilerinin eksik olduğu anlamına gelir. |
-| Ekipman yerleşimini gözden geçirin | Açın **Yerleştirme ve Animasyonlar**. | Hedefi ve değiştirmeyi hazırlayın, yerleşimlerini ve animasyonlarını karşılaştırın, ardından dışa aktarmadan önce dosyaların tamamını inceleyin. |
+| Ekipman yerleşimini gözden geçirin | Açın **Hareket ve Savaş**. | Hedefi ve değiştirmeyi hazırlayın, yerleşimlerini ve animasyonlarını karşılaştırın, ardından dışa aktarmadan önce dosyaların tamamını inceleyin. |
 | Malzeme değerlerini bul | Gevşek `.pac_xml`, `.pam_xml`, `.pamlod_xml`veya `.pami` yardımcı dosyalar. | Ek dosyayı ve Varlık Ailesini salt okunur bağlam olarak inceleyin. Mesh Düzenleyici, malzeme bağımlılıkları kayıtlı olan desteklenen parçalar için deneysel **Parıltı**, Yarı Saydamlık ve **Gölgelendirici deneyleri** sunar. |
 | Seçilen bir dosyayı anlayın | Açın **Ayrıntılar**. | Ayrıntılar arasında paket, ham/depolanmış boyut, sıkıştırma, önizleme tanılamaları, okunabilirlik bulunur dizeler ve içe aktarma özetleri. |
 
@@ -811,8 +817,8 @@ Düzenlemeleri yeniden kullanmak için **Prefab Düzenleme JSON'unu Dışa Aktar
 - [Kimlik](#new_item_studio-3)
 - [Bir pakete devam et](#new_item_studio-4)
 - [Model ve Yerleştirme](#new_item_studio-5)
-- [İstatistikler ve Fiyatlar](#new_item_studio-6)
-- [Efektler ve avantajlar](#new_item_studio-7)
+- [İstatistikler, Avantajlar ve Fiyatlar](#new_item_studio-6)
+- [Görsel Efektler](#new_item_studio-7)
 - [Dağıtım](#new_item_studio-8)
 - [Çıktı](#new_item_studio-9)
 - [Sorun giderme](#new_item_studio-10)
@@ -836,8 +842,8 @@ Düzenlemeleri yeniden kullanmak için **Prefab Düzenleme JSON'unu Dışa Aktar
 1. **Şablon**: dahili adları, öğe anahtarlarını, ekipman türlerini veya mevcut herhangi bir oyun dili adını arayın. Tablo, mevcut olduğunda İngilizce adları görüntüler.
 1. **Kimlik**: tahsis edilen kimlikleri koruyun veya Manuel'i seçin. İngilizce adlar gereklidir; eksik öğe dili girişleri İngilizceye geri döner.
 1. **Model ve Yerleştirme**: şablonu saklayın veya glTF, GLB, OBJ, DAE, FBX veya ZIP'yi içe aktarın. FBX'nin yapılandırılmış dönüştürücüye ihtiyacı var. Yerleştirmeyi, malzemeleri, çeşitleri, boyaları ve simgeyi inceleyin.
-1. **İstatistikler ve Fiyatlar**: ham oyun değerlerini şablonla karşılaştırın. Gelişmiş istatistik düzenlemeleri deneysel olmaya devam ediyor.
-1. **Efektler ve avantajlar**: oynanış avantajlarını görsel efektlerden ayrı olarak seçin. Dört avantaj varsayılan sınırdır; beşten sekize kadar deneysel mod gerektirir. Planlamadan önce aşamalı efekt yerleşimi uygulayın.
+1. **İstatistikler, Avantajlar ve Fiyatlar**: ham oyun değerlerini şablonla karşılaştırın, oynanış avantajlarını, yuvaları ve bonusları seçin; onarımları, öğe kurallarını ve oyun tablosu düzenlemelerini bir özet kartının yanındaki sekmelerde gözden geçirin. Gelişmiş istatistik düzenlemeleri deneysel kalır.
+1. **Görsel Efektler**: görsel efekti oynanış avantajlarından ayrı seçin, yerleştirin ve Sahne sekmesinde değerlendirin. Planlamadan önce hazırlanan efekt yerleşimini uygulayın.
 1. **Dağıtım**: mağazaları, üretim tariflerini, desteklenen ödül kaynaklarını ve öğe gruplarını inceleyin. Kaydedilen dağıtım yolları son plana dahil edilir.
 1. **Çıktı**: **Plan oluştur** salt okunurdur. Bir DMM mod klasörü veya .cdmw öğe paketi dışa aktarın.
 
@@ -914,7 +920,8 @@ Yeni modellerin boyaları kendi model yolu satırlarını ve desteklenen malzeme
 
 ### Tablolar
 
-- **Yeni tablo...**, **Şablon** sayfasında Bul'un yanında, kendi resimlerinizi yeni tablolar olarak ekler.
+> [!WARNING]
+> **Yeni tablo (Deneysel)...**, **Şablon** sayfasında Bul'un yanında, kendi resimlerinizi yeni tablolar olarak ekler.
 
 1. Bir çerçeve (oyunun tablolarının kullandığı çerçeveler, boyuta göre sıralı), bir PNG veya JPG resmi ve resmin tuvali doldurup doldurmayacağını ya da tamamen gösterileceğini seçin.
 
@@ -1058,9 +1065,32 @@ Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
 > [!NOTE]
 > Paylaşılan küçültme kurallarını değiştirdiği için eşya paketi yerine DMM çıktısı oluşturun ve oyunda test edin; önizleme bunu göstermez.
 
+- Görünüm; **Parıltı**, Yarı saydamlık, Yüzey ve gölgelendirici deneylerini kartlar halinde toplar.
+- Malzeme cilası ve haritalar altı cila ön ayarı sunar; **Seçili parçaya uygula** seçili parçanın Yüzey rengini, pürüzlülüğünü ve metalikliğini bir başlangıç noktası olarak ayarlar.
+- Ayrıca şablon modelin doku haritalarını küçük resimleriyle listeler.
+- **Değiştir…** bir haritayı yalnızca DMM dışa aktarımı için değiştirir ve **Sıfırla** kaynağı geri koyar; önizleme kaynak dokuyu göstermeye devam eder.
+
+> [!NOTE]
+> Renk haritaları görüntü kabul eder, diğer haritalar DDS gerektirir.
+
+**Plan oluştur**; bir öğe paketi, varyantları olan bir öğe veya artık bu bilgisayarda saklanmayan bir değiştirme için durur ve nedenini söyler.
+
+- **PBR / maskeleri 3D'de boya…** modeli Mesh Düzenleyici'de açar; orada 3D PBR Boyama'yı seçersiniz.
+- **Blender'da Düzenle…** model Mesh Düzenleyici'de zaten açıksa onu hemen Blender'a gönderir, değilse önce orada açar.
+
+Boyalar sayfasında Test boyaları (yalnızca görünüm alanı) bulunur.
+
+> [!NOTE]
+> Şunu işaretleyin: **Test boyalarını modelde önizle**, şunun altından bir yuva seçin: **Şuna uygula:** ve şuradan bir renk örneği: **Palet:**, oyunun boya renk gruplarını listeler; oyun klasörü okunamazsa etiketli, seçilmiş bir küme sunar.
+
+- **Özel renk…** herhangi bir renk seçer.
+- **Maske kanalları** R, G ve B bölgelerini vurgular ve önizlemeyi Katman maskesi görünümüne geçirir.
+- **Boya maskesini 3D'de boya…** Mesh Düzenleyici'yi açar.
+- Test boyaları taslağa veya bir dışa aktarmaya asla girmez ve hiçbir boya oyunda palet renkleriyle karşılaştırılmadı.
+
 <a id="new_item_studio-6"></a>
 
-### İstatistikler ve Fiyatlar
+### İstatistikler, Avantajlar ve Fiyatlar
 
 1. Değiştirmeden önce ham değerleri şablonla karşılaştırın.
 
@@ -1068,6 +1098,14 @@ Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
 
 > [!WARNING]
 > Gelişmiş istatistikler, ek seviyeler ve bonuslar deneyseldir; düzenleyicinin bir sayıyı kabul etmesi oyunun onu amaçlandığı gibi yorumladığını kanıtlamaz.
+
+> [!NOTE]
+> Öğenin ham değerlerinin canlı özetinin yanında beş sekme bulunur; denge hakkında yargıda bulunmaz.
+
+- **Savaş İstatistikleri ve Fiyatlar**: geliştirme merdivenini ve fiyatları düzenleyin. Bir istatistik sütunu seçin, ardından şunu seçin: **Merdiven eğrisi** (Doğrusal, Yumuşak geçiş, Üstel veya × Çarpan) ve şunu seçin: **Seçili istatistik sütununa uygula** seviyelerini yeniden yazmak için.
+- **Avantajlar, Yuvalar ve Bonuslar**: avantajları aranabilir listelerden seçin; liste şu seçeneklerle daraltılır: **Hepsi**, **İstatistik Taşları** ve **Abyss Yetenekleri** çipleri. Dört avantaj varsayılan sınırdır; beşten sekize deneysel mod gerekir. Soket kilidi açma maliyetlerinde bir Malzeme seçici vardır ve doğal bonuslar gönderilen aralık içinde geliştirme seviyeleri boyunca ölçeklenebilir.
+- **Üretim, Onarımlar ve Çıkarma** ve **Öğe Kuralları ve Gelişmiş**: aşağıdaki Öğe ayarları sayfaları. Geliştirme ve üretim tarifleri **Dağıtım** içinde kalır.
+- **Oyun Tabloları / .cdpatch**: diğer oyun tablolarındaki değerleri değiştirin veya şunu seçin: **.cdpatch tarifini iliştir…** yardımcı tablo kuralları eklemek için. Her ikisi de yalnızca DMM mod klasörlerine ulaşır. **Plan oluştur**; bir öğe paketi, Yeni Öğe Oluştur'un yazmadığı bir tablo, oyunda bulunmayan bir tablo veya reddedilen ya da çakışan bir tarif için durur ve nedenini söyler.
 
 - Kademe, Gerekli seviye ve En yüksek dayanıklılık değiştirilene kadar şablondan devralınır.
 - **Sıfırla**, devralmayı geri getirir.
@@ -1163,24 +1201,21 @@ Farklı bir rig reddedilir ve mesaj en çok kayan kemiği belirtir.
 
 <a id="new_item_studio-7"></a>
 
-### Efektler ve avantajlar
+### Görsel Efektler
 
-1. Efektlere göz atın, kategoriye veya zamansal davranışa göre süzün ve seçili efekti yerleştirilmiş önizlemede inceleyin.
-1. Katmanları, yayıcıları ve bağlantı yerleşimini kontrol edip planlamadan önce bekleyen değişiklikleri uygulayın.
+1. Efektlere göz atın, kategoriye veya zamanlamaya göre filtreleyin ve seçili efekti yerleştirilmiş önizlemede inceleyin.
+1. Katmanları, yayıcıları ve bağlama yerleşimini gözden geçirin, ardından planlamadan önce hazırlanan değişiklikleri uygulayın.
 
-- Görsel efektler ile oynanış avantajları ayrıdır.
+- Görsel efektler ve oynanış avantajları ayrıdır; avantajları İstatistikler, Avantajlar ve Fiyatlar bölümünde seçin.
 
-> [!WARNING]
-> Deneysel yüksek sınırı bilinçli olarak denemiyorsanız varsayılan dört avantaj sınırını koruyun.
+- Sahne sekmesi yalnızca önizlemenin nasıl göründüğünü değiştirir; dışa aktarılanı asla değiştirmez.
+- **Arka plan** Stüdyo, Karanlık Arena, Alacakaranlık ve Gece Meşalesi seçeneklerini sunar (ortam ışığını buna göre kısar).
+- **Öğeyi efektle aydınlat** parlayan parçacıklardan ve yıldırımlardan öğeye ve zemine en fazla dört kümelenmiş nokta ışık ekler.
+- **Hareket** (Statik, Hafif salınım, Silah savurma, Yörünge hareketi), yerel olmayan parçacık ve şeritlerin dünya uzayında iz bırakması için sahne öğesini hareket ettirir ve **Sahne zeminini göster** zemin düzlemini açıp kapatır.
+- Bir yayıcıyı gizlemek için işaretini kaldırın, **Seçileni yalnız göster** ile yalnızca birini yalıtın veya **Tümünü göster** ile tümünü geri yükleyin.
 
-> [!NOTE]
-> Sprite parçacıkları kullanılmayan mesh referanslarını yok sayar; böylece eksik mesh dosyaları onları gizlemez.
-
-- Mesh parçacıkları geometrilerini korur.
-- Şerit izleri ve hareketli yayıcı yolları tam olarak simüle edilmez.
-- Ana yayıcının parçacık üretim sayısı sıfırsa ona bağlı parçacıklar da üretilmez.
-- Torch 4'teki alev gibi sonsuz ömürlü parçacıklar, önizlemede tanımlı ömürlerinin bittiği yerde kalır ve animasyonlarını oynatmaya devam eder; oyunun onları sonrasında nasıl hareket ettirdiği çözülmedi.
-- Varsayılan olarak açık olan Döngü, bir kez oynayan efektleri yeniden oynatır.
+- HDR geçişi parçacık başına kırpma olmadan toplamsal parıltıyı biriktirir; sahne kopyası kırılması, 2D RG bozulması, ayrı maske/taban/normal dokuları, işaretli Fresnel kenarları, aydınlatılmış alfa duman, GPU örnekli ağlar, bağlantılı kübik B-spline şeritleri, çapraz ışınlar, 3D vektör alanları, 128 örnekli spline yolları ve üst-alt alt yayıcı taşıyıcıları çizer.
+- Bunlar gölgelendirici çözümlemesi ve oyun varlıklarına göre ayarlanmış çevrimdışı yaklaşımlardır; dışa aktarılan efektleri oyunda doğrulayın.
 
 <a id="new_item_studio-8"></a>
 
@@ -1359,14 +1394,15 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - [Mesh Düzenlemeyi Bitir](#mesh_editor-11)
 - [Aynı anda birden fazla mesh](#mesh_editor-12)
 - [Dokuları düzenleme](#mesh_editor-13)
-- [Malzeme renkleri](#mesh_editor-14)
-- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-15)
-- [Mesh dosyasını dışa aktar](#mesh_editor-16)
-- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-17)
-- [Mod Oluştur](#mesh_editor-18)
-- [Klavye kısayolları](#mesh_editor-19)
-- [Blender ile gidiş dönüş](#mesh_editor-20)
-- [Uygulamalı örnekler](#mesh_editor-21)
+- [3D PBR Boyama (deneysel)](#mesh_editor-14)
+- [Malzeme renkleri](#mesh_editor-15)
+- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-16)
+- [Mesh dosyasını dışa aktar](#mesh_editor-17)
+- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-18)
+- [Mod Oluştur](#mesh_editor-19)
+- [Klavye kısayolları](#mesh_editor-20)
+- [Blender ile gidiş dönüş](#mesh_editor-21)
+- [Uygulamalı örnekler](#mesh_editor-22)
 
 </details>
 
@@ -1385,7 +1421,9 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 
 ### Bir mesh aç ve düzenle
 
-- Desteklenen bir PAC, PAM veya PAMLOD için Mesh Düzenleyicide Aç'ı seçin. İçe aktarılan geometri, mevcut **Free Edit** rotasını kullanır.
+- Arşiv Tarayıcıda desteklenen bir PAC, PAM veya PAMLOD için Ağ Düzenleyicide Aç seçeneğini seçin ya da **Yerel Model Aç...** (veya `Ctrl+Shift+P`) tuşuna basarak gevşek veya oyun dışı bir PAC, PAM ya da PAMLOD dosyasını arşive paketlemeden veya oyun arşivlerini yüklemeden doğrudan diskten açın.
+- Desteklenen dosyaları Ağ Düzenleyiciye (3D görünüm alanı dahil) sürükleyip bırakabilirsiniz: `.pac`, `.pam`, `.pamlod`, mod klasörleri, düzenlenebilir gidiş-dönüş paketleri veya `.glb`/`.gltf`/`.fbx`/`.obj`/`.dae` değiştirmeler, `.paa` poz klipleri veya resim/DDS dokuları (Dokular > **Düzenle** içinde açılır).
+- Yerel bir model için CDMW önce aynı klasördeki materyal yan dosyalarını, `.dds` dokuları ve `.pab` iskeletleri önce dosyanın klasöründen yükler, kalan oyun referansları için ise yüklü oyun arşivlerini kullanır. Oyun yolu içermeyen tekil bir dosya GLB/FBX/OBJ olarak dışa aktarılabilir veya **PAC'ı Farklı Dışa Aktar…** (kaynak dosyanın üzerine yazmayı reddeder); buna karşılık **Mod Oluştur** oyuna göreli bir klasör yolu gerektirir.
 - Etkin olduklarında seçim, dönüşümler, fırçalar, topoloji, temizleme, normaller, UV'ler, katmanlar ve Morph & Refit araçlarını kullanın. Devre dışı olan her denetim sınırını açıklar.
 - **Exact Game Asset**, korumalı kaynak kayıtlarını korur. **Free Edit**, yeni doğrulanmış bir çıktı için desteklenen geometri değişikliklerine izin verir.
 - Geometri Katmanları PAC dosyaları için Tam çıktıda da çalışır: Seçimi kopyala ve Yeni Katman Olarak Yapıştır; bitirdiğinizde her kopya geldiği oyun Parçasına yalnızca en yüksek ayrıntı düzeyinde yazılır. Kopya o Parçanın sınırları içinde kalmalıdır; PAM, PAMLOD ve Archive Refit yeni geometri için **Serbest Düzenleme** gerektirir.
@@ -1409,8 +1447,9 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - Görünümü döndürdüğünüzde ışıklar yerlerinde kalır ve oyundaki eşya simgelerine göre ayarlanmıştır.
 - Önizleme kendi aydınlatmasını ve son işlemesini kullanır.
 
-1. Stüdyo (sabit ışıklar) altında **Görünüm** panelindeki Islaklık, Pozlama ve Işık döndürme kaydırıcıları ağı veya dosyalarını değil, yalnızca 3D görünümün görünüşünü değiştirir.
-1. **Sıfırla** onları geri alır.
+1. Stüdyo (sabit ışıklar) altında 3D görünümün sağ üstündeki **Görünüm** Gölgelendirmesi çubuğu ve açılır penceresi (ve Mesh Düzenleyici'deki Görünüm paneli) altı yerleşik aydınlatma ortamı (Stüdyo, Pywel gün ışığı, Pywel gün batımı, Kapalı orman, Ay ışıklı gece ve Meşaleli iç mekân), isteğe bağlı özel .hdr HDRI yükleme ile Işık döndürme, Pozlama, Dünya Opaklığı, Bulanıklık ve Islaklık kaydırıcılarını sunar.
+
+- Bunlar ağı veya dosyalarını değil yalnızca 3D görünümün görünüşünü değiştirir; **Sıfırla** onları geri alır.
 
 - **Görünüm** modu, arka plan rengi, ışık ve zemin ayarları Mesh Düzenleyicide ve 3B önizlemelerde ortaktır.
 - Yeni Öğe Oluştur'da önizlemeye özel seçenek: **Karanlık mod** veya **Genel ayarları kullan**seçilebilir.
@@ -1762,16 +1801,43 @@ Replace Existing Hairstyle onu yine de dışa aktarabilir.
 
 - Modelin iskeleti gerekir; “Arşiv Tarayıcısı” bunu otomatik olarak bağlar.
 
-1. “**Aktif kemik**” alanından kemiği seçin; “**Kemikleri ara**” kemiği adına göre bulur. “**Ağırlık renkleri**”, kemiğin etkisini maviden (%0) altın rengine (%100) kadar gösterir.
+1. Aktif kemiği seçin; **Kemikleri ara** onu adıyla bulur, Görünümde kemik seç ise bunun yerine bir kemik noktasına tıklamanızı sağlar. **Ağırlık renkleri**, etkisini maviden (%0) altın sarısına (%100) kadar gösterir.
 1. Köşeleri seçin, ardından “**Ağırlık adımı**” değeriyle “**Ağırlık +**” veya “**Ağırlık -**” kullanın ya da “**Ağırlıkları Normalleştir**” veya “**Orijinalden aktar**” seçeneğini kullanın.
 1. Boynuz gibi sert bir parçanın tek bir kemiği takip etmesini sağlamak için parçayı seçin, o kemiği seçin ve ağırlığını “**Ağırlık +**” ile %100 olana kadar artırın.
 
-- Oyundaki bir köşe altı kemiği, kumaşta ise dört kemiği destekler.
-- “**Kemiği çerçevele**” ve “**Etki alanını çerçevele**” yalnızca kamerayı hareket ettirir.
+Kemik listesi iskeleti izler ve Düzenlenebilir (PAC paletinde) ile başlar: bu dosyanın ağırlık sakladığı kemikler, yalnızca bunlar ağırlıklandırılabilir.
 
 > **ℹ️ Bilgi**
 >
-> “**Rig ve Ağırlıklar**” ile iskelete poz verilemez veya fırçayla boyama yapılamaz.
+> Tüm .pab kemikleri geri kalanı ekler, her biri neden ağırlıklandırılamadığının gerekçesiyle birlikte; Yalnızca ağırlıklı ise bu meshi hareket ettiren kemikleri gösterir.
+
+Giyilen bir set için, herhangi bir parça kemiği saklıyorsa kemik düzenlenebilirdir.
+
+**Ağırlıkları denetle ve düzelt**
+
+- **Ağırlık tanıları** her Sıfır ağırlıklı, Normalleşmemiş, Sınır aşımı veya Kumaş 4 yuva köşesini tek tıkta seçer.
+- **Seçili köşe ağırlıkları** seçili her köşeyi 6 kemik sınırıyla (kumaşta 4) listeler. Ağırlığı ayarlamak için yazın; köşenin diğer kemikleri kalanı paylaşır.
+- **Rötuş ve temizlik** Ağırlık ekle, Ağırlık çıkar, Ağırlık ayarla ve Ağırlıkları yumuşat fırçalarına sahiptir: birini seçin ve model üzerinde sürükleyin. Her fırça darbesi tek bir Geri al adımıdır. Otomatik normalleştir aktif kemiğin değerini korur ve kalanı paylaştırır; Sol ↔ Sağ simetri ise yansıtılan tarafı da boyar.
+- **Seçileni yumuşat**, **Ayarla / Doldur**, **Küçükleri buda**, **Sol → Sağ aynala** ve **Sağ → Sol aynala** seçili köşeleri temizler. Aynalama için alıcı tarafı seçin.
+- **Referanstan aktar** ağırlıkları, Referans Parça'da seçilen başka bir açık Parça'nın en yakın yüzeyinden kopyalar. **Oyun Arşivlerinden Donör PAC...** ve **Donör PAC Dosyası...** aynısını aynı iskelet için yapılmış bir PAC'tan yapar. **Kemikler** adla eşleştirilir ve bu dosyanın paletinde olmayan kemikler atılır.
+- **Ağırlıkları Blender'da boya (Deneysel)...** meshi Blender'da, aktif kemik üzerinde Weight Paint modunda açar. **Blender Bridge**'te İncele ve **Uygula** ile geri döndürün; palet ve 6 / 4 kemik denetimleri o zaman yeniden çalışır.
+
+**Ağırlıkları bir pozda sına**
+
+- **Poz önizlemesi** meshi bükerek ağırlıkları denetlemenizi sağlar. Aktif kemikte X'i döndür, Y'yi döndür ve Z'yi döndür'ü veya bir Test pozları düğmesini (**Blender Bridge**'in kullandığı aynı pozlar, burada yerleşik dönüşler olarak) kullanın. Kemiği sıfırla ve Tüm pozları sıfırla bunu geri alır.
+- **.paa klibini yükle...** çıkarılmış bir animasyonu oynatır ve **Oyun Arşivlerinden...** yüklü oyun arşivlerinden birini seçer. Oynat, Duraklat ve Kaydır'ı kullanın; Klibi temizle onu kaldırır.
+- **Rig'de poz testi**, Biçimlendirme ve uyarlama aracının Çapraz gövde aktarımı seçeneklerinde, bu sayfayı Poz önizlemesi açık olarak açar.
+
+- Bir oyun köşesi altı kemik tutar, kumaşta dört.
+- **Kemiği çerçevele** ve **Etki alanını çerçevele** yalnızca kamerayı hareket ettirir.
+
+> **⚠️ Uyarı**
+>
+> - **Yalnızca önizleme:** ekranda bir poz gösterilir ve asla kaydedilmez.
+> - **Bitir**, dışa aktarmalar, taslaklar ve **Blender Bridge** bağlama pozunu korur.
+> - Bu, CDMW'nin kendi skinning'idir, oyunun animasyonu değil; bu yüzden öğenin oyunda nasıl deforme olduğunu göstermez.
+> - Seçim donöründen uzaksa aktarım reddedilir ve donör bu meshin iskeletini kullanmalıdır.
+> - Poz önizlemesi aynı anda tek bir dosya gösterir: giyilen bir set için bir parça açın.
 
 </details>
 
@@ -1953,6 +2019,41 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 <a id="mesh_editor-14"></a>
 
+### 3D PBR Boyama (deneysel)
+
+Rengi, pürüzlülüğü, metaliği, normali, yüksekliği, yayıcıyı ve opaklığı doğrudan modelin üzerine, düzenlenebilir kalan katmanlar halinde boyayın.
+
+> [!WARNING]
+> Şunu genişletin: **3D PBR Boyama (deneysel)** sağ panelde parçayı ve bir modu seçin, ardından şuna tıklayın **3D Boyamayı Başlat**.
+
+Sol fare düğmesi boyar, sağ düğme yörüngede döndürür.
+
+- **Full PBR (Katmanları Kalıcılaştır)** parçanın renk, malzeme ve normal haritalarını boyar. Maske modları bir Detay, Renklendirme, Cutout Alpha veya EyeCover maskesinin tek bir kanalını boyar ve diğer kanallarını olduğu gibi bırakır.
+- **Katmanlar ve Akıllı Maskeler** boya ve dolgu katmanları ekler. **Mesh Haritalarını Kalıcılaştır** ortam tıkanıklığını (AO), eğriliği, dünya normallerini ve konumları kalıcılaştırır, bunları **+ Kenar Aşınması**, **+ Çukur Kiri** ve **+ Üst Toz** maske olarak kullanır.
+- **Yükseklikten Normale** boyanan yüksekliği, oyunun okuduğu şekilde yeşil aşağı olacak biçimde normal ayrıntısına dönüştürür. Boyamadığınız texel'ler parçanın kendi normallerini korur.
+- **Kalem basıncı** tablet kaleminin basıncının her damgayı şekillendirmesini sağlar. Fare her zaman tam basınçla boyar.
+- **PNG Yükle...** Çıkartma / Şablon altında damgalanacak bir görüntü yükler. Çıkartma renklerini boyar; şablon ise onu maske olarak kullanır. Yalnızca kameranın gördüğü ön yüzlere oturur.
+
+- Çakışan veya aynalanmış UV'ler birden çok yüzeyi aynı texel'lere koyar; bu yüzden orada çekilen bir fırça darbesi hepsini boyar.
+- Panel ilk fırça darbesinden önce uyarır.
+- **UV Çakışmasını Göster** bu texel'leri modelde işaretler ve **2D Tuvalde Çakışma** bunları UV tuvalinde işaretler.
+- CDMW ayrıca boyadığınız dokuları hangi diğer oyun dosyalarının kullandığını da bildirir.
+
+- **Mesh'e Uygula** sonucu tek bir Geri al adımıyla modele uygular ve **Uygula ve DMM Modu Oluştur...** **Mod Oluştur**'a geçer.
+- Katmanlı bir Full PBR parçası, kendi dokularıyla bir Plain PBR malzemesi olarak yazılır.
+
+- Katmanlar siz boyadıkça saklanır.
+- **Bitir** bunları taslakta saklar; Doku Düzenleyici paneli henüz saklanmadıklarını belirtir ve kapatırken önce sorulur.
+- Katmanları geri almak için taslağa devam edin ve aynı parçada 3D PBR Boyama'yı başlatın.
+- Kalıcılaştırılmış mesh haritaları taslakta yerel bir önbellektir: taslağın taşınabilir içeriğine dahil değildir ve eksik olduklarında yeniden kalıcılaştırılır.
+- **Boyamayı Sıfırla** parçanın saklanan katmanlarını atar.
+- Bir Full PBR parçasının dokusu değiştirildikten sonra katmanlar bir uyarıyla geri gelir; boyandıklarından beri başka şekilde değişmiş bir maskede geri konmaz.
+
+- 3D PBR Boyama yalnızca CDMW içinde denendi.
+- Plain PBR malzemeleri ile boyanmış Cutout Alpha ve EyeCover maskeleri oyunda denenmedi.
+
+<a id="mesh_editor-15"></a>
+
 ### Malzeme renkleri
 
 Zırhların çoğu rengini temel renk dokusundan değil, malzeme dosyasındaki ve renk maskesinin uyguladığı tonlardan alır.
@@ -1970,7 +2071,7 @@ Zırhların çoğu rengini temel renk dokusundan değil, malzeme dosyasındaki v
 
 Önizleme oyunun renk maskesine yalnızca yaklaşır; yeni renkler oyunda denetlenmemiştir.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Kayıtlı taslaklar ve oluşturulan modlar
 
@@ -1988,7 +2089,7 @@ Beklenmedik bir kapanmadan sonraki ilk açılışta CDMW, düzenleme sırasında
 - İlgili çalışmaları gruplamak için «**Yeni Proje...**» seçeneğini, ardından seçili taslakları ve modları projeye koymak için «**Projeye Taşı...**» seçeneğini seçin. Bir proje silindiğinde taslakları ve modları korunur.
 - Orijinali değiştirmeden bir taslağı kopyalayıp bir varyasyon denemek için «**Çoğalt...**» seçeneğini seçin.
 - Bir taslağı silmek için «**Sil...**» seçeneğini seçin. Oluşturulan bir modda «**Listeden Kaldır...**» mod klasörünü korur; dosyalarını kendiniz silmek için «**Klasörü Aç**» seçeneğini kullanın.
-- Önceki bir sürümle veya başka biri tarafından oluşturulan bir mod için «**Mod Klasörü Ekle...**» seçeneğini seçin. «**Düzenlemeye Devam Et**», modun bitmiş mesh'ini oyunun kendi malzemeleri, iskeleti ve dokularıyla yeni bir düzenleme turu olarak açar.
+- Önceki bir sürümde veya başkası tarafından yapılmış bir mod için **Mod Klasörü Ekle...** seçeneğini kullanın; oyun dışı özel gevşek modeller de desteklenir (Özel dosya (ana oyunda yok) olarak gösterilir). **Düzenlemeye Devam Et**, tamamlanmış modeli yerel veya oyun materyalleri, iskeleti ve dokularıyla yeni bir düzenleme adımı olarak açar.
 - **Mod Klasörü Ekle...** yalnızca pac_xml malzeme dosyaları olan modları da açar. Büyük bir çıkarılmış klasörde model seçicinin ad ve gölgelendirici filtrelerini kullanın.
 - Farklı oyun dosyalarını değiştiren iki veya daha fazla oluşturulan mod seçin (örneğin bir zırhın iki parçası) ve bunları yeni bir moda yazmak için Tek Modda Birleştir... seçeneğini seçin. CDMW önce yeni modun içereceği her dosyayı ve modun gevşek dosyalı bir mod mu yoksa bir DMM arşiv grubu mu olacağını gösterir; iki derleme aynı oyun dosyasını değiştiriyorsa dosyayı ve iki derlemeyi adlandırır ve hiçbir şey yazmaz. Bir başlık ve oyun klasörünün dışında yeni veya boş bir klasör belirtin, ardından Birleştir'i seçin. Seçilen modlar olduğu gibi kalır ve yeni mod listede onların yanında görünür. İptal her aşamada durur ve geride klasör bırakmaz.
 - Yeni Öğe Oluştur, yazdığı her .cdmw öğe paketini yazıldığı ayarlarla birlikte listeler. Paketi Yeni Öğe Oluştur'da açmak için paketi seçin ve **Düzenlemeye Devam Et** seçeneğini seçin.
@@ -2013,7 +2114,7 @@ Birleştirilen modlar henüz oyunda denenmedi.
 - Bitirilmemiş düzenlemeler düzenleyicide tek bir adım olarak geri gelir: Kurtarılan düzenlemeler.
 - Diskten açılan bir mesh'in taslağı yoktur ve geçmişini yalnızca açık olduğu sürece korur.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Mesh dosyasını dışa aktar
 
@@ -2034,7 +2135,7 @@ Birleştirilen modlar henüz oyunda denenmedi.
 - Blender'da GLB için _CDMW_VERTEX_ID özniteliklerini veya FBX için CDMW_VERTEX_ID UV katmanını koruyun, amaçlanan meshleri ve iskelet sistemini dışa aktarın ve tüm kemik etkilerini dahil edin.
 - Bu konunun sonundaki Blender ile gidiş dönüş bölümü, Blender adımlarını ve dışa aktarma ayarlarını listeler.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### PAC'ı Farklı Dışa Aktar…
 
@@ -2048,7 +2149,7 @@ Düzenleme eşlik eden dosyalar veya birden çok mesh gerektiriyorsa **Mod Oluş
 > - Özgün kaynak dosyanın üzerine yazılamaz.
 > - PAC'ı yeniden adlandırmak diğer oyun dosyalarındaki başvuruları değiştirmez.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Mod Oluştur
 
@@ -2067,9 +2168,9 @@ Düzenleme eşlik eden dosyalar veya birden çok mesh gerektiriyorsa **Mod Oluş
 - Vücutta yaptığınız değişiklikleri de dağıtmak için **Mod Oluştur** penceresinde **Vücudu dahil et** seçeneğini açın.
 
 > [!WARNING]
-> **Mod Oluştur** penceresindeki **Alttaki katmanları koru (deneysel)**, düzenlenen bir giysinin işaretlediğiniz giysi katmanlarını kesmesini engeller; örneğin kısaltılmış bir paltonun altındaki pantolon için Lowerbody.
+> **Mod Oluştur** penceresindeki **Alttaki katmanları koru (deneysel)**, düzenlenen bir giysinin işaretlediğiniz katmanları kesmesini engeller; örneğin kısaltılmış bir paltonun altındaki pantolon için Lowerbody, kısaltılmış bir giysinin artık açıkta bıraktığı ten için Nude.
 
-- Parçaların tümden gizlenmesi değişmez.
+- Parçaların tümden gizlenmesi değişmez, bu yüzden diğer ekipmanlar bu katmanları yine gizleyebilir.
 - Mod partshrinkdesc.xml dosyasını içerir, bu yüzden aynı dosyayı içeren diğer modlarla çakışır.
 
 > [!NOTE]
@@ -2087,15 +2188,15 @@ Giysi seçilen katmanlardan hiçbirini kesmiyorsa derleme özel kesme kuralları
 - PAC'ı Farklı Dışa Aktar… yalnızca tamamlanan PAC dosyasını seçilen yola yazar.
 - DMM arşiv grubu, ağı DMM'nin yola göre sunduğu bir paket klasörüne arşiv grubu olarak yazar; oyuna hiçbir şey yüklenmez. Saç modelleri her zaman bu şekilde, berber seçenekleriyle birlikte oluşturulur.
 
-1. Dokuları düzenlemek için Dokular'ı kullanın; Saç Görünümü'nde ayrıca özel bir DDS düzenleme aktarımı bulunur.
-1. Yeni bir ekipman kimliği için Yeni Öğe Oluştur'u, ekipman yerleşimi için Yerleşim & Animasyonlar'ı kullanın.
+1. Doku düzenleme için Dokular'ı kullanın; Saç Görünümü ayrıca özel bir DDS düzenleme aktarımına sahiptir.
+1. Yeni bir ekipman kimliği için Yeni Öğe Oluştur'u, ekipman yerleşimi için Hareket ve Savaş'ı kullanın.
 
 Mesh Düzenleyici seçilen arayüz dilini izler.
 
 > [!NOTE]
 > Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Klavye kısayolları
 
@@ -2116,7 +2217,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 - Sayfalar, diğer seçim şekilleri, İşlem seçenekleri ve saç araçları tuşsuz başlar.
 - Değişiklikler sonraki oturumlar için saklanır.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Blender ile gidiş dönüş
 
@@ -2141,7 +2242,7 @@ Bu adımlar, Blender'da taşıdığınız, şekillendirdiğiniz veya yeniden bi�
 
 Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun yerine Değiştirme Modelini İçe Aktar… kullanın; aşağıdaki ikinci örnekte olduğu gibi.
 
-<a id="mesh_editor-21"></a>
+<a id="mesh_editor-22"></a>
 
 ### Uygulamalı örnekler
 
@@ -2181,36 +2282,30 @@ Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun y
 
 <a id="guide-placement-and-animations"></a>
 
-## Yerleştirme ve Animasyonlar
+## Hareket ve Savaş
 
 <a id="placement_studio"></a>
 
-- **Yerleştirme ve Animasyonlar** bir karakterin silahı nerede taşıdığını ve ona hangi animasyonların eşlik ettiğini değiştirir, ardından sonucu DMM için bir mod olarak kaydeder.
+- **Hareket ve Savaş** (Oluşturma; eskiden Yerleşim ve Animasyonlar olarak adlandırılırdı) karakterin silahı nerede taşıdığını, hangi animasyonların ona eşlik ettiğini, hamlelerinin nasıl dövüşüp oynandığını değiştirir ve hatta şunları oluşturur veya düzenler: `.paa` kliplerini düzenler ve ardından her şeyi DMM için tek bir mod olarak kaydeder.
 
-1. Şunları seçin: **Karakter**, **Silah** ve **Yuva** (üst kısımda).
+1. Şunu seçin: **Karakter**, **Silah** ve **Yuva** ekipman taşırken üstte; şurada: **Hamleler ve Animasyon** üst çubuk etkin hamleyi ve bağlamsal **Geri Al / Yinele** (`Ctrl+Z` / `Ctrl+Y`), şu özellikle: **Görünüm alanı / Kombo Grafiği / Böl** anahtarını ve altında oynatma denetimlerini gösterir.
 
-- Ortada 3B görünüm, sağda sekmeler bulunur: **Taşıma**, **Animasyonlar**, **Düzenle**, **Zırh**, **Modunuz** ve **Gelişmiş**.
-- Sekmelerin yanındaki **?** düğmesi bu sayfayı açar.
+- Sağ panelde dört sekme yer alır: **Taşıma ve Uyum**, **Hamleler ve Animasyon**, **Modunuz** ve **Rig ve Grafikler**.
+- Oyunun dosyaları yalnızca okunur.
 
 **Silahı gövdede başka bir yere taşıyın**
 
-1. Açın **Taşıma**. **Nerede asılı** silahın nerede asılı durduğunu ve hangi elin tuttuğunu gösterir. Dişi Kliff'in başka bir modla eklenen misket tüfeği noktası gibi eksik noktaları açıklar. CDMW yalnızca oyunun dosyalarındaki noktaları taşıyabilir.
+1. Açın **Taşıma ve Uyum > Taşıma**. **Nerede asılı** silahın nerede asılı durduğunu ve hangi elin tuttuğunu gösterir. Dişi Kliff'in başka bir modla eklenen misket tüfeği noktası gibi eksik noktaları açıklar. CDMW yalnızca oyunun dosyalarındaki noktaları taşıyabilir.
 1. Şu listeden bir nokta seçin: **Taşınacak yer**. Alt bilgi, taşımanın ne yapacağını söyler; değiştireceği her satırı ve dosyayı görmek için üzerine gelin.
 1. Şu seçeneği işaretli bırakın: **Diğer tarafa aynala** (silahı sol elinde tutan bir gövde için, ör. Damiane veya kadın Kliff). Ardından yeni bir bağlantı noktası silahı yansıtılmış noktaya asar.
 1. Şu düğmeye basın: **Yerleştir**. Silah ve kılıfı birlikte taşınır; o noktada asılı başka hiçbir şey onlarla birlikte taşınmaz.
-1. İsteğe bağlı: şu bölümü açın: **Uyumu denetle** ve şu düğmeye basın: **İç içe geçmeyi denetle**, ya da zırhı **Zırh** sekmesinde deneyin.
-
-**Silah ve kılıf satırları…** bu gövdenin tanımlayıcısında silahın ve kılıfının nerede asılı duracağını belirleyen satırları listeler.
+1. İsteğe bağlı: çakışmayı şurada kontrol edin: **Uyumu denetle**, veya zırhı şurada deneyin: **Taşıma ve Uyum > Zırh**.
 
 **Konum veya açıya ince ayar yapın**
 
-- Şu ayarda: **Taşıma > İnce ayar**, ardından **Ayarla** bölümünde öğenin kendi noktası ile gövde noktası arasında seçim yapın. Paylaşılan bir gövde noktası notta belirtilen tüm öğeleri taşır. Bu değişiklik kaydedilebilir.
-- **Diğer omza** sağ veya sol eşi bulunmayan bir sırt noktasını gövdenin her dosyasında karşı tarafa yansıtır. Kalça noktaları için şu işlevi kullanın: **Diğer tarafa aynala** seçeneğinin yeri: **Nerede asılı**.
-- **Şunun gibi as…** başka bir öğenin noktasını seçili öğenin dosyasına kopyalar. Örneğin aynı türdeki kalkanların tümü gibi dosyayı paylaşan bütün modeller birlikte değişir.
-- **Sırtta** paylaşılan gövde noktasında yalnızca bir tür öğeyi hareket ettirir. Bir yön veya dönüş seçip − ya da + ile adım adım ayarlayın. **Aynı asılan dosyalarla birlikte** iki kın gibi diğer ilgili dosyaları da birlikte taşır. Bir kez geri almak hepsini eski durumuna getirir.
-- Şu alanlara değer yazın: **Konum** veya **Açı**; ayrıca **Kaydır** ve **Dön** oklarını adımlarıyla kullanın ya da görünümün üstünde şunlardan birini seçin: **Taşı**, **Döndür** veya **Eğme** ve öğeyi sürükleyin.
-- Öğeyi taşımadan görünümü döndürmek için sürüklerken Alt tuşunu basılı tutun veya sağ fare düğmesiyle sürükleyin.
-- Görünümü şu iki durum arasında değiştirin: **Elde** ve **Kaldır** (görünümün üstünde). Görünümün altındaki **Göster** menüsü iskeleti, etiketleri, kullanılmayan noktaları, meshleri ve katı gövdeyi açar veya kapatır.
+- Şu ayarda: **Taşıma > İnce ayar**, ardından **Ayarla** öğenin noktasının mı yoksa vücut noktasının mı taşınacağını seçin. Paylaşılan bir vücut noktası notta adı geçen her öğeyi taşır ve kaydedilebilir.
+- **Diğer omza** vücudun dosyalarının her birinde eşi olmayan bir sırt noktasını aynalar; **Şunun gibi as…** başka bir öğenin noktasını seçili öğenin dosyasına kopyalar; **Sırtta** bir öğe türünü paylaşılan bir sırt noktası boyunca dosyalarıyla birlikte adımlar.
+- Şu alanlara değer yazın: **Konum** veya **Açı**, kullanın: **Kaydır** ve **Dön**, veya şunu seçin: **Taşı**, **Döndür** veya **Eğme** görünümün üstünden seçip öğeyi sürükleyin. Sağ sürükleme veya Alt+sürükleme görünümü döndürür; değiştirin: **Elde** / **Kaldır** görünümün üstünden seçip şunu kullanın: **Göster** altında iskelet, etiketler ve mesh'ler bulunur.
 
 > [!NOTE]
 > Aynı dosyada birkaç yuvanın paylaştığı bir öğe noktasında elle yapılan düzenleme kaydedilemez.
@@ -2219,57 +2314,52 @@ Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun y
 
 - Yeni taşıma ayarları henüz oyunda denenmedi.
 
-**Silaha yeni noktaya ulaşan çekme hareketleri verin**
+**Çekmeleri değiştir ve el değişimi zamanlamasını düzelt**
 
-1. Açın **Animasyonlar** ve şu seçeneği kullanın: **Çekme hareketlerini değiştir**.
-1. Şu düğmeye basın: **Uygun çekme hareketlerini bul** (hangi çekme hareketlerinin hangi noktaya ulaştığını gösterir) ya da **Başka silahın animasyonlarını kullan…** (başka bir silahın çekme ve kaldırma hareketlerini alır). Herhangi bir şey değişmeden önce değişecek her dosyayı görür ve sonucu izleyebilirsiniz.
+1. Açın **Taşıma ve Uyum > Çekmeleri değiştir** basmak için **Uygun çekme hareketlerini bul** veya **Başka silahın animasyonlarını kullan…** herhangi bir şey değişmeden önce.
+1. Açın **Taşıma ve Uyum > Zamanlama** ve şu düğmeye basın: **Ölç** her çekme ve kaldırmayı taramak için; satırları seçin ve şuna basın: **Seçilenleri hizala** veya **Tümünü temasa hizala**. Kıl payı kaçırılanlar yalnızca seçildiğinde taşınır.
 
-**Elin silahı aldığı anı düzeltin**
+**Hamlelere, eylem grafiklerine ve animasyonlara göz atın**
 
-1. Açın **Animasyonlar > Zamanlama** ve şu düğmeye basın: **Ölç**. Elin silaha ulaştığı anı bulmak için her çekme ve kaldırma hareketi oynatılır.
-1. Liste varsayılan olarak **Hizalanmalı** filtresiyle açılır; şunu seçin: **Hepsi** (tüm satırlar görünür). Görünümün altında aralığını görmek için bir satır seçin.
-1. Şu düğmeye basın: **Tümünü temasa hizala** (kesin olan her el değişimini hizalar) ya da satırları seçip şu düğmeye basın: **Seçilenleri hizala**. Elin silaha ancak neredeyse ulaştığı el değişimleri yalnızca onları seçtiğinizde hizalanır.
+1. Açın **Hamleler ve Animasyon > Hamleler**.
 
-- **Göz at** oyundaki herhangi bir animasyonu bulur ve oynatır.
-- Arama satırına yazın, rig ve türe göre daraltın ve şu düğmeye basın: **Oynat**.
+- Sekmelerin yanındaki **Şimdi düzenleniyor** alt sekmelerin üzerindeki çubuk her zaman yüklü hamleyi, grafiği, animasyon dizinini, uzunluğu ve kaydedilmemiş klip düzenlemelerini gösterir:
 
-**Bir animasyonu değiştirin veya yenisini oluşturun**
+- **Oynanabilir setler**: bir set seçin ve zaman çizelgesini yükleyip hemen 3B olarak oynatmak için bir hamleye tıklayın.
+- **Tüm 558 grafik**: bosslar ve NPC'ler dahil her eylem grafiği; Kliff ve Damiane'in grafikleri şunu korur: **Taşıma ve Uyum**, diğer rig'ler ise tek tıkla geri dönebileceğiniz yalnızca iskelet görünümünde oynar: **Karaktere dön** düğmesi.
+- **Ham .paa klipleri**: arşivlerdeki herhangi bir animasyon klibini rig'e, türe veya ada göre filtreleyip doğrudan oynatın.
 
-1. Bir animasyon oynatın, şu sekmeyi açın: **Düzenle** ve şu seçeneği kullanın: **Oynatılan animasyon**. **Bu poz** ise bunun yerine ekrandaki pozdan yeni bir animasyon başlatır.
-1. Şu ayarda: **Kemiğe poz ver**, bir kemik seçin veya görünümde eklemine tıklayın, oynatma kafasını görünümün altındaki zaman çizelgesinde taşıyın ve kemiği döndürün veya taşıyın. Her değişiklik orada bir anahtar kare oluşturur; anahtar kareler arasında kemik birinden diğerine yumuşakça geçer. Bir anahtar kareyi taşımak için sürükleyin, kaldırmak için sağ tıklayın.
-1. Şu ayarda: **El veya ayakla uzanma**, bir eli veya ayağı taşıyın; kol veya bacak onu oraya ulaştırmak için bükülür. **Burada sabitle** onu yerinde tutar (ör. yerdeki bir ayak); şu noktaya kadar: **Burada bırak**.
-1. Şu ayarda: **Zamanlama ve aynalama**, hızı, kullanılan bölümü, sondaki bekleme süresini ve kat edilen mesafeyi değiştirin, tersten oynatın veya sol ve sağı aynalayın.
-1. Şu ayarda: **Vücut parçalarını ödünç al**, kollar gibi bir parçayı şu sekmede seçili animasyondan alın: **Animasyonlar**. **Başka bir animasyon ekle** o animasyonu bundan hemen sonra oynatır ve geçiş süresince ikisini harmanlar.
-1. Blender'da canlandırmak için şu seçeneği kullanın: **Dışa aktar…**, eklemleri Blender'da canlandırın, animasyonla birlikte glTF 2.0 olarak dışa aktarın ve şu seçeneği kullanın: **İçe aktar…**. **Kemikler** adlarına göre eşleştirilir.
-1. Kontrol edin **Yerini aldığı**, bu alan değiştirilen oyun animasyonunu gösterir; ardından şu seçeneği kullanın: **Modunuz bölümüne ekle**. Uzak mesafe (LOD) kopyaları düzenlenmez.
+**Hamlelerin ne kadar hızlı oynayacağını değiştirin**
 
-**Modu kaydet**
+1. Açın **Hamleler ve Animasyon > Hızı Ayarla** ve tüm set, bir hamle türü için 0.1x ile 5x arasında çarpanlar ayarlayın **Şu adlı hamleler** veya tek bir hamle; seçin: **Listelenen tüm setler** veya **Şundan başla…** toplu ölçekleme ön ayarlarını seçin veya daha önceki bir hız modunu açın.
+1. Şu seçeneği işaretli bırakın: **Bağlı grafikleri de değiştir** işaretli bırakın, böylece paylaşılan hamleler birlikte ölçeklenir, ardından şuna basın: **Modunuz bölümüne ekle**.
 
-1. Açın **Modunuz**. Her değişiklik sade bir dille listelenir; dışarıda bırakmak istediklerinizin işaretini kaldırın veya birini seçip şu düğmeye basın: **Kaldır**.
-1. Moda bir ad verin, şunlardan birini seçin: **DMM'nin mod klasörü** veya **Seçeceğim bir klasör**, ardından şu düğmeye basın: **DMM modu olarak kaydet**.
-1. DMM'de modu işaretleyip Mount düğmesine basın. Modun README.txt dosyası oyunda nelerin denetleneceğini listeler.
+**Sekanslayıcı zaman çizelgesi ve Olay Denetleyicisi**
 
-Öğenin kendi bağlantı noktalarındaki değişiklikler genellikle `.sockets.xml.patch`biçiminde kaydedilir.
+1. Ne zaman **Hamleler ve Animasyon** açıkken, tam genişlikteki **Sekanslayıcı** pencerenin alt kısmını kaplar. İzler daraltılabilir **Savaş**, **Ses ve Efektler** ve **Diğer Olaylar** özel bir bölümü olan kesitler: **Sesler** iziyle, **Tüm şeritleri göster** geçiş düğmesi, **Saniye / Kare** anahtarı ve yakınlaştırma denetimleri.
+1. Konuma atlamak için boş iz alanına tıklayın, süresini değiştirmek için çubuğun kenarını sürükleyin, kaydırmak için gövdesini sürükleyin, Wwise sesini duymak için ses çubuğuna çift tıklayın veya şuna tıklayın: **+ Oynatma kafasında ekle** güvenli bir grafik olayı veya penceresi eklemek için.
+1. Herhangi bir çubuğa tıklamak şuna geçer: **Hamleler ve Animasyon > Olay**, kullanıcı dostu denetimleri (önizlemeli Wwise ses seçici, grafik başvuru seçicileri, kaydırıcılar/ipuçları) **Yalnızca bu hamle** / **Tümüne uygula** kapsam, **Çoğalt** / **Sil** ve genişletilebilir **Gelişmiş / Ham alanlar** çekmecesi.
+1. Orta görünümde, **Görünüm alanı / Kombo Grafiği / Böl** grafiğin düğümlerini ve yerel dallarını açar; harici grafik ve paylaşılan set bağlantıları grafiğin yanında sayılır.
 
 > [!NOTE]
-> Yeni bir nokta, dosyanın tamamını gerektirebilir.
+> Saklanan türler/ofsetler dışındaki alan anlamları oyunda kanıtlanmamıştır ve dallar eklenemez, kaldırılamaz veya çoğaltılamaz.
 
-Dosyanın tamamını içeren başka bir mod, yamanızı geçersiz kılabilir.
+**Animasyon oluştur veya yakala (Hareket Yakalama ve Animasyon)**
+
+1. Açın **Hamleler ve Animasyon > Animasyon**. Hem savaş izleri hem de çok kemikli anahtar kare izleri alttaki Sekanslayıcıda birlikte görünür. Şu bölümde: **Oluşturma ve Yakalama**:  Şu düğmeye basın: **Canlı Web Kamerası Kuklası** düğmesine basarak web kameranızı 30 FPS ile doğrudan 3D karaktere bağlayın; böylece kayda başlamadan önce karakteri, etkin silah bağlanma noktasını (kında veya elde) ve soketleri canlı olarak takip edebilirsiniz. **Nötr hizala**ile nötr yönünüzü hizalayın, yumuşatma/üst vücut/silah tutuşu/aynalama seçeneklerini canlı ayarlayın, geri sayımla kaydedin, doğrudan 3D iskelet üzerinde kırpın (**Başlangıcı ayarla** / **Bitişi ayarla**), ardından şu düğmeye basın: **Zaman Çizelgesine Uygula**. Şu düğmeye basın: **Video İzle / Stüdyo…** insansı hareketi şuradan takip etmek için: `.mp4`/`.mov` videodan (Başlangıç/Bitiş kırpma ile) veya ilk kullanımda indirilen CPU ONNX poz modellerini kullanarak canlı web kamerasından insansı hareketleri izleyin (**Hızlı / Web Kamerası BlazePose 3D** veya **Yüksek Doğruluk / Video RTMW3D-L Vücut + Eller**, veya yerel bir dosyaya göz atın: `.onnx` dosyası). Otomatik yakalama standart insansı `Bip01` iskeletlerini hedefler ve yalnızca üst gövde kadrajdayken alt bacakları nötr pozda tutar; canavar/elebaşı yaratık iskeletleri güvenli biçimde reddedilir. Şu düğmeye basın: **Mocap İçe Aktar…** yeniden hedeflemek için `.bvh`, Mixamo/SMPL/Rokoko/Rigify/CMU `.glb`/`.gltf`veya `.fbx` (Blender üzerinden) şuna: `Bip01`, özel rig'ler için düzenlenebilir kemik eşleme tablosuyla. Şu düğmeye basın: **Blender'da Düzenle** **Blender Bridge** glTF 2.0 gidiş-dönüşü için veya şunu açın: **+ Daha fazla…** şunun için: **Boş animasyon (Bağlama pozu)**, **Geçerli pozu tut** veya **Oynatılan animasyonu kopyala**.
+1. Şu ayarda: **Hareketi İnce Ayarla**, canlı ayarlayın: **Mocap Temizliği** filtreleri (**Yumuşatma**, **Yerinde kilitle**, **Yalnızca üst vücut** oyun bacakları üzerinde, **Silah tutuşunu koru** kılıç/parmak tutuşunu korumak için, **Ayakları zemine sabitle** IK ve **Döngü karışımı**) ve **Speed**, kırpma, poz tutma, mesafe, sapma (yaw) ve Sol↔Sağ aynalama. Klip süresi açık grafik hamlesinden farklıysa zaman çizelgesinin üzerindeki başlık şunu sunar: **Hamle bitiş zamanını güncelle** veya **Olayları ve pencereleri ölçekle**.
+1. Daraltılmış bölümü yalnızca şu durumlarda açın: **Gelişmiş / El ile Düzenleme** çekmecesi; ham klip tarama, el ile 3B kemik **Döndür**/**Taşı** gizmo anahtarları, Poz Kopyala/Yapıştır/Aynala, Uzanma/Sabitleme IK, **Vücut parçalarını ödünç al** veya **Başka bir animasyon ekle**.
+1. Yakalanan/içe aktarılan klipler varsayılan olarak şunu kullanır: **Yalnızca bu hamle (özel .paa — deneysel)** bir grafik hamlesi açıkken (veya **Orijinal .paa'yı her yerde değiştir**), ardından şuna basın: **Modunuz bölümüne ekle** veya **.paa dışa aktar…**. Tek kameralı takip, dönüşlerde/kapanmalarda derinlik titremesi gösterebilir ve yeni/yakalanan klipler oyunda doğrulanana kadar yalnızca önizleme olarak kalır.
+
+**Karışım alanları, Rig ve Grafikler ve Modunuz**
+
+1. **Rig ve Grafikler** içerir: **Bağlantı noktaları**, **Sürülen kemikler**, **Rig davranışı**, **Aksiyon grafikleri**, **Dosya değişiklikleri** ve **Karışım alanları**.
+1. Açın **Modunuz** her taşıma, klip, grafik, hız ve karışım değişikliğini sade bir dille incelemek, işaretini kaldırmak veya **Kaldır** öğeleri seçip şuna basın: **DMM modu olarak kaydet**. DMM'ye bağlayın ve oluşturulan README kontrol listesini oyunda kontrol edin.
 
 > [!WARNING]
-> **Gelişmiş** sekmesinde bir sayfa açılır listesi bulunur: her birinin neyi etkilediğini gösteren tam bağlantı noktası listesi, yeni bağlantı noktaları, Sürülen kemikler (deneysel: oyun bu dosyaları okumayabilir), Rig davranışı, aksiyon grafiği yeniden hedefleme ve tam dosya değişiklikleri.
-
-**Geri al** ve **Yinele** şu sayfalardaki düzenlemelerde de çalışır: **Kısıtlamalar** ve **İskelet Davranışı**animasyon düzenleyicide de kullanılabilir.
-
-> [!WARNING]
-> - **Deneysel:** düzenlenmiş ve yeni animasyonlar, Uzanma, Sabitle, birleştirmeler ve yeniden zamanlama ile **Modunuz** üzerinden kaydedilen modlar henüz oyunda test edilmedi.
-> - Güvenmeden önce sonucu oyunda kontrol edin.
-
-Araç her açıldığında oyun dosyalarının kopyalarını kurulu oyunla karşılaştırır ve bir güncellemeden sonra onları yeniler.
-
-> [!NOTE]
-> - Güncellemeden önce yapılan değişiklikler kaydedilemez.
-> - Bu araçtaki önizlemeler ve denetimler oyun içi davranışı kanıtlamaz; modu oyunda test edin.
+> - **Deneysel:** düzenlenen ve yeni `.paa` animasyonları, hamle başına özel klip işaretçileri, Uzanma, Sabitleme, birleştirmeler, kemik gizmosu pozları, savaş olayı/pencere/değer/yapısal/karışım düzenlemeleri, taşıma düzenlemeleri ve şuradan kaydedilen modlar: **Modunuz** Live **Edit** üzerinden doğrulanmadıkça oyunda test edilmemiştir.
+> - Grafik hız pencereleri ve grafik hız oranı Crimson Live **Edit** aracılığıyla oyunda çalışmıştır.
+> - CDMW'deki önizlemeler oyun içi davranışı asla kanıtlamaz; modları oyunda test edin.
 
 [↑ İçerik](#contents)
 
@@ -2277,54 +2367,190 @@ Araç her açıldığında oyun dosyalarının kopyalarını kurulu oyunla karş
 
 <a id="guide-speed-and-prefabs"></a>
 
-## Hız ve Prefab'lar
+## Hız ve Prefab'lar (taşındı)
 
 <a id="speed_prefabs"></a>
 
-- **Hız ve Prefab'lar** (Oluşturma) öğelerin ne kadar hızlı oynatılacağını ayarlar.
-- Üç sayfası vardır: **Animasyon hızı**, **Prefab'lar** ve **Oyun tabloları**.
+**Hız ve Prefab'lar** artık kendi başına bir sekme değildir:
+
+- **Animasyon hızı** şuraya taşındı: **Hamleler ve Hız > Hız** içinde [Hareket ve Savaş](#placement_studio).
+- **Oyun tabloları** (yapay zeka hareket hızları ve itilen nesneler) şu yolla düzenlenebilir: **Oyun Tablosu Değerlerini Düzenle...** içinde [Arşiv Tarayıcısı](#archive_browser).
+- Tek tek `.prefab` dosyaları için şuna sağ tıklayın: `.prefab` içinde [Arşiv Tarayıcısı](#archive_browser) ve şu seçeneği kullanın: **Prefab Denetçisini Aç (Hızlı İletişim Kutusu)...**.
+
+Her sayfanın adımları yeni bölümündedir.
 
 > [!WARNING]
-> Buradaki her şey deneyseldir ve oyun dosyaları yalnızca okunur.
+> Yapay zeka uygulamaları Hız ve Prefab'lara hâlâ deneysel hız araçları üzerinden ulaşır.
 
-**Animasyon hızı**
+[↑ İçerik](#contents)
 
-1. Bir karakter ve bir set seçin. Set, İki elli kılıç veya Temel (bacaklar) gibi tek bir eylem grafiğidir. İlk açılışta oyunun eylem grafikleri okunur, bu birkaç saniye sürer.
-1. 0.1x ile 5x arasında bir çarpan ayarlayın: tüm set için, bir hareket türü için (saldırılar, zıplamalar, savunma ve savuşturma, kaçınmalar, silah çekme ve kılıfa koyma, hareket, bekleme), Moves named için veya tek bir hareket için. 2x iki kat hızlı oynatır. Moves named, finish, takedown gibi klip adı parçalarını alır ve çarpanını klip adı bunlardan birini içeren her harekete verir. Bir hareketin kendi çarpanı Moves named'den, o da türünün çarpanından önce gelir; tüm setin çarpanı ayrıca grafiğin hızını ölçekler.
-1. Bağlı grafikleri de değiştir seçeneğini işaretli bırakın: bir hareket başka bir grafikten oynatılabilir, bu yüzden tek bir grafikteki değişiklik oyunda hiçbir şey göstermeyebilir.
-1. İncelemeyi kontrol edin, **DMM Modunu Dışa Aktar...** düğmesine tıklayın, moda bir ad verin ve **DMM'ye gönder**'e tıklayın; ardından DMM'de etkinleştirip Mount'a tıklayın. Aynı mod adıyla dışa aktarılan setler tek bir modda toplanır; yeniden 1x yapılan bir set moddan çıkar.
+---
+
+<a id="guide-audio-and-voiceover"></a>
+
+## Ses & Seslendirme
+
+<a id="audio_studio"></a>
+
+- **Ses & Seslendirme** (Oluşturma) oyunun Wwise sesini okunabilir adlarla gösterir ve ses düzenlemelerini DMM modlarına dönüştürür.
+- Oyunun arşivleri yalnızca okunur; sayfalar yalnızca ayrı dosyalı mod dışa aktarımı aracılığıyla yazar.
+
+**HIRC & Olaylar**
+
+1. Bir ses bankasını adına göre seçin. Adlar oyunun kendi ses adı dosyalarından gelir; bu yüzden bir olay yalnızca bir sayıyı değil, adını da gösterir.
+1. Eylemlerini, kapsayıcılarını, seslerini ve medyasını görmek için bir olay açın. Bir sesi dinlemek için seçin: dalga biçimi döngü noktalarını ve işaret imlerini gösterir; Oynat ve Durdur onu denetler.
+
+**Bus Mikseri**
+
+- Bus Mikseri, oyunun çalışma zamanı ses bankasındaki bus'ları listeler.
+- Bir bus'ın kendi kazancını (BusVolume) veya doğrudan ona yönlendirilen seslerin ses düzeyini (Ses düzeyi) değiştirin, ardından Ayrı Dosyalı Modu Yaz... düğmesine tıklayın.
+- Yeniden Yükle bankayı yeniden okur.
+
+**Seslendirme & Senaryo**
+
+1. Seslendirme repliklerini konuşmacıya, dile ve Temel oyun veya DLC'ye göre filtreleyin; Yalnızca adlandırılmış replikler, numaralı sesleri gizler. Her adlandırılmış replikin dosya adı, konuşmacı, bir alt çizgi ve altyazısının anahtarından oluşur; bu yüzden altyazı yanında görünür.
+1. Oynat, bir repliği dinletir. **Altyazıyı Çevirileri Düzenle'de Düzenle**, metnini açar. **WAV + Senaryoyu Dışa Aktar...** WAV dosyalarını ve bir senaryo sayfasını kaydeder; **Dışa Aktarmayı İptal Et** bunu durdurur.
+1. **Toplu Değiştirmeye Ekle**, bir satırı sonraki sayfaya gönderir.
+
+**Toplu İş & Yapılandırmalar**
+
+1. Toplu Değiştirme'de, **Toplu Değiştirmeye Ekle** ile gönderdiğiniz seslendirme replikleri listelenir. Her biri için **Değiştirmeyi Seç...** düğmesini kullanın ya da dosyaları ada göre eşlemek için **Dosyaları Klasörden Eşleştir...** düğmesini kullanın; Kaldır bir satırı çıkarır.
+1. Değiştirme, sizin hazırladığınız bir .wem dosyası veya CDMW'nin 16 bit PCM olarak yazdığı bir WAV olabilir. Seslendirme repliklerini oyun Wwise Vorbis olarak oynatır; bu yüzden .wem dışında bir dosyayla değiştirilen bir seslendirme repliği kendi Wwise kurulumunuzu gerektirir: WwiseConsole.exe yolunu ayarlayın veya Algıla ile bulun; ses efektlerinin ve müziğin de Vorbis olarak kodlanmasını istiyorsanız Vorbis seçeneğini işaretleyin. Bu olmadan böyle bir değiştirme reddedilir.
+1. **Toplu İşi Denetle**, her öğenin ne yapacağını ve varsa sorunları listeler; ardından Ayrı Dosyalı Modu Yaz... DMM modunu oluşturur.
+1. Ses Yapılandırmaları, oyunun ses yapılandırma dosyalarını yalnızca okumak için gösterir.
 
 > [!NOTE]
-> **Kullanılmayanları göster** — hareket kategorilerinin üzerinde yer alır ve seçili setin kullanmadığı kategorileri gösterir.
-
-- Bir karakterin tamamını tek seferde değiştirmek için **Listelenen tüm setler** seçeneğini Şuna uygula'nın yanında seçin.
-- Çarpanlar o zaman listenin gösterdiği her sete gider (daraltmak için Set ara'ya yazın) ve Dışa Aktar hepsini denetler, kaç setin değiştiğini ve hangilerinin dışarıda kaldığını söyler ve tek bir mod yazar.
-- Tüm set çarpanı aynı anda tek bir sette çalışır.
-
-- **Şuradan başla…** bir başlangıç noktası doldurur, örneğin Faster attacks (1.25x) veya Slow-motion finishers (0.5x); sayılar oyunda ayarlanacak bir ilk tahmindir.
-- **Sizin yaptığınız bir hız modu…** CDMW'nin yazdığı bir hız modunun klasörünü açar: setleri kalın gösterilir ve modun taşıdığı çarpanlarla açılır, sonraki dışa aktarma da o modu günceller.
-
-- **Prefab'lar**: bir kategori seçip Ara'ya tıklayarak hız değerleri taşıyan prefabları (sahne kameraları, dönen ve rüzgârla sürüklenen nesneler, bulut kayması) listeleyin.
-- İlk arama her prefabı okur ve ilerlemesini gösterir; sonraki aramalar hızlıdır.
-
-> [!NOTE]
-> Bir prefab seçtiğinizde Prefab Denetçisi, Hız değerleri işaretli olarak listenin yanında açılır.
-
-- Satırları seçin, Çarpanla ölçekle...'ye, ardından **Değişiklikleri kaydet...**'e tıklayın ve prefabın nasıl kaydedileceğini seçin.
-
-1. Hız değerleri sütunu her prefabın kaç değer taşıdığını ve hangilerini taşıdığını gösterir; hiç değeri olmayan veya yalnızca kısmen okunan prefablar gri gösterilir ve ölçeklenemez.
-
-- Birçoğunu birden değiştirmek için Listelenen prefabları şununla ölçekle'nin yanına bir çarpan yazın ve Listelenen Prefabları Ölçekle…'ye tıklayın: CDMW kaç değerin değiştiğini ve hangi prefabların dışarıda kaldığını söyler, ardından Modlar sayfasında eklenecek tek bir öğe paketi (en çok 128 prefab) kaydeder.
-
-- **Oyun tabloları**: Yapay zekâ hareket hızları veya İtilen nesneler'i seçin.
-- Tablo yerinde yüklenir; bir satır ve bir değer seçin, yeni değeri yazıp **Değeri ayarla**'ya tıklayın, ardından moda bir ad verip **DMM Modu Yaz…**'a tıklayın.
-- Birçok satırı birden değiştirmek için adlarının bir bölümünü aramaya yazın, Çarp'ın yanındaki hızı seçin, bir çarpan yazın ve Eşleşen satırları ekle'ye tıklayın; her satırın oyundaki değeri çarpılır ve değişiklikler Bu moddaki değişiklikler'e eklenir.
+> CDMW bir Wwise kodlayıcısı içermez ve DMM'nin ayarlarını değiştirmez.
 
 > [!WARNING]
-> - **Deneysel:** grafik hız pencereleri ve grafik hızı, Crimson Live **Edit** ile değiştirildiğinde oyunda çalıştı.
-> - Prefab ve oyun tablosu hız değişiklikleri oyunda test edilmedi; prefab efekt (yayıcı) hızları ise CDMW bu prefabları o kadar derin okuyamadığı için henüz düzenlenemiyor.
-> - Hızları çalışan oyunda mod olmadan denemek için Crimson Live **Edit** kullanın.
-> - Yapay zekâ uygulamaları bunların hepsine deneysel hız araçlarıyla ulaşır.
+> - **Deneysel:** bu araçtan çıkan ses modları, banka ses düzeylerinin ve init bankasının bus kazancının etki ettiğine dair önceki denetimler dışında oyunda test edilmedi.
+> - CDMW, her ses adı dosyasını okuduğunu ve her banka ile olay adını çözdüğünü, ayrıca 74.966 İngilizce seslendirme repliğinin 72.601'ini bir altyazı anahtarıyla eşleştirdiğini denetledi; değiştirilmiş bir seslendirme repliğinin, bir WwiseConsole akışının veya bir mikser değişikliğinin çalışan oyunda nasıl çaldığını denetlemedi.
+> - Ad dosyaları salt okunurdur, çünkü oyun modlanmış adları bunlardan okumaz.
+> - Yapay zekâ uygulamaları, deneysel ses araçları aracılığıyla adları, olayları, bankaları, bus'ları ve seslendirme repliklerini okuyabilir.
+
+#### Referanslar
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/audio_studio/README.md)
+
+[↑ İçerik](#contents)
+
+---
+
+<a id="guide-morph-and-refit"></a>
+
+## Biçimlendirme ve uyarlama
+
+<a id="morph_refit"></a>
+
+- Bu adımlar şuradaki Biçimlendirme ve uyarlama adımlarına eklenir: [Mesh Düzenleyici](#mesh_editor).
+- Oyunun dosyaları yalnızca okunur.
+
+**Başka bir vücut kullanın**
+
+1. Vücudu yükle... arşiv seçiciyi açar. Vücudu yükle'nin yanındaki **Diğer Vücut Kaynağı**'nı açın ve şunlardan birini seçin: **DMM Vücut Modu...** veya **Yerel .pac Dosyası...**.
+1. Vücudu yükle penceresinde vücudu seçin. Dosyada karakter yolu yoksa Rig'i ayarlayın, ardından Vücudu yükle düğmesine tıklayın. Vücut yalnızca sığdırmayı yönlendirir: **Vücudu dahil et** kapalı kalır, bu yüzden mod onu asla içermez.
+
+**Bir kıyafeti başka bir rig'e aktarın**
+
+1. Vücut ve kıyafet farklı rig'lere aitse Vücutlar Arası / Kıyafet Aktarımı açılır. Eşleşen kemikleri sayar ve oranların nasıl farklılaştığını gösterir.
+1. Cilt ağırlıkları, **Hibrit Akıllı Yeniden Hedefleme (kıyafetin ağırlıklarını koru)** veya Hedef vücut ağırlıklarının tam aktarımı (vücuda tam oturur) seçeneklerini sunar.
+1. **Kıyafeti aktar** aktarımı başlatır. **Vücudun iskeletinde olmayan kemikleri reddet (önerilir)** işaretli kalır; **Aktarmadan sığdır** aktarımı atlar.
+1. Kıyafeti sığdırın, ardından **Kalıcılaştır**, **Mesh Düzenlemeyi Bitir** ve **Mod Oluştur** adımlarını izleyin. Ayrı bir öğe için Sonra kıyafeti Yeni Öğe Oluştur'da açın, Damiane giyebilsin (veya hedefin adı) seçeneğini işaretleyin. İşaretlemezseniz **Mod Oluştur** kıyafetin kendi dosyasının yerini alır.
+
+Hibrit Akıllı Yeniden Hedefleme her cilt satırını hedef iskeletin sahip olduğu kemiklere taşır, köşe başına en fazla 6 (kumaşta 4), ve kıyafete kemik eklemez.
+
+> [!NOTE]
+> Vücudun sahip olmadığı bir kemik, denetimin işaretini kaldırmadıkça derlemeyi reddeder; kullanılmayan yuvalar o zaman adlandırılır ve test edilmemiştir.
+
+**Vücudun çalkalamasını kopyalayın ve kıyafetin neyi gizlediğini değiştirin**
+
+1. **Mod Oluştur** içindeki **Vücut çalkalamasını aktar (Deneysel)** altında bulunan **Vücudun çalkalamasını kıyafete aktar**, kıyafetin çalkalamasını cilde değdiği yerlerde vücudunkine doğru yükseltir ve asla düşürmez. Güç, **En büyük yüzey mesafesi** ve Bölge ne kadar uzağa gideceğini belirler. **Orijinal salınımı geri yükle** bunu geri alır.
+1. **Vücut gizleme (küçültme etiketi, deneysel)** altındaki **Bu kıyafet için oyunla gelen başka bir küçültme etiketi kullan**, seçilen etiketin gizlediği katmanları adlandırır. **Özel kural (Gelişmiş)**, ortak partshrinkdesc.xml dosyasını pakete ekler ve diğer modlarla çakışabilir; Alttaki katmanları koru ile birleştirilemez.
+
+**Birçok kıyafeti yeniden uyarlayın**
+
+1. **Sığdır** sekmesindeki **Aktarım ve derleme seçenekleri (Deneysel)** **Toplu İş Kuyruğu**'nu barındırır. Her kıyafet PAC dosyası için **Kıyafet ekle…** düğmesine tıklayın.
+1. **Tek bir DMM paketinde topla**, geçen kıyafetleri bir araya getirir. Her birini saklanan aktarım, çalkalama aktarımı ve vücut gizleme ile sığdırmak için **Toplu işi başlat** düğmesine tıklayın; **Toplu işi iptal et** onu durdurur.
+
+- Geçti: cildin gerisinde örneklenen nokta yok ve cilt uyarısı yok.
+- Uyarılarla geçti: cilt notları veya istenen boşluğun altında kalan bir aralık.
+- Elle rötuş gerekir: denetim kullanılamadı veya bir nokta cildin 2 mm'den fazla gerisinde kaldı. **Göz At'ta göster** onu seçer.
+- Başarısız: kıyafet sığdırılamadı veya oluşturulamadı. Diğerleri devam eder.
+
+> [!WARNING]
+> - **Deneysel:** Aktarımlar, çalkalama aktarımı, vücut gizleme ve toplu iş sonuçları test dosyalarında ve oyunun dosyaları okunarak denetlenir, oyunda değil.
+> - Aktarılan bir kıyafetin cilt ağırlıklandırması, hareketli çalkalama, bir küçültme etiketinin neyi gizlediği ve DMM vücudundaki sığdırma bilinmiyor.
+> - Geçti, örneklenmiş bir denetimdir, çarpışma testi değildir.
+> - Giyilen set Vücudu yükle ve aktarımı kabul eder, ancak Aktarım ve derleme seçeneklerini kabul etmez.
+
+#### Referanslar
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/README.md)
+
+[↑ İçerik](#contents)
+
+---
+
+<a id="guide-blender-bridge"></a>
+
+## Blender Bridge
+
+<a id="blender_bridge"></a>
+
+- **Blender Bridge** (Mesh Düzenleyici, **Çıktı**) açık mesh'i Blender'a birlikte gelen **CDMW Bridge** eklentisi üzerinden bağlar.
+- Blender'da düzenler, sonucu geri gönderirsiniz; CDMW, mesh'e dokunmadan önce onu denetler.
+- Blender asla oyun dosyalarını yazmaz.
+
+**Bir mesh'i Blender'da düzenleyin**
+
+1. Yeni Öğe Oluştur'un Model adımında **blender.exe seç...** düğmesine bir kez tıklayın. Köprü, kaydedilen bu Blender'ı kullanır.
+1. **Çıktı** bölümünde **Blender Bridge**'i açın ve **Bridge'i Blender'a Kur / Güncelle** düğmesine tıklayın. Bu, uzantıyı Blender'ınıza kurar ve orada başka hiçbir şeyi değiştirmez.
+1. **Blender'da Düzenle** düğmesine tıklayın. CDMW Blender'ı başlatır veya mesh'i zaten bağlı olan Blender'a gönderir.
+1. Blender'da kenar çubuğundaki CDMW sekmesini (CDMW Bridge) açın. Taşıyın, heykel gibi şekillendirin veya ağırlıkları yeniden verin; her Parçanın köşelerini ve yüzlerini koruyun. Sorunları görmek için Kontrol Et'e, birini tek bir Geri al adımında düzeltmek için Otomatik Düzelt'e tıklayın.
+1. CDMW'ye Gönder düğmesine tıklayın. Değiştirme Olarak Gönder, değişen bir şekil içindir.
+1. CDMW'ye dönüp **Blender'ın dönüşünü incele** düğmesine tıklayın. Her Parçanın taşınan köşelerini, normallerini, UV0'ını, ağırlıklarını ve varsa uyarıları listeler.
+1. **Uygula** düğmesine tıklayın. Düzenleme tek bir Geri al adımıdır. **At**, onu bırakır.
+
+- İki taraf da değiştiyse **Blender'ın sürümünü uygula** veya **Bunun yerine Blender'ı güncelle**'yi seçin.
+- Değişen bir şekil **Değiştirme Modelini İçe Aktar**'da devam eder.
+
+**Hızlı Uygula, setler ve dokular**
+
+- Temiz, aynı topolojili düzenlemelerde İncelemeyi atlamak için **Hızlı Uygula (temiz düzenlemeler)** seçeneğini işaretleyin. Bir çakışma, değişen bir şekil, etkin bir **Sığdır**, uzun bir kumaş hareketi, dönen dokular veya bir Arşiv Uyarlaması yine de İncelemeyi açar.
+- Giyilen set tek bir paket olarak açılır ve yalnızca değiştirdiğiniz parçalar uygulanır.
+- Blender'daki Test Pozu düğmeleri Boşta, Kollar Havada, Çömelme, Yürüyüş Adımı ve Silah Savurma pozlarını önizler. Bazıları oyun klipslerinden gelir, bazıları yerleşik dönüşlerdir. Gönder her zaman Dinlenme'yi kullanır.
+- Değiştirilmiş dokularla CDMW'ye Gönder, değişen dokuları gönderir. Kendi Geri al işlemiyle Kenetlenmiş Dokular paneline düşerler ve Doku Düzenleyici'de açık, eşleşen bir doku gerektirirler. glTF metallic-roughness haritası yapıştırılmaz. Bağlı mesh üzerindeki Doku Düzenleyici düzenlemeleri Blender'a gönderilir.
+- Blender'da başlamak için açık CDMW Hub'a otomatik bağlanın (veya CDMW'yi Başlat'a tıklayın), ardından Gözat ve İçe Aktar ya da Dosya > İçe Aktar > Crimson Desert (CDMW)... üzerinden yüklü arşivlere göz atın: Ağlar, Tam Karakterler (.app_xml tek birleştirilmiş armatüre), Animasyonlar (.paa seçili armatüre veya uygun rige) ya da Referans Rigler.
+- Blender'da birden fazla çekilmiş varlık açıkken kontrol veya gönderimden önce Gönderim Hedefi'ni seçin; CDMW, geri gönderilen çalışma için Ağ Düzenleyicisi, Yeni Öğe Oluştur veya Hareket ve Savaş > Klip Düzenleyicisi'ni otomatik olarak açar.
+- Yalnızca Blender içinden kurulu v3.0.0 eklentisi CDMW kapalıyken sessiz arka plan motorunu (--bridge-daemon) başlatabilir; araçları üç çekmeceye (İçe Aktar, **Rig ve Ağırlıklar**, Dışa Aktar ve **Mod**) ve Eklenti Tercihlerine ayırır; kategori etiketleri, Favoriler, LOD filtresi ve yerel .pac/.pam/.pamlod/.paa/.cdmw içe aktarması ekler; **Rig ve Ağırlıklar** altında Otomatik Bağla, Ağırlık Aktar, Temizle ve Sınırla (6/4 kemik) ve Aynala L/R sunar.
+- Doğrudan DMM Modu Oluştur... ve Oyun Dosyası Dışa Aktar... seçenekleri, .paz/.pamt oyun arşivlerini değiştirmeden CDMW dışa aktarıcısı üzerinden temiz mod klasörleri veya .pac/.pam/.pamlod/.paa dosyaları yazar; ayrıca CDMW'de Aç seçeneğini de sunar.
+
+**Kumaş**
+
+Aynı topolojili bir düzenleme bir Parçanın kumaş bağlamasını korur ve böyle bir Parça köşe başına en fazla 4 ağırlık tutar.
+
+> [!NOTE]
+> Şekli değişen bir Parça bunu koruyamaz: yedek parça bağlamayı bırakır, bu yüzden kumaşı Kumaş / Kılavuzlar'da yeniden bağlayın.
+
+- Bir Arşiv Uyarlaması açıkken **Blender'da Düzenle** devre dışıdır: önce uyarlamayı bitirin, sonra sonucu Blender'da düzenleyin.
+- Giyilen setler engellenmez.
+
+Yapay zekâ bağlantıları bağlantıyı okuyabilir ve aynı komutları gönderebilir; her değişiklik önce onay ister.
+
+> [!NOTE]
+> Eklentiyi kuramazlar.
+
+> [!WARNING]
+> - **Deneysel:** Kanıtlanmış tek sürüm Blender 5.1.1'dir.
+> - Denetimleri CDMW'nin kendi test dosyalarında, biri görünür pencerede olmak üzere yapıldı; eklenti diğer tüm Blender sürümleri için "untested version" der.
+> - Kumaşın korunması, test pozları ve doku gidiş dönüşleri oyunda değil, çevrimdışı ve Blender'da denetlendi.
+> - Çalkalama ve gerçek oyun karakterleri test edilmedi.
+> - Her modu oyunda test edin.
+
+#### Referanslar
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/README.md)
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/README.md)
 
 [↑ İçerik](#contents)
 
@@ -2683,7 +2909,8 @@ Uygulamada, kullanıcıya yönelik toplu davranış için iş akışı profiller
 
 ### Mod yönetimi
 
-Mod yönetiminde iki sekme vardır: **Öğe Paketleri** CDMW öğe paketlerini DMM'ye gönderir, **DMM'ye Bağlı** ise DMM'nin oyun için şu anda bağladıklarını inceler.
+- Mod yönetiminin dört sekmesi var: **Öğe Paketleri** CDMW öğe paketlerini DMM'ye gönderir, **DMM'ye Bağlı** DMM'nin şu anda oyun için neyi bağladığını inceler ve **Çakışma Denetçisi** ve **Yama Sağlığı** tüm mod düzenini denetler (bkz.
+- [Projeler ve Çakışmalar](#projects_conflicts)).
 
 #### Öğe Paketleri
 
@@ -2750,6 +2977,53 @@ Uygulama, normal iş akışı çıktısını ve moda hazır paketlemeyi ayrı tu
 #### Referanslar
 
 - [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/README.md#output-review-and-mod-management)
+
+[↑ İçerik](#contents)
+
+---
+
+<a id="guide-projects-and-conflicts"></a>
+
+## Projeler ve Çakışmalar
+
+<a id="projects_conflicts"></a>
+
+- **Taslaklar ve Modlar** (İçerik Oluşturma) proje çalışma alanlarını barındırır ve **Mod yönetimi** (Yardımcı Araçlar) **Çakışma Denetçisi** ve **Yama Sağlığı** sekmelerini içerir.
+- Bir proje (.cdmwproj) birkaç aracın düzenlemelerini toplar ve tek bir DMM modu olarak oluşturur.
+- Oyunun dosyaları ve DMM'nin ayarları yalnızca okunur.
+
+**Proje oluştur**
+
+1. **Proje çalışma alanı (.cdmwproj, deneysel)** bölümünde Yeni... düğmesine tıklayın ve boş bir klasör seçin. Daha sonra bir projeye dönmek için proje kutusundan seçin.
+1. Dosya getirmek için **Tarif Ekle...** veya **Mod Klasörü Ekle...** düğmesine tıklayın. Listeden taslakları, oluşturulmuş modları veya öğe paketlerini seçin ve **Seçili Çalışmayı Bağla** (oldukları yerde kalırlar) veya **Seçili Çalışmayı Devral** (dosyaları projeye kopyalanır) düğmesine tıklayın.
+1. Bus Mikseri ve Toplu Değiştirme'deki **Etkin Projeye Ekle (.cdmwproj, deneysel)**, bunların düzenlemelerini tek bir bileşen olarak ekler. Etkin Proje burada en son açtığınız projedir; aynı adla tekrar eklemek eskisini değiştirir.
+1. Bir bileşeni dışarıda bırakmak için Dahil sütununda işaretini kaldırın, Daha önce veya Daha sonra ile taşıyın ve bir seti saklamak için **Ön Ayarı Kaydet...**
+1. **Derlemeyi Kontrol Et** düğmesine tıklayın. Hiçbir şey yazmaz. İki bileşenin değiştirdiği tablolar ve dize dosyaları kayıt kayıt birleştirilir; ikisinin farklı yazdığı diğer dosyalar derlemeyi engeller, bu yüzden birinin işaretini kaldırın.
+1. **Birleşik Mod Oluştur...** düğmesine tıklayıp bir klasör seçin veya önce **DMM'ye gönder**'i işaretleyin. Modu DMM'de etkinleştirip bağlayın. **Dışa Aktar (.cdmwproj.zip)...** projeyi oyun dosyaları ve bilgisayarınızın yolları olmadan paylaşır; **İçe Aktar (.cdmwproj.zip)...** birini okur.
+
+**Her dosyayı kimin kazandığını görün**
+
+1. Mod yönetimi > **Çakışma Denetçisi**'ni açın ve **Mod Düzenini Tara** düğmesine tıklayın.
+1. Her satır, iki veya daha fazla modun yazdığı bir dosyadır: Oyun dosyası, Çakışma sonucu (Gölgelenmiş, Aynı kopyalar, DMM tarafından birleştirildi, Kardeş dosya hatası), Sunan mod ve Karar veren. DMM'nin manifesti, bağlamanın kazananı adlandırdığı anlamına gelir; DMM'nin sırasından tahmin edildi, sonraki modun kazandığı anlamına gelir.
+1. Daha fazlası için **Devre dışı modları dahil et** veya **Tümünü Derin Tara** seçeneğini işaretleyin. Ayrıntılar için bir satır seçin; Aç, bir bulguyu Birleştir, Mesh Düzenleyici veya tablo tariflerini yeni bir modda birleştirme aracına aktarır.
+1. Bir projenin planlanan modunu gönderilmeden önce son mod olarak eklemek için **Taslaklar ve Modlar**'da **Çakışma Denetçisinde Deneme Çalıştırması** düğmesine tıklayın. **DMM Adımlarını Kopyala**, DMM'de nelerin değiştirileceğini listeler; **Raporu Dışa Aktar...** yolları değiştirilmiş bir rapor kaydeder.
+
+**Modları oyun derlemesine göre denetleyin**
+
+1. Mod yönetimi > **Yama Sağlığı**'nı açın ve **Mod Düzenini Denetle** düğmesine tıklayın. Her proje ve DMM modu bir düzey alır: Doğrulanmış Sağlıklı, Otomatik Yeniden Uyarlanabilir, Eski / İnceleme Gerekli, Uyumsuz veya Doğrulanmamış Üçüncü Taraf.
+1. CDMW'nin yazmadığı bir mod her zaman Doğrulanmamış Üçüncü Taraf olur. Sezgi olarak etiketlenmiş notlar gösterir, işaretlenemez ve asla değiştirilmez.
+1. CDMW tarafından yazılmış, Otomatik Yeniden Uyarlanabilir girdileri işaretleyin ve değişecek dosyaları listelemek için **Yeniden Uyarlamayı Önizle** düğmesine tıklayın. Yazmak için **Yeniden Uyarlamayı Uygula** düğmesine tıklayın; oyun bu arada değiştiyse yeniden önizleyin.
+
+> [!WARNING]
+> - **Deneysel:** Projeler, **Çakışma Denetçisi** ve **Yama Sağlığı** yalnızca çevrimdışı, test dosyalarında ve uydurma DMM klasörlerinde denetlendi.
+> - Test edilmedi: DMM'nin birleşik bir modu bağlayıp bağlamadığı, oyunun içerdiği gevşek tabloları ve diğer dosyaları okuyup okumadığı, çalışan oyunda hangi modun kazandığı (kazanan DMM'nin dosyalarından okunur veya sırasından tahmin edilir) ve gerçek bir oyun güncellemesinin bir moda ne yaptığı.
+> - Bir proje arayüzden henüz öncelik kazananı belirleyemez.
+> - Yapay zekâ uygulamaları üçünü de hiçbir şeyi değiştirmeyen deneysel araçlarla okuyabilir.
+
+#### Referanslar
+
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/saved_work/README.md)
+- [README.md](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/tools/README.md)
 
 [↑ İçerik](#contents)
 
@@ -3003,10 +3277,10 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 | --- | --- | --- |
 | Okuma ve arama | Arşivlerde, öğelerde, karakterlerde, NPC'lerde, dosya metninde, Model Kitaplığı'nda ve **Taslaklar ve Modlar**'da arama yapmak. Bir dosyanın ne olduğunu sormak, baytlarını veya ayrıştırılmış içeriğini, neye başvurduğunu ve onu neyin kullandığını okumak. Oyun tablosu satırlarını ve oyun metinlerini okumak. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Herhangi bir sayfa | CDMW'nin ne gösterdiğini görmek, bir sayfanın veya iletişim kutusunun denetimlerini listelemek, herhangi bir denetime basmak, doldurmak, işaretlemek veya seçmek, sağ tıklama ve açılır menüleri açmak, herhangi bir komutu kimliğiyle çalıştırmak ve pencerelerin ve 3B görünümlerin resimlerini almak. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Mesh Düzenleyici | Numaralarla seçmek, taşımak, döndürmek ve ölçeklemek, vücut bölgelerini kemiklerinden bulup fırçalarla şekillendirmek, köşe noktası değerlerini okuyup düzenlemek, topolojiyi, ağırlıkları, morph'ları, yeniden uydurmayı, kumaşı ve katmanları değiştirmek, Saç Araçları'nı başlatıp panelini ve hareket önizlemesini kullanmak, mesh adalarını seçmek, gizlemek ve yalıtmak, bir dosyayı veya bir setin tek parçasını açmak, belgeleri kapatmak ve değiştirmek, geçmişte atlamak, görünüm katmanlarını açıp kapatmak, kamerayı ve görünümü ayarlamak, bitirmek, dışa aktarmak ve modu oluşturmak. | `mesh_*` |
+| Mesh Düzenleyici | Sayılarla seçin, taşıyın, döndürün ve ölçekleyin, gövde bölgelerini kemiklerinden bulun ve fırçalarla biçimlendirin, topolojiyi değiştirin, köşe değerlerini, ağırlıkları (ayarla, fırça, yumuşat, buda, aynala, aktar ve yalnızca önizleme amaçlı poz testi), morph'ları, uyarlamayı, kumaşı ve katmanları okuyup düzenleyin, Saç Araçları'nı başlatın ve panelini ile hareket önizlemesini kullanın, mesh adalarını seçin, gizleyin ve yalıtın, bir dosyayı veya bir setin tek bir parçasını açın, belgeleri kapatıp değiştirin, geçmişe atlayın, görünüm kaplamalarını açıp kapatın, kamerayı ve görünümü ayarlayın, bitirin, dışa aktarın ve modu oluşturun. | `mesh_*` |
 | Dokular | Doku Düzenleyici'de darbeler, ayarlamalar, katmanlar, seçimler ve dolgular, Mesh Düzenleyici'de seçili yüzlerden seçimler ve bir pikselin altındaki yüzler, bölgeye göre piksel okuma ve yazma, üretilen haritalar ve Dokular > Değiştir, Yeniden renklendir ve Çözünürlüğü artır. | `textures_*` |
-| Yeni Öğe Oluştur | Her adımın alanları, model ve yerleşimi, efektler ve avantajlar, gelişmiş düzenleyiciler, plan, Oluştur, **DMM'ye gönder** ve taslaklar. | `new_item_*` |
-| Yerleştirme ve Animasyonlar, Hız ve Prefab'lar | Soketler, anahtarlar ve klipler, kısıtlamalar, rig ayarları, oynatma ve modu kaydetme; hızlar, prefab değerleri ve bunların modları. | `placement_*`, `speed_*` |
+| Yeni Öğe Oluştur | Her adımın alanları, model ve yerleşimi, efektler ve avantajlar, Sahne sekmesi, test boyaları, cila ön ayarları, 4. Adımın sekmeleri, eğrileri ve .cdpatch yardımcıları, gelişmiş düzenleyiciler, plan, Oluştur, **DMM'ye gönder** ve taslaklar. | `new_item_*` |
+| Hareket ve Savaş | Soketler, anahtarlar ve klipler, kısıtlamalar, rig ayarları, oynatma ve Modu Kaydet; hamle hızları, prefab değerleri ve hız tabloları modlarıyla birlikte; bir hamlenin savaş grafikleri, zaman çizelgesi izleri ve düzenlemeleri. | `placement_*`, `speed_*`, `combat_*` |
 | Arşivlere Göz At düzenleyicileri | Ayıklama ve dışa aktarma, oyun tabloları, skinned çıkartmalar, ses bankaları, action chart'lar, HKX fiziği, Kemik Ekle ve Prefab Denetçisi. | `files_*`, `tables_*` |
 | Diğer her şey | **Taslaklar ve Modlar**, Mod yönetimi, Çevirileri **Düzenle**, Model Kitaplığı, Öğe Simgeleri, Araştırma, ayarlar ve kısayollar, DMM'nin bağladıkları, Tanılama ve Yardım. | `saved_*`, `mods_*`, `translation_*`, `models_*`, `item_icons_*`, `research_*`, `app_settings_set`, `app_dmm_mounted_mods`, `app_diagnostics`, `app_manual` |
 | Bütün bir turu geri alma | Yapay zekâ uygulamasının turunu bitirmek, sonra o turun tüm düzenleyici adımlarını düzenleyicilerin kendi Geri al ve Yinele komutlarıyla tek seferde geri almak veya yinelemek. Yanıt, dışa aktarmalar ve silinen dosyalar gibi Geri al'ın geri getiremediklerini listeler. | `app_turn_end`, `app_undo`, `app_redo` |
@@ -3192,13 +3466,11 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 ### Sorun Bildir
 
-- Yerel kod çöktüğünde profilin `logs` klasöründe küçük bir bellek dökümü ve ona karşılık gelen metin raporu saklanır.
-- Arşiv işlemi çökerse **Hata raporunu kopyala** işlemin çıkış kodunu içerir ve yaygın Windows çökme kodlarını açıklar.
+- Bir hata veya çökme oluştuğunda CDMW; sürümü, etkin aracı, düzenlenen dosyayı, hata kodu rehberini ve son kullanıcı adımlarını otomatik olarak şu pencerede toplar: **Hata Raporu** (**Yardım > Hata Raporunu Görüntüle...** veya alttaki **Hatalar** rozetinden açın).
+- Tek bir pencereden şunları yapabilirsiniz: **Hatayı Kopyala** ile Discord için kopyalayın, gizlenmiş verilerle **Raporu Kaydet (.zip)...**veya önceden doldurulmuş **Rapor Gönder...** taslak açabilirsiniz.
 
-- **Sorun Bildir**, kenar çubuğunda Beni Destekle altında ve ayrıca Yardım içinde bulunur.
-- Kurulu sürümü, tam işlemi, yeniden üretme adımlarını, beklenen ve gerçekleşen sonucu ve ilgili oyun veya yönetici ayarlarını ekleyin.
-- Göndermeden önce tanılama taslağını ve ekran görüntülerini hazırlayıp inceleyin.
-- Raporlar ayrı bir özel gelen kutusuna gider; kanıt bağlantılarını gizli tutun.
+- Yerel kod çöktüğünde profilin `logs` klasörü ayrıca küçük bir döküm ve eşleşen bir metin raporu saklar.
+- Paylaşmadan önce tüm rapor kanıtlarını hazırlayıp inceleyin; özel rapor yüklemeleri ayrı bir gelen kutusuna gider.
 
 #### Referanslar
 
@@ -3240,7 +3512,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=770bd7cdf191fec0242fbe860ce9b053788fb417ca59d3d88c221e5f59493949)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=b261ff568e3e863d367615b8d56e24ca686574dea8da1a963fb248d6f1df0c4e)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3282,39 +3554,39 @@ Bazı hatalar yalnızca çalışma sırasında sağlanan bir istisna, işletim s
 
 Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalarından gelir. Numaralandırma adı veya sayısal yerel durum, bildiren bileşeni tanımlar; Windows hata numarası değildir. Nedenler ve çözümler için ilgili iletiyi ve ileti başvuru bölümünü okuyun. Rapor eksikse veya yayımlama başarısızsa yeniden denemeden önce yardımcı çıktısını ve son hedefi kontrol edin.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-native_tools.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-native_tools.txt)
 
-[Eksik dosyalar veya kaynaklar](#errors-recovery-missing): `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`, `EmbeddedWindowError::WindowHandleUnavailable`, `ReplayError::InvalidOrdinal`, `TextureError::Truncated`, `missing`, `missing_input`, `missing_job_results`, `missing_report`, `missing_report_items`, `placement_missing`
+[Eksik dosyalar veya kaynaklar](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `CDMW_MESH_INTERACTION_SESSION_NOT_FOUND`, `EmbeddedWindowError::WindowHandleUnavailable`, `PersistError::MissingTile`, `ReplayError::InvalidOrdinal`, `TexelError::MissingChannel`, `TextureError::Truncated`, `missing`, `missing_input`, `missing_job_results`, `missing_report`, `missing_report_items`, `placement_missing`
 
-[Eksik veya uyumsuz yardımcı programlar](#errors-recovery-helper): `native_helper_missing`
+[Eksik veya uyumsuz yardımcı programlar](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `native_helper_missing`
 
-[Erişim reddedildi](#errors-recovery-permission): `access_denied`
+[Erişim reddedildi](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `access_denied`
 
-[Kullanımdaki dosyalar](#errors-recovery-locked): `CDMW_MESH_INTERACTION_BUSY`, `InteractionError::Busy`, `LoaderError::Busy`
+[Kullanımdaki dosyalar](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `CDMW_MESH_INTERACTION_BUSY`, `InteractionError::Busy`, `LoaderError::Busy`
 
-[İptal edilen işlemler](#errors-recovery-cancelled): `ArchiveError::Cancelled`, `HairError::Cancelled`, `OracleError::Cancelled`
+[İptal edilen işlemler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::Cancelled`, `HairError::Cancelled`, `OracleError::Cancelled`
 
-[Desteklenmeyen işlemler](#errors-recovery-unsupported): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
+[Desteklenmeyen işlemler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::UnsupportedCompression`, `ArchiveError::UnsupportedEncryption`, `CDMW_FULL_ARCHIVE_UNSUPPORTED`, `EmbeddedWindowError::UnsupportedPlatform`, `FormatError::InvalidMagic`, `FormatError::UnsupportedExtension`, `FormatError::UnsupportedLayout`, `TextureError::UnsupportedDecode`, `invalid_decode_request`
 
-[Geçersiz veya eksik dosya verileri](#errors-recovery-format): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
+[Geçersiz veya eksik dosya verileri](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::DecodedSize`, `ArchiveError::InvalidPayloadIndex`, `ArchiveError::PayloadRange`, `ArchiveError::SparseDds`, `ArchiveError::Truncated`, `FormatError::InvalidHeader`, `FormatError::NonFiniteGeometry`, `FormatError::ParDecompression`, `MaterialSidecarError::InvalidEncoding`, `SessionError::InvalidPayload`, `TextureError::InvalidHeader`, `TextureError::InvalidPixelPayload`, `TextureError::TruncatedPayload`, `native_decode_failed`, `preparation_mismatch`
 
-[Geçersiz değerler veya seçimler](#errors-recovery-input): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
+[Geçersiz değerler veya seçimler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::InvalidArchiveRoot`, `ArchiveError::InvalidPathOffset`, `BakeError::InvalidDimensions`, `BakeError::InvalidMesh`, `CDMW_FULL_ARCHIVE_INVALID_ARGUMENT`, `CDMW_MESH_AUTHORITY_REJECTED`, `CDMW_MESH_INTERACTION_INVALID_ARGUMENT`, `CDMW_MESH_INTERACTION_INVALID_SIZE`, `CDMW_MESH_INTERACTION_INVALID_STATE`, `CDMW_MESH_INTERACTION_REJECTED`, `EmbeddedWindowError::InvalidParentHandle`, `EmbeddedWindowError::UnexpectedWindowHandle`, `FormatError::InvalidSkeleton`, `HairError::Invalid`, `InteractionError::InvalidShape`, `InteractionError::InvalidTransition`, `MeshError::InvalidSource`, `PaintError::InvalidLayer`, `PersistError::BakedCache`, `PersistError::Invalid`, `RenderError::InvalidOverlay`, `RenderError::InvalidSnapshot`, `SessionError::InvalidManifest`, `TexelError::BufferLengthMismatch`, `TexelError::InvalidDimensions`, `TextureError::InvalidDimensions`, `chart_event_out_of_scope`, `descriptor_out_of_scope`, `invalid_encode_request`, `invalid_path`, `invalid_png_input`, `invalid_report_json`, `model_mismatch`, `orientation_zone_mismatch`, `preparation_blocked`, `preparation_invalid`, `unknown_operation`
 
-[Kaynak ve biçim sınırları](#errors-recovery-limits): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
+[Kaynak ve biçim sınırları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::CountOverflow`, `ArchiveError::EntryTooLarge`, `ArchiveError::IndexTooLarge`, `ArchiveError::PathLimit`, `ArchiveError::TooManyEntries`, `CDMW_FULL_ARCHIVE_BUFFER_TOO_SMALL`, `CDMW_MESH_INTERACTION_BUFFER_TOO_SMALL`, `FormatError::InvalidIndex`, `FormatError::ResourceLimit`, `FormatError::Truncated`, `InteractionError::ShapeLimit`, `MaterialSidecarError::ResourceLimit`, `MeshError::ResourceLimit`, `OracleError::CountOverflow`, `TextureError::ResourceLimit`, `path_too_long`
 
-[İşlenecek içerik yok](#errors-recovery-empty): `ArchiveError::EmptyPath`, `EvidenceError::InvalidDestination`, `FormatError::EmptyGeometry`, `RenderError::SurfaceFormat`
+[İşlenecek içerik yok](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::EmptyPath`, `EvidenceError::InvalidDestination`, `FormatError::EmptyGeometry`, `PaintError::NothingToRedo`, `PaintError::NothingToUndo`, `RenderError::SurfaceFormat`
 
-[Mevcut veya çakışan çıktı](#errors-recovery-conflict): `EvidenceError::DestinationExists`, `OracleError::DestinationExists`, `overwrite_rejected`
+[Mevcut veya çakışan çıktı](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `EvidenceError::DestinationExists`, `OracleError::DestinationExists`, `overwrite_rejected`
 
-[Değişmiş veya güncelliğini yitirmiş durum](#errors-recovery-stale): `ArchiveError::SourceChanged`, `CDMW_MESH_INTERACTION_REVISION_MISMATCH`, `InteractionError::StaleSnapshot`, `MeshError::StaleHandle`, `preparation_source_changed`
+[Değişmiş veya güncelliğini yitirmiş durum](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::SourceChanged`, `CDMW_MESH_INTERACTION_REVISION_MISMATCH`, `InteractionError::StaleSnapshot`, `MeshError::StaleHandle`, `preparation_source_changed`
 
-[Grafik ve işleme hataları](#errors-recovery-gpu): `RenderError::Device`, `RenderError::GpuFault`, `RenderError::NoAdapter`, `RenderError::ResourceLimit`, `RenderError::Surface`, `RenderError::SurfaceFrame`, `TextureError::UnsupportedUpload`
+[Grafik ve işleme hataları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `RenderError::Device`, `RenderError::GpuFault`, `RenderError::NoAdapter`, `RenderError::ResourceLimit`, `RenderError::Surface`, `RenderError::SurfaceFrame`, `TextureError::UnsupportedUpload`
 
-[Ayarlar, şemalar ve sürümler](#errors-recovery-configuration): `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`, `SessionError::Protocol`
+[Ayarlar, şemalar ve sürümler](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `CDMW_MESH_INTERACTION_UNSUPPORTED_VERSION`, `PaintError::InvalidBrush`, `PersistError::Schema`, `SessionError::Protocol`
 
-[Çıktı ve yayımlama hataları](#errors-recovery-write): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
+[Çıktı ve yayımlama hataları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `animation_family_mismatch`, `atomic_publication_failed`, `descriptor_file_out_of_scope`, `socket_file_out_of_scope`
 
-[Beklenmeyen veya iletilen hatalar](#errors-recovery-internal): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
+[Beklenmeyen veya iletilen hatalar](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt): `ArchiveError::Io`, `ArchiveError::Lz4`, `ArchiveError::PartialDds`, `ArchiveError::PathCycle`, `BakeError::Texel`, `CDMW_FULL_ARCHIVE_FORMAT_ERROR`, `CDMW_FULL_ARCHIVE_IO_ERROR`, `CDMW_MESH_INTERACTION_INTERNAL_ERROR`, `CDMW_MESH_INTERACTION_SESSION_EXISTS`, `EvidenceError::Io`, `EvidenceError::Json`, `HairError::Budget`, `InteractionError::Mesh`, `LoaderError::Disconnected`, `MeshError::EmptyOperation`, `MeshError::Invariant`, `MeshError::MissingLod`, `OracleError::Evidence`, `OracleError::Io`, `OracleError::Json`, `PaintError::Bake`, `PaintError::Texel`, `PersistError::DamagedTile`, `PersistError::Dimensions`, `RenderError::Texture`, `ReplayError::Interaction`, `ReplayError::Mesh`, `SessionError::Io`, `SessionError::Json`, `accepted`, `animation_out_of_scope`, `case_left_behind`, `case_not_handled`, `destination_unrecorded`, `donor_risk`, `foreign_command`, `io_error`, `large_replacement`, `locked`, `native_item_failed`, `nonzero_returncode`, `operation_conflict`, `orientation_unreviewed`, `preview_deferred_by_environment`, `protected_path`, `shared_socket_modified`, `undefined_socket`, `unsafe_dds_input`
 
 </details>
 
@@ -3325,71 +3597,9 @@ Bu kimlikler yerel yardımcılar, doku işleri ve özellik aracı doğrulamalar�
 
 Kodlar arşiv sürecinden, CDMW bağlantısından veya katalog kurtarmasından gelir. İlgili okuma, sorgu ya da dışa aktarma durur; hata tek başına arşivin bozuk olduğunu göstermez. Bildirilen yol ve aşamayı kontrol edin. Çakışan dosya işlemlerini kapatın, erişim ve boş alanı kontrol edip yeniden deneyin. Oyun veya mod güncellemesinden sonra güncel kaynakları yeniden tarayın. Eksik veya uyumsuz yardımcılar için eksiksiz ve eşleşen CDMW dağıtımını kullanın. Yinelenen çökmeler, protokol hataları ve zaman aşımları için kopyalanmış hata raporu gerekir.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-archive.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-archive.txt)
 
-**`backend_incompatible`**
-
-Arşiv yardımcısı veya kitaplığı bu sürüm ya da mimariyle çalışamıyor. Eşleşen bileşenleri kullanın.
-
-**`dispatch_failed`**
-
-CDMW arşiv isteğini gönderemedi. İstisnayı inceleyip bağlantı düzeldikten sonra yeniden deneyin.
-
-**`export_destination_protected`**
-
-CDMW oyun klasörüne veya arşiv önbelleğine yazmaz. Dışa aktarma hedefi bunlardan birinin içinde, birini içeriyor ya da bir bağlantı üzerinden birine çıkıyor; her ikisinin dışında, yolunda bağlantı noktası veya sembolik bağlantı olmayan bir klasör seçin ve yeniden dışa aktarın.
-
-**`file_sharing`**
-
-Başka bir süreç dosyayı çakışan biçimde kilitliyor. Diğer işlemi kapatıp yeniden deneyin.
-
-**`invalid_archive`**
-
-Yerel okuyucu arşiv biçimini reddetti. Dizin ve veri dosyalarının eşleştiğini kontrol edin; bu kod tek başına bozulmayı kanıtlamaz.
-
-**`invalid_data`**
-
-Yardımcı süreç beklenmeyen yapıda veri buldu. Girdiyi saklayıp ayrıntıları rapora ekleyin.
-
-**`item_names_unavailable`**
-
-Öğe adı kataloğu hazırlanamadı. Bildirilen kaynağı veya dizinleme uyarısını kontrol edip yeniden tarayın.
-
-**`operation_timeout`**
-
-Arka uç işlemi süre sınırını aştı. Son aşamayı inceleyip neden giderilince yeniden deneyin.
-
-**`permission_denied`**
-
-İşletim sistemi dosya erişimini reddetti. Klasör izinlerini ve dosya korumasını kontrol edin.
-
-**`protocol_failure`**
-
-Arşiv süreciyle iletişim geçersiz veya eksikti. Eşleşen bileşenlerle yeniden başlatın ve tekrarlanan hataları bildirin.
-
-**`source_missing`**
-
-Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip yeniden tarayın.
-
-**`startup_timeout`**
-
-Arşiv yardımcısı başlatma süresi içinde hazır olmadı. Eksik dosyaları, güvenlik engellerini ve tanı günlüğünün sonunu kontrol edin.
-
-**`unknown_error`**
-
-Hatalı bileşen tanınan bir kod sağlamadı. Tam mesajı ve tanı raporunu saklayın.
-
-**`unsupported_operation`**
-
-Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullanın.
-
-**`worker_failure`**
-
-Yardımcı süreçte sınıflandırılmamış bir istisna oluştu. Tanı için tüm istisna ayrıntıları gerekir.
-
-**`worker_missing`**
-
-Arşiv programı veya gerekli bir kitaplık eksik. Eşleşen bileşenlerle eksiksiz CDMW kurulumunu geri yükleyin.
+Bağlantılı dosyada açıklanan kodlar: `backend_incompatible`, `dispatch_failed`, `export_destination_protected`, `file_sharing`, `invalid_archive`, `invalid_data`, `item_names_unavailable`, `operation_timeout`, `permission_denied`, `protocol_failure`, `source_missing`, `startup_timeout`, `unknown_error`, `unsupported_operation`, `worker_failure`, `worker_missing`
 
 Yukarıdaki yönergenin kapsadığı kodlar: `backend_unavailable`, `client_shutdown`, `duplicate_request`, `invalid_result`, `invalid_stream_payload`, `process_start_failed`, `protocol_mismatch`, `query_recovery_failed`, `recovery_fingerprint_changed`, `recovery_open_failed`, `recovery_session_missing`, `request_stalled`, `stale_generation`, `stale_response`, `unsupported_ignored_folders`, `worker_crashed`, `write_failed`
 
@@ -3402,95 +3612,9 @@ Yukarıdaki yönergenin kapsadığı kodlar: `backend_unavailable`, `client_shut
 
 Sabit kodlar malzeme iletimini, görünüm değişikliklerini, düzenleme oturumlarını, geri yazmayı ve paket yayımlamayı tanımlar. Eksik dokularda içe aktarılan bağımlılıkları çözün. İşleyici hatasında bitirilmiş taslağı koruyup düzenleyiciyi yeniden açın. Bekleyen düzenlemeleri bekleyin; reddedilen düzenlemeyi geri alın veya son kabul edilen ağa dönün. Başarısız oluşturmayı yinelemeden önce çıktıyı inceleyin. Eski nesil kodları genellikle geçmiş yanıtı atar; mevcut işlem de takılmadıkça müdahale gerekmez.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-mesh_runtime.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-mesh_runtime.txt)
 
-**`EDIT_FINISH_PENDING_COMMANDS`**
-
-Bitirme işlemi bekleyen düzenleme komutlarını bekliyor. Bitirmeden önce tamamlanmalarını bekleyin.
-
-**`EDIT_REQUEST_STALE`**
-
-Düzenleme yanıtı eski bir isteğe ait ve mevcut ağı değiştiremez.
-
-**`EDIT_SELECTION_GENERATION_MISMATCH`**
-
-Seçim farklı bir ağ nesline ait. İstenen geometriyi yeniden seçin.
-
-**`EDIT_SESSION_RECOVERY_REQUIRED`**
-
-Düzenleme oturumu güvenli biçimde sürdürülemiyor. Son kabul edilen ağa veya kaydedilmiş taslağa dönün.
-
-**`MAT_COMPILE_FAILED`**
-
-Malzeme derlemesi başarısız. Derleyici ayrıntılarını inceleyip ilgili malzemeyi yeniden deneyin.
-
-**`MAT_IMPORT_MANIFEST_MISSING`**
-
-İçe aktarılan dokuların meta verileri eksik. Dokuları çözün veya bildirimleriyle yeniden içe aktarın.
-
-**`MAT_NO_TEXTURE_RESOURCES`**
-
-Kullanılabilir doku kaynakları çözülemedi. İçe aktarmayı ve doku yollarını kontrol edin.
-
-**`MAT_PUBLICATION_SEND_FAILED`**
-
-Malzeme güncellemesi işleyiciye ulaşamadı. Düzenleyiciyi yeniden açıp tekrar deneyin.
-
-**`MAT_PUBLICATION_STALE`**
-
-Bu malzeme sonucunun yerine daha yenisi geldi; eski sonuç yok sayılır.
-
-**`MAT_REQUIRED_TEXTURE_MISSING`**
-
-Gerekli bir doku kullanılamıyor. Dosyayı geri yükleyin veya bağımlılığı yeniden çözün.
-
-**`MAT_ROLE_ACK_TIMEOUT`**
-
-İşleyici malzeme güncellemesini zamanında onaylamadı. İlgili malzemeyi yeniden deneyin ve yinelenen zaman aşımlarını bildirin.
-
-**`MAT_ROLE_UPDATE_REJECTED`**
-
-İşleyici malzeme güncellemesini reddetti. Tekrar denemeden önce reddetme ayrıntısını inceleyin.
-
-**`PACKAGE_ATOMIC_COMMIT_FAILED`**
-
-Hazırlanan paket yayımlanamadı. Yeniden denemeden önce hedefi, izinleri ve tam hatayı inceleyin.
-
-**`PACKAGE_RESOURCE_REFERENCE_MISSING`**
-
-Paket, bulunmayan bir kaynağa başvuruyor. Yeniden oluşturmadan önce bağımlılığı geri yükleyin.
-
-**`RENDERER_GENERATION_RETIRED`**
-
-Yanıt kullanımdan kaldırılmış bir işleyici örneğinden geldiği için yok sayılır.
-
-**`RENDERER_PROCESS_UNAVAILABLE`**
-
-İşleyici çalışmıyor veya erişilemiyor. Kabul edilen çalışmayı koruyup düzenleyiciyi yeniden açın.
-
-**`VIEW_MODE_SEND_FAILED`**
-
-Görünüm modu isteği işleyiciye ulaşamadı. Düzenleyiciyi yeniden açın.
-
-**`VIEW_MODE_STALE_UPDATE`**
-
-Görünüm modu yanıtı önceki bir duruma ait olduğu için yok sayılır.
-
-**`WRITEBACK_EXACT_WRITER_REQUIRED`**
-
-Gerekli tam çıktı yazıcısı kullanılamıyor. Desteklenen bir çıktı yolu kullanın; geri yazmayı zorlamayın.
-
-**`WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`**
-
-Yeniden oluşturulan çıktı beklenen biçim imzasıyla eşleşmiyor. Durun ve başarısız çıktı kontrolünü bildirin.
-
-**`WRITEBACK_PROVENANCE_MISSING`**
-
-Geri yazma düzenlenmiş geometrinin kökenini doğrulayamıyor. Kabul edilen ağa ve eşleşen düzenlenebilir pakete dönün.
-
-**`WRITEBACK_TOPOLOGY_UNSUPPORTED`**
-
-Topoloji değişikliği bu çıktı yoluyla güvenli biçimde yazılamaz. Geri alın veya Free Edit kullanın.
+Bağlantılı dosyada açıklanan kodlar: `EDIT_FINISH_PENDING_COMMANDS`, `EDIT_REQUEST_STALE`, `EDIT_SELECTION_GENERATION_MISMATCH`, `EDIT_SESSION_RECOVERY_REQUIRED`, `MAT_COMPILE_FAILED`, `MAT_IMPORT_MANIFEST_MISSING`, `MAT_NO_TEXTURE_RESOURCES`, `MAT_PUBLICATION_SEND_FAILED`, `MAT_PUBLICATION_STALE`, `MAT_REQUIRED_TEXTURE_MISSING`, `MAT_ROLE_ACK_TIMEOUT`, `MAT_ROLE_UPDATE_REJECTED`, `PACKAGE_ATOMIC_COMMIT_FAILED`, `PACKAGE_RESOURCE_REFERENCE_MISSING`, `RENDERER_GENERATION_RETIRED`, `RENDERER_PROCESS_UNAVAILABLE`, `VIEW_MODE_SEND_FAILED`, `VIEW_MODE_STALE_UPDATE`, `WRITEBACK_EXACT_WRITER_REQUIRED`, `WRITEBACK_OUTPUT_SIGNATURE_MISMATCH`, `WRITEBACK_PROVENANCE_MISSING`, `WRITEBACK_TOPOLOGY_UNSUPPORTED`
 
 </details>
 
@@ -3501,51 +3625,11 @@ Topoloji değişikliği bu çıktı yoluyla güvenli biçimde yazılamaz. Geri a
 
 Tam yeniden oluşturma, düzenlenen geometriyle özgün ağ arasında kanıtlanmış ilişki gerektirir. Bu ilişki, desteklenen düzen veya bayt koruma kontrolü başarısız olursa çıktı engellenir. Desteklenmeyen değişikliği geri alın veya özgün düzenlenebilir pakete dönün; tam oyun çıktısı yoksa harici düzenleme paketi için Free Edit kullanın. Köşe kimlikleri uydurmayın ve köken kontrollerini kaldırmayın. Bir PAC bölümü 65.535 köşeyle, desteklenen skinning satırı altı pozitif etkiyle sınırlıdır.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-topology.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-topology.txt)
 
-**`TOPOLOGY_BOUNDS_EXCEED_SOURCE`**
+Bağlantılı dosyada açıklanan kodlar: `TOPOLOGY_BOUNDS_EXCEED_SOURCE`, `TOPOLOGY_CONTRACT_UNSUPPORTED`, `TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`, `TOPOLOGY_FACE_ORIGIN_INVALID`, `TOPOLOGY_OPERATION_NOT_REBUILDABLE`, `TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`, `TOPOLOGY_PROTECTED_BYTES_DIVERGE`, `TOPOLOGY_PROVENANCE_REQUIRED`, `TOPOLOGY_REVISION_DISCONTINUOUS`, `TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`, `TOPOLOGY_VERTEX_ORIGIN_INVALID`
 
-Yeniden oluşturulan geometri kaynak düzenin desteklenen sınırlarını aşıyor.
-
-**`TOPOLOGY_CONTRACT_UNSUPPORTED`**
-
-Topoloji sözleşmesinin sürümü veya yapısı desteklenmiyor.
-
-**`TOPOLOGY_EMPTY_SUBMESH_UNSUPPORTED`**
-
-Düzenleme bir alt ağı boş bırakacak; bu yeniden oluşturma yolu bunu yazamıyor.
-
-**`TOPOLOGY_FACE_ORIGIN_INVALID`**
-
-Çıktı yüzünün özgün yüzle geçerli bir eşlemesi yok.
-
-**`TOPOLOGY_OPERATION_NOT_REBUILDABLE`**
-
-Bu topoloji işlemi tam yazıcının desteklediği işlem kümesinin dışındadır.
-
-**`TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`**
-
-Bölüm PAC köşe veya indis kapasitesini aşıyor.
-
-**`TOPOLOGY_PROTECTED_BYTES_DIVERGE`**
-
-Tam yazmanın koruması gereken baytlar beklenmedik biçimde değişti.
-
-**`TOPOLOGY_PROVENANCE_REQUIRED`**
-
-Düzenlemenin özgün geometriye ilişkin kullanılabilir köken bilgisi yok.
-
-**`TOPOLOGY_REVISION_DISCONTINUOUS`**
-
-Zincirlenmiş topoloji düzenlemeleri kesintisiz bir revizyon geçmişi oluşturmuyor.
-
-**`TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`**
-
-Türetilen köşe, desteklenen satırın saklayabileceğinden fazla kemik etkisi gerektiriyor.
-
-**`TOPOLOGY_VERTEX_ORIGIN_INVALID`**
-
-Çıktı köşesinin kaynak indisleri veya karışım ağırlıkları geçersiz.
+Yukarıdaki yönergenin kapsadığı kodlar: `TOPOLOGY_CHANGED`
 
 </details>
 
@@ -3556,9 +3640,9 @@ Türetilen köşe, desteklenen satırın saklayabileceğinden fazla kemik etkisi
 
 Bulgular ağ ayrıştırma, içe aktarma incelemesi, işlem doğrulaması ve dışa aktarma kontrollerinden gelir. Engelleyici bulgu ilgili yeniden oluşturmayı durdurur; uyarı ve farklar incelenmelidir. Belirtilen parçayı, yüzü, köşeyi, malzemeyi veya yardımcı dosyayı düzeltip yeniden doğrulayın. Eşleşen özgün dosyaları ve kimlik verilerini saklayın. Uyumsuz değiştirmeyi zorlamak yerine silinen yardımcı dosyaları geri yükleyin veya desteklenen düzenlemeyi kullanın. Değişmemiş geçerli girdi de hata veriyorsa raporda belirtin.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-mesh_validation.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-mesh_validation.txt)
 
-Yukarıdaki yönergenin kapsadığı kodlar: `BONE_DATA_CHANGED`, `EMPTY_MESH_ASSET`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LOD_COUNT_CHANGED`, `MATERIAL_SLOT_COUNT_CHANGED`, `NORMAL_DATA_MISSING`, `RAW_VERTEX_RECORDS_CHANGED`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `TANGENT_DATA_MISSING`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `VERTEX_STRIDE_CHANGED`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Yukarıdaki yönergenin kapsadığı kodlar: `ARCHIVE_REFIT`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PAC_SKIN_GATE_DISABLED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_ROLE`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3569,7 +3653,7 @@ Yukarıdaki yönergenin kapsadığı kodlar: `BONE_DATA_CHANGED`, `EMPTY_MESH_AS
 
 Panel güncel özet veya doğrulama sonucu sağlayamıyor. Eski Python görüntüsü güncel yerel ağ gibi sunulmamalıdır. Etkin düzenlemenin bitmesini bekleyin, ağı yeniden seçip raporu yenileyin. Sorun sürerse son kabul edilen taslağı açıp hatayı bildirin. Eksik özet başarılı doğrulama değildir.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-panels.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-panels.txt)
 
 Yukarıdaki yönergenin kapsadığı kodlar: `mesh_editor_ui_state_invariant_failed`, `native_compare_snapshot_unavailable`, `native_skeleton_snapshot_unavailable`, `native_uv_snapshot_unavailable`, `native_workspace_snapshot_unavailable`, `rebuild_cancelled`, `rebuild_worker_failed`, `unexpected_{panel_name.value}_summary_failure`, `validation_worker_failed`, `{panel_name.value}_provider_unavailable`
 
@@ -3582,9 +3666,9 @@ Yukarıdaki yönergenin kapsadığı kodlar: `mesh_editor_ui_state_invariant_fai
 
 Kodlar öğe tanımından ve düzenleme kurallarından gelir. Belirtilen alan veya adım düzeltilecek yeri gösterir; hatalar planı veya çıktıyı engeller, uyarılar deneysel ya da olağandışı seçimleri açıklar. Aralıkları, kimlikleri ve gerekli adları düzeltin, öğe başvurularını yükleyin, uyumlu kayıtları seçin ve planı yenilemeden önce bekleyen yerleşim veya efektleri uygulayın. Eksik başvuru, şablonun veya oyun verisinin değiştiğini gösterebilir. Ham kimlikleri tahmin etmeyin.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-new_item.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-new_item.txt)
 
-Yukarıdaki yönergenin kapsadığı kodlar: `authoring.invalid`, `body_visibility.invalid`, `bonuses.levels`, `bonuses.range`, `buy_price.duplicate`, `buy_price.level`, `buy_price.not_in_template`, `buy_price.range`, `desc_key.needed`, `desc_key.same_as_name`, `effect.emitters.invalid`, `effect.layer.invalid`, `effect.layers.limit`, `effect.look.color`, `effect.look.unproven`, `effect.look.{name}`, `effect.offset`, `effect.rotation`, `effect.scale`, `effect.shape`, `effect.unknown`, `effect.unproven`, `enhancement.own_unproven`, `enhancement.shared`, `glow.invalid`, `icon.generated_for_template_model`, `internal_name.empty`, `internal_name.same_as_template`, `internal_name.shape`, `internal_name.taken`, `item_behavior.invalid`, `item_definition.invalid`, `item_groups.ignored`, `item_groups.unknown`, `item_inventory.invalid`, `item_key.range`, `item_key.taken`, `item_property.range`, `item_settings.invalid`, `item_settings.use_model`, `item_stats.invalid`, `max_stack.range`, `model_placement_not_applied`, `names.empty`, `names.english_missing`, `names.language_unknown`, `placement.insert_unsupported`, `placement.none`, `placement.old_item_missing`, `placement.old_item_not_in_store`, `placement.price`, `placement.price_ignored`, `placement.price_missing`, `placement.stock_count`, `placement.store_missing`, `placement.store_unknown`, `placement.swap_not_for_dmm`, `price.duplicate`, `price.not_in_template`, `price.range`, `recipes.inputs`, `recipes.keys`, `recipes.outputs`, `rewards.route`, `shader_controls.invalid`, `slots.capacity`, `slots.experimental`, `slots.no_stat_block`, `slots.range`, `slots.too_many`, `slots.unknown_material`, `sockets.no_stat_block`, `sockets.not_gear`, `sockets.range`, `sockets.too_many`, `sockets.unknown_item`, `sockets.unproven`, `stat.duplicate`, `stat.level`, `stat.not_in_template`, `stat.range`, `stat.unknown_status`, `stem.same_as_template`, `stem.shape`, `stem.taken`, `stem.unused`, `surface_settings.invalid`, `template.mismatch`, `template.missing`, `template.no_owned_stems`, `template.no_stat_block`, `template.not_equipment`, `template.placement`, `template.unknown`, `translucency.invalid`, `variant.dye`, `variant.glow`, `variant.material`, `variant.placement`, `variant.translucency`, `variant_placement_not_applied`, `{field_name}.shape`, `{field_name}.taken`, `{field_name}.unconventional`
+Yukarıdaki yönergenin kapsadığı kodlar: `authoring.invalid`, `body_visibility.invalid`, `bonuses.levels`, `bonuses.range`, `buy_price.duplicate`, `buy_price.level`, `buy_price.not_in_template`, `buy_price.range`, `desc_key.needed`, `desc_key.same_as_name`, `effect.emitters.invalid`, `effect.layer.invalid`, `effect.layers.limit`, `effect.look.color`, `effect.look.unproven`, `effect.look.{name}`, `effect.offset`, `effect.rotation`, `effect.scale`, `effect.shape`, `effect.unknown`, `effect.unproven`, `enhancement.own_unproven`, `enhancement.shared`, `glow.invalid`, `icon.generated_for_template_model`, `internal_name.empty`, `internal_name.same_as_template`, `internal_name.shape`, `internal_name.taken`, `item_behavior.invalid`, `item_definition.invalid`, `item_groups.ignored`, `item_groups.unknown`, `item_inventory.invalid`, `item_key.range`, `item_key.taken`, `item_property.range`, `item_settings.invalid`, `item_settings.use_model`, `item_stats.invalid`, `max_stack.range`, `model_placement_not_applied`, `names.empty`, `names.english_missing`, `names.language_unknown`, `placement.insert_unsupported`, `placement.none`, `placement.old_item_missing`, `placement.old_item_not_in_store`, `placement.price`, `placement.price_ignored`, `placement.price_missing`, `placement.stock_count`, `placement.store_missing`, `placement.store_unknown`, `placement.swap_not_for_dmm`, `price.duplicate`, `price.not_in_template`, `price.range`, `recipes.inputs`, `recipes.keys`, `recipes.outputs`, `rewards.route`, `shader_controls.invalid`, `slots.capacity`, `slots.experimental`, `slots.no_stat_block`, `slots.range`, `slots.too_many`, `slots.unknown_material`, `sockets.no_stat_block`, `sockets.not_gear`, `sockets.range`, `sockets.too_many`, `sockets.unknown_item`, `sockets.unproven`, `stat.duplicate`, `stat.level`, `stat.not_in_template`, `stat.range`, `stat.unknown_status`, `stem.same_as_template`, `stem.shape`, `stem.taken`, `stem.unused`, `surface_settings.invalid`, `template.mismatch`, `template.missing`, `template.no_owned_stems`, `template.no_stat_block`, `template.not_equipment`, `template.placement`, `template.unknown`, `translucency.invalid`, `variant.dye`, `variant.glow`, `variant.material`, `variant.placement`, `variant.shader_controls`, `variant.translucency`, `variant_placement_not_applied`, `{field_name}.shape`, `{field_name}.taken`, `{field_name}.unconventional`
 
 </details>
 
@@ -3595,7 +3679,7 @@ Yukarıdaki yönergenin kapsadığı kodlar: `authoring.invalid`, `body_visibili
 
 Kontroller doku kullanımı veya dışa aktarımı öncesi DDS başlığını, biçimi, boyutları, mipmap'leri ve veriyi inceler. Ölümcül bulgular güvensiz veriyi reddeder. Özgün dokuyu desteklenen biçimde tam mipmap zinciriyle yeniden aktarın; kesilmiş dosyaları ve boş alanı kontrol edin. Teknik haritaları koruyun. Geçerli veri veya gerekli PATHC kaydı gibi bilgiler biçimi açıklar; bozulma bildirimi değildir.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-dds.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-dds.txt)
 
 Yukarıdaki yönergenin kapsadığı kodlar: `bad_dimensions`, `bad_header_size`, `bad_magic`, `bad_pixel_format_size`, `depth_zero`, `dx10_header_too_short`, `effective_last4`, `header_too_short`, `last4_mismatch`, `mip_count_zero`, `missing_mips`, `non_power_of_two_dims`, `overlay_patched`, `payload_size_valid`, `payload_truncated`, `requires_pathc`, `unknown_alpha_layout`, `unknown_dxgi_format`, `unknown_fourcc`, `unknown_luminance_layout`, `unknown_pixel_format_flags`, `unknown_rgb_layout`
 
@@ -3608,7 +3692,7 @@ Yukarıdaki yönergenin kapsadığı kodlar: `bad_dimensions`, `bad_header_size`
 
 Tanılar içe aktarılan malzeme incelemesinden, önizleme sentezinden ve paket malzemesi kontrollerinden gelir. Eksik dosyalar, yanlış doku rolleri, desteklenmeyen gölgelendirici özellikleri veya değişmiş yardımcı dosyalar neden olabilir. Doğru dokuları yeniden bağlayın; alfa, renk uzayı, normal haritaları ve paketlenmiş kanalları kontrol edin. Sentez veya yedek yol bilgileri önizleme kararlarını açıklar; oyun modunun bozuk olduğunu kanıtlamaz. Malzemeyi ve dışa aktarılan bağımlılıkları inceleyin; başarılı önizleme oyun uyumluluğu değildir.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-materials.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-materials.txt)
 
 Yukarıdaki yönergenin kapsadığı kodlar: `base_texture_used_as_emissive`, `compiler_failed`, `compiler_fallback`, `compiler_manifest_invalid`, `compiler_owner_conservation_failed`, `generated_base_luminance_capped`, `generated_channel_encode_failed`, `generated_channel_missing`, `generated_channel_outside_owned_root`, `inspection_failed`, `material_synthesis_budget_exceeded`, `material_synthesis_fallback`, `missing_payload`, `multi_role_texture_binding`, `neutral_metal_base_synthesized`, `no_reliable_full_base_albedo`, `normal_format_not_bc5`, `normal_srgb_format`, `normal_y_policy`, `normal_y_policy_unconfirmed`, `source_alpha_from_texture_channel`, `source_alpha_intent_without_opacity_evidence`, `source_alpha_without_opacity_texture`, `source_base_texture_bound_as_emissive`, `source_base_texture_bound_as_normal`, `source_emissive_scalar_no_texture`, `source_legacy_fixed_function_workflow`, `source_material_response_texture_bound_as_base`, `source_missing_base_color`, `source_missing_emissive`, `source_missing_metalness`, `source_missing_roughness`, `source_missing_roughness_metalness`, `source_missing_{channel}`, `source_packed_a_channel_technical`, `source_spec_gloss_derived_material_channels`, `source_spec_gloss_texture_as_base_color`, `source_spec_gloss_texture_bound_as_base`, `source_vertex_alpha_opacity`, `source_vertex_color_present`, `technical_slot_srgb_format`, `texture_bound_to_visible_and_technical_roles`, `texturelayer_kept_masked`, `uncompressed_channel_order`, `visible_color_linear_format_review`, `visible_color_technical_format`
 
@@ -3621,7 +3705,7 @@ Yukarıdaki yönergenin kapsadığı kodlar: `base_texture_used_as_emissive`, `c
 
 Bunlar deneysel bağımsız öğeler için yalıtım ve kanıt tanılarıdır. Paylaşılan dosyaları, bağımlılıkları veya değişmiş ya da eksik oturum kanıtlarını açıklar; kayıt güvenliğini kanıtlamaz. Tutarlı paket seçimini ve eşleşen makbuzu geri yükleyin, doğrulanmış yedekleri saklayın ve belgelenmiş kurtarma yolunu izleyin. Uyumsuzluğu gizlemek için makbuzu değiştirmeyin veya yalnızca bilgi koduna dayanarak kayıt içinden öğe silmeyin.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-independent.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-independent.txt)
 
 Yukarıdaki yönergenin kapsadığı kodlar: `borrowed-contribution-resources`, `existing-content-edits`, `no-new-item`, `package-dependency`, `shared-file-composition`, `shared-integration`, `unverified-resource-assessment`, `unverified-resource-boundaries`
 
@@ -3634,7 +3718,7 @@ Yukarıdaki yönergenin kapsadığı kodlar: `borrowed-contribution-resources`, 
 
 Bu kimlikler yakalama ve karşılaştırma araçlarından gelir. Bazıları başarıyı, diğerleri erişilemeyen veya referanstan farklı pencere, görüntü ya da karşılaştırmayı bildirir. Hedef pencereyi, odağı, yakalama izinlerini ve eşleşen referans koşullarını kontrol edin. Renk ve parlaklık farkları inceleme ipuçlarıdır; otomatik düzeltme veya oyun doğruluğu kanıtı değildir. Özgün görüntüyü ve tanı ayrıntılarını koruyun.
 
-[Bu kodların iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-capture.txt)
+[Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-capture.txt)
 
 </details>
 
@@ -3741,209 +3825,7 @@ Kod veya yararlı ayrıntı gösterilmiyorsa Sorun Bildir'i kullanın ve gözden
 <details>
 <summary><strong>İleti çözüm kılavuzu</strong></summary>
 
-<a id="errors-recovery-preview"></a>
-
-#### Ham baytlarla alternatif önizleme
-
-Ayrıntılar’ı açın ve Decoded preview failed satırının tamamını, seçili arşiv yolunu ve paketi kopyalayın. Raporunuza CDMW sürümünü ve işlemi ekleyin. Depolanan baytlardan alınan diziler nedeni belirlemez veya dosyanın bozuk olduğunu kanıtlamaz. 128 KB sınırı dosyaya değil metin taramasına uygulanır. Bir çözüm seçmeden önce asıl hatayı inceleyin.
-
-</details>
-
-<a id="errors-recovery-missing"></a>
-
-<details>
-<summary><strong>Eksik dosyalar veya kaynaklar</strong></summary>
-
-Bir kaynak dosya veya klasör artık yok. Yapılandırılmış yolu kontrol edip yeniden tarayın.
-
-</details>
-
-<a id="errors-recovery-helper"></a>
-
-<details>
-<summary><strong>Eksik veya uyumsuz yardımcı programlar</strong></summary>
-
-Bir yardımcı program, kitaplık veya gerekli çalışma ortamı eksik, engellenmiş ya da başka bir derlemeye ait. Tam ve eşleşen CDMW dağıtımını kullanın, bildirilen yürütülebilir dosya yolunu kontrol edin. Hata çıktısını saklayın; ilgisiz sitelerden tek tek DLL indirmeyin.
-
-</details>
-
-<a id="errors-recovery-permission"></a>
-
-<details>
-<summary><strong>Erişim reddedildi</strong></summary>
-
-İşletim sistemi dosya erişimini reddetti. Klasör izinlerini ve dosya korumasını kontrol edin.
-
-</details>
-
-<a id="errors-recovery-locked"></a>
-
-<details>
-<summary><strong>Kullanımdaki dosyalar</strong></summary>
-
-Başka bir süreç dosyayı çakışan biçimde kilitliyor. Diğer işlemi kapatıp yeniden deneyin.
-
-</details>
-
-<a id="errors-recovery-space"></a>
-
-<details>
-<summary><strong>Disk alanı ve bellek</strong></summary>
-
-İşlem yeterli disk alanı veya bellek elde edemedi. Çıktı ve geçici sürücüleri kontrol edin, gereksiz işleri kapatıp girdiyi küçültün. Kurtarma dosyalarını koruyun; güvenlik sınırını yükseltmek çözüm değildir.
-
-</details>
-
-<a id="errors-recovery-timeout"></a>
-
-<details>
-<summary><strong>Zaman aşımları</strong></summary>
-
-Arka uç işlemi süre sınırını aştı. Son aşamayı inceleyip neden giderilince yeniden deneyin.
-
-</details>
-
-<a id="errors-recovery-cancelled"></a>
-
-<details>
-<summary><strong>İptal edilen işlemler</strong></summary>
-
-İşlem iptal edildi veya sahibi kapatıldı. İptal, girdinin bozuk olduğunu kanıtlamaz. Son kabul edilen çalışmayı saklayın ve yeniden denemeden önce çıktı ya da kurtarma raporunu inceleyin.
-
-</details>
-
-<a id="errors-recovery-unsupported"></a>
-
-<details>
-<summary><strong>Desteklenmeyen işlemler</strong></summary>
-
-Arka uç istenen işlemi veya girdiyi desteklemiyor. Desteklenen bir yol kullanın.
-
-</details>
-
-<a id="errors-recovery-format"></a>
-
-<details>
-<summary><strong>Geçersiz veya eksik dosya verileri</strong></summary>
-
-Okuyucu beklenmeyen başlık, kodlama, düzen veya eksik veri buldu. Dosya türünü ve eşleşen eşlikçi dosyaları doğrulayın; sonra değişmemiş özgün dosyayı deneyin veya desteklenen ayarlarla yeniden dışa aktarın. Ayrıştırma hatası tek başına oyun kurulumunun bozuk olduğunu kanıtlamaz.
-
-</details>
-
-<a id="errors-recovery-input"></a>
-
-<details>
-<summary><strong>Geçersiz değerler veya seçimler</strong></summary>
-
-Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belirtilen alanı, aralığı, öğeyi veya bağımlılığı düzeltip planı ya da doğrulama raporunu yeniden oluşturun. Kimlikleri tahmin etmek yerine eşleşen kaynak verilerindeki kimlikleri kullanın.
-
-</details>
-
-<a id="errors-recovery-limits"></a>
-
-<details>
-<summary><strong>Kaynak ve biçim sınırları</strong></summary>
-
-Girdi boyut, sayı, dizin veya kaynak sınırını aşıyor. Etkilenen seçimi küçültün veya desteklenen parçalar halinde dışa aktarın. Biçim sınırı farklı bir iş akışı gerektirebilir; korumayı kaldırmayın veya kesilmiş sonucu zorlamayın.
-
-</details>
-
-<a id="errors-recovery-empty"></a>
-
-<details>
-<summary><strong>İşlenecek içerik yok</strong></summary>
-
-İşlemde kullanılabilir girdi, seçim, eşleşen sonuç veya bekleyen değişiklik yok. Filtreleri ve yolları kontrol edin, gereken verileri yükleyip istediğiniz içeriği seçin. Boş çıktı, dışa aktarma veya kurulumun başarılı olduğunu kanıtlamaz.
-
-</details>
-
-<a id="errors-recovery-conflict"></a>
-
-<details>
-<summary><strong>Mevcut veya çakışan çıktı</strong></summary>
-
-Hedef zaten var veya başka bir paket ya da işlemle çakışıyor. İnceleyip ayrı bir çıktı adı seçin veya aracın açık değiştirme akışını kullanın. Uyarıyı gizlemek için bilinmeyen dosyaları silmeyin veya çakışan modları birleştirmeyin.
-
-</details>
-
-<a id="errors-recovery-stale"></a>
-
-<details>
-<summary><strong>Değişmiş veya güncelliğini yitirmiş durum</strong></summary>
-
-Kaynak, seçim, revizyon veya sonuç artık etkin işlemle eşleşmiyor. Güncel kaynaktan yenileyip seçimi veya doğrulamayı tekrarlayın. Kabul edilen çalışmayı koruyun; eski yanıt yeni düzenlemelere uygulanmak yerine bilerek yok sayılabilir.
-
-</details>
-
-<a id="errors-recovery-integrity"></a>
-
-<details>
-<summary><strong>Bütünlük ve kimlik denetimleri</strong></summary>
-
-Baytlar, özet, imza veya kaynak kimliği beklenen giriş ya da çıktıyla eşleşmiyor. Özgün dosyaları ve hata raporunu saklayın, eşleşen eşlikçi dosyaları geri yükleyin ve tekrarlanan yazmaları durdurun. Uyuşmazlığı gizlemek için bildirim dosyasını veya işlem kaydını değiştirmeyin.
-
-</details>
-
-<a id="errors-recovery-recovery"></a>
-
-<details>
-<summary><strong>Güvenlik ve kurtarma retleri</strong></summary>
-
-İşlem yazma, geri alma veya geri yüklemenin güvenli olduğunu doğrulayamıyor. Yedekleri ve işlem kayıtlarını saklayın, kurtarma raporunu inceleyin ve tam olarak o hedef için belgelenen akışı izleyin. Onayı atlamayın veya kurtarma verilerini kaldırmayın.
-
-</details>
-
-<a id="errors-recovery-gpu"></a>
-
-<details>
-<summary><strong>Grafik ve işleme hataları</strong></summary>
-
-İşleyici aygıt, yüzey, gölgelendirici veya doku kaynağını oluşturamadı ya da kullanamadı. Kabul edilen çalışmayı saklayın, bildirilen grafik arka ucunu ve desteklenen sürücüyü kontrol edip önizlemeyi yeniden açın. Tekrarlanan aygıt kayıplarını veya çökmeleri yerel günlükle bildirin; boş önizleme varlığın boş olduğunu kanıtlamaz.
-
-</details>
-
-<a id="errors-recovery-network"></a>
-
-<details>
-<summary><strong>Ağ bağlantısı ve sağlayıcı hataları</strong></summary>
-
-Uzak hizmete ulaşılamadı veya hizmet başarısız yanıt verdi. Bağlantıyı, yapılandırılan hizmeti ve durumunu kontrol edin; belirtilen bekleme süresinden sonra yeniden deneyin. HTTP durumunu ve yanıt ayrıntılarını saklayın, paylaşmadan önce kimlik bilgilerini çıkarın.
-
-</details>
-
-<a id="errors-recovery-authentication"></a>
-
-<details>
-<summary><strong>Kimlik bilgileri, izinler ve kotalar</strong></summary>
-
-Dış hizmet kimlik bilgilerini, erişimi veya kullanım sınırlarını reddetti. Seçilen sağlayıcıyı, hesap izinlerini ve kullanılabilir kotayı kontrol edin. Rapora hiçbir zaman API anahtarı, yetkilendirme başlığı veya özel belirteç eklemeyin.
-
-</details>
-
-<a id="errors-recovery-configuration"></a>
-
-<details>
-<summary><strong>Ayarlar, şemalar ve sürümler</strong></summary>
-
-Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve yardımcıların eşleşen sürümlerini kullanın, belirtilen ayarı kontrol edin ve desteklenen biçimle yeniden açın veya dışa aktarın. Değiştirmeden önce özgün yapılandırmayı saklayın.
-
-</details>
-
-<a id="errors-recovery-write"></a>
-
-<details>
-<summary><strong>Çıktı ve yayımlama hataları</strong></summary>
-
-Çıktıyı yazma, doğrulama veya yayımlama başarısız oldu. Hedefi, boş alanı, izinleri ve tam raporu kontrol edin. Hazırlanmış dosya mutlaka tamamlanmış çıktı değildir; yeniden denemeden, değiştirmeden veya kurmadan önce son yolu doğrulayın.
-
-</details>
-
-<a id="errors-recovery-internal"></a>
-
-<details>
-<summary><strong>Beklenmeyen veya iletilen hatalar</strong></summary>
-
-Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
+[Bu iletiler için çözüm adımlarını aç](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/recovery.txt)
 
 </details>
 
@@ -3987,4 +3869,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 ---
 
-CDMW `0.12.0-alpha.7` · `644d25f27a7f`
+CDMW `0.12.0-alpha.8` · `fbcb740cdec9`

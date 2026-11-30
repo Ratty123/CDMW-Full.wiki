@@ -22,13 +22,17 @@
 **Creazione**
 
 - [Editor di mesh](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-mesh-editor)
-- [Posizionamento e animazioni](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-placement-and-animations)
-- [Velocità e prefab](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-speed-and-prefabs)
+- [Movimento e combattimento](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-placement-and-animations)
+- [Velocità e prefab (spostato)](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-speed-and-prefabs)
+- [Audio & Doppiaggio](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-audio-and-voiceover)
+- [Modellazione e adattamento](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-morph-and-refit)
+- [Blender Bridge](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-blender-bridge)
 - [Texture](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-textures)
 
 **Utilità**
 
 - [Gestione delle mod](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-mod-management)
+- [Progetti e conflitti](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-projects-and-conflicts)
 - [Oggetti indipendenti](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-independent-item-packages)
 - [Traduzioni / Ricerca di testo](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-translations-and-text-search)
 - [Esplora formato / Ricerca](https://github.com/Ratty123/CDMW-Full/wiki/Italiano#guide-formats-and-research)

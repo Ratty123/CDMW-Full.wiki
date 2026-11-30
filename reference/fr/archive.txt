@@ -521,6 +521,7 @@ L'opération a été annulée ou son propriétaire fermé. Une annulation ne pro
 [`cdmw/ui/mesh_editor/archive_refit_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/archive_refit_flow.py)
 
 - `Archive selection cancelled; loaded meshes are unchanged`
+- `Body selection cancelled; loaded meshes are unchanged`
 
 [`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
 
@@ -531,6 +532,10 @@ L'opération a été annulée ou son propriétaire fermé. Une annulation ne pro
 - `Replace from Archive cancelled.`
 - `Replace from Archive export cancelled.`
 - `Replace from Archive planning cancelled.`
+
+[`cdmw/ui/mesh_editor/rig_archive_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/rig_archive_flow.py)
+
+- `Archive selection cancelled; nothing changed.`
 
 [`cdmw/workers/archive_preview_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/archive_preview_native.py)
 
@@ -745,6 +750,7 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 - `Partial DDS header size is invalid.`
 - `Partial PAM geometry block decompressed to an unexpected size.`
 - `Partial PAMLOD geometry block decompressed to an unexpected size.`
+- `Sparse DDS DX10 header is truncated.`
 - `Sparse DDS header is truncated.`
 
 [`cdmw/core/archive_format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_format.py)
@@ -863,6 +869,10 @@ Le lecteur a trouvé un en-tête, un encodage ou une structure inattendus, ou de
 - `The bank does not start with its header; refusing to rebuild it.`
 - `The bank header is not 40 bytes plus zero padding; refusing to resize it.`
 - `The rebuilt bank does not decode; nothing was written.`
+
+[`cdmw/core/archive_wwise_pasound.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_pasound.py)
+
+- `Version {version} is not decoded (only {PASOUND_VERSION})`
 
 [`cdmw/domain/archives/catalogue_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/catalogue_operations.py)
 
@@ -1672,6 +1682,10 @@ Une valeur, une sélection ou une relation requise ne respecte pas les règles d
 
 - `Replace from Archive requires the loaded standalone archive catalogue.`
 
+[`cdmw/ui/mesh_editor/rig_archive_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/rig_archive_flow.py)
+
+- `The edit session or game archives changed during the archive selection.`
+
 [`cdmw/ui/shell/archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
 
 - `Archive backend stdin rejected a complete request.`
@@ -2111,6 +2125,10 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 
 - `Object {node.object_id} stores no {change.target}; nothing to remove.`
 
+[`cdmw/core/archive_wwise_pasound.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_pasound.py)
+
+- `A record has an empty name`
+
 [`cdmw/domain/archives/content_capabilities.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/content_capabilities.py)
 
 - `No usable extension rows were found in the manifest at {path}.`
@@ -2155,6 +2173,10 @@ L'opération ne dispose d'aucune entrée, sélection, correspondance ou modifica
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
 - `No matching archive entries were found for the related-set extraction.`
+
+[`cdmw/ui/archive_browser/game_table_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/game_table_actions.py)
+
+- `No matching editable values changed.`
 
 [`cdmw/ui/archive_browser/mesh_swap_scope_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_swap_scope_dialog.py)
 
@@ -2359,6 +2381,7 @@ La source, la sélection, la révision ou le résultat ne correspond plus à l'o
 [`cdmw/services/archive_verification_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/archive_verification_process.py)
 
 - `Archive verification returned a different catalogue generation.`
+- `Source index changed since verification. Read the archives again.`
 
 [`cdmw/services/replace_from_archive_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/replace_from_archive_service.py)
 
@@ -2722,6 +2745,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/core/archive_media_preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_media_preview.py)
 
+- `Archive preview cache lookup exhausted without a result.`
 - `replace`
 - `strict`
 
@@ -2951,6 +2975,21 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `read of {size} bytes at {start} passes the object end {self.end}`
 - `variable-size integer longer than five bytes`
 
+[`cdmw/core/archive_wwise_pasound.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_pasound.py)
+
+- `A list claims {value} items`
+- `A name is not text: {error}`
+- `Bank {bank.name} lists an event the file does not hold`
+- `Device {text} does not carry its Wwise ShortID`
+- `Event {event.name} names a bank the file does not list`
+- `State {child} names another group`
+- `Switch {child} names another group`
+- `The file ends inside a record`
+- `Too short to be a .pasound`
+- `Unknown record tag 0x{ord(tag)}`
+- `{text} does not carry its Pearl Abyss key`
+- `{text} does not carry its Wwise ShortID`
+
 [`cdmw/core/archive_wwise_stream.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_wwise_stream.py)
 
 - `replace`
@@ -2967,6 +3006,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/domain/archives/discovery.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/discovery.py)
 
 - `Enter a folder path relative to the game folder, without wildcards or '..'.`
+
+[`cdmw/domain/archives/filters.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/filters.py)
+
+- `Standalone local mesh entries have no game archive root.`
 
 [`cdmw/domain/archives/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/archives/format.py)
 
@@ -3005,6 +3048,7 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `'role' is {' or '.join(roles)}.`
 - `An AI connection is not shown the archive picker: give 'archive_path', the file's path in the game archives (search_archive finds it).`
+- `Give 'archive_path' or {clash[0]}, not both.`
 - `The Mesh Editor closed while the archive file was prepared.`
 - `Unknown argument {extra[0]} for this command.`
 
@@ -3083,9 +3127,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/services/mesh_archive_refit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_archive_refit.py)
 
+- `A DMM or local body can only be loaded as the body`
 - `Archive Refit Part identities changed; undo the Part addition or removal`
 - `Archive Refit Part table no longer matches its source`
 - `Archive Refit draft contains no asset identities`
+- `Archive Refit draft has an unknown source note`
 - `Archive Refit draft material path escapes the project`
 - `Archive Refit draft omitted a material file`
 - `Archive Refit preserves each source topology; undo topology edits`
@@ -3194,6 +3240,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Target uses side-specific prefab variants; source prefab will be written to each resolved target side path so the active in-game side is covered.`
 - `Target-only placement mode: source weapon supplies placement/profile values only; source model, material, textures, prefab bytes, icon, motion, and HKX are not copied.`
 - `Unknown placement compatibility: review the package plan before building, especially for non-sword weapon families.`
+
+[`cdmw/ui/archive_browser/audio_studio_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/audio_studio_actions.py)
+
+- `The archives hold no {path}.`
 
 [`cdmw/ui/archive_browser/character_dependency_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/character_dependency_export.py)
 
@@ -3390,8 +3440,11 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 [`cdmw/ui/archive_browser/speed_tuning_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/speed_tuning_actions.py)
 
+- `Could not index the game's files: {message}`
+- `Could not index the game's files: {result}`
 - `No character action charts were found in the game archives.`
 - `Scaling the listed prefabs failed: {message}`
+- `Set the game folder in Browse Archives first.`
 - `The game's action charts are still being read.`
 
 [`cdmw/ui/archive_browser/workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/workers.py)
@@ -3418,11 +3471,14 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `Choose a body or armor archive mesh`
 - `Load the game archive catalogue before choosing a Refit mesh`
 - `The edit session closed while the archive picker was open`
+- `The skeletons are not in the loaded archive set; the Fit compares them when it runs.`
 
 [`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
 
 - `A Refit body or armor is a .pac, .pam or .pamlod file.`
 - `A body or head collision input is a .pabv file.`
+- `A clip is a .paa file.`
+- `A donor is a .pac file.`
 - `A weapon collision input is a .pac file.`
 - `Load the game archives in Browse Archives first.`
 - `The archive file could not be prepared.`
@@ -3440,6 +3496,10 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 [`cdmw/ui/mesh_editor/replace_from_archive_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_flow.py)
 
 - `module {__name__} has no attribute {name}`
+
+[`cdmw/ui/mesh_editor/rig_archive_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/rig_archive_flow.py)
+
+- `Load the game archives in Browse Archives first.`
 
 [`cdmw/ui/shell/archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
 
@@ -3671,4 +3731,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.7
+CDMW 0.12.0-alpha.8
