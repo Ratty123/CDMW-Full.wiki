@@ -9468,4 +9468,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

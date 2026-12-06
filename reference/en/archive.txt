@@ -3731,4 +3731,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

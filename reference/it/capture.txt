@@ -105,4 +105,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `the capture thread could not start: {error}`
 - `the capture thread stopped`
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

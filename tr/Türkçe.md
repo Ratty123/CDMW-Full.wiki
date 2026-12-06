@@ -1519,9 +1519,21 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 
 ### Değiştirme modeli içe aktarma
 
-1. Arşivdeki tüm mesh'i veya seçili parçaları değiştirmek için **Import Replacement...** kullanın.
+1. Tüm bir arşiv mesh'i veya seçili parçalar için Değiştirme İçe Aktar... seçeneğini kullanın.
 
-- İçe aktarılan her parçayı eşleştirin, ardından özgün malzemeleri ya da içe aktarılan malzeme ve dokuları seçin.
+- İçe aktarılan her parçayı eşleyin, ardından **Orijinal Malzemeleri Koru**, Mevcut Oyun Malzemeleri veya **İthal Malzemeler ve Dokular** seçeneğini seçin.
+
+> [!NOTE]
+> Mevcut Oyun Malzemeleri ile CDMW, arşiv DDS dosyalarını çoğaltmadan başka bir oyun içi öğeden yerel .pac_xml malzeme bloklarını ve oyun doku referanslarını değiştirme eşlik dosyanıza aktarır.
+
+- CDMW veya **Blender Bridge** üzerinden dışa aktarılan bir GLB içe aktarıldığında CDMW gömülü oyun malzemesi köken bilgisini otomatik olarak okur ve kitbash ya da katmanlı zırh içe aktarımları için varsayılan olarak Mevcut Oyun Malzemeleri seçeneğini belirler.
+
+1. Yüklenen oyun arşivlerinden herhangi bir donör gölgelendirici seçmek ve Ver2 boyama rozetini incelemek için Mevcut Malzeme Seç... (veya parça başına Malzeme Seç... ya da **Sıfırla**) düğmesini kullanın.
+
+- Her hedef oyun parçası tek bir gölgelendirici sarmalayıcısı barındırır; farklı donör gölgelendiricilere sahip birden fazla parça aynı hedef parçaya eşlenirse bunları ayrı hedef parçalara bölün veya tek bir ortak malzeme seçin.
+- Katman görünümü ve oyun içi boyama davranışı hedef öğeye ve yuvaya bağlıdır; dışa aktarılan kitbash çalışmalarını oyun içinde doğrulayın.
+
+İçe aktarma, katmanlı bir Ver2 zırhından fırınlanmış Blender önizleme dokuları getiriyorsa ve **İthal Malzemeler ve Dokular** seçeneğini seçerseniz, CDMW fırınlanmış önizleme piksellerinin oyunun katmanlı gölgelendiricilerinin ve boya maskelerinin üzerine düz albedo dokuları yazacağı konusunda uyarır.
 
 - "**İthal Malzemeler ve Dokular**" seçiliyken içe aktarılan yüzey, modelin MTL veya glTF dosyasında varsa kendi pürüzlülük ve metalik haritalarını ya da değerlerini, yoksa yerini aldığı oyun parçasının ortalama yüzeyini kullanır; bu yüzden artık ayna gibi parlamaz.
 - "Pürüzlülük" ve "Metalik" bu yüzeyden başlar; birini kaydırmak bunun yerine içe aktarmanın tamamı için modelin kendi haritalarının yerini alan tek bir değer belirler.
@@ -2346,9 +2358,9 @@ Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun y
 
 **Animasyon oluştur veya yakala (Hareket Yakalama ve Animasyon)**
 
-1. Açın **Hamleler ve Animasyon > Animasyon**. Hem savaş izleri hem de çok kemikli anahtar kare izleri alttaki Sekanslayıcıda birlikte görünür. Şu bölümde: **Oluşturma ve Yakalama**:  Şu düğmeye basın: **Canlı Web Kamerası Kuklası** düğmesine basarak web kameranızı 30 FPS ile doğrudan 3D karaktere bağlayın; böylece kayda başlamadan önce karakteri, etkin silah bağlanma noktasını (kında veya elde) ve soketleri canlı olarak takip edebilirsiniz. **Nötr hizala**ile nötr yönünüzü hizalayın, yumuşatma/üst vücut/silah tutuşu/aynalama seçeneklerini canlı ayarlayın, geri sayımla kaydedin, doğrudan 3D iskelet üzerinde kırpın (**Başlangıcı ayarla** / **Bitişi ayarla**), ardından şu düğmeye basın: **Zaman Çizelgesine Uygula**. Şu düğmeye basın: **Video İzle / Stüdyo…** insansı hareketi şuradan takip etmek için: `.mp4`/`.mov` videodan (Başlangıç/Bitiş kırpma ile) veya ilk kullanımda indirilen CPU ONNX poz modellerini kullanarak canlı web kamerasından insansı hareketleri izleyin (**Hızlı / Web Kamerası BlazePose 3D** veya **Yüksek Doğruluk / Video RTMW3D-L Vücut + Eller**, veya yerel bir dosyaya göz atın: `.onnx` dosyası). Otomatik yakalama standart insansı `Bip01` iskeletlerini hedefler ve yalnızca üst gövde kadrajdayken alt bacakları nötr pozda tutar; canavar/elebaşı yaratık iskeletleri güvenli biçimde reddedilir. Şu düğmeye basın: **Mocap İçe Aktar…** yeniden hedeflemek için `.bvh`, Mixamo/SMPL/Rokoko/Rigify/CMU `.glb`/`.gltf`veya `.fbx` (Blender üzerinden) şuna: `Bip01`, özel rig'ler için düzenlenebilir kemik eşleme tablosuyla. Şu düğmeye basın: **Blender'da Düzenle** **Blender Bridge** glTF 2.0 gidiş-dönüşü için veya şunu açın: **+ Daha fazla…** şunun için: **Boş animasyon (Bağlama pozu)**, **Geçerli pozu tut** veya **Oynatılan animasyonu kopyala**.
-1. Şu ayarda: **Hareketi İnce Ayarla**, canlı ayarlayın: **Mocap Temizliği** filtreleri (**Yumuşatma**, **Yerinde kilitle**, **Yalnızca üst vücut** oyun bacakları üzerinde, **Silah tutuşunu koru** kılıç/parmak tutuşunu korumak için, **Ayakları zemine sabitle** IK ve **Döngü karışımı**) ve **Speed**, kırpma, poz tutma, mesafe, sapma (yaw) ve Sol↔Sağ aynalama. Klip süresi açık grafik hamlesinden farklıysa zaman çizelgesinin üzerindeki başlık şunu sunar: **Hamle bitiş zamanını güncelle** veya **Olayları ve pencereleri ölçekle**.
-1. Daraltılmış bölümü yalnızca şu durumlarda açın: **Gelişmiş / El ile Düzenleme** çekmecesi; ham klip tarama, el ile 3B kemik **Döndür**/**Taşı** gizmo anahtarları, Poz Kopyala/Yapıştır/Aynala, Uzanma/Sabitleme IK, **Vücut parçalarını ödünç al** veya **Başka bir animasyon ekle**.
+1. Açın **Hamleler ve Animasyon > Animasyon**. Hem savaş izleri hem de çok kemikli anahtar kare izleri alttaki Sekanslayıcıda birlikte görünür. Şu bölümde: **Oluşturma ve Yakalama**:  Şu düğmeye basın: **Canlı Web Kamerası Kuklası** düğmesine basarak web kameranızı 30 FPS ile doğrudan 3D karaktere bağlayın; böylece kayda başlamadan önce karakteri, etkin silah bağlanma noktasını (kında veya elde) ve soketleri canlı olarak takip edebilirsiniz. **Nötr hizala**ile nötr yönünüzü hizalayın, yumuşatma/üst vücut/silah tutuşu/aynalama seçeneklerini canlı ayarlayın, geri sayımla kaydedin, doğrudan 3D iskelet üzerinde kırpın (**Başlangıcı ayarla** / **Bitişi ayarla**), ardından şu düğmeye basın: **Zaman Çizelgesine Uygula**. Şu düğmeye basın: **Video İzle / Stüdyo…** insansı hareketi şuradan takip etmek için: `.mp4`/`.mov` videodan (Başlangıç/Bitiş kırpma ile) veya ilk kullanımda indirilen CPU ONNX poz modellerini kullanarak canlı web kamerasından insansı hareketleri izleyin (**Hızlı / Web Kamerası BlazePose 3D** veya **Yüksek Doğruluk / Video RTMW3D-L Vücut + Eller**, veya yerel bir dosyaya göz atın: `.onnx` dosyası). Otomatik yakalama standart insansı `Bip01` iskeletlerini hedefler ve yalnızca üst gövde kadrajdayken alt bacakları nötr pozda tutar; canavar/elebaşı yaratık iskeletleri güvenli biçimde reddedilir. Şu düğmeye basın: **Mocap İçe Aktar…** yeniden hedeflemek için `.bvh`, Mixamo/SMPL/VRM/Character Creator/Unreal/Rigify/CMU `.glb`/`.gltf`, yerel `.fbx` (take seçicili; Blender yalnızca yerel yardımcı kullanılamadığında kullanılır) veya **Motion Pack** (`.fapspack` / `.motion`) animasyonlarını şuna aktarır: `Bip01`, özel rig'ler için düzenlenebilir kemik eşleme tablosuyla. Şu düğmeye basın: **Blender'da Düzenle** **Blender Bridge** glTF 2.0 gidiş-dönüşü için veya şunu açın: **+ Daha fazla…** şunun için: **Boş animasyon (Bağlama pozu)**, **Geçerli pozu tut**, **Oynatılan animasyonu kopyala**, **.paa'yı başka bir iskeletten yeniden hedefle…**veya **Motion Pack (.fapspack) Dışa Aktar…**.
+1. Şu ayarda: **Hareketi İnce Ayarla**, canlı ayarlayın: **Mocap Temizliği** filtreleri (**Yumuşatma**, **Yerinde kilitle**, **Yalnızca üst vücut** oyun bacakları üzerinde, **Silah tutuşunu koru** kılıç/parmak tutuşunu korumak için, **Ayakları zemine sabitle** IK, **Temas ve vücut boşluğunu uyarla**, **Anatomik eklem sınırları**, ve **Döngü karışımı**) ve **Speed**, kırpma, poz tutma, mesafe, sapma (yaw) ve Sol↔Sağ aynalama. Klip süresi açık grafik hamlesinden farklıysa zaman çizelgesinin üzerindeki başlık şunu sunar: **Hamle bitiş zamanını güncelle** veya **Olayları ve pencereleri ölçekle**.
+1. Daraltılmış bölümü yalnızca şu durumlarda açın: **Gelişmiş / El ile Düzenleme** yalnızca ham klip tarama, manuel 3B kemik döndürme/taşıma gizmo anahtarları, Poz Kopyala/Yapıştır/Aynala, Erişim/Sabitleme IK (şununla: **Gövde takibi** ve **Eklem sınırları**), **Vücut parçalarını ödünç al**, **Başka bir animasyon ekle**, veya eklemeli `B_face_com` **Yüz ifadeleri**.
 1. Yakalanan/içe aktarılan klipler varsayılan olarak şunu kullanır: **Yalnızca bu hamle (özel .paa — deneysel)** bir grafik hamlesi açıkken (veya **Orijinal .paa'yı her yerde değiştir**), ardından şuna basın: **Modunuz bölümüne ekle** veya **.paa dışa aktar…**. Tek kameralı takip, dönüşlerde/kapanmalarda derinlik titremesi gösterebilir ve yeni/yakalanan klipler oyunda doğrulanana kadar yalnızca önizleme olarak kalır.
 
 **Karışım alanları, Rig ve Grafikler ve Modunuz**
@@ -2506,8 +2518,8 @@ Hibrit Akıllı Yeniden Hedefleme her cilt satırını hedef iskeletin sahip old
 1. Yeni Öğe Oluştur'un Model adımında **blender.exe seç...** düğmesine bir kez tıklayın. Köprü, kaydedilen bu Blender'ı kullanır.
 1. **Çıktı** bölümünde **Blender Bridge**'i açın ve **Bridge'i Blender'a Kur / Güncelle** düğmesine tıklayın. Bu, uzantıyı Blender'ınıza kurar ve orada başka hiçbir şeyi değiştirmez.
 1. **Blender'da Düzenle** düğmesine tıklayın. CDMW Blender'ı başlatır veya mesh'i zaten bağlı olan Blender'a gönderir.
-1. Blender'da kenar çubuğundaki CDMW sekmesini (CDMW Bridge) açın. Taşıyın, heykel gibi şekillendirin veya ağırlıkları yeniden verin; her Parçanın köşelerini ve yüzlerini koruyun. Sorunları görmek için Kontrol Et'e, birini tek bir Geri al adımında düzeltmek için Otomatik Düzelt'e tıklayın.
-1. CDMW'ye Gönder düğmesine tıklayın. Değiştirme Olarak Gönder, değişen bir şekil içindir.
+1. Blender'da kenar çubuğundaki CDMW sekmesini (CDMW Bridge) açın. Taşıyın, heykel gibi şekillendirin veya ağırlıkları yeniden verin; her Parçanın köşelerini ve yüzlerini koruyun. Sorunları görmek için Kontrol Et'e, birini tek bir Geri al adımında onarmak için Düzelt'e tıklayın.
+1. CDMW'de **Düzenle** düğmesine tıklayın. Aynı topolojili düzenlemeler doğrudan geri döner; değişen şekiller veya eklenen/silinen parçalar otomatik olarak Değiştirme moduna geçer.
 1. CDMW'ye dönüp **Blender'ın dönüşünü incele** düğmesine tıklayın. Her Parçanın taşınan köşelerini, normallerini, UV0'ını, ağırlıklarını ve varsa uyarıları listeler.
 1. **Uygula** düğmesine tıklayın. Düzenleme tek bir Geri al adımıdır. **At**, onu bırakır.
 
@@ -2516,14 +2528,16 @@ Hibrit Akıllı Yeniden Hedefleme her cilt satırını hedef iskeletin sahip old
 
 **Hızlı Uygula, setler ve dokular**
 
-- Temiz, aynı topolojili düzenlemelerde İncelemeyi atlamak için **Hızlı Uygula (temiz düzenlemeler)** seçeneğini işaretleyin. Bir çakışma, değişen bir şekil, etkin bir **Sığdır**, uzun bir kumaş hareketi, dönen dokular veya bir Arşiv Uyarlaması yine de İncelemeyi açar.
+- Temiz, aynı topolojili düzenlemelerde İncelemeyi atlamak için **Hızlı Uygula (temiz düzenlemeler)** seçeneğini işaretleyin. Bir çakışma, değişen bir şekil, etkin bir **Sığdır**, uzun bir kumaş hareketi, dönen dokular, değiştirilmiş pişirilmiş önizleme dokusu veya bir Arşiv Uyarlaması yine de İncelemeyi açar.
 - Giyilen set tek bir paket olarak açılır ve yalnızca değiştirdiğiniz parçalar uygulanır.
 - Blender'daki Test Pozu düğmeleri Boşta, Kollar Havada, Çömelme, Yürüyüş Adımı ve Silah Savurma pozlarını önizler. Bazıları oyun klipslerinden gelir, bazıları yerleşik dönüşlerdir. Gönder her zaman Dinlenme'yi kullanır.
-- Değiştirilmiş dokularla CDMW'ye Gönder, değişen dokuları gönderir. Kendi Geri al işlemiyle Kenetlenmiş Dokular paneline düşerler ve Doku Düzenleyici'de açık, eşleşen bir doku gerektirirler. glTF metallic-roughness haritası yapıştırılmaz. Bağlı mesh üzerindeki Doku Düzenleyici düzenlemeleri Blender'a gönderilir.
-- Blender'da başlamak için açık CDMW Hub'a otomatik bağlanın (veya CDMW'yi Başlat'a tıklayın), ardından Gözat ve İçe Aktar ya da Dosya > İçe Aktar > Crimson Desert (CDMW)... üzerinden yüklü arşivlere göz atın: Ağlar, Tam Karakterler (.app_xml tek birleştirilmiş armatüre), Animasyonlar (.paa seçili armatüre veya uygun rige) ya da Referans Rigler.
+- Değişen dokuları göndermek için CDMW'de **Düzenle** düğmesine tıklamadan önce Değiştirilmiş dokuları dahil et seçeneğini işaretleyin. Kendi Geri al işlemiyle Kenetlenmiş Dokular paneline düşerler ve Doku Düzenleyici'de açık, eşleşen bir doku gerektirirler. glTF metallic-roughness haritası yapıştırılmaz. Bağlı mesh üzerindeki Doku Düzenleyici düzenlemeleri Blender'a gönderilir.
+- Blender'da başlamak için açık CDMW Hub'a otomatik bağlanın (veya CDMW'yi Başlat'a tıklayın), ardından Arşivlere Göz At... ya da Dosya > İçe Aktar > Crimson Desert Oyun Arşivleri... (veya Crimson Desert Yerel Dosya (.pac/.pam/.paa/.cdmw)...) üzerinden yüklü arşivlere göz atın: Ağlar, Tam Karakterler (.app_xml tek birleştirilmiş armatüre), Animasyonlar (.paa seçili armatüre veya uygun rige) ya da Referans Rigler.
 - Blender'da birden fazla çekilmiş varlık açıkken kontrol veya gönderimden önce Gönderim Hedefi'ni seçin; CDMW, geri gönderilen çalışma için Ağ Düzenleyicisi, Yeni Öğe Oluştur veya Hareket ve Savaş > Klip Düzenleyicisi'ni otomatik olarak açar.
-- Yalnızca Blender içinden kurulu v3.0.0 eklentisi CDMW kapalıyken sessiz arka plan motorunu (--bridge-daemon) başlatabilir; araçları üç çekmeceye (İçe Aktar, **Rig ve Ağırlıklar**, Dışa Aktar ve **Mod**) ve Eklenti Tercihlerine ayırır; kategori etiketleri, Favoriler, LOD filtresi ve yerel .pac/.pam/.pamlod/.paa/.cdmw içe aktarması ekler; **Rig ve Ağırlıklar** altında Otomatik Bağla, Ağırlık Aktar, Temizle ve Sınırla (6/4 kemik) ve Aynala L/R sunar.
-- Doğrudan DMM Modu Oluştur... ve Oyun Dosyası Dışa Aktar... seçenekleri, .paz/.pamt oyun arşivlerini değiştirmeden CDMW dışa aktarıcısı üzerinden temiz mod klasörleri veya .pac/.pam/.pamlod/.paa dosyaları yazar; ayrıca CDMW'de Aç seçeneğini de sunar.
+- Yüklü v3.1.0 eklentisi CDMW kapalıyken tek başına Blender'dan sessiz arka plan motorunu (--bridge-daemon) başlatabilir, CDMW içinde daha yeni bir paketlenmiş Bridge eklentisi olduğunda bildirir, araçları üç çekmecede (İçe Aktar, Donatım ve Ağırlıklar, Dışa Aktar ve **Mod**) ve Eklenti Tercihlerinde düzenler; kategori etiketleri, Favoriler, LOD filtreleme ve yerel .pac/.pam/.pamlod/.paa/.cdmw dosya içe aktarması ile Donatım ve Ağırlıklar içinde Otomatik Bağla, Ağırlık Aktar, Temizle ve Sınırla (6/4 kemik) ve Sol/Sağ Yansıt özelliklerini sunar.
+- Arşiv Tarayıcısı veya Mesh Düzenleyici üzerinden doğrudan mesh dışa aktarma (GLB, FBX ve OBJ), katmanlı Ver2 önizleme dokularını ve XML yedek haritalarını ekler ve GLB dışa aktarımları (ayrıca Dokular işaretsizken bile **Blender Bridge** arşiv, karakter ve yerel çekimleri) salt okunur oyun malzemesi köken bilgisini gömer.
+- Blender'da birden fazla çekilmiş CDMW öğesiyle zırh kitbashing yapmak için (bağlantılar arası çekimler, silinen parçalar, Düzelt ile ayrılan Shift+D kopya parçalar veya Değiştirme sırasında yabancı oyun iskelet kemikleri dahil) donör parçaları hedef mesh üzerine taşıyın, ebeveynleyin, ağırlıklandırın veya birleştirin: **Blender Bridge** dışa aktarımlar boyunca her malzemenin oyun malzemesi köken bilgisini korur, dönüşte değiştirilmemiş fırınlanmış önizleme dokularını atlar, Uygulamadan önce üzerine boyanmış önizleme uyarılarını gösterir ve Değiştirme İçe Aktar işleminin Mevcut Oyun Malzemeleri aracılığıyla donör .pac_xml gölgelendiricilerini ve boya bağlantılarını aktarmasını sağlar. Oyun içinde test edilmedi.
+- Blender odaklı oturumlarda doğrudan Build DMM **Mod**... ve Export Game File..., .paz/.pamt oyun arşivlerini değiştirmeden CDMW dışa aktarıcısı üzerinden temiz mod klasörleri veya .pac/.pam/.pamlod/.paa dosyaları yazar ve Build DMM **Mod**... mümkün olduğunda belirsiz olmayan 1:1 donör .pac_xml gölgelendiricilerini otomatik aktarır, aksi halde **Edit** in CDMW üzerinden tamamlamanızı uyarır. **Blender'da Düzenle** oturumları Mesh Düzenleyici içinde **Edit** in CDMW ile tamamlanır.
 
 **Kumaş**
 
@@ -2998,7 +3012,7 @@ Uygulama, normal iş akışı çıktısını ve moda hazır paketlemeyi ayrı tu
 1. Dosya getirmek için **Tarif Ekle...** veya **Mod Klasörü Ekle...** düğmesine tıklayın. Listeden taslakları, oluşturulmuş modları veya öğe paketlerini seçin ve **Seçili Çalışmayı Bağla** (oldukları yerde kalırlar) veya **Seçili Çalışmayı Devral** (dosyaları projeye kopyalanır) düğmesine tıklayın.
 1. Bus Mikseri ve Toplu Değiştirme'deki **Etkin Projeye Ekle (.cdmwproj, deneysel)**, bunların düzenlemelerini tek bir bileşen olarak ekler. Etkin Proje burada en son açtığınız projedir; aynı adla tekrar eklemek eskisini değiştirir.
 1. Bir bileşeni dışarıda bırakmak için Dahil sütununda işaretini kaldırın, Daha önce veya Daha sonra ile taşıyın ve bir seti saklamak için **Ön Ayarı Kaydet...**
-1. **Derlemeyi Kontrol Et** düğmesine tıklayın. Hiçbir şey yazmaz. İki bileşenin değiştirdiği tablolar ve dize dosyaları kayıt kayıt birleştirilir; ikisinin farklı yazdığı diğer dosyalar derlemeyi engeller, bu yüzden birinin işaretini kaldırın.
+1. **Derlemeyi Kontrol Et** düğmesine tıklayın. Hiçbir şey yazmaz. İki bileşenin değiştirdiği tablolar ve dize dosyaları kayıt kayıt birleştirilir; ikisinin farklı yazdığı diğer dosyalar, birinin işaretini kaldırana veya Öncelik kazananları tablosundan çakışmayı seçip Öncelik Kazananını Seç... düğmesine tıklayana kadar derlemeyi engeller (Kazananı Temizle geçersiz kılmayı kaldırır).
 1. **Birleşik Mod Oluştur...** düğmesine tıklayıp bir klasör seçin veya önce **DMM'ye gönder**'i işaretleyin. Modu DMM'de etkinleştirip bağlayın. **Dışa Aktar (.cdmwproj.zip)...** projeyi oyun dosyaları ve bilgisayarınızın yolları olmadan paylaşır; **İçe Aktar (.cdmwproj.zip)...** birini okur.
 
 **Her dosyayı kimin kazandığını görün**
@@ -3017,7 +3031,6 @@ Uygulama, normal iş akışı çıktısını ve moda hazır paketlemeyi ayrı tu
 > [!WARNING]
 > - **Deneysel:** Projeler, **Çakışma Denetçisi** ve **Yama Sağlığı** yalnızca çevrimdışı, test dosyalarında ve uydurma DMM klasörlerinde denetlendi.
 > - Test edilmedi: DMM'nin birleşik bir modu bağlayıp bağlamadığı, oyunun içerdiği gevşek tabloları ve diğer dosyaları okuyup okumadığı, çalışan oyunda hangi modun kazandığı (kazanan DMM'nin dosyalarından okunur veya sırasından tahmin edilir) ve gerçek bir oyun güncellemesinin bir moda ne yaptığı.
-> - Bir proje arayüzden henüz öncelik kazananı belirleyemez.
 > - Yapay zekâ uygulamaları üçünü de hiçbir şeyi değiştirmeyen deneysel araçlarla okuyabilir.
 
 #### Referanslar
@@ -3512,7 +3525,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=b261ff568e3e863d367615b8d56e24ca686574dea8da1a963fb248d6f1df0c4e)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=93c6dfa64129d4d6febb45ae867e8596b5c0bb233a7ceae10373c8c018f2eea0)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3869,4 +3882,4 @@ Kod veya yararlı ayrıntı gösterilmiyorsa Sorun Bildir'i kullanın ve gözden
 
 ---
 
-CDMW `0.12.0-alpha.8` · `fbcb740cdec9`
+CDMW `0.12.0-alpha.9` · `80f638a304f3`

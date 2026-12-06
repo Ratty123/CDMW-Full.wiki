@@ -6,4 +6,4 @@ Capture and comparison diagnostics
 
 These identifiers come from capture and comparison tools. Some report successful actions; others mean a window, screenshot or visual comparison is unavailable or differs from its reference. Check the target window, focus, capture permissions and matching reference conditions. Colour and brightness differences are review hints, not automatic fixes or proof of game accuracy. Preserve the original image and diagnostic detail.
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

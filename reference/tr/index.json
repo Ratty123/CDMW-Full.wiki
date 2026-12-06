@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "tr",
-  "source_build": "0.12.0-alpha.8",
+  "source_build": "0.12.0-alpha.9",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "İleti dizini kodsuz hataları, doğrulama retlerini, uyarıları ve yerel/yardımcı tanılarını içerir. Kodun yanında iletinin ayırt edici kısmını da arayın. Süslü parantezler ve yüzde yer tutucuları yol, sayı veya önceki hata gibi çalışma değerlerini temsil eder; yazmanız gereken metin değildir.\n\nHer grup olası nedenleri ve çözüm adımlarını, ardından iletileri ve bunları üreten kaynak dosyalarını verir. Neden bir başlangıç noktasıdır; yalnızca metinle kanıtlanan teşhis değildir. Gerçek hatadaki daha özel talimatı izleyin. Aynı ileti farklı araçlardan gelebilir.\n\nKaynak denetimi uygulamanın Python kodunu, özellik araçlarını ve projeye ait Rust, C++ ve .NET yardımcılarını içerir. Birim testleri, geliştirme test düzenekleri, üretilmiş dosyalar ve eklenmiş üçüncü taraf kitaplıklar hariçtir. Bir kayıt, kurulu sürümünüzün kullanmadığı isteğe bağlı bir yardımcıya veya korunan yola ait olabilir.\n\nBazı hatalar yalnızca çalışma sırasında sağlanan bir istisna, işletim sistemi iletisi, sağlayıcı yanıtı veya alt süreç çıktısı içerir. Olası metinleri sonlu bir CDMW listesi oluşturmaz. Dış hata kılavuzu kaynağı belirlemeyi ve teşhis için gerekli ayrıntıları saklamayı açıklar.",
   "areas": {

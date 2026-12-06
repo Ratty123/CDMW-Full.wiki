@@ -1530,7 +1530,19 @@ When this works, make a new package with your own model, so that a later problem
 
 1. Use **Import Replacement...** for an entire archive mesh or selected parts.
 
-- Map every imported part, then choose original materials or imported materials and textures.
+- Map every imported part, then choose **Keep Original Materials**, Existing Game Materials, or **Imported Materials & Textures**.
+
+> [!NOTE]
+> With Existing Game Materials, CDMW transplants native .pac_xml material blocks and game texture references from another shipped item into your replacement companion file without duplicating archive DDS files.
+
+- When importing a GLB exported from CDMW or **Blender Bridge**, CDMW reads embedded game-material provenance automatically and selects Existing Game Materials as the default for kitbashed or layered armor imports.
+
+1. Use Select Existing Material... (or per-part Select Material... or **Reset**) to choose any donor shader from loaded game archives and inspect its Ver2 dye wiring badge.
+
+- Each target game part holds one shader wrapper, so if multiple imported pieces with different donor shaders map onto the same target part, split them onto separate target parts or choose one shared material.
+- Layer appearance and in-game dye behavior depend on the target item and slot; verify exported kitbashes in game.
+
+If an import brings baked Blender preview textures from a layered Ver2 armor and you choose **Imported Materials & Textures**, CDMW warns that baked preview pixels overwrite the game's layered shaders and dye masks with flat albedo textures.
 
 - With **Imported Materials & Textures**, the imported surface takes the model's own roughness and metallic maps or values when its MTL or glTF has them, and otherwise the average surface of the game part it replaces, so it no longer shines like a mirror.
 - Roughness and Metallic start at that surface; moving one sets a single value for the whole import instead, which replaces the model's own maps.
@@ -2354,9 +2366,9 @@ The import keeps the size and position it was exported with; **Fit to Original**
 
 **Create or capture animations (Motion Capture & Animate)**
 
-1. Open **Moves & Animation > Animate**. Both the combat tracks and multi-bone keyframe tracks appear together in the bottom Sequencer. Under **Create & Capture**:  Press **Live Webcam Puppet** to attach your webcam directly to the 3D character at 30 FPS so you can watch the skinned character, active weapon attach point (stowed vs. in hand), and sockets follow your motion live before recording. Calibrate your facing angle with **Calibrate neutral**, tweak live smoothing/upper-body/weapon-grip/mirror toggles, record with a countdown, scrub-trim directly on the 3D rig (**Set In** / **Set Out**), and press **Apply to Timeline**. Press **Track Video / Studio…** to track humanoid movement from an `.mp4`/`.mov` video (with In/Out trim) or a live webcam using CPU ONNX pose models downloaded on first use (**Fast / Webcam BlazePose 3D** or **High Accuracy / Video RTMW3D-L Body + Hands**, or browse a local `.onnx` file). Automatic capture targets standard humanoid `Bip01` skeletons and keeps lower legs in their neutral pose when only upper body is in frame; monster/boss creature rigs are refused cleanly. Press **Import Mocap…** to retarget `.bvh`, Mixamo/SMPL/Rokoko/Rigify/CMU `.glb`/`.gltf`, or `.fbx` (via Blender) onto `Bip01`, with an editable bone-mapping table for custom rigs. Press **Edit in Blender** for **Blender Bridge** glTF 2.0 round-tripping, or open **+ More…** for **Blank animation (Bind pose)**, **Hold current pose** or **Copy playing animation**.
-1. Under **Tune Motion**, live-adjust **Mocap Cleanup** filters (**Smoothing**, **Lock in place**, **Upper body only** over game legs, **Keep weapon grip** to preserve sword/finger grip, **Lock feet to floor** IK, and **Loop blend**) plus **Speed**, trimming, hold, distance, yaw and L↔R mirror. When clip length differs from the open chart move, the banner above the timeline offers **Update move end time** or **Scale events & windows**.
-1. Open the collapsed **Advanced / Manual Editing** drawer only when you want raw clip browsing, manual 3D bone **Rotate**/**Move** gizmo keys, Pose Copy/Paste/Mirror, Reach/Plant IK, **Borrow body parts** or **Join another animation**.
+1. Open **Moves & Animation > Animate**. Both the combat tracks and multi-bone keyframe tracks appear together in the bottom Sequencer. Under **Create & Capture**:  Press **Live Webcam Puppet** to attach your webcam directly to the 3D character at 30 FPS so you can watch the skinned character, active weapon attach point (stowed vs. in hand), and sockets follow your motion live before recording. Calibrate your facing angle with **Calibrate neutral**, tweak live smoothing/upper-body/weapon-grip/mirror toggles, record with a countdown, scrub-trim directly on the 3D rig (**Set In** / **Set Out**), and press **Apply to Timeline**. Press **Track Video / Studio…** to track humanoid movement from an `.mp4`/`.mov` video (with In/Out trim) or a live webcam using CPU ONNX pose models downloaded on first use (**Fast / Webcam BlazePose 3D** or **High Accuracy / Video RTMW3D-L Body + Hands**, or browse a local `.onnx` file). Automatic capture targets standard humanoid `Bip01` skeletons and keeps lower legs in their neutral pose when only upper body is in frame; monster/boss creature rigs are refused cleanly. Press **Import Mocap…** to retarget `.bvh`, Mixamo/SMPL/VRM/Character Creator/Unreal/Rigify/CMU `.glb`/`.gltf`, native `.fbx` (with take selector; Blender used only when the native helper is unavailable), or **Motion Pack** (`.fapspack` / `.motion`) animations onto `Bip01`, with an editable bone-mapping table for custom rigs. Press **Edit in Blender** for **Blender Bridge** glTF 2.0 round-tripping, or open **+ More…** for **Blank animation (Bind pose)**, **Hold current pose**, **Copy playing animation**, **Retarget .paa from another rig…**, or **Export Motion Pack (.fapspack)…**.
+1. Under **Tune Motion**, live-adjust **Mocap Cleanup** filters (**Smoothing**, **Lock in place**, **Upper body only** over game legs, **Keep weapon grip** to preserve sword/finger grip, **Lock feet to floor** IK, **Fit contacts & clearance**, **Anatomical joint limits**, and **Loop blend**) plus **Speed**, trimming, hold, distance, yaw and L↔R mirror. When clip length differs from the open chart move, the banner above the timeline offers **Update move end time** or **Scale events & windows**.
+1. Open the collapsed **Advanced / Manual Editing** drawer only when you want raw clip browsing, manual 3D bone **Rotate**/**Move** gizmo keys, Pose Copy/Paste/Mirror, Reach/Plant IK (with **Body follow** and **Joint limits**), **Borrow body parts**, **Join another animation**, or additive `B_face_com` **Facial expressions**.
 1. Captured/imported clips default to **This move only (custom .paa — experimental)** when a chart move is open (or **Replace original .paa everywhere**), then press **Add to Your mod** or **Export .paa…**. Single-camera tracking can show depth wobble on spins/occlusions and new/captured clips remain preview-only until verified in game.
 
 **Blend spaces, Rig & Charts, and Your mod**
@@ -2513,8 +2525,8 @@ The steps for each page are in its new section.
 1. Click **Choose blender.exe...** on Create New Item's Model step once. The bridge uses that saved Blender.
 1. Open **Blender Bridge** in the **Output** section and click **Install / Update Bridge in Blender**. This installs the extension into your Blender and changes nothing else there.
 1. Click **Edit in Blender**. CDMW starts Blender, or sends the mesh to the Blender already linked.
-1. In Blender open the CDMW tab in the sidebar (CDMW Bridge). **Move**, sculpt or reweight, and keep each Part's vertices and faces. Click Check to see problems, and Auto-Fix to fix one in one Undo step.
-1. Click Send to CDMW. Send as Replacement is for a changed shape.
+1. In Blender open the CDMW tab in the sidebar (CDMW Bridge). **Move**, sculpt or reweight, and keep each Part's vertices and faces. Click Check to see problems, and Fix to repair one in one Undo step.
+1. Click **Edit** in CDMW. Same-topology edits return directly; changed shapes or added/deleted parts switch automatically to Replacement.
 1. Back in CDMW click **Review Blender's return**. It lists each Part's moved vertices, normals, UV0 and weights, and any warnings.
 1. Click **Apply**. The edit is one Undo step. **Discard** drops it.
 
@@ -2523,14 +2535,16 @@ The steps for each page are in its new section.
 
 **Fast Apply, sets and textures**
 
-- Tick **Fast Apply (clean edits)** to skip Review for clean same-topology edits. A conflict, a changed shape, an active **Fit**, a long cloth move, returned textures or an Archive Refit still open Review.
+- Tick **Fast Apply (clean edits)** to skip Review for clean same-topology edits. A conflict, a changed shape, an active **Fit**, a long cloth move, returned textures, a modified baked preview texture or an Archive Refit still open Review.
 - A worn set opens as one package, and only the pieces you changed are applied.
 - Test Pose buttons in Blender preview Idle, Arms Raised, Crouch, Walk Stride and Weapon Swing. Some come from game clips and some are built-in turns. Send always uses Rest.
-- Send to CDMW with modified textures sends changed textures. They land in the Docked Textures panel with their own Undo, and need one matching texture open in the Texture Editor. A glTF metallic-roughness map is not pasted. Texture Editor edits on the linked mesh are pushed to Blender.
-- To start in Blender, auto-connect to the open CDMW Hub (or click Launch CDMW), then browse loaded archives from Browse & **Import** or File > **Import** > Crimson Desert (CDMW)...: Meshes, Complete Characters (.app_xml onto one fused armature), Animations (.paa onto a selected armature or rig), or Ref Rigs.
+- Tick **Include** modified textures before clicking **Edit** in CDMW to send changed textures. They land in the Docked Textures panel with their own Undo, and need one matching texture open in the Texture Editor. A glTF metallic-roughness map is not pasted. Texture Editor edits on the linked mesh are pushed to Blender.
+- To start in Blender, auto-connect to the open CDMW Hub (or click Launch CDMW), then browse loaded archives from Browse Archives... or File > **Import** > Crimson Desert Game Archives... (or Crimson Desert Local File (.pac/.pam/.paa/.cdmw)...): Meshes, Complete Characters (.app_xml onto one fused armature), Animations (.paa onto a selected armature or rig), or Ref Rigs.
 - When several pulled assets are open in Blender, pick Send Target before checking or sending; CDMW automatically opens Mesh Editor, Create New Item, or Motion & Combat > Clip Editor for returned work.
-- From Blender alone, the installed v3.0.0 add-on can start a silent headless engine (--bridge-daemon) when CDMW is closed, organizes tools into three drawers (**Import**, **Rig & Weights**, Export & **Mod**) plus Add-on Preferences, adds category chips, Favorites, LOD filtering, and local .pac/.pam/.pamlod/.paa/.cdmw file import, and provides Auto-Bind, Transfer Weights, Clean & Limit (6/4 bones), and Mirror L/R in **Rig & Weights**.
-- Direct Build DMM **Mod**... and Export Game File... write clean mod folders or .pac/.pam/.pamlod/.paa files through CDMW's exporter without modifying .paz/.pamt game archives, alongside Open in CDMW.
+- From Blender alone, the installed v3.1.0 add-on can start a silent headless engine (--bridge-daemon) when CDMW is closed, alerts when a newer bundled Bridge add-on is available in CDMW, organizes tools into three drawers (**Import**, **Rig & Weights**, Export & **Mod**) plus Add-on Preferences, adds category chips, Favorites, LOD filtering, and local .pac/.pam/.pamlod/.paa/.cdmw file import, and provides Auto-Bind, Transfer Weights, Clean & Limit (6/4 bones), and Mirror L/R in **Rig & Weights**.
+- Exporting meshes directly from Archive Browser or Mesh Editor (GLB, FBX and OBJ) attaches layered Ver2 preview textures and XML fallback maps, and GLB exports (as well as **Blender Bridge** archive, character, and local pulls even with Textures unchecked) embed read-only game-material provenance.
+- For armor kitbashing across multiple pulled CDMW items in Blender (including cross-link pulls, deleted parts, duplicated Shift+D parts via Fix, or foreign game skeleton bones on Replacement), move, parent, weight or join donor parts onto the target mesh: **Blender Bridge** preserves each material's game-material provenance across exports, skips unmodified baked preview textures on return, surfaces painted-over preview warnings before **Apply**, and lets **Import Replacement** transplant donor .pac_xml shaders and dye wiring through Existing Game Materials. Untested in game.
+- Direct Build DMM **Mod**... and Export Game File... in Blender-first sessions write clean mod folders or .pac/.pam/.pamlod/.paa files through CDMW's exporter without modifying .paz/.pamt game archives, and Build DMM **Mod**... automatically transplants unambiguous 1:1 donor .pac_xml shaders when possible while warning otherwise to finish via **Edit** in CDMW. **Edit in Blender** sessions finish back in Mesh Editor via **Edit** in CDMW.
 
 **Cloth**
 
@@ -3004,7 +3018,7 @@ Recommended practice: build into a review folder, inspect in Compare or an exter
 1. Click **Add Recipe...** or **Add Mod Folder...** to bring files in. Select drafts, built mods or item packages in the list and click **Link Selected Work** (they stay where they are) or **Adopt Selected Work** (their files are copied into the project).
 1. **Add to Active Project (.cdmwproj, experimental)**, on Bus Mixer and Batch Replace, adds their edits as one component. The Active Project is the one you opened last here; adding again under the same name replaces it.
 1. Untick a component in the Included column to leave it out, move it with Earlier or Later, and keep a set with **Save Preset...**
-1. Click **Check Build**. It writes nothing. Tables and string files that two components change are merged record by record; any other file they write differently blocks the build, so untick one of them.
+1. Click **Check Build**. It writes nothing. Tables and string files that two components change are merged record by record; any other file they write differently blocks the build until you untick one of them or select the conflict in the Priority winners table and click Choose Priority Winner... (Clear Winner removes an override).
 1. Click **Build Unified Mod...** and choose a folder, or tick **Send to DMM** first. Enable the mod in DMM and mount it. **Export .cdmwproj.zip...** shares the project without game files or your PC's paths; **Import .cdmwproj.zip...** reads one.
 
 **See who wins each file**
@@ -3023,7 +3037,6 @@ Recommended practice: build into a review folder, inspect in Compare or an exter
 > [!WARNING]
 > - **Experimental:** projects, the **Conflict Inspector** and **Patch Health** have only been checked offline, on test files and made-up DMM folders.
 > - Not tested: whether DMM mounts a unified mod, whether the game reads the loose tables and other files it holds, which mod wins in the running game (the winner is read from DMM's files or predicted from its order), and what a real game update does to a mod.
-> - A project cannot name a priority winner from the interface yet.
 > - AI apps can read all three through experimental tools that change nothing.
 
 #### References
@@ -3518,7 +3531,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=06a823984e992874da744c95f98465d3ad9d8b4ddf06b834f8fb7cf418beb2ba)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=8b601cbcb5fe0675adcc3ee3b40d1626ee25b891fac4de0e20faa3ba8cc5fc61)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3875,4 +3888,4 @@ When no code or useful detail is shown, use Report a Problem and attach the revi
 
 ---
 
-CDMW `0.12.0-alpha.8` · `fbcb740cdec9`
+CDMW `0.12.0-alpha.9` · `80f638a304f3`

@@ -379,4 +379,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Unknown Texture Workflow panel: {panel}`
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

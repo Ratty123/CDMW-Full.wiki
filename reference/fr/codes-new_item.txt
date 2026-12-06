@@ -637,4 +637,4 @@ Ces codes viennent de la spécification d'objet et des règles d'édition. Le ch
 
 **Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

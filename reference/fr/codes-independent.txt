@@ -54,4 +54,4 @@ Ces diagnostics d'isolation et de preuve concernent les objets indépendants exp
 
 **Source**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
 
-CDMW 0.12.0-alpha.8
+CDMW 0.12.0-alpha.9

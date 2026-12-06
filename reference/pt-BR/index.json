@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "language": "pt-BR",
-  "source_build": "0.12.0-alpha.8",
+  "source_build": "0.12.0-alpha.9",
   "source_base_url": "https://github.com/Ratty123/CDMW-Full/blob/main/",
   "scope": "O índice inclui erros sem código, recusas de validação, avisos e diagnósticos nativos ou de auxiliares. Busque uma parte característica da mensagem além do código. Chaves e marcadores com porcentagem representam valores de execução, como caminhos, números ou erros anteriores; não são texto que você deve digitar.\n\nCada grupo apresenta causas possíveis e soluções, seguidas das mensagens e dos arquivos de código responsáveis. Uma causa é uma pista, não um diagnóstico comprovado apenas pelo texto. Siga instruções mais específicas do erro real. A mesma mensagem pode vir de ferramentas diferentes.\n\nA auditoria inclui o Python do aplicativo, as ferramentas de recursos e os auxiliares próprios em Rust, C++ e .NET. Testes unitários, ambientes de teste de desenvolvimento, arquivos gerados e bibliotecas de terceiros incorporadas são excluídos. Uma entrada pode pertencer a um auxiliar opcional ou caminho protegido não usado pela versão instalada.\n\nAlgumas falhas contêm apenas uma exceção, mensagem do sistema, resposta de provedor ou saída de subprocesso fornecida durante a execução. Seus textos possíveis não formam uma lista finita do CDMW. A orientação sobre erros externos explica como identificar a origem e preservar os detalhes necessários para o diagnóstico.",
   "areas": {

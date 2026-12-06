@@ -1523,9 +1523,21 @@ Quando funziona, crea un nuovo pacchetto con il tuo modello, così un problema s
 
 ### Importare modelli sostitutivi
 
-1. Usa **Import Replacement...** per un’intera mesh dell’archivio o per le parti selezionate.
+1. Usa Importa sostituzione... per un'intera mesh d'archivio o per parti selezionate.
 
-- Associa ogni parte importata, quindi scegli i materiali originali oppure materiali e texture importati.
+- Mappa ogni parte importata, quindi scegli **Mantieni materiali originali**, Materiali esistenti del gioco o **Materiali e texture importati**.
+
+> [!NOTE]
+> Con Materiali esistenti del gioco, CDMW trapianta blocchi di materiali .pac_xml nativi e riferimenti a texture di gioco da un altro elemento del gioco nel file associato di sostituzione senza duplicare i file DDS dell'archivio.
+
+- Quando importi un GLB esportato da CDMW o **Blender Bridge**, CDMW legge automaticamente la provenienza del materiale di gioco incorporata e seleziona in modo predefinito Materiali esistenti del gioco per importazioni kitbash o armature a strati.
+
+1. Usa Seleziona materiale esistente... (o per parte Seleziona materiale... o **Ripristina**) per scegliere qualsiasi shader donatore dagli archivi caricati e verificare il relativo badge di tintura Ver2.
+
+- Ogni parte di destinazione del gioco supporta un solo wrapper shader: se più parti importate con shader donatori diversi puntano alla stessa parte di destinazione, separale su parti diverse o scegli un materiale condiviso.
+- L'aspetto degli strati e il comportamento della tintura in gioco dipendono dall'elemento e dallo slot di destinazione; verifica in gioco i kitbash esportati.
+
+Se un'importazione include texture di anteprima precalcolate di Blender da un'armatura Ver2 a strati e scegli **Materiali e texture importati**, CDMW avvisa che i pixel precalcolati sovrascrivono gli shader a strati e le maschere di tintura del gioco con texture albedo piatte.
 
 - Con «**Materiali e texture importati**», la superficie importata usa le mappe o i valori di rugosità e metallico del modello quando il suo MTL o glTF li contiene, altrimenti la superficie media della parte del gioco che sostituisce, quindi non riflette più come uno specchio.
 - «Rugosità» e «Metallico» partono da quella superficie; spostandone uno si imposta invece un unico valore per tutta l'importazione, che sostituisce le mappe del modello.
@@ -2348,9 +2360,9 @@ L'importazione mantiene le dimensioni e la posizione con cui è stata esportata;
 
 **Crea o acquisisci animazioni (Cattura di movimento e Anima)**
 
-1. Apri **Movimenti e animazione > Anima**. Sia le tracce di combattimento sia le tracce dei fotogrammi chiave multi-osso compaiono insieme nel Sequenziatore in basso. Sotto **Crea e acquisisci**:  Premi **Puppet webcam dal vivo** per collegare direttamente la webcam al personaggio 3D a 30 FPS e osservare dal vivo il modello, il punto di aggancio attivo dell’arma (riposta o impugnata) e i socket seguire i tuoi movimenti prima di registrare. Calibra il tuo orientamento con **Calibra posizione neutra**, regola dal vivo smussatura/parte superiore/presa arma/specchio, registra con conto alla rovescia, taglia direttamente sul rig 3D (**Imposta inizio** / **Imposta fine**), quindi premi **Applica alla timeline**. Premi **Traccia video / Studio…** per tracciare il movimento umanoide da `.mp4`/`.mov` (con taglio inizio/fine) o da una webcam dal vivo usando i modelli di posa CPU ONNX scaricati al primo utilizzo (**Veloce / Webcam BlazePose 3D** o **Alta precisione / Video RTMW3D-L Corpo + Mani**, oppure sfoglia un modello locale `.onnx` file). L’acquisizione automatica mira a scheletri umanoidi standard; `Bip01` e mantiene le gambe in posa neutra quando solo la parte superiore del corpo è inquadrata; gli scheletri di mostri o boss vengono rifiutati in modo sicuro. Premi **Importa Mocap…** per eseguire il retargeting di `.bvh`, Mixamo/SMPL/Rokoko/Rigify/CMU `.glb`/`.gltf`, o `.fbx` (tramite Blender) su `Bip01`, con una tabella di mappatura delle ossa modificabile per i rig personalizzati. Premi **Modifica in Blender** per lo scambio glTF 2.0 tramite **Blender Bridge**, oppure apri **+ Altro…** per **Animazione vuota (Posa di associazione)**, **Mantieni posa corrente** o **Copia animazione in riproduzione**.
-1. In **Regola movimento**, regola dal vivo **Pulizia Mocap** filtri (**Levigatura**, **Blocca sul posto**, **Solo parte superiore** sopra le gambe del gioco, **Mantieni presa arma** per preservare la presa di spada e dita, **Blocca i piedi al pavimento** IK e **Fusione ciclo**) oltre a **Speed**, taglio, tenuta, distanza, imbardata e specchiatura S↔D. Se la durata della clip differisce dalla mossa aperta nel grafico, il banner sopra la timeline offre **Aggiorna tempo di fine mossa** o **Scala eventi e finestre**.
-1. Apri la sezione compressa **Avanzate / Modifica manuale** solo quando vuoi sfogliare clip grezze, inserire manualmente fotogrammi chiave con il gizmo 3D **Ruota**/**Sposta**, Copiare/Incollare/Specchiare pose, IK Raggiungi/Fissa, **Prendi parti del corpo** o **Accoda un’altra animazione**.
+1. Apri **Movimenti e animazione > Anima**. Sia le tracce di combattimento sia le tracce dei fotogrammi chiave multi-osso compaiono insieme nel Sequenziatore in basso. Sotto **Crea e acquisisci**:  Premi **Puppet webcam dal vivo** per collegare direttamente la webcam al personaggio 3D a 30 FPS e osservare dal vivo il modello, il punto di aggancio attivo dell’arma (riposta o impugnata) e i socket seguire i tuoi movimenti prima di registrare. Calibra il tuo orientamento con **Calibra posizione neutra**, regola dal vivo smussatura/parte superiore/presa arma/specchio, registra con conto alla rovescia, taglia direttamente sul rig 3D (**Imposta inizio** / **Imposta fine**), quindi premi **Applica alla timeline**. Premi **Traccia video / Studio…** per tracciare il movimento umanoide da `.mp4`/`.mov` (con taglio inizio/fine) o da una webcam dal vivo usando i modelli di posa CPU ONNX scaricati al primo utilizzo (**Veloce / Webcam BlazePose 3D** o **Alta precisione / Video RTMW3D-L Corpo + Mani**, oppure sfoglia un modello locale `.onnx` file). L’acquisizione automatica mira a scheletri umanoidi standard; `Bip01` e mantiene le gambe in posa neutra quando solo la parte superiore del corpo è inquadrata; gli scheletri di mostri o boss vengono rifiutati in modo sicuro. Premi **Importa Mocap…** per eseguire il retargeting di `.bvh`, Mixamo/SMPL/VRM/Character Creator/Unreal/Rigify/CMU `.glb`/`.gltf`, nativo `.fbx` (con selettore di take; Blender viene usato solo se l'helper nativo non è disponibile), oppure **Motion Pack** (`.fapspack` / `.motion`) su `Bip01`, con una tabella di mappatura delle ossa modificabile per i rig personalizzati. Premi **Modifica in Blender** per lo scambio glTF 2.0 tramite **Blender Bridge**, oppure apri **+ Altro…** per **Animazione vuota (Posa di associazione)**, **Mantieni posa corrente**, **Copia animazione in riproduzione**, **Reindirizza .paa da un altro rig…**, o **Esporta Motion Pack (.fapspack)…**.
+1. In **Regola movimento**, regola dal vivo **Pulizia Mocap** filtri (**Levigatura**, **Blocca sul posto**, **Solo parte superiore** sopra le gambe del gioco, **Mantieni presa arma** per preservare la presa di spada e dita, **Blocca i piedi al pavimento** IK, **Adatta contatti e distanze**, **Limiti articolari anatomici**, e **Fusione ciclo**) oltre a **Speed**, taglio, tenuta, distanza, imbardata e specchiatura S↔D. Se la durata della clip differisce dalla mossa aperta nel grafico, il banner sopra la timeline offre **Aggiorna tempo di fine mossa** o **Scala eventi e finestre**.
+1. Apri la sezione compressa **Avanzate / Modifica manuale** solo se desideri sfogliare le clip grezze, creare chiavi manuali con il gizmo 3D, copiare/incollare/specchiare pose, usare l'IK Raggiungi/Fissa (con **Seguimento del busto** e **Limiti articolari**), **Prendi parti del corpo**, **Accoda un’altra animazione**, oppure espressioni additive `B_face_com` **Espressioni facciali**.
 1. Le clip acquisite/importate usano per impostazione predefinita **Solo questa mossa (.paa personalizzato — sperimentale)** quando è aperta una mossa del grafico (o **Sostituisci il .paa originale ovunque**), quindi premi **Aggiungi a «Il tuo mod»** o **Esporta .paa…**. Il tracciamento a fotocamera singola può mostrare oscillazioni di profondità su rotazioni o occlusioni, e le clip nuove o acquisite restano solo in anteprima finché non vengono verificate in gioco.
 
 **Spazi di fusione, Rig e grafici e Il tuo mod**
@@ -2507,8 +2519,8 @@ Riadattamento ibrido intelligente sposta ogni riga di skinning sulle ossa presen
 1. Fai clic una volta su **Scegli blender.exe...** nel passaggio Modello di Crea nuovo oggetto. Il bridge usa quel Blender salvato.
 1. Apri **Blender Bridge** nella sezione **Uscita** e fai clic su **Installa / aggiorna Bridge in Blender**. Questo installa l'estensione nel tuo Blender e non cambia nient'altro.
 1. Fai clic su **Modifica in Blender**. CDMW avvia Blender oppure invia la mesh al Blender già collegato.
-1. In Blender apri la scheda CDMW nella barra laterale (CDMW Bridge). **Sposta**, scolpisci o ripesa e mantieni i vertici e le facce di ogni parte. Fai clic su Controlla per vedere i problemi e su Correzione auto per correggerne uno in un unico passaggio di annullamento.
-1. Fai clic su Invia a CDMW. Invia come sostituzione serve per una forma modificata.
+1. In Blender apri la scheda CDMW nella barra laterale (CDMW Bridge). **Sposta**, scolpisci o ripesa e mantieni i vertici e le facce di ogni parte. Fai clic su Controlla per vedere i problemi e su Correggi per ripararne uno in un unico passaggio di annullamento.
+1. Fai clic su **Modifica** in CDMW. Le modifiche con la stessa topologia tornano direttamente; le forme modificate o le parti aggiunte/eliminate passano automaticamente a Sostituzione.
 1. Tornato in CDMW, fai clic su **Esamina il ritorno di Blender**. Elenca per ogni parte i vertici spostati, le normali, UV0 e i pesi, oltre a eventuali avvisi.
 1. Fai clic su **Applica**. La modifica è un unico passaggio di annullamento. Scarta la elimina.
 
@@ -2517,14 +2529,16 @@ Riadattamento ibrido intelligente sposta ogni riga di skinning sulle ossa presen
 
 **Applicazione rapida, set e texture**
 
-- Spunta **Applicazione rapida (modifiche pulite)** per saltare la revisione delle modifiche pulite con la stessa topologia. Un conflitto, una forma modificata, un adattamento attivo, un forte spostamento del tessuto, texture restituite o un Refit da archivio aprono comunque la revisione.
+- Spunta **Applicazione rapida (modifiche pulite)** per saltare la revisione delle modifiche pulite con la stessa topologia. Un conflitto, una forma modificata, un adattamento attivo, un forte spostamento del tessuto, texture restituite, una texture di anteprima generata modificata o un Refit da archivio aprono comunque la revisione.
 - Un set indossato si apre come un unico pacchetto e vengono applicati solo i pezzi che hai modificato.
 - I pulsanti Posa di prova in Blender mostrano in anteprima Inattivo, Braccia alzate, Accovacciato, Passo e Colpo d'arma. Alcune provengono da clip del gioco e altre sono rotazioni integrate. Invia usa sempre Riposo.
-- Invia a CDMW con texture modificate invia le texture cambiate. Finiscono nel pannello Texture agganciate con il loro Annulla e richiedono una texture corrispondente aperta nell'Editor di texture. Una mappa metallic-roughness glTF non viene incollata. Le modifiche dell'Editor di texture sulla mesh collegata vengono inviate a Blender.
-- Per iniziare in Blender, connettiti automaticamente all'Hub di CDMW aperto (o fai clic su Avvia CDMW), poi esplora gli archivi caricati da Sfoglia e importa o File > **Importa** > Crimson Desert (CDMW)...: Mesh, Personaggi completi (.app_xml su un'unica armatura fusa), Animazioni (.paa sull'armatura selezionata o sul rig corrispondente) o Rig di riferimento.
+- Spunta **Includi** texture modificate prima di fare clic su **Modifica** in CDMW per inviare le texture cambiate. Finiscono nel pannello Texture agganciate con il loro Annulla e richiedono una texture corrispondente aperta nell'Editor di texture. Una mappa metallic-roughness glTF non viene incollata. Le modifiche dell'Editor di texture sulla mesh collegata vengono inviate a Blender.
+- Per iniziare in Blender, connettiti automaticamente all'Hub di CDMW aperto (o fai clic su Avvia CDMW), poi esplora gli archivi caricati da Sfoglia archivi... o File > **Importa** > Archivi di gioco Crimson Desert... (o File locale Crimson Desert (.pac/.pam/.paa/.cdmw)...): Mesh, Personaggi completi (.app_xml su un'unica armatura fusa), Animazioni (.paa sull'armatura selezionata o sul rig corrispondente) o Rig di riferimento.
 - Quando più asset sono aperti in Blender, scegli Destinazione invio prima di controllare o inviare; CDMW apre automaticamente Editor mesh, Crea nuovo oggetto o Movimento e combattimento > Editor clip per il lavoro restituito.
-- Direttamente da Blender, il componente aggiuntivo v3.0.0 installato può avviare un motore silenzioso headless (--bridge-daemon) quando CDMW è chiuso, organizza gli strumenti in tre sezioni (**Importa**, Rig e pesi, Esporta e mod) più le preferenze, aggiunge filtri per categoria, Preferiti, filtro LOD e importazione locale di file .pac/.pam/.pamlod/.paa/.cdmw, e fornisce Associa automaticamente, Trasferisci pesi, Pulisci e limita (6/4 ossa) e Specchia L/R in Rig e pesi.
-- I comandi diretti Crea mod DMM... ed Esporta file di gioco... scrivono cartelle mod pulite o file .pac/.pam/.pamlod/.paa tramite l'esportatore di CDMW senza modificare gli archivi .paz/.pamt del gioco, insieme ad Apri in CDMW.
+- Solo da Blender, il componente aggiuntivo v3.1.0 installato può avviare un motore headless silenzioso (--bridge-daemon) quando CDMW è chiuso, avvisa quando è disponibile una versione integrata più recente in CDMW, organizza gli strumenti in tre sezioni (**Importa**, Rig e pesi, Esporta e **Mod**) oltre alle Preferenze, aggiunge filtri per categoria, Preferiti, filtro LOD e importazione locale di .pac/.pam/.pamlod/.paa/.cdmw, e offre Auto-associa al Rig, Trasferisci pesi, Pulisci e limita (6/4 ossa) e Specchia S/D in Rig e pesi.
+- L'esportazione diretta delle mesh da Esplora archivi o Editor di mesh (GLB, FBX e OBJ) allega texture di anteprima Ver2 a strati e mappe XML di fallback, e le esportazioni GLB (nonché i recuperi da archivio, personaggi e file locali di **Blender Bridge** anche con Texture deselezionato) incorporano la provenienza del materiale di gioco in sola lettura.
+- Per eseguire kitbashing di armature da più elementi estratti da CDMW in Blender (inclusi recuperi tra collegamenti diversi, parti eliminate, duplicati Shift+D tramite Correggi o ossa esterne dello scheletro di gioco in Sostituzione), sposta, imparenta, pesa o unisci le parti donatrici alla mesh di destinazione: **Blender Bridge** conserva la provenienza del materiale di gioco tra le esportazioni, salta al ritorno le texture di anteprima precalcolate non modificate, mostra avvisi sull'anteprima ridipinta prima di **Applica** e consente a **Importa sostituzione** di trapiantare gli shader .pac_xml donatori e il cablaggio della tintura tramite Materiali esistenti del gioco. Non testato in gioco.
+- Nelle sessioni avviate da Blender, Build DMM **Mod**... ed Export Game File... creano cartelle mod pulite o file .pac/.pam/.pamlod/.paa tramite l'esportatore di CDMW senza modificare gli archivi di gioco .paz/.pamt; inoltre Build DMM **Mod**... trapianta automaticamente gli shader .pac_xml donatori 1:1 non ambigui quando possibile, avvisando altrimenti di completare tramite **Edit** in CDMW. Le sessioni di **Modifica in Blender** si completano nell'Editor di mesh tramite **Edit** in CDMW.
 
 **Tessuto**
 
@@ -2998,7 +3012,7 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 1. Fai clic su **Aggiungi ricetta...** o **Aggiungi cartella della mod...** per portare dentro i file. Seleziona nell'elenco bozze, mod costruite o pacchetti oggetto e fai clic su **Collega il lavoro selezionato** (restano dove sono) o **Adotta il lavoro selezionato** (i loro file vengono copiati nel progetto).
 1. **Aggiungi al progetto attivo (.cdmwproj, sperimentale)**, in Mixer dei bus e Sostituzione in serie, aggiunge le loro modifiche come un unico componente. Il progetto attivo è l'ultimo aperto qui; aggiungerlo di nuovo con lo stesso nome lo sostituisce.
 1. Deseleziona un componente nella colonna Incluso per escluderlo, spostalo con Precedente o Più tardi e conserva un set con **Salva preimpostazione...**
-1. Fai clic su **Controlla costruzione**. Non scrive nulla. Le tabelle e i file di stringhe che due componenti modificano vengono uniti record per record; qualsiasi altro file che scrivono in modo diverso blocca la costruzione, quindi deseleziona uno dei due.
+1. Fai clic su **Controlla costruzione**. Non scrive nulla. Le tabelle e i file di stringhe che due componenti modificano vengono uniti record per record; qualsiasi altro file che scrivono in modo diverso blocca la costruzione finché non deselezioni uno dei due oppure selezioni il conflitto nella tabella Vincitori di priorità e fai clic su Scegli vincitore di priorità... (Cancella vincitore rimuove l'impostazione).
 1. Fai clic su **Costruisci mod unificata...** e scegli una cartella, oppure spunta prima **Invia a DMM**. Attiva la mod in DMM e montala. **Esporta .cdmwproj.zip...** condivide il progetto senza file del gioco né percorsi del tuo PC; **Importa .cdmwproj.zip...** ne legge uno.
 
 **Scopri chi vince per ogni file**
@@ -3017,7 +3031,6 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 > [!WARNING]
 > - **Sperimentale:** i progetti, **Conflict Inspector** e **Patch Health** sono stati verificati solo offline, su file di prova e cartelle DMM inventate.
 > - Non testati: se DMM monta una mod unificata, se il gioco legge le tabelle separate e gli altri file che contiene, quale mod vince nel gioco in esecuzione (il vincitore viene letto dai file di DMM o previsto dal suo ordine) e cosa fa a una mod un vero aggiornamento del gioco.
-> - Un progetto non può ancora indicare un vincitore per priorità dall'interfaccia.
 > - Le app IA possono leggere tutti e tre tramite strumenti sperimentali che non modificano nulla.
 
 #### Riferimenti
@@ -3512,7 +3525,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=dc8b7ab4fd6fd9727243f2230d2ae91b7ca5b71b6eaa927c86fb83a0e43179e9)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=94c1bc66a5667261541053514a9bac3aff7dadaf75f2c638d99038323fdc423d)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3869,4 +3882,4 @@ Se non compare un codice o dettaglio utile, usa Segnala un problema e allega il 
 
 ---
 
-CDMW `0.12.0-alpha.8` · `fbcb740cdec9`
+CDMW `0.12.0-alpha.9` · `80f638a304f3`
