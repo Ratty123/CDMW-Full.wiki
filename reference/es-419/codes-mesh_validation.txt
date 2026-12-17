@@ -12,6 +12,12 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **Fuente**: [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
 
+**`BAKED_PREVIEW_TEXTURE`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
 **`BONE_DATA_CHANGED`**
 
 - `A direct topology vertex did not preserve its original bone indices or weights.`
@@ -59,6 +65,12 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 **Fuente**: [`protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py)
 
 **`CLOTH_DISPLACED`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
+**`CLOTH_TRANSFER`**
 
 - Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
 
@@ -240,13 +252,14 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **`ID_INVALID`**
 
+- `Mesh {mesh.get('name')} has no ordered PAC vertex table.`
 - `{name}: {len(invalid)} vertices carry an id outside this Part.`
 
-**Fuente**: [`checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py)
+**Fuente**: [`checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py), [`glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
 
 **`ID_MISSING`**
 
-- `Custom models export as DMM mods via Open in CDMW (Create New Item).`
+- `Custom models export as DMM mods via Edit in CDMW (Create New Item).`
 - `Mesh {name} lost its {VERTEX_ID_ATTRIBUTE} attribute.`
 - `{name}: the _CDMW_VERTEX_ID attribute is gone, so CDMW cannot match vertices. Send as Replacement instead.`
 - `{row['name']}: the CDMW vertex ids are gone.`
@@ -255,7 +268,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **`INFLUENCE_LIMIT`**
 
-- `Mesh {name} uses {influences} bone influences; the limit is {limit}.`
+- `Mesh {name} row {row} uses {used} bone influences; the limit is {limit}.`
 - `{name}: {len(over)} vertices use more bone influences than this Part holds ({reason}).`
 
 **Fuente**: [`checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py), [`glb_verify.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/glb_verify.py)
@@ -271,6 +284,12 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Vertex position is NaN, infinite, or malformed.`
 
 **Fuente**: [`asset.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/asset.py)
+
+**`ITEM_SET_REPLACEMENT`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/controller.py)
 
 **`LINK_ID`**
 
@@ -302,6 +321,12 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `{name}: {len(loose)} vertices belong to no face; Blender's glTF exporter drops them.`
 
 **Fuente**: [`checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py)
+
+**`MATERIAL_FACTOR`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/session.py)
 
 **`MATERIAL_SLOT_COUNT_CHANGED`**
 
@@ -379,12 +404,6 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **Fuente**: [`checks.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/checks.py)
 
-**`PAC_SKIN_GATE_DISABLED`**
-
-- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
-
-**Fuente**: [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
-
 **`PART_DUPLICATED`**
 
 - `Two GLB meshes share a name, so Parts cannot be told apart.`
@@ -395,6 +414,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **`PART_MISSING`**
 
+- `Import or select a mesh to export.`
 - `No animation armature found for this CDMW link.`
 - `The GLB has no mesh {name} to hold to its influence limit.`
 - `The GLB has no mesh {name}.`
@@ -584,13 +604,26 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **Fuente**: [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
 
+**`TEXTURE_PNG`**
+
+- `{name} could not be read as a PNG.`
+
+**Fuente**: [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
 **`TEXTURE_ROLE`**
 
+- `More than one texture was sent for {tex_key}.`
 - `Unknown texture role {role}.`
 - `{ref['path']} is not a role-mapped PNG.`
 - `{ref['path']} names no Part CDMW sent.`
 
 **Fuente**: [`protocol.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/core/protocol.py), [`returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
+
+**`TOPOLOGY`**
+
+- Los detalles adjuntos identifican el valor o la dependencia que falla. Sigue las indicaciones de recuperación de esta sección.
+
+**Fuente**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/topology.py)
 
 **`TRANSFORM_CHANGED`**
 
@@ -936,6 +969,8 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 **`invalid_arguments`**
 
 - `'role' is {' or '.join(roles)}.`
+- `'{path}' has no readable glTF JSON chunk.`
+- `'{path}' is not a valid glTF/GLB binary.`
 - `A decal setting is not valid.`
 - `A dry run takes at most {DRY_RUN_RECIPES} recipes.`
 - `A package holds at most {MAX_PREFAB_REPLACEMENTS} prefabs and {len(edits)} would change; give a category or fewer paths.`
@@ -963,6 +998,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Choose existing source mod folders.`
 - `Choose one of {', '.join(values)}.`
 - `Choose {key} from {spin.minimum()} to {spin.maximum()}.`
+- `Destination parent folder does not exist: {destination.parent}`
 - `Enter a nonnegative whole number.`
 - `Enter a valid colour, for example #ff8844.`
 - `Enter an absolute path or clear the setting.`
@@ -978,11 +1014,13 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Give 'path', a new .json file outside the game.`
 - `Give 1 to 256 changes.`
 - `Give 1 to {MAX_BONES} bones.`
-- `Give 1 to {MAX_CHANGES} changes.`
+- `Give 1 to {MAX_CHANGES} total entries across changes, value_changes, placement_changes and structure_ops.`
 - `Give a file, project or archive texture path.`
+- `Give a replacement clip path in 'new'.`
 - `Give a resolution from 16 to 2048.`
 - `Give a sphere, a box or bones (any of them narrow each other).`
 - `Give an extension or a path`
+- `Give at least one edit in edits.`
 - `Give at least one edit.`
 - `Give at most {_MAX_CHANGES} changes in one write.`
 - `Give both x and y, or neither to read the texture selection.`
@@ -1011,13 +1049,19 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Give translate, rotate_degrees or scale.`
 - `Give two different rigs.`
 - `Give values, add or remove: nothing would change.`
+- `Invalid .gltf file '{path}': {exc}`
 - `Invalid PNG: {exc}`
+- `Malformed glTF JSON in '{path}': {exc}`
 - `More than one package contains this path. Specify package.`
 - `Morph presets and fitting setups are saved as .json files.`
+- `Multiple installed models matched {model_path}: {matches[:5]}`
 - `Name the control: widget (its id from app_ui) or text (what it says).`
 - `Name the file: path, or several with paths.`
 - `Name the project with 'folder' or 'project_id'.`
 - `Name the template: match (text in its row) or row (its number).`
+- `No installed DMM character mod matched {mod_filter}.`
+- `No installed model matched {model_path}.`
+- `No replacement model waits in the mapping step; import one first.`
 - `None of these prefabs holds a speed value that can be scaled; speed_prefabs_preview gives the reason for each.`
 - `Only a mesh opens in the Mesh Editor.`
 - `Paint points must be within the {width} by {height} mask.`
@@ -1025,6 +1069,8 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Part {part} has vertices 0 to {count - 1}.`
 - `Piece 0 ({names[0]}) is the one being edited; switch to 1 to {len(contexts) - 1}.`
 - `Recipe {position} is not valid: {exc}`
+- `Replacement DDS does not exist: {replacement_path}`
+- `Replacement clip exceeds {MAX_STRING_BYTES} bytes.`
 - `Rigs are character model folders, such as character/model/1_pc/2_phw.`
 - `Row {row} is not a mirror model; only those have file URLs.`
 - `Save the decal sequence as a .paseq file.`
@@ -1075,6 +1121,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `This action needs '{key}'.`
 - `This editor has no tree.`
 - `This is not a CDMW language file: {exc}`
+- `Unknown Hair Tools action {action}.`
 - `Unknown argument {extra[0]}`
 - `Unknown argument {extra[0]} for this command.`
 - `Unknown category {category}; use one of {', '.join(CATEGORIES)}.`
@@ -1084,6 +1131,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Unknown {name}: {options[name]}.`
 - `Unknown {what} field {sorted(unknown)[0]}; known: {sorted(table)}.`
 - `Unrecognized shortcut {key}.`
+- `Update package does not exist: {upd_path}`
 - `Use a Create New Item package filename ending in .cdmw.`
 - `action must be one of {', '.join(_ACTIONS)}.`
 - `add_files takes existing .png or .dds files in paths.`
@@ -1112,6 +1160,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `{action} does not apply to a {kind_of(widget) or 'widget'}.`
 - `{args['action']} requires {key}.`
 - `{args['action']} takes {minimum} to {maximum} points.`
+- `{key} needs {count} numbers.`
 - `{label} is not a number: {text}`
 - `{language} is not a language folder name such as eng or kor.`
 - `{len(found)} controls have the text {text}; name one by its widget id.`
@@ -1136,7 +1185,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `{where} {name} takes {allowed}, not {extra[0]}.`
 - `{where}.{name} is required`
 
-**Fuente**: [`action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py), [`character_finder_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/character_finder_tools.py), [`combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`decal_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/decal_tools.py), [`dmm_mount_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/dmm_mount_tools.py), [`game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py), [`hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py), [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`mesh_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_archive_choice.py), [`mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_hair_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_hair_tools.py), [`mesh_panel_schemas.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_panel_schemas.py), [`mesh_pbr_paint_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_pbr_paint_tools.py), [`mesh_refit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_refit_tools.py), [`mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py), [`mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`mesh_viewport_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_viewport_tools.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_advanced.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_advanced.py), [`new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py), [`new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py), [`new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py), [`new_item_studio.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_studio.py), [`new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py), [`new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py), [`npc_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/npc_tools.py), [`paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py), [`placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py), [`prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py), [`project_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/project_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py), [`schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`setup_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/setup_tools.py), [`skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py), [`sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py), [`speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py), [`texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_mesh_tools.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py), [`texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py), [`texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py), [`texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py), [`texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py), [`ui_menus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_menus.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py), [`view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
+**Fuente**: [`action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py), [`blender_bridge_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/blender_bridge_tools.py), [`character_finder_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/character_finder_tools.py), [`combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`decal_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/decal_tools.py), [`dmm_mount_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/dmm_mount_tools.py), [`game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py), [`hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py), [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`mesh_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_archive_choice.py), [`mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_hair_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_hair_tools.py), [`mesh_panel_schemas.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_panel_schemas.py), [`mesh_pbr_paint_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_pbr_paint_tools.py), [`mesh_refit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_refit_tools.py), [`mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py), [`mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`mesh_viewport_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_viewport_tools.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_advanced.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_advanced.py), [`new_item_effects.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_effects.py), [`new_item_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_files.py), [`new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py), [`new_item_studio.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_studio.py), [`new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py), [`new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py), [`npc_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/npc_tools.py), [`paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py), [`placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py), [`prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py), [`project_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/project_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py), [`schema.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/schema.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`setup_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/setup_tools.py), [`skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py), [`sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py), [`speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py), [`structured_data_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/structured_data_tools.py), [`texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_mesh_tools.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py), [`texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py), [`texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py), [`texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py), [`texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py), [`ui_menus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_menus.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py), [`view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
 
 **`invalid_bone_index`**
 
@@ -1345,15 +1394,21 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Help has no topic {wanted}. Call app_manual without a topic for the list.`
 - `NPC Finder found no row {wanted_key}.`
 - `No 3D PBR Paint layers are kept for part {int(wanted)}.`
+- `No GLB/glTF file at '{path}'.`
 - `No NPC or appearance matches {key}.`
+- `No archive DDS matched {args['archive_path']}.`
+- `No archive file matched '{raw}'.`
+- `No archive file matched {label} '{raw_path}'.`
 - `No bank {bank_text} is named in .pasound; audio_banks lists them.`
 - `No character {character}; speed_sets lists them.`
 - `No combat edit of that chart is queued.`
 - `No control choice matches {value}.`
 - `No control shown has the text {text}. Call app_ui for the controls shown.`
+- `No editable row with id '{row_id}' in {entry.path}.`
 - `No existing icon target matches {args['target']}.`
 - `No format report matches {key}.`
 - `No layer has ID {layer_id}.`
+- `No other charts play clip {clip}.`
 - `No project workspace has the id {project_id}; use mods.project_list.`
 - `No raster layer has ID {layer}.`
 - `No regular file exists at {path}.`
@@ -1384,6 +1439,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `That value is not listed in the dialog.`
 - `The Format Explorer has no row for {extension}.`
 - `The Mesh Editor has no command {call.arguments['command']}. commands_list with context mesh_editor lists them.`
+- `The Mesh Editor has no command {text}.`
 - `The Mesh Editor has {len(documents)} open documents.`
 - `The Mesh Editor has {len(rows)} open documents.`
 - `The PNG file could not be opened.`
@@ -1423,10 +1479,12 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `There is no job {job_id}.`
 - `There is no joint {index}; files_hkx_state lists them.`
 - `There is no name {item}; files_hkx_state lists them.`
+- `There is no object_index {idx}; files_prefab_read lists them.`
 - `There is no package at {path}.`
 - `There is no pending edit {index}.`
 - `There is no project {project}; make it in Drafts & Mods first.`
 - `There is no queue row {min(missing)}.`
+- `There is no queue row {row_idx}.`
 - `There is no result row {row}.`
 - `There is no row {row}; files_prefab_read lists them.`
 - `There is no rule at index {index}.`
@@ -1461,7 +1519,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `{what}: the mesh has parts 0 to {len(parts) - 1}.`
 - `{where} has no entry {part}. It has: {known}.`
 
-**Fuente**: [`action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py), [`app_read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/app_read_tools.py), [`browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py), [`combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`decal_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/decal_tools.py), [`dmm_mount_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/dmm_mount_tools.py), [`game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py), [`hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py), [`item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py), [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`mesh_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_archive_choice.py), [`mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_pbr_paint_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_pbr_paint_tools.py), [`mesh_refit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_refit_tools.py), [`mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py), [`mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`mod_management_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mod_management_tools.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_advanced.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_advanced.py), [`npc_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/npc_tools.py), [`paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py), [`prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py), [`project_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/project_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py), [`speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py), [`texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py), [`texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py), [`texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py), [`texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py), [`texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py), [`tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/tools.py), [`translation_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/translation_tools.py), [`ui_menus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_menus.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py), [`view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
+**Fuente**: [`action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py), [`app_read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/app_read_tools.py), [`blender_bridge_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/blender_bridge_tools.py), [`browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py), [`combat_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/combat_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`decal_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/decal_tools.py), [`dmm_mount_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/dmm_mount_tools.py), [`game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py), [`hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py), [`item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py), [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`local_file_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/local_file_tools.py), [`mesh_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_archive_choice.py), [`mesh_document_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_document_tools.py), [`mesh_edit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_edit_tools.py), [`mesh_pbr_paint_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_pbr_paint_tools.py), [`mesh_refit_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_refit_tools.py), [`mesh_session_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_session_tools.py), [`mesh_shape_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_shape_tools.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`mod_management_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mod_management_tools.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_advanced.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_advanced.py), [`npc_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/npc_tools.py), [`paging.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/paging.py), [`prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py), [`project_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/project_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`read_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/read_tools.py), [`research_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/research_tools.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`sound_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/sound_tools.py), [`speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py), [`structured_data_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/structured_data_tools.py), [`texture_edits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_edits.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_pixels.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_pixels.py), [`texture_recolor_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_recolor_tools.py), [`texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py), [`texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py), [`texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py), [`tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/tools.py), [`translation_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/translation_tools.py), [`ui_menus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_menus.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py), [`view_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/view_tools.py)
 
 **`operation_source_map_invalid`**
 
@@ -1519,12 +1577,20 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `Declined in CDMW.`
 - `Multiplying a value on every matching row is offered on the Game Tables speed panel only; give where speed_prefabs.`
 - `Nothing was built.`
+- `Object {idx} ({parent.text(0)}) cannot be duplicated or removed.`
+- `Object {idx} ({parent.text(0)}) is the only element in its list.`
 - `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool.`
 - `Only you can change this setting in CDMW: AI connections, their approvals, Full access and the game folder are never changed by a tool. It was put back.`
 - `Only you can run this command in CDMW: it can change the AI connection settings or the game folder, or it writes into the game.`
 - `Only you can use this control in CDMW: AI connections, their approvals, Full access, the game folder and what writes into the game are never driven by a tool.`
+- `Replace from Archive plan cannot be built.`
+- `Replace from Archive reported warnings; pass accept_warnings=true to export anyway.`
+- `Row '{row_id}' is read-only.`
 - `Row {row} ({child.text(0)}) cannot change.`
+- `Row {row} ({child.text(0)}) has no editable inline value.`
+- `Row {row} ({child.text(0)}) is not an editable placement transform.`
 - `Row {row} is not a downloaded copy; only downloaded mirror folders can be deleted this way.`
+- `Row {row} placement could not be decoded.`
 - `That adds {asked[0]} changes; writing them can take minutes. Give confirm to add them.`
 - `The Add Bones dialog refused the bones.`
 - `The HKX Physics Editor refused the save.`
@@ -1533,14 +1599,16 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 - `The export stopped; see asked for the window's message.`
 - `The export was refused.`
 - `The prefab open in the tab has unsaved changes. Save them there, or give discard_changes to drop them.`
+- `The requested edits did not change any values in the file.`
 - `The review lists warnings; give accept_warnings to save anyway.`
 - `This event has no fields CDMW can change.`
+- `This prefab is not fully readable, so objects cannot be added or removed.`
 - `This row exists only in the DLC copy; a DMM mod cannot change it.`
 - `{destination} already exists; name a new package.`
 - `{key} cannot change on this joint.`
 - `{what} was refused.`
 
-**Fuente**: [`action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py), [`approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py), [`browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py), [`hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py), [`item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py), [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`mod_ready_prompt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mod_ready_prompt.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py), [`new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py), [`new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py), [`placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py), [`prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py), [`speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py), [`text_search_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/text_search_tools.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_actions.py), [`ui_menus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_menus.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
+**Fuente**: [`action_chart_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/action_chart_tools.py), [`approvals.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/approvals.py), [`browse_archive_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/browse_archive_tools.py), [`control_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/control_tools.py), [`game_table_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/game_table_tools.py), [`hkx_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/hkx_tools.py), [`item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py), [`jobs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/jobs.py), [`mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py), [`mod_ready_prompt.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mod_ready_prompt.py), [`model_library_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/model_library_tools.py), [`new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py), [`new_item_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_tools.py), [`new_item_workflow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_workflow.py), [`placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py), [`prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py), [`rail_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/rail_actions.py), [`saved_work_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/saved_work_tools.py), [`server.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/server.py), [`settings_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/settings_tools.py), [`skeleton_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/skeleton_tools.py), [`speed_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/speed_tools.py), [`structured_data_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/structured_data_tools.py), [`text_search_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/text_search_tools.py), [`texture_files.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_files.py), [`texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py), [`ui_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_actions.py), [`ui_menus.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_menus.py), [`ui_tree.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/ui_tree.py)
 
 **`selected-sidecar-no-bindings`**
 
@@ -1877,4 +1945,4 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 **Fuente**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

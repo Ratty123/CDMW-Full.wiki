@@ -379,4 +379,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 
 - `Unknown Texture Workflow panel: {panel}`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

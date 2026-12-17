@@ -410,6 +410,10 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 
 - `Prefab edit JSON header evidence does not match the selected prefab.`
 
+[`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
+
+- `Row {row} placement could not be decoded.`
+
 [`cdmw/services/independent_prefab_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_package.py)
 
 - `The prefab replacement could not be decoded: {exc}`
@@ -425,8 +429,8 @@ The reader found an unexpected header, encoding, layout or incomplete payload. C
 
 [`cdmw/ui/archive_browser/prefab_inspector_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/prefab_inspector_actions.py)
 
-- `Could not read {entry.path}: {exc}`
 - `Could not read {entry.path}: {result}`
+- `Could not read {resolved_entry.path}: {exc}`
 
 [`cdmw/ui/speed_prefabs/workspace.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/speed_prefabs/workspace.py)
 
@@ -695,7 +699,9 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
 
 - `Row {row} ({child.text(0)}) cannot change.`
+- `Row {row} ({child.text(0)}) is not an editable placement transform.`
 - `Select a .prefab file in Browse Archives first (view_open selects one).`
+- `This prefab is not fully readable, so objects cannot be added or removed.`
 
 [`cdmw/services/hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
 
@@ -991,6 +997,10 @@ The destination already exists or conflicts with another package or operation. I
 [`cdmw/core/prefab_json_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/prefab_json_validation.py)
 
 - `Prefab edit JSON contains a duplicate placement row.`
+
+[`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
+
+- `Object {idx} ({parent.text(0)}) cannot be duplicated or removed.`
 
 [`cdmw/services/independent_prefab_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_prefab_package.py)
 
@@ -1427,11 +1437,15 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/mcp/prefab_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/prefab_tools.py)
 
-- `Give 1 to {MAX_CHANGES} changes.`
+- `Give 1 to {MAX_CHANGES} total entries across changes, value_changes, placement_changes and structure_ops.`
 - `Nothing was built.`
+- `Object {idx} ({parent.text(0)}) is the only element in its list.`
+- `Row {row} ({child.text(0)}) has no editable inline value.`
 - `The export question has no Loose Folder choice.`
 - `The review lists warnings; give accept_warnings to save anyway.`
+- `There is no object_index {idx}; files_prefab_read lists them.`
 - `There is no row {row}; files_prefab_read lists them.`
+- `{key} needs {count} numbers.`
 
 [`cdmw/services/hkx_physics_editor_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/hkx_physics_editor_service.py)
 
@@ -1542,4 +1556,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

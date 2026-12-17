@@ -152,6 +152,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `Missing MOTION section in .bvh file.`
 
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `Motion file does not exist: {p}`
+
 [`tools/paa_motion/retarget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/retarget.py)
 
 - `The loaded rig is not a standard humanoid Bip01 skeleton (missing {', '.join(missing[:4])}). Human motion capture only targets humanoid rigs automatically.`
@@ -218,6 +222,10 @@ Falta un programa auxiliar, una biblioteca o un entorno requerido, está bloquea
 
 - `Mesh .NET editor helper unavailable; preview cannot start.`
 
+[`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
+
+- `Native FBX helper is unavailable or disabled; FBX files require Blender fallback on import.`
+
 <a id="errors-placement-timeout"></a>
 
 ### Tiempos de espera agotados
@@ -258,6 +266,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 
 - `Effect placement preview cancelled`
 
+[`tools/paa_motion/fit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/fit.py)
+
+- `Cross-rig retarget cancelled.`
+
 [`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
 
 - `The import was cancelled`
@@ -265,6 +277,10 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`tools/paa_motion/mocap_cleanup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/mocap_cleanup.py)
 
 - `Cleanup cancelled.`
+
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `Motion pack import cancelled.`
 
 [`tools/paa_motion/retarget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/retarget.py)
 
@@ -370,6 +386,11 @@ El motor no admite la operación o entrada solicitada. Usa una vía compatible.
 - `Unsupported mocap file extension: {src.suffix}`
 - `Unsupported mocap format for direct inspection: {src.suffix}`
 
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `Unsupported FSM1 version: {version}`
+- `Unsupported Motion Pack file type: {src.suffix}`
+
 [`tools/placement_studio/attachment_binding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/attachment_binding.py)
 
 - `Unsupported PAC section storage`
@@ -470,6 +491,12 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 - `track header runs past the end of the buffer at 0x{pos}`
 - `unexpected container header{where}`
 
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `FSM1 payload size mismatch: got {len(data)} bytes, expected {expected_bytes}.`
+- `Invalid FSM1 magic: 0x{magic}`
+- `Truncated FSM1 header.`
+
 [`tools/placement_studio/attachment_binding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/attachment_binding.py)
 
 - `Incomplete vertex influence arrays`
@@ -520,6 +547,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/domain/mesh/replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/replacement.py)
 
 - `Collision volume edits must name each source once.`
+- `Existing game material reference requires a sidecar path and wrapper name.`
+- `Invalid existing game material reference.`
 - `Weapon collision authoring must be explicitly enabled or disabled.`
 
 [`cdmw/mcp/placement_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/placement_tools.py)
@@ -548,6 +577,8 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`cdmw/services/mesh_replacement_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_draft.py)
 
 - `Animated glow cannot share a part with translucency.`
+- `Cloth transfer requires the original import positions.`
+- `Existing game materials require replacement draft version 19.`
 - `Invalid experimental replacement coordinate frame.`
 - `Invalid mesh island exclusion mapping.`
 - `Invalid replacement archive identity.`
@@ -567,6 +598,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/services/mesh_replacement_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_import.py)
 
+- `Blender created neutral_bone because some vertices have zero bone weight, so it cannot be added to this model's bone list. Weight every vertex to game bones in Blender and export again.`
 - `Imported materials require a complete prepared material and texture bundle.`
 - `Imported materials require one source material part per target part. Split the mapping before applying.`
 - `Not in this model's game skeleton, so they cannot be added: {', '.join(foreign)}. Choose Move to Parent Bones, or weight to game bones only.`
@@ -600,6 +632,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/services/mesh_replacement_skinning.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_skinning.py)
 
+- `Blender created neutral_bone because {part_label} has vertices with zero bone weight ({unweighted} unweighted). Weight every vertex to game bones in Blender (Edit Mode > Select > Select All by Trait > Ungrouped Vertices, or Weight Paint > Overlays > Zero Weights) and export again.`
 - `Imported joint hierarchy differs from the matching game skeleton.`
 - `Imported rig has invalid or ambiguous joint parents.`
 - `Imported rig has non-finite rest-joint centers.`
@@ -616,8 +649,11 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 [`cdmw/services/mesh_rust_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement.py)
 
+- `Preserve cloth must be enabled or disabled.`
 - `Roughness and Metallic must be between 0% and 100%.`
 - `Select at least one target part before importing a replacement.`
+- `This replacement mapping belongs to an older import. Review the current import before selecting a material.`
+- `{first['target_name']} has multiple imported parts with different Existing Game Materials ({', '.join(first['donors'])}). Map each donor material to a separate game part (each .pac part holds one shader), or select one shared material for both.`
 
 [`cdmw/services/mesh_rust_replacement_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement_materials.py)
 
@@ -811,6 +847,15 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 [`tools/paa_motion/gltf_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/gltf_import.py)
 
 - `Use a full animation as the template, not a distance (LOD) copy`
+
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `Invalid FSM1 fps: {fps}`
+- `Invalid FSM1 frame_count: {frame_count}`
+- `Invalid FSM1 slot_count: {slot_count}`
+- `Invalid fps for FSM1: {fps}`
+- `Non-finite float value in {label}.`
+- `Unsafe archive entry path rejected: {name}`
 
 [`tools/paa_motion/timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/timing.py)
 
@@ -1080,6 +1125,13 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 - `{target_display_name(target_index)} receives {vertex_count} vertices (limit {vertex_limit}).`
 
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `Frame count {frame_count} exceeds FSM1 limit.`
+- `Motion Pack archive contains too many entries.`
+- `Motion Pack entry exceeds size limit: {member}`
+- `pack.json exceeds 1 MB limit.`
+
 [`tools/placement_studio/attachment_binding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/attachment_binding.py)
 
 - `Weighted slots {unresolved} exceed the validated {len(palette)}-bone palette`
@@ -1309,6 +1361,7 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 - `Guide draft has no guide creation settings.`
 - `Invalid collision volume draft settings.`
 - `Invalid physics profile settings.`
+- `Invalid replacement cloth transfer settings.`
 - `Invalid weapon collision draft settings.`
 - `Jiggle settings require replacement draft version 5.`
 - `Regional jiggle draft has no regional contribution settings.`
@@ -1323,6 +1376,10 @@ Los ajustes, el esquema del documento o el protocolo no corresponden a esta comp
 [`cdmw/services/mesh_replacement_import.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_import.py)
 
 - `Import topology changed; undo topology edits before resetting placement.`
+
+[`cdmw/services/mesh_rust_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_replacement.py)
+
+- `This replacement mapping belongs to an older import. Review the current import before resetting a material.`
 
 [`tools/placement_studio/tab.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/placement_studio/tab.py)
 
@@ -1428,7 +1485,9 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/mesh_replacement_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_replacement_draft.py)
 
+- `Cloth transfer draft has no transferred parts.`
 - `Collision and pin draft has no collision edits or painted pins.`
+- `Existing game material draft has no existing material bindings.`
 - `Island draft has no excluded faces.`
 - `Material colour draft has no colour edits.`
 - `Physics profile assignment is ambiguous or does not match the PAC.`
@@ -1440,7 +1499,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Choose a target part for every imported part before applying replacement.`
 - `Choose an OBJ, DAE, glTF, GLB or FBX replacement.`
 - `Choose how to handle the imported weights. {skin.summary}`
-- `Choose original or imported materials.`
+- `Choose original, existing, or imported materials.`
 - `Choose valid parts to include in the mod.`
 - `FBX import needs a working folder for its converted copy.`
 - `Finish Morph & Refit, then choose Start next edit pass before changing part inclusion or importing replacements.`
@@ -1501,6 +1560,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `Choose a replacement model first.`
 - `Choose an existing folder for the rig GLB.`
+- `Choose original, existing, or imported materials.`
 - `Import a replacement or change output inclusion before previewing output.`
 - `Roughness and Metallic are not available for this item's material shader.`
 - `Roughness and Metallic need the item's equipment material file.`
@@ -1690,6 +1750,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `An FBX asks for Blender with a second chooser; give an OBJ, DAE, glTF or GLB file.`
 - `Give the full path of an existing OBJ, DAE, glTF or GLB file.`
 - `Open an archive mesh before importing a replacement.`
+- `This replacement review is out of date. Review Blender's return again.`
 
 [`cdmw/ui/mesh_editor/static_replacement_adapter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/static_replacement_adapter.py)
 
@@ -1734,6 +1795,11 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `track {index} is marked root_motion={track.root_motion} but the bone counts put it in the {'root' if is_root else 'skeletal'} block`
 - `{what} key at frame {frame} needs {components} components, got {len(values)}`
 
+[`tools/paa_motion/fit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/fit.py)
+
+- `Source skeleton has no bones.`
+- `Target skeleton has no bones.`
+
 [`tools/paa_motion/format.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/format.py)
 
 - `channel count runs past the end of the buffer at 0x{pos}`
@@ -1752,14 +1818,26 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `The file has no animation in it`
 - `The file has {len(animations)} animation(s)`
 
+[`tools/paa_motion/motion_pack.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/motion_pack.py)
+
+- `FSM1 slot_mask sets bits above declared slot_count.`
+- `Folder contains no .motion files: {src}`
+- `Motion Pack has {len(entries_bytes)} take(s).`
+- `Motion Pack has {len(motion_files)} take(s).`
+- `No .motion entries found in {src.name}.`
+- `No skeleton loaded to extract canonical motion.`
+- `No skeleton loaded to import Motion Pack onto.`
+
 [`tools/paa_motion/retarget.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/retarget.py)
 
 - `Could not match any BVH joint to this character skeleton.`
+- `Could not match any joint to this character skeleton.`
 - `No animated node in the file matches a bone of this character.`
 - `No skeleton loaded to retarget onto.`
 - `No tracked pose frames to turn into an animation.`
 - `The file has no animation in it`
 - `The file has {len(animations)} animation(s)`
+- `The motion clip has no sampled frames.`
 
 [`tools/paa_motion/timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/paa_motion/timing.py)
 
@@ -2070,4 +2148,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

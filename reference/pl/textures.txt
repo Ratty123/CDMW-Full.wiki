@@ -60,6 +60,7 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 
 [`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
 
+- `Texture Editor adjustment {adjustment.name} is missing its mask layer.`
 - `Texture Editor project is missing required asset files: {sample}`
 
 [`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
@@ -121,12 +122,19 @@ Plik lub katalog źródłowy już nie istnieje. Sprawdź ustawioną ścieżkę i
 
 [`cdmw/mcp/texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py)
 
+- `Destination parent folder does not exist: {destination.parent}`
+- `Replacement DDS does not exist: {replacement_path}`
 - `The folder does not exist: {folder}`
 - `There is no queue row {min(missing)}.`
+- `Update package does not exist: {upd_path}`
 
 [`cdmw/mcp/texture_upscale_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_upscale_tools.py)
 
 - `{missing[0]} is not among the matched files; refresh_matches first.`
+
+[`cdmw/services/blender_bridge/texture_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/texture_batch.py)
+
+- `The mesh document is unavailable. Reopen it before applying Blender textures.`
 
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
@@ -441,6 +449,10 @@ Czytnik znalazł nieoczekiwany nagłówek, kodowanie lub układ albo niepełne d
 - `DDS payload size could not be proven for this format.`
 - `Unexpected DDS header size: {header_size}`
 
+[`cdmw/services/blender_bridge/texture_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/texture_batch.py)
+
+- `Could not decode {path.name} for texture Undo.`
+
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
 - `The complete DDS texture could not be decoded: {exc}`
@@ -549,6 +561,7 @@ Wymagana wartość, zaznaczenie lub relacja nie spełnia reguł narzędzia. Popr
 
 [`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
 
+- `Cannot verify the existing Texture Editor project: {project_path}`
 - `Not a Texture Editor project: {resolved.name}`
 
 [`cdmw/core/texture_legacy_compat.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_legacy_compat.py)
@@ -945,6 +958,10 @@ Operacja nie ma użytecznych danych wejściowych, zaznaczenia, pasującego wynik
 
 Miejsce docelowe już istnieje lub koliduje z innym pakietem albo operacją. Sprawdź je i wybierz osobną nazwę wyjścia lub jawny tryb zastępowania narzędzia. Nie usuwaj nieznanych plików ani nie łącz nakładających się modów, aby ukryć ostrzeżenie.
 
+[`cdmw/blender_addon/cdmw_blender_bridge/textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/textures.py)
+
+- `{obj.name}: painted over a baked layered preview ({role}); importing this overwrites the game's layered dyeable shader with a flat texture.`
+
 [`cdmw/core/texture_native.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_native.py)
 
 - `output exists and overwrite=false: {request.output_path}`
@@ -960,6 +977,10 @@ Miejsce docelowe już istnieje lub koliduje z innym pakietem albo operacją. Spr
 [`cdmw/domain/textures/uv_wireframe_and_dilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/uv_wireframe_and_dilation.py)
 
 - `Invalid overlap dimensions {w}x{h}`
+
+[`cdmw/services/blender_bridge/texture_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/texture_batch.py)
+
+- `Conflicting Blender edits target a shared texture ({path.name}).`
 
 [`cdmw/services/independent_texture_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_package.py)
 
@@ -1121,6 +1142,9 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`cdmw/blender_addon/cdmw_blender_bridge/textures.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/textures.py)
 
 - `Image {getattr(image, 'name', '')} has zero size.`
+- `asset`
+- `{obj.name}: painted over a baked layered preview ({baked_role}); importing this flattens the game's layered dyeable shader.`
+- `{obj.name}: skipped unmodified baked preview ({role}) to preserve native layered shader and dye masks.`
 
 [`cdmw/core/archive_model_texture_base_attach.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_model_texture_base_attach.py)
 
@@ -1205,7 +1229,12 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 [`cdmw/core/texture_editor_project_io.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/texture_editor_project_io.py)
 
+- `Choose another project name to keep the existing file: {path}`
+- `Choose another project name. The assets folder is already in use: {assets_dir}`
+- `Choose another project name. The assets path is occupied: {assets_dir}`
+- `Choose another project name. The assets path is occupied: {folder}`
 - `Texture Editor layer {layer.name} has no pixels to save.`
+- `Texture Editor layer {layer.name} needs a mask matching its pixels.`
 - `Texture Editor project has an unreadable version: {data.get('version')}`
 - `{resolved.name} was saved by a newer version of the Texture Editor (project version {project_version}; this build reads up to {_PROJECT_VERSION}).`
 
@@ -1360,7 +1389,10 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 [`cdmw/mcp/texture_replace_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_replace_tools.py)
 
 - `Build Package did not finish in time.`
+- `Load the game archives or pass 'game_root' first.`
+- `No archive DDS matched {args['archive_path']}.`
 - `There is no file {original}.`
+- `There is no queue row {row_idx}.`
 - `add_files takes existing .png or .dds files in paths.`
 
 [`cdmw/mcp/texture_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/texture_tools.py)
@@ -1400,6 +1432,13 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `Failed to read OBJ material library %s: %s`
 - `ignore`
 - `replace`
+
+[`cdmw/services/blender_bridge/texture_batch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/texture_batch.py)
+
+- `Part {part + 1} needs one {role} texture. Found {len(candidates)}. Check its material assignment or resend without that map.`
+- `Restore {path.name} to its original size before applying.`
+- `{path.name} changed since the mesh loaded. Reload it before applying.`
+- `{path.name} no longer matches the original texture size.`
 
 [`cdmw/services/independent_texture_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_texture_authoring.py)
 
@@ -1570,4 +1609,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `DDS streaming changed mip {}`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

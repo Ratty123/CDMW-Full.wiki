@@ -99,6 +99,7 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 
 - `Mesh Editor unavailable: {reason}`
 - `The archives have no file {missing[0]}.`
+- `The output folder does not exist: {folder}`
 
 [`cdmw/mcp/mesh_viewport_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_viewport_tools.py)
 
@@ -175,6 +176,10 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 - `native status {status or 'missing'} with no message`
 - `native status {status or 'missing'}: {detail}`
 - `resident status {status or 'missing'}: {detail or 'no message'}`
+
+[`cdmw/modding/mesh_native_fbx_motion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_fbx_motion.py)
+
+- `FBX file does not exist: {src}`
 
 [`cdmw/modding/mesh_native_session_api.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_session_api.py)
 
@@ -286,6 +291,7 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 - `Custom barber icon not found: {icon_source}`
 - `Experimental replacement is missing its neutral coordinate transform.`
 - `Missing or oversized hair dependency: {path}`
+- `Missing required hair texture: {key}`
 - `Missing required hair texture: {path}`
 - `Missing template archive metadata for {item.path}`
 - `Required textured Hair material and game physics profile are unavailable.`
@@ -302,6 +308,10 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 - `Mesh layer snapshot blob is missing or outside the project: {path}`
 - `Mesh layer snapshot blob is unavailable: {relative}`
 - `Native Mesh Editor snapshot counts were missing`
+
+[`cdmw/services/mesh_layer_visibility.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_visibility.py)
+
+- `No prefab binds {', '.join(missing)}; its layers underneath are unchanged.`
 
 [`cdmw/services/mesh_morph_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_draft.py)
 
@@ -423,6 +433,7 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
+- `Missing equipment palette bones: {', '.join(names)}. Blender created neutral_bone because some vertices have zero bone weight; weight every vertex to game bones in Blender (Edit Mode > Select > Select All by Trait > Ungrouped Vertices) and export again. {detail}`
 - `Missing equipment palette bones: {', '.join(names)}. Keep imported weights cannot substitute bones. Palette extension requires separate validation. {detail}`
 
 [`cdmw/services/mesh_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_translucency.py)
@@ -641,6 +652,11 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 
 - `missing output_path`
 - `missing submeshes array`
+
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `missing fbx_path`
+- `missing output_binary_path for fbx_motion sample mode`
 
 [`native/cdmw_mesh_core/src/owners/payload_selection_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/payload_selection_01.cpp)
 
@@ -956,6 +972,10 @@ Eine Quelldatei oder ein Quellordner existiert nicht mehr. Prüfen Sie den einge
 
 Ein Hilfsprogramm, eine Bibliothek oder eine erforderliche Laufzeit fehlt, ist blockiert oder stammt aus einem anderen Build. Verwenden Sie eine vollständige, passende CDMW-Distribution und prüfen Sie den gemeldeten Programmpfad. Bewahren Sie die Fehlerausgabe auf; laden Sie keine einzelnen DLLs von fremden Seiten herunter.
 
+[`cdmw/modding/mesh_native_fbx_motion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_fbx_motion.py)
+
+- `Native mesh-core helper binary was not found.`
+
 [`cdmw/services/blender_bridge/preview.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/preview.py)
 
 - `Rust preview helper unavailable: {problem}.`
@@ -1022,6 +1042,10 @@ Der Backend-Vorgang hat sein Zeitlimit überschritten. Prüfen Sie die letzte Ph
 [`cdmw/core/model_catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/model_catalogue.py)
 
 - `Model download exceeded the total time limit.`
+
+[`cdmw/modding/mesh_native_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_client.py)
+
+- `{self.binary.name} timed out after {float(timeout_seconds)}s`
 
 [`cdmw/rendering/native_preview_core.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_core.py)
 
@@ -1173,6 +1197,7 @@ Der Vorgang wurde abgebrochen oder sein Besitzer geschlossen. Ein Abbruch belegt
 
 - `Mesh Editor Finish was cancelled before commit; authoritative geometry is unchanged.`
 - `Mesh Editor cancelled; CDMW mesh unchanged.`
+- `Operation cancelled.`
 
 [`cdmw/ui/mesh_editor/tab_session_runtime.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_session_runtime.py)
 
@@ -1572,6 +1597,10 @@ Das Backend unterstützt den angeforderten Vorgang oder die Eingabe nicht. Verwe
 
 - `unsupported skin weight operation`
 
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `unsupported fbx_motion mode: {detail}`
+
 [`native/cdmw_mesh_core/src/owners/payload_selection_04.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/payload_selection_04.cpp)
 
 - `unsupported selection operation: {detail}`
@@ -1734,6 +1763,11 @@ Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvolls
 [`cdmw/modding/mesh_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_importer.py)
 
 - `OBJ round-trip could not prove protected PAC vertex-byte preservation for submesh {submesh_index}: source offsets or stride are incomplete.`
+
+[`cdmw/modding/mesh_native_fbx_motion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_fbx_motion.py)
+
+- `Invalid FBX motion binary header: nodes={node_count}, candidates={candidate_count}, frames={frame_count}, reported_bytes={reported_bytes}, expected={expected_bytes}`
+- `Truncated FBX motion binary buffer: got {len(raw_bytes)} bytes, expected {expected_bytes}.`
 
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
@@ -2021,6 +2055,10 @@ Der Leser hat einen unerwarteten Header, eine Kodierung, ein Layout oder unvolls
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `DMM package metadata changed archive-group payload {relative}`
+
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `failed to parse FBX: {detail}`
 
 [`native/cdmw_mesh_core/src/owners/payload_selection_02.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/payload_selection_02.cpp)
 
@@ -2590,6 +2628,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
+- `Replace from Archive plan cannot be built.`
 - `Select a mesh in Browse Archives first, or give its path.`
 - `The Mesh Editor did not take the selection.`
 - `The selection is on the shown LOD; leave out 'lod'.`
@@ -2970,9 +3009,8 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Hair materials must not contain XML entities.`
 - `Hair output must be a new folder outside the installed game.`
 - `Hair requires the template's DDS texture bindings.`
-- `Invalid DDS file: {src_info.reason or source.name}`
-- `Invalid custom barber icon DDS.`
-- `Invalid hair DDS texture: {path}`
+- `Invalid hair DDS texture {path}: {exc}`
+- `Invalid hair DDS texture {path}: {info.reason or 'no mip levels'}`
 - `The donor must be a current barber choice for this character.`
 - `The required hair material was not captured; reopen with its archive dependencies.`
 
@@ -3026,6 +3064,10 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 
 - `A valid game mount catalogue is required.`
 - `{entry.path} mentions this mesh but cannot be read exactly: {exc}`
+
+[`cdmw/services/mesh_lod_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_lod_output.py)
+
+- `Shape transfer requires a validated multi-LOD PAC with unchanged topology.`
 
 [`cdmw/services/mesh_morph_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_draft.py)
 
@@ -3681,6 +3723,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Layers underneath require a game archive mesh, not a standalone local file.`
 - `Mesh-only outputs cannot contain texture or material authoring changes`
 - `PAC export requires a validated mesh snapshot.`
+- `Shape transfer requires a validated multi-LOD PAC with unchanged topology.`
 - `This edit requires companion files. Use Build Mod to export the complete result.`
 - `{colour_entry.path} is already part of this mod; its colours cannot change it as well.`
 - `{entry.path} is already part of this mod; Body hiding cannot change it as well.`
@@ -3788,6 +3831,11 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 [`native/cdmw_mesh_core/src/owners/interchange_03.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_03.cpp)
 
 - `cannot open OBJ round-trip manifest: {detail}`
+
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `cannot open FBX file: {detail}`
+- `cannot open binary output file: {detail}`
 
 [`native/cdmw_mesh_core/src/owners/interchange_fbx_nodes.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_nodes.cpp)
 
@@ -4080,7 +4128,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Correct the selected sections before changing their width`
 - `Existing hair sections are too wide for stable motion. Assign roots to smaller selections, or mark scalp sections rigid.`
 - `Requires declared base-color slots and all material DDS files. Unknown slots can be edited in Texture Editor.`
-- `Select generated hair locks before changing their strand card UV.`
+- `Select drawn locks before changing their strand card UV.`
 - `Select hair locks before changing thickness or density`
 - `Select hair locks before deleting them`
 - `Select the scalp sections to attach rigidly`
@@ -4251,6 +4299,7 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `Extrude requires Free Edit output`
 - `Mirrored geometry requires Free Edit output`
 - `Preserve each vertex's local offset from the body. This mode can bend a connected piece. Inward tightening requires Surface or Rigid component.`
+- `Requires captured .pac_xml sidecar for Existing Game Materials.`
 - `This topology action requires Free Edit output`
 - `Tightness requires Surface or Rigid component mode on every selected garment.`
 - `Use the model's own weights. Its rig must be this model's game skeleton: export it with Export Rig GLB…, weight to it in Blender and keep the bones where they are.`
@@ -4388,7 +4437,6 @@ Ein erforderlicher Wert, eine Auswahl oder eine Beziehung erfüllt die Regeln de
 - `invalid existing hair geometry`
 - `invalid frame time`
 - `invalid grooming stroke`
-- `invalid guide length`
 - `invalid preview movement test`
 - `invalid preview time`
 - `invalid root barycentric coordinates`
@@ -4940,6 +4988,15 @@ Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze
 
 - `submesh count exceeds the native index range`
 
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `FBX animation exceeds 30 minute duration limit`
+- `FBX file exceeds 192 MB limit`
+- `FBX hierarchy contains a cycle or exceeds depth limit`
+- `FBX node count is empty or exceeds 32768`
+- `FBX sampled frame count exceeds 120000`
+- `take_index out of range`
+
 [`native/cdmw_mesh_core/src/owners/interchange_fbx_nodes.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_nodes.cpp)
 
 - `FBX buffer too large`
@@ -5128,7 +5185,6 @@ Die Eingabe überschreitet eine Größen-, Anzahl-, Index- oder Ressourcengrenze
 [`tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/hair.rs)
 
 - `generated hair exceeds the vertex budget`
-- `guide limit exceeded`
 - `hair resource limit exceeded`
 
 [`tools/rust_mesh_lab/crates/cdmw_mesh/src/jiggle.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_mesh/src/jiggle.rs)
@@ -5380,6 +5436,10 @@ Dem Vorgang fehlen verwendbare Eingaben, eine Auswahl, passende Ergebnisse oder 
 
 - `source skin weight row is empty or invalid`
 
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `FBX file is empty: {detail}`
+
 [`native/cdmw_mesh_core/src/owners/session_clipboard_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/session_clipboard_01.cpp)
 
 - `Mesh Editor clipboard is empty`
@@ -5416,6 +5476,7 @@ Dem Vorgang fehlen verwendbare Eingaben, eine Auswahl, passende Ergebnisse oder 
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs)
 
+- `Use Create Hair to start an empty hairstyle.`
 - `select_locks needs lock_ids (an empty list clears the selection).`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_pbr_paint_persist.rs)
@@ -5532,6 +5593,10 @@ Das Ziel existiert bereits oder kollidiert mit einem anderen Paket oder Vorgang.
 [`cdmw/services/mesh_asset_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_asset_context.py)
 
 - `Item set contains duplicate source files`
+
+[`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
+
+- `Destination already exists: {zip_path}`
 
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
@@ -5816,6 +5881,11 @@ Quelle, Auswahl, Revision oder Ergebnis passen nicht mehr zum aktiven Vorgang. A
 [`cdmw/modding/mesh_pac_topology_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_topology_builder.py)
 
 - `Deleted PAC part changed its source record ownership.`
+
+[`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
+
+- `"{source.label}" changed since it was checked: {item.path}. Check the builds again.`
+- `"{source.label}" changed since it was checked: {min(changed)}. Check the builds again.`
 
 [`cdmw/services/mesh_free_edit_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_free_edit_output.py)
 
@@ -6602,6 +6672,10 @@ Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen
 
 - `native mesh-core service write failed: {exc}`
 
+[`cdmw/modding/mesh_native_fbx_motion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_fbx_motion.py)
+
+- `Native FBX sampler did not write its binary pose buffer.`
+
 [`cdmw/modding/mesh_native_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_outputs.py)
 
 - `Native FBX morph-target export failed`
@@ -6622,10 +6696,6 @@ Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen
 [`cdmw/services/mesh_hair_color.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_hair_color.py)
 
 - `The native DDS encoder could not write the hair color texture.`
-
-[`cdmw/services/mesh_hair_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_hair_output.py)
-
-- `This donor has additional PAC LODs requiring a verified hair LOD writer.`
 
 [`cdmw/services/mesh_interchange_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_interchange_export.py)
 
@@ -6719,6 +6789,10 @@ Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen
 [`native/cdmw_mesh_core/src/owners/interchange_03.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_03.cpp)
 
 - `cannot write OBJ round-trip manifest: {detail}`
+
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `failed writing FBX motion binary output`
 
 [`native/cdmw_mesh_core/src/owners/payload_selection_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/payload_selection_01.cpp)
 
@@ -6968,7 +7042,6 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Hair state has no reference binding identity.`
 - `Hair supports at most four fitting references.`
 - `The reference head changed; explicitly rebind the hair roots.`
-- `Unknown hairstyle preset.`
 
 [`cdmw/domain/mesh/jiggle_transfer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/jiggle_transfer.py)
 
@@ -7138,6 +7211,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `The shown document has an unfinished edit and no other can be opened; finish or close it first.`
 - `This Mesh Editor helper does not take its hair control from CDMW; it is older than this app (host_editor_controls_v1).`
 - `This Mesh Editor helper does not take its panels' commands from CDMW; it is older than this app (host_panel_commands_v1).`
+- `Unknown Hair Tools action {action}.`
 
 [`cdmw/mcp/mesh_panel_schemas.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_panel_schemas.py)
 
@@ -7192,15 +7266,20 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Export a .glb, .fbx or .obj file, as the editor's Export menu offers.`
 - `Give path, set or ticked_parts, not more than one.`
 - `Load the archives in Browse Archives first.`
+- `No archive file matched {label} '{raw_path}'.`
+- `No replacement model waits in the mapping step; import one first.`
 - `Offered for a model that is part of a worn set opened from Item Finder.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
 - `Part {index} has extra UV sets {listed}.`
 - `Part {index} has no morph targets.`
 - `Part {index} has the morphs {sorted(part.morph_targets)}; give 'morph'.`
+- `Pass 'target_path' or open a game archive mesh in the Mesh Editor first.`
+- `Replace from Archive reported warnings; pass accept_warnings=true to export anyway.`
 - `The Mesh Editor did not open this set; app_state shows why.`
 - `The Mesh Editor did not take the command.`
 - `The Mesh Editor did not take the export.`
 - `The Mesh Editor has no command {call.arguments['command']}. commands_list with context mesh_editor lists them.`
+- `The Mesh Editor has no command {text}.`
 - `The Mesh Editor has {len(rows)} open documents.`
 - `The Mesh Editor is not asking whether to continue a draft.`
 - `The Mesh Editor is still preparing this mesh; mesh_state says when it is ready.`
@@ -7294,6 +7373,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Part '{name}': split vertex {source_index} changes {attr} {key}; use topology replacement.`
 - `Part '{name}': split vertex {source_index} changes {attr}; use topology replacement.`
+- `Part '{part.name}' needs one returned vertex per exported vertex.`
 
 [`cdmw/modding/mesh_islands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_islands.py)
 
@@ -7322,11 +7402,18 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/modding/mesh_native_dispatch.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_dispatch.py)
 
 - `Native helper failed: %s`
+- `Native helper stalled: %s`
 - `inline response carried {type(report).__name__} instead of a report; keys={sorted((str(key) for key in response))[:8]}`
 - `inline {type(exc).__name__}: {exc}`
 - `report unreadable: {type(exc).__name__}: {exc}`
 - `resident helper wrote no report`
 - `resident {type(exc).__name__}: {exc}`
+
+[`cdmw/modding/mesh_native_fbx_motion.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_fbx_motion.py)
+
+- `Native FBX inspect failed: {src.name}`
+- `Native FBX sample failed: {src.name}`
+- `Native mesh-core helper is disabled via CDMW_DISABLE_NATIVE_MESH_CORE.`
 
 [`cdmw/modding/mesh_native_outputs.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_native_outputs.py)
 
@@ -7496,6 +7583,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 [`cdmw/rendering/native_preview_core.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/rendering/native_preview_core.py)
 
+- `--service`
 - `Native Preview Core: preparation failed; reason={reason or self.status}; time={timing}.`
 - `native preview-core service closed its stdout`
 - `native preview-core service did not become ready: {ready_line}`
@@ -7547,9 +7635,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 [`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
 
-- `"{label}" changed since it was checked: {item.path}. Check the builds again.`
 - `"{label}" contains no mod files.`
-- `"{label}" no longer lists {item.path}. Check the builds again.`
 - `Combining these builds into a DMM archive group needs the game folder. Load the game first.`
 - `The built mod folder no longer exists: {root}`
 
@@ -8092,6 +8178,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 [`cdmw/services/mesh_service_morph.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_morph.py)
 
+- `Another slider already uses that name. Choose a different slider name.`
 - `Bake or Reset active Morph & Refit values before editing profile definitions.`
 - `Captured Morph & Refit retained-byte evidence does not match its native snapshot.`
 - `Captured Morph & Refit state has no Python session metadata.`
@@ -8277,6 +8364,8 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`cdmw/ui/mesh_editor/blender_bridge_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/blender_bridge_flow.py)
 
 - `Blender Bridge: could not open that mesh in Mesh Editor.`
+- `Choose one piece in Send options or Browse Archives, then send it again for Import Replacement.`
+- `Opened {_Path(single_path).stem} on its own for Import Replacement.`
 - `The Blender link closed before the replacement started.`
 
 [`cdmw/ui/mesh_editor/body_hiding_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/body_hiding_panel.py)
@@ -8658,6 +8747,7 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Layers underneath apply only to Build Mod outputs.`
 - `Loose Mesh Editor output needs a package folder`
 - `Mesh archive-group packages are supported only for the DMM manager profile`
+- `PAC shape transfer needs a mesh in Build Mod.`
 - `Replacement companion has no captured baseline: {file.path}`
 - `Replacement output target no longer matches the captured archive identity.`
 - `This edit needs multiple files. Use Build Mod to save the complete result.`
@@ -8714,6 +8804,12 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 [`native/cdmw_mesh_core/src/owners/interaction_abi_typed_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interaction_abi_typed_01.cpp)
 
 - `inflate brush could not resolve world units per pixel`
+
+[`native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/interchange_fbx_motion.cpp)
+
+- `The FBX holds no animation stacks.`
+- `failed reading FBX file bytes`
+- `unknown ufbx error`
 
 [`native/cdmw_mesh_core/src/owners/protocol_types_01.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_mesh_core/src/owners/protocol_types_01.cpp)
 
@@ -8937,13 +9033,8 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Hair preparation stopped before completing`
 - `Preparing hair sections`
-- `Strand card UV strips apply only to generated hair locks.`
+- `Strand card UV strips apply only to drawn locks.`
 - `{} could not be saved: {error}`
-
-[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_geometry.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_geometry.rs)
-
-- `Presets create new hair. Use Create hairstyle to start from a preset.`
-- `The head has no upper scalp surface. Change the head reference.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_hair_host.rs)
 
@@ -8954,7 +9045,6 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `Open a hairstyle with Hair Tools first.`
 - `Prepare existing hair sections is offered for a hairstyle with original sections.`
 - `Rebind to changed head is offered after the head reference changed.`
-- `Starter shapes create new hair in Create hairstyle.`
 - `lock_uv needs uv_rect: [u, v, width, height] from 0 to 1, or null for the donor strip.`
 - `name needs style_name, 1 to 64 characters.`
 - `uv_rect takes four numbers from 0 to 1`
@@ -9138,7 +9228,6 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `texture path escaped the session root`
 - `texture reference size does not match`
 - `texture_update {what}`
-- `unknown hairstyle preset`
 - `{key} to be part numbers`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_session/mesh_document_binary.rs)
@@ -9468,4 +9557,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

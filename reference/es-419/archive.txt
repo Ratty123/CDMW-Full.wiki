@@ -237,6 +237,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 
 - `The standalone archive backend is unavailable.`
 
+[`cdmw/ui/archive_browser/hex_inspector_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hex_inspector_dialog.py)
+
+- `Not found: {query}`
+
 [`cdmw/ui/archive_browser/mesh_builder_startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_builder_startup_smoke.py)
 
 - `Mesh Builder {mode_name} startup smoke is missing the viewport display control.`
@@ -308,6 +312,10 @@ Un archivo o una carpeta de origen ya no existe. Comprueba la ruta configurada y
 [`cdmw/ui/mesh_editor/archive_mesh_comparison.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/archive_mesh_comparison.py)
 
 - `Preview unavailable.`
+
+[`cdmw/ui/mesh_editor/host_archive_choice.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/host_archive_choice.py)
+
+- `Material wrapper {wrapper_name} was not found in {sidecar_path}.`
 
 [`cdmw/ui/mesh_editor/replace_from_archive_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/replace_from_archive_dialog.py)
 
@@ -441,7 +449,6 @@ La operación del motor superó el tiempo límite. Revisa la última etapa y rei
 
 [`cdmw/ui/archive_browser/preview_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_loading.py)
 
-- `Archive preview timed out and was stopped.`
 - `Fast textures remain visible; full textures timed out and were stopped.`
 
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemCatalogBuildService.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ArchiveItemCatalogBuildService.cs)
@@ -501,6 +508,11 @@ La operación se canceló o se cerró su propietario. Una cancelación no demues
 [`cdmw/ui/archive_browser/path_export_controller.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/path_export_controller.py)
 
 - `The archive path query was cancelled. Retry the export.`
+
+[`cdmw/ui/archive_browser/preview_loading.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/preview_loading.py)
+
+- `Archive preview cancelled.`
+- `Preview cancelled.`
 
 [`cdmw/ui/archive_browser/remote_entry_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_entry_lookup.py)
 
@@ -1957,6 +1969,15 @@ La entrada supera un límite de tamaño, cantidad, índices o recursos. Reduce l
 
 - `Blocked batch donor row outside legacy raw copy mode: {source_entry.path} -> {target_entry.path}`
 
+[`cdmw/ui/archive_browser/hex_inspector_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hex_inspector_actions.py)
+
+- `{entry.basename} exceeds the {HEX_PATCH_MAX_FILE_BYTES // (1024 * 1024)} MiB Hex Inspector limit.`
+- `{entry.basename} is {len(data)} bytes, above the {HEX_PATCH_MAX_FILE_BYTES}-byte limit.`
+
+[`cdmw/ui/archive_browser/hex_inspector_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hex_inspector_dialog.py)
+
+- `{len(replacement)} byte(s) at 0x{self._selected_offset} exceeds file length.`
+
 [`cdmw/ui/archive_browser/workflow_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/workflow_dependencies.py)
 
 - `The archive dependency set exceeded the 4,096-entry safety bound.`
@@ -2597,6 +2618,11 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `Add {count} changes? Writing a mod with this many changes can take minutes and cannot be stopped part-way.`
 - `Name the mod before writing it.`
 
+[`cdmw/ui/archive_browser/hex_inspector_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hex_inspector_dialog.py)
+
+- `Export failed, and your patches are kept: {outcome.message}`
+- `Save failed: {outcome.message}`
+
 [`cdmw/ui/archive_browser/mesh_import_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_import_export.py)
 
 - `Model export failed: {exc}`
@@ -3194,6 +3220,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `Could not open {chart_path}: {result}`
 - `The export has no destination.`
 - `{chart_path} is not in the game archives.`
+- `{chart_path} is not in {mod.folder.name}.`
 
 [`cdmw/ui/archive_browser/appearance_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/appearance_composite.py)
 
@@ -3270,6 +3297,15 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/archive_browser/extraction.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/extraction.py)
 
 - `Archive export could not start: {exc}`
+
+[`cdmw/ui/archive_browser/game_table_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/game_table_actions.py)
+
+- `The item registrations could not be retained. No mod was written.`
+
+[`cdmw/ui/archive_browser/hex_inspector_actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/hex_inspector_actions.py)
+
+- `Could not open Hex Inspector: {result}`
+- `The export has no destination.`
 
 [`cdmw/ui/archive_browser/mesh_builder_startup_smoke.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/mesh_builder_startup_smoke.py)
 
@@ -3481,6 +3517,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `A donor is a .pac file.`
 - `A weapon collision input is a .pac file.`
 - `Load the game archives in Browse Archives first.`
+- `No material wrappers found inside {sidecar_path}.`
 - `The archive file could not be prepared.`
 - `The archive file was chosen for {self.role}, not {role}.`
 - `The archive file's dependencies could not be prepared.`
@@ -3731,4 +3768,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

@@ -637,4 +637,4 @@ Kodlar öğe tanımından ve düzenleme kurallarından gelir. Belirtilen alan ve
 
 **Kaynak**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

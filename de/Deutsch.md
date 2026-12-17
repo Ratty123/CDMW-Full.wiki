@@ -334,9 +334,9 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 > - Wenn Sie es aktivieren, lassen Sie es abschließen.
 > - Worker-Anzahl und Cache-Verhalten werden konfiguriert in **Einstellungen > Leistung**.
 
-- Beim Scannen des Spielordners werden .CrimsonModsCache und bin64/.CrimsonModsCache standardmäßig ignoriert.
+- Beim Scannen des Spielordners werden bin64 (einschließlich BSX, CDAL, dmm, CrimsonFastLoad und .CrimsonModsCache) sowie die Hauptordner BSX, CDAL, CrimsonFastLoad, dmm und .CrimsonModsCache standardmäßig ignoriert.
 - Gespeicherte benutzerdefinierte Ausschlusslisten bleiben unverändert.
-- Um den Cache manuell auszuschließen, fügen Sie bin64/.CrimsonModsCache unter **Einstellungen** > Pfade > Ignorierte Ordner hinzu und laden oder aktualisieren Sie anschließend die Archive.
+- Um einen Mod-Loader- oder Dump-Ordner manuell auszuschließen, fügen Sie bin64 oder diesen Ordner unter **Einstellungen** > Pfade > Ignorierte Ordner hinzu und laden oder aktualisieren Sie anschließend die Archive.
 - Es werden keine Dateien gelöscht.
 
 - Wenn ein Scan fehlschlägt, zeigt das Fehlerfenster den Pfad des betroffenen Archivs an, sofern der Hintergrundprozess ihn bereitstellt.
@@ -483,6 +483,11 @@ Klick **DMM-Mods** in der Symbolleiste von „Archive durchsuchen“, um direkt 
 
 #### GLB-/FBX-/OBJ-Export
 
+- **Einstellungen** > Leistung > Texturlimit beim Mesh-Export begrenzt die längste Seite auf 512, 1K, 2K, 4K oder 8K.
+- Automatisch behält die üblichen Exportgrößen bei.
+- Für große Meshes empfiehlt sich 2K.
+- Kleinere Bilder und Originaldateien bleiben unverändert.
+
 - Wählen Sie für ein einzelnes PAC-, PAM- oder PAMLOD-Modell Dieses Modell als GLB exportieren.... GLB steht für die Bearbeitung mit Rig an erster Stelle; FBX und OBJ bleiben verfügbar.
 - GLB enthält begleitende Metadaten und gefundene Texturen sowie Gewichte, wenn Skelett und Knochenzuordnung aufgelöst werden können.
 - Bewahren Sie die Begleitdateien für die Round-trip-Bearbeitung zusammen auf.
@@ -547,8 +552,9 @@ Bei der Suche nach Sounds werden zuerst Soundbanks und Textmetadaten geprüft.
 #### Ein Aktionsdiagramm bearbeiten
 
 1. Klicke im Archiv-Browser auf **Aktionsdiagramme** und wähle **Aktionsdiagramm nach Charakter finden...**, wähle den Waffenslot eines Charakters und klicke auf **Diagramm bearbeiten**. Du kannst auch mit der rechten Maustaste auf ein Aktionsdiagramm (.paac) klicken und **Aktionsdiagramm bearbeiten (Experimentell)...** wählen.
+1. Drücke Strg+F, um gleichzeitig nach Charakter, Slot und Aktionsdiagramm zu suchen, oder füge einen .paac-Pfad ein.
 1. Unter jedem Slot listet die Suche die Diagramme auf, die das Diagramm des Slots einbindet. Welches Diagramm abgespielt wird, hängt von den ausgerüsteten Waffen ab; prüfe also den Slot für diese Ausrüstung und die Diagramme, die er einbindet: Kliffs Leerlauf mit zwei Waffen kommt aus dualweapon_upper, das sein SubWeapon-Diagramm einbindet.
-1. Wähle auf dem Tab Animationen eine Animation aus. Ändere ihren Clip oder Blend-Space und klicke auf **Für diese Animation festlegen**; andere Animationen, die denselben Clip abspielen, behalten ihren.
+1. Wähle auf dem Tab Animationen eine Animation aus. Ändere ihren Clip, Blend-Space, Körpermaske (MaskPart) oder Gekoppelter Unterkörper-Clip und klicke auf **Für diese Animation festlegen**; andere Animationen, die denselben Clip abspielen, behalten ihren. Eine Änderung von Gekoppelter Unterkörper-Clip aktualisiert den Abgleich-Hash automatisch.
 1. **Clip-Länge übernehmen** setzt das Clip-Ende der Animation auf die Länge des Clips im Feld Clip. **Im Archiv-Browser zeigen** findet diesen Clip, damit du ihn in der Vorschau ansehen kannst, während der Editor geöffnet bleibt.
 1. Klicke auf **Andere Diagramme mit diesem Clip...**, um zu sehen, welche anderen Diagramme den ausgewählten Clip abspielen und welche Charaktere sie nutzen. Das Spiel wählt ein Diagramm nach Charakter und Waffe in der Hand, also markiere jedes Diagramm, das sich ändern soll, und klicke auf **In markierten Diagrammen ändern**; sie erhalten beim Export dieselbe Clip-Änderung im selben Mod.
 1. Gib neue Zeitwerte in der Spalte Neu unter Zeitsteuerung ein. Die Diagramm-Geschwindigkeitsrate über den Tabs skaliert das ganze Diagramm.
@@ -558,6 +564,7 @@ Bei der Suche nach Sounds werden zuerst Soundbanks und Textmetadaten geprüft.
 1. Klicke auf **Anwenden und neu lesen**. Die Tabellen und die Änderungsliste zeigen jetzt, was das bearbeitete Diagramm enthält.
 1. Klicke auf **DMM-Mod exportieren...**, gib dem Mod einen Namen und klicke auf **An DMM senden**; aktiviere ihn dann in DMM und klicke auf Mount. **Mod-Ordner speichern...** schreibt denselben Mod-Ordner an einen anderen Ort.
 1. Um mehrere Diagramme als einen Mod auszuliefern, exportiere jedes Diagramm unter demselben Mod-Namen und setze den Haken bei Die anderen Diagramme in einem Mod mit diesem Namen behalten. Um einen Mod später fortzusetzen, klicke auf **Aktionsdiagramme**, wähle **Aktionsdiagramm-Mod öffnen...** und wähle seinen Ordner.
+1. Filtere die Diagramme nach Name oder Ordner. Der Export in eine neue Mod umfasst nur das ausgewählte Diagramm und verknüpfte Änderungen. Mods mit losen Dateien bleiben unverändert.
 
 Nur die oben aufgeführten Felder können hier geändert werden.
 
@@ -565,10 +572,11 @@ Nur die oben aufgeführten Felder können hier geändert werden.
 > - Verzweigungen, Bedingungen und andere Inhalte von Frame-Ereignissen bleiben wie ausgeliefert, und die gemeinsamen commonactioninfo-Tabellen können nicht bearbeitet werden; Bewegung & Kampf bearbeitet Kampffenster und Werte von Verzweigungsfenstern und fügt Frame-Ereignisse und Fenster hinzu oder entfernt sie.
 > - CDMW warnt, wenn ein Clip, Blend-Space oder Sequenzer nicht in den Archiven des Spiels ist oder wenn ein Sockel-, Teil- oder Effektname nicht im Diagramm vorkommt; ein Sockel oder Teil, den der Charakter nicht hat, bewirkt nichts.
 
-Ist ein neuer Clip länger oder kürzer, passe die Start- und Endzeiten der Animation an.
+- Ist ein neuer Clip länger oder kürzer, passe die Start- und Endzeiten der Animation an.
+- Clip-Änderungen (sobald jedes Diagramm, das den Clip abspielt, geändert wurde), die Tempo-Rate des Diagramms und Tempo-Fenster funktionierten im Spiel; das Setzen der Körpermaske auf FullBody in den Idle-Zeilen von fist_upper wurde ebenfalls extern als im Spiel funktionierend gemeldet.
 
 > [!WARNING]
-> Clip-Änderungen (sobald jedes Diagramm, das den Clip abspielt, geändert wurde), die Tempo-Rate des Diagramms und Tempo-Fenster funktionierten im Spiel; andere Timing-Werte und Ereignisänderungen wurden noch nicht im Spiel getestet.
+> Andere Timing-Werte, Ereignisänderungen, andere Masken sowie gekoppelte Unterkörper-Clips wurden noch nicht im Spiel getestet.
 
 - Die Asset-Familie listet die Ereignismetadaten eines Clips, seinen Distanz-LOD und die Kopien in anderen Sprachausgaben als Pfadstruktur auf.
 - Ein Lippensynchron-Clip und die Sprachzeile mit demselben Namen und derselben Sprache werden als Zeilenname gepaart; keine der Dateien nennt die andere.
@@ -583,10 +591,21 @@ Dateien über 32 MiB werden übersprungen; die Suche läuft in begrenzten Stapel
 > Prüfe die Anzahl übersprungener, unlesbarer und nicht unterstützter Dateien; keine Treffer bedeutet nicht ungenutzt.
 
 - Um zu ändern, wie schnell Bewegungen abgespielt werden, nutze [Bewegung & Kampf](#placement_studio) unter Erstellen.
-- Klicken Sie auf **Aktionsdiagramme** und wählen Sie „Animationstempo in Bewegung & Kampf (Experimentell)...“, oder klicken Sie rechts auf ein Aktionsdiagramm (.paac), um Bewegungen & Tempo > Tempo für den Satz dieses Diagramms zu öffnen. „In Bewegung & Kampf öffnen“ zeigt Kampfereignisse und Combos des Diagramms.
+- Klicken Sie auf **Aktionsdiagramme** und wählen Sie „Animationstempo in Bewegung & Kampf (Experimentell)...“, oder klicken Sie rechts auf ein Aktionsdiagramm (.paac), um Bewegungen & Animation > Tempo festlegen für den Satz dieses Diagramms zu öffnen. „In Bewegung & Kampf öffnen“ zeigt Kampfereignisse und Combos des Diagramms.
 
 > [!WARNING]
 > Spieltabellenwerte bearbeiten bietet außerdem KI-Bewegungsgeschwindigkeiten und die Tempo-Rate geschobener Objekte an (experimentell, im Spiel nicht getestet).
+
+#### Rohbytes prüfen und patchen (Erweitert)
+
+1. Klicke im Archiv-Browser mit der rechten Maustaste auf eine beliebige Archivdatei und wähle Hex prüfen / patchen (Erweitert)..., oder klicke im Aktionsdiagramm-Editor auf Rohbytes prüfen (Erweitert)..., um direkt zum ausgewählten Animations-Header zu springen.
+1. Stöbere zuerst im schreibgeschützten Modus: Nutze Zum Offset (standardmäßig hexadezimal oder d: für dezimal), Abschnitt oder Suchen (Hex-Bytes oder ASCII-Text), um durch die Datei zu springen. Bei .paac- und .paacdesc-Dateien hebt CDMW decodierte Abschnitte hervor und erläutert bekannte Felder der Animations- und Knoten-Header.
+1. Um Bytes zu ändern, aktiviere In-Place-Byte-Bearbeitung aktivieren (Erweitert), wähle Hex-Bytes oder einen Little-Endian-Zahlentyp (u8, i8, u16, i16, u32, i32, f32), gib den Wert ein und klicke auf Patch anwenden. Prüfe Geänderte Bytes (Diff) sowie mögliche Strukturwarnungen und klicke dann auf **DMM-Mod exportieren...** oder Gepatchte Datei speichern....
+
+In-Place-Bearbeitungen behalten die ursprüngliche Dateilänge bei (kein Einfügen oder Löschen von Bytes) und ändern niemals die eigenen Archive des Spiels.
+
+> [!WARNING]
+> Rohe Byte-Patches sind experimentell, an den genauen Spiel-Build gebunden und noch nicht im Spiel getestet.
 
 #### Spieltabellenwerte bearbeiten
 
@@ -1232,8 +1251,12 @@ DMM-Exporte enthalten die Texturdateien im Mod-Archiv. meta/0.pathc wird weggela
 
 Aktivieren Sie den Mod dann in DMM und klicken Sie auf Mount.
 
-1. Zu bestehender Mod hinzufügen erweitert ein ausgewähltes Paket.
-1. Prüfe vor dem Export die enthaltenen Gegenstände und Dateien.
+- Aktivieren Sie „**Zu vorhandenem Mod hinzufügen**“ und wählen Sie dann den Ordner des einzelnen Mods aus.
+- CDMW merkt sich den übergeordneten Ausgabeordner separat.
+
+1. Prüfen Sie vor dem Export die enthaltenen Gegenstände und Dateien.
+
+- Bestätigen Sie das Ersetzen einer vorhandenen ZIP-Datei separat.
 
 - Gegenstandspaket · .cdmw schreibt ein portables Paket, das die Identität des Gegenstands beibehält.
 
@@ -1517,6 +1540,9 @@ Wenn ein Import gebackene Blender-Vorschautexturen einer geschichteten Ver2-Rüs
 - Bei „**Importierte Materialien und Texturen**“ übernimmt die importierte Oberfläche die Rauheits- und Metallic-Maps oder -Werte des Modells, wenn seine MTL- oder glTF-Datei welche enthält, und sonst die durchschnittliche Oberfläche des ersetzten Spielteils, sodass sie nicht mehr wie ein Spiegel glänzt. „Rauheit“ und „Metallisch“ starten bei dieser Oberfläche; wenn Sie einen Regler verschieben, gilt stattdessen ein einziger Wert für den gesamten Import, der die eigenen Maps des Modells ersetzt.
 - Sie funktionieren mit den Ver2-Ausrüstungsmaterialien von Rüstungen und mit den Standardmaterialien der meisten Kreaturen; fahren Sie mit der Maus darüber, um zu sehen, warum sie bei anderen Gegenständen nicht verfügbar sind.
 
+- Einfache PBR-Materialien erhalten die Details von Rauheit und Metallanteil auf kompatiblen Standard- und Ver2-Teilen.
+- Deaktiviere diese Option, um die ursprünglichen Shader beizubehalten.
+
 - Hilfsteile wie das folgende Innenteil eines Helms `_inside` behalten das Spielmaterial.
 - Warnt die Zuordnung davor, ordnen Sie den Import einem Hauptteil zu oder behalten Sie die Originalmaterialien.
 
@@ -1722,13 +1748,15 @@ Die Ersetzung unterstützt jeweils eine geeignete PAC-, PAM- oder PAMLOD-Datei.
 
 - Aktivieren Sie beim **Erstellen** „Spendermaterial & Texturen wählen...“, um auszuwählen, welcher Spender Material, Texturen und Strähnenstreifen liefert, und „Spender-Kopfhautkappe behalten“, um die angepasste Kopfhautbasis des Spenders als starre Schicht beizubehalten.
 
-1. Nutzen Sie unter Einrichtung „Starterformen“, um eine Ausgangsfrisur als Kurzhaarschnitt, Bob-Schnitt, Lang oder Pferdeschwanz anzulegen, oder „Eigenes Haar-Mesh importieren...“, um die Frisur durch ein GLB-, FBX- oder OBJ-Mesh zu ersetzen.
+1. Fügen Sie mit „Haare zeichnen“ von Hand Strähnen hinzu.
 
-- **Zeichnen** funktioniert sowohl bei Frisur erstellen als auch bei Frisur bearbeiten und bietet **Freihand**, **Gerade**, **Bogen** und **Kreis**.
+- Für ein in einem anderen Programm erstelltes Mesh öffnen Sie „Einrichtung“ und wählen Sie „Eigenes Haar-Mesh importieren…“ für GLB, FBX oder OBJ.
+
+- „Haare zeichnen“ funktioniert sowohl bei Frisur erstellen als auch bei Frisur bearbeiten und bietet **Freihand**, **Gerade**, **Bogen** und **Kreis**.
 
 1. Nutzen Sie **Strichglättung**, **Biegung**, **Folgen Sie der Kopfhaut**, **Bewegungsreichweite**, Zielabschnitt und Strähnenkarte, um Form und UV-Streifen zu steuern; Strg zeichnet vorübergehend von der Kopfhaut weg, während die Kollision aktiv bleibt.
 
-- Unter Darstellung aktualisiert **Haarfarbe anwenden** sowohl die Vorschau als auch die exportierten DDS-Texturen, und Ausgewählte Strähnenkarte ändert den UV-Streifen ausgewählter erzeugter Strähnen.
+- Unter Darstellung aktualisiert **Haarfarbe anwenden** sowohl die Vorschau als auch die exportierten DDS-Texturen, und Ausgewählte Strähnenkarte ändert den UV-Streifen ausgewählter gezeichneter Strähnen.
 
 - Nachher **Vorhandene Haarpartien vorbereiten**kann die Bewegung auch abgespielt werden, wenn einige Abschnitte keine Führungen haben.
 - Diese folgen dem Kopf.
@@ -2132,6 +2160,16 @@ Wenn die Bearbeitung Begleitdateien oder mehrere Meshes benötigt, verwenden Sie
 - Vorhandene Ausgabeordner und ZIPs werden nicht überschrieben.
 - Prüfen Sie bei einem unklaren Ergebnis die fertige Ausgabe, bevor Sie es mit einem neuen Ziel erneut versuchen.
 
+> [!WARNING]
+> Wenn eine Formänderung an einer PAC bei größerem Kameraabstand verschwindet, aktiviere unter „**Mod erstellen**“ die Option „Formänderungen auf alle LODs anwenden (experimentell)“ oder wähle unter „PAC exportieren als“ den Dateityp für alle LODs.
+
+Die vereinfachten Meshes und ihre Bindungen bleiben erhalten.
+
+> [!NOTE]
+> Du benötigst die ursprüngliche Bearbeitung mit unveränderter Topologie.
+
+Prüfe Nähte und Schattierung im Spiel.
+
 - Nach einer **Anpassung** lässt Build-Mod den Körper weg, an den das Outfit angepasst wurde, auch in einem späteren Bearbeitungsdurchgang.
 - So ändert die Mod nur das Outfit, und andere Körper-Mods funktionieren weiter.
 - Um auch deine Änderungen am Körper mitzuliefern, aktiviere **Körper einschließen** im Build-Mod-Fenster.
@@ -2342,7 +2380,7 @@ Der Import behält die Größe und Position, mit der er exportiert wurde; **An O
 
 **Tempo & Prefabs** ist kein eigener Tab mehr:
 
-- **Animationstempo** wurden verschoben nach **Bewegungen & Tempo > Tempo** in [Bewegung & Kampf](#placement_studio).
+- **Animationstempo** wurden verschoben nach **Bewegungen & Animation > Tempo festlegen** in [Bewegung & Kampf](#placement_studio).
 - **Spieltabellen** (KI-Bewegungsgeschwindigkeiten und geschobene Objekte) lassen sich bearbeiten über **Spieltabellenwerte bearbeiten...** in [Archiv-Browser](#archive_browser).
 - Für einzelne `.prefab` Dateien klicken Sie rechts auf eine `.prefab` in [Archiv-Browser](#archive_browser) und wählen Sie **Prefab-Inspektor öffnen (Schnelldialog)...**.
 
@@ -2473,21 +2511,22 @@ Hybrides intelligentes Retargeting verschiebt jede Skin-Zeile auf Knochen, die d
 1. Klicken Sie einmal im Schritt „Modell“ von „Neuen Gegenstand erstellen“ auf „**blender.exe wählen...**“. Die Bridge verwendet dieses gespeicherte Blender.
 1. Öffnen Sie **Blender Bridge** im Bereich **Ausgabe** und klicken Sie auf „**Bridge in Blender installieren / aktualisieren**“. Dadurch wird die Erweiterung in Ihrem Blender installiert, sonst ändert sich dort nichts.
 1. Klicken Sie auf „**In Blender bearbeiten**“. CDMW startet Blender oder sendet das Mesh an das bereits verknüpfte Blender.
-1. Öffnen Sie in Blender in der Seitenleiste den Tab CDMW (CDMW Bridge). **Verschieben**, modellieren oder gewichten Sie neu, und behalten Sie die Eckpunkte und Flächen jedes Teils bei. Klicken Sie auf „Prüfen“, um Probleme zu sehen, und auf „Beheben“, um eines in einem Rückgängig-Schritt zu reparieren.
-1. Klicken Sie auf „In CDMW bearbeiten“. Änderungen mit gleicher Topologie kehren direkt zurück; geänderte Formen oder hinzugefügte/gelöschte Teile wechseln automatisch zu „Ersetzen“.
+1. Öffnen Sie in Blender in der Seitenleiste den Tab CDMW (CDMW Bridge). Klicken Sie auf „Prüfen“, um Probleme zu sehen, und auf „Beheben“, um eines in einem Rückgängig-Schritt zu reparieren.
+1. Klicken Sie auf „In CDMW bearbeiten“.
 1. Klicken Sie zurück in CDMW auf „**Rückgabe von Blender prüfen**“. Es listet pro Teil die verschobenen Eckpunkte, Normalen, UV0 und Gewichte sowie alle Warnungen auf.
-1. Klicken Sie auf „**Anwenden**“. Die Änderung ist ein einziger Rückgängig-Schritt. „**Verwerfen**“ wirft sie weg.
+1. Klicken Sie bei kompatiblen Änderungen, auch an der Topologie, auf „**Anwenden**“. Mit „**Ersatz importieren**“ ordnen Sie Teile manuell zu. Ein Rückgängig-Schritt stellt Mesh und Texturen zusammen wieder her. „**Verwerfen**“ wirft sie weg. Wenn sich das Mesh ändert oder Blender eine weitere Version sendet, prüfen Sie die wartende Version erneut, bevor Sie die Änderungen anwenden oder einen **Ersatz importieren**.
 
-- Haben sich beide Seiten geändert, wählen Sie „**Blender-Version anwenden**“ oder „**Stattdessen Blender aktualisieren**“.
-- Eine geänderte Form wird in „**Ersatz importieren**“ fortgesetzt.
+Haben sich beide Seiten geändert, wählen Sie „**Blender-Version anwenden**“ oder „**Stattdessen Blender aktualisieren**“.
 
 **Schnell anwenden, Sets und Texturen**
 
+- Verwende in Blender das Texturlimit unter **Importieren** oder wähle im Objektmodus „Texturen der Auswahl skalieren...“. Mit „Originalgröße“ stellst du die importierten Bilder wieder her. Bearbeitete Bilder werden übersprungen.
 - Markieren Sie „**Schnell anwenden (saubere Änderungen)**“, um die Überprüfung bei sauberen Änderungen mit gleicher Topologie zu überspringen. Ein Konflikt, eine geänderte Form, eine aktive **Anpassung**, eine lange Stoffbewegung, zurückgegebene Texturen, eine geänderte gebackene Vorschautextur oder eine Archivanpassung öffnen die Überprüfung trotzdem.
 - Ein getragenes Set wird als ein Paket geöffnet, und nur die Teile, die Sie geändert haben, werden angewendet.
 - Die Schaltflächen „Testpose“ in Blender zeigen Leerlauf, Arme hoch, Hocke, Gehschritt und Waffenschwung in der Vorschau. Manche stammen aus Spiel-Clips, manche sind eingebaute Drehungen. Beim Senden wird immer die Pose Ruhe verwendet.
-- Aktivieren Sie „Geänderte Texturen einschließen“, bevor Sie auf „In CDMW bearbeiten“ klicken, um geänderte Texturen zu senden. Sie landen im Bereich „Angedockte Texturen“ mit eigenem Rückgängig und benötigen eine passende, im Textur-Editor geöffnete Textur. Eine glTF-Metallic-Roughness-Map wird nicht eingefügt. Änderungen aus dem Textur-Editor am verknüpften Mesh werden nach Blender übertragen.
+- Aktivieren Sie „Geänderte Texturen einschließen“, bevor Sie auf „In CDMW bearbeiten“ klicken, um geänderte Texturen zu senden. CDMW synchronisiert jede Textur mit der passenden DDS-Datei des Meshs, auch wenn sie geschlossen ist. Es konvertiert glTF-Metallic-Roughness für ORM-, ARM-, RMA- und MRA-Maps. Änderungen aus dem Textur-Editor am verknüpften Mesh werden nach Blender übertragen. Prüfen Sie vor dem Anwenden Dokument, Teil und Kanal.
 - Um in Blender zu starten, verbinden Sie sich automatisch mit dem offenen CDMW Hub (oder klicken Sie auf CDMW starten) und durchsuchen Sie geladene Archive über „Archive durchsuchen...“ oder Datei > **Importieren** > Crimson Desert Spielarchive... (oder Crimson Desert Lokale Datei (.pac/.pam/.paa/.cdmw)...): Meshes, Vollständige Charaktere (.app_xml auf einem zusammengeführten Rig), Animationen (.paa auf dem gewählten Rig oder einem passenden Rig) oder Referenz-Rigs.
+- Aktivieren Sie die Kontrollkästchen in Archive durchsuchen... oder der Schnellsuche im Archiv, um mehrere Assets über Suchen und Kategorien hinweg einzureihen, nutzen Sie Sichtbare auswählen oder Leeren und klicken Sie auf Stapel-**Import** (oder OK), um sie nacheinander zu importieren; Abbrechen stoppt die verbleibende Warteschlange.
 - Wenn mehrere geladene Assets in Blender geöffnet sind, wählen Sie vor dem Prüfen oder Senden das Sendeziel; CDMW öffnet für zurückgesendete Arbeit automatisch den Mesh-Editor, Neuen Gegenstand erstellen oder Bewegung & Kampf > Clip-Editor.
 - Allein aus Blender heraus kann das installierte v3.1.0-Add-on bei geschlossenem CDMW eine stille Headless-Engine (--bridge-daemon) starten, weist darauf hin, wenn in CDMW ein neueres gebündeltes Bridge-Add-on verfügbar ist, ordnet Werkzeuge in drei Schubladen (**Import**, Rig & Gewichte, Export & **Mod**) plus Add-on-Einstellungen, bietet Kategoriefelder, Favoriten, LOD-Filter sowie lokalen Import von .pac/.pam/.pamlod/.paa/.cdmw-Dateien und stellt in Rig & Gewichte Auto-Bindung, Gewichte übertragen, Bereinigen & Begrenzen (6/4 Knochen) sowie L/R spiegeln bereit.
 - Beim direkten Export von Meshes aus dem Archiv-Browser oder Mesh-Editor (GLB, FBX und OBJ) werden geschichtete Ver2-Vorschautexturen und XML-Fallback-Maps angehängt, und GLB-Exporte (ebenso wie Archiv-, Charakter- und lokale Abrufe über **Blender Bridge** auch ohne aktivierte Texturen) betten schreibgeschützte Spielmaterial-Herkunftsinformationen ein.
@@ -2496,10 +2535,9 @@ Hybrides intelligentes Retargeting verschiebt jede Skin-Zeile auf Knochen, die d
 
 **Stoff**
 
-Eine Änderung mit gleicher Topologie behält die Stoffbindung eines Teils, und ein solches Teil hat höchstens 4 Gewichte pro Eckpunkt.
-
-> [!NOTE]
-> Eine geänderte Form kann sie nicht behalten: Der Ersatz verwirft die Bindung, binden Sie Stoff daher erneut unter „Stoff / Führungen“.
+- Eine Änderung mit gleicher Topologie behält die Stoffbindung eines Teils, und ein solches Teil hat höchstens 4 Gewichte pro Eckpunkt.
+- Nach Topologieänderungen überträgt CDMW die Bindungen für jede LOD-Stufe von der ursprünglichen Oberfläche.
+- Ist das nicht sicher möglich, bleibt das Mesh beim **Anwenden** unverändert.
 
 - Solange eine Archivanpassung geöffnet ist, ist „**In Blender bearbeiten**“ deaktiviert: Schließen Sie zuerst die Anpassung ab und bearbeiten Sie das Ergebnis dann in Blender.
 - Getragene Sets werden nicht blockiert.
@@ -2967,7 +3005,7 @@ Empfohlene Vorgehensweise: in einen Überprüfungsordner einbauen, in Compare od
 1. „**Zum aktiven Projekt hinzufügen (.cdmwproj, experimentell)**“ in Bus-Mixer und Stapelersatz fügt deren Bearbeitungen als eine Komponente hinzu. Das aktive Projekt ist das hier zuletzt geöffnete; erneutes Hinzufügen unter demselben Namen ersetzt es.
 1. Entfernen Sie die Markierung einer Komponente in der Spalte „Enthalten“, um sie auszulassen, verschieben Sie sie mit „Früher“ oder „Später“ und behalten Sie ein Set mit **Voreinstellung speichern...**
 1. Klicken Sie auf „**Build prüfen**“. Es schreibt nichts. Tabellen und Textdateien, die zwei Komponenten ändern, werden Datensatz für Datensatz zusammengeführt; jede andere Datei, die sie unterschiedlich schreiben, blockiert den Build, bis Sie eine der beiden abwählen oder den Konflikt in der Tabelle „Vorrang-Gewinner“ auswählen und auf „Vorrang-Gewinner wählen...“ klicken („Gewinner löschen“ entfernt eine Überschreibung).
-1. Klicken Sie auf „**Gesamt-Mod erstellen...**“ und wählen Sie einen Ordner, oder markieren Sie zuerst „**An DMM senden**“. Aktivieren Sie die Mod in DMM und klicken Sie auf Mount. „**Als .cdmwproj.zip exportieren...**“ gibt das Projekt ohne Spieldateien und ohne die Pfade Ihres PCs weiter; „**Aus .cdmwproj.zip importieren...**“ liest eines ein.
+1. Klicken Sie auf „**Gesamt-Mod erstellen...**“ und wählen Sie einen Ordner, oder markieren Sie zuerst „**An DMM senden**“. Aktivieren Sie die Mod in DMM und klicken Sie auf Mount. „**Als .cdmwproj.zip exportieren...**“ gibt das Projekt ohne Spieldateien und ohne die Pfade Ihres PCs weiter; „**Aus .cdmwproj.zip importieren...**“ liest eines ein. Speichern Sie die Ausgabe getrennt vom Projekt und seinen Eingabedateien.
 
 **Sehen, wer sich bei jeder Datei durchsetzt**
 
@@ -2980,7 +3018,7 @@ Empfohlene Vorgehensweise: in einen Überprüfungsordner einbauen, in Compare od
 
 1. Öffnen Sie Mod-Verwaltung > **Patch-Zustand** und klicken Sie auf „**Loadout prüfen**“. Jedes Projekt und jede DMM-Mod erhält eine Stufe: Geprüft fehlerfrei, Automatisch umbasierbar, Veraltet / Prüfung nötig, Inkompatibel oder Ungeprüft (Drittanbieter).
 1. Eine Mod, die CDMW nicht geschrieben hat, ist immer „Ungeprüft (Drittanbieter)“. Sie zeigt als Heuristik gekennzeichnete Hinweise, kann nicht markiert werden und wird nie verändert.
-1. Markieren Sie von CDMW geschriebene, automatisch umbasierbare Einträge und klicken Sie auf „**Umbasierung in Vorschau zeigen**“, um die Dateien aufzulisten, die sich ändern würden. Klicken Sie auf „**Umbasierung anwenden**“, um sie zu schreiben; hat sich das Spiel inzwischen geändert, zeigen Sie die Vorschau erneut.
+1. Markieren Sie die von CDMW erstellten Einträge mit dem Status „Automatisch umbasierbar“ und klicken Sie auf „**Umbasierung in Vorschau zeigen**“. Prüfen Sie die Änderungen und Löschungen, bevor Sie auf „**Umbasierung anwenden**“ klicken. Wenn sich das Spiel, das Projekt oder der Mod geändert hat, rufen Sie die Vorschau erneut auf. Erstellen Sie Projekte mit zurückgestellten Gegenstandspaketen unter „**Entwürfe & Mods**“.
 
 > [!WARNING]
 > - **Experimentell:** Projekte, der **Konflikt-Inspektor** und der **Patch-Zustand** wurden nur offline geprüft, an Testdateien und erfundenen DMM-Ordnern.
@@ -3006,8 +3044,12 @@ Empfohlene Vorgehensweise: in einen Überprüfungsordner einbauen, in Compare od
 - Ein anderer Mod-Ordnername ändert Paketmetadaten, nicht die Gegenstandsidentität.
 - Beim Aktualisieren eines vorhandenen unabhängigen Pakets muss dessen gewählte Paketidentität ausdrücklich erhalten bleiben.
 
-1. Zu bestehender Mod hinzufügen erweitert ein ausgewähltes Paket.
-1. Prüfe vor dem Export die enthaltenen Gegenstände und Dateien.
+- Aktivieren Sie „**Zu vorhandenem Mod hinzufügen**“ und wählen Sie dann den Ordner des einzelnen Mods aus.
+- CDMW merkt sich den übergeordneten Ausgabeordner separat.
+
+1. Prüfen Sie vor dem Export die enthaltenen Gegenstände und Dateien.
+
+- Bestätigen Sie das Ersetzen einer vorhandenen ZIP-Datei separat.
 
 - Gegenstandspaket · .cdmw schreibt ein portables Paket, das die Identität des Gegenstands beibehält.
 
@@ -3049,7 +3091,7 @@ Empfohlene Vorgehensweise: in einen Überprüfungsordner einbauen, in Compare od
 - Wählen Sie eine Sprache und optional eine Referenz, laden Sie sie und suchen Sie anschließend nach Schlüsseln und Text oder filtern Sie nach Gruppe.
 - Doppelklicken Sie auf die Spalte „Text“, um sie zu bearbeiten. Hervorhebungen, Tooltips mit Originaltext, **Zeile zurücksetzen**, **Bearbeitet only**, und **Alles zurücksetzen** um den Änderungssatz eindeutig zu halten.
 - Die optionale KI-Übersetzung mit eigenem Schlüssel ist in den Einstellungen verfügbar; für die normale manuelle Bearbeitung ist sie nicht erforderlich.
-- Der Export speichert die bearbeitete Sprache als Mod für den ausgewählten unterstützten Manager. Die mitgelieferte Archivtabelle wird durch normale Bearbeitungen nicht verändert.
+- Beim Export wird ein Mod für die bearbeitete Sprache erstellt. Falls bereits ein anderer Ordner diesen Namen trägt, wählen Sie einen neuen Namen. Erkennt CDMW eine frühere Übersetzung für dieselbe Sprache, können Sie das Ersetzen bestätigen und den bisherigen Ordner als Sicherung behalten.
 
 <a id="text_search"></a>
 
@@ -3479,7 +3521,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=02437c65fae0381a39781c61ebe399d153e4924f84b7ded1100d82a78e3c6d08)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=a8d90907d5039b84a26e973fdb62b28c0de04e7ccf0830d31ce068d02a948a4f)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3609,7 +3651,7 @@ Diese Befunde stammen aus Netzlesen, Importprüfung, Operationsvalidierung und E
 
 [Erklärungen, Meldungen und Quelldateien zu diesen Codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/codes-mesh_validation.txt)
 
-Codes, für die die obigen Hinweise gelten: `ARCHIVE_REFIT`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PAC_SKIN_GATE_DISABLED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_ROLE`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Codes, für die die obigen Hinweise gelten: `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3836,4 +3878,4 @@ Wenn kein Code oder hilfreiches Detail erscheint, verwenden Sie Problem melden u
 
 ---
 
-CDMW `0.12.0-alpha.9` · `80f638a304f3`
+CDMW `0.12.0-alpha.14` · `fc8975ce7449`

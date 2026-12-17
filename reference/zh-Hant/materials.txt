@@ -62,6 +62,12 @@
 
 - `Shader material bindings were not found: {detail}`
 
+[`cdmw/core/pac_xml_material_transplant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_material_transplant.py)
+
+- `Cannot synthesize missing wrapper block for {target_wrapper_name}.`
+- `Donor material wrapper {donor_wrapper_name} was not found in the selected .pac_xml.`
+- `Target .pac_xml does not define wrapper(s): {missing_names}.`
+
 [`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
 
 - `Glow material bindings were not found: {detail}`
@@ -126,6 +132,10 @@
 [`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
 
 - `Native DirectXTex DDS encode failed for {missing.input_path.name}.`
+
+[`cdmw/services/mesh_existing_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_existing_materials.py)
+
+- `Could not locate sidecar .pac_xml for {sidecar_or_mesh_path}.`
 
 [`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
 
@@ -201,6 +211,15 @@
 
 - `Blocked: {message or 'Material Authority cannot be represented safely.'}`
 
+[`cdmw/services/blender_bridge/materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/materials.py)
+
+- `Unsupported material packing {value}. Expected ORM, ARM, RMA or MRA.`
+- `unsupported`
+
+[`cdmw/services/mesh_existing_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_existing_materials.py)
+
+- `Unsupported material choice {chosen_mode}.`
+
 [`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
 
 - `resident material parameter has an unsupported value`
@@ -273,6 +292,10 @@
 
 - `Could not read material sidecar: {error}`
 
+[`cdmw/ui/mesh_editor/existing_material_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/existing_material_picker_dialog.py)
+
+- `Could not read loaded game archives: {error}`
+
 [`cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_dotnet_material_compilation.py)
 
 - `Compiled material payload could not be sent.`
@@ -327,6 +350,10 @@
 - `EyeCover requires an explicit {name} binding; its game default uses a face texture.`
 - `Painted cutouts require owned mask texture preparation.`
 - `{family.label} requires {family.shader} or a compatible plain material with a base colour texture.`
+
+[`cdmw/core/pac_xml_material_transplant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_material_transplant.py)
+
+- `Invalid material transplant specification for {target_name}.`
 
 [`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
 
@@ -407,6 +434,10 @@
 - `Generated DDS has the wrong preview dimensions: expected {expected_width}x{expected_height}, got {info.width}x{info.height}`
 - `Source {channel} DDS failed readback: {source_info.reason or 'invalid DDS metadata'}`
 
+[`cdmw/services/mesh_existing_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_existing_materials.py)
+
+- `Existing Game Materials require the target item's captured .pac_xml sidecar dependency.`
+
 [`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
 
 - `Invalid material colour reset request.`
@@ -438,6 +469,10 @@
 
 - `Material edit cannot be previewed yet: {error}`
 - `Preview warning: Material Values uses an approximate CDMW preview shader. It cannot exactly match Crimson Desert's in-game material, lighting, dye, and post-process rendering, so colors shown here may differ in game. Test the exported mod in game before trusting final colors.`
+
+[`cdmw/ui/mesh_editor/existing_material_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/existing_material_picker_dialog.py)
+
+- `Open game archives in Archive Browser before selecting an Existing Game Material.`
 
 [`cdmw/ui/mesh_editor/tab_archive_material_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_archive_material_context.py)
 
@@ -530,6 +565,11 @@
 
 - `Ready generated route has no matching texture output row: {material_name} -> {route_output_path}.`
 
+[`cdmw/core/pac_xml_material_transplant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_material_transplant.py)
+
+- `Target .pac_xml text is empty.`
+- `Target wrapper name cannot be empty.`
+
 [`cdmw/domain/textures/material_authority_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/textures/material_authority_state.py)
 
 - `No usable height/support resource is bound for preview and export.`
@@ -542,6 +582,10 @@
 
 - `resident material state update is empty`
 - `resident material update has no valid targets or parameters`
+
+[`cdmw/ui/mesh_editor/existing_material_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/existing_material_picker_dialog.py)
+
+- `No matching .pac_xml or .pami files found.`
 
 [`native/cdmw_preview_core/src/owners/material_binding_build.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/material_binding_build.cpp)
 
@@ -617,6 +661,10 @@
 - `Content-addressed Material Authority DDS cache hash mismatch.`
 - `Published Material Authority DDS failed hash readback.`
 
+[`cdmw/services/mesh_existing_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_existing_materials.py)
+
+- `Select an existing game material for {target_wrapper} (no provenance detected).`
+
 [`cdmw/services/mesh_service_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_materials.py)
 
 - `committed resident material DDS failed hash readback`
@@ -668,6 +716,13 @@
 ### 非預期或轉送的故障
 
 元件已停止，或轉送了具體原因位於附帶詳情中的錯誤。請記錄作業、完整訊息、應用程式或輔助程式版本，以及可重現的輸入。重新開啟最後接受的工作成果；遇到反覆故障應回報，而非強行執行。
+
+[`cdmw/blender_addon/cdmw_blender_bridge/material_factors.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/material_factors.py)
+
+- `{material.name}: lower {name}. This factor would clip the original material map.`
+- `{material.name}: restore the linked glTF Multiply nodes before refreshing.`
+- `{material.name}: use the same G/B map with optional Multiply nodes for roughness and metal.`
+- `{material.name}: {name} needs a nonzero source factor and a new value from 0 to 1.`
 
 [`cdmw/core/archive_mesh_import_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/archive_mesh_import_materials.py)
 
@@ -759,6 +814,13 @@
 - `This shader has no known parameter layout to rebuild from.`
 - `World-object and equipment shaders use different vertex pipelines.`
 - `{field.label}: the owned texture override was not prepared.`
+
+[`cdmw/core/pac_xml_material_transplant.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_material_transplant.py)
+
+- `Donor wrapper attributes could not be retargeted to {target_wrapper_name}.`
+- `Target .pac_xml contains no <SkinnedMeshMaterialWrapper> blocks to transplant into.`
+- `Transplanted .pac_xml failed XML validation: document contains no XML elements.`
+- `Transplanted .pac_xml failed XML validation: {exc}`
 
 [`cdmw/core/pac_xml_standard_material.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/pac_xml_standard_material.py)
 
@@ -932,6 +994,16 @@
 
 - `albedo synthesis failed`
 
+[`cdmw/services/blender_bridge/materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/materials.py)
+
+- `Material textures need nonempty RGBA8 pixels.`
+- `Parts sharing one Blender material disagree on the packed texture layout.`
+- `This part has multiple materials. Pick a single material before syncing its surface.`
+- `This part has no verified metallic-roughness channel layout.`
+- `This surface is a baked preview. Edit its individual material layers in CDMW.`
+- `{shader} has no verified metallic-roughness material map.`
+- `{shader} uses detail layers. Edit their material masks in CDMW.`
+
 [`cdmw/services/material_authority_resource_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/material_authority_resource_service.py)
 
 - `Native DirectXTex DDS encode failed for {channel}.`
@@ -943,6 +1015,16 @@
 [`cdmw/services/mesh_dotnet_material_package.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_material_package.py)
 
 - `ignore`
+
+[`cdmw/services/mesh_existing_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_existing_materials.py)
+
+- `Donor material sidecar {ref.sidecar_path} could not be read; pick the material from loaded archives.`
+- `Game archive index could not be opened.`
+- `Load game archives first to browse Existing Game Materials.`
+
+[`cdmw/services/mesh_export_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_export_materials.py)
+
+- `replace`
 
 [`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
 
@@ -984,6 +1066,10 @@
 - `Preview material preview could not start: {error}`
 - `Preview material preview package validation failed: {detail}`
 - `Preview material preview process error: {error_text}`
+
+[`cdmw/ui/mesh_editor/existing_material_picker_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/existing_material_picker_dialog.py)
+
+- `Failed to read {path}: {error}`
 
 [`cdmw/ui/mesh_editor/tab_archive_material_context.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_archive_material_context.py)
 
@@ -1034,4 +1120,4 @@
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

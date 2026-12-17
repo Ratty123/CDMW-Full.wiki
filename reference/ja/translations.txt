@@ -151,7 +151,11 @@
 
 [`tools/translation_studio/catalogue.py`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/translation_studio/catalogue.py)
 
+- `Choose another mod name or folder to keep the existing output at {destination}.`
+- `Choose another mod name or folder to keep the existing output at {root}.`
 - `Language table path does not match {language}: {path}`
+- `The translation folder changed. Review it again before replacing {target}.`
+- `Update one translation package at a time.`
 - `Use a mod name without folder separators or reserved filename characters.`
 - `row {index} is not in this table`
 - `{language} is not in the archives`
@@ -162,4 +166,4 @@
 - `Could not list languages: {error}`
 - `Load failed: {error}`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

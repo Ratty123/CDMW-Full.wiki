@@ -333,9 +333,9 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 > - L'indicizzazione globale facoltativa dei file associati può richiedere molto tempo poiché legge molti file associati dei materiali per creare connessioni di texture inverse.
 > - Se la abiliti, lasciala completare; il conteggio dei lavoratori e il comportamento della cache sono configurati in **Impostazioni > Prestazioni**.
 
-- Le scansioni della cartella del gioco ignorano .CrimsonModsCache e bin64/.CrimsonModsCache per impostazione predefinita.
+- Le scansioni della cartella del gioco ignorano bin64 (inclusi BSX, CDAL, dmm, CrimsonFastLoad e .CrimsonModsCache) e le cartelle principali BSX, CDAL, CrimsonFastLoad, dmm e .CrimsonModsCache per impostazione predefinita.
 - Gli elenchi di esclusione personalizzati salvati restano invariati.
-- Per escludere la cache manualmente, aggiungi bin64/.CrimsonModsCache in **Impostazioni** > Percorsi > Cartelle ignorate, quindi ricarica o aggiorna gli archivi.
+- Per escludere manualmente un caricatore di mod o una cartella di dump, aggiungi bin64 o quella cartella in **Impostazioni** > Percorsi > Cartelle ignorate, quindi ricarica o aggiorna gli archivi.
 - Nessun file viene eliminato.
 
 - Se una scansione non riesce, la finestra di errore mostra il percorso dell’archivio interessato quando il processo in background lo fornisce.
@@ -483,6 +483,11 @@ Fare clic **Mod DMM** nella barra degli strumenti di Sfoglia archivi per passare
 
 #### Esportazione GLB / FBX / OBJ
 
+- **Impostazioni** > Prestazioni > Limite texture per l’esportazione delle mesh limita il lato più lungo a 512, 1K, 2K, 4K o 8K.
+- Automatico mantiene le dimensioni di esportazione abituali.
+- Prova 2K per le mesh grandi.
+- Le immagini più piccole e i file originali restano invariati.
+
 1. Scegli Esporta questo modello come GLB... per un modello PAC, PAM o PAMLOD.
 
 - GLB è il primo formato per la modifica con rig; FBX e OBJ restano disponibili.
@@ -550,8 +555,9 @@ Le ricerche dei suoni controllano prima i banchi e i metadati testuali.
 #### Modificare un grafico delle azioni
 
 1. In Esplora archivi, fai clic su **Grafici delle azioni** e scegli **Trova grafico delle azioni per personaggio...**, seleziona lo slot d'arma di un personaggio e fai clic su **Modifica grafico**. Puoi anche fare clic con il pulsante destro su un grafico delle azioni (.paac) e scegliere **Modifica grafico delle azioni (Sperimentale)...**.
+1. Premi Ctrl+F per cercare insieme per personaggio, slot e grafico, oppure incolla un percorso .paac.
 1. Sotto ogni slot, la ricerca elenca i grafici inclusi dal grafico dello slot. Il grafico riprodotto dipende dalle armi equipaggiate, quindi controlla lo slot di quell'equipaggiamento e i suoi grafici inclusi: la posa di riposo di Kliff con due armi viene da dualweapon_upper, incluso dal suo grafico SubWeapon.
-1. Nella scheda Animazioni, seleziona un'animazione. Cambia la sua clip o il suo spazio di fusione e fai clic su **Imposta per questa animazione**; le altre animazioni che riproducono la stessa clip mantengono la loro.
+1. Nella scheda Animazioni, seleziona un'animazione. Cambia la sua clip, il suo spazio di fusione, Maschera corpo (MaskPart) o Clip inferiore abbinata e fai clic su **Imposta per questa animazione**; le altre animazioni che riproducono la stessa clip mantengono la loro. La modifica di Clip inferiore abbinata aggiorna automaticamente il relativo hash.
 1. **Usa durata della clip** imposta la Fine clip dell'animazione sulla durata della clip nel campo Clip. **Mostra in Esplora archivi** trova quella clip per visualizzarne l'anteprima mentre l'editor resta aperto.
 1. Fai clic su **Altri grafici che riproducono questa clip...** per vedere quali altri grafici riproducono la clip selezionata e quali personaggi li usano. Il gioco sceglie un grafico in base al personaggio e all'arma in mano, quindi seleziona ogni grafico che deve cambiare e fai clic su **Cambia nei grafici selezionati**; all'esportazione ricevono lo stesso cambio di clip nella stessa mod.
 1. Digita nuovi valori di tempo nella colonna Nuovo sotto Temporizzazione. La velocità del grafico, sopra le schede, scala l'intero grafico.
@@ -561,6 +567,7 @@ Le ricerche dei suoni controllano prima i banchi e i metadati testuali.
 1. Fai clic su **Applica e rileggi**. Le tabelle e l'elenco delle modifiche mostrano ora cosa contiene il grafico modificato.
 1. Fai clic su **Esporta mod DMM...**, dai un nome alla mod e fai clic su **Invia a DMM**, poi attivala in DMM e fai clic su Mount. **Salva cartella mod...** scrive la stessa cartella della mod altrove.
 1. Per distribuire più grafici come un'unica mod, esporta ogni grafico con lo stesso nome di mod con Mantieni gli altri grafici già presenti in una mod con questo nome selezionato. Per continuare una mod in seguito, fai clic su **Grafici delle azioni**, scegli **Apri mod di grafici delle azioni...** e seleziona la sua cartella.
+1. Filtra i grafici per nome o cartella. Solo il grafico selezionato e le modifiche collegate vengono esportati in una nuova mod. Le mod con file separati rimangono invariate.
 
 Qui si possono modificare solo i campi elencati sopra.
 
@@ -568,10 +575,11 @@ Qui si possono modificare solo i campi elencati sopra.
 > - Diramazioni, condizioni e altri contenuti degli eventi dei fotogrammi restano come forniti, e le tabelle condivise commonactioninfo non si possono modificare; Movimento e combattimento modifica le finestre di combattimento e i valori delle finestre di diramazione, e aggiunge o rimuove eventi dei fotogrammi e finestre.
 > - CDMW avvisa quando una clip, uno spazio di fusione o un sequencer non è negli archivi del gioco, o quando il nome di un socket, di una parte o di un effetto non è nel grafico; un socket o una parte che il personaggio non ha non produce alcun effetto.
 
-Se una nuova clip è più lunga o più corta, regola i tempi di inizio e fine dell'animazione.
+- Se una nuova clip è più lunga o più corta, regola i tempi di inizio e fine dell'animazione.
+- Le modifiche alle clip (dopo aver modificato ogni grafico che riproduce la clip), la velocità del grafico e le finestre di velocità hanno funzionato nel gioco; è stato inoltre segnalato esternamente che impostare Maschera corpo su FullBody nelle righe di inattività di fist_upper ha funzionato nel gioco.
 
 > [!WARNING]
-> Le modifiche alle clip (dopo aver modificato ogni grafico che riproduce la clip), la velocità del grafico e le finestre di velocità hanno funzionato nel gioco; gli altri valori di temporizzazione e le modifiche agli eventi non sono ancora stati provati nel gioco.
+> Gli altri valori di temporizzazione, modifiche agli eventi, altre maschere e clip inferiori abbinate non sono ancora stati provati nel gioco.
 
 - Famiglia di asset elenca i metadati degli eventi di una clip, il suo LOD di distanza e le copie nelle altre lingue del doppiaggio come Struttura del percorso.
 - Una clip di sincronizzazione labiale e la battuta vocale con lo stesso nome e la stessa lingua sono abbinate come Nome della battuta; nessuno dei due file nomina l'altro.
@@ -588,12 +596,23 @@ I file oltre 32 MiB vengono saltati; la ricerca continua in gruppi limitati senz
 Per cambiare la velocità di riproduzione dei movimenti, usa [Movimento e combattimento](#placement_studio) sotto Creazione.
 
 > [!WARNING]
-> Fai clic su Grafici d’azione e scegli Velocità animazione in Movimento e combattimento (sperimentale)..., oppure fai clic destro su un grafico d’azione (.paac), per aprire Movimenti e velocità > Velocità sul set di quel grafico.
+> Fai clic su Grafici d’azione e scegli Velocità animazione in Movimento e combattimento (sperimentale)..., oppure fai clic destro su un grafico d’azione (.paac), per aprire Movimenti e animazione > Imposta velocità sul set di quel grafico.
 
 Apri in Movimento e combattimento mostra gli eventi di combattimento e le combo del grafico.
 
 > [!WARNING]
 > **Modifica** valori delle tabelle di gioco offre anche le velocità di movimento dell'IA e la velocità degli oggetti spinti (sperimentale, non provato in gioco).
+
+#### Ispeziona e applica patch ai byte grezzi (Avanzato)
+
+1. Fai clic destro su qualsiasi file di archivio in Esplora archivi e scegli Ispeziona / applica patch hex (Avanzato)..., oppure fai clic su Ispeziona byte grezzi (Avanzato)... nell'Editor dei grafici delle azioni per andare direttamente all'intestazione dell'animazione selezionata.
+1. Esplora prima in sola lettura: usa Vai all'offset (esadecimale predefinito, oppure d: per decimale), Sezione o Trova (byte esadecimali o testo ASCII) per spostarti nel file. Per i file .paac e .paacdesc, CDMW evidenzia le sezioni decodificate e spiega i campi noti delle intestazioni di animazione e nodo.
+1. Per modificare i byte, seleziona Abilita modifica dei byte sul posto (Avanzato), scegli Byte esadecimali o un tipo numerico little-endian (u8, i8, u16, i16, u32, i32, f32), inserisci il valore e fai clic su **Applica** patch. Controlla Byte modificati (Diff) e gli eventuali avvisi strutturali, quindi fai clic su **Esporta mod DMM...** o Salva file patchato....
+
+Le modifiche sul posto mantengono la lunghezza originale del file (senza inserire o eliminare byte) e non modificano mai gli archivi originali del gioco.
+
+> [!WARNING]
+> Le patch di byte grezzi sono sperimentali, legate alla build esatta del gioco e non sono state provate nel gioco.
 
 #### Modifica valori delle tabelle di gioco
 
@@ -1252,8 +1271,12 @@ Dati ausiliari opachi e ricerche a runtime restano dipendenze dalle sorgenti.
 
 Poi attiva la mod in DMM e fai clic su Mount.
 
-1. **Aggiungi a una mod esistente** estende il pacchetto selezionato.
+- Dopo aver selezionato «**Aggiungi a una mod esistente**», scegli la cartella della singola mod.
+- CDMW memorizza separatamente la cartella principale di output.
+
 1. Controlla gli oggetti e i file inclusi prima di esportare.
+
+- Conferma separatamente la sostituzione di un file ZIP esistente.
 
 - Pacchetto oggetto · .cdmw scrive un pacchetto portabile che conserva l’identità dell’oggetto.
 
@@ -1543,6 +1566,9 @@ Se un'importazione include texture di anteprima precalcolate di Blender da un'ar
 - «Rugosità» e «Metallico» partono da quella superficie; spostandone uno si imposta invece un unico valore per tutta l'importazione, che sostituisce le mappe del modello.
 - Funzionano con i materiali di equipaggiamento Ver2 usati dalle armature e con i materiali standard usati dalla maggior parte delle creature; passa il cursore sopra per vedere perché non sono disponibili su altri oggetti.
 
+- I materiali PBR semplici mantengono i dettagli di rugosità e metallicità sulle parti Standard e Ver2 compatibili.
+- Deseleziona questa opzione per conservare gli shader originali.
+
 - Le parti ausiliarie, come la parte interna di un elmo denominata `_inside` mantengono il materiale del gioco.
 - Se la mappatura segnala una di queste parti, associa l’importazione a una parte principale o conserva i materiali originali.
 
@@ -1765,13 +1791,15 @@ Ricarica le scelte interroga di nuovo il catalogo degli archivi.
 
 - In **Crea**, attiva Scegli materiale e texture donatori... per selezionare quale donatore fornisce materiale, texture e strisce di ciocche, e Mantieni calotta cuoio capelluto donatore per mantenere come livello rigido la base del cuoio capelluto adattata del donatore.
 
-1. Sotto Configurazione, usa Forme iniziali per creare uno stile di partenza Corto, Caschetto, Lungo o Coda di cavallo, oppure Importa mesh capelli personalizzata... per sostituire l'acconciatura con una mesh GLB, FBX o OBJ.
+1. Usa «**Disegna** capelli» per aggiungere ciocche a mano.
 
-- **Disegna** funziona sia in **Crea** sia in **Modifica** acconciatura e offre **A mano libera**, **Dritto**, **Arco** e **Cerchio**.
+- Per usare una mesh creata in un altro programma, apri «Configurazione» e seleziona «Importa mesh capelli personalizzata…» per i file GLB, FBX o OBJ.
+
+- «**Disegna** capelli» funziona sia in **Crea** sia in **Modifica** acconciatura e offre **A mano libera**, **Dritto**, **Arco** e **Cerchio**.
 
 1. Usa **Levigatura del tratto**, **Piega**, **Seguire il cuoio capelluto**, **Portata di spostamento**, Sezione di destinazione e Scheda ciocca per controllare forma e striscia UV; Ctrl disegna temporaneamente staccandosi dal cuoio capelluto mantenendo attiva la collisione.
 
-- In Aspetto, **Applica colore dei capelli** aggiorna sia l'anteprima sia le texture DDS esportate, mentre Scheda ciocca selezionata cambia la striscia UV delle ciocche generate selezionate.
+- In Aspetto, **Applica colore dei capelli** aggiorna sia l'anteprima sia le texture DDS esportate, mentre Scheda ciocca selezionata cambia la striscia UV delle ciocche disegnate selezionate.
 
 - Dopo **Preparare sezioni di capelli esistenti**l’anteprima del movimento si avvia anche se alcune sezioni sono senza guide.
 - Queste seguono la testa.
@@ -2178,6 +2206,16 @@ Se la modifica richiede file associati o più mesh, usa **Costruisci mod**.
 - Cartelle di output e ZIP esistenti non vengono sovrascritti.
 - Se l'esito è incerto, ispeziona l'output finale prima di riprovare con una nuova destinazione.
 
+> [!WARNING]
+> Se le modifiche alla forma di un PAC scompaiono quando la telecamera si allontana, seleziona Applica le modifiche alla forma a tutti i LOD (sperimentale) in **Costruisci mod** oppure scegli il tipo di file per tutti i LOD in Esporta PAC come.
+
+Le mesh semplificate e i relativi vincoli vengono mantenuti.
+
+> [!NOTE]
+> Serve la modifica originale con topologia invariata.
+
+Controlla le giunzioni e l’ombreggiatura nel gioco.
+
 - Dopo un Adattamento, **Costruisci mod** esclude il corpo su cui è stato adattato l'abbigliamento, anche in un passaggio di modifica successivo, così la mod cambia solo l'abbigliamento e le altre mod del corpo continuano a funzionare.
 - Per includere anche le modifiche che hai fatto al corpo, attiva **Includi il corpo** nella finestra **Costruisci mod**.
 
@@ -2387,7 +2425,7 @@ L'importazione mantiene le dimensioni e la posizione con cui è stata esportata;
 
 **Velocità e prefab** non è più una scheda separata:
 
-- **Velocità animazione** sono stati spostati in **Movimenti e velocità > Velocità** in [Movimento e combattimento](#placement_studio).
+- **Velocità animazione** sono stati spostati in **Movimenti e animazione > Imposta velocità** in [Movimento e combattimento](#placement_studio).
 - **Tabelle di gioco** (velocità di movimento dell’IA e oggetti spinti) possono essere modificate tramite **Modifica valori delle tabelle di gioco...** in [Esplora archivi](#archive_browser).
 - Per singoli `.prefab` file, fai clic destro su `.prefab` in [Esplora archivi](#archive_browser) e scegli **Apri Ispettore prefab (finestra rapida)...**.
 
@@ -2519,21 +2557,22 @@ Riadattamento ibrido intelligente sposta ogni riga di skinning sulle ossa presen
 1. Fai clic una volta su **Scegli blender.exe...** nel passaggio Modello di Crea nuovo oggetto. Il bridge usa quel Blender salvato.
 1. Apri **Blender Bridge** nella sezione **Uscita** e fai clic su **Installa / aggiorna Bridge in Blender**. Questo installa l'estensione nel tuo Blender e non cambia nient'altro.
 1. Fai clic su **Modifica in Blender**. CDMW avvia Blender oppure invia la mesh al Blender già collegato.
-1. In Blender apri la scheda CDMW nella barra laterale (CDMW Bridge). **Sposta**, scolpisci o ripesa e mantieni i vertici e le facce di ogni parte. Fai clic su Controlla per vedere i problemi e su Correggi per ripararne uno in un unico passaggio di annullamento.
-1. Fai clic su **Modifica** in CDMW. Le modifiche con la stessa topologia tornano direttamente; le forme modificate o le parti aggiunte/eliminate passano automaticamente a Sostituzione.
+1. In Blender apri la scheda CDMW nella barra laterale (CDMW Bridge). Fai clic su Controlla per vedere i problemi e su Correggi per ripararne uno in un unico passaggio di annullamento.
+1. Fai clic su **Modifica** in CDMW.
 1. Tornato in CDMW, fai clic su **Esamina il ritorno di Blender**. Elenca per ogni parte i vertici spostati, le normali, UV0 e i pesi, oltre a eventuali avvisi.
-1. Fai clic su **Applica**. La modifica è un unico passaggio di annullamento. Scarta la elimina.
+1. Fai clic su **Applica** per le modifiche compatibili, comprese quelle alla topologia. Usa **Importa sostituzione** per associare le parti manualmente. Un solo annullamento ripristina sia la mesh sia le texture. Scarta la elimina. Se la mesh cambia o Blender invia un’altra versione, ricontrolla la versione in attesa prima di applicare le modifiche o importare una sostituzione.
 
-- Se sono cambiati entrambi i lati, scegli **Applica la versione di Blender** oppure **Aggiorna invece Blender**.
-- Una forma modificata prosegue in **Importa sostituzione**.
+Se sono cambiati entrambi i lati, scegli **Applica la versione di Blender** oppure **Aggiorna invece Blender**.
 
 **Applicazione rapida, set e texture**
 
+- In Blender usa Limite texture in **Importa** o scegli Ridimensiona texture della selezione... in modalità Oggetto. Dimensioni originali ripristina le immagini importate. Le immagini modificate vengono ignorate.
 - Spunta **Applicazione rapida (modifiche pulite)** per saltare la revisione delle modifiche pulite con la stessa topologia. Un conflitto, una forma modificata, un adattamento attivo, un forte spostamento del tessuto, texture restituite, una texture di anteprima generata modificata o un Refit da archivio aprono comunque la revisione.
 - Un set indossato si apre come un unico pacchetto e vengono applicati solo i pezzi che hai modificato.
 - I pulsanti Posa di prova in Blender mostrano in anteprima Inattivo, Braccia alzate, Accovacciato, Passo e Colpo d'arma. Alcune provengono da clip del gioco e altre sono rotazioni integrate. Invia usa sempre Riposo.
-- Spunta **Includi** texture modificate prima di fare clic su **Modifica** in CDMW per inviare le texture cambiate. Finiscono nel pannello Texture agganciate con il loro Annulla e richiedono una texture corrispondente aperta nell'Editor di texture. Una mappa metallic-roughness glTF non viene incollata. Le modifiche dell'Editor di texture sulla mesh collegata vengono inviate a Blender.
+- Spunta **Includi** texture modificate prima di fare clic su **Modifica** in CDMW per inviare le texture cambiate. CDMW sincronizza ogni texture con il file DDS corrispondente della mesh, anche se è chiuso. Converte i dati di metallicità e rugosità glTF per le mappe ORM, ARM, RMA e MRA. Le modifiche dell'Editor di texture sulla mesh collegata vengono inviate a Blender. Controlla il documento, la parte e il canale prima di applicare le modifiche.
 - Per iniziare in Blender, connettiti automaticamente all'Hub di CDMW aperto (o fai clic su Avvia CDMW), poi esplora gli archivi caricati da Sfoglia archivi... o File > **Importa** > Archivi di gioco Crimson Desert... (o File locale Crimson Desert (.pac/.pam/.paa/.cdmw)...): Mesh, Personaggi completi (.app_xml su un'unica armatura fusa), Animazioni (.paa sull'armatura selezionata o sul rig corrispondente) o Rig di riferimento.
+- Seleziona le caselle in Sfoglia archivi... o Ricerca rapida archivi per accodare più risorse tra ricerche e categorie, usa Seleziona visibili o Cancella e fai clic su Importazione multipla (o OK) per importarle in sequenza; Annulla ferma la coda rimanente.
 - Quando più asset sono aperti in Blender, scegli Destinazione invio prima di controllare o inviare; CDMW apre automaticamente Editor mesh, Crea nuovo oggetto o Movimento e combattimento > Editor clip per il lavoro restituito.
 - Solo da Blender, il componente aggiuntivo v3.1.0 installato può avviare un motore headless silenzioso (--bridge-daemon) quando CDMW è chiuso, avvisa quando è disponibile una versione integrata più recente in CDMW, organizza gli strumenti in tre sezioni (**Importa**, Rig e pesi, Esporta e **Mod**) oltre alle Preferenze, aggiunge filtri per categoria, Preferiti, filtro LOD e importazione locale di .pac/.pam/.pamlod/.paa/.cdmw, e offre Auto-associa al Rig, Trasferisci pesi, Pulisci e limita (6/4 ossa) e Specchia S/D in Rig e pesi.
 - L'esportazione diretta delle mesh da Esplora archivi o Editor di mesh (GLB, FBX e OBJ) allega texture di anteprima Ver2 a strati e mappe XML di fallback, e le esportazioni GLB (nonché i recuperi da archivio, personaggi e file locali di **Blender Bridge** anche con Texture deselezionato) incorporano la provenienza del materiale di gioco in sola lettura.
@@ -2542,10 +2581,9 @@ Riadattamento ibrido intelligente sposta ogni riga di skinning sulle ossa presen
 
 **Tessuto**
 
-Una modifica con la stessa topologia mantiene l'associazione del tessuto di una parte, e tale parte contiene al massimo 4 pesi per vertice.
-
-> [!NOTE]
-> Una forma modificata non può mantenerla: la sostituzione elimina l'associazione, quindi vincola di nuovo il tessuto in Tessuto / Guide.
+- Una modifica con la stessa topologia mantiene l'associazione del tessuto di una parte, e tale parte contiene al massimo 4 pesi per vertice.
+- Dopo una modifica alla topologia, CDMW trasferisce i vincoli dalla superficie originale di ogni LOD.
+- Se il trasferimento non è sicuro, l’operazione si interrompe prima di modificare la mesh.
 
 - Finché un Refit da archivio è aperto, **Modifica in Blender** è disattivato: termina prima l'adattamento, poi modifica il risultato in Blender.
 - I set indossati non vengono bloccati.
@@ -3013,7 +3051,7 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 1. **Aggiungi al progetto attivo (.cdmwproj, sperimentale)**, in Mixer dei bus e Sostituzione in serie, aggiunge le loro modifiche come un unico componente. Il progetto attivo è l'ultimo aperto qui; aggiungerlo di nuovo con lo stesso nome lo sostituisce.
 1. Deseleziona un componente nella colonna Incluso per escluderlo, spostalo con Precedente o Più tardi e conserva un set con **Salva preimpostazione...**
 1. Fai clic su **Controlla costruzione**. Non scrive nulla. Le tabelle e i file di stringhe che due componenti modificano vengono uniti record per record; qualsiasi altro file che scrivono in modo diverso blocca la costruzione finché non deselezioni uno dei due oppure selezioni il conflitto nella tabella Vincitori di priorità e fai clic su Scegli vincitore di priorità... (Cancella vincitore rimuove l'impostazione).
-1. Fai clic su **Costruisci mod unificata...** e scegli una cartella, oppure spunta prima **Invia a DMM**. Attiva la mod in DMM e montala. **Esporta .cdmwproj.zip...** condivide il progetto senza file del gioco né percorsi del tuo PC; **Importa .cdmwproj.zip...** ne legge uno.
+1. Fai clic su **Costruisci mod unificata...** e scegli una cartella, oppure spunta prima **Invia a DMM**. Attiva la mod in DMM e montala. **Esporta .cdmwproj.zip...** condivide il progetto senza file del gioco né percorsi del tuo PC; **Importa .cdmwproj.zip...** ne legge uno. Mantieni l’output separato dal progetto e dai suoi file di input.
 
 **Scopri chi vince per ogni file**
 
@@ -3026,7 +3064,7 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 
 1. Apri Gestione delle mod > **Patch Health** e fai clic su **Controlla loadout**. Ogni progetto e mod DMM riceve una fascia: Integro verificato, Riallineabile automaticamente, Obsoleto / da rivedere, Incompatibile o Di terze parti non verificato.
 1. Una mod non scritta da CDMW è sempre Di terze parti non verificato. Mostra note etichettate come euristiche, non può essere spuntata e non viene mai modificata.
-1. Spunta le voci scritte da CDMW e riallineabili automaticamente e fai clic su **Anteprima del riallineamento** per elencare i file che cambierebbero. Fai clic su **Applica riallineamento** per scriverli; se nel frattempo il gioco è cambiato, rifai l'anteprima.
+1. Seleziona le voci create da CDMW con la classificazione «Riallineabile automaticamente» e fai clic su «**Anteprima del riallineamento**». Controlla le modifiche e le rimozioni prima di fare clic su «**Applica riallineamento**». Ripeti l’anteprima se il gioco, il progetto o la mod sono cambiati. Costruisci i progetti con pacchetti di oggetti in attesa di integrazione in «**Bozze e mod**».
 
 > [!WARNING]
 > - **Sperimentale:** i progetti, **Conflict Inspector** e **Patch Health** sono stati verificati solo offline, su file di prova e cartelle DMM inventate.
@@ -3052,8 +3090,12 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 - Cambiare il nome della cartella mod modifica i metadati del pacchetto, non l'identità dell'oggetto.
 - Aggiornare un pacchetto indipendente esistente richiede di conservare esplicitamente l'identità del pacchetto selezionato.
 
-1. **Aggiungi a una mod esistente** estende il pacchetto selezionato.
+- Dopo aver selezionato «**Aggiungi a una mod esistente**», scegli la cartella della singola mod.
+- CDMW memorizza separatamente la cartella principale di output.
+
 1. Controlla gli oggetti e i file inclusi prima di esportare.
+
+- Conferma separatamente la sostituzione di un file ZIP esistente.
 
 - Pacchetto oggetto · .cdmw scrive un pacchetto portabile che conserva l’identità dell’oggetto.
 
@@ -3094,7 +3136,7 @@ Pratica consigliata: costruisci in una cartella di revisione, esamina in Confron
 - Scegli una lingua e un riferimento facoltativo, caricali, quindi cerca parole chiave e testo o filtra per gruppo.
 - Fare doppio clic sulla colonna Testo per modificare. Evidenziazione, tooltip del testo originale, **Ripristina riga**, **Solo modificato**, e **Reimposta tutto** per mantenere esplicito l’insieme delle modifiche.
 - La traduzione AI opzionale con chiave propria è disponibile nelle impostazioni dedicate; la normale modifica manuale non la richiede.
-- L'esportazione scrive il linguaggio modificato come mod per il gestore supportato selezionato. La tabella di archivio spedita non viene modificata dalla normale modifica.
+- L’esportazione crea una mod per la lingua modificata. Scegli un altro nome se esiste già una cartella con quel nome. Se CDMW riconosce una traduzione precedente per la stessa lingua, puoi confermare la sostituzione e conservare la cartella precedente come copia di backup.
 
 <a id="text_search"></a>
 
@@ -3525,7 +3567,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=94c1bc66a5667261541053514a9bac3aff7dadaf75f2c638d99038323fdc423d)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=5cca8bc1cb316ab994c828a4824818da4a5d94eceecda85e743d1296d33123c0)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3655,7 +3697,7 @@ Questi risultati provengono da analisi delle mesh, revisione dell'importazione, 
 
 [Spiegazioni, messaggi e file sorgente di questi codici](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/codes-mesh_validation.txt)
 
-Codici a cui si applicano le indicazioni sopra: `ARCHIVE_REFIT`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PAC_SKIN_GATE_DISABLED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_ROLE`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Codici a cui si applicano le indicazioni sopra: `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3882,4 +3924,4 @@ Se non compare un codice o dettaglio utile, usa Segnala un problema e allega il 
 
 ---
 
-CDMW `0.12.0-alpha.9` · `80f638a304f3`
+CDMW `0.12.0-alpha.14` · `fc8975ce7449`

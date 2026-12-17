@@ -6,4 +6,4 @@ Diagnostics de capture et de comparaison
 
 Ces identifiants viennent des outils de capture et de comparaison. Certains signalent une réussite ; d'autres une fenêtre, capture ou comparaison indisponible ou différente de la référence. Vérifiez fenêtre cible, focus, permissions de capture et conditions de référence identiques. Les écarts de couleur et luminosité sont des pistes de vérification, pas des corrections automatiques ni des preuves de fidélité au jeu. Conservez l'image d'origine et les détails.
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

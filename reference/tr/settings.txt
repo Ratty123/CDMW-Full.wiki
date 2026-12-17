@@ -379,4 +379,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 
 - `Unknown Texture Workflow panel: {panel}`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14

@@ -404,6 +404,11 @@ El lector encontró una encabezado, codificación o estructura inesperada, o dat
 
 - `Truncated static record`
 
+[`cdmw/domain/new_item/item_behavior.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_behavior.py)
+
+- `Page opacity condition hex payload is invalid.`
+- `Page opacity conditions require a hex: condition payload.`
+
 [`cdmw/domain/new_item/rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
 - `The template's socket boundary has not been decoded.`
@@ -543,6 +548,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 
 - `Bloom glow strength must be a finite number.`
 - `Emitter light intensity must be a finite number.`
+- `{out_of_reach} of {count} surface emitter(s) require a radius beyond the {surface_name} surface{reach_text}{fit_note}. Use Test Shell or Spawn shells to inspect all bands (preview only){char_note}.`
 
 [`cdmw/domain/new_item/independent.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/independent.py)
 
@@ -554,6 +560,7 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `Item behavior flags require booleans.`
 - `Item behavior requires a closed nonempty fields object.`
 - `Prefab scale requires finite float32 values.`
+- `Present page opacity condition must start with 0x01.`
 
 [`cdmw/domain/new_item/item_definition.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/item_definition.py)
 
@@ -861,6 +868,11 @@ Un valor, una selección o una relación necesaria no cumple las reglas de la he
 - `The rigid target requires its single attachment slot; this import changes the skin binding.`
 - `The selected variant is not an exact prefab/model binding of this item.`
 - `The selected variant prefab has no exact model binding to repoint.`
+
+[`cdmw/ui/new_item/controller_continue_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_continue_mixin.py)
+
+- `The current game data lacks stat {key}. The package cannot be continued.`
+- `The current template lacks buy-price currency {edit.item_key}. The package cannot be continued without losing its price edit.`
 
 [`cdmw/ui/new_item/controller_task_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_task_mixin.py)
 
@@ -1305,6 +1317,7 @@ El destino ya existe o entra en conflicto con otro paquete u operación. Revísa
 
 [`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
 
+- `A ZIP already exists at {zip_path}. Choose a different name or export without a ZIP.`
 - `A mod folder or ZIP already exists for {root.name}. Choose another mod name or add to the existing mod.`
 - `The previous overlap file escapes the mod package.`
 
@@ -1533,6 +1546,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 - `Game table edits are written to DMM mod folders only. Clear them on the Game tables tab to write an item package.`
 - `The companion rules change {', '.join(outside)}, which Create New Item does not write. Export those recipes from Game Tables (.cdpatch), which writes its own DMM mod.`
 
+[`cdmw/ui/new_item/controller_task_mixin.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/new_item/controller_task_mixin.py)
+
+- `The item package changed since you opened it. Reopen it to load the current version or write your changes to a new file.`
+
 <a id="errors-items-internal"></a>
 
 ### Fallos inesperados o transmitidos
@@ -1576,6 +1593,14 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `An effect supports at most 128 emitter slots.`
 - `Choose a relative DDS archive path.`
+
+[`cdmw/domain/new_item/effect_stage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/effect_stage.py)
+
+- `Surface: Test Shell active ({radii_text}) for {count} surface emitter(s). Synthetic preview stand-in only; never exported and does not verify game target binding.`
+- `{count} emitter(s) sample the {surface_name} surface (preview only). Toggle Spawn shells to inspect inner/outer radius bands{char_note}.`
+- `{count} surface-spawning emitter(s) need a surface mesh, but no game character surface is loaded. Switch Surface to Item or Test Shell (preview only).`
+- `{count} surface-spawning emitter(s) need a surface mesh, but no item surface is available. Switch Surface to Character or Test Shell (preview only).`
+- `{count} surface-spawning emitter(s) produce no particles while Surface: None is active. Choose Item, Character, or Test Shell to preview them (preview only).`
 
 [`cdmw/domain/new_item/iteminfo_operations.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/iteminfo_operations.py)
 
@@ -1722,6 +1747,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/mcp/new_item_model.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/new_item_model.py)
 
 - `Close the current transparency painter first.`
+- `Could not start loading the installed character reference model.`
+- `Multiple installed models matched {model_path}: {matches[:5]}`
+- `No installed DMM character mod matched {mod_filter}.`
+- `No installed model matched {model_path}.`
 - `Open Model Library and find a model first.`
 - `The transparency painter could not be prepared.`
 - `The transparency painter is still preparing.`
@@ -1877,7 +1906,10 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/new_item_mod_base.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_mod_base.py)
 
+- `Choose a single existing mod folder. CDMW could not verify the contents of {root}.`
 - `Incompatible mod base {folder}: {path} uses a different static-table format. Rebuild the affected items for this game version; the folder is preserved.`
+- `{problem} Unrecognized file {path.relative_to(root)}.`
+- `{problem} Unrecognized mod file {item.path.relative_to(root)}.`
 
 [`cdmw/services/new_item_overlay_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_overlay_export.py)
 
@@ -1992,6 +2024,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 [`cdmw/services/new_item_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/new_item_service.py)
 
+- `The ZIP changed since you chose to replace it. Check {zip_path} and try again.`
 - `The plan names no archive to install into.`
 - `The previous archive group escapes the mod package.`
 - `The previous loose file escapes the mod package.`
@@ -2316,4 +2349,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 
 - `The New Item presentation session does not match.`
 
-CDMW 0.12.0-alpha.9
+CDMW 0.12.0-alpha.14
