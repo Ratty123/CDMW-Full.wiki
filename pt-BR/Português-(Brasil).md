@@ -362,6 +362,7 @@ Tente nomes de recursos, nomes de guias, tipos de arquivos, rótulos de campos o
 - Extraia o conteúdo selecionado ou filtrado para pastas soltas.
 - Uso **Localizador de itens** quando um nome/categoria/ícone é um ponto de partida melhor do que um caminho bruto; as categorias de armaduras e equipamentos para cavalos são inferidas a partir de nomes de itens, IDs e metadados do jogo sempre que possível.
 - No localizador de itens, selecione Navios para ver equipamentos, projetos e materiais de navios. Marque Somente itens do DLC para mostrar os novos itens em qualquer categoria; os itens do jogo base atualizados pelo DLC são excluídos. As contagens das categorias acompanham a caixa de seleção, e o filtro é lembrado ao reabrir o localizador. Limpar o redefine.
+- “Ocultar itens não equipáveis” verifica avisos, equipamentos de teste e ocultos e modelos do jogador. Escolha “Armaduras masculinas” ou “Armaduras femininas” para filtrar por modelo. Peças compartilhadas aparecem nas duas listas. “Todas as armaduras” inclui casos incertos. O uso no jogo não é garantido. “Limpar” redefine os filtros.
 - As engrenagens do Abismo que podem ser encaixadas ficam em Progression / Reward, nos grupos Skill ou Stat. As indicações de espaço de equipamento não colocam esses itens nas categorias de armadura.
 - Uso **Buscador de corpos e rostos** para explorar modelos e variantes, incluindo criaturas e montarias, com miniaturas e uma visualização interativa independente.
 - Uso **Localizador de NPCs** para encontrar um NPC por nome ou ID e listar cada peça do arquivo de aparência dele: armadura, corpo, cabeça e cabelo, cada uma com seu arquivo `.pac` .
@@ -2391,6 +2392,7 @@ A importação mantém o tamanho e a posição com que foi exportada; **Ajuste a
 
 1. Quando **Movimentos e animação** estiver aberta, o **Sequenciador** ocupa a parte inferior da janela. As faixas são agrupadas em **Combate**, **Áudio e efeitos** e **Outros eventos** seções com uma faixa dedicada de **Sons** faixa, **Mostrar todas as faixas** alternador, **Segundos / Quadros** e controles de zoom.
 1. Clique em um espaço vazio da faixa para posicionar, arraste a borda de uma barra para reajustar o tempo, arraste o corpo dela para deslizá-la, dê um duplo clique em uma barra de som para ouvir o áudio do Wwise ou clique em **+ Adicionar no cursor** para inserir um evento ou janela de gráfico seguros.
+1. O editor de gráficos de ações e a linha do tempo mostram os IDs e os nomes conhecidos das tags de quadro. Após ajustar o tempo de um clipe, verifique os gráficos e espaços de mesclagem listados. Em Espaços de mesclagem, compare o fim do gráfico e as janelas de velocidade com a última fase do clipe 0. Os avisos são estimativas e nunca alteram outros arquivos.
 1. Clicar em qualquer barra alterna para **Movimentos e animação > Evento**, exibindo controles amigáveis (seletor de sons do Wwise com prévia, seletores de referência do gráfico, controles deslizantes/dicas), **Somente este movimento** / **Aplicar a todos** escopo, **Duplicar** / **Excluir** e um painel expansível **Campos avançados / brutos** painel retrátil.
 1. Na vista central, **Viewport / Grafo de combos / Dividir** abre os nós e ramificações locais do gráfico; os acessos a gráficos externos e conjuntos compartilhados são contados ao lado do grafo.
 
@@ -3569,7 +3571,7 @@ Consulte os erros e avisos identificados na [Biblioteca de códigos de erro](#er
 
 O índice completo de mensagens está armazenado com este Wiki nos arquivos abaixo, pois o GitHub limita o texto que uma página pode exibir. Os arquivos contêm todas as mensagens indexadas, suas origens e grupos de resolução. O arquivo JSON é destinado a ferramentas de busca e assistentes de IA.
 
-[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=3a8c6899a3eac1452603b7ae0aba43f2c9863e009dff29f5b4d15e97e25f2e3d)
+[Índice completo de mensagens (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pt-BR/index.json#sha256=c22bb875b1a96a4bc5ed19e7becc36a68f5e02edf0e40ce810534c1fff6406fd)
 
 Busque o código exato da mensagem, do registro em tempo real ou do relatório de diagnóstico. Maiúsculas e minúsculas fazem diferença. O mesmo código pode ter detalhes diferentes; guarde a mensagem completa e a ação que o provocou.
 
@@ -3926,4 +3928,4 @@ Se não houver código ou detalhe útil, use Relatar um problema e anexe o relat
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

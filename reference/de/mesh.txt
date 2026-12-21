@@ -9557,4 +9557,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

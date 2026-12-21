@@ -92,4 +92,4 @@ Schreiben, Prüfen oder Veröffentlichen der Ausgabe ist fehlgeschlagen. Prüfen
 
 Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Ursache in den begleitenden Details steht. Notieren Sie Vorgang, vollständige Meldung, Anwendungs-/Hilfsprogrammversion und reproduzierbare Eingabe. Öffnen Sie den letzten angenommenen Arbeitsstand; melden Sie wiederholte Fehler, statt den Vorgang zu erzwingen.
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

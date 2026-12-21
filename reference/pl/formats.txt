@@ -1556,4 +1556,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

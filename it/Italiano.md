@@ -362,6 +362,7 @@ Prova nomi di funzioni, nomi di schede, tipi di file, etichette di campo o sinto
 - Estrai i contenuti selezionati o filtrati in cartelle separate.
 - Usa **Ricerca oggetto** quando un nome/categoria/icona è un punto di partenza migliore di un percorso grezzo; le categorie di armature ed equipaggiamenti per cavalli vengono dedotte dai nomi degli oggetti, dagli ID e dai metadati del gioco, ove possibile.
 - In Ricerca oggetto, seleziona Navi per sfogliare equipaggiamento, progetti e materiali navali. Seleziona Solo oggetti del DLC per mostrare i nuovi oggetti di qualsiasi categoria; gli oggetti del gioco base aggiornati dal DLC sono esclusi. I conteggi delle categorie seguono la casella e il filtro viene ricordato alla riapertura. Cancella lo reimposta.
+- «Nascondi oggetti non equipaggiabili» controlla gli avvisi, l’equipaggiamento nascosto o di prova e i modelli del giocatore. Seleziona «Armature maschili» o «Armature femminili» per filtrare per modello. I pezzi condivisi compaiono in entrambi gli elenchi. «Tutte le armature» include i casi incerti. L’uso in gioco resta da verificare. «Cancella» azzera i filtri.
 - Gli ingranaggi dell’Abisso inseribili negli alloggiamenti si trovano in Progression / Reward, sotto Skill o Stat. Le indicazioni dello slot di equipaggiamento non collocano questi oggetti nelle categorie delle armature.
 - Usa **Ricerca corpi e volti** per esplorare modelli e varianti, incluse creature e cavalcature, con miniature e un'anteprima interattiva indipendente.
 - Usa **Ricerca PNG** per trovare un PNG per nome o ID ed elencare ogni pezzo indicato dal suo file di aspetto: armatura, corpo, testa e capelli, ciascuno con il suo file `.pac` .
@@ -2390,6 +2391,7 @@ L'importazione mantiene le dimensioni e la posizione con cui è stata esportata;
 
 1. Quando **Movimenti e animazione** è aperto, il **Sequenziatore** si estende a tutta larghezza nella parte inferiore della finestra. Le tracce sono raggruppate in **Combattimento**, **Audio ed effetti** e **Altri eventi** sezioni con una **Suoni** traccia, **Mostra tutte le corsie** selettore, **Secondi / Fotogrammi** e i controlli di zoom.
 1. Fai clic su uno spazio vuoto della traccia per spostarti, trascina il bordo di una barra per riposizionarne i tempi, trascinane il corpo per spostarla, fai doppio clic su una barra audio per ascoltare Wwise o fai clic su **+ Aggiungi alla testina** per inserire un evento o una finestra sicura del grafico.
+1. L’editor dei grafici delle azioni e la sequenza temporale mostrano gli ID e i nomi noti dei tag dei fotogrammi. Dopo aver modificato i tempi di una clip, controlla i grafici e gli spazi di fusione elencati. In Spazi di fusione, confronta la fine del grafico e le finestre di velocità con l’ultima fase della clip 0. Gli avvisi sono stime e non modificano mai gli altri file.
 1. Fare clic su una barra passa a **Movimenti e animazione > Evento**, mostrando controlli intuitivi (selettore suoni Wwise con anteprima, selettori di riferimento del grafico, cursori/suggerimenti), **Solo questo movimento** / **Applica a tutti** ambito, **Duplica** / **Elimina** e un pannello espandibile **Campi avanzati / grezzi** riquadro.
 1. Nella vista centrale, **Vista 3D / Grafo combo / Diviso** apre i nodi e i rami locali del grafico; i collegamenti a grafici esterni e set condivisi sono conteggiati accanto al grafo.
 
@@ -3567,7 +3569,7 @@ Consulta gli errori e gli avvisi con nome nella [Biblioteca dei codici di errore
 
 L'indice completo dei messaggi è conservato con questo Wiki nei file seguenti, perché GitHub limita il testo visualizzabile in una pagina. I file includono ogni messaggio indicizzato, la sua origine e il gruppo di rimedi. Il file JSON è destinato agli strumenti di ricerca e agli assistenti IA.
 
-[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=5cca8bc1cb316ab994c828a4824818da4a5d94eceecda85e743d1296d33123c0)
+[Indice completo dei messaggi (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/it/index.json#sha256=a5a6d77698dcf3aba5b16e11b0648f3510d398d46609c295d0a9fa1d668a9934)
 
 Cerca il codice esatto del messaggio, del registro in tempo reale o del rapporto diagnostico. Maiuscole e minuscole sono distinte. Lo stesso codice può avere dettagli diversi; conserva il messaggio completo e l'azione che lo ha provocato.
 
@@ -3924,4 +3926,4 @@ Se non compare un codice o dettaglio utile, usa Segnala un problema e allega il 
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

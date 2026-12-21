@@ -9557,4 +9557,4 @@ Le composant s'est arrêté ou a transmis une erreur dont la cause exacte figure
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

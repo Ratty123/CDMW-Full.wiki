@@ -92,4 +92,4 @@ Writing, validating or publishing the output failed. Inspect the destination, fr
 
 The component stopped or forwarded an error whose exact cause is in the accompanying detail. Record the action, full message, application/helper version and reproducible input. Reopen the last accepted work; report repeated failures instead of forcing the operation.
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

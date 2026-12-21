@@ -1609,4 +1609,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `DDS streaming changed mip {}`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

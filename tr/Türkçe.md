@@ -362,6 +362,7 @@ Yapılandırma dosyası ve önbellek, çalıştırılabilir veya yerel kaynak ö
 - Seçilen veya filtrelenen içeriği ayrı dosyalı klasörlere çıkarın.
 - Kullanın **Öğe Bulucu** bir ad/kategori/simge ham yoldan daha iyi bir başlangıç ​​noktası olduğunda; zırh ve at teçhizatı kategorileri, mümkün olduğunda öğe adlarından, kimliklerden ve oyun meta verilerinden çıkarılır.
 - Öğe Bulucu’da Gemiler’i seçerek gemi ekipmanlarını, planlarını ve malzemelerini inceleyin. Her kategoride yalnızca yeni eklenen eşyaları görmek için Yalnızca DLC eşyaları kutusunu işaretleyin; DLC tarafından güncellenen temel oyun eşyaları dahil edilmez. Kategori sayıları kutunun durumuna göre değişir ve bulucuyu yeniden açtığınızda filtre korunur. Temizle düğmesi filtreyi sıfırlar.
+- “Kuşanılamayanları gizle” eşya uyarılarını, test ekipmanlarını, gizli ekipmanları ve oyuncu modellerini kontrol eder. Modele göre süzmek için “Erkek zırhları” veya “Kadın zırhları” seçeneğini kullanın. Ortak parçalar her iki listede görünür. “Tüm zırhlar” uyumu bilinmeyenleri de içerir. Oyunda kullanım garantisi yoktur. “Temizle” filtreleri sıfırlar.
 - Yuvalara takılabilen Abyss Gear öğelerini Progression / Reward altında Skill veya Stat grubunda bulabilirsiniz. Ekipman yuvası bilgileri bu öğeleri zırh kategorilerine taşımaz.
 - Kullanın **Vücut ve Yüz Bulucu** ile yaratıklar ve binekler dahil karakter modellerini ve görünüm çeşitlerini, küçük resimler ve bağımsız etkileşimli önizlemeyle inceleyin.
 - Kullanın **NPC Bulucu** ile bir NPC'yi adına ya da kimliğine göre bulun ve görünüm dosyasının listelediği her parçayı listeleyin: zırh, gövde, baş ve saç, her biri kendi `.pac` dosyasıyla birlikte.
@@ -2388,6 +2389,7 @@ Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun y
 
 1. Ne zaman **Hamleler ve Animasyon** açıkken, tam genişlikteki **Sekanslayıcı** pencerenin alt kısmını kaplar. İzler daraltılabilir **Savaş**, **Ses ve Efektler** ve **Diğer Olaylar** özel bir bölümü olan kesitler: **Sesler** iziyle, **Tüm şeritleri göster** geçiş düğmesi, **Saniye / Kare** anahtarı ve yakınlaştırma denetimleri.
 1. Konuma atlamak için boş iz alanına tıklayın, süresini değiştirmek için çubuğun kenarını sürükleyin, kaydırmak için gövdesini sürükleyin, Wwise sesini duymak için ses çubuğuna çift tıklayın veya şuna tıklayın: **+ Oynatma kafasında ekle** güvenli bir grafik olayı veya penceresi eklemek için.
+1. Eylem Çizelgesi Düzenleyicisi ve zaman çizelgesi, kare etiketlerinin kimliklerini ve bilinen adlarını gösterir. Bir klibin zamanlamasını değiştirdikten sonra listelenen çizelgeleri ve karıştırma alanlarını kontrol edin. Karıştırma alanlarında çizelgenin bitişini ve hız aralıklarını 0 numaralı klibin son evresiyle karşılaştırın. Uyarılar tahminlere dayanır ve diğer dosyaları değiştirmez.
 1. Herhangi bir çubuğa tıklamak şuna geçer: **Hamleler ve Animasyon > Olay**, kullanıcı dostu denetimleri (önizlemeli Wwise ses seçici, grafik başvuru seçicileri, kaydırıcılar/ipuçları) **Yalnızca bu hamle** / **Tümüne uygula** kapsam, **Çoğalt** / **Sil** ve genişletilebilir **Gelişmiş / Ham alanlar** çekmecesi.
 1. Orta görünümde, **Görünüm alanı / Kombo Grafiği / Böl** grafiğin düğümlerini ve yerel dallarını açar; harici grafik ve paylaşılan set bağlantıları grafiğin yanında sayılır.
 
@@ -3567,7 +3569,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=ec3e3a513deee3305da8b4a34e67f7d70e1083ac017249f6b89e0ca6acfb24e1)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=fb7c41f3f673c53e36c6bf74b16e1c6a3c3d533203ed532a60a28584c5403070)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3924,4 +3926,4 @@ Kod veya yararlı ayrıntı gösterilmiyorsa Sorun Bildir'i kullanın ve gözden
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

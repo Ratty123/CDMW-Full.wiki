@@ -362,6 +362,7 @@ Essayez les noms de fonctionnalités, les noms d'onglets, les types de fichiers,
 - Extraire le contenu sélectionné ou filtré vers des dossiers libres.
 - Utilisez **Recherche d’objets** quand un nom/une catégorie/une icône est un meilleur point de départ qu'un chemin brut ; Les catégories d'armures et d'équipements équestres sont déduites des noms d'objets, des identifiants et des métadonnées du jeu lorsque cela est possible.
 - Dans la recherche d’objets, sélectionnez Navires pour parcourir les équipements, plans et matériaux de navires. Cochez Objets du DLC uniquement pour afficher les nouveaux objets de chaque catégorie ; les objets du jeu de base modifiés par le DLC sont exclus. Les nombres affichés par catégorie suivent cette case et le filtre est conservé à la réouverture. Effacer le réinitialise.
+- « Masquer les objets non équipables » vérifie les avertissements, les équipements de test ou cachés et les modèles de joueur. Choisissez « Armures masculines » ou « Armures féminines » selon le modèle. Les pièces communes figurent dans les deux listes. « Toutes les armures » inclut les cas incertains. L’utilisation en jeu reste à vérifier. « Effacer » réinitialise ces filtres.
 - Les engrenages de l’Abysse à sertir se trouvent dans Progression / Reward, sous Skill ou Stat. Les indications d’emplacement d’équipement ne classent pas ces objets parmi les armures.
 - Utilisez **Recherche de corps et visages** pour parcourir les modèles et variantes, y compris les créatures et montures, avec des miniatures et un aperçu interactif indépendant.
 - Utilisez **Recherche de PNJ** pour trouver un PNJ par nom ou ID et lister chaque pièce que liste son fichier d'apparence : armure, corps, tête et cheveux, chacune avec son fichier `.pac` .
@@ -2394,6 +2395,7 @@ L'import garde la taille et la position avec lesquelles il a été exporté ; **
 
 1. Quand **Mouvements et animation** est ouvert, le **Séquenceur** s’étend sur toute la largeur en bas de la fenêtre. Les pistes sont regroupées en **Combat**, **Audio et effets** et **Autres événements** sections avec une **Sons** piste, **Afficher toutes les pistes** bouton, **Secondes / Images** et des contrôles de zoom.
 1. Cliquez sur une piste vide pour déplacer la lecture, faites glisser le bord d’une barre pour la recaler, son corps pour la déplacer, double-cliquez une barre sonore pour écouter l’audio Wwise, ou cliquez sur **+ Ajouter à la tête de lecture** pour insérer un événement ou une fenêtre sûre du diagramme.
+1. L’éditeur de graphes d’actions et la chronologie affichent les identifiants des balises d’image et leurs noms connus. Après avoir modifié le minutage d’un clip, vérifiez les graphes et espaces de mélange indiqués. Dans Espaces de mélange, comparez la fin du graphe et les plages de vitesse à la dernière phase du clip 0. Les avertissements sont des estimations et ne modifient jamais les autres fichiers.
 1. Cliquer sur une barre bascule vers **Mouvements et animation > Événement**, affichant des contrôles conviviaux (sélecteur de sons Wwise avec préécoute, sélecteurs de référence de diagramme, curseurs/indications), **Seulement ce mouvement** / **Appliquer à tous** périmètre, **Dupliquer** / **Supprimer** et un panneau dépliable **Champs avancés / bruts** tiroir.
 1. Dans la vue centrale, **Vue 3D / Graphe de combos / Scindé** ouvre les nœuds et branches locales du diagramme ; les pistes vers des diagrammes externes et des ensembles partagés sont comptées à côté du graphe.
 
@@ -3571,7 +3573,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=45d6beff3710f7db3dd44ac359164d1b5e6021ae4124cbd3e2f62d1b9a1e5b39)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=33c1e48088d2811996a7bc222e329a29e9c8ef6e9a7fda5f2f6fb2166bc613d8)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3928,4 +3930,4 @@ Si aucun code ou détail utile n'apparaît, utilisez Signaler un problème et jo
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

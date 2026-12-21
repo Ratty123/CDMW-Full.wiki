@@ -213,4 +213,4 @@ Estos códigos proceden del proceso de archivos, su conexión con CDMW o la recu
 
 **Fuente**: [`archive_backend_client.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/shell/archive_backend_client.py)
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

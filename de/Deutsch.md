@@ -362,6 +362,7 @@ Versuchen Sie Funktionsnamen, Registerkartennamen, Dateitypen, Feldbeschriftunge
 - Ausgewählte oder gefilterte Inhalte in einzelne Ordner extrahieren.
 - Verwenden Sie **Gegenstandsfinder** wenn ein Name/eine Kategorie/ein Symbol besser ist Ausgangspunkt als ein Rohpfad; Rüstungs- und Pferdeausrüstungskategorien werden nach Möglichkeit aus Gegenstandsnamen, IDs und Spielmetadaten abgeleitet.
 - Wählen Sie im Gegenstandsfinder Schiffe, um Schiffsausrüstung, Baupläne und Materialien zu durchsuchen. Aktivieren Sie Nur DLC-Gegenstände, um in jeder Kategorie neu hinzugekommene Gegenstände anzuzeigen; vom DLC aktualisierte Gegenstände des Grundspiels sind ausgeschlossen. Die Kategorieanzahlen richten sich nach dem Kontrollkästchen. Der Filter bleibt beim erneuten Öffnen des Finders erhalten. Leeren setzt ihn zurück.
+- „Nicht anlegbare Teile ausblenden“ prüft Warnungen, Testausrüstung, versteckte Teile und Spielermodelle. „Männliche Rüstung“ und „Weibliche Rüstung“ filtern nach Spielermodell. Gemeinsame Teile erscheinen in beiden Listen. „Alle Rüstungen“ zeigt auch unklare Fälle. Die Nutzbarkeit im Spiel bleibt ungeprüft. „Leeren“ setzt die Filter zurück.
 - Sockelbare Abyss-Ausrüstung finden Sie unter Progression / Reward in Skill oder Stat. Hinweise auf Ausrüstungsplätze ordnen diese Gegenstände nicht den Rüstungskategorien zu.
 - Verwenden Sie **Körper- und Gesichtssuche** zum Durchsuchen von Charaktermodellen und Aussehensvarianten einschließlich Kreaturen und Reittieren, mit Miniaturen und eigener interaktiver Vorschau.
 - Verwenden Sie **NPC-Finder** , um einen NPC nach Name oder ID zu finden und jedes Teil aufzulisten, das seine Aussehensdatei aufführt: Rüstung, Körper, Kopf und Haare, jeweils mit seiner `.pac` -Datei.
@@ -2345,6 +2346,7 @@ Der Import behält die Größe und Position, mit der er exportiert wurde; **An O
 
 1. Wann **Bewegungen & Animation** geöffnet ist, spannt sich der **Sequenzer** über die gesamte Breite am unteren Rand des Fensters. Spuren sind gruppiert in einklappbare **Kampf**, **Audio & Effekte** und **Weitere Ereignisse** Bereiche mit einer eigenen **Klänge** Spur, **Alle Spuren anzeigen** Umschalter, **Sekunden / Bilder** Umschalter und Zoom-Steuerung.
 1. Klicken Sie auf leeren Spurplatz zum Springen, ziehen Sie einen Balkenrand zum Umterminieren, ziehen Sie den Balken zum Verschieben, doppelklicken Sie einen Soundbalken für Wwise-Audio oder klicken Sie auf **+ Am Abspielkopf hinzufügen** , um ein sicheres Diagrammereignis oder Zeitfenster einzufügen.
+1. Der Aktionsdiagramm-Editor und die Zeitleiste zeigen die IDs und bekannten Namen der Frame-Tags an. Prüfe nach einer Zeitänderung am Clip die aufgelisteten Diagramme und Mischräume. Vergleiche unter „Mischräume“ das Diagrammende und die Geschwindigkeitsfenster mit der letzten Phase von Clip 0. Die Warnungen beruhen auf Schätzungen und ändern keine anderen Dateien.
 1. Ein Klick auf einen Balken wechselt zu **Bewegungen & Animation > Ereignis**, mit übersichtlichen Steuerelementen (Wwise-Soundauswahl mit Vorschau, Diagramm-Referenzauswahl, Regler/Hinweise), **Nur diese Bewegung** / **Auf alle anwenden** Bereich, **Duplizieren** / **Löschen** und eine ausklappbare **Erweitert / Rohfelder** Schublade.
 1. In der Mittelansicht **Ansichtsfenster / Combo-Diagramm / Geteilt** öffnet die Knoten und lokalen Verzweigungen des Diagramms; Verweise auf externe Diagramme und gemeinsame Sätze werden neben dem Graphen gezählt.
 
@@ -3521,7 +3523,7 @@ Benannte Fehler und Warnungen finden Sie in der [Fehlercode-Bibliothek](#error_c
 
 Der vollständige Meldungsindex liegt in den unten verlinkten Dateien dieses Wikis, da GitHub die darstellbare Textmenge einer Seite begrenzt. Die Dateien enthalten jede erfasste Meldung, ihre Quelle und die zugehörige Abhilfegruppe. Die JSON-Datei ist für Suchwerkzeuge und KI-Assistenten gedacht.
 
-[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=a8d90907d5039b84a26e973fdb62b28c0de04e7ccf0830d31ce068d02a948a4f)
+[Vollständiger Meldungsindex (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/de/index.json#sha256=645b90556ac363df86dc1060b86bbdeaac138da089057f3fbc9829e7dbc52252)
 
 Suchen Sie nach dem genauen Code aus der Meldung, dem Live-Protokoll oder dem Diagnosebericht. Groß- und Kleinschreibung sind relevant. Derselbe Code kann unterschiedliche Details haben; bewahren Sie die vollständige Meldung und den auslösenden Vorgang auf.
 
@@ -3878,4 +3880,4 @@ Wenn kein Code oder hilfreiches Detail erscheint, verwenden Sie Problem melden u
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

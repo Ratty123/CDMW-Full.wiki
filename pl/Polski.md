@@ -362,6 +362,7 @@ Wypróbuj nazwy funkcji, nazwy kart, typy plików, etykiety pól lub objawy, tak
 - Wyodrębnij wybraną lub przefiltrowaną zawartość do luźnych folderów.
 - Użyj **Wyszukiwarka przedmiotów** kiedy nazwa/kategoria/ikona jest lepszym punktem wyjścia niż nieprzetworzona ścieżka; jeśli to możliwe, kategorie zbroi i sprzętu dla koni są ustalane na podstawie nazw przedmiotów, identyfikatorów i metadanych gry.
 - W wyszukiwarce przedmiotów wybierz Statki, aby przeglądać wyposażenie, projekty i materiały do statków. Zaznacz Tylko przedmioty z DLC, aby w każdej kategorii wyświetlać nowe przedmioty; przedmioty z podstawowej gry zmienione przez DLC są wykluczone. Liczniki kategorii uwzględniają to pole, a filtr jest zapamiętywany po ponownym otwarciu wyszukiwarki. Wyczyść go resetuje.
+- Opcja „Ukryj sprzęt nie do założenia” sprawdza ostrzeżenia, sprzęt testowy i ukryty oraz modele graczy. Wybierz „Zbroje męskie” lub „Zbroje damskie”, aby filtrować według modelu. Wspólne części są na obu listach. „Wszystkie zbroje” obejmują też niepewne przypadki. Możliwość użycia w grze wymaga potwierdzenia. „Wyczyść” resetuje filtry.
 - Przekładnie Otchłani do osadzania w gniazdach znajdziesz w Progression / Reward, w grupach Skill lub Stat. Wskazówki dotyczące miejsca wyposażenia nie przypisują tych przedmiotów do kategorii pancerza.
 - Użyj **Wyszukiwarka ciał i twarzy** do przeglądania modeli i wariantów wyglądu, w tym stworzeń i wierzchowców, z miniaturami i niezależnym interaktywnym podglądem.
 - Użyj **Wyszukiwarka NPC** , aby znaleźć NPC po nazwie lub ID i wyświetlić każdy element z jego pliku wyglądu: zbroję, ciało, głowę i włosy, każdy z plikiem `.pac` .
@@ -2356,6 +2357,7 @@ Import zachowuje rozmiar i położenie, z jakimi go wyeksportowano; **Dopasuj do
 
 1. Kiedy **Ruchy i animacja** jest otwarta, pełnej szerokości **Sekwencer** rozciąga się u dołu okna. Ścieżki są pogrupowane w zwijane **Walka**, **Dźwięk i efekty** i **Inne zdarzenia** sekcje z dedykowaną **Dźwięki** ścieżką, **Pokaż wszystkie tory** przełącznik, **Sekundy / Klatki** przełącznik i kontrolki powiększenia.
 1. Kliknij puste miejsce ścieżki, aby przewinąć, przeciągnij krawędź paska, aby zmienić jego czas, przeciągnij środek paska, aby go przesunąć, kliknij dwukrotnie pasek dźwięku, aby odsłuchać jego dźwięk Wwise, lub kliknij **+ Dodaj przy głowicy** aby wstawić bezpieczne zdarzenie lub okno schematu.
+1. Edytor wykresów akcji i oś czasu pokazują identyfikatory oraz znane nazwy znaczników klatek. Po zmianie czasu klipu sprawdź wymienione wykresy i przestrzenie mieszania. W sekcji Przestrzenie mieszania porównaj koniec wykresu i okna prędkości z ostatnią fazą klipu 0. Ostrzeżenia są szacunkowe i nigdy nie zmieniają innych plików.
 1. Kliknięcie dowolnego paska przełącza na **Ruchy i animacja > Zdarzenie**, pokazując przyjazne kontrolki (wybór dźwięku Wwise z podglądem, selektory odwołań schematu, suwaki/podpowiedzi), **Tylko ten ruch** / **Zastosuj do wszystkich** zakres, **Duplikat** / **Usuń** oraz rozwijany **Pola zaawansowane / surowe** panel.
 1. W widoku środkowym **Rzutnia / Graf kombo / Podział** otwiera węzły i lokalne gałęzie schematu; powiązania z zewnętrznymi schematami i wspólnymi zestawami są zliczane obok grafu.
 
@@ -3532,7 +3534,7 @@ Nazwane błędy i ostrzeżenia znajdziesz w [Biblioteka kodów błędów](#error
 
 Pełny indeks komunikatów znajduje się w poniższych plikach tego Wiki, ponieważ GitHub ogranicza ilość tekstu wyświetlanego na jednej stronie. Pliki zawierają każdy zindeksowany komunikat, źródło i grupę sposobów naprawy. Plik JSON jest przeznaczony dla wyszukiwarek i asystentów SI.
 
-[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=d07ce55676eaee6bb5087feab6cf9db3fd5ebdd3bb851cad6cbc54d847440ee4)
+[Pełny indeks komunikatów (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/pl/index.json#sha256=afce2819b0289e708c736ec25f0bac2c2ae556d80932c4b7ab52715ff7414528)
 
 Wyszukaj dokładny kod z komunikatu, dziennika na żywo lub raportu diagnostycznego. Wielkość liter ma znaczenie. Ten sam kod może mieć różne szczegóły; zachowaj pełny komunikat i czynność, która go wywołała.
 
@@ -3889,4 +3891,4 @@ Gdy nie ma kodu ani przydatnych szczegółów, użyj Zgłoś problem i dołącz 
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

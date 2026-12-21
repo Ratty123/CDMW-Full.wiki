@@ -362,6 +362,7 @@ Try feature names, tab names, file types, field labels, or symptoms such as `nat
 - Extract selected or filtered content to loose folders.
 - Use **Item Finder** when a name/category/icon is a better starting point than a raw path; armor and horse gear categories are inferred from item names, IDs, and game metadata where possible.
 - In Item Finder, select Ships to browse ship equipment, blueprints and materials. Tick Only DLC items to show newly introduced items in any category; existing base-game items updated by DLC are excluded. Category counts follow the checkbox, and the filter is remembered when you reopen the finder. Clear resets it.
+- Hide unequippable gear checks item warnings, test and hidden gear, and player models. Choose Male armor or Female armor to filter by player model. Shared pieces appear in both. All armor includes unknown fits. These filters cannot confirm in-game use. Clear resets them.
 - Find socketable Abyss Gear under Progression / Reward, in Skill or Stat. Equipment-slot hints do not place these items in armor categories.
 - Use **Body & Face Finder** to browse character models and appearance variants, including creatures and mounts, with thumbnails and an independent interactive preview.
 - Use **NPC Finder** to find an NPC by name or ID and list every piece its appearance file lists: armour, body, head and hair, each with its `.pac` file.
@@ -2396,6 +2397,7 @@ The import keeps the size and position it was exported with; **Fit to Original**
 
 1. When **Moves & Animation** is open, the full-width **Sequencer** spans the bottom of the window. Tracks are grouped into collapsible **Combat**, **Audio & FX** and **Other Events** sections with a dedicated **Sounds** track, **Show all lanes** toggle, **Seconds / Frames** switch and zoom controls.
 1. Click empty track space to seek, drag a bar's edge to retime it, drag a bar's body to slide it, double-click a sound bar to hear its Wwise audio, or click **+ Add at playhead** to insert a safe chart event or window.
+1. The Action Chart Editor and timeline show frame tag IDs and known names. After retiming a clip, check the listed charts and blend spaces. Compare the chart end and speed windows with the final phase of clip 0 in Blend spaces. Warnings are estimates and never change other files.
 1. Clicking any bar switches to **Moves & Animation > Event**, showing friendly controls (Wwise sound picker with preview, chart reference pickers, sliders/hints), **Only this move** / **Apply to all** scope, **Duplicate** / **Delete** and an expandable **Advanced / Raw fields** drawer.
 1. In the centre view, **Viewport / Combo Graph / Split** opens the chart's nodes and local branches; external-chart and shared-set leads are counted beside the graph.
 
@@ -3573,7 +3575,7 @@ Look up named errors and warnings in the [Error Code Library](#error_code_librar
 
 The complete message index is stored with this Wiki in the files below because GitHub limits how much text one page can render. These files include every indexed message, source and recovery group. The JSON file is intended for search tools and AI helpers.
 
-[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=5e2cadc9788f24d0150d763c3b08e95e498e4f04243f24f03abf9ddf85423832)
+[Complete message index (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/en/index.json#sha256=3a72f86099d77a90cdd94deae7365bfa6ee6d0644697d6fa1afbc3865dc30633)
 
 Search for the exact code from the message, Live Log or diagnostic report. Codes are case-sensitive. The same code can have different details; retain the complete message and the action that triggered it.
 
@@ -3930,4 +3932,4 @@ When no code or useful detail is shown, use Report a Problem and attach the revi
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

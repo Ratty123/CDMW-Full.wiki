@@ -379,4 +379,4 @@
 
 - `Unknown Texture Workflow panel: {panel}`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

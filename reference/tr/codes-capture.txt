@@ -6,4 +6,4 @@ Yakalama ve karşılaştırma tanıları
 
 Bu kimlikler yakalama ve karşılaştırma araçlarından gelir. Bazıları başarıyı, diğerleri erişilemeyen veya referanstan farklı pencere, görüntü ya da karşılaştırmayı bildirir. Hedef pencereyi, odağı, yakalama izinlerini ve eşleşen referans koşullarını kontrol edin. Renk ve parlaklık farkları inceleme ipuçlarıdır; otomatik düzeltme veya oyun doğruluğu kanıtı değildir. Özgün görüntüyü ve tanı ayrıntılarını koruyun.
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

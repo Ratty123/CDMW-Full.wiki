@@ -392,6 +392,10 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 
 - `Export directory does not exist: {root}`
 
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ItemCatalogueRules.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ItemCatalogueRules.cs)
+
+- `Item catalogue rules are missing.`
+
 [`tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/crates/cdmw_archive/src/lib.rs)
 
 - `PATHC texture header is missing or invalid`
@@ -2277,6 +2281,10 @@ L'operazione non dispone di ingressi, selezioni, risultati corrispondenti o modi
 
 - `Text search query must not be empty.{detail}`
 
+[`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ItemCatalogueRules.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Core/ItemCatalogueRules.cs)
+
+- `Item catalogue rules are empty.`
+
 [`tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/dotnet_archive_backend/src/Cdmw.FullArchive.Worker/WorkerRuntime.cs)
 
 - `Worker request '{request.Operation}' has no valid payload.`
@@ -3768,4 +3776,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

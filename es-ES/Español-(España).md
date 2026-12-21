@@ -362,6 +362,7 @@ Pruebe nombres de funciones, nombres de pestañas, tipos de archivos, etiquetas 
 - Extraer contenido seleccionado o filtrado a carpetas sueltas.
 - Uso **Buscador de elementos** cuando un nombre/categoría/icono es un mejor punto de partida que una ruta sin formato; Las categorías de armaduras y equipo para caballos se infieren a partir de nombres de objetos, ID y metadatos del juego cuando sea posible.
 - En el Buscador de elementos, selecciona Barcos para explorar equipo, planos y materiales de barcos. Marca Solo objetos del DLC para mostrar los objetos nuevos en cualquier categoría; se excluyen los objetos del juego base actualizados por el DLC. Los recuentos de las categorías reflejan la casilla y el filtro se recuerda al volver a abrir el buscador. Limpiar lo restablece.
+- «Ocultar objetos no equipables» comprueba los avisos del objeto, el equipo oculto o de prueba y los modelos de jugador. Elige «Armadura masculina» o «Armadura femenina» para filtrar por modelo. Las piezas compartidas aparecen en ambas listas. «Todas las armaduras» incluye las de compatibilidad desconocida. El uso en el juego no está confirmado. «Limpiar» restablece los filtros.
 - Encontrarás los engranajes del Abismo que se insertan en ranuras en Progression / Reward, dentro de Skill o Stat. Las referencias a espacios de equipo no colocan estos objetos en categorías de armadura.
 - Uso **Buscador de cuerpos y rostros** para explorar modelos y variantes de apariencia, incluidas criaturas y monturas, con miniaturas y una vista previa interactiva independiente.
 - Uso **Buscador de PNJ** para buscar un PNJ por nombre o ID y enumerar cada pieza de su archivo de apariencia: armadura, cuerpo, cabeza y pelo, cada una con su archivo `.pac` .
@@ -2391,6 +2392,7 @@ La importación conserva el tamaño y la posición con que se exportó; **Ajusta
 
 1. Cuándo **Movimientos y animación** está abierta, el **Secuenciador** ocupa la parte inferior de la ventana. Las pistas se agrupan en **Combate**, **Audio y efectos** y **Otros eventos** secciones con una pista dedicada de **Sonidos** pista, **Mostrar todas las pistas** selector, **Segundos / Fotogramas** y controles de zoom.
 1. Haz clic en un espacio vacío de la pista para saltar a ese punto, arrastra el borde de una barra para reajustar su tiempo, arrastra su cuerpo para desplazarla, haz doble clic en una barra de sonido para oír su audio de Wwise o haz clic en **+ Añadir en el cabezal** para insertar un evento o ventana de gráfico seguros.
+1. El editor de gráficos de acciones y la línea de tiempo muestran los ID y los nombres conocidos de las etiquetas de fotograma. Tras ajustar el tiempo de un clip, revisa los gráficos y espacios de mezcla de la lista. En Espacios de mezcla, compara el final del gráfico y las ventanas de velocidad con la última fase del clip 0. Los avisos son estimaciones y nunca modifican otros archivos.
 1. Al hacer clic en cualquier barra se cambia a **Movimientos y animación > Evento**, mostrando controles claros (selector de sonidos de Wwise con vista previa, selectores de referencia de gráfico, deslizadores/pistas), **Solo este movimiento** / **Aplicar a todos** ámbito, **Duplicar** / **Eliminar** y un desplegable **Campos avanzados / sin procesar** panel desplegable.
 1. En la vista central, **Vista / Grafo de combos / Dividir** abre los nodos y ramas locales del gráfico; los enlaces a gráficos externos y conjuntos compartidos se muestran contados junto al grafo.
 
@@ -3569,7 +3571,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=4e3ef3834e8095ce40502e3811d4a1a27e4d2cacc1d8fd0db5fe029819ea5ca3)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-ES/index.json#sha256=2ed9438959cb1b67380c938b3b813052af2ee97e2bde2e0743dab4be96d6939f)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3926,4 +3928,4 @@ Si no aparece un código ni un detalle útil, usa Informar de un problema y adju
 
 ---
 
-CDMW `0.12.0-alpha.14` · `fc8975ce7449`
+CDMW `0.12.0-alpha.15` · `2314d4216c35`

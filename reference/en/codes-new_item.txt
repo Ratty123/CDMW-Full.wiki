@@ -637,4 +637,4 @@ These codes come from the item specification and authoring rules. The named fiel
 
 **Source**: [`rules.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/new_item/rules.py)
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

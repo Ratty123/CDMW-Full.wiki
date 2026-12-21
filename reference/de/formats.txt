@@ -1556,4 +1556,4 @@ Die Komponente hat angehalten oder einen Fehler weitergegeben, dessen genaue Urs
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

@@ -6908,4 +6908,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `{extension}: unknown origin {entry['origin']}`
 - `{extension}: unknown priority {entry['priority']}`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

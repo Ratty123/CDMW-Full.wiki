@@ -166,4 +166,4 @@ Komponent zatrzymał się lub przekazał błąd, którego dokładna przyczyna je
 - `Could not list languages: {error}`
 - `Load failed: {error}`
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

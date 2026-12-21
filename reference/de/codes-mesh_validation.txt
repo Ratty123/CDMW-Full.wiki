@@ -1945,4 +1945,4 @@ Diese Befunde stammen aus Netzlesen, Importprüfung, Operationsvalidierung und E
 
 **Quelle**: [`export_validation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/export_validation.py)
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

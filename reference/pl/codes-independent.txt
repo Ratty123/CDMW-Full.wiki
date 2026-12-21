@@ -54,4 +54,4 @@ To diagnostyka izolacji i dowodów dla eksperymentalnych niezależnych przedmiot
 
 **Źródło**: [`independent_item_isolation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/independent_item_isolation.py)
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15

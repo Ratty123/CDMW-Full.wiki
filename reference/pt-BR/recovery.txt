@@ -92,4 +92,4 @@ A gravação, validação ou publicação da saída falhou. Confira destino, esp
 
 O componente parou ou repassou um erro cuja causa exata está nos detalhes anexos. Registre a ação, mensagem completa, versão do aplicativo/auxiliar e uma entrada reproduzível. Reabra o último trabalho aceito; relate falhas recorrentes em vez de forçar a operação.
 
-CDMW 0.12.0-alpha.14
+CDMW 0.12.0-alpha.15
