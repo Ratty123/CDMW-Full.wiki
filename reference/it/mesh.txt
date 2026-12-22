@@ -95,6 +95,11 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 
 - `Action {action} needs {', '.join(missing)}.`
 
+[`cdmw/mcp/mesh_tattoo_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tattoo_tools.py)
+
+- `Action {action} needs {', '.join(missing)}.`
+- `The output folder does not exist: {folder}`
+
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Mesh Editor unavailable: {reason}`
@@ -269,6 +274,10 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 [`cdmw/services/mesh_body_hiding.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_body_hiding.py)
 
 - `No prefab binds {', '.join((PurePosixPath(p).name for p in missing))}; its body hiding is unchanged.`
+
+[`cdmw/services/mesh_build_combine_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_build_combine_service.py)
+
+- `A selected file is missing. Check the builds again.`
 
 [`cdmw/services/mesh_collision_volumes.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_collision_volumes.py)
 
@@ -461,6 +470,7 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 
 [`cdmw/ui/mesh_editor/blender_bridge_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/blender_bridge_flow.py)
 
+- `Game folder not found: {new_game}`
 - `Motion & Combat is unavailable in this window.`
 
 [`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
@@ -856,7 +866,6 @@ Un file o una cartella di origine non esiste più. Controlla il percorso configu
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
 
-- `Authoring is unavailable under the current output policy`
 - `Replacement is unavailable`
 - `This model's own materials or textures are missing, so only Keep Original Materials is available. The game's textures will be drawn on this model's UVs and will look mixed up unless its UVs match the original layout. Put the model's MTL and textures next to it, then import again.`
 - `Translucency is unavailable for this mesh.`
@@ -1750,7 +1759,8 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Part {index} has no UV set beyond UV0: a game file's UV1 is not decoded here, and an imported model carries extra sets only when its file has them.`
-- `The Mesh Editor shows LOD {shown}; a {fmt.upper() or 'mesh'} file's other LODs are not decoded here. Only a PAMLOD's stored levels can be read.`
+- `The Mesh Editor shows LOD {shown}; a {fmt.upper() or 'mesh'} file's other LODs are not decoded here. Only a PAC's or PAMLOD's stored levels can be read.`
+- `The stored LODs of {path} use a layout that is not decoded here.`
 
 [`cdmw/modding/mesh_exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_exporter.py)
 
@@ -2047,6 +2057,10 @@ Il lettore ha trovato intestazione, codifica o struttura inattese, oppure dati i
 
 - `Preview status parse failed: {exc}`
 - `mesh must be ParsedMesh`
+
+[`cdmw/ui/mesh_editor/tattoo_body_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tattoo_body_lookup.py)
+
+- `{self._path} has incomplete or ambiguous dependencies.`
 
 [`cdmw/workers/mesh_editor_aux_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_aux_workers.py)
 
@@ -2626,6 +2640,16 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 - `box min must not be above box max on any axis.`
 
+[`cdmw/mcp/mesh_tattoo_design_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tattoo_design_tools.py)
+
+- `data must be a picture file in base64.`
+- `path must be the full path of an existing file or folder.`
+
+[`cdmw/mcp/mesh_tattoo_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tattoo_tools.py)
+
+- `output_path must be a full path ending in {_SAVES[action]}.`
+- `path must be the full path of an existing {' or '.join(_READS_FILE[action])} file.`
+
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Replace from Archive plan cannot be built.`
@@ -3045,6 +3069,12 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Item set dependencies do not match the selected mesh`
 - `Item set selection no longer matches its parts`
 - `Topology edits must stay within one source file`
+- `{part.name} would have {total} vertices; a game file part holds at most {TOPOLOGY_MAX_PAC_VERTEX_COUNT}. Select fewer faces.`
+
+[`cdmw/services/mesh_item_set_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_physics.py)
+
+- `Invalid cloth reset request.`
+- `Invalid jiggle reset request.`
 
 [`cdmw/services/mesh_item_set_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_references.py)
 
@@ -3068,6 +3098,7 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 [`cdmw/services/mesh_lod_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_lod_output.py)
 
 - `Shape transfer requires a validated multi-LOD PAC with unchanged topology.`
+- `The broken LODs of this mesh were not rebuilt: {refused}`
 
 [`cdmw/services/mesh_morph_draft.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_morph_draft.py)
 
@@ -3105,6 +3136,12 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Unexpected {what} entry: {item.name}`
 - `{path.name} is not a kept 3D PBR Paint part this CDMW reads.`
 - `{what} must be a plain folder`
+
+[`cdmw/services/mesh_pbr_paint_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_output.py)
+
+- `Cannot restore baked material draft: {exc}`
+- `Invalid baked material draft manifest.`
+- `Invalid baked material image path.`
 
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
@@ -3498,6 +3535,26 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `The skeleton edit cannot be applied to {resolved}: {exc}`
 - `{part.name} has an invalid imported joint.`
 
+[`cdmw/services/mesh_tattoo_design.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_design.py)
+
+- `The canvas must be {MIN_CANVAS} to {MAX_CANVAS} pixels on each side.`
+- `The drawing must be an SVG.`
+- `{what} must be numbers.`
+- `{what}'s taper must be from 0 to 1, or two such numbers: its start and its end.`
+- `{what}'s width must be from 0 to {MAX_CANVAS}.`
+- `{what}'s width must be one number, or one for each point.`
+
+[`cdmw/services/mesh_tattoo_layout.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_layout.py)
+
+- `Unexpected tattoo entry: {child.name}`
+
+[`cdmw/services/mesh_tattoo_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_picture.py)
+
+- `This is not a picture CDMW reads. Save it as PNG, JPEG, WebP or SVG first.`
+- `background must be auto, keep, light or dark.`
+- `crop must be [left, top, right, bottom] from 0 to 1, with left before right and top before bottom.`
+- `levels must be two numbers from 0 to 1, the smaller one first.`
+
 [`cdmw/services/mesh_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_translucency.py)
 
 - `Animated glow cannot share a part with translucency.`
@@ -3535,6 +3592,10 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 [`cdmw/ui/mesh_editor/actions.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/actions.py)
 
 - `Mesh Editor action keys must be unique.`
+
+[`cdmw/ui/mesh_editor/blender_bridge_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/blender_bridge_flow.py)
+
+- `The open mesh cannot be placed with the archive models: {exc}`
 
 [`cdmw/ui/mesh_editor/body_hiding_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/body_hiding_panel.py)
 
@@ -3715,6 +3776,7 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 - `A PAC alone cannot contain these texture or material changes. Use Build Mod to include their companion files.`
 - `Body hiding requires a game archive mesh, not a standalone local file.`
+- `Cannot combine material edits for {path}`
 - `Export Mesh File cannot contain texture or material authoring changes`
 - `Export PAC As requires a PAC mesh and a .pac destination.`
 - `FBX sidecar is required for editable mesh package import.`
@@ -4287,20 +4349,32 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 
 - `Lets the net veil and layered glass replace any equipment material, including ones the source checks refuse (Cloth, Cloth_Ver2 and others). Every row of the material is deleted and written anew; only the textures kept below carry over. Colours the source mixes from dye or layers are lost.`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo/host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo/host.rs)
+
+- `The camera cannot look there.`
+- `keep_colours must be true or false`
+- `layer must be front, forward, backward or back`
+- `name must be one line of at most 120 letters`
+- `whole must be front, back, left or right`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_bake.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_bake.rs)
+
+- `the picture must be between 1 and 8192 pixels on each side`
+- `the tattoo layout holds a UV that is not a number`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_project.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_project.rs)
+
+- `a tattoo in the project has a value that is not a number`
+- `it is not a tattoo project this version reads`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
 
-- `Auto Unwrap may split vertices and requires Free Edit output`
 - `Base mesh cannot be deleted`
 - `Base mesh cannot be reordered`
 - `Body and garment Parts must be different`
-- `Cleanup that changes topology requires Free Edit output`
-- `Create Part requires selected faces and Free Edit output`
 - `Deleting whole parts requires Free Edit. To remove a part from the exported PAC, untick Include instead.`
-- `Extrude requires Free Edit output`
-- `Mirrored geometry requires Free Edit output`
 - `Preserve each vertex's local offset from the body. This mode can bend a connected piece. Inward tightening requires Surface or Rigid component.`
 - `Requires captured .pac_xml sidecar for Existing Game Materials.`
-- `This topology action requires Free Edit output`
 - `Tightness requires Surface or Rigid component mode on every selected garment.`
 - `Use the model's own weights. Its rig must be this model's game skeleton: export it with Export Rig GLB…, weight to it in Blender and keep the bones where they are.`
 - `{target} has no textures in the game's material, so it cannot take imported textures. Map {part} to another part, join it with one before exporting, or choose Keep Original Materials.`
@@ -4322,6 +4396,11 @@ Un valore, una selezione o una relazione richiesta non rispetta le regole dello 
 - `Rigid pieces cannot move clear.`
 - `cannot clear`
 - `cannot clear Part`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/top_menus.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/top_menus.rs)
+
+- `Auto Unwrap may split vertices and requires Free Edit output`
+- `Create Part requires selected faces and Free Edit output`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_vertex_inspector.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_vertex_inspector.rs)
 
@@ -4693,6 +4772,10 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 - `UV0 exceeds the output format range (+/-{uv_limit}).`
 - `{channel} exceeds the finite float32 range.`
 
+[`cdmw/mcp/mesh_tattoo_design_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tattoo_design_tools.py)
+
+- `data is too large for one message. Give the picture's path instead.`
+
 [`cdmw/modding/mesh_builder_common.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_builder_common.py)
 
 - `Static vertex alignment too large ({orig_count}x{new_count}, band={band})`
@@ -4728,6 +4811,10 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 
 - `TOPOLOGY_PAC_INDEX_LIMIT_EXCEEDED`
 - `TOPOLOGY_SKIN_INFLUENCE_CAPACITY_EXCEEDED`
+
+[`cdmw/modding/mesh_pam_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pam_builder.py)
+
+- `PAM face references an out-of-range vertex.`
 
 [`cdmw/modding/mesh_pamlod_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pamlod_builder.py)
 
@@ -4818,6 +4905,10 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 
 - `Refit mesh input exceeds 256 MiB`
 
+[`cdmw/services/mesh_result_storage.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_result_storage.py)
+
+- `Edited results have reached their storage limit. Remove older results in Browse Archives and close any tabs still using them.`
+
 [`cdmw/services/mesh_rust_authoring.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_authoring.py)
 
 - `CDMW material-state translator returned an out-of-range material index`
@@ -4907,6 +4998,7 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 
 - `The draft's edited source files exceed the 1 GiB limit.`
 - `The mod folder's material files exceed the 1 GiB limit.`
+- `This folder contains too many models. Choose a smaller folder.`
 
 [`cdmw/services/mesh_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service.py)
 
@@ -4951,6 +5043,16 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 
 - `Shader dependencies exceed the 512 MiB snapshot limit.`
 - `The chosen texture file exceeds the 256 MiB limit.`
+
+[`cdmw/services/mesh_tattoo_design.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_design.py)
+
+- `The SVG is too long.`
+- `These strokes are too long to draw at once.`
+
+[`cdmw/services/mesh_tattoo_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_picture.py)
+
+- `The file is too large for a picture.`
+- `The picture has too many pixels.`
 
 [`cdmw/ui/character_finder/preview_preparation.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/character_finder/preview_preparation.py)
 
@@ -5146,6 +5248,11 @@ L'ingresso supera un limite di dimensione, quantità, indici o risorse. Riduci l
 - `translation parts exceed their declared transfer`
 - `translation transfer exceeds available memory`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo.rs)
+
+- `the file is too large for a picture`
+- `the file is too large for a tattoo project`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/engine.rs)
 
 - `CDMW control queue overflowed`
@@ -5305,6 +5412,10 @@ L'operazione non dispone di ingressi, selezioni, risultati corrispondenti o modi
 
 - `FBX morph target name is empty`
 
+[`cdmw/modding/mesh_neutral_appearance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_neutral_appearance.py)
+
+- `A displayed bone has no usable direction.`
+
 [`cdmw/modding/mesh_pac_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pac_builder.py)
 
 - `Exact PAC skin-weight replacement for submesh {submesh_index} requires an unchanged non-empty vertex count.`
@@ -5403,6 +5514,14 @@ L'operazione non dispone di ingressi, selezioni, risultati corrispondenti o modi
 [`cdmw/services/mesh_skinning_preflight.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_skinning_preflight.py)
 
 - `{pac_file.name} has skeletal weights, but the selected template has no matching game skeleton.`
+
+[`cdmw/services/mesh_tattoo_design.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_design.py)
+
+- `The SVG is empty.`
+
+[`cdmw/services/mesh_tattoo_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_picture.py)
+
+- `The picture is empty.`
 
 [`cdmw/ui/mesh_editor/shell_bridge.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/shell_bridge.py)
 
@@ -5744,10 +5863,6 @@ La destinazione esiste già o è in conflitto con un altro pacchetto o un'altra 
 - `Preview Core batch geometry is invalid or duplicated`
 - `Preview Core identity payload is duplicated`
 
-[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
-
-- `Duplicate and Delete require Free Edit output`
-
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/main.rs)
 
 - `Sidecar preview factors · {} · non-conflicting material ownership; emissive fields require a bound emissive texture, hair anisotropy requires both Flow and a proven hair/fur family, and the layer-mask selector affects only a bound Layer Mask diagnostic`
@@ -5900,6 +6015,10 @@ Sorgente, selezione, revisione o risultato non corrispondono più all'operazione
 - `journal generation is outside the draft`
 - `journal record names no generation`
 
+[`cdmw/services/mesh_item_set_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_rebuild.py)
+
+- `Rebuilding a part changed another part of the same file: {source.name}`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `A replacement draft cannot fall back to a generation without its output state.`
@@ -5911,6 +6030,10 @@ Sorgente, selezione, revisione o risultato non corrispondono più all'operazione
 - `layer generation fingerprint mismatch`
 - `layer generation omitted its native snapshot`
 - `unsupported layer generation`
+
+[`cdmw/services/mesh_pbr_paint_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_output.py)
+
+- `Invalid baked material generation.`
 
 [`cdmw/services/mesh_physics_profile_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_physics_profile_output.py)
 
@@ -6461,6 +6584,12 @@ Impostazioni, schema del documento o protocollo non corrispondono a questa compi
 
 - `Select all parts sharing this material and use the same glow settings.`
 
+[`cdmw/services/mesh_item_set_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_physics.py)
+
+- `Choose a named bone region before setting regional jiggle.`
+- `Item set draft has invalid physics settings`
+- `Item set draft physics settings name a part that is not in the set`
+
 [`cdmw/services/mesh_layer_project_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_layer_project_service.py)
 
 - `Cloth draft omitted its influence settings.`
@@ -6701,6 +6830,10 @@ Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destina
 
 - `Native DDS export failed for resident texture {resource.resource_id}.`
 
+[`cdmw/services/mesh_item_set_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_rebuild.py)
+
+- `Part has no geometry left to write: {part.name}`
+
 [`cdmw/services/mesh_pbr_paint_edit.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_pbr_paint_edit.py)
 
 - `The kept layers name a tile CDMW does not write: {sha[:80]}`
@@ -6777,6 +6910,10 @@ Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destina
 
 - `Editable mesh package export failed: {message}`
 
+[`cdmw/ui/mesh_editor/tab_rust_process.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_rust_process.py)
+
+- `CDMW does not know which game file this texture came from, so it cannot write it.`
+
 [`cdmw/workers/mesh_editor_workers.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_editor_workers.py)
 
 - `Only the body is left to write. Turn on Include the body to build it.`
@@ -6837,7 +6974,7 @@ Scrittura, convalida o pubblicazione dell'output non riuscita. Controlla destina
 
 - `hair publication queue is full: {e}`
 
-[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/top_menus.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/top_menus.rs)
 
 - `Flip Normals reverses face winding, which Exact output cannot write. Choose Free Edit to flip faces.`
 
@@ -7256,6 +7393,36 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `The skeleton has no bone {unknown[0]}; mesh_landmarks lists them.`
 - `These parts' bone slots are not resolved to bones (PAC files with an attached skeleton only).`
 
+[`cdmw/mcp/mesh_tattoo_design_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tattoo_design_tools.py)
+
+- `'file' names a texture inside the mod in 'path'.`
+- `CDMW does not read {ending or 'this'} pictures here. It reads {', '.join(PICTURE_ENDINGS)}, and a mod's folder or .zip.`
+- `Give exactly one of path, data or game_tattoo.`
+- `Give exactly one of tattoo_id, spot, point, whole, design_id or sheet.`
+- `Tattoos is off. mesh_tattoo start turns it on.`
+- `The Mesh Editor did not keep the design.`
+- `The Mesh Editor did not take it.`
+- `The drawing has no ink. White counts as clear skin unless white_is_clear is false.`
+- `The loaded archives have no tattoo {wanted}. mesh_tattoo_targets lists the game's.`
+- `There is no body or face tattoo texture in this mod.`
+- `This is a tattoo project. mesh_tattoo open_project brings it back with every tattoo still movable.`
+- `{key} is for a design. A finished sheet is taken as it is; pass as: design to take a part of it.`
+- `{key} is for a view of the body.`
+
+[`cdmw/mcp/mesh_tattoo_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tattoo_tools.py)
+
+- `Action {action} needs path.`
+- `Action {action} takes {', '.join(ACTION_ARGUMENTS[action]) or 'nothing more'}; not {extra[0]}.`
+- `CDMW did not find {model.label} in time.`
+- `Give {action} one of 'spot', 'point' or 'view'.`
+- `Open a character's body or face first (mesh_tattoo_open).`
+- `The Mesh Editor did not open.`
+- `The Mesh Editor made no tattoo sheet.`
+- `The game's tattoo list is not in the loaded archives.`
+- `Unknown Tattoos action {action}.`
+- `{a['target']} is not one of the game's tattoos this body can replace; mesh_tattoo_targets lists them.`
+- `{target.path} is not in the loaded archives.`
+
 [`cdmw/mcp/mesh_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_tools.py)
 
 - `Browse Archives could not show this set.`
@@ -7269,10 +7436,12 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `No archive file matched {label} '{raw_path}'.`
 - `No replacement model waits in the mapping step; import one first.`
 - `Offered for a model that is part of a worn set opened from Item Finder.`
+- `Only a PAC mesh's LODs can be checked.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
 - `Part {index} has extra UV sets {listed}.`
 - `Part {index} has no morph targets.`
 - `Part {index} has the morphs {sorted(part.morph_targets)}; give 'morph'.`
+- `Part {index} is not stored in its file at LOD {int(lod)}.`
 - `Pass 'target_path' or open a game archive mesh in the Mesh Editor first.`
 - `Replace from Archive reported warnings; pass accept_warnings=true to export anyway.`
 - `The Mesh Editor did not open this set; app_state shows why.`
@@ -7290,6 +7459,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `The set names a file twice.`
 - `This Mesh Editor helper does not take commands from CDMW; it is older than this app.`
 - `This file has LODs 0 to {max(0, len(levels) - 1)}.`
+- `This mesh has no LOD {lod}. mesh_lods lists the ones it has.`
 
 [`cdmw/mcp/mesh_viewport_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/mesh_viewport_tools.py)
 
@@ -7333,6 +7503,12 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `FBX additional UV count differs from vertex count.`
 - `FBX color count differs from vertex count.`
 - `failed`
+
+[`cdmw/modding/mesh_face_removal.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_face_removal.py)
+
+- `Part '{part.name}' did not read back after its triangles were removed.`
+- `Part '{part.name}' has no readable triangle list.`
+- `Part '{part.name}' has no triangle left.`
 
 [`cdmw/modding/mesh_glb_assets.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_glb_assets.py)
 
@@ -7425,6 +7601,10 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Snapshot is outside the app-owned temporary location.`
 - `Snapshot retained bytes or file length is outside the allowed bounds.`
 
+[`cdmw/modding/mesh_neutral_appearance.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_neutral_appearance.py)
+
+- `The displayed rig needs an appearance matrix for every bone.`
+
 [`cdmw/modding/mesh_obj_importer.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_obj_importer.py)
 
 - `Failed to read OBJ material library %s: %s`
@@ -7476,6 +7656,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/modding/mesh_pam_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pam_builder.py)
 
 - `PAM import could not reconcile the OBJ object layout with the original submesh layout. For multi-submesh PAM files, keep the exported object names when editing in Blender.`
+- `PAM part {part.name or 'without a name'} has {count} vertices; the format holds 65,536.`
 
 [`cdmw/modding/mesh_pamlod_builder.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/mesh_pamlod_builder.py)
 
@@ -7645,6 +7826,10 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Choose a collision volume set to edit.`
 - `Load that collision volume set before editing it.`
 
+[`cdmw/services/mesh_displayed_space.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_displayed_space.py)
+
+- `{part.name or 'A part'} came back without the weights that place it on this character. Send it again with Include Rig on.`
+
 [`cdmw/services/mesh_dotnet_reference_composite.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_dotnet_reference_composite.py)
 
 - `Preview-core package contains no renderable batches.`
@@ -7732,9 +7917,23 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/services/mesh_item_set_output.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_output.py)
 
 - `Item set output inclusion no longer matches its source sections`
-- `Part lost its original face mapping: {part.name}`
-- `Part lost its original vertex mapping: {part.name}`
 - `Part topology no longer belongs to its source: {part.name}`
+
+[`cdmw/services/mesh_item_set_physics.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_physics.py)
+
+- `Choose at least one cloth part.`
+- `Choose included parts with editable jiggle data.`
+- `Choose included parts with existing cloth bindings.`
+- `Choose unique jiggle parts.`
+
+[`cdmw/services/mesh_item_set_rebuild.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_rebuild.py)
+
+- `Item set parts no longer match their source file`
+- `Part has no original vertex records to rebuild from: {part.name}`
+- `Part lost its bone weights: {part.name}`
+- `The rebuilt file does not hold the same parts as its source`
+- `The rebuilt part does not read back as it was edited: {source.name}`
+- `{part.name} has {count} vertices; a game file part holds at most {TOPOLOGY_MAX_PAC_VERTEX_COUNT}.`
 
 [`cdmw/services/mesh_item_set_references.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_item_set_references.py)
 
@@ -7916,6 +8115,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Save the sculpted slider or discard its captured base before changing Morph & Refit or finishing.`
 - `Skin-weight edit produced a row outside the exact PAC contract; the edit was rolled back.`
 - `Skin-weight edit would leave a vertex without any bones, outside the exact PAC contract. Keep at least one influence.`
+- `The tattoos of this session could not be kept: %s`
 - `Turn outfit corrections back on before editing or finishing.`
 - `Undo replacement operations before adding geometry layers.`
 - `Use Hair grooming, or explicitly convert guides before editing ordinary mesh geometry.`
@@ -7938,6 +8138,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 [`cdmw/services/mesh_rust_cloth_paint.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_cloth_paint.py)
 
 - `Cloth paint is for models imported in Create New Item.`
+- `Open one piece on its own for this. A set opened together offers Material colours, Glow, Include, Cloth amount and Jiggle amount.`
 
 [`cdmw/services/mesh_rust_document.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_rust_document.py)
 
@@ -8314,6 +8515,40 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `{part.name} has no imported weights to preserve; choose template transfer.`
 - `{part.name} has weights without their imported rig identity.`
 
+[`cdmw/services/mesh_tattoo_design.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_design.py)
+
+- `Give the drawing an svg, strokes or both.`
+- `One drawing takes at most {MAX_STROKES} strokes.`
+- `Stroke {number} needs a colour like #1a1a1a and a strength from 0 to 1.`
+- `The SVG could not be drawn.`
+- `The SVG is not well formed: {error}.`
+- `The SVG uses another file or web address, which CDMW does not open.`
+- `The SVG uses another file. Put that picture into the SVG, or import it as its own design.`
+- `This SVG declares entities, which CDMW does not read. Save it as a plain SVG first.`
+- `{what} lies far outside the canvas.`
+- `{what} needs 1 to {MAX_STROKE_POINTS} points of [x, y].`
+
+[`cdmw/services/mesh_tattoo_export.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_export.py)
+
+- `The Mesh Editor named a tattoo sheet CDMW does not know.`
+- `The game lists no tattoos to replace here.`
+- `The game's tattoo list could not be read.`
+- `The game's tattoo list could not be read: {exc}`
+- `The tattoo sheet is no longer there. Build the mod again.`
+- `The {what} could not be encoded: {exc}`
+- `There is no tattoo list for {wearer} and {kind}.`
+- `replace`
+
+[`cdmw/services/mesh_tattoo_picture.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_tattoo_picture.py)
+
+- `The .zip could not be read.`
+- `The picture could not be read: {error.strerror or error}.`
+- `The picture could not be read: {error}.`
+- `The texture could not be read from the .zip: {error}.`
+- `There is no ink in this picture. Try another background, levels or crop.`
+- `This mod has no tattoo texture {name}.`
+- `replace`
+
 [`cdmw/services/mesh_translucency.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_translucency.py)
 
 - `Restore shader controls before applying Translucency to this part.`
@@ -8363,10 +8598,12 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`cdmw/ui/mesh_editor/blender_bridge_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/blender_bridge_flow.py)
 
+- `Blender Bridge could not load {new_game}. {problem}`
 - `Blender Bridge: could not open that mesh in Mesh Editor.`
 - `Choose one piece in Send options or Browse Archives, then send it again for Import Replacement.`
 - `Opened {_Path(single_path).stem} on its own for Import Replacement.`
 - `The Blender link closed before the replacement started.`
+- `The folder contains no archive entries.`
 
 [`cdmw/ui/mesh_editor/body_hiding_panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/body_hiding_panel.py)
 
@@ -8412,6 +8649,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `A hair reference is a head or a body.`
 - `Load the archive catalogue first.`
+- `The archive catalogue changed while CDMW looked for it. Try again.`
 
 [`cdmw/ui/mesh_editor/hair_setup_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/hair_setup_dialog.py)
 
@@ -8630,6 +8868,20 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 - `error`
 
+[`cdmw/ui/mesh_editor/tattoo_body_lookup.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tattoo_body_lookup.py)
+
+- `Load the game archives first.`
+- `The loaded archives have no file {self._path}.`
+
+[`cdmw/ui/mesh_editor/tattoo_flow.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tattoo_flow.py)
+
+- `CDMW could not open {model.label}. {error} Choose it again to retry, or open {model.path} from Browse Archives; its Mesh Editor has the Tattoos tool too.`
+- `Load the game archives first, then choose Tattoos again.`
+- `Tattoos open the body or face of Kliff, Damiane or Oongka.`
+- `The Mesh Editor session is no longer open.`
+- `The tattoos kept for this body could not be opened: {exc}`
+- `{model.label} was not opened. The document you were editing is unchanged.`
+
 [`cdmw/ui/model_library/commands.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/model_library/commands.py)
 
 - `Could not open file URL: {candidate.url}`
@@ -8750,7 +9002,9 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `PAC shape transfer needs a mesh in Build Mod.`
 - `Replacement companion has no captured baseline: {file.path}`
 - `Replacement output target no longer matches the captured archive identity.`
+- `The mesh changed. Validate it before building the mod.`
 - `This edit needs multiple files. Use Build Mod to save the complete result.`
+- `Validate this mesh before building the mod.`
 - `{action} is legacy display-shape cleanup and is not available in active Mesh Editor`
 
 [`cdmw/workers/mesh_refit_batch_worker.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/workers/mesh_refit_batch_worker.py)
@@ -8962,6 +9216,7 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 
 [`native/cdmw_preview_core/src/owners/mesh_rebuild_static.cpp`](https://github.com/Ratty123/CDMW-Full/blob/main/native/cdmw_preview_core/src/owners/mesh_rebuild_static.cpp)
 
+- `PAM part has more vertices than its 16-bit indices can reach`
 - `PAMLOD full rebuild offsets are outside the file`
 - `PAMLOD full rebuild table has no LOD0 entries`
 - `could not open PAM full rebuild table`
@@ -9242,6 +9497,48 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `a translation transfer started before the previous one completed`
 - `translation transfer entry count does not match`
 
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo.rs)
+
+- `A project holds at most {MAX_DESIGNS} designs.`
+- `A project holds at most {MAX_TATTOOS} placed tattoos.`
+- `Could not add {name}: {}`
+- `Could not open {name}: {}`
+- `Could not save {name}: {}`
+- `Could not use {name}: {}`
+- `End 3D PBR Paint before you use Tattoos.`
+- `Place a tattoo first.`
+- `Switch to LOD 0 to place tattoos.`
+- `Tattoos are off: {}`
+- `The 3D view could not show the tattoos: {error}`
+- `it has no see-through parts, so it would cover the whole body`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo/host.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo/host.rs)
+
+- `Tattoos has no action {action}; its actions are {}.`
+- `Tattoos is off. Its start action turns it on.`
+- `There is no design {design}.`
+- `There is no design {id}.`
+- `There is no tattoo change to {action}.`
+- `Wait for the active Mesh Editor stroke to finish.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo/panel.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo/panel.rs)
+
+- `A project holds at most {MAX_TATTOOS} placed tattoos.`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_bake.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_bake.rs)
+
+- `the tattoo layout has a wrong part count`
+- `the tattoo layout has bytes after its last part`
+- `the tattoo layout is cut short`
+- `the tattoo layout is not one this editor reads`
+- `the tattoo layout names an unknown kind`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_project.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_tattoo_project.rs)
+
+- `a picture in the project is damaged`
+- `a tattoo in it has no design`
+- `it holds more tattoos than a project may`
+
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui.rs)
 
 - `Could not save editor layout: {error}`
@@ -9257,6 +9554,10 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `Fit to body:`
 - `Part highlight failed: {error}`
 - `clearance displacement solve did not converge`
+
+[`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/top_menus.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_ui/top_menus.rs)
+
+- `Changes are saved in the part's own .pac file. A rebuilt part uses the edited mesh at every detail level.`
 
 [`tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_vertex_inspector.rs`](https://github.com/Ratty123/CDMW-Full/blob/main/tools/rust_mesh_lab/apps/cdmw_mesh_lab/src/cdmw_vertex_inspector.rs)
 
@@ -9557,4 +9858,4 @@ Il componente si è fermato o ha inoltrato un errore la cui causa esatta è nei 
 - `embedded child windows are supported on Windows only`
 - `the created window has no native HWND`
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

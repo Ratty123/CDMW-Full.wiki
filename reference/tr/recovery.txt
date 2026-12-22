@@ -92,4 +92,4 @@ Ayarlar, belge şeması veya protokol bu derlemeyle eşleşmiyor. Uygulama ve ya
 
 Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata iletti. İşlemi, tam iletiyi, uygulama/yardımcı sürümünü ve yeniden üretilebilir girdiyi kaydedin. Son kabul edilen çalışmayı açın; işlemi zorlamak yerine tekrarlanan hataları bildirin.
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

@@ -490,6 +490,10 @@ Another process holds a conflicting file lock. Close the competing operation and
 
 - `The Action Chart Editor is busy; wait for its task to finish.`
 
+[`cdmw/mcp/blender_bridge_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/blender_bridge_tools.py)
+
+- `Blender did not answer in time. It may be busy, or a dialog may be open.`
+
 [`cdmw/mcp/item_icon_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/item_icon_tools.py)
 
 - `An icon output is already running.`
@@ -1550,6 +1554,10 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 - `Invalid link id {link_id}`
 
+[`cdmw/blender_addon/cdmw_blender_bridge/pieces.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/pieces.py)
+
+- `blocked`
+
 [`cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py)
 
 - `Select a mesh to transfer weights onto.`
@@ -1559,8 +1567,9 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 - `Import or select a mesh to export.`
 - `Invalid link id {link_id}`
-- `Kitbashed parts from another pulled CDMW asset were exported; use Edit in CDMW -> Existing Game Materials if direct export cannot transplant donor shaders.`
+- `Kitbashed parts from another pulled CDMW asset were exported; use Send to CDMW, then Existing Game Materials, if direct export cannot transplant donor shaders.`
 - `The selected rig {target_name} is no longer available.`
+- `This CDMW version cannot add a second copy. Update CDMW, or replace the piece.`
 
 [`cdmw/core/acquisition_compact.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/acquisition_compact.py)
 
@@ -1571,6 +1580,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 
 [`cdmw/core/action_chart_binary.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/core/action_chart_binary.py)
 
+- `Invalid frame tag record.`
 - `animation count {animation_count} cannot fit in {len(data)} bytes`
 - `socket blend time must be between 0 and 60 seconds`
 - `socket mode must be 0 (In), 1 (Out) or 2 (explicit sockets)`
@@ -2187,6 +2197,7 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/mcp/blender_bridge_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/blender_bridge_tools.py)
 
 - `'{path}' is not a valid glTF/GLB binary.`
+- `Blender refused the command.`
 - `Invalid .gltf file '{path}': {exc}`
 - `Root JSON value is not an object.`
 - `Root glTF JSON is not an object.`
@@ -2474,9 +2485,16 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 - `Jiggle wind weight must be finite.`
 - `Render flags must be an unsigned 32-bit integer.`
 
+[`cdmw/modding/pac_lod_repair.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_lod_repair.py)
+
+- `PAC LOD {lod} holds data CDMW does not know, so its LODs cannot be rebuilt.`
+- `The PAC declares {count} LODs, which CDMW cannot check.`
+- `The PAC is cut short, so its LODs cannot be read.`
+
 [`cdmw/modding/pac_lod_shape.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_lod_shape.py)
 
 - `PAC shape transfer requires finite positions and valid bounds.`
+- `PAC shape transfer requires one normal and UV for each vertex.`
 - `Shape transfer requires a multi-LOD PAC with its original part layout.`
 - `Shape transfer requires the original PAC vertex order and triangles at every LOD.`
 
@@ -2632,10 +2650,6 @@ A required value, selection or relationship does not satisfy the tool's rules. C
 [`cdmw/services/blender_bridge/daemon.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/daemon.py)
 
 - `Headless bridge daemon cannot apply Blender edits; open CDMW Desktop to accept returned changes.`
-
-[`cdmw/services/blender_bridge/exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/exporter.py)
-
-- `Direct export cannot rebuild added or kitbashed geometry ({exc}). Click Edit in CDMW to map parts and transplant donor shaders via Existing Game Materials.`
 
 [`cdmw/services/blender_bridge/hub.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/hub.py)
 
@@ -4244,6 +4258,11 @@ Writing, validating or publishing the output failed. Inspect the destination, fr
 
 - `The edits change nothing; there is no mod to write.`
 
+[`cdmw/services/blender_bridge/exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/exporter.py)
+
+- `Direct export cannot write this edit exactly ({exc}). Click Send to CDMW to build it there.`
+- `Triangles of this {ext} piece were added, removed or rearranged, which only the Mesh Editor can write. Click Send to CDMW to finish it there.`
+
 [`cdmw/services/cdpatch_integration.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/cdpatch_integration.py)
 
 - `CDMW did not write {plan.mod.name}, so it is only read; name another mod.`
@@ -4429,6 +4448,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/blender_addon/cdmw_blender_bridge/autofix.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/autofix.py)
 
+- `Blender could not apply the {name} modifier on {obj.name}.`
 - `Unknown Auto-Fixer {fixer}`
 - `{fixer} deletes geometry or modifiers; confirm it first.`
 
@@ -4488,6 +4508,7 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `A message is not valid JSON: {exc}`
 - `A message names a different link.`
 - `A return names the GLB it carries.`
+- `A scene message carries the number of its request.`
 - `A search query is a short string.`
 - `Unknown browse category {category}.`
 - `Unknown browse kind {kind}.`
@@ -4496,11 +4517,31 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Unknown preview kind {kind}.`
 - `Unknown return outcome {body.get('outcome')}.`
 - `Unknown return route {route}.`
+- `Unknown scene action {body.get('action')}.`
 - `Unknown texture role {role}.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/panel.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/panel.py)
+
+- `ERROR`
 
 [`cdmw/blender_addon/cdmw_blender_bridge/poses.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/poses.py)
 
 - `CDMW sent no {name} pose.`
+
+[`cdmw/blender_addon/cdmw_blender_bridge/remote.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/remote.py)
+
+- `A body is one of {', '.join(ui._STARTER_TARGETS.values())}.`
+- `Add Kliff, Damiane or Oongka first; the clothes are compared with their body.`
+- `CDMW has not loaded the game archives yet.`
+- `Name a piece; the scene report lists them.`
+- `Name the archive path to add.`
+- `Say what to show or hide: original, clipping or both.`
+- `That is already being added.`
+- `There is no game piece {wanted} in the Blender scene.`
+- `This add-on does not know {action}.`
+- `This piece came from an older version and has no original to go back to.`
+- `This piece came from an older version and has no original to show.`
+- `on_existing is one of {', '.join(_ON_EXISTING)}.`
 
 [`cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/rig_tools.py)
 
@@ -4509,8 +4550,8 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/blender_addon/cdmw_blender_bridge/session.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/blender_addon/cdmw_blender_bridge/session.py)
 
-- `Custom models export as DMM mods via Edit in CDMW (Create New Item).`
-- `Modified Blender textures are not included in geometry-only direct export; use Edit in CDMW with Include modified textures to update textures.`
+- `Custom models export as DMM mods via Send to CDMW (Create New Item).`
+- `Modified Blender textures are not included in geometry-only direct export; tick Send changed textures and click Send to CDMW to update textures.`
 - `No animation armature found for this CDMW link.`
 - `The Blender Bridge link has closed.`
 - `{self.batch_failed}/{self.batch_total} failed: {self.batch_errors[-1]}`
@@ -5465,6 +5506,8 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 [`cdmw/mcp/blender_bridge_tools.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/mcp/blender_bridge_tools.py)
 
 - `'{path}' has no readable glTF JSON chunk.`
+- `Blender Bridge has not been started in CDMW.`
+- `Load the game archives in CDMW first.`
 - `No GLB/glTF file at '{path}'.`
 - `Open a mesh in the Mesh Editor first (mesh_open, or Browse Archives > Open in Mesh Editor).`
 
@@ -5909,6 +5952,13 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `The garment's bone palette could not be named, so only jiggle values were moved.`
 - `The garment's shown vertices no longer match its PAC records.`
 
+[`cdmw/modding/pac_lod_repair.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_lod_repair.py)
+
+- `Only a PAC mesh has LODs to check.`
+- `The PAC has no readable part list.`
+- `The edited PAC no longer has the parts whose LODs need rebuilding.`
+- `The rebuilt PAC LODs did not read back as written.`
+
 [`cdmw/modding/pac_lod_shape.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/modding/pac_lod_shape.py)
 
 - `Could not verify transferred PAC positions at LOD {lod}.`
@@ -6030,6 +6080,12 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `{path} is not in the game archives. Export to a new mod name instead.`
 - `{path} was given twice`
 
+[`cdmw/services/action_chart_timing.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/action_chart_timing.py)
+
+- `cutoff`
+- `speed`
+- `stall`
+
 [`cdmw/services/animation_speed_service.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/animation_speed_service.py)
 
 - `A Moves named text is given twice.`
@@ -6127,12 +6183,14 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 [`cdmw/services/blender_bridge/exporter.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/exporter.py)
 
-- `Built topology replacement .pac directly from Blender.`
-- `Direct topology replacement supports .pac meshes; open {ext} edits in CDMW Mesh Editor instead.`
+- `An older CDMW version broke the simpler models of {len(repaired)} part(s) that the game shows from far away. They now use the full model.`
+- `Direct export can move vertices and delete faces; this edit adds, joins or kitbashes geometry. Click Send to CDMW to map parts and transplant donor shaders via Existing Game Materials.`
 - `Kitbashed parts from another game asset retain target shaders during direct export. Open in CDMW and choose Existing Game Materials to transplant donor .pac_xml materials and dye wiring.`
 - `Nothing was supplied to package into a DMM mod.`
 - `Saved loose mod files (imported locally without a mounted archive index).`
+- `The broken LODs of this piece were not rebuilt: {exc}`
 - `Topology changed; choose Full Replacement or switch to Replacement mode.`
+- `{removed} removed triangle(s) are gone from the close-up model. The simpler models the game shows from far away still have them.`
 
 [`cdmw/services/blender_bridge/handoff.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/handoff.py)
 
@@ -6146,8 +6204,10 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `Could not load that character.`
 - `Could not load that mesh.`
 - `Load the game archives in CDMW first.`
+- `No Blender with the CDMW Bridge is connected.`
 - `Skipped donor .pac_xml transplant: {exc}`
 - `That body is not available.`
+- `The CDMW Bridge in Blender is too old for this. Click Install / Update Bridge in Blender and restart Blender.`
 - `Transplanted donor .pac_xml shader(s) into the DMM mod (untested in game).`
 - `Unknown browse category: {kind}.`
 
@@ -6159,6 +6219,13 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `Blender could not build the CDMW Bridge extension: {log.strip()[-600:]}`
 - `Blender could not install the CDMW Bridge extension: {log.strip()[-600:]}`
+
+[`cdmw/services/blender_bridge/outfits.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/outfits.py)
+
+- `CDMW has no item names yet. Open Item Finder in CDMW once, then search again.`
+- `Load the game archives in CDMW first.`
+- `The models of {outfit.name} are not in the loaded archives.`
+- `This outfit is no longer in CDMW's item list. Search for it again.`
 
 [`cdmw/services/blender_bridge/returns.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/blender_bridge/returns.py)
 
@@ -6908,4 +6975,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 - `{extension}: unknown origin {entry['origin']}`
 - `{extension}: unknown priority {entry['priority']}`
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

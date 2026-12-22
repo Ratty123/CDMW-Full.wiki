@@ -1556,4 +1556,4 @@ The component stopped or forwarded an error whose exact cause is in the accompan
 
 - `Unrecognized Havok packed integer marker byte 0x{byte_1:02X}.`
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

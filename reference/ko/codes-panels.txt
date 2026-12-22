@@ -66,4 +66,4 @@
 
 **소스**: [`tab_panel_state.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/mesh_editor/tab_panel_state.py)
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

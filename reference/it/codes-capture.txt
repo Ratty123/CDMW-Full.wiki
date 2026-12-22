@@ -6,4 +6,4 @@ Diagnostica di acquisizione e confronto
 
 Questi identificatori provengono dagli strumenti di acquisizione e confronto. Alcuni segnalano azioni riuscite; altri finestre, immagini o confronti indisponibili o diversi dal riferimento. Controlla finestra, messa a fuoco, permessi di acquisizione e condizioni di riferimento equivalenti. Differenze di colore e luminosità sono suggerimenti di verifica, non correzioni automatiche o prove di fedeltà al gioco. Conserva immagine originale e dettagli.
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

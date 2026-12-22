@@ -437,6 +437,7 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 [`cdmw/services/mesh_existing_materials.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_existing_materials.py)
 
 - `Existing Game Materials require the target item's captured .pac_xml sidecar dependency.`
+- `Selected parts share a material with an untouched part. Select all parts using that material.`
 
 [`cdmw/services/mesh_material_colours.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_material_colours.py)
 
@@ -1120,4 +1121,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Preview Core source DDS worker could not start: {error}`
 - `Preview Core source DDS worker panicked`
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

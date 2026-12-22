@@ -103,4 +103,4 @@ La reconstrucción exacta exige demostrar la relación entre la geometría edita
 
 **Origen**: [`topology.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/domain/mesh/topology.py)
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

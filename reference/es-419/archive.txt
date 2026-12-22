@@ -2604,6 +2604,10 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 - `A meta file write needs a relative path inside the package root.`
 
+[`cdmw/services/mesh_archive_results.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_archive_results.py)
+
+- `The included item set files have no changes to write`
+
 [`cdmw/ui/archive_browser/action_chart_editor_dialog.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/action_chart_editor_dialog.py)
 
 - `The export failed, and your edits are kept: {outcome.message}`
@@ -3442,6 +3446,7 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 [`cdmw/ui/archive_browser/remote_preview_dependencies.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/ui/archive_browser/remote_preview_dependencies.py)
 
 - `Archive preview lookup failed.`
+- `The archive catalogue changed while preparing the item set.`
 - `The archive worker did not prepare every bounded preview dependency.`
 - `The archive worker returned preview candidates for the wrong entry.`
 
@@ -3776,4 +3781,4 @@ El componente se detuvo o transmitió un error cuya causa exacta está en los de
 - `failed to read metadata file {}: {error}`
 - `virtual path parent cycle at offset {0}`
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

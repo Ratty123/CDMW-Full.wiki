@@ -579,6 +579,7 @@ Gerekli değer, seçim veya ilişki aracın kurallarını karşılamıyor. Belir
 - `Animated glow cannot share a part with translucency.`
 - `Cloth transfer requires the original import positions.`
 - `Existing game materials require replacement draft version 19.`
+- `Invalid existing game material preview textures.`
 - `Invalid experimental replacement coordinate frame.`
 - `Invalid mesh island exclusion mapping.`
 - `Invalid replacement archive identity.`
@@ -1534,7 +1535,6 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Jiggle editing is supported only for PAC meshes.`
 - `Lower LOD material has no target mapping: {part.material}`
 - `Lower LOD material mapping is ambiguous: {material}`
-- `PAM replacement index conversion could not be proven.`
 - `Paired LOD material has no target mapping: {lod_part.material}`
 - `Paired LOD material mapping is ambiguous: {material}`
 - `Replacement changed an authored vertex-channel part's mapping.`
@@ -1573,6 +1573,7 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `Edited source material preview could not be compiled: {detail}`
 - `Prepared replacement material preview could not be compiled: {detail}`
 - `Prepared replacement materials produced no renderer resources.`
+- `existing_material_preview_core_failed path=%s`
 
 [`cdmw/services/mesh_service_replacement.py`](https://github.com/Ratty123/CDMW-Full/blob/main/cdmw/services/mesh_service_replacement.py)
 
@@ -2148,4 +2149,4 @@ Bileşen durdu veya kesin nedeni eşlik eden ayrıntılarda bulunan bir hata ile
 - `{identity} already has {attribute}`
 - `{identity} has no {attribute}`
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

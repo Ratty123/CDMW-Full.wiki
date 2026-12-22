@@ -92,4 +92,4 @@ Falló la escritura, validación o publicación de la salida. Comprueba el desti
 
 El componente se detuvo o transmitió un error cuya causa exacta está en los detalles adjuntos. Anota la acción, el mensaje completo, la versión de la aplicación o programa auxiliar y una entrada reproducible. Abre el último trabajo aceptado; comunica los fallos repetidos en vez de forzar la operación.
 
-CDMW 0.12.0-alpha.15
+CDMW 0.12.0-alpha.16

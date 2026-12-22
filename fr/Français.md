@@ -1023,7 +1023,7 @@ Les teintures des nouveaux modèles nécessitent leurs propres lignes de chemin 
 
 - La peinture de tissu (expérimentale) définit les zones d’un vêtement importé qui doivent osciller.
 - Activez « **Tissu / physique de référence** », puis sur la page « Tissu » de l’Éditeur de maillage, choisissez « **Pinceau** » et faites glisser sur les parties qui doivent flotter, ou choisissez « **Peindre tout le modèle** » pour une robe ou une cape.
-- « **Gomme** » rend les zones peintes aux os.
+- « Gomme » rend les zones peintes aux os.
 - À 0, les zones suivent les os ; à 1, elles oscillent pleinement.
 - « **Appliquer le placement** » relie les zones peintes au tissu du modèle de base : choisissez donc un modèle de base dont le tissu correspond à peu près à votre vêtement.
 - L’aperçu ne montre pas les mouvements du tissu, et la peinture de tissu n’a pas encore été vérifiée en jeu.
@@ -1418,20 +1418,21 @@ Quand cela fonctionne, créez un nouveau paquet avec votre propre modèle, afin 
 - [Profils de tissu créés](#mesh_editor-6)
 - [Guides de tissu, épingles et formes de collision (expérimental)](#mesh_editor-7)
 - [Outils de coiffure (expérimentaux)](#mesh_editor-8)
-- [Armature et poids](#mesh_editor-9)
-- [Morphologie et ajustement](#mesh_editor-10)
-- [Terminer l'édition du maillage](#mesh_editor-11)
-- [Plusieurs maillages à la fois](#mesh_editor-12)
-- [Modifier les textures](#mesh_editor-13)
-- [3D PBR Paint (expérimental)](#mesh_editor-14)
-- [Couleurs du matériau](#mesh_editor-15)
-- [Brouillons enregistrés et mods créés](#mesh_editor-16)
-- [Exporter le fichier de maillage](#mesh_editor-17)
-- [Exporter le PAC sous…](#mesh_editor-18)
-- [Créer un mod](#mesh_editor-19)
-- [Raccourcis clavier](#mesh_editor-20)
-- [Aller-retour avec Blender](#mesh_editor-21)
-- [Exemples concrets](#mesh_editor-22)
+- [Tatouages (expérimental)](#mesh_editor-9)
+- [Armature et poids](#mesh_editor-10)
+- [Morphologie et ajustement](#mesh_editor-11)
+- [Terminer l'édition du maillage](#mesh_editor-12)
+- [Plusieurs maillages à la fois](#mesh_editor-13)
+- [Modifier les textures](#mesh_editor-14)
+- [3D PBR Paint (expérimental)](#mesh_editor-15)
+- [Couleurs du matériau](#mesh_editor-16)
+- [Brouillons enregistrés et mods créés](#mesh_editor-17)
+- [Exporter le fichier de maillage](#mesh_editor-18)
+- [Exporter le PAC sous…](#mesh_editor-19)
+- [Créer un mod](#mesh_editor-20)
+- [Raccourcis clavier](#mesh_editor-21)
+- [Aller-retour avec Blender](#mesh_editor-22)
+- [Exemples concrets](#mesh_editor-23)
 
 </details>
 
@@ -1453,10 +1454,11 @@ Quand cela fonctionne, créez un nouveau paquet avec votre propre modèle, afin 
 - Choisissez Ouvrir dans l'éditeur de maillage pour un fichier PAC, PAM ou PAMLOD pris en charge dans l'explorateur d'archives, ou cliquez sur **Ouvrir un maillage local...** (ou appuyez sur `Ctrl+Shift+P`) pour ouvrir un fichier PAC, PAM ou PAMLOD libre ou non original directement depuis le disque sans l'empaqueter ni charger les archives du jeu.
 - Vous pouvez aussi glisser-déposer des fichiers pris en charge dans l'Éditeur de maillage (y compris la vue 3D) : `.pac`, `.pam`, `.pamlod`, dossiers de mod, paquets modifiables aller-retour ou `.glb`/`.gltf`/`.fbx`/`.obj`/`.dae` remplacements, `.paa` clips de pose ou textures image/DDS (ouverts dans Textures > **Modifier**).
 - Pour un maillage local, CDMW charge les fichiers annexes de matériau voisins, `.dds` textures et `.pab` squelettes depuis le dossier du fichier et utilise les archives du jeu chargées pour les références d'origine restantes. Un fichier isolé sans chemin relatif au jeu peut être exporté en GLB/FBX/OBJ ou enregistré avec **Exporter le PAC sous…** (qui refuse d'écraser le fichier source), tandis que **Créer un mod** nécessite un chemin de dossier relatif au jeu.
+- La barre supérieure contient les menus Sélectionner, Maillage, UV, **Vue**, Blender et **Sortie**. Chaque section d’un menu est une carte, et ses commandes sont des boutons avec des icônes. Cliquez en dehors d’un menu ou appuyez sur Échap pour le fermer, ou cliquez sur son épingle pour le garder ouvert. La liste des pièces est toujours affichée à droite, avec les onglets Matériau, Sommet, Calques, Historique et Peinture en dessous.
 - Utilisez la sélection, les transformations, les pinceaux, la topologie, le nettoyage, les normales, les UV, les calques et Morph & Refit lorsqu'ils sont disponibles. Chaque commande désactivée explique sa limite.
 - **Exact Game Asset** conserve les enregistrements source protégés. Le mode **Édition libre** permet les modifications de géométrie prises en charge pour une nouvelle sortie validée.
 - Les Calques géométriques fonctionnent aussi en Exact pour les fichiers PAC : Copier la sélection et Coller un nouveau calque ; à la fin de l'édition, chaque copie est écrite dans la Pièce du jeu dont elle provient, au niveau de détail maximal uniquement. Une copie doit rester dans les limites de cette Pièce ; PAM, PAMLOD et Archive Refit nécessitent **Édition libre** pour toute nouvelle géométrie.
-- **Sortie**, à côté de **Terminer l'édition du maillage** et en haut des Outils, indique la voie suivie à la fin de l’édition. Ouvrez-la pour basculer entre Exact et **Édition libre**, choisir un dossier de paquet du mode **Édition libre** ou ouvrir un paquet dans CDMW.
+- **Sortie**, à côté de **Terminer l'édition du maillage**, indique la voie suivie à la fin de l’édition. Ouvrez-la pour basculer entre Exact et **Édition libre**, choisir un dossier de paquet du mode **Édition libre** ou ouvrir un paquet dans CDMW.
 - Les modifications et Annuler/Refaire restent dans une session isolée jusqu'à ce que **Terminer l'édition du maillage** valide et publie le résultat. Exécutez à nouveau la validation avant d'exporter la révision modifiée.
 
 1. Utilisez **Orbit** pour naviguer sans éditer : faites glisser avec le bouton droit pour tourner, avec le bouton central pour déplacer la vue, et utilisez la molette pour zoomer.
@@ -1496,7 +1498,10 @@ Quand cela fonctionne, créez un nouveau paquet avec votre propre modèle, afin 
 - **Vue** contrôle la visibilité.
 - **Inclure** contrôle la sortie.
 - La construction écrit un PAC distinct par fichier modifié et inclus.
-- Les modifications de topologie et le collage restent dans un même fichier source.
+- Dans la liste des pièces, chaque fichier .pac a sa propre ligne sur fond plein, avec ses pièces en dessous.
+- Cliquez sur le nom du fichier pour sélectionner toutes ses pièces.
+- Toutes les commandes du menu Maillage et Dépliage automatique fonctionnent dans un ensemble tant que la sélection reste dans un seul fichier .pac.
+- Si une pièce modifiée doit être reconstruite, elle utilise le maillage modifié à tous les niveaux de détail.
 - Les rigs incompatibles et sorties vides sont refusés.
 - Avant d’ouvrir un ensemble trop grand, CDMW indique les références dont le niveau de détail est réduit et pourquoi.
 - Enregistrez un brouillon de l’ensemble pour le reprendre.
@@ -1514,16 +1519,15 @@ Quand cela fonctionne, créez un nouveau paquet avec votre propre modèle, afin 
 - **Pièces** propose les mêmes commandes de menu contextuel que le [Panneau de scène](#archive_browser)même sur les pièces masquées.
 - Cliquez dans le vide ou appuyez sur Échap si rien ne reste à fermer ou à annuler pour effacer la sélection.
 
-1. Ouvrez **Pièces** pour trouver **Couleurs par pièce** et **Couleurs par îlot** au-dessus des deux listes.
-
-- Ces options figurent aussi sous Fenêtre > Affichage et fonctionnent en dehors de Morphologie et ajustement.
+- **Couleurs par pièce** et **Couleurs par îlot** se trouvent dans le menu ⋯ au-dessus de la liste des pièces et sous **Vue** > Affichage.
+- Elles fonctionnent aussi en dehors de Morphologie et ajustement.
 - Les pastilles de couleur identifient les pièces et les îlots ; désactivez l’option de couleur active pour revenir à l’affichage normal.
 
 - **Couleurs par îlot** s’applique dans la vue d’édition et préserve la sélection, les ajustements en attente, les textures et les exports.
 - La nouvelle géométrie locale reste grise jusqu’à la mise à jour de ses données d’îlots.
 
-- **Ouvrir Pièces au survol** se trouve sous les options de couleur dans **Pièces** et est désactivé par défaut.
-- Activez-le pour ouvrir la liste au survol d’une surface visible ; les préférences enregistrées sont conservées.
+- **Ouvrir Pièces au survol** se trouve dans le même menu ⋯ et est désactivé par défaut.
+- Activez-le pour ouvrir un inspecteur replié au survol d’une surface visible ; les préférences enregistrées sont conservées.
 
 1. Les listes ouvertes continuent de surligner et de révéler les noms correspondants en gardant l’onglet **Pièces** ou **Îlots de maillage** choisi.
 
@@ -1620,11 +1624,9 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 <details>
 <summary><strong>Expériences de matériaux</strong></summary>
 
-1. Ouvrez **Pièces** en haut de l’inspecteur et sélectionnez-y des pièces.
-1. Choisissez **Retour à l’inspecteur**, puis ouvrez **Lueur**, Translucidité ou **Expériences de shaders** sous leurs propres rubriques de l’inspecteur.
+1. Sélectionnez les pièces dans la liste des pièces, ouvrez l’onglet Matériau en dessous, puis dépliez **Lueur**, Translucidité ou **Expériences de shaders**.
 
-- La page **Pièces** remplace l’inspecteur ; ces rubriques sont donc masquées tant qu’elle est ouverte.
-- **Îlots de maillage** est un onglet distinct de la page **Pièces**.
+- **Îlots de maillage** est une liste distincte à côté de **Pièces**.
 - Les options prises en charge dépendent du shader source capturé et des dépendances des matériaux.
 
 > **ℹ️ Informations**
@@ -1665,7 +1667,7 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 <details>
 <summary><strong>Paramètres des sommets</strong></summary>
 
-1. Ouvrez Données du maillage > **Paramètres des sommets** et sélectionnez des sommets, arêtes, faces ou pièces.
+1. Ouvrez l’onglet Sommet sous la liste des pièces et sélectionnez des sommets, arêtes, faces ou pièces.
 1. Inspectez **Position**, **Coordonnées UV**, **Normales** et **Poids de skinning**, saisissez des modifications prises en charge, puis choisissez **Appliquer** pour valider le lot en une seule étape d’annulation.
 
 - Abandonner efface les saisies en attente.
@@ -1686,7 +1688,7 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 
 **Aperçu**
 
-1. Ouvrez Données du maillage > Tissu > Profil de tissu créé et choisissez une variante capturée.
+1. Choisissez l’outil Tissu, ouvrez « **Profil physique** » et choisissez une variante capturée.
 
 > **ℹ️ Informations**
 >
@@ -1717,18 +1719,17 @@ Le remplacement prend en charge un fichier PAC, PAM ou PAMLOD compatible à la f
 <details>
 <summary><strong>Guides de tissu, épingles et formes de collision (expérimental)</strong></summary>
 
-- Ces outils fonctionnent sur un PAC d’origine du jeu.
-
-1. Ouvrez **Données de maillage** > Tissu et choisissez **Fonctionnalités expérimentales**.
+Ces outils fonctionnent sur un PAC d’origine du jeu.
 
 > **⚠️ Avertissement**
 >
-> Aucun d’eux n’a été vérifié en jeu, et le mouvement d’aperçu ne prouve pas le comportement en jeu.
+> - Ils se trouvent dans l’outil Tissu, sous « **Fonctionnalités expérimentales** ».
+> - Aucun d’eux n’a été vérifié en jeu, et le mouvement d’aperçu ne prouve pas le comportement en jeu.
 
 - **Créer des guides de tissu** construit un nouveau maillage de guidage pour les pièces de tissu incluses à partir du LOD source que vous choisissez, jusqu’à 1 024 guides.
 - Les guides ont besoin de quelque chose pour les retenir.
 
-1. Cochez **Épingler les guides à Y ou au-dessus**, ou peignez des épingles : sous **Épingles de tissu (expérimental)**, choisissez **Pinceau d’épinglage** et faites glisser sur les endroits où le tissu est attaché.
+1. Cochez **Épingler les guides à Y ou au-dessus**, ou peignez des épingles : sous **Épingles de tissu**, choisissez **Pinceau d’épinglage** et faites glisser sur les endroits où le tissu est attaché.
 
 - **Pinceau de désépinglage** retire des épingles, et **Épingler la sélection** épingle les sommets sélectionnés.
 - Cochez ensuite Utiliser les épingles peintes et choisissez **Créer/mettre à jour des guides**.
@@ -1816,7 +1817,7 @@ Une partie de matériau PAC contient au plus 65 535 sommets, et le panneau Outil
 > Une coiffure dense utilise moins de sections de carte par mèche à l'approche de la limite, les mèches dessinées courtes prennent moins de points de guide, et les cheveux qui ne tiennent pas sont refusés avec la raison.
 
 - Importer un maillage de coiffure personnalisé… ne convertit la coiffure que lorsque vous appliquez l'import, en une seule étape d'annulation ; annuler laisse les Outils de coiffure tels quels.
-- Les cheveux convertis gardent Couleur des cheveux et l'édition des textures dans le panneau Outils de coiffure, et **Pièces de référence** affiche ou masque le buste du personnage pendant que vous ajustez les cheveux importés à la tête.
+- Les cheveux convertis gardent Couleur des cheveux et l'édition des textures dans le panneau Outils de coiffure, et Pièces de référence affiche ou masque le buste du personnage pendant que vous ajustez les cheveux importés à la tête.
 
 > **ℹ️ Informations**
 >
@@ -1845,9 +1846,47 @@ Replace Existing Hairstyle peut toujours l'exporter.
 <a id="mesh_editor-9"></a>
 
 <details>
+<summary><strong>Tatouages (expérimental)</strong></summary>
+
+Tatouages place vos propres images sur la peau de Kliff, Damiane ou Oongka.
+
+> **⚠️ Avertissement**
+>
+> Choisissez Tatouages (expérimental) en haut de l'Éditeur de maillage, puis un corps ou un visage.
+
+L'outil s'ouvre dans l'onglet Tatouages, sous la liste des pièces.
+
+> **⚠️ Avertissement**
+>
+> Les mods de tatouage n'ont pas été testés en jeu.
+
+1. Choisissez Ajouter un motif... puis un PNG ou un DDS. Un fond transparent convient le mieux. Pour un dessin sur papier blanc, cochez Le blanc est transparent.
+1. Choisissez Placer sur le corps et cliquez sur la peau. Glisser déplace le tatouage, Ctrl+Glisser le redimensionne et Maj+Glisser le tourne.
+1. Miroir le répète sur l'autre bras ou l'autre jambe. Enrouler autour du membre le place tout autour comme une manche, et Ajuster à un tour complet fait se rejoindre ses deux bouts.
+1. Choisissez Créer le mod de tatouage... puis le tatouage du jeu que votre motif remplace. Activez le mod dans votre gestionnaire de mods, puis choisissez ce tatouage chez le barbier.
+
+- Le jeu réunit le cou, le torse, les mains et les pieds dans une seule texture de tatouage partagée.
+- CDMW dessine votre motif dans chaque zone qu'il touche, pour qu'il continue par-dessus les coutures.
+- Les mains et le cou y ont moins de pixels, les lignes fines y paraissent donc plus douces.
+
+- La couleur, l'intensité, la position et la taille se règlent chez le barbier.
+- Tous ceux qui portent le tatouage remplacé auront votre motif, et certains tatouages sont communs aux hommes et aux femmes.
+- CDMW garde les tatouages de chaque corps pour la prochaine ouverture ; Enregistrer le projet de tatouage... les garde dans un fichier à vous.
+
+Tant que Tatouages est activé, le corps est montré dans le même sens que dans le jeu : un texte s’y lit donc comme il s’y lira.
+
+> **⚠️ Avertissement**
+>
+> Une application d’IA (expérimental) peut dessiner un motif pour vous ou reprendre une photo, un scan ou un tatouage terminé ; voir [Connexions IA (MCP)](#ai_connections).
+
+</details>
+
+<a id="mesh_editor-10"></a>
+
+<details>
 <summary><strong>Armature et poids</strong></summary>
 
-1. Ouvrez « Armature > **Armature et poids** » pour inspecter et corriger les poids de skinning d’un PAC en mode « Exact » ou des pièces ajoutées via « **Importer un remplacement** ».
+1. Choisissez l’outil « **Armature et poids** » pour inspecter et corriger les poids de skinning d’un PAC en mode « Exact » ou des pièces ajoutées via « **Importer un remplacement** ».
 
 - Le squelette du modèle est nécessaire ; « Navigateur d'archives » l’associe automatiquement.
 
@@ -1865,9 +1904,9 @@ Pour un ensemble porté, un os est modifiable dès qu’une pièce le stocke.
 
 **Vérifier et corriger les poids**
 
-- **Diagnostics de poids** sélectionne en un clic tous les sommets Poids nul, Non normalisé, Dépassement ou Tissu 4 emplacements.
-- **Poids des sommets sélectionnés** liste chaque sommet sélectionné avec sa limite de 6 os (4 sur le tissu). Saisissez un poids pour le définir ; les autres os du sommet se partagent le reste.
-- **Retouches et nettoyage** propose les pinceaux Ajouter du poids, Soustraire du poids, Définir le poids et Lisser les poids : choisissez-en un et faites glisser sur le modèle. Chaque coup de pinceau est une étape d’annulation. Normalisation auto conserve la valeur de l’os actif et répartit le reste, et Symétrie G ↔ D peint aussi le côté symétrique.
+- **Vérifier les poids** sélectionne en un clic tous les sommets Poids nul, Non normalisé, Dépassement ou Tissu 4 emplacements.
+- **Poids par sommet** liste chaque sommet sélectionné avec sa limite de 6 os (4 sur le tissu). Saisissez un poids pour le définir ; les autres os du sommet se partagent le reste.
+- **Peindre les poids** propose les pinceaux Ajouter du poids, Soustraire du poids, Définir le poids et Lisser les poids : choisissez-en un et faites glisser sur le modèle. Chaque coup de pinceau est une étape d’annulation. Normalisation auto conserve la valeur de l’os actif et répartit le reste, et Symétrie G ↔ D peint aussi le côté symétrique.
 - **Lisser la sélection**, **Définir / Remplir**, **Élaguer les minuscules**, **Miroir G → D** et **Miroir D → G** nettoient les sommets sélectionnés. Pour un miroir, sélectionnez le côté qui reçoit.
 - **Transférer depuis la référence** copie les poids depuis la surface la plus proche d’une autre pièce ouverte, choisie dans Pièce de référence. **PAC donneur depuis les archives du jeu...** et **Fichier PAC donneur...** font de même depuis un PAC conçu pour le même squelette. Les os sont associés par nom, et les os absents de la palette de ce fichier sont ignorés.
 - **Peindre les poids dans Blender (Expérimental)...** ouvre le maillage dans Blender en mode Weight Paint sur l’os actif. Renvoyez-le avec Vérifier et appliquer dans **Blender Bridge** ; les vérifications de la palette et des 6 / 4 os sont alors relancées.
@@ -1891,7 +1930,7 @@ Pour un ensemble porté, un os est modifiable dès qu’une pièce le stocke.
 
 </details>
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Morphologie et ajustement
 
@@ -1974,7 +2013,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 
 - Le corps et les vêtements conservent chacun leur chemin d’archive d’origine.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Terminer l'édition du maillage
 
@@ -1992,7 +2031,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 > [!NOTE]
 > **Ajouter au Navigateur d'archives** ajoute le résultat dans **Parcourir les archives > Actions > Résultats modifiés...** pour la session actuelle ; ces entrées ne persistent pas après le redémarrage de CDMW.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Plusieurs maillages à la fois
 
@@ -2006,7 +2045,7 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 - Les autres vues rouvrent avec leurs modifications quand vous les sélectionnez.
 - Si une étape dépasse son délai, seule la session de cet onglet redémarre.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Modifier les textures
 
@@ -2064,16 +2103,15 @@ Les formes incompatibles peuvent encore nécessiter des retouches manuelles du m
 - Une texture bloquée arrête la construction.
 - Les modifications de texture dans l’Éditeur de maillage n’ont pas encore été testées en jeu.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### 3D PBR Paint (expérimental)
 
-Peignez la couleur, la rugosité, la métallicité, la normale, la hauteur, l'émissif et l'opacité directement sur le modèle, dans des calques qui restent modifiables.
+- Peignez la couleur, la rugosité, la métallicité, la normale, la hauteur, l'émissif et l'opacité directement sur le modèle, dans des calques qui restent modifiables.
 
-> [!WARNING]
-> Développez **3D PBR Paint (expérimental)** dans le panneau de droite, choisissez la pièce et un mode, puis **Démarrer la peinture 3D**.
+1. Ouvrez l’onglet **Peinture** dans le panneau de droite, choisissez la pièce et un mode, puis **Démarrer la peinture 3D**.
 
-Le bouton gauche de la souris peint, le bouton droit oriente la vue.
+- Le bouton gauche de la souris peint, le bouton droit oriente la vue.
 
 - **Full PBR (précalculer les calques)** peint les cartes de couleur, de matériau et de normales de la pièce. Les modes de masque peignent un canal d'un masque Detail, Dye, Cutout Alpha ou EyeCover et laissent ses autres canaux inchangés.
 - **Calques et masques intelligents** ajoute des calques de peinture et de remplissage. **Précalculer les cartes du maillage** précalcule l'occlusion ambiante, la courbure, les normales monde et les positions, que **+ Usure des arêtes**, **+ Crasse des creux** et **+ Poussière sur le dessus** comme masques.
@@ -2099,7 +2137,7 @@ Le bouton gauche de la souris peint, le bouton droit oriente la vue.
 - 3D PBR Paint n'a été vérifié que dans CDMW.
 - Les matériaux Plain PBR ainsi que les masques Cutout Alpha et EyeCover peints n'ont pas été vérifiés en jeu.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Couleurs du matériau
 
@@ -2118,7 +2156,7 @@ La plupart des armures tirent leur couleur de teintes de leur fichier de matéri
 
 L’aperçu approche le masque de couleur du jeu ; les nouvelles couleurs n’ont pas été vérifiées en jeu.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Brouillons enregistrés et mods créés
 
@@ -2161,7 +2199,7 @@ Les mods combinés n’ont pas encore été testés en jeu.
 - Les modifications non terminées reviennent dans l'éditeur en une seule étape : Modifications récupérées.
 - Un maillage ouvert depuis le disque n'a pas de brouillon et ne garde son historique que tant qu'il est ouvert.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Exporter le fichier de maillage
 
@@ -2182,7 +2220,7 @@ Les mods combinés n’ont pas encore été testés en jeu.
 - Dans Blender, conservez les attributs _CDMW_VERTEX_ID pour GLB ou la couche UV CDMW_VERTEX_ID pour FBX, exportez les maillages et l'armature prévus et incluez toutes les influences des os.
 - Aller-retour avec Blender, à la fin de ce sujet, donne les étapes et les réglages d'export de Blender.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Exporter le PAC sous…
 
@@ -2196,7 +2234,7 @@ Si la modification nécessite des fichiers associés ou plusieurs maillages, uti
 > - La source d'origine ne peut pas être écrasée.
 > - Renommer le PAC ne modifie pas les références dans les autres fichiers du jeu.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Créer un mod
 
@@ -2220,6 +2258,15 @@ Les maillages simplifiés et leurs liaisons sont conservés.
 > Vous devez utiliser la modification d’origine sans changement de topologie.
 
 Vérifiez les raccords et l’ombrage en jeu.
+
+- Les versions de CDMW antérieures à 0.12.0-alpha.6 ne conservaient que des triangles épars dans les LOD inférieurs : les maillages créés avec elles se désagrègent donc à distance.
+- L’éditeur de maillage le signale à l’ouverture d’un tel PAC.
+- Utilisez « **Terminer l'édition du maillage** », même sans autre modification, puis « **Créer un mod** » ou « Exporter le PAC sous » : les LOD endommagés sont reconstruits à partir du modèle complet.
+- Le fichier devient plus volumineux.
+
+1. Pour les conserver, désactivez « Reconstruire les LOD endommagés à partir du modèle complet » dans « **Créer un mod** ».
+
+- Les LOD du jeu ou d’un autre outil ne sont jamais modifiés par cette opération.
 
 - Après un **Ajustement**, Construire un module laisse de côté le corps sur lequel la tenue a été ajustée, y compris lors d'une passe d'édition ultérieure : le mod ne modifie que la tenue et les autres mods de corps continuent de fonctionner.
 - Pour livrer aussi les modifications apportées au corps, activez **Inclure le corps** dans la fenêtre Construire un module.
@@ -2253,7 +2300,7 @@ Si le vêtement ne rogne aucune des couches choisies, la construction omet les r
 > [!NOTE]
 > La disponibilité des outils dépend toujours du format source, du LOD sélectionné et de la méthode de sortie.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Raccourcis clavier
 
@@ -2265,16 +2312,16 @@ Si le vêtement ne rogne aucune des couches choisies, la construction omet les r
 - Maintenez Shift pendant la sélection pour ajouter ; un Shift-clic bascule un élément. Maintenez Ctrl pour soustraire. Le réglage Opération reste inchangé.
 - **Vue** : F ou le point du pavé numérique cadre la sélection et Home ajuste le maillage. Les touches 1, 3 et 7 du pavé numérique affichent l’avant, la droite et le dessus ; ajoutez Ctrl pour l’arrière, la gauche et le dessous.
 - Historique : Ctrl+Z annule ; Ctrl+Shift+Z ou Ctrl+Y rétablit. Delete supprime la sélection, ou les cheveux sélectionnés dans les Outils de coiffure.
-- Échap annule un geste, puis ferme le panneau flottant au premier plan, puis revient à **Orbite**.
+- Échap annule un geste, puis ferme un menu ouvert, puis revient à **Orbite**.
 
-- Pour changer une touche, choisissez Raccourcis clavier... dans Fenêtre ou dans les Outils de coiffure.
+- Pour changer une touche, choisissez Raccourcis clavier... dans le menu **Vue** ou dans les Outils de coiffure.
 - Cliquez sur un raccourci et appuyez sur les nouvelles touches ; Échap annule et Retour arrière le supprime.
 - Une touche déjà utilisée passe à la nouvelle commande.
 - Tout réinitialiser rétablit les valeurs par défaut.
 - Les pages, les autres formes de sélection, les choix d’Opération et les outils de coiffure commencent sans touche.
 - Les modifications sont conservées pour les sessions suivantes.
 
-<a id="mesh_editor-21"></a>
+<a id="mesh_editor-22"></a>
 
 ### Aller-retour avec Blender
 
@@ -2299,14 +2346,14 @@ Ces étapes renvoient dans le même fichier du jeu un maillage du jeu que vous a
 
 Pour ajouter ou retirer de la géométrie, ou utiliser un autre modèle, utilisez plutôt Importer un remplacement…, comme dans le deuxième exemple ci-dessous.
 
-<a id="mesh_editor-22"></a>
+<a id="mesh_editor-23"></a>
 
 ### Exemples concrets
 
 **Retirer une cape d'une tenue**
 
 1. Dans le Navigateur d'archives, trouvez le PAC de la tenue et choisissez **Ouvrir dans l'Éditeur de maillage**.
-1. Ouvrez **Pièces** et activez **Couleurs par pièce** pour voir quelle pièce est la cape.
+1. Activez **Couleurs par pièce** dans le menu ⋯ au-dessus de la liste des pièces pour voir quelle pièce est la cape.
 1. Décochez **Mod** ou **Inclure** pour cette pièce. La masquer avec **Vue** la cache seulement dans la fenêtre d'affichage.
 1. Vérifiez l'**Aperçu de la sortie**. La cape doit avoir disparu.
 1. Choisissez **Terminer l'édition du maillage**, puis **Créer un mod**.
@@ -2554,17 +2601,17 @@ Reciblage intelligent hybride déplace chaque ligne de skinning vers des os que 
 
 <a id="blender_bridge"></a>
 
-- **Blender Bridge** (Éditeur de maillage, **Sortie**) relie le maillage ouvert à Blender via le module complémentaire fourni **CDMW Bridge** .
+- **Blender Bridge** (Éditeur de maillage, menu Blender) relie le maillage ouvert à Blender via le module complémentaire fourni **CDMW Bridge** .
 - Vous modifiez dans Blender et renvoyez le résultat, et CDMW le vérifie avant de toucher au maillage.
 - Blender n’écrit jamais de fichiers du jeu.
 
 **Modifier un maillage dans Blender**
 
 1. Cliquez une fois sur **Choisir blender.exe...** à l’étape Modèle de Créer un nouvel objet. Le pont utilise ce Blender enregistré.
-1. Ouvrez **Blender Bridge** dans la section **Sortie** et cliquez sur **Installer / mettre à jour Bridge dans Blender**. Cela installe l’extension dans votre Blender et n’y modifie rien d’autre.
+1. Ouvrez le menu Blender dans la barre supérieure et cliquez sur **Installer / mettre à jour Bridge dans Blender**. Cela installe l’extension dans votre Blender et n’y modifie rien d’autre.
 1. Cliquez sur **Modifier dans Blender**. CDMW lance Blender, ou envoie le maillage au Blender déjà lié.
-1. Dans Blender, ouvrez l’onglet CDMW de la barre latérale (CDMW Bridge). Cliquez sur Vérifier pour voir les problèmes, et sur Corriger pour en réparer un en une seule étape d’annulation.
-1. Cliquez sur **Modifier** dans CDMW.
+1. Dans Blender, ouvrez l’onglet CDMW de la barre latérale. Les problèmes apparaissent d’eux-mêmes sous la pièce choisie, chacun avec des boutons qui le réparent en une seule étape d’annulation.
+1. Cliquez sur Envoyer à CDMW.
 1. De retour dans CDMW, cliquez sur **Examiner le retour de Blender**. Il liste, pour chaque pièce, les sommets déplacés, les normales, les UV0 et les poids, ainsi que les avertissements éventuels.
 1. Cliquez sur **Appliquer** pour les modifications compatibles, y compris les changements de topologie. Utilisez **Importer un remplacement** pour associer les pièces manuellement. Une seule annulation restaure le maillage et les textures. **Jeter** la supprime. Si le maillage change ou si Blender envoie une autre version, vérifiez à nouveau la version en attente avant d’appliquer les modifications ou d’importer un remplacement.
 
@@ -2572,18 +2619,25 @@ Si les deux côtés ont changé, choisissez **Appliquer la version de Blender** 
 
 **Application rapide, ensembles et textures**
 
-- Dans Blender, utilisez Limite des textures sous **Importer** ou choisissez Redimensionner les textures de la sélection... en mode Objet. Taille d’origine restaure les images importées. Les images modifiées sont ignorées.
+- Dans Blender, réglez Limite des textures sous le bouton engrenage, ou choisissez Redimensionner les textures... sous Textures en mode Objet. Taille d’origine restaure les images importées. Les images modifiées sont ignorées.
 - Cochez **Application rapide (modifications propres)** pour sauter la vérification des modifications propres à topologie identique. Un conflit, une forme modifiée, un ajustement actif, un long déplacement de tissu, des textures renvoyées, une texture d’aperçu précalculée modifiée ou un réajustement d’archive ouvrent quand même la vérification.
 - Un ensemble porté s’ouvre comme un seul paquet, et seules les pièces que vous avez modifiées sont appliquées.
-- Les boutons Pose de test dans Blender prévisualisent Inactif, Bras levés, Accroupi, Foulée et Coup d’arme. Certaines viennent de clips du jeu et d’autres sont des rotations intégrées. L’envoi utilise toujours Repos.
-- Cochez **Inclure** les textures modifiées avant de cliquer sur **Modifier** dans CDMW pour envoyer les textures modifiées. CDMW synchronise chaque texture avec le fichier DDS correspondant du maillage, même s’il est fermé. Il convertit les données de métallicité et de rugosité glTF pour les cartes ORM, ARM, RMA et MRA. Les modifications de l’Éditeur de texture sur le maillage lié sont poussées vers Blender. Vérifiez le document, la pièce et le canal avant d’appliquer les modifications.
-- Pour commencer dans Blender, connectez-vous automatiquement au Hub CDMW ouvert (ou cliquez sur Lancer CDMW), puis parcourez les archives chargées depuis Parcourir les archives... ou Fichier > **Importer** > Archives du jeu Crimson Desert... (ou Fichier local Crimson Desert (.pac/.pam/.paa/.cdmw)...) : Maillages, Personnages complets (.app_xml sur une seule armature fusionnée), Animations (.paa sur l'armature sélectionnée ou son rig) ou Rigs de référence.
-- Cochez les cases dans Parcourir les archives... ou Recherche rapide d'archives pour mettre en file plusieurs ressources à travers les recherches et catégories, utilisez Tout sélectionner ou Effacer, puis cliquez sur Importation par lot (ou OK) pour les importer en séquence ; Annuler arrête le reste de la file.
-- Lorsque plusieurs ressources importées sont ouvertes dans Blender, choisissez la Cible d'envoi avant de vérifier ou d'envoyer ; CDMW ouvre automatiquement l'Éditeur de maillage, Créer un nouvel objet ou Mouvement et combat > Éditeur de clips pour le travail renvoyé.
-- Depuis Blender seul, le module v3.1.0 installé peut démarrer un moteur silencieux sans interface (--bridge-daemon) lorsque CDMW est fermé, signale lorsqu'une version intégrée plus récente est disponible dans CDMW, organise les outils en trois tiroirs (**Importer**, Rig et poids, Exporter et **Mod**) plus Préférences du module, ajoute des filtres par catégorie, Favoris, filtrage LOD et import local de .pac/.pam/.pamlod/.paa/.cdmw, et fournit Liaison auto, Transfert des poids, Nettoyer et limiter (6/4 os) et Miroir G/D dans Rig et poids.
+- Le menu des poses sous **Armature et poids** dans Blender prévisualise Inactif, Bras levés, Accroupi, Foulée et Coup d’arme. Certaines viennent de clips du jeu et d’autres sont des rotations intégrées. L’envoi utilise toujours Repos.
+- Dans Blender, cochez Envoyer les textures modifiées sous Textures avant de cliquer sur Envoyer à CDMW. CDMW synchronise chaque texture avec le fichier DDS correspondant du maillage, même s’il est fermé. Il convertit les données de métallicité et de rugosité glTF pour les cartes ORM, ARM, RMA et MRA. Les modifications de l’Éditeur de texture sur le maillage lié sont poussées vers Blender. Vérifiez le document, la pièce et le canal avant d’appliquer les modifications.
+- Une clé de forme ou un modificateur n’arriverait pas seul dans CDMW. Figer ou **Appliquer** l’intègre au maillage ; Abandonner ou Retirer le supprime.
+
+**Commencer dans Blender**
+
+- Avec CDMW ouvert, ou démarré depuis le panneau, cliquez sur Ajouter depuis le jeu... La fenêtre reste ouverte pendant que vous cherchez des maillages, personnages, animations et armatures, en cochez plusieurs et les ajoutez. Fichier > **Importer** propose la même chose, et le bouton dossier ouvre vos propres fichiers .pac, .pam, .pamlod, .paa et .cdmw.
+- Tenues complètes liste les ensembles d’armure et les pièces portées seules par leur nom dans le jeu. Une tenue arrive pièce par pièce sur une armature partagée. Les objets que les fichiers du jeu ne relient pas clairement sont listés séparément.
+- Kliff, Damiane et Oongka chargent le corps et l’armature de ce personnage pour travailler dessus. Les pièces d’un même personnage partagent une armature ; vous pouvez désactiver cela au moment de l’ajout.
+- Dans cette scène liste toutes les pièces. Envoyer à CDMW, **Créer un mod**... et Fichier de jeu... utilisent celle qui est choisie. Si vous ajoutez une pièce déjà présente, choisissez de garder la vôtre, de la remplacer ou d’ajouter une deuxième copie.
+- Comparer et ajuster montre l’original par-dessus votre modification, y revient et marque les endroits où le corps traverse les vêtements : en rouge quand votre modification en est la cause, en jaune quand les pièces du jeu le font aussi. Vérifier toutes les poses de test compte les points dans chaque pose.
+- **Armature et poids** copie les poids d’un maillage que vous choisissez ou du corps, et contient Liaison automatique, Nettoyer (6 os, 4 sur le tissu) et le miroir.
+- CDMW ouvre l’Éditeur de maillage, Créer un nouvel objet ou Mouvement et combat > Éditeur de clips pour ce que vous envoyez. Quand CDMW est fermé, le module peut le démarrer en arrière-plan, sans fenêtre.
 - L'exportation directe de maillages depuis le Navigateur d'archives ou l'Éditeur de maillage (GLB, FBX et OBJ) attache des textures d'aperçu Ver2 multicouches et des cartes XML de repli, et les exports GLB (tout comme les importations d'archives, de personnages et locales de **Blender Bridge** même avec Textures décoché) intègrent la provenance du matériau de jeu en lecture seule.
-- Pour assembler des armures issues de plusieurs éléments extraits de CDMW dans Blender (y compris les imports inter-liens, les parties supprimées, les doublons Shift+D via Corriger ou les os d'un autre squelette du jeu en Remplacement), déplacez, parentez, peignez les poids ou fusionnez les parties donneuses sur le maillage cible : **Blender Bridge** conserve la provenance de jeu de chaque matériau lors des exports, ignore les textures d'aperçu cuites non modifiées au retour, affiche les avertissements d'aperçu repeint avant **Appliquer** et permet à **Importer un remplacement** de transplanter les shaders .pac_xml donneurs et le câblage de teinture via Matériaux existants du jeu. Non testé en jeu.
-- Dans les sessions démarrées depuis Blender, les actions directes Build DMM **Mod**... et Export Game File... écrivent des dossiers de mod propres ou des fichiers .pac/.pam/.pamlod/.paa via l'exportateur de CDMW sans modifier les archives .paz/.pamt du jeu ; Build DMM **Mod**... transplante automatiquement les shaders .pac_xml donneurs 1:1 sans ambiguïté lorsque possible, ou avertit sinon de terminer via **Edit** in CDMW. Les sessions **Modifier dans Blender** se terminent dans l'Éditeur de maillage via **Edit** in CDMW.
+- Pour assembler des armures issues de plusieurs éléments extraits de CDMW dans Blender (y compris les imports inter-liens, les parties supprimées, les doublons Shift+D ou les os d'un autre squelette du jeu en Remplacement), déplacez, parentez, peignez les poids ou fusionnez les parties donneuses sur le maillage cible : **Blender Bridge** conserve la provenance de jeu de chaque matériau lors des exports, ignore les textures d'aperçu cuites non modifiées au retour, affiche les avertissements d'aperçu repeint avant **Appliquer** et permet à **Importer un remplacement** de transplanter les shaders .pac_xml donneurs et le câblage de teinture via Matériaux existants du jeu. Non testé en jeu.
+- Dans les sessions démarrées depuis Blender, les actions directes **Créer un mod**... et Fichier de jeu... écrivent des dossiers de mod propres ou des fichiers .pac/.pam/.pamlod/.paa via l'exportateur de CDMW sans modifier les archives .paz/.pamt du jeu ; **Créer un mod**... transplante automatiquement les shaders .pac_xml donneurs 1:1 sans ambiguïté lorsque possible, ou avertit sinon de terminer via Envoyer à CDMW. Les sessions **Modifier dans Blender** se terminent dans l'Éditeur de maillage via Envoyer à CDMW.
 
 **Tissu**
 
@@ -2594,16 +2648,21 @@ Si les deux côtés ont changé, choisissez **Appliquer la version de Blender** 
 - Tant qu’un réajustement d’archive est ouvert, **Modifier dans Blender** est désactivé : terminez d’abord l’ajustement, puis modifiez le résultat dans Blender.
 - Les ensembles portés ne sont pas bloqués.
 
-Les connexions IA peuvent lire le lien et envoyer les mêmes commandes, et chaque modification demande d’abord confirmation.
+> [!WARNING]
+> Les connexions IA (expérimental) peuvent lire le lien et envoyer les mêmes commandes.
+
+- Elles peuvent aussi lire la scène dans Blender, ajouter des pièces et des tenues, vérifier l’ajustement et revenir à l’original.
+- Chaque modification demande d’abord confirmation.
 
 > [!NOTE]
 > Elles ne peuvent pas installer le module complémentaire.
 
 > [!WARNING]
-> - **Expérimental :** Blender 5.1.1 est la seule version éprouvée.
-> - Ses vérifications ont porté sur les propres fichiers de test de CDMW, dont une dans une fenêtre visible, et le module complémentaire affiche « version non testée » pour tout autre Blender.
+> - **Expérimental :** Blender 5.1.1 et 5.3.1 sont les versions éprouvées.
+> - Les vérifications ont porté sur les propres fichiers de test de CDMW, dont une dans une fenêtre visible, et le module complémentaire affiche « version non testée » pour tout autre Blender.
 > - La survie du tissu, les poses de test et les allers-retours de texture ont été vérifiés hors ligne et dans Blender, pas en jeu.
-> - Les oscillations et les vrais personnages du jeu n'ont pas été testés.
+> - Le passage du corps à travers les vêtements est mesuré aux points du corps : un petit trou entre eux peut rester caché.
+> - Les oscillations n’ont pas été testées.
 > - Testez chaque mod en jeu.
 
 #### Références
@@ -3339,7 +3398,7 @@ L'application stocke ses paramètres locaux et son cache d'archives à côté du
 | --- | --- | --- |
 | Lecture et recherche | Rechercher dans les archives, les objets, les personnages, les PNJ, le texte des fichiers, la Bibliothèque de modèles et **Brouillons et mods**. Demander ce qu’est un fichier, lire ses octets ou son contenu analysé, ce à quoi il renvoie et ce qui l’utilise. Lire des lignes de tables du jeu et des textes du jeu. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | N’importe quelle page | Voir ce que CDMW affiche, lister les contrôles d’une page ou d’une boîte de dialogue, appuyer sur un contrôle, le remplir, le cocher ou le choisir, ouvrir les menus contextuels et déroulants, exécuter n’importe quelle commande par son identifiant et prendre des images des fenêtres et des vues 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Éditeur de maillage | Sélectionner par numéros, déplacer, pivoter et mettre à l’échelle, trouver des régions du corps par leurs os et les sculpter avec les pinceaux, changer la topologie, lire et modifier les valeurs des sommets, les poids (définir, pinceau, lisser, élaguer, miroir, transférer et un test de pose en aperçu seul), les morphs, l’ajustement, le tissu et les calques, lancer les outils de cheveux et utiliser leur panneau et l’aperçu de mouvement, sélectionner, masquer et isoler des îlots de maillage, ouvrir un fichier ou une pièce d’un ensemble, fermer et changer de document, parcourir l’historique, activer et désactiver les surcouches de la vue, régler la caméra et la vue, terminer, exporter et créer le mod. | `mesh_*` |
+| Éditeur de maillage | Sélectionner par numéros, déplacer, pivoter et mettre à l’échelle, trouver des régions du corps par leurs os et les sculpter avec les pinceaux, changer la topologie, lire et modifier les valeurs des sommets, les poids (définir, pinceau, lisser, élaguer, miroir, transférer et un test de pose en aperçu seul), les morphs, l’ajustement, le tissu et les calques, lancer les outils de cheveux et utiliser leur panneau et l’aperçu de mouvement, dessiner ou importer des tatouages, les placer sur un corps ou un visage, les regarder de près et créer leur mod, sélectionner, masquer et isoler des îlots de maillage, ouvrir un fichier ou une pièce d’un ensemble, fermer et changer de document, parcourir l’historique, activer et désactiver les surcouches de la vue, régler la caméra et la vue, terminer, exporter et créer le mod. | `mesh_*` |
 | Textures | Traits, réglages, calques, sélections et remplissages dans l’Éditeur de textures, sélections à partir des faces sélectionnées dans l’Éditeur de maillage et faces sous un pixel, lecture et écriture de pixels par zone, maps générées, ainsi que Textures > Remplacer, Recolorer et Agrandir. | `textures_*` |
 | Créer un nouvel objet | Les champs de chaque étape, le modèle et son placement, les effets et les avantages, l’onglet Scène, les teintures de test, les préréglages de finition, les onglets de l’étape 4, les courbes et les fichiers associés .cdpatch, les éditeurs avancés, le plan, la création du mod, **Envoyer vers DMM** et les brouillons. | `new_item_*` |
 | Mouvement et combat | Sockets, clés et clips, contraintes, réglages de l’armature, lecture et Enregistrer le mod ; vitesses des mouvements, valeurs de prefab et tables de vitesse avec leurs mods ; diagrammes de combat, pistes de la chronologie et modifications d’un mouvement. | `placement_*`, `speed_*`, `combat_*` |
@@ -3397,12 +3456,13 @@ L'application stocke ses paramètres locaux et son cache d'archives à côté du
 | Trouve les maillages de cheveux de Kliff et extrais-les dans un dossier que je t’indique. | L’application d’IA cherche dans les archives, vous montre les chemins et vous demande lesquels vous voulez, les sélectionne dans Parcourir les archives et les extrait. CDMW vous demande avant d’écrire les fichiers. | `search_archive`, `view_open`, `files_browser_export` |
 | Agrandis de 10 % la partie sélectionnée du modèle ouvert, puis montre-la-moi. | L’application d’IA lit le modèle ouvert, met la partie à l’échelle, termine son tour et prend une image de la vue. CDMW vous demande avant la modification, et une seule annulation du tour la reprend. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
 | Commence une nouvelle épée à une main à partir d’une épée du jeu et appelle-la Lame de cendre. | L’application d’IA choisit un modèle de départ, remplit le brouillon, vous demande ce qu’elle devrait sinon deviner et vous montre les avertissements du plan. Construire et installer le mod vous revient. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| Dessine un tatouage de corbeau pour l’avant-bras gauche de Kliff, ou utilise la photo dont je donne le chemin. | L’application d’IA ouvre le corps de Kliff avec l’outil Tatouages, dessine le motif ou extrait l’encre de votre photo, le place sur l’avant-bras et le vérifie sur des images rapprochées. Vous pouvez continuer à la main. C’est vous qui choisissez le tatouage du jeu que le mod remplace. | `mesh_tattoo_open`, `mesh_tattoo_draw`, `mesh_tattoo_import`, `mesh_tattoo`, `mesh_tattoo_view` |
 | Qu’as-tu modifié pendant cette session ? | L’application d’IA lit les derniers appels IA et liste chaque appel qui a modifié, écrit ou supprimé quelque chose, si vous l’avez autorisé et ce qu’Annuler peut reprendre. | `cdmw://calls/recent`, `app_undo` |
 | Quelle rubrique de l’Aide explique la sortie exacte ? | L’application d’IA cherche dans l’Aide de CDMW et répond avec la rubrique et son adresse sur le Wiki. | `app_manual` |
 
 ### Prompts guidés et ressources
 
-- Les applications d’IA qui proposent les prompts MCP affichent quatre points de départ fournis par CDMW.
+- Les applications d’IA qui proposent les prompts MCP affichent cinq points de départ fournis par CDMW.
 - Chacun rappelle à l’application d’IA qu’elle est une aide que vous supervisez.
 
 | Prompt | Ce qu’il lance |
@@ -3410,6 +3470,7 @@ L'application stocke ses paramètres locaux et son cache d'archives à côté du
 | `find_and_extract` | Trouver des fichiers dans les archives du jeu et les extraire dans un dossier que vous indiquez. |
 | `edit_mesh_supervised` | Faire un changement de modèle que vous décrivez, un tour annulable à la fois. |
 | `make_new_item` | Préparer un brouillon de Créer un nouvel objet que vous vérifiez ensuite. |
+| `make_a_tattoo` | Dessiner ou importer un tatouage, le placer sur la peau d’un personnage et le vérifier, pour un mod que vous testez. |
 | `review_ai_changes` | Lister les appels de cette session et ce qu’ils ont modifié, pour que vous puissiez les vérifier ou les annuler. |
 
 Les applications d’IA qui lisent les ressources MCP peuvent joindre celles-ci sans appel d’outil :
@@ -3573,7 +3634,7 @@ Recherchez les erreurs et avertissements nommés dans la [Bibliothèque des code
 
 L'index complet des messages est conservé avec ce Wiki dans les fichiers ci-dessous, car GitHub limite la quantité de texte affichable sur une page. Ces fichiers contiennent chaque message indexé, sa source et son groupe de résolution. Le fichier JSON est destiné aux outils de recherche et aux assistants IA.
 
-[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=33c1e48088d2811996a7bc222e329a29e9c8ef6e9a7fda5f2f6fb2166bc613d8)
+[Index complet des messages (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/index.json#sha256=071f07e18f11c55065a69b4ce0b147dc3e6c6a3a2f3ca03c2cd3520fa593abe4)
 
 Recherchez le code exact du message, du journal en direct ou du rapport de diagnostic. La casse est significative. Un même code peut avoir des détails différents ; conservez le message complet et l'action déclenchante.
 
@@ -3703,7 +3764,7 @@ Ces résultats viennent de l'analyse de maillages, de la revue d'import, de la v
 
 [Explications, messages et fichiers source de ces codes](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/fr/codes-mesh_validation.txt)
 
-Codes concernés par les indications ci-dessus : `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Codes concernés par les indications ci-dessus : `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `RIG_SHAPE`, `SCENE_ACTION`, `SCENE_REQUEST`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3930,4 +3991,4 @@ Si aucun code ou détail utile n'apparaît, utilisez Signaler un problème et jo
 
 ---
 
-CDMW `0.12.0-alpha.15` · `2314d4216c35`
+CDMW `0.12.0-alpha.16` · `373a14a7be92`

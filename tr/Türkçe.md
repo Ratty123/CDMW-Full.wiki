@@ -1020,7 +1020,7 @@ Yeni modellerin boyaları kendi model yolu satırlarını ve desteklenen malzeme
 
 1. «**Şablon kumaşı / fizik**» seçeneğini açın, ardından Mesh Düzenleyici'nin «Kumaş» sayfasında «**Fırça**»yı seçip sallanması gereken parçaların üzerinde sürükleyin ya da bir elbise veya pelerin için «**Tüm modeli boya**»yı seçin.
 
-- «**Silgi**» boyanan alanları kemiklere geri verir. 0 değerinde kemikleri izler, 1 değerinde tamamen sallanırlar.
+- «Silgi» boyanan alanları kemiklere geri verir. 0 değerinde kemikleri izler, 1 değerinde tamamen sallanırlar.
 
 1. «**Yerleştirmeyi uygula**», boyalı alanları şablonun kendi kumaşına bağlar; bu nedenle kumaşı giysinize kabaca uyan bir şablon seçin.
 
@@ -1413,20 +1413,21 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - [Oluşturulmuş kumaş profilleri](#mesh_editor-6)
 - [Kumaş kılavuzları, sabitlemeler ve çarpışma şekilleri (deneysel)](#mesh_editor-7)
 - [Saç Araçları (Deneysel)](#mesh_editor-8)
-- [Rig ve Ağırlıklar](#mesh_editor-9)
-- [Biçimlendirme ve uyarlama](#mesh_editor-10)
-- [Mesh Düzenlemeyi Bitir](#mesh_editor-11)
-- [Aynı anda birden fazla mesh](#mesh_editor-12)
-- [Dokuları düzenleme](#mesh_editor-13)
-- [3D PBR Boyama (deneysel)](#mesh_editor-14)
-- [Malzeme renkleri](#mesh_editor-15)
-- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-16)
-- [Mesh dosyasını dışa aktar](#mesh_editor-17)
-- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-18)
-- [Mod Oluştur](#mesh_editor-19)
-- [Klavye kısayolları](#mesh_editor-20)
-- [Blender ile gidiş dönüş](#mesh_editor-21)
-- [Uygulamalı örnekler](#mesh_editor-22)
+- [Dövmeler (Deneysel)](#mesh_editor-9)
+- [Rig ve Ağırlıklar](#mesh_editor-10)
+- [Biçimlendirme ve uyarlama](#mesh_editor-11)
+- [Mesh Düzenlemeyi Bitir](#mesh_editor-12)
+- [Aynı anda birden fazla mesh](#mesh_editor-13)
+- [Dokuları düzenleme](#mesh_editor-14)
+- [3D PBR Boyama (deneysel)](#mesh_editor-15)
+- [Malzeme renkleri](#mesh_editor-16)
+- [Kayıtlı taslaklar ve oluşturulan modlar](#mesh_editor-17)
+- [Mesh dosyasını dışa aktar](#mesh_editor-18)
+- [PAC'ı Farklı Dışa Aktar…](#mesh_editor-19)
+- [Mod Oluştur](#mesh_editor-20)
+- [Klavye kısayolları](#mesh_editor-21)
+- [Blender ile gidiş dönüş](#mesh_editor-22)
+- [Uygulamalı örnekler](#mesh_editor-23)
 
 </details>
 
@@ -1448,10 +1449,11 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - Arşiv Tarayıcıda desteklenen bir PAC, PAM veya PAMLOD için Ağ Düzenleyicide Aç seçeneğini seçin ya da **Yerel Model Aç...** (veya `Ctrl+Shift+P`) tuşuna basarak gevşek veya oyun dışı bir PAC, PAM ya da PAMLOD dosyasını arşive paketlemeden veya oyun arşivlerini yüklemeden doğrudan diskten açın.
 - Desteklenen dosyaları Ağ Düzenleyiciye (3D görünüm alanı dahil) sürükleyip bırakabilirsiniz: `.pac`, `.pam`, `.pamlod`, mod klasörleri, düzenlenebilir gidiş-dönüş paketleri veya `.glb`/`.gltf`/`.fbx`/`.obj`/`.dae` değiştirmeler, `.paa` poz klipleri veya resim/DDS dokuları (Dokular > **Düzenle** içinde açılır).
 - Yerel bir model için CDMW önce aynı klasördeki materyal yan dosyalarını, `.dds` dokuları ve `.pab` iskeletleri önce dosyanın klasöründen yükler, kalan oyun referansları için ise yüklü oyun arşivlerini kullanır. Oyun yolu içermeyen tekil bir dosya GLB/FBX/OBJ olarak dışa aktarılabilir veya **PAC'ı Farklı Dışa Aktar…** (kaynak dosyanın üzerine yazmayı reddeder); buna karşılık **Mod Oluştur** oyuna göreli bir klasör yolu gerektirir.
+- Üst çubukta Seç, Mesh, UV, **Görünüm**, Blender ve **Çıktı** menüleri bulunur. Bir menünün her bölümü bir karttır ve komutları simgeli düğmelerdir. Bir menüyü kapatmak için dışına tıklayın veya Esc tuşuna basın, açık tutmak için raptiyesine tıklayın. Parça listesi sağda her zaman görünür; altında Malzeme, Köşe, Katmanlar, Geçmiş ve Boya sekmeleri vardır.
 - Etkin olduklarında seçim, dönüşümler, fırçalar, topoloji, temizleme, normaller, UV'ler, katmanlar ve Morph & Refit araçlarını kullanın. Devre dışı olan her denetim sınırını açıklar.
 - **Exact Game Asset**, korumalı kaynak kayıtlarını korur. **Free Edit**, yeni doğrulanmış bir çıktı için desteklenen geometri değişikliklerine izin verir.
 - Geometri Katmanları PAC dosyaları için Tam çıktıda da çalışır: Seçimi kopyala ve Yeni Katman Olarak Yapıştır; bitirdiğinizde her kopya geldiği oyun Parçasına yalnızca en yüksek ayrıntı düzeyinde yazılır. Kopya o Parçanın sınırları içinde kalmalıdır; PAM, PAMLOD ve Archive Refit yeni geometri için **Serbest Düzenleme** gerektirir.
-- Çıkış, **Mesh Düzenlemeyi Bitir** düğmesinin yanında ve Araçlar'ın en üstünde, bitirmenin izleyeceği yolu gösterir. Exact ile **Free Edit** arasında geçiş yapmak, bir **Free Edit** paket klasörü seçmek veya CDMW'de bir paket açmak için açın.
+- Çıkış, **Mesh Düzenlemeyi Bitir** düğmesinin yanında, bitirmenin izleyeceği yolu gösterir. Exact ile **Free Edit** arasında geçiş yapmak, bir **Free Edit** paket klasörü seçmek veya CDMW'de bir paket açmak için açın.
 - Düzenlemeler ve Geri Al/Yinele, **Finish Edit Mesh** doğrulayıp sonucu yayınlayana kadar yalıtılmış bir oturumda kalır. Değiştirilen revizyonu dışa aktarmadan önce doğrulamayı tekrar çalıştırın.
 
 1. Düzenleme yapmadan gezinmek için **Orbit** kullanın: sağ düğmeyle sürüklemek döndürür, orta düğmeyle sürüklemek kaydırır, tekerlek yakınlaştırır veya uzaklaştırır.
@@ -1490,7 +1492,10 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - **Görünüm** görünürlüğü belirler.
 - **Dahil et** çıktıyı belirler.
 - Derleme, değiştirilen ve dahil edilen her dosyayı ayrı bir PAC olarak yazar.
-- Topoloji düzenlemeleri ve yapıştırma aynı kaynak dosyası içinde kalır.
+- Parça listesinde her .pac dosyasının kendi dolgulu satırı vardır ve parçaları altında yer alır.
+- Dosyanın tüm parçalarını seçmek için adına tıklayın.
+- Seçim tek bir .pac dosyasında kaldığı sürece Mesh menüsündeki tüm komutlar ve UV'yi otomatik aç sette çalışır.
+- Değiştirilen bir parçanın yeniden oluşturulması gerekirse, her ayrıntı düzeyinde düzenlenen mesh'i kullanır.
 - Uyumsuz iskeletler ve boş çıktılar reddedilir.
 - Çok büyük bir set açılmadan önce CDMW ayrıntısı azaltılan referansları ve nedenlerini gösterir.
 - Daha sonra devam etmek için bir set taslağı kaydedin.
@@ -1508,16 +1513,15 @@ Bu çalıştığında kendi modelinizle yeni bir paket oluşturun; böylece sonr
 - **Parçalar** sağ tıklama menüsünde şu panelle aynı denetimleri sunar: [Sahne paneli](#archive_browser)gizli parçalarda da kullanılabilir.
 - Seçimi kaldırmak için boş bir yere tıklayın veya kapanacak ya da iptal edilecek bir şey kalmadıysa Esc'ye basın.
 
-1. **Parçalar** bölümünü açarak her iki listenin üstündeki **Parça renkleri** ve **Ada renkleri** seçeneklerini bulun.
-
-- Bu seçenekler Görünüm alanı > Ekran altında da bulunur ve Biçimlendirme ve uyarlama dışında çalışır.
+- **Parça renkleri** ve **Ada renkleri**, parça listesinin üstündeki ⋯ menüsünde ve **Görünüm** > Ekran altındadır.
+- Biçimlendirme ve uyarlama dışında da çalışırlar.
 - Eşleşen renk örnekleri parçaları ve adaları tanımlar; normal görünüme dönmek için etkin renk seçeneğini kapatın.
 
 - **Ada renkleri** Düzenleme görünümünde uygulanır; seçimi, uygulanmayı bekleyen uyarlamaları, dokuları ve dışa aktarmayı değiştirmez.
 - Yeni yerel geometri, ada verileri güncellenene kadar gri kalır.
 
-- **Üzerine gelince Parçalar’ı aç**, **Parçalar** içindeki renk seçeneklerinin altındadır ve varsayılan olarak kapalıdır.
-- Görünür bir yüzeyin üzerine gelindiğinde listeyi açmak için etkinleştirin; kaydedilmiş tercihler korunur.
+- **Üzerine gelince Parçalar’ı aç**, aynı ⋯ menüsündedir ve varsayılan olarak kapalıdır.
+- Görünür bir yüzeyin üzerine gelindiğinde daraltılmış Denetleyici’yi açmak için etkinleştirin; kaydedilmiş tercihler korunur.
 
 1. Açık listeler, seçili **Parçalar** veya **Mesh adaları** sekmesini koruyarak eşleşen adları vurgulamaya ve görünür alana kaydırmaya devam eder.
 
@@ -1614,11 +1618,9 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <details>
 <summary><strong>Malzeme deneyleri</strong></summary>
 
-1. Denetleyicinin üstündeki **Parçalar** bölümünü açın ve parçaları orada seçin.
-1. **Denetleyiciye dön** seçeneğini kullanın, ardından Denetleyici içindeki ayrı başlıkları altında **Parıltı**, Yarı saydamlık veya **Gölgelendirici deneyleri** bölümünü açın.
+1. Parça listesinde parçaları seçin, ardından altındaki Malzeme sekmesini açıp **Parıltı**, Yarı saydamlık veya **Gölgelendirici deneyleri** bölümünü genişletin.
 
-- **Parçalar** sayfası Denetleyicinin yerini alır, bu yüzden bu bölümler sayfa açıkken gizlidir.
-- **Mesh adaları**, **Parçalar** sayfasında ayrı bir sekmedir.
+- **Mesh adaları**, **Parçalar** yanında ayrı bir listedir.
 - Desteklenen seçenekler yakalanan kaynak gölgelendiriciye ve malzeme bağımlılıklarına bağlıdır.
 
 > **ℹ️ Bilgi**
@@ -1659,7 +1661,7 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <details>
 <summary><strong>Köşe Parametreleri</strong></summary>
 
-1. **Mesh Verileri** > **Köşe Parametreleri** yolunu açın ve köşeleri, kenarları, yüzleri veya parçaları seçin.
+1. Parça listesinin altındaki Köşe sekmesini açın ve köşeleri, kenarları, yüzleri veya parçaları seçin.
 1. **Konum**, **UV Koordinatları**, **Normaller** ve **Skin ağırlıkları** değerlerini inceleyin; desteklenen değişiklikleri girin, ardından toplu işlemi tek bir Geri al adımı olarak kaydetmek için **Uygula** seçeneğini kullanın.
 
 - **At**, bekleyen girdileri temizler.
@@ -1680,7 +1682,7 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 
 **Önizleme**
 
-1. **Mesh Verileri** > Kumaş > Oluşturulmuş kumaş profili yolunu açın ve kayıtlı bir varyant seçin.
+1. Kumaş aracını seçin, “**Fizik profili**” bölümünü açın ve kayıtlı bir varyant seçin.
 
 > **ℹ️ Bilgi**
 >
@@ -1708,18 +1710,17 @@ Aynı anda uygun bir PAC, PAM veya PAMLOD dosyası değiştirilebilir.
 <details>
 <summary><strong>Kumaş kılavuzları, sabitlemeler ve çarpışma şekilleri (deneysel)</strong></summary>
 
-- Bu araçlar oyunun özgün bir PAC'i üzerinde çalışır.
-
-1. **Mesh Verileri** > Kumaş bölümünü açıp **Deneysel özellikler**'i seçin.
+Bu araçlar oyunun özgün bir PAC'i üzerinde çalışır.
 
 > **⚠️ Uyarı**
 >
-> Bunların hiçbiri oyunda doğrulanmamıştır ve önizleme hareketi oyundaki davranışı kanıtlamaz.
+> - Kumaş aracında, “**Deneysel özellikler**” altındadırlar.
+> - Bunların hiçbiri oyunda doğrulanmamıştır ve önizleme hareketi oyundaki davranışı kanıtlamaz.
 
 - **Kumaş kılavuzları oluşturun**, dahil edilen kumaş parçaları için seçtiğiniz Kaynak LOD'dan en fazla 1.024 kılavuzlu yeni bir kılavuz mesh oluşturur.
 - Kılavuzları tutacak bir şey gerekir.
 
-1. **Y'de veya üzerindeki kılavuzları sabitle** seçeneğini işaretleyin ya da sabitleme boyayın: **Kumaş sabitlemeleri (deneysel)** altında **Sabitleme fırçası**'nı seçin ve kumaşın bağlandığı yerlerin üzerinde sürükleyin.
+1. **Y'de veya üzerindeki kılavuzları sabitle** seçeneğini işaretleyin ya da sabitleme boyayın: **Kumaş sabitlemeleri** altında **Sabitleme fırçası**'nı seçin ve kumaşın bağlandığı yerlerin üzerinde sürükleyin.
 
 - **Sabitlemeyi kaldırma fırçası** sabitlemeleri kaldırır, **Seçimi sabitle** ise seçili köşeleri sabitler.
 - Ardından Boyanmış sabitlemeleri kullan seçeneğini işaretleyin ve **Kılavuzları oluştur / güncelle**'yi seçin.
@@ -1807,7 +1808,7 @@ Bir PAC malzeme parçası en fazla 65.535 köşe tutar ve Saç Araçları paneli
 > Yoğun saç sınıra yaklaştıkça tutam başına daha az kart bölümü kullanır, kısa çizilmiş tutamlar daha az kılavuz noktası alır ve sığmayan saç nedeniyle birlikte reddedilir.
 
 - Özel saç mesh'i içe aktar… saç modelini yalnızca içe aktarmayı uyguladığınızda, tek bir Geri al adımında dönüştürür; iptal etmek Saç Araçları'nı olduğu gibi bırakır.
-- Dönüştürülen saç, Saç Araçları panelinde Saç rengi ve doku düzenlemeyi korur; **Referans parçaları** ise içe aktarılan saçı başa sığdırırken karakter büstünü gösterir veya gizler.
+- Dönüştürülen saç, Saç Araçları panelinde Saç rengi ve doku düzenlemeyi korur; Referans parçaları ise içe aktarılan saçı başa sığdırırken karakter büstünü gösterir veya gizler.
 
 > **ℹ️ Bilgi**
 >
@@ -1836,9 +1837,45 @@ Replace Existing Hairstyle onu yine de dışa aktarabilir.
 <a id="mesh_editor-9"></a>
 
 <details>
+<summary><strong>Dövmeler (Deneysel)</strong></summary>
+
+Dövmeler, kendi resimlerinizi Kliff, Damiane veya Oongka'nın tenine yerleştirir.
+
+> **⚠️ Uyarı**
+>
+> Mesh Düzenleyici'nin üstünde Dövmeler (Deneysel) seçeneğini seçip bir beden veya yüz belirleyin.
+
+Araç, parça listesinin altındaki Dövmeler sekmesinde açılır.
+
+> **⚠️ Uyarı**
+>
+> Dövme modları oyunda test edilmedi.
+
+1. Tasarım Ekle... seçeneğini seçip bir PNG veya DDS belirleyin. En iyisi saydam arka plandır. Beyaz kâğıttaki bir çizim için Beyaz saydam olsun seçeneğini işaretleyin.
+1. Bedene Yerleştir'i seçip tene tıklayın. Sürüklemek dövmeyi taşır, Ctrl+Sürükle boyutlandırır, Shift+Sürükle çevirir.
+1. Aynala onu diğer kolda veya bacakta yineler. Kolun veya bacağın çevresine sar onu bir kolluk gibi çevreler, Tam Bir Tura **Sığdır** iki ucunu buluşturur.
+1. Dövme Modu Oluştur... seçeneğini seçip tasarımınızın yerini alacağı oyun dövmesini belirleyin. Modu mod yöneticinizde açın, sonra berberde o dövmeyi seçin.
+
+- Oyun boynu, gövdeyi, elleri ve ayakları tek bir ortak dövme dokusunda tutar.
+- CDMW tasarımınızı dokunduğu her alana çizer, böylece dikişlerin üzerinden devam eder.
+- Ellerde ve boyunda daha az piksel vardır, bu yüzden ince çizgiler daha yumuşak görünür.
+
+- Renk, yoğunluk, yer ve boyut berberde ayarlanır.
+- Değiştirilen dövmeyi taşıyan herkes tasarımınızı alır ve bazı dövmeleri erkekler ile kadınlar paylaşır.
+- CDMW her bedenin dövmelerini bir sonraki açışınız için saklar; Dövme Projesini Kaydet... onları kendi dosyanızda saklar.
+
+- Dövmeler açıkken beden oyundakiyle aynı yönde gösterilir; böylece yazılar orada okunacağı gibi okunur.
+- Bir yapay zekâ uygulaması (deneysel) sizin için tasarım çizebilir veya bir fotoğrafı, taramayı ya da bitmiş bir dövmeyi içeri alabilir; bkz.
+- [Yapay Zekâ Bağlantıları (MCP)](#ai_connections).
+
+</details>
+
+<a id="mesh_editor-10"></a>
+
+<details>
 <summary><strong>Rig ve Ağırlıklar</strong></summary>
 
-1. “Tam” modundaki bir PAC dosyasının veya “**Değiştirme Modelini İçe Aktar**” ile eklenen parçaların skin ağırlıklarını incelemek ve düzeltmek için “Rig > **Rig ve Ağırlıklar**” yolunu açın.
+1. “Tam” modundaki bir PAC dosyasının veya “**Değiştirme Modelini İçe Aktar**” ile eklenen parçaların skin ağırlıklarını incelemek ve düzeltmek için “**Rig ve Ağırlıklar**” aracını seçin.
 
 - Modelin iskeleti gerekir; “Arşiv Tarayıcısı” bunu otomatik olarak bağlar.
 
@@ -1856,9 +1893,9 @@ Giyilen bir set için, herhangi bir parça kemiği saklıyorsa kemik düzenleneb
 
 **Ağırlıkları denetle ve düzelt**
 
-- **Ağırlık tanıları** her Sıfır ağırlıklı, Normalleşmemiş, Sınır aşımı veya Kumaş 4 yuva köşesini tek tıkta seçer.
-- **Seçili köşe ağırlıkları** seçili her köşeyi 6 kemik sınırıyla (kumaşta 4) listeler. Ağırlığı ayarlamak için yazın; köşenin diğer kemikleri kalanı paylaşır.
-- **Rötuş ve temizlik** Ağırlık ekle, Ağırlık çıkar, Ağırlık ayarla ve Ağırlıkları yumuşat fırçalarına sahiptir: birini seçin ve model üzerinde sürükleyin. Her fırça darbesi tek bir Geri al adımıdır. Otomatik normalleştir aktif kemiğin değerini korur ve kalanı paylaştırır; Sol ↔ Sağ simetri ise yansıtılan tarafı da boyar.
+- **Ağırlıkları denetle** her Sıfır ağırlıklı, Normalleşmemiş, Sınır aşımı veya Kumaş 4 yuva köşesini tek tıkta seçer.
+- **Köşe ağırlıkları** seçili her köşeyi 6 kemik sınırıyla (kumaşta 4) listeler. Ağırlığı ayarlamak için yazın; köşenin diğer kemikleri kalanı paylaşır.
+- **Ağırlıkları boya** Ağırlık ekle, Ağırlık çıkar, Ağırlık ayarla ve Ağırlıkları yumuşat fırçalarına sahiptir: birini seçin ve model üzerinde sürükleyin. Her fırça darbesi tek bir Geri al adımıdır. Otomatik normalleştir aktif kemiğin değerini korur ve kalanı paylaştırır; Sol ↔ Sağ simetri ise yansıtılan tarafı da boyar.
 - **Seçileni yumuşat**, **Ayarla / Doldur**, **Küçükleri buda**, **Sol → Sağ aynala** ve **Sağ → Sol aynala** seçili köşeleri temizler. Aynalama için alıcı tarafı seçin.
 - **Referanstan aktar** ağırlıkları, Referans Parça'da seçilen başka bir açık Parça'nın en yakın yüzeyinden kopyalar. **Oyun Arşivlerinden Donör PAC...** ve **Donör PAC Dosyası...** aynısını aynı iskelet için yapılmış bir PAC'tan yapar. **Kemikler** adla eşleştirilir ve bu dosyanın paletinde olmayan kemikler atılır.
 - **Ağırlıkları Blender'da boya (Deneysel)...** meshi Blender'da, aktif kemik üzerinde Weight Paint modunda açar. **Blender Bridge**'te İncele ve **Uygula** ile geri döndürün; palet ve 6 / 4 kemik denetimleri o zaman yeniden çalışır.
@@ -1882,7 +1919,7 @@ Giyilen bir set için, herhangi bir parça kemiği saklıyorsa kemik düzenleneb
 
 </details>
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Biçimlendirme ve uyarlama
 
@@ -1965,7 +2002,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 
 - Vücut ve giysi çıktıları ayrı orijinal arşiv yollarını korur.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Mesh Düzenlemeyi Bitir
 
@@ -1983,7 +2020,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 > [!NOTE]
 > **Arşiv Tarayıcısı bölümüne ekle**, sonucu şuraya ekler: **Arşivlere Göz At > Eylemler > Düzenlenen sonuçlar...** (geçerli uygulama oturumu için geçerlidir; bu kayıtlar CDMW yeniden başlatıldığında korunmaz).
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Aynı anda birden fazla mesh
 
@@ -1997,7 +2034,7 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Diğer sekmeler seçildiğinde görünümler düzenlemeleriyle birlikte yeniden açılır.
 - Bir adım zaman aşımına uğrarsa yalnızca o sekmenin oturumu yeniden açılır.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Dokuları düzenleme
 
@@ -2058,16 +2095,14 @@ Uyumsuz şekiller için hâlâ elle mesh düzenlemesi gerekebilir.
 - Engellenmiş doku derlemeyi durdurur.
 - Mesh Düzenleyicideki doku düzenlemeleri henüz oyunda denenmedi.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### 3D PBR Boyama (deneysel)
 
-Rengi, pürüzlülüğü, metaliği, normali, yüksekliği, yayıcıyı ve opaklığı doğrudan modelin üzerine, düzenlenebilir kalan katmanlar halinde boyayın.
-
-> [!WARNING]
-> Şunu genişletin: **3D PBR Boyama (deneysel)** sağ panelde parçayı ve bir modu seçin, ardından şuna tıklayın **3D Boyamayı Başlat**.
-
-Sol fare düğmesi boyar, sağ düğme yörüngede döndürür.
+- Rengi, pürüzlülüğü, metaliği, normali, yüksekliği, yayıcıyı ve opaklığı doğrudan modelin üzerine, düzenlenebilir kalan katmanlar halinde boyayın.
+- Şu sekmeyi açın: **Boya** sağ panelde.
+- Parçayı ve bir modu seçin, ardından şuna tıklayın **3D Boyamayı Başlat**.
+- Sol fare düğmesi boyar, sağ düğme yörüngede döndürür.
 
 - **Full PBR (Katmanları Kalıcılaştır)** parçanın renk, malzeme ve normal haritalarını boyar. Maske modları bir Detay, Renklendirme, Cutout Alpha veya EyeCover maskesinin tek bir kanalını boyar ve diğer kanallarını olduğu gibi bırakır.
 - **Katmanlar ve Akıllı Maskeler** boya ve dolgu katmanları ekler. **Mesh Haritalarını Kalıcılaştır** ortam tıkanıklığını (AO), eğriliği, dünya normallerini ve konumları kalıcılaştırır, bunları **+ Kenar Aşınması**, **+ Çukur Kiri** ve **+ Üst Toz** maske olarak kullanır.
@@ -2093,7 +2128,7 @@ Sol fare düğmesi boyar, sağ düğme yörüngede döndürür.
 - 3D PBR Boyama yalnızca CDMW içinde denendi.
 - Plain PBR malzemeleri ile boyanmış Cutout Alpha ve EyeCover maskeleri oyunda denenmedi.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Malzeme renkleri
 
@@ -2112,7 +2147,7 @@ Zırhların çoğu rengini temel renk dokusundan değil, malzeme dosyasındaki v
 
 Önizleme oyunun renk maskesine yalnızca yaklaşır; yeni renkler oyunda denetlenmemiştir.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Kayıtlı taslaklar ve oluşturulan modlar
 
@@ -2155,7 +2190,7 @@ Birleştirilen modlar henüz oyunda denenmedi.
 - Bitirilmemiş düzenlemeler düzenleyicide tek bir adım olarak geri gelir: Kurtarılan düzenlemeler.
 - Diskten açılan bir mesh'in taslağı yoktur ve geçmişini yalnızca açık olduğu sürece korur.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Mesh dosyasını dışa aktar
 
@@ -2176,7 +2211,7 @@ Birleştirilen modlar henüz oyunda denenmedi.
 - Blender'da GLB için _CDMW_VERTEX_ID özniteliklerini veya FBX için CDMW_VERTEX_ID UV katmanını koruyun, amaçlanan meshleri ve iskelet sistemini dışa aktarın ve tüm kemik etkilerini dahil edin.
 - Bu konunun sonundaki Blender ile gidiş dönüş bölümü, Blender adımlarını ve dışa aktarma ayarlarını listeler.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### PAC'ı Farklı Dışa Aktar…
 
@@ -2190,7 +2225,7 @@ Düzenleme eşlik eden dosyalar veya birden çok mesh gerektiriyorsa **Mod Oluş
 > - Özgün kaynak dosyanın üzerine yazılamaz.
 > - PAC'ı yeniden adlandırmak diğer oyun dosyalarındaki başvuruları değiştirmez.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Mod Oluştur
 
@@ -2214,6 +2249,15 @@ Basitleştirilmiş ağlar ve bağlantıları korunur.
 > Topolojisi değişmemiş orijinal düzenleme gerekir.
 
 Birleşme yerlerini ve gölgelendirmeyi oyunda kontrol edin.
+
+- 0.12.0-alpha.6 öncesi CDMW sürümleri alt LOD’larda yalnızca dağınık üçgenler bırakıyordu, bu yüzden onlarla oluşturulan ağlar uzaktan dağılır.
+- Böyle bir PAC açtığınızda Mesh Düzenleyici bunu bildirir.
+- Başka değişiklik yapmasanız bile **Mesh Düzenlemeyi Bitir** seçeneğini, ardından **Mod Oluştur** veya PAC'ı Farklı Dışa Aktar seçeneğini kullanın: bozuk LOD’lar tam modelden yeniden oluşturulur.
+- Dosya büyür.
+
+1. Onları korumak için **Mod Oluştur** penceresinde Bozuk LOD’ları tam modelden yeniden oluştur seçeneğini kapatın.
+
+- Oyundan veya başka bir araçtan gelen LOD’lar bununla asla değiştirilmez.
 
 - Bir Uyarlamadan sonra **Mod Oluştur**, kıyafetin uyarlandığı vücudu sonraki bir düzenleme geçişinde de dışarıda bırakır; böylece mod yalnızca kıyafeti değiştirir ve diğer vücut modları çalışmaya devam eder.
 - Vücutta yaptığınız değişiklikleri de dağıtmak için **Mod Oluştur** penceresinde **Vücudu dahil et** seçeneğini açın.
@@ -2247,7 +2291,7 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 > [!NOTE]
 > Araçların kullanılabilirliği yine kaynak biçimine, seçilen LOD'a ve çıktı yoluna bağlıdır.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Klavye kısayolları
 
@@ -2259,16 +2303,16 @@ Mesh Düzenleyici seçilen arayüz dilini izler.
 - Eklemek için seçerken Shift'i basılı tutun; Shift+tıklama tek bir öğeyi değiştirir. Çıkarmak için Ctrl'yi basılı tutun. İşlem ayarı değişmez.
 - **Görünüm**: F veya sayısal tuş takımındaki nokta seçimi çerçeveler, Home ağı sığdırır. Sayısal tuş takımındaki 1, 3 ve 7 önü, sağı ve üstü gösterir; arkayı, solu ve altı görmek için Ctrl ekleyin.
 - Geçmiş: Ctrl+Z geri alır; Ctrl+Shift+Z veya Ctrl+Y yineler. Delete seçimi ya da Saç Araçları'nda seçili saçı kaldırır.
-- Esc bir hareketi iptal eder, sonra öndeki kayan paneli kapatır, sonra **Etrafında döndür** moduna döner.
+- Esc bir hareketi iptal eder, sonra açık menüyü kapatır, sonra **Etrafında döndür** moduna döner.
 
-- Bir tuşu değiştirmek için Görünüm alanı'nda veya Saç Araçları'nda Klavye Kısayolları... seçin.
+- Bir tuşu değiştirmek için **Görünüm** menüsünde veya Saç Araçları'nda Klavye Kısayolları... seçin.
 - Bir kısayola tıklayın ve yeni tuşlara basın; Esc iptal eder, Backspace kısayolu kaldırır.
 - Zaten kullanılan bir tuş yeni komuta geçer.
 - Tümünü **Sıfırla** varsayılanları geri yükler.
 - Sayfalar, diğer seçim şekilleri, İşlem seçenekleri ve saç araçları tuşsuz başlar.
 - Değişiklikler sonraki oturumlar için saklanır.
 
-<a id="mesh_editor-21"></a>
+<a id="mesh_editor-22"></a>
 
 ### Blender ile gidiş dönüş
 
@@ -2293,14 +2337,14 @@ Bu adımlar, Blender'da taşıdığınız, şekillendirdiğiniz veya yeniden bi�
 
 Geometri eklemek veya çıkarmak ya da farklı bir model kullanmak için bunun yerine Değiştirme Modelini İçe Aktar… kullanın; aşağıdaki ikinci örnekte olduğu gibi.
 
-<a id="mesh_editor-22"></a>
+<a id="mesh_editor-23"></a>
 
 ### Uygulamalı örnekler
 
 **Bir kıyafetten pelerini çıkarma**
 
 1. Arşiv Tarayıcısı'nda kıyafetin PAC dosyasını bulun ve **Mesh Düzenleyici'de aç**'ı seçin.
-1. **Parçalar**'ı açın ve hangi parçanın pelerin olduğunu görmek için **Parça renkleri**'ni açın.
+1. Hangi parçanın pelerin olduğunu görmek için parça listesinin üstündeki ⋯ menüsünde **Parça renkleri**'ni açın.
 1. O parça için **Mod** veya **Dahil et** işaretini kaldırın. **Görünüm** ile gizlemek onu yalnızca görüntü alanında gizler.
 1. **Çıktı Önizlemesi**'ni kontrol edin. Pelerin artık görünmemelidir.
 1. **Mesh Düzenlemeyi Bitir**'i, ardından **Mod Oluştur**'u seçin.
@@ -2549,17 +2593,17 @@ Hibrit Akıllı Yeniden Hedefleme her cilt satırını hedef iskeletin sahip old
 
 <a id="blender_bridge"></a>
 
-- **Blender Bridge** (Mesh Düzenleyici, **Çıktı**) açık mesh'i Blender'a birlikte gelen **CDMW Bridge** eklentisi üzerinden bağlar.
+- **Blender Bridge** (Mesh Düzenleyici, Blender menüsü) açık mesh'i Blender'a birlikte gelen **CDMW Bridge** eklentisi üzerinden bağlar.
 - Blender'da düzenler, sonucu geri gönderirsiniz; CDMW, mesh'e dokunmadan önce onu denetler.
 - Blender asla oyun dosyalarını yazmaz.
 
 **Bir mesh'i Blender'da düzenleyin**
 
 1. Yeni Öğe Oluştur'un Model adımında **blender.exe seç...** düğmesine bir kez tıklayın. Köprü, kaydedilen bu Blender'ı kullanır.
-1. **Çıktı** bölümünde **Blender Bridge**'i açın ve **Bridge'i Blender'a Kur / Güncelle** düğmesine tıklayın. Bu, uzantıyı Blender'ınıza kurar ve orada başka hiçbir şeyi değiştirmez.
+1. Üst çubuktaki Blender menüsünü açın ve **Bridge'i Blender'a Kur / Güncelle** düğmesine tıklayın. Bu, uzantıyı Blender'ınıza kurar ve orada başka hiçbir şeyi değiştirmez.
 1. **Blender'da Düzenle** düğmesine tıklayın. CDMW Blender'ı başlatır veya mesh'i zaten bağlı olan Blender'a gönderir.
-1. Blender'da kenar çubuğundaki CDMW sekmesini (CDMW Bridge) açın. Sorunları görmek için Kontrol Et'e, birini tek bir Geri al adımında onarmak için Düzelt'e tıklayın.
-1. CDMW'de **Düzenle** düğmesine tıklayın.
+1. Blender'da kenar çubuğundaki CDMW sekmesini açın. Sorunlar seçili parçanın altında kendiliğinden görünür; her birinin yanında onu tek bir Geri al adımında onaran düğmeler vardır.
+1. CDMW'ye Gönder düğmesine tıklayın.
 1. CDMW'ye dönüp **Blender'ın dönüşünü incele** düğmesine tıklayın. Her Parçanın taşınan köşelerini, normallerini, UV0'ını, ağırlıklarını ve varsa uyarıları listeler.
 1. Topoloji değişiklikleri dahil uyumlu düzenlemeler için **Uygula** düğmesine tıklayın. Parçaları elle eşleştirmek için **Değiştirme Modelini İçe Aktar**'ı kullanın. Tek bir Geri al işlemi örgüyü ve dokuları birlikte geri yükler. **At**, onu bırakır. Örgü değişirse veya Blender başka bir sürüm gönderirse değişiklikleri uygulamadan veya yeni örgüyü içe aktarmadan önce bekleyen sürümü tekrar gözden geçirin.
 
@@ -2567,18 +2611,25 @@ Hibrit Akıllı Yeniden Hedefleme her cilt satırını hedef iskeletin sahip old
 
 **Hızlı Uygula, setler ve dokular**
 
-- Blender’da İçe Aktar altında Doku sınırı seçeneğini kullanın veya Nesne Modunda Seçili nesnelerin dokularını yeniden boyutlandır... seçeneğini belirleyin. Özgün boyut, içe aktarılan görüntüleri geri yükler. Düzenlenen görüntüler atlanır.
+- Blender’da dişli düğmesinin altında Doku sınırı değerini ayarlayın veya Nesne Modunda Dokular altında Dokuları Yeniden Boyutlandır... seçeneğini belirleyin. Özgün boyut, içe aktarılan görüntüleri geri yükler. Düzenlenen görüntüler atlanır.
 - Temiz, aynı topolojili düzenlemelerde İncelemeyi atlamak için **Hızlı Uygula (temiz düzenlemeler)** seçeneğini işaretleyin. Bir çakışma, değişen bir şekil, etkin bir **Sığdır**, uzun bir kumaş hareketi, dönen dokular, değiştirilmiş pişirilmiş önizleme dokusu veya bir Arşiv Uyarlaması yine de İncelemeyi açar.
 - Giyilen set tek bir paket olarak açılır ve yalnızca değiştirdiğiniz parçalar uygulanır.
-- Blender'daki Test Pozu düğmeleri Boşta, Kollar Havada, Çömelme, Yürüyüş Adımı ve Silah Savurma pozlarını önizler. Bazıları oyun klipslerinden gelir, bazıları yerleşik dönüşlerdir. Gönder her zaman Dinlenme'yi kullanır.
-- Değişen dokuları göndermek için CDMW'de **Düzenle** düğmesine tıklamadan önce Değiştirilmiş dokuları dahil et seçeneğini işaretleyin. CDMW, her dokuyu örgüdeki eşleşen DDS dosyasıyla dosya kapalıyken bile eşitler. glTF metaliklik ve pürüzlülük verilerini ORM, ARM, RMA ve MRA haritaları için dönüştürür. Bağlı mesh üzerindeki Doku Düzenleyici düzenlemeleri Blender'a gönderilir. Uygulamadan önce belgeyi, parçayı ve kanalı kontrol edin.
-- Blender'da başlamak için açık CDMW Hub'a otomatik bağlanın (veya CDMW'yi Başlat'a tıklayın), ardından Arşivlere Göz At... ya da Dosya > İçe Aktar > Crimson Desert Oyun Arşivleri... (veya Crimson Desert Yerel Dosya (.pac/.pam/.paa/.cdmw)...) üzerinden yüklü arşivlere göz atın: Ağlar, Tam Karakterler (.app_xml tek birleştirilmiş armatüre), Animasyonlar (.paa seçili armatüre veya uygun rige) ya da Referans Rigler.
-- Aramalar ve kategoriler arasında birden fazla varlığı sıraya eklemek için Arşivlere göz at... veya Hızlı Arşiv Arama içindeki onay kutularını işaretleyin, Görünenleri seç veya Temizle düğmesini kullanın ve sırayla içe aktarmak için Toplu içe aktar (veya Tamam) düğmesine tıklayın; İptal kalan kuyruğu durdurur.
-- Blender'da birden fazla çekilmiş varlık açıkken kontrol veya gönderimden önce Gönderim Hedefi'ni seçin; CDMW, geri gönderilen çalışma için Ağ Düzenleyicisi, Yeni Öğe Oluştur veya Hareket ve Savaş > Klip Düzenleyicisi'ni otomatik olarak açar.
-- Yüklü v3.1.0 eklentisi CDMW kapalıyken tek başına Blender'dan sessiz arka plan motorunu (--bridge-daemon) başlatabilir, CDMW içinde daha yeni bir paketlenmiş Bridge eklentisi olduğunda bildirir, araçları üç çekmecede (İçe Aktar, Donatım ve Ağırlıklar, Dışa Aktar ve **Mod**) ve Eklenti Tercihlerinde düzenler; kategori etiketleri, Favoriler, LOD filtreleme ve yerel .pac/.pam/.pamlod/.paa/.cdmw dosya içe aktarması ile Donatım ve Ağırlıklar içinde Otomatik Bağla, Ağırlık Aktar, Temizle ve Sınırla (6/4 kemik) ve Sol/Sağ Yansıt özelliklerini sunar.
+- Blender'da **Rig ve Ağırlıklar** altındaki poz menüsü Boşta, Kollar Havada, Çömelme, Yürüyüş Adımı ve Silah Savurma pozlarını önizler. Bazıları oyun klipslerinden gelir, bazıları yerleşik dönüşlerdir. Gönder her zaman Dinlenme'yi kullanır.
+- CDMW'ye Gönder düğmesine tıklamadan önce Blender'da Dokular altında Değişen dokuları gönder seçeneğini işaretleyin. CDMW, her dokuyu örgüdeki eşleşen DDS dosyasıyla dosya kapalıyken bile eşitler. glTF metaliklik ve pürüzlülük verilerini ORM, ARM, RMA ve MRA haritaları için dönüştürür. Bağlı mesh üzerindeki Doku Düzenleyici düzenlemeleri Blender'a gönderilir. Uygulamadan önce belgeyi, parçayı ve kanalı kontrol edin.
+- Bir şekil anahtarı veya değiştirici CDMW'ye kendiliğinden ulaşmaz. İşle veya **Uygula** onu mesh'in parçası yapar; Vazgeç veya Kaldır onu atar.
+
+**Blender'da başlayın**
+
+- CDMW açıkken veya panelden başlatıldığında Oyundan Ekle... düğmesine tıklayın. Siz mesh, karakter, animasyon ve rig ararken, birkaçını işaretleyip eklerken pencere açık kalır. Dosya > İçe Aktar aynısını sunar, klasör düğmesi ise kendi .pac, .pam, .pamlod, .paa ve .cdmw dosyalarınızı açar.
+- Tam Kıyafetler, zırh takımlarını ve tek tek giyilen öğeleri oyundaki adlarıyla listeler. Bir kıyafet, ortak bir rig üzerinde parça parça gelir. Oyun dosyalarının açıkça birbirine bağlamadığı öğeler tek başına listelenir.
+- Kliff, Damiane ve Oongka, üzerinde çalışmanız için o karakterin bedenini ve rigini yükler. Aynı karakterin parçaları tek bir rigi paylaşır; eklerken bunu kapatabilirsiniz.
+- Bu Sahnede her parçayı listeler. CDMW'ye Gönder, **Mod Oluştur**... ve Oyun Dosyası... seçili olanı kullanır. Zaten var olan bir parçayı eklediğinizde kendinizinkini tutmayı, değiştirmeyi veya ikinci bir kopya eklemeyi seçin.
+- Karşılaştırma ve Oturma, özgün hâli düzenlemenizin üzerinde gösterir, ona geri döner ve bedenin giysiden çıktığı yerleri işaretler: düzenlemenizin neden olduğu yerler kırmızı, oyunun kendi parçalarında da olan yerler sarıdır. Tüm Test Pozlarını Denetle her pozdaki noktaları sayar.
+- **Rig ve Ağırlıklar**, seçtiğiniz bir mesh'ten veya bedenden ağırlık kopyalar ve Otomatik Bağla, Temizle (6 kemik, kumaşta 4) ile yansıtmayı içerir.
+- CDMW, gönderdiğiniz şey için Mesh Düzenleyici, Yeni Öğe Oluştur veya Hareket ve Savaş > Klip Düzenleyicisi'ni açar. CDMW kapalıyken eklenti onu penceresiz olarak arka planda başlatabilir.
 - Arşiv Tarayıcısı veya Mesh Düzenleyici üzerinden doğrudan mesh dışa aktarma (GLB, FBX ve OBJ), katmanlı Ver2 önizleme dokularını ve XML yedek haritalarını ekler ve GLB dışa aktarımları (ayrıca Dokular işaretsizken bile **Blender Bridge** arşiv, karakter ve yerel çekimleri) salt okunur oyun malzemesi köken bilgisini gömer.
-- Blender'da birden fazla çekilmiş CDMW öğesiyle zırh kitbashing yapmak için (bağlantılar arası çekimler, silinen parçalar, Düzelt ile ayrılan Shift+D kopya parçalar veya Değiştirme sırasında yabancı oyun iskelet kemikleri dahil) donör parçaları hedef mesh üzerine taşıyın, ebeveynleyin, ağırlıklandırın veya birleştirin: **Blender Bridge** dışa aktarımlar boyunca her malzemenin oyun malzemesi köken bilgisini korur, dönüşte değiştirilmemiş fırınlanmış önizleme dokularını atlar, Uygulamadan önce üzerine boyanmış önizleme uyarılarını gösterir ve Değiştirme İçe Aktar işleminin Mevcut Oyun Malzemeleri aracılığıyla donör .pac_xml gölgelendiricilerini ve boya bağlantılarını aktarmasını sağlar. Oyun içinde test edilmedi.
-- Blender odaklı oturumlarda doğrudan Build DMM **Mod**... ve Export Game File..., .paz/.pamt oyun arşivlerini değiştirmeden CDMW dışa aktarıcısı üzerinden temiz mod klasörleri veya .pac/.pam/.pamlod/.paa dosyaları yazar ve Build DMM **Mod**... mümkün olduğunda belirsiz olmayan 1:1 donör .pac_xml gölgelendiricilerini otomatik aktarır, aksi halde **Edit** in CDMW üzerinden tamamlamanızı uyarır. **Blender'da Düzenle** oturumları Mesh Düzenleyici içinde **Edit** in CDMW ile tamamlanır.
+- Blender'da birden fazla çekilmiş CDMW öğesiyle zırh kitbashing yapmak için (bağlantılar arası çekimler, silinen parçalar, Shift+D kopya parçalar veya Değiştirme sırasında yabancı oyun iskelet kemikleri dahil) donör parçaları hedef mesh üzerine taşıyın, ebeveynleyin, ağırlıklandırın veya birleştirin: **Blender Bridge** dışa aktarımlar boyunca her malzemenin oyun malzemesi köken bilgisini korur, dönüşte değiştirilmemiş fırınlanmış önizleme dokularını atlar, Uygulamadan önce üzerine boyanmış önizleme uyarılarını gösterir ve Değiştirme İçe Aktar işleminin Mevcut Oyun Malzemeleri aracılığıyla donör .pac_xml gölgelendiricilerini ve boya bağlantılarını aktarmasını sağlar. Oyun içinde test edilmedi.
+- Blender odaklı oturumlarda doğrudan **Mod Oluştur**... ve Oyun Dosyası..., .paz/.pamt oyun arşivlerini değiştirmeden CDMW dışa aktarıcısı üzerinden temiz mod klasörleri veya .pac/.pam/.pamlod/.paa dosyaları yazar ve **Mod Oluştur**... mümkün olduğunda belirsiz olmayan 1:1 donör .pac_xml gölgelendiricilerini otomatik aktarır, aksi halde CDMW'ye Gönder üzerinden tamamlamanızı uyarır. **Blender'da Düzenle** oturumları Mesh Düzenleyici içinde CDMW'ye Gönder ile tamamlanır.
 
 **Kumaş**
 
@@ -2589,16 +2640,21 @@ Hibrit Akıllı Yeniden Hedefleme her cilt satırını hedef iskeletin sahip old
 - Bir Arşiv Uyarlaması açıkken **Blender'da Düzenle** devre dışıdır: önce uyarlamayı bitirin, sonra sonucu Blender'da düzenleyin.
 - Giyilen setler engellenmez.
 
-Yapay zekâ bağlantıları bağlantıyı okuyabilir ve aynı komutları gönderebilir; her değişiklik önce onay ister.
+> [!WARNING]
+> Yapay zekâ bağlantıları (deneysel) bağlantıyı okuyabilir ve aynı komutları gönderebilir.
+
+- Ayrıca Blender'daki sahneyi okuyabilir, parça ve kıyafet ekleyebilir, oturmayı denetleyebilir ve özgün hâline dönebilir.
+- Her değişiklik önce onay ister.
 
 > [!NOTE]
 > Eklentiyi kuramazlar.
 
 > [!WARNING]
-> - **Deneysel:** Kanıtlanmış tek sürüm Blender 5.1.1'dir.
-> - Denetimleri CDMW'nin kendi test dosyalarında, biri görünür pencerede olmak üzere yapıldı; eklenti diğer tüm Blender sürümleri için "untested version" der.
+> - **Deneysel:** Kanıtlanmış sürümler Blender 5.1.1 ve 5.3.1'dir.
+> - Denetimler CDMW'nin kendi test dosyalarında, biri görünür pencerede olmak üzere yapıldı; eklenti diğer tüm Blender sürümleri için "untested version" der.
 > - Kumaşın korunması, test pozları ve doku gidiş dönüşleri oyunda değil, çevrimdışı ve Blender'da denetlendi.
-> - Çalkalama ve gerçek oyun karakterleri test edilmedi.
+> - Bedenin giysiden çıktığı yerler bedenin noktalarında ölçülür; aralarındaki küçük bir boşluk gözden kaçabilir.
+> - Çalkalama test edilmedi.
 > - Her modu oyunda test edin.
 
 #### Referanslar
@@ -3334,7 +3390,7 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 | --- | --- | --- |
 | Okuma ve arama | Arşivlerde, öğelerde, karakterlerde, NPC'lerde, dosya metninde, Model Kitaplığı'nda ve **Taslaklar ve Modlar**'da arama yapmak. Bir dosyanın ne olduğunu sormak, baytlarını veya ayrıştırılmış içeriğini, neye başvurduğunu ve onu neyin kullandığını okumak. Oyun tablosu satırlarını ve oyun metinlerini okumak. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Herhangi bir sayfa | CDMW'nin ne gösterdiğini görmek, bir sayfanın veya iletişim kutusunun denetimlerini listelemek, herhangi bir denetime basmak, doldurmak, işaretlemek veya seçmek, sağ tıklama ve açılır menüleri açmak, herhangi bir komutu kimliğiyle çalıştırmak ve pencerelerin ve 3B görünümlerin resimlerini almak. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Mesh Düzenleyici | Sayılarla seçin, taşıyın, döndürün ve ölçekleyin, gövde bölgelerini kemiklerinden bulun ve fırçalarla biçimlendirin, topolojiyi değiştirin, köşe değerlerini, ağırlıkları (ayarla, fırça, yumuşat, buda, aynala, aktar ve yalnızca önizleme amaçlı poz testi), morph'ları, uyarlamayı, kumaşı ve katmanları okuyup düzenleyin, Saç Araçları'nı başlatın ve panelini ile hareket önizlemesini kullanın, mesh adalarını seçin, gizleyin ve yalıtın, bir dosyayı veya bir setin tek bir parçasını açın, belgeleri kapatıp değiştirin, geçmişe atlayın, görünüm kaplamalarını açıp kapatın, kamerayı ve görünümü ayarlayın, bitirin, dışa aktarın ve modu oluşturun. | `mesh_*` |
+| Mesh Düzenleyici | Sayılarla seçin, taşıyın, döndürün ve ölçekleyin, gövde bölgelerini kemiklerinden bulun ve fırçalarla biçimlendirin, topolojiyi değiştirin, köşe değerlerini, ağırlıkları (ayarla, fırça, yumuşat, buda, aynala, aktar ve yalnızca önizleme amaçlı poz testi), morph'ları, uyarlamayı, kumaşı ve katmanları okuyup düzenleyin, Saç Araçları'nı başlatın ve panelini ile hareket önizlemesini kullanın, dövme çizin veya içe aktarın, bir bedene veya yüze yerleştirin, yakından bakıp modunu oluşturun, mesh adalarını seçin, gizleyin ve yalıtın, bir dosyayı veya bir setin tek bir parçasını açın, belgeleri kapatıp değiştirin, geçmişe atlayın, görünüm kaplamalarını açıp kapatın, kamerayı ve görünümü ayarlayın, bitirin, dışa aktarın ve modu oluşturun. | `mesh_*` |
 | Dokular | Doku Düzenleyici'de darbeler, ayarlamalar, katmanlar, seçimler ve dolgular, Mesh Düzenleyici'de seçili yüzlerden seçimler ve bir pikselin altındaki yüzler, bölgeye göre piksel okuma ve yazma, üretilen haritalar ve Dokular > Değiştir, Yeniden renklendir ve Çözünürlüğü artır. | `textures_*` |
 | Yeni Öğe Oluştur | Her adımın alanları, model ve yerleşimi, efektler ve avantajlar, Sahne sekmesi, test boyaları, cila ön ayarları, 4. Adımın sekmeleri, eğrileri ve .cdpatch yardımcıları, gelişmiş düzenleyiciler, plan, Oluştur, **DMM'ye gönder** ve taslaklar. | `new_item_*` |
 | Hareket ve Savaş | Soketler, anahtarlar ve klipler, kısıtlamalar, rig ayarları, oynatma ve Modu Kaydet; hamle hızları, prefab değerleri ve hız tabloları modlarıyla birlikte; bir hamlenin savaş grafikleri, zaman çizelgesi izleri ve düzenlemeleri. | `placement_*`, `speed_*`, `combat_*` |
@@ -3392,12 +3448,13 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 | Kliff'in saç mesh'lerini bul ve söyleyeceğim bir klasöre ayıkla. | Yapay zekâ uygulaması arşivlerde arama yapar, size yolları gösterir ve hangilerini istediğinizi sorar, onları Arşivlere Göz At'ta seçer ve ayıklar. CDMW dosyaları yazmadan önce size sorar. | `search_archive`, `view_open`, `files_browser_export` |
 | Açık modelin seçili parçasını %10 büyüt, sonra bana göster. | Yapay zekâ uygulaması açık modeli okur, parçayı ölçekler, turunu bitirir ve görünümün resmini alır. CDMW düzenlemeden önce size sorar ve turun tek bir Geri al'ı onu geri alır. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
 | Oyundaki bir kılıçtan yeni bir tek elli kılıç başlat ve adını Kül Kılıcı koy. | Yapay zekâ uygulaması bir şablon seçer, taslağı doldurur, aksi hâlde tahmin etmesi gerekecek şeyleri size sorar ve planın uyarılarını gösterir. Modu oluşturmak ve kurmak size kalır. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| Kliff'in sol ön koluna bir kuzgun dövmesi çiz veya vereceğim yoldaki fotoğrafı kullan. | Yapay zekâ uygulaması Kliff'in bedenini Dövmeler aracıyla açar, tasarımı çizer veya fotoğrafınızdaki mürekkebi ayıklar, ön kola yerleştirir ve yakın çekim resimlerde kontrol eder. Elle devam edebilirsiniz. Modun oyundaki hangi dövmenin yerini alacağını siz seçersiniz. | `mesh_tattoo_open`, `mesh_tattoo_draw`, `mesh_tattoo_import`, `mesh_tattoo`, `mesh_tattoo_view` |
 | Bu oturumda neyi değiştirdin? | Yapay zekâ uygulaması son yapay zekâ çağrılarını okur ve bir şeyi düzenleyen, yazan veya silen her çağrıyı, onu onaylayıp onaylamadığınızı ve Geri al'ın neyi geri alabileceğini listeler. | `cdmw://calls/recent`, `app_undo` |
 | Hangi Yardım konusu tam çıktıyı açıklar? | Yapay zekâ uygulaması CDMW'nin Yardım'ında arama yapar ve konuyla ve onun Wiki adresiyle yanıt verir. | `app_manual` |
 
 ### Rehberli istemler ve kaynaklar
 
-- MCP istemlerini sunan yapay zekâ uygulamaları CDMW'den dört başlangıç noktası gösterir.
+- MCP istemlerini sunan yapay zekâ uygulamaları CDMW'den beş başlangıç noktası gösterir.
 - Her biri yapay zekâ uygulamasına, sizin denetlediğiniz bir yardımcı olduğunu hatırlatır.
 
 | İstem | Neyi başlatır |
@@ -3405,6 +3462,7 @@ Uygulama, yerel ayarlarını ve arşiv önbelleğini yürütülebilir dosyanın 
 | `find_and_extract` | Oyunun arşivlerinde dosya bulmak ve belirttiğiniz bir klasöre ayıklamak. |
 | `edit_mesh_supervised` | Tarif ettiğiniz bir model değişikliğini, her seferinde geri alınabilir bir tur olarak yapmak. |
 | `make_new_item` | Daha sonra inceleyeceğiniz bir Yeni Öğe Oluştur taslağı hazırlamak. |
+| `make_a_tattoo` | Sizin test edeceğiniz bir mod için dövme çizer veya içe aktarır, bir karakterin tenine yerleştirir ve kontrol eder. |
 | `review_ai_changes` | Bu oturumun çağrılarını ve neyi değiştirdiklerini listelemek, böylece onları denetleyebilir veya geri alabilirsiniz. |
 
 MCP kaynaklarını okuyan yapay zekâ uygulamaları bunları araç çağırmadan ekleyebilir:
@@ -3569,7 +3627,7 @@ Adlandırılmış hata ve uyarıları şu bölümde arayın: [Hata Kodu Kitaplı
 
 GitHub bir sayfada gösterilebilecek metin miktarını sınırladığı için tam ileti dizini bu Wiki'nin aşağıdaki dosyalarında saklanır. Dosyalar dizindeki her iletiyi, kaynağını ve çözüm grubunu içerir. JSON dosyası arama araçları ve yapay zekâ yardımcıları içindir.
 
-[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=fb7c41f3f673c53e36c6bf74b16e1c6a3c3d533203ed532a60a28584c5403070)
+[Tam ileti dizini (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/index.json#sha256=edbbd6818d78716e3905a5dd66396f727859f4e5f2f55c9ee9b560c85e717a6c)
 
 Mesajdaki, canlı günlükteki veya tanı raporundaki tam kodu arayın. Büyük/küçük harf önemlidir. Aynı kod farklı ayrıntılar içerebilir; mesajın tamamını ve tetikleyen işlemi saklayın.
 
@@ -3699,7 +3757,7 @@ Bulgular ağ ayrıştırma, içe aktarma incelemesi, işlem doğrulaması ve dı
 
 [Bu kodların açıklamaları, iletileri ve kaynak dosyaları](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/tr/codes-mesh_validation.txt)
 
-Yukarıdaki yönergenin kapsadığı kodlar: `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Yukarıdaki yönergenin kapsadığı kodlar: `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `RIG_SHAPE`, `SCENE_ACTION`, `SCENE_REQUEST`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3926,4 +3984,4 @@ Kod veya yararlı ayrıntı gösterilmiyorsa Sorun Bildir'i kullanın ve gözden
 
 ---
 
-CDMW `0.12.0-alpha.15` · `2314d4216c35`
+CDMW `0.12.0-alpha.16` · `373a14a7be92`

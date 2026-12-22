@@ -1022,7 +1022,7 @@ Los tintes de modelos nuevos necesitan sus propias filas por ruta de modelo y as
 
 - La pintura de tela (experimental) permite elegir qué partes de una prenda importada se balancean.
 - Activa «**Tela / física de la plantilla**» y luego, en la página «Tela» del Editor de malla, elige «**Pincel**» y arrastra sobre las partes que deben ondear, o elige «**Pintar todo el modelo**» para un vestido o una capa.
-- «**Borrador**» devuelve las zonas pintadas a los huesos.
+- «Borrador» devuelve las zonas pintadas a los huesos.
 - Con 0 siguen los huesos y con 1 se balancean por completo.
 - «**Aplicar colocación**» vincula las áreas pintadas a la tela de la plantilla, así que elige una plantilla cuya tela se parezca a tu prenda.
 - La vista previa no muestra el movimiento de la tela y la pintura de tela todavía no se ha probado en el juego.
@@ -1418,20 +1418,21 @@ Cuando esto funcione, crea un paquete nuevo con tu propio modelo, para que un pr
 - [Perfiles de tela creados](#mesh_editor-6)
 - [Guías de tela, anclajes y formas de colisión (experimental)](#mesh_editor-7)
 - [Herramientas de cabello (experimentales)](#mesh_editor-8)
-- [Esqueleto y pesos](#mesh_editor-9)
-- [Deformación y ajuste](#mesh_editor-10)
-- [Finalizar edición de malla](#mesh_editor-11)
-- [Varias mallas a la vez](#mesh_editor-12)
-- [Editar texturas](#mesh_editor-13)
-- [Pintura PBR 3D (experimental)](#mesh_editor-14)
-- [Colores del material](#mesh_editor-15)
-- [Borradores guardados y mods construidos](#mesh_editor-16)
-- [Exportar archivo de malla](#mesh_editor-17)
-- [Exportar PAC como…](#mesh_editor-18)
-- [Construir mod](#mesh_editor-19)
-- [Atajos de teclado](#mesh_editor-20)
-- [Ida y vuelta con Blender](#mesh_editor-21)
-- [Ejemplos prácticos](#mesh_editor-22)
+- [Tatuajes (experimental)](#mesh_editor-9)
+- [Esqueleto y pesos](#mesh_editor-10)
+- [Deformación y ajuste](#mesh_editor-11)
+- [Finalizar edición de malla](#mesh_editor-12)
+- [Varias mallas a la vez](#mesh_editor-13)
+- [Editar texturas](#mesh_editor-14)
+- [Pintura PBR 3D (experimental)](#mesh_editor-15)
+- [Colores del material](#mesh_editor-16)
+- [Borradores guardados y mods construidos](#mesh_editor-17)
+- [Exportar archivo de malla](#mesh_editor-18)
+- [Exportar PAC como…](#mesh_editor-19)
+- [Construir mod](#mesh_editor-20)
+- [Atajos de teclado](#mesh_editor-21)
+- [Ida y vuelta con Blender](#mesh_editor-22)
+- [Ejemplos prácticos](#mesh_editor-23)
 
 </details>
 
@@ -1453,10 +1454,11 @@ Cuando esto funcione, crea un paquete nuevo con tu propio modelo, para que un pr
 - Elige Abrir en el editor de mallas para un archivo PAC, PAM o PAMLOD compatible en el Explorador de archivos, o haz clic en **Abrir malla local...** (o presiona `Ctrl+Shift+P`) para abrir un archivo PAC, PAM o PAMLOD suelto o no original directamente desde el disco sin empaquetarlo ni cargar los archivos del juego.
 - También puedes arrastrar y soltar archivos compatibles en el Editor de mallas (incluido el visor 3D): `.pac`, `.pam`, `.pamlod`, carpetas de mods, paquetes editables de ida y vuelta o `.glb`/`.gltf`/`.fbx`/`.obj`/`.dae` reemplazos, `.paa` clips de pose o texturas de imagen/DDS (se abren en Texturas > **Editar**).
 - Para una malla local, CDMW carga los archivos secundarios de material cercanos, `.dds` texturas y `.pab` esqueletos desde la carpeta del archivo y usa los archivos cargados del juego para las referencias originales restantes. Un archivo suelto sin ruta de carpeta relativa al juego puede exportarse a GLB/FBX/OBJ o guardarse con **Exportar PAC como…** (que evita sobrescribir el archivo de origen), mientras que **Construir mod** requiere una ruta de carpeta relativa al juego.
+- La barra superior contiene los menús Seleccionar, Malla, UV, **Vista**, Blender y **Salida**. Cada sección de un menú es una tarjeta y sus comandos son botones con íconos. Haz clic fuera de un menú o presiona Esc para cerrarlo, o haz clic en su chinche para mantenerlo abierto. La lista de partes siempre se muestra a la derecha, con las pestañas Material, Vértice, Capas, Historial y Pintar debajo.
 - Usa selección, transformaciones, pinceles, topología, limpieza, normales, UV, capas y Deformación y ajuste cuando estén habilitados. Cada control deshabilitado explica su limitación.
 - Recurso exacto del juego conserva registros de origen protegidos. **Free Edit** permite cambios de geometría admitidos para una nueva salida validada.
 - Las Capas de geometría también funcionan en Exacto para archivos PAC: Copiar selección y Pegar Nueva Capa; al finalizar, cada copia se escribe en la Parte del juego de la que proviene, solo en el máximo nivel de detalle. Una copia debe quedar dentro de los límites de esa Parte; PAM, PAMLOD y Archive Refit necesitan **Edición libre** para geometría nueva.
-- **Salida**, junto a **Finalizar edición de malla** y en la parte superior de Herramientas, muestra la ruta que sigue la finalización. Ábrala para cambiar entre Exact y **Free Edit**, elegir una carpeta de paquete de **Free Edit** o abrir un paquete en CDMW.
+- **Salida**, junto a **Finalizar edición de malla**, muestra la ruta que sigue la finalización. Ábrala para cambiar entre Exact y **Free Edit**, elegir una carpeta de paquete de **Free Edit** o abrir un paquete en CDMW.
 - Las ediciones y Deshacer/Rehacer permanecen en una sesión aislada hasta que **Finalizar edición de malla** valide y publique el resultado. Ejecute la validación nuevamente antes de exportar la revisión modificada.
 
 1. Usa **Orbitar** para navegar sin editar: arrastra con el botón derecho para orbitar, con el central para desplazar y usa la rueda para acercar o alejar.
@@ -1495,7 +1497,10 @@ Cuando esto funcione, crea un paquete nuevo con tu propio modelo, para que un pr
 - **Vista** controla la visibilidad.
 - **Incluir** controla la salida.
 - La compilación escribe un PAC por cada archivo modificado e incluido.
-- Los cambios de topología y el pegado quedan en un solo archivo de origen.
+- En la lista de partes, cada archivo .pac tiene su propia fila rellena con sus partes debajo.
+- Haz clic en el nombre del archivo para seleccionar todas sus partes.
+- Todos los comandos del menú Malla y Desplegar UV automáticamente funcionan en un conjunto mientras la selección quede en un solo archivo .pac.
+- Si hay que reconstruir una parte modificada, usa la malla editada en todos los niveles de detalle.
 - Se rechazan rigs incompatibles y salidas vacías.
 - Antes de abrir un conjunto demasiado grande, CDMW indica qué piezas quedan como referencias con menos detalle y por qué.
 - Guarda un borrador del conjunto para retomarlo.
@@ -1513,16 +1518,15 @@ Cuando esto funcione, crea un paquete nuevo con tu propio modelo, para que un pr
 - **Partes** tiene los mismos controles de menú contextual que el [Panel de escena](#archive_browser)incluso en las piezas ocultas.
 - Haz clic en un espacio vacío o presiona Esc cuando no quede nada por cerrar o cancelar para borrar la selección.
 
-1. Abre **Partes** para encontrar **Colores por parte** y **Colores por isla** sobre ambas listas.
-
-- También están en Ventana gráfica > Pantalla y funcionan fuera de Deformación y ajuste.
+- **Colores por parte** y **Colores por isla** están en el menú ⋯ sobre la lista de partes y en **Vista** > Pantalla.
+- También funcionan fuera de Deformación y ajuste.
 - Las muestras de color identifican partes e islas; desactiva la opción de color activa para volver a la vista normal.
 
 - **Colores por isla** se aplica en la vista de edición y mantiene intactos la selección, los ajustes pendientes, las texturas y las exportaciones.
 - La nueva geometría local permanece gris hasta que se actualizan sus datos de islas.
 
-- **Abrir Partes al pasar el cursor** está debajo de las opciones de color en **Partes** y viene desactivado.
-- Actívalo para abrir la lista al pasar el cursor sobre una superficie visible; se conservan las preferencias guardadas.
+- **Abrir Partes al pasar el cursor** está en el mismo menú ⋯ y viene desactivado.
+- Actívalo para abrir un inspector contraído al pasar el cursor sobre una superficie visible; se conservan las preferencias guardadas.
 
 1. Las listas abiertas siguen resaltando y mostrando los nombres correspondientes y conservan la pestaña **Partes** o **Islas de malla** elegida.
 
@@ -1619,11 +1623,9 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <details>
 <summary><strong>Experimentos de materiales</strong></summary>
 
-1. Abre **Partes** en la parte superior del inspector y selecciona ahí las partes.
-1. Elige **Volver al inspector** y luego despliega **Brillo**, Translucidez o **Experimentos de sombreado** en sus propios apartados del inspector.
+1. Selecciona las partes en la lista de partes, abre la pestaña Material que está debajo y despliega **Brillo**, Translucidez o **Experimentos de sombreado**.
 
-- La página **Partes** reemplaza al inspector, por lo que estos apartados se ocultan mientras está abierta.
-- **Islas de malla** es una pestaña aparte en la página **Partes**.
+- **Islas de malla** es una lista aparte junto a **Partes**.
 - Las opciones compatibles dependen del sombreador de origen capturado y de las dependencias de materiales.
 
 > **ℹ️ Información**
@@ -1662,7 +1664,7 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <details>
 <summary><strong>Parámetros de vértices</strong></summary>
 
-1. Abre **Datos de malla** > **Parámetros de vértices** y selecciona vértices, aristas, caras o partes.
+1. Abre la pestaña Vértice debajo de la lista de partes y selecciona vértices, aristas, caras o partes.
 1. Inspecciona **Posición**, **Coordenadas UV**, **Normales** y **Pesos de skinning**, ingresa cambios compatibles y elige **Aplicar** para confirmar el lote como un solo paso de Deshacer.
 
 - Descartar borra las entradas pendientes.
@@ -1683,7 +1685,7 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 
 **Vista previa**
 
-1. Abre **Datos de malla** > Tela > Perfil de tela creado y elige una variante capturada.
+1. Elige la herramienta Tela, abre «**Perfil de física**» y elige una variante capturada.
 
 > **ℹ️ Información**
 >
@@ -1714,18 +1716,17 @@ El reemplazo admite un archivo PAC, PAM o PAMLOD compatible a la vez.
 <details>
 <summary><strong>Guías de tela, anclajes y formas de colisión (experimental)</strong></summary>
 
-- Estas herramientas funcionan con un PAC original del juego.
-
-1. Abre **Datos de malla** > Tela y elige «**Funciones experimentales**».
+Estas herramientas funcionan con un PAC original del juego.
 
 > **⚠️ Advertencia**
 >
-> Ninguna se ha comprobado en el juego, y el movimiento de vista previa no demuestra el comportamiento en el juego.
+> - Están en la herramienta Tela, en «**Funciones experimentales**».
+> - Ninguna se ha comprobado en el juego, y el movimiento de vista previa no demuestra el comportamiento en el juego.
 
 - Para construir una nueva malla de guías para las partes de tela incluidas, a partir del LOD de origen que elijas y con un máximo de 1,024 guías, usa **Crear guías de tela**.
 - Las guías necesitan algo que las sujete.
 
-1. Marca «**Anclar guías en Y o por encima**» o pinta anclajes: en «**Anclajes de tela (experimental)**», elige «**Pincel de anclaje**» y arrastra sobre los lugares donde la tela va sujeta.
+1. Marca «**Anclar guías en Y o por encima**» o pinta anclajes: en «**Anclajes de tela**», elige «**Pincel de anclaje**» y arrastra sobre los lugares donde la tela va sujeta.
 
 - «**Pincel de desanclaje**» quita anclajes y «**Anclar selección**» ancla los vértices seleccionados.
 - Luego marca «Usar anclajes pintados» y elige «**Crear/actualizar guías**».
@@ -1813,7 +1814,7 @@ Una parte de material PAC admite como máximo 65.535 vértices, y el panel de He
 > El cabello denso usa menos secciones de tarjeta por mechón al acercarse al límite, los mechones dibujados cortos usan menos puntos guía y el cabello que no cabe se rechaza indicando el motivo.
 
 - Importar malla de cabello personalizada… convierte el peinado solo cuando aplicas la importación, en un solo paso de Deshacer; cancelar deja las Herramientas de cabello como estaban.
-- El cabello convertido conserva Color de cabello y la edición de texturas en el panel de Herramientas de cabello, y **Piezas de referencia** muestra u oculta el busto del personaje mientras ajustas el cabello importado a la cabeza.
+- El cabello convertido conserva Color de cabello y la edición de texturas en el panel de Herramientas de cabello, y Piezas de referencia muestra u oculta el busto del personaje mientras ajustas el cabello importado a la cabeza.
 
 > **ℹ️ Información**
 >
@@ -1842,9 +1843,47 @@ Replace Existing Hairstyle todavía puede exportarlo.
 <a id="mesh_editor-9"></a>
 
 <details>
+<summary><strong>Tatuajes (experimental)</strong></summary>
+
+Tatuajes coloca tus propias imágenes sobre la piel de Kliff, Damiane u Oongka.
+
+> **⚠️ Advertencia**
+>
+> Elige Tatuajes (experimental) en la parte superior del Editor de malla y selecciona un cuerpo o una cara.
+
+La herramienta se abre en la pestaña Tatuajes, debajo de la lista de partes.
+
+> **⚠️ Advertencia**
+>
+> Los mods de tatuajes no se han probado en el juego.
+
+1. Elige Agregar diseño... y selecciona un PNG o DDS. Lo mejor es un fondo transparente. Para un dibujo en papel blanco, marca El blanco es transparente.
+1. Elige Colocar en el cuerpo y haz clic en la piel. Arrastrar mueve el tatuaje, Ctrl+Arrastrar cambia el tamaño y Mayús+Arrastrar lo gira.
+1. Reflejar lo repite en el otro brazo o pierna. Rodear el brazo o la pierna lo coloca alrededor como una manga, y Ajustar a una vuelta hace que sus dos extremos se unan.
+1. Elige Crear mod de tatuajes... y el tatuaje del juego que tu diseño reemplaza. Activa el mod en tu gestor de mods y luego elige ese tatuaje en la barbería.
+
+- El juego guarda cuello, torso, manos y pies en una sola textura de tatuaje compartida.
+- CDMW dibuja tu diseño en cada zona que toca, para que continúe a través de las costuras.
+- Las manos y el cuello tienen menos píxeles allí, así que las líneas finas se ven más suaves.
+
+- El color, la intensidad, la posición y el tamaño se ajustan en la barbería.
+- Todos los que lleven el tatuaje reemplazado tendrán tu diseño, y algunos tatuajes los comparten hombres y mujeres.
+- CDMW guarda los tatuajes de cada cuerpo para la próxima vez que lo abras; Guardar proyecto de tatuajes... los guarda en un archivo tuyo.
+
+Mientras Tatuajes está activado, el cuerpo se muestra con la misma orientación que en el juego, así que el texto se lee como se leerá allí.
+
+> **⚠️ Advertencia**
+>
+> Una aplicación de IA (experimental) puede dibujar un diseño por ti o traer una foto, un escaneo o un tatuaje terminado; consulta [Conexiones de IA (MCP)](#ai_connections).
+
+</details>
+
+<a id="mesh_editor-10"></a>
+
+<details>
 <summary><strong>Esqueleto y pesos</strong></summary>
 
-1. Abre «Esqueleto > **Esqueleto y pesos**» para inspeccionar y corregir pesos de skinning en un PAC en modo «Exacto» o en partes incorporadas mediante «**Importar reemplazo**».
+1. Elige la herramienta «**Esqueleto y pesos**» para inspeccionar y corregir pesos de skinning en un PAC en modo «Exacto» o en partes incorporadas mediante «**Importar reemplazo**».
 
 - Se necesita el esqueleto del modelo, que «Explorador de archivos» asocia automáticamente.
 
@@ -1862,9 +1901,9 @@ En un conjunto puesto, un hueso es editable cuando cualquier pieza lo guarda.
 
 **Revisar y corregir pesos**
 
-- **Diagnóstico de pesos** selecciona con un clic todos los vértices con Peso cero, Sin normalizar, Sobre el límite o Tela de 4 ranuras.
-- **Pesos del vértice seleccionado** lista cada vértice seleccionado con su límite de 6 huesos (4 en tela). Escribe un peso para fijarlo; los demás huesos del vértice se reparten el resto.
-- **Retoques y limpieza** tiene los pinceles Sumar peso, Restar peso, Establecer peso y Suavizar pesos: elige uno y arrastra sobre el modelo. Cada trazo es un paso de Deshacer. Normalización automática mantiene el valor del hueso activo y reparte el resto, y Simetría I ↔ D pinta también el lado reflejado.
+- **Revisar pesos** selecciona con un clic todos los vértices con Peso cero, Sin normalizar, Sobre el límite o Tela de 4 ranuras.
+- **Pesos por vértice** lista cada vértice seleccionado con su límite de 6 huesos (4 en tela). Escribe un peso para fijarlo; los demás huesos del vértice se reparten el resto.
+- **Pintar pesos** tiene los pinceles Sumar peso, Restar peso, Establecer peso y Suavizar pesos: elige uno y arrastra sobre el modelo. Cada trazo es un paso de Deshacer. Normalización automática mantiene el valor del hueso activo y reparte el resto, y Simetría I ↔ D pinta también el lado reflejado.
 - **Suavizar selección**, **Establecer / Rellenar**, **Podar mínimos**, **Reflejar I → D** y **Reflejar D → I** limpian los vértices seleccionados. Para reflejar, selecciona el lado receptor.
 - **Transferir desde referencia** copia pesos desde la superficie más cercana de otra parte abierta, elegida en Parte de referencia. **PAC donante de los archivos del juego...** y **Archivo PAC donante...** hacen lo mismo desde un PAC hecho para el mismo esqueleto. Los **huesos** se emparejan por nombre, y los huesos que faltan en la paleta de este archivo se descartan.
 - **Pintar pesos en Blender (Experimental)...** abre la malla en Blender en Weight Paint sobre el hueso activo. Devuélvela con Revisar y aplicar en **Blender Bridge**; entonces se vuelven a ejecutar las comprobaciones de la paleta y de 6 / 4 huesos.
@@ -1888,7 +1927,7 @@ En un conjunto puesto, un hueso es editable cuando cualquier pieza lo guarda.
 
 </details>
 
-<a id="mesh_editor-10"></a>
+<a id="mesh_editor-11"></a>
 
 ### Deformación y ajuste
 
@@ -1971,7 +2010,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 
 - Las salidas del cuerpo y las prendas conservan sus rutas originales de archivo por separado.
 
-<a id="mesh_editor-11"></a>
+<a id="mesh_editor-12"></a>
 
 ### Finalizar edición de malla
 
@@ -1989,7 +2028,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 > [!NOTE]
 > «**Agregar a Explorador de archivos**» agrega el resultado a **Explorar archivos > Acciones > Resultados editados...** para la sesión actual de la aplicación; esas entradas no sobreviven al reinicio de CDMW.
 
-<a id="mesh_editor-12"></a>
+<a id="mesh_editor-13"></a>
 
 ### Varias mallas a la vez
 
@@ -2003,7 +2042,7 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 - Las demás vistas se vuelven a abrir con sus cambios al seleccionarlas.
 - Si un paso supera el tiempo de espera, solo se vuelve a abrir la sesión de esa pestaña.
 
-<a id="mesh_editor-13"></a>
+<a id="mesh_editor-14"></a>
 
 ### Editar texturas
 
@@ -2060,16 +2099,15 @@ Las formas incompatibles pueden requerir ajustes manuales de la malla.
 - Una textura bloqueada detiene la compilación.
 - Los cambios de textura del Editor de malla aún no se han probado en el juego.
 
-<a id="mesh_editor-14"></a>
+<a id="mesh_editor-15"></a>
 
 ### Pintura PBR 3D (experimental)
 
-Pinta color, rugosidad, metalicidad, normal, altura, emisivo y opacidad directamente sobre el modelo, en capas que siguen siendo editables.
+- Pinta color, rugosidad, metalicidad, normal, altura, emisivo y opacidad directamente sobre el modelo, en capas que siguen siendo editables.
 
-> [!WARNING]
-> Expande **Pintura PBR 3D (experimental)** en el panel derecho, elige la parte y un modo, y después elige **Iniciar pintura 3D**.
+1. Abre la pestaña **Pintar** en el panel derecho, elige la parte y un modo, y después elige **Iniciar pintura 3D**.
 
-El botón izquierdo del mouse pinta y el derecho orbita.
+- El botón izquierdo del mouse pinta y el derecho orbita.
 
 - **PBR completo (hornear capas)** pinta los mapas de color, material y normal de la parte. Los modos de máscara pintan un canal de una máscara Detail, Dye, Cutout Alpha o EyeCover y dejan los demás canales como estaban.
 - **Capas y máscaras inteligentes** añade capas de pintura y de relleno. **Hornear mapas de malla** hornea la oclusión ambiental, la curvatura, las normales del mundo y las posiciones, que **+ Desgaste de bordes**, **+ Suciedad de cavidades** y **+ Polvo superior** sirven como máscaras.
@@ -2095,7 +2133,7 @@ El botón izquierdo del mouse pinta y el derecho orbita.
 - La pintura PBR 3D solo se ha comprobado en CDMW.
 - Los materiales Plain PBR y las máscaras pintadas de Cutout Alpha y EyeCover no se han comprobado en el juego.
 
-<a id="mesh_editor-15"></a>
+<a id="mesh_editor-16"></a>
 
 ### Colores del material
 
@@ -2114,7 +2152,7 @@ La mayoría de las armaduras toman su color de tintes de su archivo de material,
 
 La vista previa aproxima la máscara de color del juego; los colores nuevos no se han comprobado en el juego.
 
-<a id="mesh_editor-16"></a>
+<a id="mesh_editor-17"></a>
 
 ### Borradores guardados y mods construidos
 
@@ -2157,7 +2195,7 @@ Los mods combinados aún no se han probado en el juego.
 - Las ediciones sin terminar vuelven en el editor como un solo paso: Ediciones recuperadas.
 - Una malla abierta desde el disco no tiene borrador y conserva su historial solo mientras está abierta.
 
-<a id="mesh_editor-17"></a>
+<a id="mesh_editor-18"></a>
 
 ### Exportar archivo de malla
 
@@ -2178,7 +2216,7 @@ Los mods combinados aún no se han probado en el juego.
 - En Blender, conserva los atributos _CDMW_VERTEX_ID para GLB o la capa UV CDMW_VERTEX_ID para FBX, exporta las mallas y el esqueleto deseados e incluye todas las influencias de huesos.
 - Ida y vuelta con Blender, al final de este tema, indica los pasos y los ajustes de exportación de Blender.
 
-<a id="mesh_editor-18"></a>
+<a id="mesh_editor-19"></a>
 
 ### Exportar PAC como…
 
@@ -2192,7 +2230,7 @@ Si la edición necesita archivos complementarios o varias mallas, usa **Construi
 > - No se puede sobrescribir el archivo de origen.
 > - Cambiar el nombre del PAC no modifica las referencias de otros archivos del juego.
 
-<a id="mesh_editor-19"></a>
+<a id="mesh_editor-20"></a>
 
 ### Construir mod
 
@@ -2216,6 +2254,15 @@ Se conservan las mallas simplificadas y sus vínculos.
 > Necesitas la edición original sin cambios de topología.
 
 Comprueba las uniones y el sombreado en el juego.
+
+- Las versiones de CDMW anteriores a 0.12.0-alpha.6 solo conservaban triángulos dispersos en los LOD inferiores, por lo que las mallas creadas con ellas se deshacen a distancia.
+- El Editor de mallas lo avisa al abrir un PAC así.
+- Usa **Finalizar edición de malla**, aunque no hagas otros cambios, y después **Construir mod** o Exportar PAC como: los LOD dañados se reconstruyen a partir del modelo completo.
+- El archivo aumenta de tamaño.
+
+1. Para conservarlos, desactiva Reconstruir los LOD dañados a partir del modelo completo en **Construir mod**.
+
+- Los LOD del juego o de otra herramienta nunca se modifican por esto.
 
 - Tras un **Ajuste**, **Construir mod** deja fuera el cuerpo al que se ajustó el atuendo, también en una pasada de edición posterior, así el mod cambia solo el atuendo y otros mods de cuerpo siguen funcionando.
 - Para añadir también los cambios que hiciste en el cuerpo, activa **Incluir el cuerpo** en la ventana **Construir mod**.
@@ -2249,7 +2296,7 @@ Editor de malla sigue el idioma seleccionado para la interfaz.
 > [!NOTE]
 > Las herramientas disponibles siguen dependiendo del formato de origen, el LOD seleccionado y la ruta de salida.
 
-<a id="mesh_editor-20"></a>
+<a id="mesh_editor-21"></a>
 
 ### Atajos de teclado
 
@@ -2261,16 +2308,16 @@ Editor de malla sigue el idioma seleccionado para la interfaz.
 - Mantén Shift al seleccionar para agregar; un Shift+clic alterna un elemento. Mantén Ctrl para restar. El ajuste Operación no cambia.
 - **Vista**: F o el punto del teclado numérico encuadra la selección y Home ajusta la malla. Las teclas 1, 3 y 7 del teclado numérico muestran el frente, la derecha y arriba; agrega Ctrl para atrás, izquierda y abajo.
 - Historial: Ctrl+Z deshace; Ctrl+Shift+Z o Ctrl+Y rehace. Delete elimina la selección, o el cabello seleccionado en Herramientas de cabello.
-- Escape cancela un gesto, luego cierra el panel flotante del frente y luego vuelve a **Orbitar**.
+- Escape cancela un gesto, luego cierra un menú abierto y luego vuelve a **Orbitar**.
 
-- Para cambiar una tecla, elige Atajos de teclado... en Ventana gráfica o en Herramientas de cabello.
+- Para cambiar una tecla, elige Atajos de teclado... en el menú **Vista** o en Herramientas de cabello.
 - Haz clic en un atajo y presiona las teclas nuevas; Escape cancela y Retroceso lo quita.
 - Una tecla que ya está en uso pasa al nuevo comando.
 - Restablecer todo recupera los valores predeterminados.
 - Las páginas, las demás formas de selección, las opciones de Operación y las herramientas de cabello empiezan sin teclas.
 - Los cambios se conservan para sesiones futuras.
 
-<a id="mesh_editor-21"></a>
+<a id="mesh_editor-22"></a>
 
 ### Ida y vuelta con Blender
 
@@ -2295,14 +2342,14 @@ Estos pasos devuelven al mismo archivo del juego una malla del juego que moviste
 
 Para agregar o quitar geometría, o para usar otro modelo, usa Importar reemplazo… en su lugar, como en el segundo ejemplo de abajo.
 
-<a id="mesh_editor-22"></a>
+<a id="mesh_editor-23"></a>
 
 ### Ejemplos prácticos
 
 **Quitar una capa de un atuendo**
 
 1. En el Explorador de archivos, busca el PAC del atuendo y elige **Abrir en el Editor de malla**.
-1. Abre **Partes** y activa **Colores por parte** para ver qué parte es la capa.
+1. Activa **Colores por parte** en el menú ⋯ sobre la lista de partes para ver qué parte es la capa.
 1. Desmarca **Mod** o **Incluir** en esa parte. Ocultarla con **Vista** solo la oculta en la ventana gráfica.
 1. Revisa la **Vista previa de salida**. La capa ya no debería aparecer.
 1. Elige **Finalizar edición de malla** y luego **Construir mod**.
@@ -2550,17 +2597,17 @@ Retarget inteligente híbrido pasa cada fila de skinning a huesos que tiene el e
 
 <a id="blender_bridge"></a>
 
-- **Blender Bridge** (Editor de malla, **Salida**) vincula la malla abierta con Blender mediante el complemento incluido **CDMW Bridge** .
+- **Blender Bridge** (Editor de malla, menú Blender) vincula la malla abierta con Blender mediante el complemento incluido **CDMW Bridge** .
 - Editas en Blender y envías el resultado de vuelta, y CDMW lo comprueba antes de tocar la malla.
 - Blender nunca escribe archivos del juego.
 
 **Editar una malla en Blender**
 
 1. Haz clic una vez en **Elegir blender.exe...** en el paso Modelo de Crear nuevo objeto. El puente usa ese Blender guardado.
-1. Abre **Blender Bridge** en la sección **Salida** y haz clic en **Instalar / actualizar Bridge en Blender**. Esto instala la extensión en tu Blender y no cambia nada más allí.
+1. Abre el menú Blender en la barra superior y haz clic en **Instalar / actualizar Bridge en Blender**. Esto instala la extensión en tu Blender y no cambia nada más allí.
 1. Haz clic en **Editar en Blender**. CDMW inicia Blender o envía la malla al Blender ya vinculado.
-1. En Blender abre la pestaña CDMW en la barra lateral (CDMW Bridge). Haz clic en Comprobar para ver los problemas y en Corregir para reparar uno en un solo paso de Deshacer.
-1. Haz clic en **Editar** en CDMW.
+1. En Blender abre la pestaña CDMW en la barra lateral. Los problemas aparecen solos debajo de la pieza elegida, cada uno con botones que lo reparan en un solo paso de Deshacer.
+1. Haz clic en Enviar a CDMW.
 1. De vuelta en CDMW, haz clic en **Revisar el retorno de Blender**. Lista los vértices movidos, las normales, el UV0 y los pesos de cada parte, y cualquier advertencia.
 1. Haz clic en **Aplicar** para los cambios compatibles, incluidos los de topología. Usa **Importar reemplazo** para asignar las piezas manualmente. Un solo paso de Deshacer restaura la malla y las texturas juntas. Descartar la elimina. Si cambia la malla o Blender envía otra versión, vuelve a revisar la versión pendiente antes de aplicar los cambios o importar un reemplazo.
 
@@ -2568,18 +2615,25 @@ Si cambiaron ambos lados, elige **Aplicar la versión de Blender** o **Actualiza
 
 **Aplicación rápida, conjuntos y texturas**
 
-- En Blender, usa Límite de texturas en **Importar** o elige Redimensionar texturas de la selección... en modo Objeto. Tamaño original restaura las imágenes importadas. Se omiten las imágenes editadas.
+- En Blender, ajusta Límite de texturas en el botón del engranaje o elige Redimensionar texturas... en Texturas, en modo Objeto. Tamaño original restaura las imágenes importadas. Se omiten las imágenes editadas.
 - Marca **Aplicación rápida (ediciones limpias)** para omitir la revisión en las ediciones limpias con la misma topología. Un conflicto, una forma modificada, un **Ajuste** activo, un desplazamiento largo de tela, texturas devueltas, una textura de vista previa horneada modificada o un Refit de archivo siguen abriendo la revisión.
 - Un conjunto equipado se abre como un solo paquete, y solo se aplican las piezas que cambiaste.
-- Los botones de Pose de prueba en Blender previsualizan Inactivo, Brazos arriba, Agachado, Zancada y Golpe con arma. Algunas vienen de clips del juego y otras son giros integrados. Enviar siempre usa Reposo.
-- Marca **Incluir** texturas modificadas antes de hacer clic en **Editar** en CDMW para enviar las texturas cambiadas. CDMW sincroniza cada textura con el DDS correspondiente de la malla aunque esté cerrado. Convierte la metalicidad y la rugosidad de glTF para mapas ORM, ARM, RMA y MRA. Las ediciones del Editor de texturas en la malla vinculada se envían a Blender. Verifica el documento, la pieza y el canal antes de aplicar los cambios.
-- Para empezar en Blender, conéctate automáticamente al Hub de CDMW abierto (o haz clic en Iniciar CDMW) y explora los archivos cargados desde Explorar archivos... o Archivo > **Importar** > Archivos del juego Crimson Desert... (o Archivo local Crimson Desert (.pac/.pam/.paa/.cdmw)...): Mallas, Personajes completos (.app_xml en un solo esqueleto fusionado), Animaciones (.paa en un esqueleto seleccionado o su rig) o Rigs de referencia.
-- Marca las casillas en Examinar archivos... o en la búsqueda rápida de archivos para poner en cola varios recursos entre búsquedas y categorías, usa Seleccionar visibles o Borrar y haz clic en Importación por lotes (o Aceptar) para importarlos en secuencia; Cancelar detiene la cola restante.
-- Cuando haya varios assets abiertos en Blender, elige el Destino de envío antes de comprobar o enviar; CDMW abre automáticamente Editor de mallas, Crear nuevo objeto o Movimiento y combate > Editor de clips para el trabajo devuelto.
-- Solo desde Blender, el complemento v3.1.0 instalado puede iniciar un motor silencioso sin interfaz (--bridge-daemon) cuando CDMW está cerrado, avisa cuando hay una versión más reciente incluida en CDMW, organiza las herramientas en tres paneles (**Importar**, Rig y pesos, Exportar y **Mod**) además de Preferencias del complemento, agrega filtros de categoría, Favoritos, filtrado de LOD e importación local de .pac/.pam/.pamlod/.paa/.cdmw, e incluye Auto-vincular al Rig, Transferir pesos, Limpiar y limitar (6/4 huesos) y Reflejar I/D en Rig y pesos.
+- El menú de poses de Rig y pesos en Blender previsualiza Inactivo, Brazos arriba, Agachado, Zancada y Golpe con arma. Algunas vienen de clips del juego y otras son giros integrados. Enviar siempre usa Reposo.
+- En Blender, marca Enviar texturas modificadas en Texturas antes de hacer clic en Enviar a CDMW. CDMW sincroniza cada textura con el DDS correspondiente de la malla aunque esté cerrado. Convierte la metalicidad y la rugosidad de glTF para mapas ORM, ARM, RMA y MRA. Las ediciones del Editor de texturas en la malla vinculada se envían a Blender. Verifica el documento, la pieza y el canal antes de aplicar los cambios.
+- Una clave de forma o un modificador no llegaría a CDMW por sí solo. Fusionar o **Aplicar** lo convierte en parte de la malla; Descartar o Quitar lo elimina.
+
+**Empezar en Blender**
+
+- Con CDMW abierto, o iniciado desde el panel, haz clic en Agregar del juego... La ventana sigue abierta mientras buscas mallas, personajes, animaciones y rigs, marcas varios y los agregas. Archivo > **Importar** ofrece lo mismo, y el botón de carpeta abre tus propios archivos .pac, .pam, .pamlod, .paa y .cdmw.
+- Atuendos completos muestra conjuntos de armadura y prendas sueltas por su nombre en el juego. Un atuendo llega pieza a pieza sobre un rig compartido. Los objetos que los archivos del juego no relacionan con claridad aparecen por separado.
+- Kliff, Damiane y Oongka cargan el cuerpo y el rig de ese personaje para trabajar sobre ellos. Las piezas del mismo personaje comparten un rig; puedes desactivarlo al agregarlas.
+- En esta escena muestra todas las piezas. Enviar a CDMW, Crear mod... y Archivo de juego... usan la elegida. Si agregas una pieza que ya está, elige conservar la tuya, reemplazarla o agregar una segunda copia.
+- Comparar y ajustar muestra el original sobre tu edición, vuelve a él y marca dónde asoma el cuerpo por la ropa: en rojo donde lo causa tu edición, en amarillo donde también ocurre con las piezas del juego. Comprobar todas las poses de prueba cuenta los puntos en cada pose.
+- Rig y pesos copia pesos de una malla que elijas o del cuerpo, e incluye Vincular automáticamente, Limpiar (6 huesos, 4 en tela) y simetría.
+- CDMW abre el Editor de malla, Crear nuevo objeto o Movimiento y combate > Editor de clips para lo que envíes. Cuando CDMW está cerrado, el complemento puede iniciarlo en segundo plano sin ventana.
 - Al exportar mallas directamente desde el Explorador de archivos o el Editor de malla (GLB, FBX y OBJ), se adjuntan texturas de vista previa Ver2 por capas y mapas XML de respaldo, y las exportaciones GLB (así como las descargas de archivos, personajes y archivos locales en **Blender Bridge** incluso con Texturas desmarcado) incrustan procedencia del material de solo lectura.
-- Para combinar armaduras de varios elementos extraídos de CDMW en Blender (incluidas cargas entre enlaces, partes eliminadas, partes duplicadas con Shift+D mediante Corregir o huesos externos del esqueleto del juego en Reemplazo), mueva, emparente, pinte pesos o una partes donantes a la malla de destino: **Blender Bridge** conserva la procedencia de material de juego de cada material entre exportaciones, omite texturas de vista previa horneadas sin cambios al regresar, muestra advertencias de vista previa pintada antes de **Aplicar** y permite que **Importar reemplazo** trasplante shaders .pac_xml donantes y cableado de teñido mediante Materiales existentes del juego. Sin probar en el juego.
-- Las opciones directas Build DMM **Mod**... y Export Game File... en sesiones iniciadas en Blender escriben carpetas de mod limpias o archivos .pac/.pam/.pamlod/.paa mediante el exportador de CDMW sin modificar los archivos del juego .paz/.pamt, y Build DMM **Mod**... trasplanta automáticamente shaders .pac_xml donantes 1:1 inequívocos cuando es posible o advierte finalizar mediante **Edit** in CDMW. Las sesiones de **Editar en Blender** se completan en el Editor de malla mediante **Edit** in CDMW.
+- Para combinar armaduras de varios elementos extraídos de CDMW en Blender (incluidas cargas entre enlaces, partes eliminadas, partes duplicadas con Shift+D o huesos externos del esqueleto del juego en Reemplazo), mueva, emparente, pinte pesos o una partes donantes a la malla de destino: **Blender Bridge** conserva la procedencia de material de juego de cada material entre exportaciones, omite texturas de vista previa horneadas sin cambios al regresar, muestra advertencias de vista previa pintada antes de **Aplicar** y permite que **Importar reemplazo** trasplante shaders .pac_xml donantes y cableado de teñido mediante Materiales existentes del juego. Sin probar en el juego.
+- Las opciones directas Crear mod... y Archivo de juego... en sesiones iniciadas en Blender escriben carpetas de mod limpias o archivos .pac/.pam/.pamlod/.paa mediante el exportador de CDMW sin modificar los archivos del juego .paz/.pamt, y Crear mod... trasplanta automáticamente shaders .pac_xml donantes 1:1 inequívocos cuando es posible o advierte finalizar mediante Enviar a CDMW. Las sesiones de **Editar en Blender** se completan en el Editor de malla mediante Enviar a CDMW.
 
 **Tela**
 
@@ -2590,16 +2644,21 @@ Si cambiaron ambos lados, elige **Aplicar la versión de Blender** o **Actualiza
 - Mientras hay un Refit de archivo abierto, **Editar en Blender** está desactivado: termina primero el reajuste y luego edita el resultado en Blender.
 - Los conjuntos equipados no se bloquean.
 
-Las conexiones de IA pueden leer el vínculo y enviar los mismos comandos, y cada cambio pide confirmación antes.
+> [!WARNING]
+> Las conexiones de IA (experimental) pueden leer el vínculo y enviar los mismos comandos.
+
+- También pueden leer la escena de Blender, agregar piezas y atuendos, comprobar el ajuste y volver al original.
+- Cada cambio pide confirmación antes.
 
 > [!NOTE]
 > No pueden instalar el complemento.
 
 > [!WARNING]
-> - **Experimental:** Blender 5.1.1 es la única versión comprobada.
-> - Sus pruebas se hicieron con los archivos de prueba propios de CDMW, una de ellas en una ventana visible, y el complemento dice "untested version" para cualquier otro Blender.
+> - **Experimental:** Blender 5.1.1 y 5.3.1 son las versiones comprobadas.
+> - Las pruebas se hicieron con los archivos de prueba propios de CDMW, una de ellas en una ventana visible, y el complemento dice "untested version" para cualquier otro Blender.
 > - La conservación de la tela, las poses de prueba y los viajes de ida y vuelta de texturas se comprobaron sin conexión y en Blender, no en el juego.
-> - No se probaron el movimiento secundario ni los personajes reales del juego.
+> - Dónde asoma el cuerpo se mide en los puntos del cuerpo, así que un hueco pequeño entre ellos puede quedar oculto.
+> - No se probó el movimiento secundario.
 > - Prueba cada mod en el juego.
 
 #### Referencias
@@ -3335,7 +3394,7 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 | --- | --- | --- |
 | Lectura y búsqueda | Buscar en los archivos, objetos, personajes, NPC, texto de archivos, la Biblioteca de modelos y **Borradores y mods**. Preguntar qué es un archivo, leer sus bytes o su contenido analizado, a qué hace referencia y qué lo usa. Leer filas de tablas del juego y textos del juego. | `search_*`, `files_describe`, `files_parse`, `files_references`, `tables_row`, `strings_get` |
 | Cualquier página | Ver lo que muestra CDMW, listar los controles de una página o un diálogo, pulsar, rellenar, marcar o elegir cualquier control, abrir menús contextuales y desplegables, ejecutar cualquier comando por su id y tomar imágenes de ventanas y vistas 3D. | `app_state`, `app_ui`, `app_ui_act`, `commands_list`, `app_run_command`, `app_screenshot`, `view_capture` |
-| Editor de malla | Seleccionar por números, mover, rotar y escalar, encontrar regiones del cuerpo por sus huesos y esculpirlas con los pinceles, cambiar la topología, leer y editar valores de vértices, pesos (establecer, pincel, suavizar, podar, reflejar, transferir y una prueba de pose solo de vista previa), deformaciones, ajuste, tela y capas, iniciar Herramientas de cabello y usar su panel y la vista previa de movimiento, seleccionar, ocultar y aislar islas de malla, abrir un archivo o una pieza de un conjunto, cerrar y cambiar de documentos, saltar por el historial, activar y desactivar las superposiciones de la vista, ajustar la cámara y la vista, finalizar, exportar y construir el mod. | `mesh_*` |
+| Editor de malla | Seleccionar por números, mover, rotar y escalar, encontrar regiones del cuerpo por sus huesos y esculpirlas con los pinceles, cambiar la topología, leer y editar valores de vértices, pesos (establecer, pincel, suavizar, podar, reflejar, transferir y una prueba de pose solo de vista previa), deformaciones, ajuste, tela y capas, iniciar Herramientas de cabello y usar su panel y la vista previa de movimiento, dibujar o importar tatuajes, colocarlos en un cuerpo o una cara, verlos de cerca y crear su mod, seleccionar, ocultar y aislar islas de malla, abrir un archivo o una pieza de un conjunto, cerrar y cambiar de documentos, saltar por el historial, activar y desactivar las superposiciones de la vista, ajustar la cámara y la vista, finalizar, exportar y construir el mod. | `mesh_*` |
 | Texturas | Trazos, ajustes, capas, selecciones y rellenos en el Editor de texturas, selecciones a partir de las caras seleccionadas en el Editor de malla y las caras bajo un píxel, lectura y escritura de píxeles por región, mapas generados y Texturas > Reemplazar, Recolorear y Aumentar resolución. | `textures_*` |
 | Crear nuevo objeto | Los campos de cada paso, el modelo y su colocación, los efectos y las ventajas, la pestaña Escenario, los tintes de prueba, los preajustes de acabado, las pestañas del paso 4, las curvas y los complementos .cdpatch, los editores avanzados, el plan, Construir, **Enviar a DMM** y los borradores. | `new_item_*` |
 | Movimiento y combate | Zócalos, fotogramas clave y clips, restricciones, ajustes del esqueleto, reproducción y Guardar mod; velocidades de movimiento, valores de prefabs y tablas de velocidad con sus mods; los gráficos de combate, las pistas de la línea de tiempo y las ediciones de un movimiento. | `placement_*`, `speed_*`, `combat_*` |
@@ -3393,12 +3452,13 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 | Busca las mallas de pelo de Kliff y extráelas a una carpeta que yo te diga. | La aplicación de IA busca en los archivos, te muestra las rutas y te pregunta cuáles quieres, las selecciona en Explorar archivos y las extrae. CDMW te pregunta antes de escribir los archivos. | `search_archive`, `view_open`, `files_browser_export` |
 | Haz un 10 % más grande la parte seleccionada del modelo abierto y luego muéstramela. | La aplicación de IA lee el modelo abierto, escala la parte, termina su turno y toma una imagen de la vista. CDMW te pregunta antes de la edición, y un Deshacer del turno la revierte. | `mesh_state`, `mesh_transform`, `app_turn_end`, `view_capture` |
 | Empieza una espada a una mano nueva a partir de una espada del juego y llámala Hoja de Ceniza. | La aplicación de IA elige una plantilla, rellena el borrador, te pregunta lo que de otro modo tendría que adivinar y te muestra los avisos del plan. Construir e instalar el mod te corresponde a ti. | `new_item_state`, `new_item_search`, `new_item_pick`, `new_item_set`, `new_item_plan` |
+| Dibuja un tatuaje de un cuervo para el antebrazo izquierdo de Kliff, o usa la foto en la ruta que te doy. | La aplicación de IA abre el cuerpo de Kliff con la herramienta Tatuajes, dibuja el diseño o extrae la tinta de tu foto, lo coloca en el antebrazo y lo revisa en imágenes de cerca. Puedes seguir a mano. Tú eliges qué tatuaje del juego reemplaza el mod. | `mesh_tattoo_open`, `mesh_tattoo_draw`, `mesh_tattoo_import`, `mesh_tattoo`, `mesh_tattoo_view` |
 | ¿Qué cambiaste en esta sesión? | La aplicación de IA lee las llamadas de IA recientes y lista cada llamada que editó, escribió o eliminó algo, si la aprobaste y qué puede revertir Deshacer. | `cdmw://calls/recent`, `app_undo` |
 | ¿Qué tema de la Ayuda explica la salida exacta? | La aplicación de IA busca en la Ayuda de CDMW y responde con el tema y su dirección en la Wiki. | `app_manual` |
 
 ### Prompts guiados y recursos
 
-- Las aplicaciones de IA que ofrecen prompts MCP muestran cuatro puntos de partida de CDMW.
+- Las aplicaciones de IA que ofrecen prompts MCP muestran cinco puntos de partida de CDMW.
 - Cada uno recuerda a la aplicación de IA que es una ayuda que tú supervisas.
 
 | Prompt | Qué inicia |
@@ -3406,6 +3466,7 @@ La aplicación almacena su configuración local y el archivo caché junto al eje
 | `find_and_extract` | Buscar archivos en los archivos del juego y extraerlos a una carpeta que indiques. |
 | `edit_mesh_supervised` | Hacer un cambio en un modelo que describas, un turno que se puede deshacer cada vez. |
 | `make_new_item` | Preparar un borrador de Crear nuevo objeto que luego revisas. |
+| `make_a_tattoo` | Dibuja o importa un tatuaje, lo coloca en la piel de un personaje y lo revisa, para un mod que tú pruebas. |
 | `review_ai_changes` | Listar las llamadas de esta sesión y lo que cambiaron, para que puedas revisarlas o deshacerlas. |
 
 Las aplicaciones de IA que leen recursos MCP pueden adjuntar estos sin llamar a ninguna herramienta:
@@ -3570,7 +3631,7 @@ Consulta los errores y advertencias con código en la [Biblioteca de códigos de
 
 El índice completo de mensajes se guarda con este Wiki en los archivos siguientes porque GitHub limita el texto que puede mostrar una página. Incluyen todos los mensajes indexados, sus fuentes y grupos de resolución. El archivo JSON está destinado a herramientas de búsqueda y asistentes de IA.
 
-[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=e31ac574882933cfa8c0715519962b481078b0f545660a1f3ae665f4a54fe343)
+[Índice completo de mensajes (JSON)](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/index.json#sha256=0c55f56484df95e5daf20792a9789f4d1d1dd1a895a7a6c71034c89e192b7946)
 
 Busca el código exacto del mensaje, del registro en directo o del informe de diagnóstico. Se distinguen mayúsculas y minúsculas. Un mismo código puede tener detalles diferentes; conserva el mensaje completo y la acción que lo provocó.
 
@@ -3700,7 +3761,7 @@ Estos resultados proceden del análisis de mallas, la revisión de importación,
 
 [Explicaciones, mensajes y archivos de origen de estos códigos](https://raw.githubusercontent.com/wiki/Ratty123/CDMW-Full/reference/es-419/codes-mesh_validation.txt)
 
-Códigos a los que se aplica la guía anterior: `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
+Códigos a los que se aplica la guía anterior: `ARCHIVE_REFIT`, `BAKED_PREVIEW_TEXTURE`, `BONE_DATA_CHANGED`, `BOTH_CHANGED`, `BROWSE_CATEGORY`, `BROWSE_KIND`, `BROWSE_LIMIT`, `BROWSE_PATH`, `BROWSE_QUERY`, `CLOTH_DISPLACED`, `CLOTH_TRANSFER`, `CONFIG_VALUE`, `DIRECTION`, `EMPTY_MESH_ASSET`, `EXPORT_MODE`, `EXPORT_RESULT`, `EXTRA_OBJECT`, `FALLBACK_SCAN_REBUILD_BLOCKED`, `FEATURES`, `FILE_REF`, `FIT_BAKE`, `GLB_ACCESSOR`, `GLB_ASSET`, `GLB_ATTRIBUTE`, `GLB_BUFFER`, `GLB_CHUNK`, `GLB_EXTENSION`, `GLB_INDEX`, `GLB_JSON`, `GLB_LENGTH`, `GLB_MAGIC`, `GLB_MODE`, `GLB_POSITION`, `GLB_TOO_LARGE`, `GLB_TRUNCATED`, `GLB_VERSION`, `GLB_VERTEX_COUNT`, `HARD_EDGE`, `ID_INVALID`, `ID_MISSING`, `INFLUENCE_LIMIT`, `INVALID_INDEX_RANGE`, `INVALID_VERTEX_POSITION`, `ITEM_SET_REPLACEMENT`, `LINK_ID`, `LINK_MISMATCH`, `LOCAL_PATH`, `LOD_COUNT_CHANGED`, `LOOSE_VERTICES`, `MATERIAL_FACTOR`, `MATERIAL_SLOT_COUNT_CHANGED`, `MESSAGE_JSON`, `MESSAGE_SHAPE`, `MESSAGE_TOO_LARGE`, `MESSAGE_TYPE`, `MODIFIER_NOT_SENT`, `MODIFIER_TOPOLOGY`, `NON_FINITE`, `NORMALS_EDITED`, `NORMAL_DATA_MISSING`, `NOT_RETURNED`, `PART_DUPLICATED`, `PART_MISSING`, `PATH`, `PAYLOAD_DIGEST`, `PAYLOAD_MISSING`, `PAYLOAD_SIZE`, `PAYLOAD_TOO_LARGE`, `PREVIEW_CAMERA`, `PREVIEW_RESULT`, `PREVIEW_SIZE`, `PROTOCOL_VERSION`, `RAW_VERTEX_RECORDS_CHANGED`, `RETURN_FILES`, `RETURN_OUTCOME`, `RETURN_ROUTE`, `RIG_SHAPE`, `SCENE_ACTION`, `SCENE_REQUEST`, `SEARCH_RESULTS`, `SEQUENCE`, `SHAPE_KEY_ACTIVE`, `SOURCE_INDEX_COUNT_CHANGED`, `SOURCE_INDEX_MAP_MISSING`, `SOURCE_VERTEX_MAP_MISSING`, `SOURCE_VERTEX_OFFSET_CHANGED`, `SUBMESH_COUNT_CHANGED`, `SUBMESH_INDEX_COUNT_CHANGED`, `SUBMESH_VERTEX_COUNT_CHANGED`, `SUPERSEDED`, `TANGENT_DATA_MISSING`, `TEXTURE_OVERWRITE`, `TEXTURE_PNG`, `TEXTURE_ROLE`, `TOPOLOGY`, `TRANSFORM_CHANGED`, `UNKNOWN_BONE`, `UNKNOWN_FIELDS_CHANGED`, `UNKNOWN_SECTIONS_CHANGED`, `UV_DATA_MISSING`, `UV_SEAM_ADDED`, `VERTEX_STRIDE_CHANGED`, `ZERO_WEIGHT`, `bad_edit`, `bad_item_table`, `bad_layout`, `bad_model`, `bad_patch_table`, `bad_reference`, `bad_section`, `bad_type_table`, `blocked_edit_operation`, `bone_weight_row_mismatch`, `bounds_mismatch`, `cloth_guide.collapsed_triangles`, `cloth_guide.flat_triangles`, `cloth_guide.guide_limit`, `cloth_guide.invalid_influences`, `cloth_guide.layout`, `cloth_guide.needs_reduce_skinning`, `cloth_guide.non_manifold_edge`, `cloth_guide.nothing_left`, `cloth_guide.painted_lod_unused`, `cloth_guide.painted_no_source`, `cloth_guide.pins`, `cloth_guide.pins_misaligned`, `cloth_guide.reduced`, `cloth_guide.riding_pieces`, `cloth_guide.rule`, `cloth_guide.unheld_piece`, `degenerate_face`, `disallowed_edit_operation`, `duplicate_face`, `empty_mesh`, `empty_part`, `failed`, `inferred_parse_confidence`, `invalid_arguments`, `invalid_bone_index`, `invalid_bone_weight`, `invalid_face`, `invalid_face_index`, `invalid_operation_submesh`, `invalid_safe_skin_weight_row`, `invalid_vertex_position`, `large_scale_bounds`, `lod_count_changed`, `lod_identity_changed`, `lod_submesh_count_changed`, `malformed`, `material_slot_changed`, `material_slot_count_changed`, `material_slot_count_mismatch`, `mesh_edit_dotnet_save_failed`, `missing-sidecars`, `missing-uvs`, `missing_edit_operation`, `missing_edit_operations`, `missing_material_slot`, `missing_normals`, `missing_referenced_texture`, `missing_skeleton_metadata`, `missing_tangents`, `missing_texture_reference`, `no_op_roundtrip_not_passed`, `no_op_roundtrip_tolerant_differences`, `no_op_roundtrip_unexpected_differences`, `nonzero_padding`, `not_built`, `not_found`, `operation_source_map_invalid`, `operation_source_map_missing`, `operation_vertex_count_mismatch`, `original-sidecar-baseline-missing`, `paired-pamlod-restored`, `part_has_no_faces`, `preserved_unnormalized_bone_weights`, `refused`, `selected-sidecar-no-bindings`, `sidecar-binding-targets-changed`, `sidecar-bindings-added`, `sidecar-bindings-missing`, `sidecar_material_name_changed`, `sidecar_texture_path_changed`, `sidecar_warning`, `skin_weight_layout_unproven`, `skin_weight_operation_requires_exact_pac`, `skin_weight_palette_changed`, `skin_weight_protected_influences_present`, `skin_weight_source_map_changed`, `skin_weight_source_offsets_changed`, `skin_weight_topology_changed`, `skinning_count_mismatch`, `skinning_data_changed`, `source_index_count_changed`, `source_vertex_map_invalid`, `source_vertex_map_missing`, `source_vertex_offsets_changed`, `submesh-count-drift`, `submesh_index_count_changed`, `submesh_vertex_count_changed`, `supplemental-targets-restored`, `tangent_count_mismatch`, `texture_reference_changed`, `too_large`, `too_many_bone_influences`, `topology_operation_contract_unsupported`, `topology_operation_metadata_missing`, `topology_operation_provenance_missing`, `unknown_fields_changed`, `unknown_parse_confidence`, `unknown_sections_changed`, `unknown_tool`, `unmapped-sidecar-targets`, `unnormalized_bone_weights`, `unproven_edit`, `unproven_layout`, `unproven_type`, `unreached_items`, `unsafe_parse_confidence`, `unsupported_edit_operation`, `unsupported_mesh_format`, `unsupported_operation_lod`, `unsupported_sdk`, `unsupported_{mesh_format}_topology_change`, `untracked_edit_channel`, `uv_count_mismatch`, `verification_failed`, `vertex_stride_changed`, `zero_scale_bounds`, `{code}_blocks_rebuild`
 
 </details>
 
@@ -3927,4 +3988,4 @@ Si no aparece un código ni un detalle útil, usa Informar de un problema y adju
 
 ---
 
-CDMW `0.12.0-alpha.15` · `2314d4216c35`
+CDMW `0.12.0-alpha.16` · `373a14a7be92`
